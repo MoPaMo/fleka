@@ -6,9 +6,9 @@ struct LessonView: View {
     @StateObject private var model: LessonModel
     @State private var showTip: Bool
 
-    init(chapter: Chapter) {
-        _model = StateObject(wrappedValue: LessonModel(chapter: chapter))
-        _showTip = State(initialValue: chapter.tip != nil && !ProcessInfo.processInfo.arguments.contains("-noTip"))
+    init(plan: LessonPlan) {
+        _model = StateObject(wrappedValue: LessonModel(plan: plan))
+        _showTip = State(initialValue: plan.tip != nil && !ProcessInfo.processInfo.arguments.contains("-noTip"))
     }
 
     var body: some View {
@@ -25,8 +25,8 @@ struct LessonView: View {
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.85), value: model.index)
         .sheet(isPresented: $showTip) {
-            if let tip = model.chapter.tip {
-                TipView(tip: tip, chapter: model.chapter)
+            if let tip = model.plan.tip, let chapter = model.plan.tipChapter {
+                TipView(tip: tip, chapter: chapter)
             }
         }
     }
@@ -120,21 +120,23 @@ struct CheckBar: View {
 struct FinishView: View {
     @ObservedObject var model: LessonModel
     let done: () -> Void
-    @AppStorage("xp") var totalXP = 0
-    @AppStorage("streak") var streak = 0
-    @AppStorage("lastPracticeDay") var lastPracticeDay = ""
-    @State var saved = false
+    @EnvironmentObject var store: ProgressStore
+    @State private var saved = false
+    @State private var levelUp = false
 
     var body: some View {
         VStack(spacing: 24) {
             Spacer()
             Mascot(cheering: true).frame(height: 180)
-            Text("Lekcija gotova!").font(Theme.rounded(.largeTitle))
+            Text(levelUp ? "Level \(model.plan.level ?? 1) done!" : "Lekcija gotova!").font(Theme.rounded(.largeTitle))
             HStack(spacing: 12) {
                 stat("XP", "\(model.xp)", Theme.sun)
                 stat("Accuracy", "\(Int((model.accuracy * 100).rounded()))%", Theme.green)
                 stat("Best combo", "\(model.bestCombo)", Theme.flame)
             }
+            Label("\(store.progress.streak) day streak", systemImage: "flame.fill")
+                .font(Theme.rounded(.headline))
+                .foregroundStyle(Theme.flame)
             Spacer()
             Button("Continue", action: done)
                 .buttonStyle(ChunkyButtonStyle(fill: Theme.green, edge: Theme.greenDark))
@@ -158,16 +160,7 @@ struct FinishView: View {
     private func save() {
         guard !saved else { return }
         saved = true
-        totalXP += model.xp
-        let today = Date.now.formatted(.iso8601.year().month().day())
-        let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: .now)
-            .map { $0.formatted(.iso8601.year().month().day()) } ?? ""
-        if lastPracticeDay == yesterday {
-            streak += 1
-        } else if lastPracticeDay != today {
-            streak = 1
-        }
-        lastPracticeDay = today
+        levelUp = store.finish(chapterID: model.plan.chapterID, level: model.plan.level, xp: model.xp, results: model.results)
     }
 }
 

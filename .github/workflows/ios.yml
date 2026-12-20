@@ -66,7 +66,7 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           APP=build-sim/Build/Products/Debug-iphonesimulator/Fleka.app
           xcrun simctl install "$UDID" "$APP"
-          xcrun simctl launch "$UDID" com.mopamo.fleka
+          xcrun simctl launch "$UDID" com.mopamo.fleka -demoProgress
           sleep 8
           xcrun simctl io "$UDID" screenshot ci-out/1-home.png
           xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka -screenshotLesson

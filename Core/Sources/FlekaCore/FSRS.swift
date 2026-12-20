@@ -22,6 +22,15 @@ public struct MemoryState: Codable, Sendable, Equatable {
     public var due: Date
     public var reps: Int
     public var lapses: Int
+
+    public init(stability: Double, difficulty: Double, lastReview: Date, due: Date, reps: Int, lapses: Int) {
+        self.stability = stability
+        self.difficulty = difficulty
+        self.lastReview = lastReview
+        self.due = due
+        self.reps = reps
+        self.lapses = lapses
+    }
 }
 
 /// FSRS-6, the scheduler Anki uses, applied to grammar points instead of flashcards.

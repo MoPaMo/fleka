@@ -17,8 +17,11 @@ final class LessonModel: ObservableObject {
         case finished
     }
 
-    let chapter: Chapter
+    let plan: LessonPlan
     let lexicon: FormLexicon
+    private let sentences: [String: Sentence]
+    /// First-try results per grammar point, booked into FSRS when the lesson ends.
+    private(set) var results: [String: PointResult] = [:]
     @Published private(set) var queue: [Exercise]
     @Published private(set) var index = 0
     @Published private(set) var phase: Phase = .answering
@@ -29,10 +32,17 @@ final class LessonModel: ObservableObject {
     private var missed: Set<String> = []
     let total: Int
 
-    init(chapter: Chapter) {
-        self.chapter = chapter
-        lexicon = chapter.lexicon
-        let playable = chapter.exercises.filter { $0.type != nil }
+    init(plan: LessonPlan) {
+        self.plan = plan
+        var forms: [String: [[String]]] = [:]
+        for chapter in plan.chapters {
+            for (lemma, list) in chapter.forms ?? [:] { forms[lemma] = list }
+        }
+        lexicon = FormLexicon(forms)
+        var lookup: [String: Sentence] = [:]
+        for sentence in plan.chapters.flatMap(\.sentences) { lookup[sentence.id] = sentence }
+        sentences = lookup
+        let playable = plan.exercises.filter { $0.type != nil }
         queue = playable
         total = playable.count
         if playable.isEmpty { phase = .finished }
@@ -43,11 +53,19 @@ final class LessonModel: ObservableObject {
     var progress: Double { queue.isEmpty ? 1 : Double(index) / Double(queue.count) }
     var accuracy: Double { total == 0 ? 1 : Double(firstTryCorrect) / Double(total) }
 
-    func sentence(for exercise: Exercise) -> Sentence? { chapter.sentence(exercise.sentence) }
+    func sentence(for exercise: Exercise) -> Sentence? { exercise.sentence.flatMap { sentences[$0] } }
 
     /// Records an answer and shows feedback. Missed items come back once at the end.
     func submit(correct: Bool, solution: String? = nil, lines: [String] = []) {
         guard let exercise = current, !isShowingFeedback else { return }
+        if !missed.contains(exercise.id) {
+            for point in exercise.points ?? [] {
+                var result = results[point] ?? PointResult()
+                result.total += 1
+                if correct { result.correct += 1 }
+                results[point] = result
+            }
+        }
         if correct {
             combo += 1
             bestCombo = max(bestCombo, combo)
