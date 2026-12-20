@@ -43,17 +43,24 @@ public struct FSRS: Sendable {
     }
 
     var decay: Double { -w[20] }
-    var factor: Double { pow(0.9, 1 / decay) - 1 }
+    var factor: Double {
+        let exponent: Double = 1.0 / decay
+        return pow(0.9, exponent) - 1.0
+    }
 
     /// Probability of recall after `elapsedDays` for a memory with `stability`.
     public func retrievability(elapsedDays: Double, stability: Double) -> Double {
-        pow(1 + factor * max(elapsedDays, 0) / stability, decay)
+        let t: Double = max(elapsedDays, 0.0)
+        let base: Double = 1.0 + factor * t / stability
+        return pow(base, decay)
     }
 
     /// Days until recall probability drops to the desired retention.
     public func interval(stability: Double) -> Double {
-        let raw = stability / factor * (pow(desiredRetention, 1 / decay) - 1)
-        return min(max(raw.rounded(), 1), maximumInterval)
+        let exponent: Double = 1.0 / decay
+        let raw: Double = stability / factor * (pow(desiredRetention, exponent) - 1.0)
+        let days: Double = max(raw.rounded(), 1.0)
+        return min(days, maximumInterval)
     }
 
     public func first(_ rating: Rating, now: Date) -> MemoryState {
@@ -65,12 +72,13 @@ public struct FSRS: Sendable {
     }
 
     public func next(_ state: MemoryState, _ rating: Rating, now: Date) -> MemoryState {
-        let elapsed = now.timeIntervalSince(state.lastReview) / 86_400
+        let elapsed: Double = now.timeIntervalSince(state.lastReview) / 86_400.0
         let g = Double(rating.rawValue)
         let s: Double
         if elapsed < 1 {
-            var growth = exp(w[17] * (g - 3 + w[18])) * pow(state.stability, -w[19])
-            if rating.rawValue >= 3 { growth = max(growth, 1) }
+            let sameDay: Double = exp(w[17] * (g - 3.0 + w[18]))
+            var growth: Double = sameDay * pow(state.stability, -w[19])
+            if rating.rawValue >= 3 { growth = max(growth, 1.0) }
             s = state.stability * growth
         } else {
             let r = retrievability(elapsedDays: elapsed, stability: state.stability)
@@ -88,25 +96,39 @@ public struct FSRS: Sendable {
     // MARK: - Formulas
 
     func initialDifficulty(_ rating: Rating) -> Double {
-        clampD(w[4] - exp(w[5] * Double(rating.rawValue - 1)) + 1)
+        let grade = Double(rating.rawValue)
+        let raw: Double = w[4] - exp(w[5] * (grade - 1.0)) + 1.0
+        return clampD(raw)
     }
 
     func nextDifficulty(_ d: Double, _ rating: Rating) -> Double {
-        let delta = -w[6] * (Double(rating.rawValue) - 3)
-        let damped = d + delta * (10 - d) / 9
-        return clampD(w[7] * initialDifficulty(.easy) + (1 - w[7]) * damped)
+        let grade = Double(rating.rawValue)
+        let delta: Double = -w[6] * (grade - 3.0)
+        let damped: Double = d + delta * (10.0 - d) / 9.0
+        let target: Double = initialDifficulty(.easy)
+        let reverted: Double = w[7] * target + (1.0 - w[7]) * damped
+        return clampD(reverted)
     }
 
     func recallStability(d: Double, s: Double, r: Double, rating: Rating) -> Double {
-        let hardPenalty = rating == .hard ? w[15] : 1
-        let easyBonus = rating == .easy ? w[16] : 1
-        return s * (exp(w[8]) * (11 - d) * pow(s, -w[9]) * (exp(w[10] * (1 - r)) - 1) * hardPenalty * easyBonus + 1)
+        let hardPenalty: Double = rating == .hard ? w[15] : 1.0
+        let easyBonus: Double = rating == .easy ? w[16] : 1.0
+        let base: Double = exp(w[8])
+        let difficultyFactor: Double = 11.0 - d
+        let stabilityFactor: Double = pow(s, -w[9])
+        let retrievabilityFactor: Double = exp(w[10] * (1.0 - r)) - 1.0
+        let growth: Double = base * difficultyFactor * stabilityFactor * retrievabilityFactor * hardPenalty * easyBonus
+        return s * (growth + 1.0)
     }
 
     func forgetStability(d: Double, s: Double, r: Double) -> Double {
-        let longTerm = w[11] * pow(d, -w[12]) * (pow(s + 1, w[13]) - 1) * exp(w[14] * (1 - r))
-        return min(longTerm, s / exp(w[17] * w[18]))
+        let difficultyFactor: Double = pow(d, -w[12])
+        let stabilityFactor: Double = pow(s + 1.0, w[13]) - 1.0
+        let retrievabilityFactor: Double = exp(w[14] * (1.0 - r))
+        let longTerm: Double = w[11] * difficultyFactor * stabilityFactor * retrievabilityFactor
+        let ceiling: Double = s / exp(w[17] * w[18])
+        return min(longTerm, ceiling)
     }
 
-    func clampD(_ d: Double) -> Double { min(max(d, 1), 10) }
+    func clampD(_ d: Double) -> Double { min(max(d, 1.0), 10.0) }
 }

@@ -61,6 +61,9 @@ public enum AnswerChecker {
     /// Words shorter than this never get typo tolerance.
     static let minTypoLength = 5
 
+    /// č and ć: confusing them is a real spelling error, not a missing diacritic.
+    static let cLetters: Set<Character> = ["č", "ć"]
+
     public static func check(_ input: String, accepted: [String], lexicon: FormLexicon = FormLexicon()) -> CheckResult {
         guard let first = accepted.first else {
             return CheckResult(accepted: false, closestAnswer: "", flags: [], diagnoses: [], wrongWordIndices: [], wordOrderOnly: false)
@@ -145,8 +148,8 @@ public enum AnswerChecker {
                 flags.append(.missingDiacritics(typed: t, expected: e))
                 continue
             }
-            let swapped = zip(tc, ec).contains { a, b in
-                (a == "č" && b == "ć") || (a == "ć" && b == "č")
+            let swapped = zip(tc, ec).contains { (a: Character, b: Character) -> Bool in
+                a != b && cLetters.contains(a) && cLetters.contains(b)
             }
             flags.append(swapped ? .cSwap(typed: t, expected: e) : .missingDiacritics(typed: t, expected: e))
         }
@@ -190,15 +193,18 @@ public enum AnswerChecker {
         if n > 0 && m > 0 {
             for i in 1...n {
                 for j in 1...m {
-                    let sub = d[i - 1][j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1)
-                    d[i][j] = min(sub, d[i - 1][j] + 1, d[i][j - 1] + 1)
+                    let cost: Int = a[i - 1] == b[j - 1] ? 0 : 1
+                    let sub: Int = d[i - 1][j - 1] + cost
+                    let skip: Int = min(d[i - 1][j], d[i][j - 1]) + 1
+                    d[i][j] = min(sub, skip)
                 }
             }
         }
         var ops: [EditOp] = []
         var i = n, j = m
         while i > 0 || j > 0 {
-            if i > 0, j > 0, d[i][j] == d[i - 1][j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1) {
+            let diagonalCost: Int = (i > 0 && j > 0 && a[i - 1] != b[j - 1]) ? 1 : 0
+            if i > 0, j > 0, d[i][j] == d[i - 1][j - 1] + diagonalCost {
                 ops.append(a[i - 1] == b[j - 1] ? .match(i - 1, j - 1) : .substitute(i - 1, j - 1))
                 i -= 1; j -= 1
             } else if i > 0, d[i][j] == d[i - 1][j] + 1 {
@@ -220,7 +226,9 @@ public enum AnswerChecker {
         for i in 1...a.count {
             cur[0] = i
             for j in 1...b.count {
-                cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1))
+                let cost: Int = a[i - 1] == b[j - 1] ? 0 : 1
+                let skip: Int = min(prev[j], cur[j - 1]) + 1
+                cur[j] = min(skip, prev[j - 1] + cost)
             }
             swap(&prev, &cur)
         }

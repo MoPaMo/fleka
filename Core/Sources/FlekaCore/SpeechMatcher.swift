@@ -40,7 +40,11 @@ public enum SpeechMatcher {
         var d = Array(repeating: Array(repeating: 0, count: m + 1), count: n + 1)
         for i in 1...n {
             for j in 1...m {
-                d[i][j] = a[i - 1] == b[j - 1] ? d[i - 1][j - 1] + 1 : max(d[i - 1][j], d[i][j - 1])
+                if a[i - 1] == b[j - 1] {
+                    d[i][j] = d[i - 1][j - 1] + 1
+                } else {
+                    d[i][j] = max(d[i - 1][j], d[i][j - 1])
+                }
             }
         }
         var result = Set<Int>()

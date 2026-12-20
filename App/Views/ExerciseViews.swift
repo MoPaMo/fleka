@@ -210,6 +210,11 @@ struct SpeakExercise: View {
 
     private var sentence: Sentence? { model.sentence(for: exercise) }
 
+    private var statusText: String {
+        if !recognizer.transcript.isEmpty { return recognizer.transcript }
+        return recognizer.isListening ? "Listening…" : "Tap the microphone and speak."
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
@@ -246,7 +251,7 @@ struct SpeakExercise: View {
                         Spacer()
                     }
                     .padding(.vertical, 12)
-                    Text(recognizer.transcript.isEmpty ? (recognizer.isListening ? "Listening…" : "Tap the microphone and speak.") : recognizer.transcript)
+                    Text(statusText)
                         .font(Theme.rounded(.title3, .medium))
                         .foregroundStyle(recognizer.transcript.isEmpty ? Color.secondary : Color.primary)
                     switch recognizer.state {

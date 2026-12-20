@@ -37,11 +37,13 @@ struct LessonProgressBar: View {
 
     var body: some View {
         GeometryReader { geo in
+            let fraction = CGFloat(min(max(value, 0.0), 1.0))
+            let width: CGFloat = max(14, geo.size.width * fraction)
             ZStack(alignment: .leading) {
                 Capsule().fill(Color(.systemGray5))
                 Capsule()
                     .fill(Theme.green)
-                    .frame(width: max(14, geo.size.width * min(max(value, 0), 1)))
+                    .frame(width: width)
             }
         }
         .frame(height: 14)
