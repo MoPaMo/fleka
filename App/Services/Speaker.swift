@@ -1,14 +1,27 @@
 import AVFoundation
 
-/// Plays a sentence: recorded ElevenLabs audio when available, otherwise the iOS Croatian voice.
+/// Speaks Croatian with the best iOS Croatian voice on the device, offline.
+/// A bundled recording plays instead if a sentence ever ships with one.
 @MainActor
 final class Speaker: NSObject, ObservableObject {
     private let synthesizer = AVSpeechSynthesizer()
     private var player: AVAudioPlayer?
 
-    /// The built-in Croatian voice, if one is installed on this device.
+    /// The highest-quality Croatian voice installed: premium, then enhanced, then the default one.
     var croatianVoice: AVSpeechSynthesisVoice? {
-        AVSpeechSynthesisVoice(language: "hr-HR")
+        let croatian = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.lowercased().hasPrefix("hr") }
+        let best = croatian.max { (a: AVSpeechSynthesisVoice, b: AVSpeechSynthesisVoice) -> Bool in
+            a.quality.rawValue < b.quality.rawValue
+        }
+        return best ?? AVSpeechSynthesisVoice(language: "hr-HR")
+    }
+
+    nonisolated static func qualityName(_ quality: AVSpeechSynthesisVoiceQuality) -> String {
+        switch quality {
+        case .premium: return "premium"
+        case .enhanced: return "enhanced"
+        default: return "standard"
+        }
     }
 
     func say(_ text: String, recording: URL? = nil, slow: Bool = false) {
@@ -24,7 +37,8 @@ final class Speaker: NSObject, ObservableObject {
         guard let voice = croatianVoice else { return }  // never read Croatian with an English voice
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = voice
-        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * (slow ? 0.7 : 0.95)
+        let factor: Float = slow ? 0.7 : 0.95
+        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * factor
         synthesizer.speak(utterance)
     }
 

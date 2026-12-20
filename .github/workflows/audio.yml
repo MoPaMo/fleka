@@ -1,14 +1,8 @@
 name: Audio
 
+# Manual only: Fleka speaks with the iOS Croatian voice (decided 21 Dec 2026).
+# Restore the push and weekly triggers if ElevenLabs recordings come back.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "content/chapters/**"
-      - "content/audio/config.json"
-      - "tools/tts/**"
-  schedule:
-    - cron: "17 6 * * 1"
   workflow_dispatch:
 
 permissions:

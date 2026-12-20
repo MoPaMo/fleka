@@ -70,14 +70,21 @@ struct ChecksView: View {
         NavigationStack {
             List {
                 Section("Croatian voice (offline)") {
-                    if speaker.croatianVoice == nil {
+                    if let voice = speaker.croatianVoice {
+                        Text("Voice: \(voice.name), \(Speaker.qualityName(voice.quality)) quality")
+                        if voice.quality == .default {
+                            Text("For a clearer voice, download a higher-quality Croatian voice under Settings → Accessibility → Spoken Content → Voices → Croatian, then reopen Fleka.")
+                                .foregroundStyle(.secondary)
+                        }
+                    } else {
                         Text("No Croatian voice on this iPhone yet. Download one under Settings → Accessibility → Spoken Content → Voices → Croatian.")
                             .foregroundStyle(Theme.red)
-                    } else {
-                        Text("Croatian voice found.")
                     }
                     Button("Play “Dobar dan, ja sam Fleka.”") {
                         speaker.say("Dobar dan, ja sam Fleka.")
+                    }
+                    Button("Play it slowly") {
+                        speaker.say("Dobar dan, ja sam Fleka.", slow: true)
                     }
                 }
                 Section("Speech recognition (needs internet)") {
