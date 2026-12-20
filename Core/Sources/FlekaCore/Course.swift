@@ -1,0 +1,95 @@
+import Foundation
+
+/// One Easy Croatian chapter as the app plays it (content/chapters/*.json).
+public struct Chapter: Codable, Sendable, Identifiable, Equatable {
+    public let id: String
+    public let number: Int
+    public let title: String
+    public let unit: Int
+    public let ecUrl: String?
+    public let grammarPoints: [GrammarPoint]
+    public let tip: TipCard?
+    public let sentences: [Sentence]
+    public let exercises: [Exercise]
+    public let forms: [String: [[String]]]?
+
+    public func sentence(_ id: String?) -> Sentence? {
+        guard let id else { return nil }
+        return sentences.first { $0.id == id }
+    }
+
+    public var lexicon: FormLexicon { FormLexicon(forms ?? [:]) }
+}
+
+public struct GrammarPoint: Codable, Sendable, Identifiable, Equatable {
+    public let id: String
+    public let title: String
+    public let terms: [String]?
+}
+
+public struct TipCard: Codable, Sendable, Equatable {
+    public let title: String
+    public let paragraphs: [String]
+    public let table: TipTable?
+    public let examples: [String]?
+}
+
+public struct TipTable: Codable, Sendable, Equatable {
+    public let head: [String]
+    public let rows: [[String]]
+}
+
+public struct Sentence: Codable, Sendable, Identifiable, Equatable {
+    public let id: String
+    public let hr: String
+    public let en: String
+    public let audio: AudioHint?
+}
+
+public struct AudioHint: Codable, Sendable, Equatable {
+    public let priority: Int?
+    public let voice: String?
+    public let skip: Bool?
+}
+
+public enum ExerciseKind: String, Codable, Sendable {
+    case pickForm, chips, build, translate, listen, speak, clitic, transform, aspect, grid, dialogue, write
+}
+
+public struct Exercise: Codable, Sendable, Identifiable, Equatable {
+    public let id: String
+    public let kind: String
+    public let points: [String]?
+    public let sentence: String?
+    public let prompt: String?
+    public let en: String?
+    public let options: [String]?
+    public let answer: String?
+    public let answers: [String]?
+    public let tiles: [String]?
+    public let explain: String?
+
+    /// nil for kinds this build doesn't know yet, so newer content packs still load.
+    public var type: ExerciseKind? { ExerciseKind(rawValue: kind) }
+
+    public var acceptedAnswers: [String] {
+        if let answers, !answers.isEmpty { return answers }
+        return answer.map { [$0] } ?? []
+    }
+}
+
+/// Fills the "___" gap in a prompt such as "Ana čita knjig___."
+public enum Blank {
+    public static let marker = "___"
+
+    /// The prompt with the gap filled, and the whole word that now contains the filler.
+    public static func fill(_ prompt: String, with filler: String) -> (sentence: String, word: String) {
+        guard let range = prompt.range(of: marker) else { return (prompt, filler) }
+        let sentence = prompt.replacingCharacters(in: range, with: filler)
+        let before = prompt[..<range.lowerBound]
+        let after = prompt[range.upperBound...]
+        let stem = before.reversed().prefix { $0.isLetter }.reversed()
+        let tail = after.prefix { $0.isLetter }
+        return (sentence, String(stem) + filler + String(tail))
+    }
+}

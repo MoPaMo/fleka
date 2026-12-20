@@ -1,0 +1,300 @@
+{
+  "id": "ec00",
+  "number": 0,
+  "title": "Phase 0 sample",
+  "unit": 0,
+  "ecUrl": "https://www.easy-croatian.com/2014/11/5.html",
+  "grammarPoints": [
+    {
+      "id": "a-fem",
+      "title": "Feminine nouns: -a becomes -u in A",
+      "terms": [
+        "A"
+      ]
+    },
+    {
+      "id": "dest-u-na",
+      "title": "Destinations: u or na + A",
+      "terms": [
+        "A"
+      ]
+    }
+  ],
+  "tip": {
+    "title": "Objects take the A case",
+    "paragraphs": [
+      "Most feminine nouns end in -a. As the object of a verb they switch to -u: this is the A case.",
+      "Masculine things (grad, čaj, Zagreb) look the same in N and A."
+    ],
+    "table": {
+      "head": [
+        "N",
+        "A"
+      ],
+      "rows": [
+        [
+          "kava",
+          "kavu"
+        ],
+        [
+          "knjiga",
+          "knjigu"
+        ],
+        [
+          "čaj",
+          "čaj"
+        ]
+      ]
+    },
+    "examples": [
+      "ec00.s1",
+      "ec00.s4"
+    ]
+  },
+  "sentences": [
+    {
+      "id": "ec00.s1",
+      "hr": "Volim kavu.",
+      "en": "I love coffee.",
+      "audio": {
+        "priority": 1,
+        "voice": "A"
+      }
+    },
+    {
+      "id": "ec00.s2",
+      "hr": "Idem na kavu.",
+      "en": "I'm going for a coffee.",
+      "audio": {
+        "priority": 1,
+        "voice": "B"
+      }
+    },
+    {
+      "id": "ec00.s3",
+      "hr": "Pijem čaj.",
+      "en": "I'm drinking tea.",
+      "audio": {
+        "priority": 1,
+        "voice": "A"
+      }
+    },
+    {
+      "id": "ec00.s4",
+      "hr": "Ana čita knjigu.",
+      "en": "Ana is reading a book.",
+      "audio": {
+        "priority": 1,
+        "voice": "B"
+      }
+    },
+    {
+      "id": "ec00.s5",
+      "hr": "Idem u Zagreb.",
+      "en": "I'm going to Zagreb.",
+      "audio": {
+        "priority": 1,
+        "voice": "A"
+      }
+    },
+    {
+      "id": "ec00.s6",
+      "hr": "Dobar dan!",
+      "en": "Good day!",
+      "audio": {
+        "priority": 1,
+        "voice": "B"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ec00.x1",
+      "kind": "pickForm",
+      "points": [
+        "a-fem"
+      ],
+      "sentence": "ec00.s1",
+      "prompt": "Volim ___.",
+      "en": "I love coffee.",
+      "options": [
+        "kava",
+        "kavu",
+        "kave"
+      ],
+      "answer": "kavu",
+      "explain": "volim takes A: kava → kavu"
+    },
+    {
+      "id": "ec00.x2",
+      "kind": "build",
+      "points": [
+        "dest-u-na"
+      ],
+      "sentence": "ec00.s2",
+      "en": "I'm going for a coffee.",
+      "tiles": [
+        "Idem",
+        "na",
+        "u",
+        "kavu",
+        "kava"
+      ],
+      "answers": [
+        "Idem na kavu."
+      ],
+      "explain": "Activities like coffee take na + A"
+    },
+    {
+      "id": "ec00.x3",
+      "kind": "translate",
+      "points": [
+        "a-fem"
+      ],
+      "sentence": "ec00.s3",
+      "en": "I'm drinking tea.",
+      "answers": [
+        "Pijem čaj.",
+        "Ja pijem čaj."
+      ],
+      "explain": "čaj is masculine: A looks like N"
+    },
+    {
+      "id": "ec00.x4",
+      "kind": "listen",
+      "points": [
+        "a-fem"
+      ],
+      "sentence": "ec00.s4",
+      "answers": [
+        "Ana čita knjigu."
+      ],
+      "explain": "čitati takes A: knjiga → knjigu"
+    },
+    {
+      "id": "ec00.x5",
+      "kind": "pickForm",
+      "points": [
+        "dest-u-na"
+      ],
+      "sentence": "ec00.s5",
+      "prompt": "Idem u ___.",
+      "en": "I'm going to Zagreb.",
+      "options": [
+        "Zagreb",
+        "Zagrebu"
+      ],
+      "answer": "Zagreb",
+      "explain": "Destination: u + A, and Zagreb looks the same in A"
+    },
+    {
+      "id": "ec00.x6",
+      "kind": "chips",
+      "points": [
+        "a-fem"
+      ],
+      "sentence": "ec00.s4",
+      "prompt": "Ana čita knjig___.",
+      "en": "Ana is reading a book.",
+      "options": [
+        "a",
+        "u",
+        "e"
+      ],
+      "answer": "u",
+      "explain": "čitati takes A: knjiga → knjigu"
+    },
+    {
+      "id": "ec00.x7",
+      "kind": "speak",
+      "points": [],
+      "sentence": "ec00.s6",
+      "answers": [
+        "Dobar dan"
+      ],
+      "explain": "Say it like you mean it."
+    }
+  ],
+  "forms": {
+    "kava": [
+      [
+        "kava",
+        "N sg"
+      ],
+      [
+        "kavu",
+        "A sg"
+      ],
+      [
+        "kave",
+        "G sg"
+      ],
+      [
+        "kavi",
+        "DL sg"
+      ],
+      [
+        "kavom",
+        "I sg"
+      ]
+    ],
+    "knjiga": [
+      [
+        "knjiga",
+        "N sg"
+      ],
+      [
+        "knjigu",
+        "A sg"
+      ],
+      [
+        "knjige",
+        "G sg"
+      ],
+      [
+        "knjizi",
+        "DL sg"
+      ],
+      [
+        "knjigom",
+        "I sg"
+      ]
+    ],
+    "čaj": [
+      [
+        "čaj",
+        "N/A sg"
+      ],
+      [
+        "čaja",
+        "G sg"
+      ],
+      [
+        "čaju",
+        "DL sg"
+      ],
+      [
+        "čajem",
+        "I sg"
+      ]
+    ],
+    "Zagreb": [
+      [
+        "Zagreb",
+        "N/A sg"
+      ],
+      [
+        "Zagreba",
+        "G sg"
+      ],
+      [
+        "Zagrebu",
+        "DL sg"
+      ],
+      [
+        "Zagrebom",
+        "I sg"
+      ]
+    ]
+  }
+}

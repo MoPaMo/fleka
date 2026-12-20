@@ -1,0 +1,117 @@
+name: iOS build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "App/**"
+      - "Core/**"
+      - "content/**"
+      - "project.yml"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      VERSION: 0.1.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          brew install xcodegen
+          xcodebuild -version
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for iPhone (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project Fleka.xcodeproj -scheme Fleka -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build > build-device.log 2>&1 || (grep -E "error:" build-device.log | head -80; exit 1)
+          test -d build/Build/Products/Release-iphoneos/Fleka.app
+
+      - name: Package .ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Fleka.app Payload/
+          zip -qry Fleka.ipa Payload
+          ls -la Fleka.ipa
+
+      - name: Build for simulator
+        run: |
+          xcodebuild -project Fleka.xcodeproj -scheme Fleka -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build-sim \
+            CODE_SIGNING_ALLOWED=NO build > build-sim.log 2>&1 || (grep -E "error:" build-sim.log | head -80; exit 1)
+
+      - name: Simulator screenshots
+        run: |
+          mkdir -p ci-out
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          APP=build-sim/Build/Products/Debug-iphonesimulator/Fleka.app
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" com.mopamo.fleka
+          sleep 8
+          xcrun simctl io "$UDID" screenshot ci-out/1-home.png
+          xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka -screenshotLesson
+          sleep 8
+          xcrun simctl io "$UDID" screenshot ci-out/2-tip.png
+          xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka -screenshotLesson -noTip
+          sleep 8
+          xcrun simctl io "$UDID" screenshot ci-out/3-exercise.png
+
+      - name: Release and AltStore feed
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-$BUILD_NUMBER"
+          NOTES="$(git log -1 --pretty=%s)"
+          gh release create "$TAG" Fleka.ipa --title "Fleka $VERSION" --notes "$NOTES" --target "$GITHUB_SHA"
+          python3 -I tools/altstore/make_source.py --source altstore/source.json --version "$VERSION" \
+            --build "$BUILD_NUMBER" --ipa Fleka.ipa \
+            --url "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Fleka.ipa" \
+            --repo "$GITHUB_REPOSITORY" --notes "$NOTES"
+          git config user.name "fleka-bot"
+          git config user.email "fleka-bot@users.noreply.github.com"
+          git add altstore/source.json
+          git commit -m "AltStore feed: $VERSION [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+
+      - name: Report to the ci-ios branch
+        if: always()
+        env:
+          STATUS: ${{ job.status }}
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ci-out
+          printf '{"run": "%s", "sha": "%s", "status": "%s"}\n' "$GITHUB_RUN_NUMBER" "$GITHUB_SHA" "$STATUS" > ci-out/status.json
+          for f in build-device build-sim; do
+            if [ -f "$f.log" ]; then
+              grep -E "error:|warning:" "$f.log" | sort -u | head -300 > "ci-out/$f-issues.txt" || true
+              tail -60 "$f.log" > "ci-out/$f-tail.txt"
+            fi
+          done
+          cd ci-out
+          git init -q -b ci-ios
+          git config user.name "fleka-bot"
+          git config user.email "fleka-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "iOS run $GITHUB_RUN_NUMBER: $STATUS"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-ios

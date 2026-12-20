@@ -1,0 +1,40 @@
+name: Grading bake-off
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/bakeoff/**"
+  workflow_dispatch:
+    inputs:
+      models:
+        description: Comma-separated Gemini model ids
+        default: gemini-3.5-flash,gemini-3.1-flash-lite,gemini-3-flash-preview,gemini-2.5-flash
+
+permissions:
+  contents: write
+
+jobs:
+  bakeoff:
+    runs-on: ubuntu-latest
+    env:
+      MODELS: ${{ inputs.models || 'gemini-3.5-flash,gemini-3.1-flash-lite,gemini-3-flash-preview,gemini-2.5-flash' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the bake-off
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 -I tools/bakeoff/run_bakeoff.py --models "$MODELS" --out out
+      - name: Report to the ci-bakeoff branch
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out
+          cd out
+          git init -q -b ci-bakeoff
+          git config user.name "fleka-bot"
+          git config user.email "fleka-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "Bake-off $GITHUB_RUN_NUMBER" --allow-empty
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-bakeoff

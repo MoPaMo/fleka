@@ -1,0 +1,37 @@
+name: Audio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/chapters/**"
+      - "content/audio/config.json"
+      - "tools/tts/**"
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Voice new sentences within the credit budget
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python3 -I tools/tts/generate_audio.py --content content
+      - name: Commit audio
+        run: |
+          git config user.name "fleka-bot"
+          git config user.email "fleka-bot@users.noreply.github.com"
+          git add content/audio
+          if git diff --cached --quiet; then echo "no new audio"; exit 0; fi
+          git commit -m "Audio: new sentences"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done

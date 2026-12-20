@@ -1,0 +1,25 @@
+name: Core tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  swift:
+    runs-on: ubuntu-latest
+    container: swift:6.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test FlekaCore (answer checking, FSRS, content models)
+        run: swift test --package-path Core
+
+  tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile Python tools
+        run: python3 -m py_compile tools/*/*.py
+      - name: Content files parse and the audio planner runs
+        run: |
+          for f in content/chapters/*.json content/*.json; do python3 -I -m json.tool "$f" > /dev/null; done
+          python3 -I tools/tts/generate_audio.py --content content --dry-run
