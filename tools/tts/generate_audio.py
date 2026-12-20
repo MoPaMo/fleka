@@ -101,15 +101,20 @@ def main():
 
     key = os.environ.get("ELEVENLABS_API_KEY", "")
     if not cfg.get("enabled", True) and not args.dry_run:
-        # Still confirm the key works; reading the subscription costs no credits.
+        # Generation is off, but confirm the key and the route from here to ElevenLabs work.
         if not key:
             sys.exit("ELEVENLABS_API_KEY is not set")
         try:
             sub = api_get("/user/subscription", key)
-        except Exception as e:
-            sys.exit(f"ElevenLabs key check failed: {e}")
-        left = sub["character_limit"] - sub["character_count"]
-        print(f"ElevenLabs key works: {left} of {sub['character_limit']} credits left this period")
+            left = sub["character_limit"] - sub["character_count"]
+            print(f"ElevenLabs key works: {left} of {sub['character_limit']} credits left this period")
+        except RuntimeError as e:
+            print(f"Subscription not readable ({e}); the credit reserve can't be enforced")
+        try:
+            probe = tts("Da.", cfg["voices"]["A"], "eleven_flash_v2_5", cfg.get("outputFormat", "mp3_44100_64"), key)
+            print(f"Text-to-speech works from this machine ({len(probe)} bytes for a 3-character probe)")
+        except RuntimeError as e:
+            sys.exit(f"Text-to-speech probe failed: {e}")
         print("audio generation is disabled in content/audio/config.json")
         return
     model, fmt = cfg["model"], cfg.get("outputFormat", "mp3_44100_64")
