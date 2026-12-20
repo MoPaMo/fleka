@@ -53,8 +53,12 @@ def load_sentences(content_dir):
 
 def api_get(path, key):
     req = urllib.request.Request(API + path, headers={"xi-api-key": key})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode(errors="replace")[:400]
+        raise RuntimeError(f"HTTP {e.code}: {detail}") from None
 
 
 def tts(text, voice_id, model, fmt, key):
