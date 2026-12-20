@@ -95,11 +95,20 @@ def main():
         with open(manifest_path, encoding="utf-8") as f:
             manifest = json.load(f)
 
+    key = os.environ.get("ELEVENLABS_API_KEY", "")
     if not cfg.get("enabled", True) and not args.dry_run:
+        # Still confirm the key works; reading the subscription costs no credits.
+        if not key:
+            sys.exit("ELEVENLABS_API_KEY is not set")
+        try:
+            sub = api_get("/user/subscription", key)
+        except Exception as e:
+            sys.exit(f"ElevenLabs key check failed: {e}")
+        left = sub["character_limit"] - sub["character_count"]
+        print(f"ElevenLabs key works: {left} of {sub['character_limit']} credits left this period")
         print("audio generation is disabled in content/audio/config.json")
         return
     model, fmt = cfg["model"], cfg.get("outputFormat", "mp3_44100_64")
-    key = os.environ.get("ELEVENLABS_API_KEY", "")
     if not args.dry_run and not key:
         sys.exit("ELEVENLABS_API_KEY is not set")
 
