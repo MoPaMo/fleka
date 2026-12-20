@@ -14,7 +14,9 @@ import json
 import os
 import re
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.request
 
@@ -75,6 +77,10 @@ def thinking_config(model):
     return None
 
 
+class DailyQuota(Exception):
+    """The model's free-tier daily request limit is used up."""
+
+
 def call_gemini(model, system, user, key, use_thinking=True, tries=6):
     gen = {"temperature": 0.1, "responseMimeType": "application/json", "responseSchema": SCHEMA}
     tc = thinking_config(model) if use_thinking else None
@@ -96,15 +102,18 @@ def call_gemini(model, system, user, key, use_thinking=True, tries=6):
                 payload = json.loads(r.read().decode())
             return payload, time.time() - t0, None
         except urllib.error.HTTPError as e:
-            detail = e.read().decode(errors="replace")[:600]
+            detail = e.read().decode(errors="replace")[:4000]
             if e.code == 400 and tc and "thinking" in detail.lower():
                 return call_gemini(model, system, user, key, use_thinking=False, tries=tries)
+            if e.code == 429 and re.search(r"per ?day", detail, re.I):
+                m = re.search(r"limit: (\d+)", detail)
+                raise DailyQuota(m.group(1) if m else "?")
             if e.code in (429, 500, 503) and attempt < tries - 1:
-                m = re.search(r'"retryDelay":\s*"(\d+)', detail)
-                time.sleep(float(m.group(1)) + 1 if m else delay)
+                m = re.search(r"retry in ([\d.]+)s", detail) or re.search(r'"retryDelay":\s*"(\d+)', detail)
+                time.sleep(min(float(m.group(1)) + 1, 90) if m else delay)
                 delay = min(delay * 2, 60)
                 continue
-            return None, time.time() - t0, f"HTTP {e.code}: {detail}"
+            return None, time.time() - t0, f"HTTP {e.code}: {detail[:300]}"
         except Exception as e:  # network errors
             if attempt < tries - 1:
                 time.sleep(delay)
@@ -148,6 +157,7 @@ def score_item(item, parsed):
 
 
 def summarize(rows):
+    rows = [r for r in rows if not r.get("skipped")]
     errs = [r for r in rows if r["score"]["is_error_item"]]
     oks = [r for r in rows if not r["score"]["is_error_item"]]
     valid = [r for r in rows if r["score"]["valid"]]
@@ -175,16 +185,19 @@ def pct(x):
 
 def write_report(path, results):
     lines = ["# Grading bake-off", "", f"Run {results['run_at']}, {results['n_items']} sentences.", "",
-             "| Model | Valid JSON | Errors detected | Exact fix | Edits fixed | Right category | False alarms on correct | Avg latency |",
-             "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+             "| Model | Graded | Valid JSON | Errors detected | Exact fix | Edits fixed | Right category | False alarms on correct | Avg latency | Free-tier daily limit |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for model, res in results["models"].items():
         s = res["summary"]
-        lines.append(f"| {model} | {pct(s['valid_json'])} | {pct(s['detected'])} | {pct(s['exact_fix'])} | "
-                     f"{pct(s['edit_recall'])} | {pct(s['category_recall'])} | {pct(s['false_alarms'])} | {s['latency_s']:.1f} s |")
+        quota = res.get("daily_limit") or "not hit"
+        lines.append(f"| {model} | {s['n']} | {pct(s['valid_json'])} | {pct(s['detected'])} | {pct(s['exact_fix'])} | "
+                     f"{pct(s['edit_recall'])} | {pct(s['category_recall'])} | {pct(s['false_alarms'])} | {s['latency_s']:.1f} s | {quota} |")
     lines += ["", "Detected and exact fix: higher is better. False alarms: lower is better.", ""]
     for model, res in results["models"].items():
         lines += [f"## {model}", "", "| Item | Learner | Model's correction | Explanations |", "| --- | --- | --- | --- |"]
         for r in res["rows"]:
+            if r.get("skipped"):
+                continue
             sc = r["score"]
             if not sc["valid"]:
                 lines.append(f"| {r['id']} | {r['text']} | ERROR: {r.get('error', 'invalid')} | |")
@@ -202,6 +215,41 @@ def write_report(path, results):
         f.write("\n".join(lines) + "\n")
 
 
+def run_model(model, items, template, key, mock, sleep_s, results, lock, save):
+    rows = []
+    with lock:
+        results["models"][model] = {"summary": summarize(rows), "rows": rows}
+    for item in items:
+        system = template.replace("{max_chapter}", str(item["max_chapter"]))
+        user = json.dumps({"learner_sentence": item["text"], "intended_meaning": item["intent"],
+                           "chapters_done": item["max_chapter"]}, ensure_ascii=False)
+        row = {"id": item["id"], "text": item["text"]}
+        err, usage, latency, parsed = None, {}, 0.0, None
+        if mock is not None:
+            parsed = mock.get(f"{model}::{item['id']}")
+        else:
+            try:
+                payload, latency, err = call_gemini(model, system, user, key)
+            except DailyQuota as q:
+                with lock:
+                    results["models"][model]["daily_limit"] = f"{q.args[0]} requests"
+                print(f"{model}: free-tier daily limit ({q.args[0]}) reached after {len(rows)} items", flush=True)
+                save()
+                return
+            if payload is not None:
+                parsed, err = extract(payload)
+                usage = payload.get("usageMetadata", {})
+            time.sleep(sleep_s)
+        row.update({"latency": latency, "usage": usage, "raw": parsed, "score": score_item(item, parsed)})
+        if err:
+            row["error"] = err
+        with lock:
+            rows.append(row)
+            results["models"][model]["summary"] = summarize(rows)
+        save()
+        print(f"{time.strftime('%H:%M:%S')} {model} {item['id']}: {'ok' if parsed else err}", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", required=True)
@@ -216,39 +264,30 @@ def main():
     template = open(args.prompt, encoding="utf-8").read()
     mock = json.load(open(args.mock, encoding="utf-8")) if args.mock else None
     key = os.environ.get("GEMINI_API_KEY", "")
-    if not mock and not key:
+    if mock is None and not key:
         sys.exit("GEMINI_API_KEY is not set")
-
-    results = {"run_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-               "n_items": len(items), "models": {}}
-    for model in [m.strip() for m in args.models.split(",") if m.strip()]:
-        rows = []
-        for item in items:
-            system = template.replace("{max_chapter}", str(item["max_chapter"]))
-            user = json.dumps({"learner_sentence": item["text"], "intended_meaning": item["intent"],
-                               "chapters_done": item["max_chapter"]}, ensure_ascii=False)
-            row = {"id": item["id"], "text": item["text"]}
-            if mock:
-                parsed, err, latency, usage = mock.get(f"{model}::{item['id']}"), None, 0.0, {}
-            else:
-                payload, latency, err = call_gemini(model, system, user, key)
-                parsed, usage = None, {}
-                if payload is not None:
-                    parsed, err = extract(payload)
-                    usage = payload.get("usageMetadata", {})
-                time.sleep(args.sleep)
-            row.update({"latency": latency, "usage": usage, "raw": parsed, "score": score_item(item, parsed)})
-            if err:
-                row["error"] = err
-            rows.append(row)
-            print(f"{model} {item['id']}: {'ok' if parsed else err}", flush=True)
-        results["models"][model] = {"summary": summarize(rows), "rows": rows}
 
     os.makedirs(args.out, exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d-%H%M")
-    with open(os.path.join(args.out, f"{stamp}.json"), "w", encoding="utf-8") as f:
-        json.dump(results, f, ensure_ascii=False, indent=1)
-    write_report(os.path.join(args.out, f"{stamp}.md"), results)
+    results = {"run_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+               "n_items": len(items), "models": {}}
+    lock = threading.Lock()
+
+    def save():
+        with lock:
+            with open(os.path.join(args.out, f"{stamp}.json"), "w", encoding="utf-8") as f:
+                json.dump(results, f, ensure_ascii=False, indent=1)
+            write_report(os.path.join(args.out, f"{stamp}.md"), results)
+
+    models = [m.strip() for m in args.models.split(",") if m.strip()]
+    # Rate limits are per model, so models run side by side.
+    with ThreadPoolExecutor(max_workers=len(models)) as pool:
+        futures = {pool.submit(run_model, model, items, template, key, mock, args.sleep, results, lock, save): model
+                   for model in models}
+    for future, model in futures.items():
+        if future.exception():
+            print(f"{model} crashed: {future.exception()!r}", flush=True)
+    save()
     print(json.dumps({m: r["summary"] for m, r in results["models"].items()}, indent=1))
 
 

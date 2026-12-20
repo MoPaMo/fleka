@@ -1,15 +1,11 @@
 name: Grading bake-off
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "tools/bakeoff/**"
   workflow_dispatch:
     inputs:
       models:
         description: Comma-separated Gemini model ids
-        default: gemini-3.5-flash,gemini-3.1-flash-lite,gemini-3-flash-preview,gemini-2.5-flash
+        default: gemini-3.1-flash-lite,gemini-2.5-flash,gemini-3-flash-preview,gemini-2.5-flash-lite
 
 permissions:
   contents: write
@@ -17,8 +13,9 @@ permissions:
 jobs:
   bakeoff:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     env:
-      MODELS: ${{ inputs.models || 'gemini-3.5-flash,gemini-3.1-flash-lite,gemini-3-flash-preview,gemini-2.5-flash' }}
+      MODELS: ${{ inputs.models }}
     steps:
       - uses: actions/checkout@v4
       - name: Run the bake-off
