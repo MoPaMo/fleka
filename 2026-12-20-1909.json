@@ -1,0 +1,3690 @@
+{
+ "run_at": "2026-12-20T19:09:00+00:00",
+ "n_items": 40,
+ "models": {
+  "gemini-3.1-flash-lite": {
+   "summary": {
+    "n": 40,
+    "valid_json": 1.0,
+    "detected": 1.0,
+    "exact_fix": 1.0,
+    "edit_recall": 0.9666666666666667,
+    "category_recall": 1.0,
+    "false_alarms": 0.0,
+    "latency_s": 2.0647281050682067,
+    "output_tokens": 8173
+   },
+   "rows": [
+    {
+     "id": "e01",
+     "text": "Volim kava.",
+     "latency": 1.0473732948303223,
+     "usage": {
+      "promptTokenCount": 353,
+      "candidatesTokenCount": 93,
+      "totalTokenCount": 555,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 353
+       }
+      ],
+      "thoughtsTokenCount": 109,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Volim kavu.",
+      "errors": [
+       {
+        "wrong": "kava",
+        "right": "kavu",
+        "category": "case",
+        "explanation": "The verb voljeti takes the Accusative case (A).",
+        "ec_chapter": 4
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Volim kavu.",
+      "model_errors": [
+       {
+        "wrong": "kava",
+        "right": "kavu",
+        "category": "case",
+        "explanation": "The verb voljeti takes the Accusative case (A).",
+        "ec_chapter": 4
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e02",
+     "text": "Vidim pas.",
+     "latency": 8.707016468048096,
+     "usage": {
+      "promptTokenCount": 355,
+      "candidatesTokenCount": 92,
+      "totalTokenCount": 571,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 355
+       }
+      ],
+      "thoughtsTokenCount": 124,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Vidim psa.",
+      "errors": [
+       {
+        "wrong": "pas",
+        "right": "psa",
+        "category": "case",
+        "explanation": "Vidjeti takes A: pas (N) becomes psa (A).",
+        "ec_chapter": 6
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Vidim psa.",
+      "model_errors": [
+       {
+        "wrong": "pas",
+        "right": "psa",
+        "category": "case",
+        "explanation": "Vidjeti takes A: pas (N) becomes psa (A).",
+        "ec_chapter": 6
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e03",
+     "text": "Idem u Zagrebu.",
+     "latency": 0.9222586154937744,
+     "usage": {
+      "promptTokenCount": 359,
+      "candidatesTokenCount": 103,
+      "totalTokenCount": 570,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 359
+       }
+      ],
+      "thoughtsTokenCount": 108,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Idem u Zagreb.",
+      "errors": [
+       {
+        "wrong": "Zagrebu",
+        "right": "Zagreb",
+        "category": "case",
+        "explanation": "Verbs of motion like 'ići' take the Accusative case for destinations, not Locative.",
+        "ec_chapter": 10
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Idem u Zagreb.",
+      "model_errors": [
+       {
+        "wrong": "Zagrebu",
+        "right": "Zagreb",
+        "category": "case",
+        "explanation": "Verbs of motion like 'ići' take the Accusative case for destinations, not Locative.",
+        "ec_chapter": 10
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e04",
+     "text": "Živim u Zagreb.",
+     "latency": 0.9808990955352783,
+     "usage": {
+      "promptTokenCount": 357,
+      "candidatesTokenCount": 97,
+      "totalTokenCount": 560,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 357
+       }
+      ],
+      "thoughtsTokenCount": 106,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Živim u Zagrebu.",
+      "errors": [
+       {
+        "wrong": "Zagreb",
+        "right": "Zagrebu",
+        "category": "case",
+        "explanation": "The preposition 'u' requires the Locative case for location.",
+        "ec_chapter": 10
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Živim u Zagrebu.",
+      "model_errors": [
+       {
+        "wrong": "Zagreb",
+        "right": "Zagrebu",
+        "category": "case",
+        "explanation": "The preposition 'u' requires the Locative case for location.",
+        "ec_chapter": 10
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e05",
+     "text": "Idem u kavu.",
+     "latency": 1.0427632331848145,
+     "usage": {
+      "promptTokenCount": 358,
+      "candidatesTokenCount": 92,
+      "totalTokenCount": 586,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 358
+       }
+      ],
+      "thoughtsTokenCount": 136,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Idem na kavu.",
+      "errors": [
+       {
+        "wrong": "u",
+        "right": "na",
+        "category": "preposition",
+        "explanation": "Use 'na' for going to events or activities like coffee.",
+        "ec_chapter": 6
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Idem na kavu.",
+      "model_errors": [
+       {
+        "wrong": "u",
+        "right": "na",
+        "category": "preposition",
+        "explanation": "Use 'na' for going to events or activities like coffee.",
+        "ec_chapter": 6
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e06",
+     "text": "Mi govorite hrvatski.",
+     "latency": 0.9070687294006348,
+     "usage": {
+      "promptTokenCount": 354,
+      "candidatesTokenCount": 102,
+      "totalTokenCount": 568,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 354
+       }
+      ],
+      "thoughtsTokenCount": 112,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Mi govorimo hrvatski.",
+      "errors": [
+       {
+        "wrong": "govorite",
+        "right": "govorimo",
+        "category": "verb_form",
+        "explanation": "The verb form for 'mi' (we) must end in -mo, not -te.",
+        "ec_chapter": 3
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Mi govorimo hrvatski.",
+      "model_errors": [
+       {
+        "wrong": "govorite",
+        "right": "govorimo",
+        "category": "verb_form",
+        "explanation": "The verb form for 'mi' (we) must end in -mo, not -te.",
+        "ec_chapter": 3
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e07",
+     "text": "Ti radim u Splitu.",
+     "latency": 4.588136434555054,
+     "usage": {
+      "promptTokenCount": 358,
+      "candidatesTokenCount": 102,
+      "totalTokenCount": 584,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 358
+       }
+      ],
+      "thoughtsTokenCount": 124,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Ti radiš u Splitu.",
+      "errors": [
+       {
+        "wrong": "radim",
+        "right": "radiš",
+        "category": "verb_form",
+        "explanation": "The verb form for 'ti' (2nd person singular) ends in -š.",
+        "ec_chapter": 4
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Ti radiš u Splitu.",
+      "model_errors": [
+       {
+        "wrong": "radim",
+        "right": "radiš",
+        "category": "verb_form",
+        "explanation": "The verb form for 'ti' (2nd person singular) ends in -š.",
+        "ec_chapter": 4
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e08",
+     "text": "Ja ne sam umoran.",
+     "latency": 4.178339242935181,
+     "usage": {
+      "promptTokenCount": 356,
+      "candidatesTokenCount": 93,
+      "totalTokenCount": 565,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 356
+       }
+      ],
+      "thoughtsTokenCount": 116,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Ja nisam umoran.",
+      "errors": [
+       {
+        "wrong": "ne sam",
+        "right": "nisam",
+        "category": "negation",
+        "explanation": "The negative form of 'sam' is 'nisam'.",
+        "ec_chapter": 3
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Ja nisam umoran.",
+      "model_errors": [
+       {
+        "wrong": "ne sam",
+        "right": "nisam",
+        "category": "negation",
+        "explanation": "The negative form of 'sam' is 'nisam'.",
+        "ec_chapter": 3
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e09",
+     "text": "Sam umoran.",
+     "latency": 1.0095431804656982,
+     "usage": {
+      "promptTokenCount": 353,
+      "candidatesTokenCount": 98,
+      "totalTokenCount": 559,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 353
+       }
+      ],
+      "thoughtsTokenCount": 108,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Umoran sam.",
+      "errors": [
+       {
+        "wrong": "Sam",
+        "right": "Umoran sam",
+        "category": "clitic_order",
+        "explanation": "Clitics like 'sam' cannot be at the beginning of a sentence.",
+        "ec_chapter": 2
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Umoran sam.",
+      "model_errors": [
+       {
+        "wrong": "Sam",
+        "right": "Umoran sam",
+        "category": "clitic_order",
+        "explanation": "Clitics like 'sam' cannot be at the beginning of a sentence.",
+        "ec_chapter": 2
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e10",
+     "text": "Ja vidio sam Anu.",
+     "latency": 5.045655012130737,
+     "usage": {
+      "promptTokenCount": 356,
+      "candidatesTokenCount": 106,
+      "totalTokenCount": 583,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 356
+       }
+      ],
+      "thoughtsTokenCount": 121,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Vidio sam Anu.",
+      "errors": [
+       {
+        "wrong": "Ja vidio sam",
+        "right": "Vidio sam",
+        "category": "clitic_order",
+        "explanation": "The auxiliary 'sam' must follow the participle 'vidio'. 'Ja' is usually omitted.",
+        "ec_chapter": 13
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Vidio sam Anu.",
+      "model_errors": [
+       {
+        "wrong": "Ja vidio sam",
+        "right": "Vidio sam",
+        "category": "clitic_order",
+        "explanation": "The auxiliary 'sam' must follow the participle 'vidio'. 'Ja' is usually omitted.",
+        "ec_chapter": 13
+       }
+      ],
+      "exact": true,
+      "edit_recall": 0.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e11",
+     "text": "Ja mu sam dao knjigu.",
+     "latency": 0.8751060962677002,
+     "usage": {
+      "promptTokenCount": 359,
+      "candidatesTokenCount": 107,
+      "totalTokenCount": 581,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 359
+       }
+      ],
+      "thoughtsTokenCount": 115,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Ja sam mu dao knjigu.",
+      "errors": [
+       {
+        "wrong": "mu sam",
+        "right": "sam mu",
+        "category": "clitic_order",
+        "explanation": "Clitics (sam, mu) must follow the rule: auxiliary verb first, then dative clitic.",
+        "ec_chapter": 13
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Ja sam mu dao knjigu.",
+      "model_errors": [
+       {
+        "wrong": "mu sam",
+        "right": "sam mu",
+        "category": "clitic_order",
+        "explanation": "Clitics (sam, mu) must follow the rule: auxiliary verb first, then dative clitic.",
+        "ec_chapter": 13
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e12",
+     "text": "Ana je bio u kinu.",
+     "latency": 5.8100905418396,
+     "usage": {
+      "promptTokenCount": 359,
+      "candidatesTokenCount": 97,
+      "totalTokenCount": 571,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 359
+       }
+      ],
+      "thoughtsTokenCount": 115,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Ana je bila u kinu.",
+      "errors": [
+       {
+        "wrong": "bio",
+        "right": "bila",
+        "category": "agreement",
+        "explanation": "Past participle must agree with the subject's gender. Ana is feminine.",
+        "ec_chapter": 14
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Ana je bila u kinu.",
+      "model_errors": [
+       {
+        "wrong": "bio",
+        "right": "bila",
+        "category": "agreement",
+        "explanation": "Past participle must agree with the subject's gender. Ana is feminine.",
+        "ec_chapter": 14
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e13",
+     "text": "Oni su išao kući.",
+     "latency": 0.9458200931549072,
+     "usage": {
+      "promptTokenCount": 358,
+      "candidatesTokenCount": 111,
+      "totalTokenCount": 585,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 358
+       }
+      ],
+      "thoughtsTokenCount": 116,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Oni su išli kući.",
+      "errors": [
+       {
+        "wrong": "išao",
+        "right": "išli",
+        "category": "agreement",
+        "explanation": "The l-participle must agree with the subject 'Oni' (masculine plural), so use 'išli'.",
+        "ec_chapter": 15
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Oni su išli kući.",
+      "model_errors": [
+       {
+        "wrong": "išao",
+        "right": "išli",
+        "category": "agreement",
+        "explanation": "The l-participle must agree with the subject 'Oni' (masculine plural), so use 'išli'.",
+        "ec_chapter": 15
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e14",
+     "text": "To je lijep kuća.",
+     "latency": 5.495887756347656,
+     "usage": {
+      "promptTokenCount": 360,
+      "candidatesTokenCount": 101,
+      "totalTokenCount": 572,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 360
+       }
+      ],
+      "thoughtsTokenCount": 111,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "To je lijepa kuća.",
+      "errors": [
+       {
+        "wrong": "lijep",
+        "right": "lijepa",
+        "category": "agreement",
+        "explanation": "Adjectives must agree in gender with the noun. Kuća is feminine, so use lijepa.",
+        "ec_chapter": 4
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "To je lijepa kuća.",
+      "model_errors": [
+       {
+        "wrong": "lijep",
+        "right": "lijepa",
+        "category": "agreement",
+        "explanation": "Adjectives must agree in gender with the noun. Kuća is feminine, so use lijepa.",
+        "ec_chapter": 4
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e15",
+     "text": "Pijem hladna voda.",
+     "latency": 1.129997730255127,
+     "usage": {
+      "promptTokenCount": 360,
+      "candidatesTokenCount": 102,
+      "totalTokenCount": 574,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 360
+       }
+      ],
+      "thoughtsTokenCount": 112,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Pijem hladnu vodu.",
+      "errors": [
+       {
+        "wrong": "hladna voda",
+        "right": "hladnu vodu",
+        "category": "case",
+        "explanation": "The verb 'pijem' requires the Accusative case for the object.",
+        "ec_chapter": 6
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Pijem hladnu vodu.",
+      "model_errors": [
+       {
+        "wrong": "hladna voda",
+        "right": "hladnu vodu",
+        "category": "case",
+        "explanation": "The verb 'pijem' requires the Accusative case for the object.",
+        "ec_chapter": 6
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e16",
+     "text": "Moja auto je crvena.",
+     "latency": 1.028212547302246,
+     "usage": {
+      "promptTokenCount": 358,
+      "candidatesTokenCount": 155,
+      "totalTokenCount": 635,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 358
+       }
+      ],
+      "thoughtsTokenCount": 122,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Moj auto je crven.",
+      "errors": [
+       {
+        "wrong": "Moja",
+        "right": "Moj",
+        "category": "agreement",
+        "explanation": "Auto is a masculine noun, so it requires the masculine pronoun moj.",
+        "ec_chapter": 4
+       },
+       {
+        "wrong": "crvena",
+        "right": "crven",
+        "category": "agreement",
+        "explanation": "Adjectives must agree with the gender of the noun; auto is masculine.",
+        "ec_chapter": 4
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Moj auto je crven.",
+      "model_errors": [
+       {
+        "wrong": "Moja",
+        "right": "Moj",
+        "category": "agreement",
+        "explanation": "Auto is a masculine noun, so it requires the masculine pronoun moj.",
+        "ec_chapter": 4
+       },
+       {
+        "wrong": "crvena",
+        "right": "crven",
+        "category": "agreement",
+        "explanation": "Adjectives must agree with the gender of the noun; auto is masculine.",
+        "ec_chapter": 4
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e17",
+     "text": "Ja sam kod prijatelj.",
+     "latency": 0.9656126499176025,
+     "usage": {
+      "promptTokenCount": 361,
+      "candidatesTokenCount": 99,
+      "totalTokenCount": 574,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 361
+       }
+      ],
+      "thoughtsTokenCount": 114,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Ja sam kod prijatelja.",
+      "errors": [
+       {
+        "wrong": "prijatelj",
+        "right": "prijatelja",
+        "category": "case",
+        "explanation": "The preposition 'kod' requires the Genitive case (G).",
+        "ec_chapter": 10
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Ja sam kod prijatelja.",
+      "model_errors": [
+       {
+        "wrong": "prijatelj",
+        "right": "prijatelja",
+        "category": "case",
+        "explanation": "The preposition 'kod' requires the Genitive case (G).",
+        "ec_chapter": 10
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e18",
+     "text": "Imam puno knjige.",
+     "latency": 8.85914945602417,
+     "usage": {
+      "promptTokenCount": 359,
+      "candidatesTokenCount": 97,
+      "totalTokenCount": 577,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 359
+       }
+      ],
+      "thoughtsTokenCount": 121,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Imam puno knjiga.",
+      "errors": [
+       {
+        "wrong": "knjige",
+        "right": "knjiga",
+        "category": "case",
+        "explanation": "Quantifiers like 'puno' require the genitive plural case.",
+        "ec_chapter": 18
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Imam puno knjiga.",
+      "model_errors": [
+       {
+        "wrong": "knjige",
+        "right": "knjiga",
+        "category": "case",
+        "explanation": "Quantifiers like 'puno' require the genitive plural case.",
+        "ec_chapter": 18
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e19",
+     "text": "Imam dva psi.",
+     "latency": 0.980966329574585,
+     "usage": {
+      "promptTokenCount": 356,
+      "candidatesTokenCount": 103,
+      "totalTokenCount": 566,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 356
+       }
+      ],
+      "thoughtsTokenCount": 107,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Imam dva psa.",
+      "errors": [
+       {
+        "wrong": "psi",
+        "right": "psa",
+        "category": "case",
+        "explanation": "Numbers 2, 3, 4 take the genitive singular form (G-sg) for masculine nouns.",
+        "ec_chapter": 14
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Imam dva psa.",
+      "model_errors": [
+       {
+        "wrong": "psi",
+        "right": "psa",
+        "category": "case",
+        "explanation": "Numbers 2, 3, 4 take the genitive singular form (G-sg) for masculine nouns.",
+        "ec_chapter": 14
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e20",
+     "text": "Molim dva kave.",
+     "latency": 4.918437480926514,
+     "usage": {
+      "promptTokenCount": 357,
+      "candidatesTokenCount": 99,
+      "totalTokenCount": 574,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 357
+       }
+      ],
+      "thoughtsTokenCount": 118,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Molim dvije kave.",
+      "errors": [
+       {
+        "wrong": "dva",
+        "right": "dvije",
+        "category": "agreement",
+        "explanation": "Kava is feminine, so use feminine form 'dvije' for the number two.",
+        "ec_chapter": 12
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Molim dvije kave.",
+      "model_errors": [
+       {
+        "wrong": "dva",
+        "right": "dvije",
+        "category": "agreement",
+        "explanation": "Kava is feminine, so use feminine form 'dvije' for the number two.",
+        "ec_chapter": 12
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e21",
+     "text": "Dajem knjigu Ana.",
+     "latency": 0.8431351184844971,
+     "usage": {
+      "promptTokenCount": 361,
+      "candidatesTokenCount": 98,
+      "totalTokenCount": 568,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 361
+       }
+      ],
+      "thoughtsTokenCount": 109,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Dajem knjigu Ani.",
+      "errors": [
+       {
+        "wrong": "Ana",
+        "right": "Ani",
+        "category": "case",
+        "explanation": "The recipient of 'dati' requires the Dative case (DL). Ana -> Ani.",
+        "ec_chapter": 12
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Dajem knjigu Ani.",
+      "model_errors": [
+       {
+        "wrong": "Ana",
+        "right": "Ani",
+        "category": "case",
+        "explanation": "The recipient of 'dati' requires the Dative case (DL). Ana -> Ani.",
+        "ec_chapter": 12
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e22",
+     "text": "Idem u kino s prijatelj.",
+     "latency": 0.8406713008880615,
+     "usage": {
+      "promptTokenCount": 365,
+      "candidatesTokenCount": 100,
+      "totalTokenCount": 599,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 365
+       }
+      ],
+      "thoughtsTokenCount": 134,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Idem u kino s prijateljem.",
+      "errors": [
+       {
+        "wrong": "prijatelj",
+        "right": "prijateljem",
+        "category": "case",
+        "explanation": "The preposition 's' (with) requires the Instrumental case.",
+        "ec_chapter": 15
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Idem u kino s prijateljem.",
+      "model_errors": [
+       {
+        "wrong": "prijatelj",
+        "right": "prijateljem",
+        "category": "case",
+        "explanation": "The preposition 's' (with) requires the Instrumental case.",
+        "ec_chapter": 15
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e23",
+     "text": "Zivim u Splitu i pijem caj.",
+     "latency": 1.0816407203674316,
+     "usage": {
+      "promptTokenCount": 365,
+      "candidatesTokenCount": 146,
+      "totalTokenCount": 635,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 365
+       }
+      ],
+      "thoughtsTokenCount": 124,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Živim u Splitu i pijem čaj.",
+      "errors": [
+       {
+        "wrong": "Zivim",
+        "right": "Živim",
+        "category": "spelling",
+        "explanation": "Missing diacritic on Z.",
+        "ec_chapter": null
+       },
+       {
+        "wrong": "caj",
+        "right": "čaj",
+        "category": "spelling",
+        "explanation": "Missing diacritic on c.",
+        "ec_chapter": null
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Živim u Splitu i pijem čaj.",
+      "model_errors": [
+       {
+        "wrong": "Zivim",
+        "right": "Živim",
+        "category": "spelling",
+        "explanation": "Missing diacritic on Z.",
+        "ec_chapter": null
+       },
+       {
+        "wrong": "caj",
+        "right": "čaj",
+        "category": "spelling",
+        "explanation": "Missing diacritic on c.",
+        "ec_chapter": null
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e24",
+     "text": "Idem kuči.",
+     "latency": 1.0251843929290771,
+     "usage": {
+      "promptTokenCount": 357,
+      "candidatesTokenCount": 102,
+      "totalTokenCount": 576,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 357
+       }
+      ],
+      "thoughtsTokenCount": 117,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Idem kući.",
+      "errors": [
+       {
+        "wrong": "kuči",
+        "right": "kući",
+        "category": "spelling",
+        "explanation": "The word for 'home' is 'kući' (dative case), not 'kuči'.",
+        "ec_chapter": 4
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Idem kući.",
+      "model_errors": [
+       {
+        "wrong": "kuči",
+        "right": "kući",
+        "category": "spelling",
+        "explanation": "The word for 'home' is 'kući' (dative case), not 'kuči'.",
+        "ec_chapter": 4
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e25",
+     "text": "Jučer sam pročitao knjigu cijeli dan.",
+     "latency": 1.0593137741088867,
+     "usage": {
+      "promptTokenCount": 368,
+      "candidatesTokenCount": 118,
+      "totalTokenCount": 619,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 368
+       }
+      ],
+      "thoughtsTokenCount": 133,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Jučer sam čitao knjigu cijeli dan.",
+      "errors": [
+       {
+        "wrong": "pročitao",
+        "right": "čitao",
+        "category": "aspect",
+        "explanation": "For duration (all day), use the imperfective verb 'čitao', not the perfective 'pročitao'.",
+        "ec_chapter": 25
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Jučer sam čitao knjigu cijeli dan.",
+      "model_errors": [
+       {
+        "wrong": "pročitao",
+        "right": "čitao",
+        "category": "aspect",
+        "explanation": "For duration (all day), use the imperfective verb 'čitao', not the perfective 'pročitao'.",
+        "ec_chapter": 25
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e26",
+     "text": "Moram sad kupovati kruh.",
+     "latency": 0.8474001884460449,
+     "usage": {
+      "promptTokenCount": 361,
+      "candidatesTokenCount": 99,
+      "totalTokenCount": 580,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 361
+       }
+      ],
+      "thoughtsTokenCount": 120,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Moram sad kupiti kruh.",
+      "errors": [
+       {
+        "wrong": "kupovati",
+        "right": "kupiti",
+        "category": "aspect",
+        "explanation": "Use perfective 'kupiti' for a single, completed action of buying.",
+        "ec_chapter": 26
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Moram sad kupiti kruh.",
+      "model_errors": [
+       {
+        "wrong": "kupovati",
+        "right": "kupiti",
+        "category": "aspect",
+        "explanation": "Use perfective 'kupiti' for a single, completed action of buying.",
+        "ec_chapter": 26
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e27",
+     "text": "Ti li govoriš engleski?",
+     "latency": 0.9459424018859863,
+     "usage": {
+      "promptTokenCount": 359,
+      "candidatesTokenCount": 110,
+      "totalTokenCount": 599,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 359
+       }
+      ],
+      "thoughtsTokenCount": 130,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Govoriš li engleski?",
+      "errors": [
+       {
+        "wrong": "Ti li govoriš",
+        "right": "Govoriš li",
+        "category": "clitic_order",
+        "explanation": "The particle 'li' must follow the verb, and the subject pronoun 'ti' is usually omitted.",
+        "ec_chapter": 6
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Govoriš li engleski?",
+      "model_errors": [
+       {
+        "wrong": "Ti li govoriš",
+        "right": "Govoriš li",
+        "category": "clitic_order",
+        "explanation": "The particle 'li' must follow the verb, and the subject pronoun 'ti' is usually omitted.",
+        "ec_chapter": 6
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e28",
+     "text": "Zovem Marko.",
+     "latency": 0.9973239898681641,
+     "usage": {
+      "promptTokenCount": 355,
+      "candidatesTokenCount": 107,
+      "totalTokenCount": 571,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 355
+       }
+      ],
+      "thoughtsTokenCount": 109,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Zovem se Marko.",
+      "errors": [
+       {
+        "wrong": "Zovem",
+        "right": "Zovem se",
+        "category": "verb_form",
+        "explanation": "The verb zvati (to call) is reflexive when meaning 'to be named'. Use 'zovem se'.",
+        "ec_chapter": 10
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Zovem se Marko.",
+      "model_errors": [
+       {
+        "wrong": "Zovem",
+        "right": "Zovem se",
+        "category": "verb_form",
+        "explanation": "The verb zvati (to call) is reflexive when meaning 'to be named'. Use 'zovem se'.",
+        "ec_chapter": 10
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e29",
+     "text": "Ja sam 20 godina.",
+     "latency": 1.009542465209961,
+     "usage": {
+      "promptTokenCount": 362,
+      "candidatesTokenCount": 110,
+      "totalTokenCount": 588,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 362
+       }
+      ],
+      "thoughtsTokenCount": 116,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Imam 20 godina.",
+      "errors": [
+       {
+        "wrong": "Ja sam",
+        "right": "Imam",
+        "category": "word_choice",
+        "explanation": "In Croatian, age is expressed with the verb 'imati' (to have), not 'biti' (to be).",
+        "ec_chapter": 12
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Imam 20 godina.",
+      "model_errors": [
+       {
+        "wrong": "Ja sam",
+        "right": "Imam",
+        "category": "word_choice",
+        "explanation": "In Croatian, age is expressed with the verb 'imati' (to have), not 'biti' (to be).",
+        "ec_chapter": 12
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e30",
+     "text": "Vani je hladna.",
+     "latency": 0.9262804985046387,
+     "usage": {
+      "promptTokenCount": 356,
+      "candidatesTokenCount": 98,
+      "totalTokenCount": 557,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 356
+       }
+      ],
+      "thoughtsTokenCount": 103,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Vani je hladno.",
+      "errors": [
+       {
+        "wrong": "hladna",
+        "right": "hladno",
+        "category": "agreement",
+        "explanation": "Use the neuter form 'hladno' for impersonal expressions describing weather.",
+        "ec_chapter": 4
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Vani je hladno.",
+      "model_errors": [
+       {
+        "wrong": "hladna",
+        "right": "hladno",
+        "category": "agreement",
+        "explanation": "Use the neuter form 'hladno' for impersonal expressions describing weather.",
+        "ec_chapter": 4
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "c01",
+     "text": "Idem doma.",
+     "latency": 0.8820757865905762,
+     "usage": {
+      "promptTokenCount": 356,
+      "candidatesTokenCount": 28,
+      "totalTokenCount": 507,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 356
+       }
+      ],
+      "thoughtsTokenCount": 123,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": true,
+      "corrected": "Idem doma.",
+      "errors": []
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": false,
+      "flagged": false,
+      "corrected": "Idem doma.",
+      "model_errors": [],
+      "false_alarm": false,
+      "overedit": false
+     }
+    },
+    {
+     "id": "c02",
+     "text": "Imam novi auto.",
+     "latency": 0.6185085773468018,
+     "usage": {
+      "promptTokenCount": 357,
+      "candidatesTokenCount": 29,
+      "totalTokenCount": 504,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 357
+       }
+      ],
+      "thoughtsTokenCount": 118,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": true,
+      "corrected": "Imam novi auto.",
+      "errors": []
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": false,
+      "flagged": false,
+      "corrected": "Imam novi auto.",
+      "model_errors": [],
+      "false_alarm": false,
+      "overedit": false
+     }
+    },
+    {
+     "id": "c03",
+     "text": "Idem na posao autobusom.",
+     "latency": 0.7459311485290527,
+     "usage": {
+      "promptTokenCount": 360,
+      "candidatesTokenCount": 31,
+      "totalTokenCount": 507,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 360
+       }
+      ],
+      "thoughtsTokenCount": 116,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": true,
+      "corrected": "Idem na posao autobusom.",
+      "errors": []
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": false,
+      "flagged": false,
+      "corrected": "Idem na posao autobusom.",
+      "model_errors": [],
+      "false_alarm": false,
+      "overedit": false
+     }
+    },
+    {
+     "id": "c04",
+     "text": "Živim u stanu s bratom.",
+     "latency": 1.765956163406372,
+     "usage": {
+      "promptTokenCount": 364,
+      "candidatesTokenCount": 33,
+      "totalTokenCount": 520,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 364
+       }
+      ],
+      "thoughtsTokenCount": 123,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": true,
+      "corrected": "Živim u stanu s bratom.",
+      "errors": []
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": false,
+      "flagged": false,
+      "corrected": "Živim u stanu s bratom.",
+      "model_errors": [],
+      "false_alarm": false,
+      "overedit": false
+     }
+    },
+    {
+     "id": "c05",
+     "text": "Jučer sam bio kod prijatelja.",
+     "latency": 0.914879560470581,
+     "usage": {
+      "promptTokenCount": 364,
+      "candidatesTokenCount": 33,
+      "totalTokenCount": 517,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 364
+       }
+      ],
+      "thoughtsTokenCount": 120,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": true,
+      "corrected": "Jučer sam bio kod prijatelja.",
+      "errors": []
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": false,
+      "flagged": false,
+      "corrected": "Jučer sam bio kod prijatelja.",
+      "model_errors": [],
+      "false_alarm": false,
+      "overedit": false
+     }
+    },
+    {
+     "id": "c06",
+     "text": "Ana je kupila kruh i mlijeko.",
+     "latency": 0.9157278537750244,
+     "usage": {
+      "promptTokenCount": 362,
+      "candidatesTokenCount": 34,
+      "totalTokenCount": 521,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 362
+       }
+      ],
+      "thoughtsTokenCount": 125,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": true,
+      "corrected": "Ana je kupila kruh i mlijeko.",
+      "errors": []
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": false,
+      "flagged": false,
+      "corrected": "Ana je kupila kruh i mlijeko.",
+      "model_errors": [],
+      "false_alarm": false,
+      "overedit": false
+     }
+    },
+    {
+     "id": "c07",
+     "text": "Govoriš li engleski?",
+     "latency": 4.231590032577515,
+     "usage": {
+      "promptTokenCount": 359,
+      "candidatesTokenCount": 32,
+      "totalTokenCount": 512,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 359
+       }
+      ],
+      "thoughtsTokenCount": 121,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": true,
+      "corrected": "Govoriš li engleski?",
+      "errors": []
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": false,
+      "flagged": false,
+      "corrected": "Govoriš li engleski?",
+      "model_errors": [],
+      "false_alarm": false,
+      "overedit": false
+     }
+    },
+    {
+     "id": "c08",
+     "text": "Nisam gladan, ali sam žedan.",
+     "latency": 1.3538784980773926,
+     "usage": {
+      "promptTokenCount": 369,
+      "candidatesTokenCount": 35,
+      "totalTokenCount": 518,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 369
+       }
+      ],
+      "thoughtsTokenCount": 114,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": true,
+      "corrected": "Nisam gladan, ali sam žedan.",
+      "errors": []
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": false,
+      "flagged": false,
+      "corrected": "Nisam gladan, ali sam žedan.",
+      "model_errors": [],
+      "false_alarm": false,
+      "overedit": false
+     }
+    },
+    {
+     "id": "c09",
+     "text": "Dajem mami cvijeće.",
+     "latency": 0.9374723434448242,
+     "usage": {
+      "promptTokenCount": 361,
+      "candidatesTokenCount": 32,
+      "totalTokenCount": 512,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 361
+       }
+      ],
+      "thoughtsTokenCount": 119,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": true,
+      "corrected": "Dajem mami cvijeće.",
+      "errors": []
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": false,
+      "flagged": false,
+      "corrected": "Dajem mami cvijeće.",
+      "model_errors": [],
+      "false_alarm": false,
+      "overedit": false
+     }
+    },
+    {
+     "id": "c10",
+     "text": "Vani je toplo i sunčano.",
+     "latency": 1.2083353996276855,
+     "usage": {
+      "promptTokenCount": 362,
+      "candidatesTokenCount": 34,
+      "totalTokenCount": 522,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 362
+       }
+      ],
+      "thoughtsTokenCount": 126,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": true,
+      "corrected": "Vani je toplo i sunčano.",
+      "errors": []
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": false,
+      "flagged": false,
+      "corrected": "Vani je toplo i sunčano.",
+      "model_errors": [],
+      "false_alarm": false,
+      "overedit": false
+     }
+    }
+   ]
+  },
+  "gemini-2.5-flash": {
+   "summary": {
+    "n": 40,
+    "valid_json": 0.0,
+    "detected": 0.0,
+    "exact_fix": 0.0,
+    "edit_recall": 0.0,
+    "category_recall": 0.0,
+    "false_alarms": 0.0,
+    "latency_s": 0.0672185778617859,
+    "output_tokens": 0
+   },
+   "rows": [
+    {
+     "id": "e01",
+     "text": "Volim kava.",
+     "latency": 0.2145400047302246,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e02",
+     "text": "Vidim pas.",
+     "latency": 0.07511067390441895,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e03",
+     "text": "Idem u Zagrebu.",
+     "latency": 0.0754091739654541,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e04",
+     "text": "Živim u Zagreb.",
+     "latency": 0.07095861434936523,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e05",
+     "text": "Idem u kavu.",
+     "latency": 0.07338070869445801,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e06",
+     "text": "Mi govorite hrvatski.",
+     "latency": 0.0814664363861084,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e07",
+     "text": "Ti radim u Splitu.",
+     "latency": 0.07848072052001953,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e08",
+     "text": "Ja ne sam umoran.",
+     "latency": 0.06995773315429688,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e09",
+     "text": "Sam umoran.",
+     "latency": 0.06534266471862793,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e10",
+     "text": "Ja vidio sam Anu.",
+     "latency": 0.06897258758544922,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e11",
+     "text": "Ja mu sam dao knjigu.",
+     "latency": 0.044742584228515625,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e12",
+     "text": "Ana je bio u kinu.",
+     "latency": 0.07809281349182129,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e13",
+     "text": "Oni su išao kući.",
+     "latency": 0.06374311447143555,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e14",
+     "text": "To je lijep kuća.",
+     "latency": 0.05857968330383301,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e15",
+     "text": "Pijem hladna voda.",
+     "latency": 0.05427885055541992,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e16",
+     "text": "Moja auto je crvena.",
+     "latency": 0.0742793083190918,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e17",
+     "text": "Ja sam kod prijatelj.",
+     "latency": 0.06901764869689941,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e18",
+     "text": "Imam puno knjige.",
+     "latency": 0.06853413581848145,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e19",
+     "text": "Imam dva psi.",
+     "latency": 0.0634298324584961,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e20",
+     "text": "Molim dva kave.",
+     "latency": 0.04891014099121094,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e21",
+     "text": "Dajem knjigu Ana.",
+     "latency": 0.08327388763427734,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e22",
+     "text": "Idem u kino s prijatelj.",
+     "latency": 0.058904409408569336,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e23",
+     "text": "Zivim u Splitu i pijem caj.",
+     "latency": 0.06861233711242676,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e24",
+     "text": "Idem kuči.",
+     "latency": 0.06699752807617188,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e25",
+     "text": "Jučer sam pročitao knjigu cijeli dan.",
+     "latency": 0.05800151824951172,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e26",
+     "text": "Moram sad kupovati kruh.",
+     "latency": 0.06482315063476562,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e27",
+     "text": "Ti li govoriš engleski?",
+     "latency": 0.05655169486999512,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e28",
+     "text": "Zovem Marko.",
+     "latency": 0.0531916618347168,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e29",
+     "text": "Ja sam 20 godina.",
+     "latency": 0.060118913650512695,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "e30",
+     "text": "Vani je hladna.",
+     "latency": 0.061623573303222656,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "c01",
+     "text": "Idem doma.",
+     "latency": 0.055773258209228516,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "c02",
+     "text": "Imam novi auto.",
+     "latency": 0.06055259704589844,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "c03",
+     "text": "Idem na posao autobusom.",
+     "latency": 0.05914306640625,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "c04",
+     "text": "Živim u stanu s bratom.",
+     "latency": 0.05699276924133301,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "c05",
+     "text": "Jučer sam bio kod prijatelja.",
+     "latency": 0.05253028869628906,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "c06",
+     "text": "Ana je kupila kruh i mlijeko.",
+     "latency": 0.06468629837036133,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "c07",
+     "text": "Govoriš li engleski?",
+     "latency": 0.04939436912536621,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "c08",
+     "text": "Nisam gladan, ali sam žedan.",
+     "latency": 0.04942202568054199,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "c09",
+     "text": "Dajem mami cvijeće.",
+     "latency": 0.05159425735473633,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    },
+    {
+     "id": "c10",
+     "text": "Vani je toplo i sunčano.",
+     "latency": 0.05932807922363281,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs"
+    }
+   ]
+  },
+  "gemini-3-flash-preview": {
+   "summary": {
+    "n": 17,
+    "valid_json": 1.0,
+    "detected": 1.0,
+    "exact_fix": 1.0,
+    "edit_recall": 0.9411764705882353,
+    "category_recall": 0.9411764705882353,
+    "false_alarms": 0.0,
+    "latency_s": 3.5675630148719337,
+    "output_tokens": 9914
+   },
+   "rows": [
+    {
+     "id": "e01",
+     "text": "Volim kava.",
+     "latency": 2.5284388065338135,
+     "usage": {
+      "promptTokenCount": 353,
+      "candidatesTokenCount": 50,
+      "totalTokenCount": 858,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 353
+       }
+      ],
+      "thoughtsTokenCount": 455,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Volim kavu.",
+      "errors": [
+       {
+        "wrong": "kava",
+        "right": "kavu",
+        "category": "case",
+        "explanation": "volim takes A: kava -> kavu",
+        "ec_chapter": 3
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Volim kavu.",
+      "model_errors": [
+       {
+        "wrong": "kava",
+        "right": "kavu",
+        "category": "case",
+        "explanation": "volim takes A: kava -> kavu",
+        "ec_chapter": 3
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e02",
+     "text": "Vidim pas.",
+     "latency": 3.609787702560425,
+     "usage": {
+      "promptTokenCount": 355,
+      "candidatesTokenCount": 97,
+      "totalTokenCount": 1114,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 355
+       }
+      ],
+      "thoughtsTokenCount": 662,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Vidim psa.",
+      "errors": [
+       {
+        "wrong": "pas",
+        "right": "psa",
+        "category": "case",
+        "explanation": "vidjeti takes A; for animate masculine nouns, A is like G: pas -> psa.",
+        "ec_chapter": 7
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Vidim psa.",
+      "model_errors": [
+       {
+        "wrong": "pas",
+        "right": "psa",
+        "category": "case",
+        "explanation": "vidjeti takes A; for animate masculine nouns, A is like G: pas -> psa.",
+        "ec_chapter": 7
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e03",
+     "text": "Idem u Zagrebu.",
+     "latency": 13.670847177505493,
+     "usage": {
+      "promptTokenCount": 359,
+      "candidatesTokenCount": 90,
+      "totalTokenCount": 1062,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 359
+       }
+      ],
+      "thoughtsTokenCount": 613,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Idem u Zagreb.",
+      "errors": [
+       {
+        "wrong": "Zagrebu",
+        "right": "Zagreb",
+        "category": "case",
+        "explanation": "u for destination takes A: Zagreb stays Zagreb.",
+        "ec_chapter": 4
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Idem u Zagreb.",
+      "model_errors": [
+       {
+        "wrong": "Zagrebu",
+        "right": "Zagreb",
+        "category": "case",
+        "explanation": "u for destination takes A: Zagreb stays Zagreb.",
+        "ec_chapter": 4
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e04",
+     "text": "Živim u Zagreb.",
+     "latency": 2.2778124809265137,
+     "usage": {
+      "promptTokenCount": 357,
+      "candidatesTokenCount": 67,
+      "totalTokenCount": 820,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 357
+       }
+      ],
+      "thoughtsTokenCount": 396,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Živim u Zagrebu.",
+      "errors": [
+       {
+        "wrong": "Zagreb",
+        "right": "Zagrebu",
+        "category": "case",
+        "explanation": "u (location) takes DL: Zagreb -> Zagrebu.",
+        "ec_chapter": 11
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Živim u Zagrebu.",
+      "model_errors": [
+       {
+        "wrong": "Zagreb",
+        "right": "Zagrebu",
+        "category": "case",
+        "explanation": "u (location) takes DL: Zagreb -> Zagrebu.",
+        "ec_chapter": 11
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e05",
+     "text": "Idem u kavu.",
+     "latency": 2.6517043113708496,
+     "usage": {
+      "promptTokenCount": 358,
+      "candidatesTokenCount": 61,
+      "totalTokenCount": 844,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 358
+       }
+      ],
+      "thoughtsTokenCount": 425,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Idem na kavu.",
+      "errors": [
+       {
+        "wrong": "u",
+        "right": "na",
+        "category": "preposition",
+        "explanation": "Use 'na' + A for activities like drinking coffee; 'u' implies going inside the liquid.",
+        "ec_chapter": 4
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Idem na kavu.",
+      "model_errors": [
+       {
+        "wrong": "u",
+        "right": "na",
+        "category": "preposition",
+        "explanation": "Use 'na' + A for activities like drinking coffee; 'u' implies going inside the liquid.",
+        "ec_chapter": 4
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e06",
+     "text": "Mi govorite hrvatski.",
+     "latency": 2.5003581047058105,
+     "usage": {
+      "promptTokenCount": 354,
+      "candidatesTokenCount": 100,
+      "totalTokenCount": 855,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 354
+       }
+      ],
+      "thoughtsTokenCount": 401,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Mi govorimo hrvatski.",
+      "errors": [
+       {
+        "wrong": "govorite",
+        "right": "govorimo",
+        "category": "verb_form",
+        "explanation": "The subject 'mi' (we) requires the verb ending -mo: govorimo.",
+        "ec_chapter": 1
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Mi govorimo hrvatski.",
+      "model_errors": [
+       {
+        "wrong": "govorite",
+        "right": "govorimo",
+        "category": "verb_form",
+        "explanation": "The subject 'mi' (we) requires the verb ending -mo: govorimo.",
+        "ec_chapter": 1
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e07",
+     "text": "Ti radim u Splitu.",
+     "latency": 2.6081178188323975,
+     "usage": {
+      "promptTokenCount": 358,
+      "candidatesTokenCount": 94,
+      "totalTokenCount": 845,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 358
+       }
+      ],
+      "thoughtsTokenCount": 393,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Ti radiš u Splitu.",
+      "errors": [
+       {
+        "wrong": "radim",
+        "right": "radiš",
+        "category": "agreement",
+        "explanation": "Verb must agree with subject: ti takes the -š ending.",
+        "ec_chapter": 3
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Ti radiš u Splitu.",
+      "model_errors": [
+       {
+        "wrong": "radim",
+        "right": "radiš",
+        "category": "agreement",
+        "explanation": "Verb must agree with subject: ti takes the -š ending.",
+        "ec_chapter": 3
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 0.0
+     }
+    },
+    {
+     "id": "e08",
+     "text": "Ja ne sam umoran.",
+     "latency": 1.0232949256896973,
+     "usage": {
+      "promptTokenCount": 356,
+      "candidatesTokenCount": 97,
+      "totalTokenCount": 453,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 356
+       }
+      ],
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Ja nisam umoran.",
+      "errors": [
+       {
+        "wrong": "ne sam",
+        "right": "nisam",
+        "category": "verb_form",
+        "explanation": "The verb 'biti' has special negative forms: ne + sam becomes nisam.",
+        "ec_chapter": 4
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Ja nisam umoran.",
+      "model_errors": [
+       {
+        "wrong": "ne sam",
+        "right": "nisam",
+        "category": "verb_form",
+        "explanation": "The verb 'biti' has special negative forms: ne + sam becomes nisam.",
+        "ec_chapter": 4
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e09",
+     "text": "Sam umoran.",
+     "latency": 4.297808647155762,
+     "usage": {
+      "promptTokenCount": 353,
+      "candidatesTokenCount": 79,
+      "totalTokenCount": 1242,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 353
+       }
+      ],
+      "thoughtsTokenCount": 810,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Umoran sam.",
+      "errors": [
+       {
+        "wrong": "Sam umoran",
+        "right": "Umoran sam",
+        "category": "clitic_order",
+        "explanation": "Short forms of 'biti' (clitics) cannot start a sentence; they must come after another word.",
+        "ec_chapter": 2
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Umoran sam.",
+      "model_errors": [
+       {
+        "wrong": "Sam umoran",
+        "right": "Umoran sam",
+        "category": "clitic_order",
+        "explanation": "Short forms of 'biti' (clitics) cannot start a sentence; they must come after another word.",
+        "ec_chapter": 2
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e10",
+     "text": "Ja vidio sam Anu.",
+     "latency": 1.006831169128418,
+     "usage": {
+      "promptTokenCount": 356,
+      "candidatesTokenCount": 71,
+      "totalTokenCount": 427,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 356
+       }
+      ],
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Vidio sam Anu.",
+      "errors": [
+       {
+        "wrong": "Ja vidio sam",
+        "right": "Vidio sam",
+        "category": "clitic_order",
+        "explanation": "Clitics must be in the second position; 'sam' cannot follow the participle if 'Ja' is used first.",
+        "ec_chapter": 11
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Vidio sam Anu.",
+      "model_errors": [
+       {
+        "wrong": "Ja vidio sam",
+        "right": "Vidio sam",
+        "category": "clitic_order",
+        "explanation": "Clitics must be in the second position; 'sam' cannot follow the participle if 'Ja' is used first.",
+        "ec_chapter": 11
+       }
+      ],
+      "exact": true,
+      "edit_recall": 0.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e11",
+     "text": "Ja mu sam dao knjigu.",
+     "latency": 3.003150224685669,
+     "usage": {
+      "promptTokenCount": 359,
+      "candidatesTokenCount": 104,
+      "totalTokenCount": 897,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 359
+       }
+      ],
+      "thoughtsTokenCount": 434,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Ja sam mu dao knjigu.",
+      "errors": [
+       {
+        "wrong": "mu sam",
+        "right": "sam mu",
+        "category": "clitic_order",
+        "explanation": "Auxiliary clitics (sam) must come before pronominal clitics (mu).",
+        "ec_chapter": 14
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Ja sam mu dao knjigu.",
+      "model_errors": [
+       {
+        "wrong": "mu sam",
+        "right": "sam mu",
+        "category": "clitic_order",
+        "explanation": "Auxiliary clitics (sam) must come before pronominal clitics (mu).",
+        "ec_chapter": 14
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e12",
+     "text": "Ana je bio u kinu.",
+     "latency": 2.402817964553833,
+     "usage": {
+      "promptTokenCount": 359,
+      "candidatesTokenCount": 97,
+      "totalTokenCount": 848,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 359
+       }
+      ],
+      "thoughtsTokenCount": 392,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Ana je bila u kinu.",
+      "errors": [
+       {
+        "wrong": "bio",
+        "right": "bila",
+        "category": "agreement",
+        "explanation": "The past participle must agree in gender with the feminine subject 'Ana'.",
+        "ec_chapter": 11
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Ana je bila u kinu.",
+      "model_errors": [
+       {
+        "wrong": "bio",
+        "right": "bila",
+        "category": "agreement",
+        "explanation": "The past participle must agree in gender with the feminine subject 'Ana'.",
+        "ec_chapter": 11
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e13",
+     "text": "Oni su išao kući.",
+     "latency": 3.5872302055358887,
+     "usage": {
+      "promptTokenCount": 358,
+      "candidatesTokenCount": 62,
+      "totalTokenCount": 1143,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 358
+       }
+      ],
+      "thoughtsTokenCount": 723,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Oni su išli kući.",
+      "errors": [
+       {
+        "wrong": "išao",
+        "right": "išli",
+        "category": "agreement",
+        "explanation": "Plural subject 'oni' requires the plural L-participle 'išli'.",
+        "ec_chapter": 16
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Oni su išli kući.",
+      "model_errors": [
+       {
+        "wrong": "išao",
+        "right": "išli",
+        "category": "agreement",
+        "explanation": "Plural subject 'oni' requires the plural L-participle 'išli'.",
+        "ec_chapter": 16
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e14",
+     "text": "To je lijep kuća.",
+     "latency": 2.369455575942993,
+     "usage": {
+      "promptTokenCount": 360,
+      "candidatesTokenCount": 100,
+      "totalTokenCount": 836,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 360
+       }
+      ],
+      "thoughtsTokenCount": 376,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "To je lijepa kuća.",
+      "errors": [
+       {
+        "wrong": "lijep",
+        "right": "lijepa",
+        "category": "agreement",
+        "explanation": "Adjectives must agree with the noun in gender: kuća is feminine, so lijepa.",
+        "ec_chapter": 4
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "To je lijepa kuća.",
+      "model_errors": [
+       {
+        "wrong": "lijep",
+        "right": "lijepa",
+        "category": "agreement",
+        "explanation": "Adjectives must agree with the noun in gender: kuća is feminine, so lijepa.",
+        "ec_chapter": 4
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e15",
+     "text": "Pijem hladna voda.",
+     "latency": 4.5270631313323975,
+     "usage": {
+      "promptTokenCount": 360,
+      "candidatesTokenCount": 98,
+      "totalTokenCount": 1309,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 360
+       }
+      ],
+      "thoughtsTokenCount": 851,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Pijem hladnu vodu.",
+      "errors": [
+       {
+        "wrong": "hladna voda",
+        "right": "hladnu vodu",
+        "category": "case",
+        "explanation": "piti takes A: hladna voda -> hladnu vodu.",
+        "ec_chapter": 6
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Pijem hladnu vodu.",
+      "model_errors": [
+       {
+        "wrong": "hladna voda",
+        "right": "hladnu vodu",
+        "category": "case",
+        "explanation": "piti takes A: hladna voda -> hladnu vodu.",
+        "ec_chapter": 6
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e16",
+     "text": "Moja auto je crvena.",
+     "latency": 5.497905254364014,
+     "usage": {
+      "promptTokenCount": 358,
+      "candidatesTokenCount": 149,
+      "totalTokenCount": 1454,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 358
+       }
+      ],
+      "thoughtsTokenCount": 947,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Moj auto je crven.",
+      "errors": [
+       {
+        "wrong": "Moja",
+        "right": "Moj",
+        "category": "agreement",
+        "explanation": "auto is masculine; possessive must agree: moj auto.",
+        "ec_chapter": 7
+       },
+       {
+        "wrong": "crvena",
+        "right": "crven",
+        "category": "agreement",
+        "explanation": "auto is masculine; adjective must agree: crven.",
+        "ec_chapter": 5
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Moj auto je crven.",
+      "model_errors": [
+       {
+        "wrong": "Moja",
+        "right": "Moj",
+        "category": "agreement",
+        "explanation": "auto is masculine; possessive must agree: moj auto.",
+        "ec_chapter": 7
+       },
+       {
+        "wrong": "crvena",
+        "right": "crven",
+        "category": "agreement",
+        "explanation": "auto is masculine; adjective must agree: crven.",
+        "ec_chapter": 5
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    },
+    {
+     "id": "e17",
+     "text": "Ja sam kod prijatelj.",
+     "latency": 3.0859477519989014,
+     "usage": {
+      "promptTokenCount": 361,
+      "candidatesTokenCount": 65,
+      "totalTokenCount": 981,
+      "promptTokensDetails": [
+       {
+        "modality": "TEXT",
+        "tokenCount": 361
+       }
+      ],
+      "thoughtsTokenCount": 555,
+      "serviceTier": "standard"
+     },
+     "raw": {
+      "is_correct": false,
+      "corrected": "Ja sam kod prijatelja.",
+      "errors": [
+       {
+        "wrong": "prijatelj",
+        "right": "prijatelja",
+        "category": "case",
+        "explanation": "Preposition 'kod' requires the Genitive case (G): prijatelj -> prijatelja.",
+        "ec_chapter": 11
+       }
+      ]
+     },
+     "score": {
+      "valid": true,
+      "is_error_item": true,
+      "flagged": true,
+      "corrected": "Ja sam kod prijatelja.",
+      "model_errors": [
+       {
+        "wrong": "prijatelj",
+        "right": "prijatelja",
+        "category": "case",
+        "explanation": "Preposition 'kod' requires the Genitive case (G): prijatelj -> prijatelja.",
+        "ec_chapter": 11
+       }
+      ],
+      "exact": true,
+      "edit_recall": 1.0,
+      "category_recall": 1.0
+     }
+    }
+   ],
+   "daily_limit": "20 requests"
+  },
+  "gemini-2.5-flash-lite": {
+   "summary": {
+    "n": 40,
+    "valid_json": 0.0,
+    "detected": 0.0,
+    "exact_fix": 0.0,
+    "edit_recall": 0.0,
+    "category_recall": 0.0,
+    "false_alarms": 0.0,
+    "latency_s": 0.0643951416015625,
+    "output_tokens": 0
+   },
+   "rows": [
+    {
+     "id": "e01",
+     "text": "Volim kava.",
+     "latency": 0.10230517387390137,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e02",
+     "text": "Vidim pas.",
+     "latency": 0.07290148735046387,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e03",
+     "text": "Idem u Zagrebu.",
+     "latency": 0.061640262603759766,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e04",
+     "text": "Živim u Zagreb.",
+     "latency": 0.07365703582763672,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e05",
+     "text": "Idem u kavu.",
+     "latency": 0.0694427490234375,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e06",
+     "text": "Mi govorite hrvatski.",
+     "latency": 0.0794363021850586,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e07",
+     "text": "Ti radim u Splitu.",
+     "latency": 0.06739282608032227,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e08",
+     "text": "Ja ne sam umoran.",
+     "latency": 0.0670011043548584,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e09",
+     "text": "Sam umoran.",
+     "latency": 0.06987953186035156,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e10",
+     "text": "Ja vidio sam Anu.",
+     "latency": 0.07059168815612793,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e11",
+     "text": "Ja mu sam dao knjigu.",
+     "latency": 0.0691535472869873,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e12",
+     "text": "Ana je bio u kinu.",
+     "latency": 0.0679330825805664,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e13",
+     "text": "Oni su išao kući.",
+     "latency": 0.06605410575866699,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e14",
+     "text": "To je lijep kuća.",
+     "latency": 0.07176423072814941,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e15",
+     "text": "Pijem hladna voda.",
+     "latency": 0.06362366676330566,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e16",
+     "text": "Moja auto je crvena.",
+     "latency": 0.06041860580444336,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e17",
+     "text": "Ja sam kod prijatelj.",
+     "latency": 0.06304216384887695,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e18",
+     "text": "Imam puno knjige.",
+     "latency": 0.07918143272399902,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e19",
+     "text": "Imam dva psi.",
+     "latency": 0.04577374458312988,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e20",
+     "text": "Molim dva kave.",
+     "latency": 0.07342171669006348,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e21",
+     "text": "Dajem knjigu Ana.",
+     "latency": 0.06117820739746094,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e22",
+     "text": "Idem u kino s prijatelj.",
+     "latency": 0.07647013664245605,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e23",
+     "text": "Zivim u Splitu i pijem caj.",
+     "latency": 0.07171344757080078,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e24",
+     "text": "Idem kuči.",
+     "latency": 0.04795098304748535,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e25",
+     "text": "Jučer sam pročitao knjigu cijeli dan.",
+     "latency": 0.06409835815429688,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e26",
+     "text": "Moram sad kupovati kruh.",
+     "latency": 0.06624054908752441,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e27",
+     "text": "Ti li govoriš engleski?",
+     "latency": 0.06156158447265625,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e28",
+     "text": "Zovem Marko.",
+     "latency": 0.05000615119934082,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e29",
+     "text": "Ja sam 20 godina.",
+     "latency": 0.03579974174499512,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "e30",
+     "text": "Vani je hladna.",
+     "latency": 0.05370616912841797,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": true
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "c01",
+     "text": "Idem doma.",
+     "latency": 0.06026649475097656,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "c02",
+     "text": "Imam novi auto.",
+     "latency": 0.05687308311462402,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "c03",
+     "text": "Idem na posao autobusom.",
+     "latency": 0.06762838363647461,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "c04",
+     "text": "Živim u stanu s bratom.",
+     "latency": 0.047846317291259766,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "c05",
+     "text": "Jučer sam bio kod prijatelja.",
+     "latency": 0.06511592864990234,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "c06",
+     "text": "Ana je kupila kruh i mlijeko.",
+     "latency": 0.06002473831176758,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "c07",
+     "text": "Govoriš li engleski?",
+     "latency": 0.047296762466430664,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "c08",
+     "text": "Nisam gladan, ali sam žedan.",
+     "latency": 0.05339980125427246,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "c09",
+     "text": "Dajem mami cvijeće.",
+     "latency": 0.06983685493469238,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    },
+    {
+     "id": "c10",
+     "text": "Vani je toplo i sunčano.",
+     "latency": 0.0641775131225586,
+     "usage": {},
+     "raw": null,
+     "score": {
+      "valid": false,
+      "is_error_item": false
+     },
+     "error": "HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com"
+    }
+   ]
+  }
+ }
+}
