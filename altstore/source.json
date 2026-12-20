@@ -1,0 +1,43 @@
+{
+  "name": "Fleka",
+  "identifier": "com.mopamo.fleka.source",
+  "subtitle": "Croatian, the Easy Croatian way",
+  "sourceURL": "https://raw.githubusercontent.com/MoPaMo/fleka/main/altstore/source.json",
+  "iconURL": "https://raw.githubusercontent.com/MoPaMo/fleka/main/App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+  "tintColor": "#1B6FA8",
+  "apps": [
+    {
+      "name": "Fleka",
+      "bundleIdentifier": "com.mopamo.fleka",
+      "developerName": "Moritz",
+      "subtitle": "Learn Croatian grammar by building sentences",
+      "localizedDescription": "A personal Duolingo-style course that follows Easy Croatian chapter by chapter.",
+      "iconURL": "https://raw.githubusercontent.com/MoPaMo/fleka/main/App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "tintColor": "#1B6FA8",
+      "category": "education",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSMicrophoneUsageDescription": "Fleka listens when you practise speaking Croatian.",
+          "NSSpeechRecognitionUsageDescription": "Fleka turns your spoken Croatian into text to check your answer."
+        }
+      },
+      "versions": [
+        {
+          "version": "0.1.2",
+          "buildVersion": "2",
+          "date": "2026-12-20T18:56:42Z",
+          "localizedDescription": "Fix slow type-checking expressions in core logic and views",
+          "downloadURL": "https://github.com/MoPaMo/fleka/releases/download/build-2/Fleka.ipa",
+          "size": 414580,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "version": "0.1.2",
+      "versionDate": "2026-12-20T18:56:42Z",
+      "downloadURL": "https://github.com/MoPaMo/fleka/releases/download/build-2/Fleka.ipa",
+      "size": 414580
+    }
+  ],
+  "news": []
+}
