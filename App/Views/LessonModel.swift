@@ -54,7 +54,15 @@ final class LessonModel: ObservableObject {
         let skipTeaching = arguments.contains("-noTip") || arguments.contains("-noGrammar")
         skipWordCards = arguments.contains("-noTip")
         let allPoints = plan.chapters.flatMap(\.grammarPoints)
-        knownPoints = skipTeaching ? Set(allPoints.map(\.id)) : progress.introducedPoints
+        var known = skipTeaching ? Set(allPoints.map(\.id)) : progress.introducedPoints
+        // CI screenshots: -knowEarlier treats the chapter's earlier points as taught, so the step's own cards show.
+        if arguments.contains("-knowEarlier"), let step = plan.step, let chapter = plan.chapters.first {
+            let steps = LessonPlanner.steps(for: chapter)
+            if step < steps.count, case let .learn(point) = steps[step] {
+                known.formUnion(chapter.grammarPoints.map(\.id).filter { $0 != point.id })
+            }
+        }
+        knownPoints = known
         var pointLookup: [String: GrammarPoint] = [:]
         for point in allPoints { pointLookup[point.id] = point }
         points = pointLookup

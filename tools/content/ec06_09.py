@@ -95,7 +95,7 @@ prozor: window
 meso: meat
 šah: chess
 košarka: basketball
-biti: be (je: is)
+biti: be (sam: I am, si: you are, je: is, smo: we are, ste: you are)
 nije: isn't (ne + je)
 hladno: cold
 toplo: warm
@@ -106,8 +106,8 @@ oblačno: cloudy
 vruće: hot
 dosadno: boring
 mračno: dark
-jako: very
-malo: a bit
+jako: very (also: strong, for neuter words)
+malo: a bit (also: small, for neuter words)
 prilično: quite
 stvarno: really
 užasno: terribly
@@ -149,7 +149,7 @@ brod: ship
 pol: half (tri i pol: half past three)
 oko: around (oko dva: around two)
 točno: exactly
-tek: only, not until
+tek: only, not until (dobar tek: enjoy your meal)
 koliko: how many, how much
 sat: hour (Koliko je sati? What time is it?)
 ponoć: midnight

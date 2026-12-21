@@ -106,7 +106,7 @@ obično: usually
 opet: again
 ponekad: sometimes
 prvi: first
-put: time (prvi put: the first time)
+put: time (prvi put: the first time); trip (sretan put: have a good trip)
 rijetko: rarely
 sigurno: surely
 skoro: almost
