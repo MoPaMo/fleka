@@ -631,6 +631,7 @@
    "en": "Ana is washing herself.",
    "tiles": [
     "pere",
+    "perem",
     "se",
     "Ana"
    ],
@@ -647,9 +648,10 @@
    "id": "ec07.s2.hear",
    "kind": "hear",
    "tiles": [
-    "se",
     "Ana",
-    "pere"
+    "pere",
+    "perem",
+    "se"
    ],
    "answers": [
     "Ana se pere."
@@ -824,6 +826,7 @@
    "kind": "build",
    "en": "Goran is shaving.",
    "tiles": [
+    "brijem",
     "Goran",
     "se",
     "brije"
@@ -841,9 +844,10 @@
    "id": "ec07.s4.hear",
    "kind": "hear",
    "tiles": [
-    "se",
     "Goran",
-    "brije"
+    "brije",
+    "brijem",
+    "se"
    ],
    "answers": [
     "Goran se brije."
@@ -913,8 +917,9 @@
    "en": "Ana is putting on a T-shirt.",
    "tiles": [
     "Ana",
-    "majicu",
-    "oblači"
+    "oblači",
+    "majica",
+    "majicu"
    ],
    "answers": [
     "Ana oblači majicu."
@@ -929,9 +934,10 @@
    "id": "ec07.s5.hear",
    "kind": "hear",
    "tiles": [
+    "oblači",
     "majicu",
     "Ana",
-    "oblači"
+    "majica"
    ],
    "answers": [
     "Ana oblači majicu."
@@ -1000,9 +1006,10 @@
    "kind": "build",
    "en": "Ana is getting dressed.",
    "tiles": [
-    "oblači",
+    "oblačim",
+    "se",
     "Ana",
-    "se"
+    "oblači"
    ],
    "answers": [
     "Ana se oblači."
@@ -1017,9 +1024,10 @@
    "id": "ec07.s6.hear",
    "kind": "hear",
    "tiles": [
-    "oblači",
+    "se",
+    "oblačim",
     "Ana",
-    "se"
+    "oblači"
    ],
    "answers": [
     "Ana se oblači."
@@ -1089,8 +1097,9 @@
    "en": "Ana is dressing Goran.",
    "tiles": [
     "Gorana",
+    "oblači",
     "Ana",
-    "oblači"
+    "Goran"
    ],
    "answers": [
     "Ana oblači Gorana."
@@ -1105,9 +1114,10 @@
    "id": "ec07.s7.hear",
    "kind": "hear",
    "tiles": [
-    "oblači",
+    "Gorana",
     "Ana",
-    "Gorana"
+    "Goran",
+    "oblači"
    ],
    "answers": [
     "Ana oblači Gorana."
@@ -1177,8 +1187,9 @@
    "en": "Ana is waking Goran up.",
    "tiles": [
     "Gorana",
-    "budi",
-    "Ana"
+    "Ana",
+    "Goran",
+    "budi"
    ],
    "answers": [
     "Ana budi Gorana."
@@ -1193,9 +1204,10 @@
    "id": "ec07.s8.hear",
    "kind": "hear",
    "tiles": [
+    "Ana",
     "Gorana",
-    "budi",
-    "Ana"
+    "Goran",
+    "budi"
    ],
    "answers": [
     "Ana budi Gorana."
@@ -1264,9 +1276,10 @@
    "kind": "build",
    "en": "Ana is waking up.",
    "tiles": [
+    "budim",
+    "budi",
     "se",
-    "Ana",
-    "budi"
+    "Ana"
    ],
    "answers": [
     "Ana se budi."
@@ -1281,6 +1294,7 @@
    "id": "ec07.s9.hear",
    "kind": "hear",
    "tiles": [
+    "budim",
     "budi",
     "se",
     "Ana"
@@ -1459,6 +1473,7 @@
    "en": "Ivan is washing the car.",
    "tiles": [
     "auto",
+    "perem",
     "pere",
     "Ivan"
    ],
@@ -1475,9 +1490,10 @@
    "id": "ec07.s11.hear",
    "kind": "hear",
    "tiles": [
+    "Ivan",
+    "perem",
     "auto",
-    "pere",
-    "Ivan"
+    "pere"
    ],
    "answers": [
     "Ivan pere auto."
@@ -1548,9 +1564,10 @@
    "kind": "build",
    "en": "I'm not shaving.",
    "tiles": [
-    "brijem",
+    "brije",
+    "Ne",
     "se",
-    "Ne"
+    "brijem"
    ],
    "answers": [
     "Ne brijem se."
@@ -1566,8 +1583,9 @@
    "id": "ec07.s12.hear",
    "kind": "hear",
    "tiles": [
-    "brijem",
     "se",
+    "brijem",
+    "brije",
     "Ne"
    ],
    "answers": [
@@ -1642,9 +1660,10 @@
    "kind": "build",
    "en": "Goran isn't shaving.",
    "tiles": [
-    "ne",
-    "se",
     "brije",
+    "se",
+    "ne",
+    "brijem",
     "Goran"
    ],
    "answers": [
@@ -1661,6 +1680,7 @@
    "id": "ec07.s13.hear",
    "kind": "hear",
    "tiles": [
+    "brijem",
     "ne",
     "Goran",
     "brije",
@@ -1738,9 +1758,10 @@
    "kind": "build",
    "en": "I'm shaving today.",
    "tiles": [
+    "se",
     "brijem",
     "Danas",
-    "se"
+    "brije"
    ],
    "answers": [
     "Danas se brijem."
@@ -1756,9 +1777,10 @@
    "id": "ec07.s14.hear",
    "kind": "hear",
    "tiles": [
-    "Danas",
     "brijem",
-    "se"
+    "Danas",
+    "se",
+    "brije"
    ],
    "answers": [
     "Danas se brijem."
@@ -1834,6 +1856,7 @@
    "tiles": [
     "pere",
     "se",
+    "perem",
     "često",
     "Ana"
    ],
@@ -1851,9 +1874,10 @@
    "id": "ec07.s15.hear",
    "kind": "hear",
    "tiles": [
-    "Ana",
-    "pere",
     "često",
+    "Ana",
+    "perem",
+    "pere",
     "se"
    ],
    "answers": [
@@ -1932,7 +1956,8 @@
     "ne",
     "nikad",
     "Skoro",
-    "se"
+    "se",
+    "brije"
    ],
    "answers": [
     "Skoro nikad se ne brijem."
@@ -1948,8 +1973,9 @@
    "id": "ec07.s16.hear",
    "kind": "hear",
    "tiles": [
-    "se",
     "brijem",
+    "brije",
+    "se",
     "Skoro",
     "ne",
     "nikad"
@@ -2026,6 +2052,7 @@
    "kind": "build",
    "en": "Ivan isn't waking up.",
    "tiles": [
+    "budim",
     "budi",
     "ne",
     "Ivan",
@@ -2048,7 +2075,8 @@
     "Ivan",
     "budi",
     "ne",
-    "se"
+    "se",
+    "budim"
    ],
    "answers": [
     "Ivan se ne budi."
@@ -2122,6 +2150,7 @@
    "tiles": [
     "se",
     "Goran",
+    "Zove",
     "Zovem"
    ],
    "answers": [
@@ -2139,6 +2168,7 @@
    "tiles": [
     "Zovem",
     "se",
+    "Zove",
     "Goran"
    ],
    "answers": [
@@ -2209,6 +2239,7 @@
    "kind": "build",
    "en": "I'm calling Ivan.",
    "tiles": [
+    "Zove",
     "Ivana",
     "Zovem"
    ],
@@ -2226,6 +2257,7 @@
    "kind": "hear",
    "tiles": [
     "Ivana",
+    "Zove",
     "Zovem"
    ],
    "answers": [
@@ -2298,9 +2330,10 @@
    "kind": "build",
    "en": "Her name is Ivana.",
    "tiles": [
+    "zove",
+    "zovem",
     "se",
     "Ona",
-    "zove",
     "Ivana"
    ],
    "answers": [
@@ -2317,9 +2350,10 @@
    "id": "ec07.s20.hear",
    "kind": "hear",
    "tiles": [
-    "se",
-    "Ona",
     "zove",
+    "zovem",
+    "Ona",
+    "se",
     "Ivana"
    ],
    "answers": [
@@ -2392,8 +2426,9 @@
    "kind": "build",
    "en": "Ana is having fun.",
    "tiles": [
-    "se",
     "zabavlja",
+    "se",
+    "zabavljam",
     "Ana"
    ],
    "answers": [
@@ -2409,8 +2444,9 @@
    "id": "ec07.s21.hear",
    "kind": "hear",
    "tiles": [
-    "Ana",
     "se",
+    "Ana",
+    "zabavljam",
     "zabavlja"
    ],
    "answers": [
@@ -2481,8 +2517,9 @@
    "en": "Ana is entertaining Goran.",
    "tiles": [
     "zabavlja",
-    "Ana",
-    "Gorana"
+    "Gorana",
+    "Goran",
+    "Ana"
    ],
    "answers": [
     "Ana zabavlja Gorana."
@@ -2497,9 +2534,10 @@
    "id": "ec07.s22.hear",
    "kind": "hear",
    "tiles": [
-    "zabavlja",
     "Ana",
-    "Gorana"
+    "Gorana",
+    "Goran",
+    "zabavlja"
    ],
    "answers": [
     "Ana zabavlja Gorana."
@@ -2570,9 +2608,10 @@
    "kind": "build",
    "en": "I'm not having fun.",
    "tiles": [
+    "se",
+    "zabavlja",
     "zabavljam",
-    "Ne",
-    "se"
+    "Ne"
    ],
    "answers": [
     "Ne zabavljam se."
@@ -2590,7 +2629,8 @@
    "tiles": [
     "Ne",
     "zabavljam",
-    "se"
+    "se",
+    "zabavlja"
    ],
    "answers": [
     "Ne zabavljam se."
@@ -2662,9 +2702,10 @@
    "kind": "build",
    "en": "Ana is coming back.",
    "tiles": [
-    "vraća",
+    "se",
+    "vraćam",
     "Ana",
-    "se"
+    "vraća"
    ],
    "answers": [
     "Ana se vraća."
@@ -2681,6 +2722,7 @@
    "tiles": [
     "se",
     "vraća",
+    "vraćam",
     "Ana"
    ],
    "answers": [
@@ -2751,8 +2793,9 @@
    "en": "Ana is returning a book.",
    "tiles": [
     "knjigu",
-    "vraća",
-    "Ana"
+    "Ana",
+    "knjiga",
+    "vraća"
    ],
    "answers": [
     "Ana vraća knjigu."
@@ -2767,9 +2810,10 @@
    "id": "ec07.s25.hear",
    "kind": "hear",
    "tiles": [
+    "knjigu",
+    "knjiga",
     "vraća",
-    "Ana",
-    "knjigu"
+    "Ana"
    ],
    "answers": [
     "Ana vraća knjigu."
@@ -2841,6 +2885,7 @@
    "en": "I'm coming back tomorrow.",
    "tiles": [
     "Sutra",
+    "vraća",
     "se",
     "vraćam"
    ],
@@ -2858,8 +2903,9 @@
    "id": "ec07.s26.hear",
    "kind": "hear",
    "tiles": [
-    "Sutra",
     "se",
+    "Sutra",
+    "vraća",
     "vraćam"
    ],
    "answers": [
@@ -2933,8 +2979,9 @@
    "en": "The soup is cooking.",
    "tiles": [
     "Juha",
+    "kuha",
     "se",
-    "kuha"
+    "kuham"
    ],
    "answers": [
     "Juha se kuha."
@@ -2949,9 +2996,10 @@
    "id": "ec07.s27.hear",
    "kind": "hear",
    "tiles": [
+    "se",
     "kuha",
     "Juha",
-    "se"
+    "kuham"
    ],
    "answers": [
     "Juha se kuha."
@@ -3020,9 +3068,10 @@
    "kind": "build",
    "en": "The window is opening.",
    "tiles": [
-    "otvara",
+    "se",
     "Prozor",
-    "se"
+    "otvara",
+    "otvaram"
    ],
    "answers": [
     "Prozor se otvara."
@@ -3038,8 +3087,9 @@
    "kind": "hear",
    "tiles": [
     "otvara",
-    "se",
-    "Prozor"
+    "Prozor",
+    "otvaram",
+    "se"
    ],
    "answers": [
     "Prozor se otvara."
@@ -3108,9 +3158,10 @@
    "kind": "build",
    "en": "Goran is opening the window.",
    "tiles": [
+    "Goran",
+    "otvaram",
     "prozor",
-    "otvara",
-    "Goran"
+    "otvara"
    ],
    "answers": [
     "Goran otvara prozor."
@@ -3125,8 +3176,9 @@
    "id": "ec07.s29.hear",
    "kind": "hear",
    "tiles": [
-    "otvara",
     "prozor",
+    "otvara",
+    "otvaram",
     "Goran"
    ],
    "answers": [
@@ -3196,8 +3248,9 @@
    "kind": "build",
    "en": "The meat is roasting.",
    "tiles": [
-    "se",
     "peče",
+    "se",
+    "pečem",
     "Meso"
    ],
    "answers": [
@@ -3213,9 +3266,10 @@
    "id": "ec07.s30.hear",
    "kind": "hear",
    "tiles": [
-    "Meso",
+    "peče",
     "se",
-    "peče"
+    "Meso",
+    "pečem"
    ],
    "answers": [
     "Meso se peče."
@@ -3284,9 +3338,10 @@
    "kind": "build",
    "en": "The soup is cooling.",
    "tiles": [
+    "hladim",
     "se",
-    "Juha",
-    "hladi"
+    "hladi",
+    "Juha"
    ],
    "answers": [
     "Juha se hladi."
@@ -3301,6 +3356,7 @@
    "id": "ec07.s31.hear",
    "kind": "hear",
    "tiles": [
+    "hladim",
     "hladi",
     "se",
     "Juha"
@@ -3494,9 +3550,10 @@
    "kind": "build",
    "en": "Ivan plays basketball.",
    "tiles": [
-    "košarku",
+    "igra",
+    "košarka",
     "Ivan",
-    "igra"
+    "košarku"
    ],
    "answers": [
     "Ivan igra košarku."
@@ -3511,9 +3568,10 @@
    "id": "ec07.s33.hear",
    "kind": "hear",
    "tiles": [
+    "Ivan",
+    "košarka",
     "košarku",
-    "igra",
-    "Ivan"
+    "igra"
    ],
    "answers": [
     "Ivan igra košarku."
@@ -3583,8 +3641,9 @@
    "en": "Goran is playing.",
    "tiles": [
     "igra",
-    "se",
-    "Goran"
+    "Goran",
+    "igram",
+    "se"
    ],
    "answers": [
     "Goran se igra."
@@ -3599,9 +3658,10 @@
    "id": "ec07.s34.hear",
    "kind": "hear",
    "tiles": [
+    "Goran",
+    "igram",
     "igra",
-    "se",
-    "Goran"
+    "se"
    ],
    "answers": [
     "Goran se igra."
@@ -3760,6 +3820,7 @@
    "en": "I'm playing.",
    "tiles": [
     "Igram",
+    "Igra",
     "se"
    ],
    "answers": [
@@ -3776,6 +3837,7 @@
    "kind": "hear",
    "tiles": [
     "se",
+    "Igra",
     "Igram"
    ],
    "answers": [

@@ -73,19 +73,22 @@ jobs:
             xcrun simctl io "$UDID" screenshot "ci-out/$name.png" > /dev/null
           }
           xcrun simctl ui "$UDID" appearance light
-          shot 01-home -demoProgress
-          shot 02-teach -screenshotLesson
-          shot 03-meaning -screenshotLesson -noTip -jumpTo meaning
-          shot 04-words -screenshotLesson -noGrammar
-          shot 05-build -screenshotLesson -noTip -jumpTo build
-          shot 06-match -screenshotLesson -noTip -jumpTo match
-          shot 07-feedback -screenshotLesson -noTip -jumpTo translate -showFeedback
-          shot 08-finish -screenshotLesson -demoProgress -finishNow
+          shot 01-home -demoProgress -noScroll
+          shot 02-path -demoProgress
+          shot 03-teach -screenshotLesson
+          shot 04-teach-table -screenshotLesson -teachPage 1
+          shot 05-teach-check -screenshotLesson -teachPage 2
+          shot 06-words -screenshotLesson -noGrammar
+          shot 07-meaning -screenshotLesson -noTip -jumpTo meaning
+          shot 08-build -screenshotLesson -noTip -jumpTo build
+          shot 09-match -screenshotLesson -noTip -jumpTo match
+          shot 10-feedback -screenshotLesson -noTip -jumpTo pickForm -showFeedback
+          shot 11-finish -screenshotLesson -demoProgress -finishNow
           xcrun simctl ui "$UDID" appearance dark
-          shot 09-home-dark -demoProgress
-          shot 10-teach-dark -screenshotLesson
-          shot 11-pick-dark -screenshotLesson -noTip -jumpTo pickForm
-          shot 12-finish-dark -screenshotLesson -demoProgress -finishNow
+          shot 12-home-dark -demoProgress -noScroll
+          shot 13-teach-dark -screenshotLesson -teachPage 1
+          shot 14-pick-dark -screenshotLesson -noTip -jumpTo pickForm
+          shot 15-finish-dark -screenshotLesson -demoProgress -finishNow
 
       - name: Release and AltStore feed
         if: github.ref == 'refs/heads/main'

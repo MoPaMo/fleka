@@ -46,18 +46,26 @@ extension UIColor {
     }
 }
 
-/// Markdown-lite for teaching text: **bold** marks the part that matters and is coloured.
-func rich(_ markdown: String, accent: Color = Theme.sea) -> AttributedString {
+/// Markdown-lite for teaching text: **bold** marks the part that matters and is coloured;
+/// *italic* marks English examples. SF Rounded has no italic face, so those runs switch to
+/// the default design in italic, at the same text style.
+func rich(_ markdown: String, accent: Color = Theme.sea, style: Font.TextStyle = .body,
+          weight: Font.Weight = .medium) -> AttributedString {
     let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
     var string = (try? AttributedString(markdown: markdown, options: options)) ?? AttributedString(markdown)
     var strong: [Range<AttributedString.Index>] = []
+    var italic: [Range<AttributedString.Index>] = []
     for run in string.runs {
-        if let intent = run.inlinePresentationIntent, intent.contains(.stronglyEmphasized) {
-            strong.append(run.range)
-        }
+        guard let intent = run.inlinePresentationIntent else { continue }
+        if intent.contains(.stronglyEmphasized) { strong.append(run.range) }
+        if intent.contains(.emphasized) { italic.append(run.range) }
     }
     for range in strong {
         string[range][AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] = accent
+    }
+    for range in italic {
+        string[range][AttributeScopes.SwiftUIAttributes.FontAttribute.self] =
+            Font.system(style, design: .default, weight: weight).italic()
     }
     return string
 }

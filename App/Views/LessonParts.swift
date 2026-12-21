@@ -35,7 +35,7 @@ struct TeachView: View {
                     }
                     Text(card.title ?? point.title).font(Theme.rounded(.title2))
                     ForEach(card.text, id: \.self) { line in
-                        Text(rich(line)).font(Theme.rounded(.title3, .medium)).fixedSize(horizontal: false, vertical: true)
+                        Text(rich(line, style: .title3)).font(Theme.rounded(.title3, .medium)).fixedSize(horizontal: false, vertical: true)
                     }
                     if let rows = card.table, !rows.isEmpty {
                         TeachTable(rows: rows, header: false)
@@ -59,6 +59,14 @@ struct TeachView: View {
         .id(page)
         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
         .animation(.easeInOut(duration: 0.25), value: page)
+        .onAppear {
+            // CI screenshots: -teachPage N opens card N.
+            let arguments = ProcessInfo.processInfo.arguments
+            if let flag = arguments.firstIndex(of: "-teachPage"), flag + 1 < arguments.count,
+               let number = Int(arguments[flag + 1]) {
+                page = min(max(number, 0), max(cards.count - 1, 0))
+            }
+        }
     }
 
     private func advance() {
@@ -82,7 +90,7 @@ struct TeachTable: View {
             ForEach(rows.indices, id: \.self) { r in
                 GridRow {
                     ForEach(rows[r].indices, id: \.self) { c in
-                        Text(rich(rows[r][c]))
+                        Text(rich(rows[r][c], style: .body))
                             .font(Theme.rounded(.body, header && r == 0 ? .heavy : (c == 0 ? .semibold : .medium)))
                             .foregroundStyle(header && r == 0 ? Color.secondary : Color.primary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -130,7 +138,7 @@ struct QuickCheck: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("QUICK CHECK").font(Theme.rounded(.caption, .heavy)).foregroundStyle(Theme.violet)
-            Text(rich(question.prompt)).font(Theme.rounded(.title3, .semibold))
+            Text(rich(question.prompt, style: .title3, weight: .semibold)).font(Theme.rounded(.title3, .semibold))
             if let en = question.en {
                 Text(en).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(.secondary)
             }
@@ -144,7 +152,7 @@ struct QuickCheck: View {
             }
             if let picked {
                 Label {
-                    Text(rich(question.explain)).font(Theme.rounded(.subheadline, .medium))
+                    Text(rich(question.explain, style: .subheadline)).font(Theme.rounded(.subheadline, .medium))
                 } icon: {
                     Image(systemName: picked == question.answer ? "checkmark.circle.fill" : "info.circle.fill")
                         .foregroundStyle(picked == question.answer ? Theme.green : Theme.flame)

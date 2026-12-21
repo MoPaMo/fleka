@@ -43,38 +43,13 @@ struct HomeView: View {
     }
 
     var body: some View {
-        ScrollViewReader { proxy in
-            ScrollView {
-                VStack(spacing: 18) {
-                    topBar
-                    QuestsCard(quests: progress.quests(now: .now), canOpen: progress.canOpenChest(now: .now),
-                               opened: progress.chestsOpened.contains(CourseProgress.day(.now, .current))) {
-                        if let reward = store.openChest() {
-                            SoundFX.shared.play(.chest)
-                            Haptics.success()
-                            withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { chestReward = reward }
-                        }
-                    }
-                    practiceRow
-                    ForEach(units) { unit in
-                        UnitHeader(number: unit.id, name: unit.name) { showGuidebook = true }
-                            .padding(.top, 8)
-                        ForEach(unit.chapters) { chapter in
-                            chapterSection(chapter)
-                        }
-                    }
-                    if let error = content.loadError {
-                        Text(error).font(.footnote).foregroundStyle(Theme.red)
-                    }
-                }
+        VStack(spacing: 0) {
+            topBar
                 .padding(.horizontal, 20)
-                .padding(.bottom, 40)
-            }
-            .onAppear {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                    if let node = currentNode { proxy.scrollTo(node, anchor: .center) }
-                }
-            }
+                .padding(.bottom, 10)
+                .background(Color(.systemBackground))
+                .overlay(alignment: .bottom) { Rectangle().fill(Theme.line.opacity(0.6)).frame(height: 1) }
+            path
         }
         .overlay {
             if let reward = chestReward {
@@ -97,6 +72,44 @@ struct HomeView: View {
             let arguments = ProcessInfo.processInfo.arguments
             if arguments.contains("-screenshotLesson"), let chapter = chapters.first(where: { $0.number == 3 }) {
                 activePlan = .lesson(chapter, step: 0, progress: progress, vocabulary: content.vocabulary, seed: 1)
+            }
+        }
+    }
+
+    private var path: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(spacing: 18) {
+                    QuestsCard(quests: progress.quests(now: .now), canOpen: progress.canOpenChest(now: .now),
+                               opened: progress.chestsOpened.contains(CourseProgress.day(.now, .current))) {
+                        if let reward = store.openChest() {
+                            SoundFX.shared.play(.chest)
+                            Haptics.success()
+                            withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { chestReward = reward }
+                        }
+                    }
+                    practiceRow
+                    ForEach(units) { unit in
+                        UnitHeader(number: unit.id, name: unit.name) { showGuidebook = true }
+                            .padding(.top, 8)
+                        ForEach(unit.chapters) { chapter in
+                            chapterSection(chapter)
+                        }
+                    }
+                    if let error = content.loadError {
+                        Text(error).font(.footnote).foregroundStyle(Theme.red)
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 40)
+            }
+            .onAppear {
+                // -noScroll keeps the quests in view for CI screenshots.
+                guard !ProcessInfo.processInfo.arguments.contains("-noScroll") else { return }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                    if let node = currentNode { proxy.scrollTo(node, anchor: .center) }
+                }
             }
         }
     }
@@ -127,7 +140,7 @@ struct HomeView: View {
             .accessibilityLabel("Settings")
         }
         .font(Theme.rounded(.headline))
-        .padding(.top, 8)
+        .padding(.top, 6)
     }
 
     private var practiceRow: some View {

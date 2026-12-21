@@ -701,9 +701,10 @@
    "kind": "build",
    "en": "Goran is going to the hospital.",
    "tiles": [
-    "u",
-    "bolnicu",
     "ide",
+    "u",
+    "bolnica",
+    "bolnicu",
     "Goran"
    ],
    "answers": [
@@ -719,9 +720,10 @@
    "id": "ec06.s2.hear",
    "kind": "hear",
    "tiles": [
-    "ide",
-    "bolnicu",
     "u",
+    "bolnicu",
+    "bolnica",
+    "ide",
     "Goran"
    ],
    "answers": [
@@ -1226,7 +1228,8 @@
     "Zagreb",
     "Ana",
     "dolazi",
-    "u"
+    "u",
+    "dolazim"
    ],
    "answers": [
     "Ana dolazi u Zagreb."
@@ -1244,7 +1247,8 @@
     "u",
     "dolazi",
     "Zagreb",
-    "Ana"
+    "Ana",
+    "dolazim"
    ],
    "answers": [
     "Ana dolazi u Zagreb."
@@ -1744,6 +1748,7 @@
    "kind": "build",
    "en": "I'm leaving for the island of Korčula.",
    "tiles": [
+    "Korčula",
     "Korčulu",
     "na",
     "Odlazim"
@@ -1762,8 +1767,9 @@
    "kind": "hear",
    "tiles": [
     "Odlazim",
-    "Korčulu",
-    "na"
+    "Korčula",
+    "na",
+    "Korčulu"
    ],
    "answers": [
     "Odlazim na Korčulu."
@@ -2754,9 +2760,10 @@
    "kind": "build",
    "en": "Ivan is leaving for a beer.",
    "tiles": [
-    "na",
-    "pivo",
     "odlazi",
+    "odlazim",
+    "pivo",
+    "na",
     "Ivan"
    ],
    "answers": [
@@ -2775,7 +2782,8 @@
     "Ivan",
     "na",
     "odlazi",
-    "pivo"
+    "pivo",
+    "odlazim"
    ],
    "answers": [
     "Ivan odlazi na pivo."
@@ -3270,8 +3278,9 @@
    "en": "We're traveling to the island of Lošinj.",
    "tiles": [
     "na",
-    "Putujemo",
-    "Lošinj"
+    "Putujema",
+    "Lošinj",
+    "Putujemo"
    ],
    "answers": [
     "Putujemo na Lošinj."
@@ -3287,6 +3296,7 @@
    "id": "ec06.s27.hear",
    "kind": "hear",
    "tiles": [
+    "Putujema",
     "Lošinj",
     "na",
     "Putujemo"
@@ -3873,6 +3883,7 @@
     "Sutra",
     "na",
     "idem",
+    "ide",
     "sastanak"
    ],
    "answers": [
@@ -3889,9 +3900,10 @@
    "id": "ec06.s33.hear",
    "kind": "hear",
    "tiles": [
-    "idem",
     "sastanak",
+    "ide",
     "Sutra",
+    "idem",
     "na"
    ],
    "answers": [
@@ -4067,8 +4079,9 @@
    "en": "Ana is coming here soon.",
    "tiles": [
     "Ana",
-    "dolazi",
+    "dolazim",
     "uskoro",
+    "dolazi",
     "ovamo"
    ],
    "answers": [
@@ -4085,6 +4098,7 @@
    "kind": "hear",
    "tiles": [
     "Ana",
+    "dolazim",
     "dolazi",
     "ovamo",
     "uskoro"
@@ -4156,8 +4170,9 @@
    "kind": "build",
    "en": "Goran is going out.",
    "tiles": [
-    "Goran",
+    "idem",
     "ide",
+    "Goran",
     "van"
    ],
    "answers": [
@@ -4173,9 +4188,10 @@
    "id": "ec06.s36.hear",
    "kind": "hear",
    "tiles": [
-    "van",
+    "ide",
+    "idem",
     "Goran",
-    "ide"
+    "van"
    ],
    "answers": [
     "Goran ide van."

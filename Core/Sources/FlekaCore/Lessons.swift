@@ -152,6 +152,7 @@ public enum LessonPlanner {
         for exercise in exercises {
             for word in vocabulary.words(of: exercise) where word.en != "a name" {
                 if lemmas.contains(word.lemma) || meanings.contains(word.en) { continue }
+                if Normalizer.folded(word.lemma) == Normalizer.folded(word.en) { continue }
                 lemmas.insert(word.lemma)
                 meanings.insert(word.en)
                 words.append(word)

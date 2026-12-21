@@ -68,12 +68,12 @@
     },
     {
      "text": [
-      "11 to 19 are the units plus **-naest** (most people say just -nest). Four shrinks: četiri → **četr**naest."
+      "11 to 19 are the units plus **-naest** (in speech often just -nest). A few get squeezed: jedan + naest → jedanaest, četiri → **četr**naest, šest → **šes**naest."
      ],
      "table": [
       [
        "11",
-       "jedan**aest**"
+       "jeda**naest**"
       ],
       [
        "12",
@@ -86,6 +86,10 @@
       [
        "15",
        "pet**naest**"
+      ],
+      [
+       "16",
+       "šes**naest**"
       ]
      ],
      "examples": [
@@ -1863,11 +1867,12 @@
    "kind": "build",
    "en": "The train arrives at 3:20.",
    "tiles": [
-    "Vlak",
     "dolazi",
-    "u",
+    "Vlak",
     "i",
+    "u",
     "dvadeset",
+    "dolazim",
     "tri"
    ],
    "answers": [
@@ -1886,6 +1891,7 @@
    "tiles": [
     "Vlak",
     "u",
+    "dolazim",
     "dvadeset",
     "i",
     "dolazi",
@@ -1935,11 +1941,12 @@
    "kind": "build",
    "en": "The ship arrives at half past three.",
    "tiles": [
+    "dolazi",
     "i",
     "Brod",
-    "dolazi",
-    "tri",
     "pol",
+    "tri",
+    "dolazim",
     "u"
    ],
    "answers": [
@@ -1955,10 +1962,11 @@
    "id": "ec09.s21.hear",
    "kind": "hear",
    "tiles": [
-    "i",
     "pol",
+    "dolazim",
     "Brod",
     "dolazi",
+    "i",
     "tri",
     "u"
    ],
@@ -2006,8 +2014,9 @@
    "en": "The train arrives around two.",
    "tiles": [
     "oko",
-    "dva",
     "Vlak",
+    "dva",
+    "dolazim",
     "dolazi"
    ],
    "answers": [
@@ -2024,8 +2033,9 @@
    "kind": "hear",
    "tiles": [
     "Vlak",
-    "dolazi",
     "dva",
+    "dolazi",
+    "dolazim",
     "oko"
    ],
    "answers": [
@@ -2095,9 +2105,10 @@
    "kind": "build",
    "en": "The train arrives at exactly three.",
    "tiles": [
-    "Vlak",
     "dolazi",
+    "Vlak",
     "točno",
+    "dolazim",
     "u",
     "tri"
    ],
@@ -2118,6 +2129,7 @@
     "dolazi",
     "točno",
     "u",
+    "dolazim",
     "tri"
    ],
    "answers": [
@@ -2187,8 +2199,9 @@
    "kind": "build",
    "en": "The train doesn't arrive until eight.",
    "tiles": [
-    "Vlak",
     "u",
+    "Vlak",
+    "dolazim",
     "tek",
     "dolazi",
     "osam"
@@ -2210,7 +2223,8 @@
     "dolazi",
     "u",
     "osam",
-    "tek"
+    "tek",
+    "dolazim"
    ],
    "answers": [
     "Vlak dolazi tek u osam."
@@ -2279,9 +2293,10 @@
    "kind": "build",
    "en": "The train arrives as early as two.",
    "tiles": [
-    "dolazi",
-    "dva",
     "u",
+    "dva",
+    "dolazim",
+    "dolazi",
     "već",
     "Vlak"
    ],
@@ -2299,8 +2314,9 @@
    "kind": "hear",
    "tiles": [
     "Vlak",
-    "dolazi",
     "dva",
+    "dolazi",
+    "dolazim",
     "u",
     "već"
    ],
@@ -2375,7 +2391,8 @@
     "vraća",
     "u",
     "se",
-    "četiri"
+    "četiri",
+    "vraćam"
    ],
    "answers": [
     "Ana se vraća u četiri."
@@ -2390,9 +2407,10 @@
    "id": "ec09.s26.hear",
    "kind": "hear",
    "tiles": [
-    "vraća",
     "četiri",
     "u",
+    "vraća",
+    "vraćam",
     "Ana",
     "se"
    ],
@@ -3208,7 +3226,8 @@
     "u",
     "U",
     "se",
-    "Zagreb"
+    "Zagreb",
+    "srijeda"
    ],
    "answers": [
     "U srijedu se vraćamo u Zagreb."
@@ -3227,6 +3246,7 @@
     "U",
     "se",
     "srijedu",
+    "srijeda",
     "vraćamo",
     "u"
    ],
@@ -3477,8 +3497,9 @@
    "tiles": [
     "idem",
     "U",
-    "koncert",
+    "ide",
     "na",
+    "koncert",
     "petak"
    ],
    "answers": [
@@ -3498,6 +3519,7 @@
     "U",
     "na",
     "idem",
+    "ide",
     "koncert"
    ],
    "answers": [
@@ -3668,7 +3690,8 @@
     "Autobus",
     "odlazi",
     "u",
-    "sedam"
+    "sedam",
+    "odlazim"
    ],
    "answers": [
     "Autobus za Split odlazi u sedam."
@@ -3689,7 +3712,8 @@
     "za",
     "Split",
     "Autobus",
-    "u"
+    "u",
+    "odlazim"
    ],
    "answers": [
     "Autobus za Split odlazi u sedam."
@@ -3740,6 +3764,7 @@
     "u",
     "Zadar",
     "Autobus",
+    "odlazim",
     "odlazi",
     "za",
     "jedan"
@@ -3758,11 +3783,12 @@
    "id": "ec09.s41.hear",
    "kind": "hear",
    "tiles": [
-    "za",
-    "odlazi",
     "u",
-    "Autobus",
     "jedan",
+    "odlazi",
+    "za",
+    "Autobus",
+    "odlazim",
     "Zadar"
    ],
    "answers": [
@@ -3811,9 +3837,10 @@
    "kind": "build",
    "en": "When does the train to Osijek arrive?",
    "tiles": [
-    "vlak",
+    "dolazim",
     "Kada",
     "Osijek",
+    "vlak",
     "za",
     "dolazi"
    ],
@@ -3835,7 +3862,8 @@
     "za",
     "Osijek",
     "vlak",
-    "Kada"
+    "Kada",
+    "dolazim"
    ],
    "answers": [
     "Kada dolazi vlak za Osijek?"

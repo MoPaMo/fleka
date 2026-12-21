@@ -87,6 +87,44 @@ def lemma_of(token):
     return None
 
 
+def lex_entry(token):
+    """(lemma, tag, forms) for a token listed in LEX, else None."""
+    t = token.lower()
+    for lemma, fs in LEX.items():
+        for form, tag in fs:
+            if form.lower() == t:
+                return lemma, tag, fs
+    return None
+
+
+def match_case(form, like):
+    return form[0].upper() + form[1:] if like[0].isupper() and form[0].islower() else form
+
+
+def auto_wrong(s, toks):
+    """A distractor tile that tests the grammar: the other ending, the dictionary form, or the other person."""
+    low = {t.lower() for t in toks}
+    if s["chip"]:
+        stem, ending, options = s["chip"]
+        word = next(t for t in toks if t.startswith(stem + ending))
+        tail = word[len(stem + ending):]
+        alts = [stem + o + tail for o in options if o != ending and (stem + o + tail).lower() not in low]
+        lemma = lemma_of(word)
+        return [lemma] if lemma in alts else alts[:1]
+    for t in reversed(toks):
+        hit = lex_entry(t)
+        if hit and hit[1] in ("A sg", "A/G sg") and hit[0].lower() not in low:
+            return [match_case(hit[0], t)]
+    for t in toks:
+        hit = lex_entry(t)
+        if hit and hit[1] in ("pres-1", "pres-3"):
+            other = "pres-3" if hit[1] == "pres-1" else "pres-1"
+            for form, tag in hit[2]:
+                if tag == other and form.lower() not in low:
+                    return [match_case(form, t)]
+    return []
+
+
 def word_entry(token):
     lemma = lemma_of(token)
     assert lemma in MEANING, f"no English meaning for '{token}'"
@@ -224,6 +262,7 @@ def chapter(num, points, tip, sentences):
         answers = dedupe([s["hr"]] + s["alt"])
         if len(toks) >= 2:
             wrong = s["wrong"] or ([o for o in s["pick"][1] if o != s["pick"][0] and " " not in o][:1] if s["pick"] else [])
+            wrong = wrong or auto_wrong(s, toks)
             exercises.append({**base, "id": f"{sid}.build", "kind": "build", "en": s["en"],
                               "tiles": shuffled(toks + wrong, sid + "b"), "answers": answers, "explain": why})
             if len(toks) <= 7:

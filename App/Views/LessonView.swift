@@ -154,7 +154,7 @@ struct CheckBar: View {
                     }
                 }
                 ForEach(feedback.lines, id: \.self) { line in
-                    Text(rich(line)).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(.secondary)
+                    Text(rich(line, style: .subheadline)).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(.secondary)
                 }
                 Button("Continue") { model.next() }
                     .buttonStyle(ChunkyButtonStyle(fill: feedback.correct ? Theme.green : Theme.red,
@@ -296,7 +296,7 @@ struct TipView: View {
                         .font(Theme.rounded(.caption, .heavy)).foregroundStyle(Theme.sea)
                     Text(tip.title).font(Theme.rounded(.title))
                     ForEach(tip.paragraphs, id: \.self) { paragraph in
-                        Text(rich(paragraph)).font(Theme.rounded(.body, .medium))
+                        Text(rich(paragraph, style: .body)).font(Theme.rounded(.body, .medium))
                     }
                     if let table = tip.table {
                         TeachTable(rows: [table.head] + table.rows, header: true)

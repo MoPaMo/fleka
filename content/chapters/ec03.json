@@ -545,6 +545,7 @@
    "kind": "build",
    "en": "I'm cooking soup.",
    "tiles": [
+    "juha",
     "juhu",
     "Kuham"
    ],
@@ -562,6 +563,7 @@
    "kind": "hear",
    "tiles": [
     "Kuham",
+    "juha",
     "juhu"
    ],
    "answers": [
@@ -757,6 +759,7 @@
    "en": "I'm eating supper.",
    "tiles": [
     "Jedem",
+    "večera",
     "večeru"
    ],
    "answers": [
@@ -772,6 +775,7 @@
    "id": "ec03.s4.hear",
    "kind": "hear",
    "tiles": [
+    "večera",
     "večeru",
     "Jedem"
    ],
@@ -966,6 +970,7 @@
    "kind": "build",
    "en": "Ana is watching TV.",
    "tiles": [
+    "televizija",
     "televiziju",
     "gleda",
     "Ana"
@@ -983,9 +988,10 @@
    "id": "ec03.s6.hear",
    "kind": "hear",
    "tiles": [
-    "gleda",
+    "televizija",
+    "televiziju",
     "Ana",
-    "televiziju"
+    "gleda"
    ],
    "answers": [
     "Ana gleda televiziju."
@@ -1484,6 +1490,7 @@
    "kind": "build",
    "en": "Ivan has a book.",
    "tiles": [
+    "knjiga",
     "knjigu",
     "ima",
     "Ivan"
@@ -1501,8 +1508,9 @@
    "id": "ec03.s11.hear",
    "kind": "hear",
    "tiles": [
-    "ima",
     "knjigu",
+    "ima",
+    "knjiga",
     "Ivan"
    ],
    "answers": [
@@ -1588,6 +1596,7 @@
    "kind": "build",
    "en": "Goran is eating a pizza.",
    "tiles": [
+    "pizza",
     "Goran",
     "jede",
     "pizzu"
@@ -1606,8 +1615,9 @@
    "kind": "hear",
    "tiles": [
     "Goran",
+    "jede",
     "pizzu",
-    "jede"
+    "pizza"
    ],
    "answers": [
     "Goran jede pizzu."
@@ -2932,8 +2942,9 @@
    "kind": "build",
    "en": "My aunt is cooking fish.",
    "tiles": [
-    "Teta",
     "kuha",
+    "Teta",
+    "riba",
     "ribu"
    ],
    "answers": [
@@ -2950,9 +2961,10 @@
    "id": "ec03.s25.hear",
    "kind": "hear",
    "tiles": [
+    "riba",
     "kuha",
-    "Teta",
-    "ribu"
+    "ribu",
+    "Teta"
    ],
    "answers": [
     "Teta kuha ribu."
@@ -3233,8 +3245,9 @@
    "kind": "build",
    "en": "Ivan is waiting for Ana.",
    "tiles": [
-    "Ivan",
+    "Ana",
     "čeka",
+    "Ivan",
     "Anu"
    ],
    "answers": [
@@ -3251,6 +3264,7 @@
    "kind": "hear",
    "tiles": [
     "Ivan",
+    "Ana",
     "čeka",
     "Anu"
    ],
@@ -3309,9 +3323,10 @@
    "kind": "build",
    "en": "Ana is listening to Mom.",
    "tiles": [
-    "sluša",
+    "Mama",
     "Ana",
-    "Mamu"
+    "Mamu",
+    "sluša"
    ],
    "answers": [
     "Mamu sluša Ana."
@@ -3326,9 +3341,10 @@
    "id": "ec03.s29.hear",
    "kind": "hear",
    "tiles": [
-    "sluša",
+    "Ana",
+    "Mama",
     "Mamu",
-    "Ana"
+    "sluša"
    ],
    "answers": [
     "Mamu sluša Ana."
