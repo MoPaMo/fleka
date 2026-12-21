@@ -101,8 +101,10 @@ public enum LessonPlanner {
         case let .learn(point):
             let earlier = Set(chapter.grammarPoints.prefix(index).map(\.id))
             let allowedPoints = earlier.union([point.id])
-            let fresh = playable.filter { ($0.points ?? []).contains(point.id) && Set($0.points ?? []).isSubset(of: allowedPoints) }
-            let old = playable.filter { !($0.points ?? []).isEmpty && Set($0.points ?? []).isSubset(of: earlier) }
+            // No speaking while a point is new: it comes in the practice rounds.
+            let quiet = playable.filter { $0.stage < 3 }
+            let fresh = quiet.filter { ($0.points ?? []).contains(point.id) && Set($0.points ?? []).isSubset(of: allowedPoints) }
+            let old = quiet.filter { !($0.points ?? []).isEmpty && Set($0.points ?? []).isSubset(of: earlier) }
             var picker = Picker(known: known, vocabulary: vocabulary)
             let warmup = picker.pick(from: old.shuffled(using: &generator), shares: [0.5, 0.5, 0], length: old.isEmpty ? 0 : 2)
             let main = picker.pick(from: fresh.shuffled(using: &generator), shares: [0.6, 0.4, 0],
