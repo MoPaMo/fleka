@@ -26,8 +26,9 @@ struct ChoiceExercise: View {
                     WordHelp(exercise: exercise, model: model, hidden: gapWord)
                     VStack(spacing: 12) {
                         ForEach(exercise.options ?? [], id: \.self) { option in
-                            OptionButton(text: isEnding ? "-\(option)" : option, selected: selected == option) {
+                            OptionButton(text: isEnding ? "-\(option)" : option, look: look(option)) {
                                 selected = option
+                                SoundFX.shared.play(.tap)
                                 Haptics.tap()
                             }
                         }
@@ -40,6 +41,14 @@ struct ChoiceExercise: View {
                 model.giveUp(solution: exercise.answer.map { Blank.fill(exercise.prompt ?? "", with: $0).sentence })
             }, check: check)
         }
+    }
+
+    private func look(_ option: String) -> OptionButton.Look {
+        if model.isShowingFeedback {
+            if option == exercise.answer { return .correct }
+            return option == selected ? .wrong : .idle
+        }
+        return option == selected ? .selected : .idle
     }
 
     private var gapWord: String? {
@@ -60,41 +69,126 @@ struct ChoiceExercise: View {
         let expected = Blank.fill(prompt, with: answer)
         if selected == answer {
             model.submit(correct: true)
-            speaker.say(expected.sentence, recording: content.audioURL(for: exercise.sentence))
+            speaker.say(expected.sentence, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
         } else {
             let typed = Blank.fill(prompt, with: selected)
             let result = AnswerChecker.check(typed.sentence, accepted: [expected.sentence], lexicon: model.lexicon)
             var lines = result.diagnoses.map(\.message)
             if let explain = exercise.explain { lines.append(explain) }
-            model.submit(correct: false, solution: expected.sentence, lines: lines)
+            model.submit(correct: false, solution: expected.sentence, typed: typed.sentence, lines: lines)
         }
     }
 }
 
-// MARK: - Sentence builder
+// MARK: - What does it mean?
+
+struct MeaningExercise: View {
+    let exercise: Exercise
+    @ObservedObject var model: LessonModel
+    @EnvironmentObject var speaker: Speaker
+    @EnvironmentObject var content: ContentStore
+    @State var selected: String?
+
+    private var sentence: Sentence? { model.sentence(for: exercise) }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text("What does this mean?").font(Theme.rounded(.title2))
+                    HStack(alignment: .top, spacing: 14) {
+                        Mascot().frame(width: 64, height: 64)
+                        Button(action: play) {
+                            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                Image(systemName: "speaker.wave.2.fill").foregroundStyle(Theme.sea)
+                                Text(exercise.prompt ?? sentence?.hr ?? "")
+                                    .font(Theme.rounded(.title2, .semibold))
+                                    .foregroundStyle(.primary)
+                                    .multilineTextAlignment(.leading)
+                            }
+                            .padding(14)
+                            .background(RoundedRectangle(cornerRadius: 16).stroke(Theme.line, lineWidth: 2))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    WordHelp(exercise: exercise, model: model)
+                    VStack(spacing: 12) {
+                        ForEach(exercise.options ?? [], id: \.self) { option in
+                            OptionButton(text: option, look: look(option)) {
+                                selected = option
+                                SoundFX.shared.play(.tap)
+                                Haptics.tap()
+                            }
+                        }
+                    }
+                    .allowsHitTesting(!model.isShowingFeedback)
+                }
+                .padding(20)
+            }
+            CheckBar(model: model, canCheck: selected != nil, giveUp: {
+                model.giveUp(solution: exercise.answer)
+            }, check: check)
+        }
+        .onAppear(perform: play)
+    }
+
+    private func play() {
+        guard let sentence else { return }
+        speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id))
+    }
+
+    private func look(_ option: String) -> OptionButton.Look {
+        if model.isShowingFeedback {
+            if option == exercise.answer { return .correct }
+            return option == selected ? .wrong : .idle
+        }
+        return option == selected ? .selected : .idle
+    }
+
+    private func check() {
+        guard let selected else { return }
+        if selected == exercise.answer {
+            model.submit(correct: true)
+        } else {
+            model.submit(correct: false, solution: exercise.answer, lines: exercise.explain.map { [$0] } ?? [])
+        }
+    }
+}
+
+// MARK: - Sentence builder, and "tap what you hear"
 
 struct BuildExercise: View {
     let exercise: Exercise
     @ObservedObject var model: LessonModel
+    let listening: Bool
     @EnvironmentObject var speaker: Speaker
     @EnvironmentObject var content: ContentStore
     @State var picked: [Int] = []
 
     private var tiles: [String] { exercise.tiles ?? [] }
+    private var sentence: Sentence? { model.sentence(for: exercise) }
 
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text("Build the sentence").font(Theme.rounded(.title2))
-                    if let en = exercise.en {
-                        Text(en).font(Theme.rounded(.title3, .medium))
+                    Text(listening ? "Tap what you hear" : "Build the sentence").font(Theme.rounded(.title2))
+                    if listening {
+                        ListenButtons { slow in play(slow: slow) }
+                    } else if let en = exercise.en {
+                        HStack(alignment: .top, spacing: 14) {
+                            Mascot().frame(width: 56, height: 56)
+                            Text(en).font(Theme.rounded(.title3, .semibold))
+                                .padding(14)
+                                .background(RoundedRectangle(cornerRadius: 16).stroke(Theme.line, lineWidth: 2))
+                        }
+                        WordHelp(exercise: exercise, model: model)
                     }
-                    WordHelp(exercise: exercise, model: model)
                     FlowLayout(spacing: 8) {
                         ForEach(picked, id: \.self) { index in
                             Button {
                                 picked.removeAll { $0 == index }
+                                SoundFX.shared.play(.tap)
                                 Haptics.tap()
                             } label: {
                                 WordTile(text: tiles[index])
@@ -104,12 +198,13 @@ struct BuildExercise: View {
                     }
                     .frame(maxWidth: .infinity, minHeight: 110, alignment: .topLeading)
                     .padding(.vertical, 8)
-                    .overlay(alignment: .bottom) { Divider() }
+                    .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 2) }
                     FlowLayout(spacing: 8) {
                         ForEach(tiles.indices, id: \.self) { index in
                             let used = picked.contains(index)
                             Button {
                                 picked.append(index)
+                                SoundFX.shared.play(.tap)
                                 Haptics.tap()
                             } label: {
                                 WordTile(text: tiles[index], hidden: used)
@@ -123,18 +218,26 @@ struct BuildExercise: View {
                 .allowsHitTesting(!model.isShowingFeedback)
             }
             CheckBar(model: model, canCheck: !picked.isEmpty, giveUp: {
-                model.giveUp(solution: exercise.acceptedAnswers.first)
+                model.giveUp(solution: listening ? sentence?.hr : exercise.acceptedAnswers.first)
             }, check: check)
+        }
+        .onAppear {
+            if listening { play(slow: false) }
         }
     }
 
+    private func play(slow: Bool) {
+        guard let sentence else { return }
+        speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id), slow: slow)
+    }
+
     private func check() {
-        let sentence = picked.map { tiles[$0] }.joined(separator: " ")
-        let result = AnswerChecker.check(sentence, accepted: exercise.acceptedAnswers, lexicon: model.lexicon)
+        let built = picked.map { tiles[$0] }.joined(separator: " ")
+        let result = AnswerChecker.check(built, accepted: exercise.acceptedAnswers, lexicon: model.lexicon)
         let feedback = model.feedback(for: result, exercise: exercise)
-        model.submit(correct: result.accepted, solution: feedback.solution, lines: feedback.lines)
+        model.submit(correct: result.accepted, solution: feedback.solution, typed: built, lines: feedback.lines)
         if result.accepted {
-            speaker.say(result.closestAnswer, recording: content.audioURL(for: exercise.sentence))
+            speaker.say(result.closestAnswer, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
         }
     }
 }
@@ -160,9 +263,14 @@ struct TypeExercise: View {
                     if isListening {
                         ListenButtons { slow in play(slow: slow) }
                     } else if let en = exercise.en {
-                        Text(en).font(Theme.rounded(.title3, .medium))
+                        HStack(alignment: .top, spacing: 14) {
+                            Mascot().frame(width: 56, height: 56)
+                            Text(en).font(Theme.rounded(.title3, .semibold))
+                                .padding(14)
+                                .background(RoundedRectangle(cornerRadius: 16).stroke(Theme.line, lineWidth: 2))
+                        }
+                        WordHelp(exercise: exercise, model: model)
                     }
-                    WordHelp(exercise: exercise, model: model, showNew: !isListening)
                     TextField("Type in Croatian", text: $text, axis: .vertical)
                         .font(Theme.rounded(.title3, .medium))
                         .textInputAutocapitalization(.sentences)
@@ -170,15 +278,18 @@ struct TypeExercise: View {
                         .focused($focused)
                         .lineLimit(2...5)
                         .padding(16)
-                        .background(RoundedRectangle(cornerRadius: 14).fill(Color(.secondarySystemBackground)))
+                        .background(RoundedRectangle(cornerRadius: 14).fill(Theme.card))
                         .disabled(model.isShowingFeedback)
                     HStack(spacing: 8) {
                         ForEach(["č", "ć", "š", "ž", "đ"], id: \.self) { letter in
-                            Button(letter) { text.append(letter) }
-                                .font(Theme.rounded(.title3, .semibold))
-                                .frame(width: 44, height: 40)
-                                .background(RoundedRectangle(cornerRadius: 10).stroke(Color(.systemGray4), lineWidth: 1.5))
-                                .buttonStyle(.plain)
+                            Button(letter) {
+                                text.append(letter)
+                                SoundFX.shared.play(.tap)
+                            }
+                            .font(Theme.rounded(.title3, .semibold))
+                            .frame(width: 46, height: 42)
+                            .background(RoundedRectangle(cornerRadius: 10).stroke(Theme.line, lineWidth: 2))
+                            .buttonStyle(.plain)
                         }
                     }
                     .disabled(model.isShowingFeedback)
@@ -206,9 +317,9 @@ struct TypeExercise: View {
         let result = AnswerChecker.check(text, accepted: exercise.acceptedAnswers, lexicon: model.lexicon)
         let feedback = model.feedback(for: result, exercise: exercise)
         model.submit(correct: result.accepted, solution: feedback.solution ?? (result.accepted ? nil : result.closestAnswer),
-                     lines: feedback.lines)
+                     typed: text, lines: feedback.lines)
         if result.accepted && !isListening {
-            speaker.say(result.closestAnswer, recording: content.audioURL(for: exercise.sentence))
+            speaker.say(result.closestAnswer, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
         }
     }
 }
@@ -258,7 +369,7 @@ struct SpeakExercise: View {
                                 .foregroundStyle(.white)
                                 .frame(width: 96, height: 96)
                                 .background(Circle().fill(recognizer.isListening ? Theme.red : Theme.sea))
-                                .shadow(color: (recognizer.isListening ? Theme.redDark : Theme.seaDark), radius: 0, x: 0, y: 5)
+                                .shadow(color: recognizer.isListening ? Theme.redDark : Theme.seaDark, radius: 0, x: 0, y: 5)
                         }
                         .buttonStyle(.plain)
                         .disabled(model.isShowingFeedback)
@@ -296,11 +407,106 @@ struct SpeakExercise: View {
         let heard = "We heard: \(recognizer.transcript)"
         switch score.verdict {
         case .pass:
+            model.countSpoken()
             model.submit(correct: true, lines: [heard])
         case .almost:
+            model.countSpoken()
             model.submit(correct: true, solution: score.answer, lines: [heard, "Almost: listen for \(score.missing.joined(separator: ", "))"])
         case .retry:
             model.submit(correct: false, solution: score.answer, lines: [heard, "Missing: \(score.missing.joined(separator: ", "))"])
+        }
+    }
+}
+
+// MARK: - Match the pairs
+
+struct MatchExercise: View {
+    let exercise: Exercise
+    @ObservedObject var model: LessonModel
+    @EnvironmentObject var speaker: Speaker
+    @State private var left: [String] = []
+    @State private var right: [String] = []
+    @State private var pickedLeft: String?
+    @State private var pickedRight: String?
+    @State private var matched: Set<String> = []
+    @State private var wrongFlash: Set<String> = []
+    @State private var mistakes = 0
+
+    private var pairs: [[String]] { (exercise.pairs ?? []).filter { $0.count == 2 } }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text("Match the pairs").font(Theme.rounded(.title2))
+                    HStack(alignment: .top, spacing: 12) {
+                        VStack(spacing: 12) {
+                            ForEach(left, id: \.self) { word in
+                                OptionButton(text: word, look: look(word, picked: pickedLeft)) { tapLeft(word) }
+                                    .disabled(matched.contains(word))
+                            }
+                        }
+                        VStack(spacing: 12) {
+                            ForEach(right, id: \.self) { meaning in
+                                OptionButton(text: meaning, look: look(meaning, picked: pickedRight)) { tapRight(meaning) }
+                                    .disabled(matched.contains(meaning))
+                            }
+                        }
+                    }
+                    .allowsHitTesting(!model.isShowingFeedback)
+                }
+                .padding(20)
+            }
+            if model.isShowingFeedback {
+                CheckBar(model: model, canCheck: false, check: {})
+            }
+        }
+        .onAppear {
+            guard left.isEmpty else { return }
+            left = pairs.map { $0[0] }.shuffled()
+            right = pairs.map { $0[1] }.shuffled()
+        }
+    }
+
+    private func look(_ item: String, picked: String?) -> OptionButton.Look {
+        if matched.contains(item) { return .correct }
+        if wrongFlash.contains(item) { return .wrong }
+        return item == picked ? .selected : .idle
+    }
+
+    private func tapLeft(_ word: String) {
+        pickedLeft = word
+        speaker.say(word)
+        tryMatch()
+    }
+
+    private func tapRight(_ meaning: String) {
+        pickedRight = meaning
+        SoundFX.shared.play(.tap)
+        tryMatch()
+    }
+
+    private func tryMatch() {
+        guard let word = pickedLeft, let meaning = pickedRight else { return }
+        pickedLeft = nil
+        pickedRight = nil
+        if pairs.contains(where: { $0[0] == word && $0[1] == meaning }) {
+            withAnimation(.easeOut(duration: 0.2)) {
+                matched.insert(word)
+                matched.insert(meaning)
+            }
+            SoundFX.shared.play(.match)
+            Haptics.tap()
+            if matched.count == pairs.count * 2 {
+                let title = mistakes == 0 ? "All pairs matched!" : "\(mistakes) mix-up\(mistakes == 1 ? "" : "s"), all matched"
+                model.submit(correct: true, lines: [title])
+            }
+        } else {
+            mistakes += 1
+            wrongFlash = [word, meaning]
+            SoundFX.shared.play(.wrong)
+            Haptics.error()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { wrongFlash = [] }
         }
     }
 }

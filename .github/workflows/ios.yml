@@ -66,18 +66,26 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           APP=build-sim/Build/Products/Debug-iphonesimulator/Fleka.app
           xcrun simctl install "$UDID" "$APP"
-          xcrun simctl launch "$UDID" com.mopamo.fleka -demoProgress
-          sleep 8
-          xcrun simctl io "$UDID" screenshot ci-out/1-home.png
-          xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka -screenshotLesson
-          sleep 8
-          xcrun simctl io "$UDID" screenshot ci-out/2-tip.png
-          xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka -screenshotLesson -noTip
-          sleep 8
-          xcrun simctl io "$UDID" screenshot ci-out/3-exercise.png
-          xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka -screenshotLesson -noGrammar
-          sleep 8
-          xcrun simctl io "$UDID" screenshot ci-out/4-words.png
+          shot() {
+            name=$1; shift
+            xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka "$@" > /dev/null
+            sleep 7
+            xcrun simctl io "$UDID" screenshot "ci-out/$name.png" > /dev/null
+          }
+          xcrun simctl ui "$UDID" appearance light
+          shot 01-home -demoProgress
+          shot 02-teach -screenshotLesson
+          shot 03-meaning -screenshotLesson -noTip -jumpTo meaning
+          shot 04-words -screenshotLesson -noGrammar
+          shot 05-build -screenshotLesson -noTip -jumpTo build
+          shot 06-match -screenshotLesson -noTip -jumpTo match
+          shot 07-feedback -screenshotLesson -noTip -jumpTo translate -showFeedback
+          shot 08-finish -screenshotLesson -demoProgress -finishNow
+          xcrun simctl ui "$UDID" appearance dark
+          shot 09-home-dark -demoProgress
+          shot 10-teach-dark -screenshotLesson
+          shot 11-pick-dark -screenshotLesson -noTip -jumpTo pickForm
+          shot 12-finish-dark -screenshotLesson -demoProgress -finishNow
 
       - name: Release and AltStore feed
         if: github.ref == 'refs/heads/main'

@@ -1,69 +1,170 @@
 import SwiftUI
 import FlekaCore
 
-/// A grammar point's short intro, shown inside the lesson right before its first exercise.
-struct IntroCard: View {
+/// A grammar point's teaching cards: the rule in plain words, the pattern, the trap, a quick check.
+struct TeachView: View {
     let point: GrammarPoint
-    let example: Sentence?
+    let sentence: (String) -> Sentence?
+    /// Opened again from the light bulb: no need to answer the check to move on.
+    var isReview = false
     let done: () -> Void
-    @EnvironmentObject var speaker: Speaker
-    @EnvironmentObject var content: ContentStore
+    @State private var page = 0
+    @State private var picked: String?
+
+    private var cards: [TeachCard] { point.teach ?? [] }
+    private var isLast: Bool { page >= cards.count - 1 }
 
     var body: some View {
+        let card = cards[min(page, max(cards.count - 1, 0))]
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 16) {
                     HStack(spacing: 12) {
-                        Mascot().frame(width: 56, height: 56)
-                        Text("NEW").font(Theme.rounded(.caption, .heavy)).foregroundStyle(.white)
+                        Mascot().frame(width: 52, height: 52)
+                        Text(isReview ? "GRAMMAR" : "NEW GRAMMAR")
+                            .font(Theme.rounded(.caption, .heavy)).foregroundStyle(.white)
                             .padding(.horizontal, 10).padding(.vertical, 5)
                             .background(Capsule().fill(Theme.sea))
-                    }
-                    Text(point.title).font(Theme.rounded(.title2))
-                    ForEach(point.intro ?? [], id: \.self) { line in
-                        Text(line).font(Theme.rounded(.title3, .medium))
-                    }
-                    if let rows = point.table, !rows.isEmpty {
-                        Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 10) {
-                            ForEach(rows.indices, id: \.self) { row in
-                                GridRow {
-                                    ForEach(rows[row].indices, id: \.self) { column in
-                                        Text(rows[row][column])
-                                            .font(Theme.rounded(.title3, column == rows[row].count - 1 ? .bold : .medium))
-                                            .foregroundStyle(column == rows[row].count - 1 ? Theme.sea : Color.primary)
-                                    }
-                                }
+                        Spacer()
+                        HStack(spacing: 6) {
+                            ForEach(cards.indices, id: \.self) { i in
+                                Capsule().fill(i <= page ? Theme.sea : Theme.locked)
+                                    .frame(width: i == page ? 22 : 8, height: 8)
                             }
                         }
-                        .padding(16)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(RoundedRectangle(cornerRadius: 14).fill(Color(.secondarySystemBackground)))
                     }
-                    if let example {
-                        Button {
-                            speaker.say(example.hr, recording: content.audioURL(for: example.id))
-                        } label: {
-                            HStack(spacing: 12) {
-                                Image(systemName: "speaker.wave.2.fill").foregroundStyle(Theme.sea)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(example.hr).font(Theme.rounded(.title3, .semibold)).foregroundStyle(.primary)
-                                    Text(example.en).font(Theme.rounded(.subheadline, .regular)).foregroundStyle(.secondary)
-                                }
-                            }
+                    Text(card.title ?? point.title).font(Theme.rounded(.title2))
+                    ForEach(card.text, id: \.self) { line in
+                        Text(rich(line)).font(Theme.rounded(.title3, .medium)).fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let rows = card.table, !rows.isEmpty {
+                        TeachTable(rows: rows, header: false)
+                    }
+                    ForEach(card.examples ?? [], id: \.self) { id in
+                        if let example = sentence(id) {
+                            ExampleRow(sentence: example)
                         }
-                        .buttonStyle(.plain)
+                    }
+                    if let question = card.question {
+                        QuickCheck(question: question, picked: $picked)
                     }
                 }
                 .padding(20)
             }
-            Button("Got it", action: done)
+            Button(isLast ? (isReview ? "Close" : "Let's practise") : "Next") { advance() }
                 .buttonStyle(ChunkyButtonStyle(fill: Theme.green, edge: Theme.greenDark))
+                .disabled(card.question != nil && picked == nil && !isReview)
                 .padding(20)
+        }
+        .id(page)
+        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
+        .animation(.easeInOut(duration: 0.25), value: page)
+    }
+
+    private func advance() {
+        if isLast {
+            done()
+        } else {
+            picked = nil
+            page += 1
+            SoundFX.shared.play(.tap)
         }
     }
 }
 
-/// New words, each with its meaning and sound, shown before the first exercise that uses them.
+/// A small table; cells may use **bold** to colour the ending that matters.
+struct TeachTable: View {
+    let rows: [[String]]
+    var header = false
+
+    var body: some View {
+        Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 10) {
+            ForEach(rows.indices, id: \.self) { r in
+                GridRow {
+                    ForEach(rows[r].indices, id: \.self) { c in
+                        Text(rich(rows[r][c]))
+                            .font(Theme.rounded(.body, header && r == 0 ? .heavy : (c == 0 ? .semibold : .medium)))
+                            .foregroundStyle(header && r == 0 ? Color.secondary : Color.primary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                if r < rows.count - 1 {
+                    Divider().gridCellUnsizedAxes(.horizontal)
+                }
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 16).fill(Theme.card))
+    }
+}
+
+/// A sentence you can tap to hear.
+struct ExampleRow: View {
+    let sentence: Sentence
+    @EnvironmentObject var speaker: Speaker
+    @EnvironmentObject var content: ContentStore
+
+    var body: some View {
+        Button {
+            speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id))
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "speaker.wave.2.fill").foregroundStyle(Theme.sea)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(sentence.hr).font(Theme.rounded(.title3, .semibold)).foregroundStyle(.primary)
+                    Text(sentence.en).font(Theme.rounded(.subheadline, .regular)).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+            }
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// The question at the end of a teaching card: answer it, see why, move on.
+struct QuickCheck: View {
+    let question: TeachQuestion
+    @Binding var picked: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("QUICK CHECK").font(Theme.rounded(.caption, .heavy)).foregroundStyle(Theme.violet)
+            Text(rich(question.prompt)).font(Theme.rounded(.title3, .semibold))
+            if let en = question.en {
+                Text(en).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(.secondary)
+            }
+            ForEach(question.options, id: \.self) { option in
+                OptionButton(text: option, look: look(option)) {
+                    guard picked == nil else { return }
+                    picked = option
+                    SoundFX.shared.play(option == question.answer ? .correct : .wrong)
+                    if option == question.answer { Haptics.success() } else { Haptics.error() }
+                }
+            }
+            if let picked {
+                Label {
+                    Text(rich(question.explain)).font(Theme.rounded(.subheadline, .medium))
+                } icon: {
+                    Image(systemName: picked == question.answer ? "checkmark.circle.fill" : "info.circle.fill")
+                        .foregroundStyle(picked == question.answer ? Theme.green : Theme.flame)
+                }
+                .transition(.opacity)
+            }
+        }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 16).stroke(Theme.violet.opacity(0.5), lineWidth: 2))
+        .animation(.easeInOut(duration: 0.2), value: picked)
+    }
+
+    private func look(_ option: String) -> OptionButton.Look {
+        guard let picked else { return .idle }
+        if option == question.answer { return .correct }
+        return option == picked ? .wrong : .idle
+    }
+}
+
+/// New words, each with its meaning and sound, before the first exercise that uses them.
 struct NewWordsCard: View {
     let words: [Word]
     let done: () -> Void
@@ -74,17 +175,17 @@ struct NewWordsCard: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     HStack(spacing: 12) {
-                        Mascot().frame(width: 56, height: 56)
+                        Mascot().frame(width: 52, height: 52)
                         Text(words.count == 1 ? "NEW WORD" : "NEW WORDS").font(Theme.rounded(.caption, .heavy)).foregroundStyle(.white)
                             .padding(.horizontal, 10).padding(.vertical, 5)
-                            .background(Capsule().fill(Theme.sea))
+                            .background(Capsule().fill(Theme.violet))
                     }
                     ForEach(words, id: \.lemma) { word in
                         Button {
                             speaker.say(word.lemma)
                         } label: {
                             HStack(spacing: 16) {
-                                Image(systemName: "speaker.wave.2.fill").font(.title2).foregroundStyle(Theme.sea)
+                                Image(systemName: "speaker.wave.2.fill").font(.title2).foregroundStyle(Theme.violet)
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(word.lemma).font(Theme.rounded(.largeTitle)).foregroundStyle(.primary)
                                     Text(word.en).font(Theme.rounded(.title3, .medium)).foregroundStyle(.secondary)
@@ -92,7 +193,7 @@ struct NewWordsCard: View {
                                 Spacer()
                             }
                             .padding(16)
-                            .background(RoundedRectangle(cornerRadius: 16).fill(Color(.secondarySystemBackground)))
+                            .background(RoundedRectangle(cornerRadius: 16).fill(Theme.violet.opacity(0.12)))
                         }
                         .buttonStyle(.plain)
                     }
@@ -109,37 +210,22 @@ struct NewWordsCard: View {
     }
 }
 
-/// New words with their meaning, plus a hint button that shows every word of the sentence.
+/// A hint button that shows what each word of the sentence means.
 struct WordHelp: View {
     let exercise: Exercise
     @ObservedObject var model: LessonModel
-    /// A word that is the answer itself, so it isn't given away (the gap in pick-the-form).
+    /// A word that is the answer itself, so it isn't given away.
     var hidden: String? = nil
-    /// Show the new words? Off for dictation, where spelling is the point.
-    var showNew = true
     @State private var showAll = false
 
     var body: some View {
-        let new = showNew ? model.newWords(for: exercise, excluding: hidden) : []
-        let all = model.words(for: exercise).filter { word in
-            guard let hidden, let lemma = model.vocabulary.entry(hidden)?.lemma else { return true }
-            return word.lemma != lemma
-        }
+        let hiddenLemma = hidden.flatMap { model.vocabulary.entry($0)?.lemma }
+        let all = model.words(for: exercise).filter { $0.lemma != hiddenLemma }
         VStack(alignment: .leading, spacing: 10) {
-            if !new.isEmpty {
-                Text(new.count == 1 ? "New word" : "New words")
-                    .font(Theme.rounded(.caption, .heavy))
-                    .foregroundStyle(Theme.sea)
-                FlowLayout(spacing: 8) {
-                    ForEach(new, id: \.lemma) { word in
-                        WordChip(word: word, highlighted: true)
-                    }
-                }
-            }
             if showAll {
                 FlowLayout(spacing: 8) {
                     ForEach(all, id: \.lemma) { word in
-                        WordChip(word: word, highlighted: false)
+                        WordChip(word: word)
                     }
                 }
             } else if !all.isEmpty && !model.isShowingFeedback {
@@ -156,7 +242,6 @@ struct WordHelp: View {
 
 struct WordChip: View {
     let word: Word
-    let highlighted: Bool
 
     var body: some View {
         HStack(spacing: 6) {
@@ -165,9 +250,6 @@ struct WordChip: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
-        .background(
-            RoundedRectangle(cornerRadius: 10)
-                .fill(highlighted ? Theme.sea.opacity(0.12) : Color(.secondarySystemBackground))
-        )
+        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.card))
     }
 }

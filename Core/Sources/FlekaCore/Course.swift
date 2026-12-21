@@ -6,6 +6,7 @@ public struct Chapter: Codable, Sendable, Identifiable, Equatable {
     public let number: Int
     public let title: String
     public let unit: Int
+    public let unitName: String?
     public let ecUrl: String?
     public let grammarPoints: [GrammarPoint]
     public let tip: TipCard?
