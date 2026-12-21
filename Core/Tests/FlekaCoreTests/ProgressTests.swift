@@ -69,6 +69,7 @@ final class ProgressTests: XCTestCase {
         progress.finish(summary, now: day1, calendar: calendar)
         progress.finish(summary, now: day1, calendar: calendar)
         progress.finish(summary, now: day1, calendar: calendar)
+        progress.finishActivity(.speed, score: 6, xp: 2, now: day1, calendar: calendar)
         XCTAssertTrue(progress.quests(now: day1, calendar: calendar).allSatisfy(\.done))
         let reward = progress.openChest(now: day1, calendar: calendar)
         XCTAssertNotNil(reward)

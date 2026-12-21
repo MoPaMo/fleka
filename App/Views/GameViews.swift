@@ -86,7 +86,8 @@ struct SpeedRoundView: View {
     private func finish() {
         playing = false
         if score > 0 {
-            outcome = store.finishActivity(.speed, score: score, xp: min(15, (score + 1) / 2))
+            // Games top up the day; lessons stay the main source of XP.
+            outcome = store.finishActivity(.speed, score: score, xp: min(10, max(1, score / 3)))
             SoundFX.shared.play(.finish)
         }
         finished = true
@@ -352,7 +353,7 @@ struct GenderSortView: View {
 
     private func finish() {
         if correct > 0 {
-            outcome = store.finishActivity(.sort, score: correct, xp: max(1, (correct + 1) / 2))
+            outcome = store.finishActivity(.sort, score: correct, xp: max(1, correct / 3))
             SoundFX.shared.play(.finish)
         }
         finished = true

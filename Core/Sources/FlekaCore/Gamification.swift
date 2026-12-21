@@ -80,6 +80,14 @@ public struct AchievementUnlock: Sendable, Identifiable, Equatable {
     public let icon: String
     public let tier: Int
     public let detail: String
+
+    public init(achievementID: String, title: String, icon: String, tier: Int, detail: String) {
+        self.achievementID = achievementID
+        self.title = title
+        self.icon = icon
+        self.tier = tier
+        self.detail = detail
+    }
 }
 
 public enum Achievements {
