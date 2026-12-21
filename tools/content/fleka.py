@@ -166,6 +166,27 @@ def word_entry(token):
     return {"form": token.lower(), "lemma": lemma, "en": MEANING[lemma]}
 
 
+# Words that must stay second in the sentence (as in the app's answer checker).
+CLITICS = {"se", "me", "te", "ga", "ju", "je", "nas", "vas", "sam", "si", "smo", "ste", "su", "li", "mi", "ti",
+           "mu", "joj", "nam", "vam", "im", "bi"}
+PRONOUN = {"pres-1": "Ja", "pres-2": "Ti", "pres-1pl": "Mi", "pres-2pl": "Vi"}
+
+
+def with_pronoun(hr, toks):
+    """The sentence with its subject pronoun added (Brijem se. -> Ja se brijem.), or None."""
+    first = lex_entry(toks[0])
+    if not first or first[1] not in PRONOUN or toks[0].lower() in ("ja", "ti", "mi", "vi"):
+        return None
+    pronoun = PRONOUN[first[1]]
+    verb_word = toks[0][0].lower() + toks[0][1:]
+    rest = hr[len(toks[0]):]
+    if len(toks) > 1 and toks[1].lower() in CLITICS:
+        clitic = toks[1]
+        after = rest.lstrip()[len(clitic):]
+        return f"{pronoun} {clitic} {verb_word}{after}"
+    return f"{pronoun} {verb_word}{rest}"
+
+
 def is_pres1(token):
     t = token.lower()
     return any(form == t and tag.endswith("pres-1") for fs in LEX.values() for form, tag in fs)
@@ -369,8 +390,9 @@ def chapter(num, points, tip, sentences):
                 exercises.append({**base, "id": f"{sid}.hear", "kind": "hear",
                                   "tiles": shuffled(toks + wrong, sid + "h"), "answers": [s["hr"]], "explain": why})
         translations = list(answers)
-        if is_pres1(toks[0]) and not s["hr"].startswith("Ja "):
-            translations.append("Ja " + s["hr"][0].lower() + s["hr"][1:])
+        variant = with_pronoun(s["hr"], toks)
+        if variant:
+            translations.append(variant)
         exercises.append({**base, "id": f"{sid}.translate", "kind": "translate", "en": s["en"],
                           "answers": dedupe(translations), "explain": why})
         listen = s["listen"] if s["listen"] is not None else len(toks) <= 5
