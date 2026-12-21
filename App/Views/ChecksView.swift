@@ -13,7 +13,7 @@ struct ChecksView: View {
                         Text("Voice: \(voice.name), \(Speaker.qualityName(voice.quality)) quality")
                         if voice.quality == .default {
                             Text("For a clearer voice, download a higher-quality Croatian voice under Settings → Accessibility → Spoken Content → Voices → Croatian, then reopen Fleka.")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Theme.inkSoft)
                         }
                     } else {
                         Text("No Croatian voice on this iPhone yet. Download one under Settings → Accessibility → Spoken Content → Voices → Croatian.")

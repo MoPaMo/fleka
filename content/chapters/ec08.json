@@ -715,6 +715,25 @@
     "ec08.je"
    ],
    "sentence": "ec08.s3",
+   "id": "ec08.s3.spot",
+   "kind": "spot",
+   "prompt": "Hladno je.",
+   "en": "It's warm.",
+   "tiles": [
+    "Hladno",
+    "je"
+   ],
+   "answer": "Hladno",
+   "answers": [
+    "Toplo je."
+   ],
+   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s3",
    "id": "ec08.s3.build",
    "kind": "build",
    "en": "It's warm.",
@@ -1514,6 +1533,28 @@
     "ec08.je"
    ],
    "sentence": "ec08.s12",
+   "id": "ec08.s12.spot",
+   "kind": "spot",
+   "prompt": "Danas je malo hladno.",
+   "en": "It's very cold today.",
+   "tiles": [
+    "Danas",
+    "je",
+    "malo",
+    "hladno"
+   ],
+   "answer": "malo",
+   "answers": [
+    "Danas je jako hladno."
+   ],
+   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s12",
    "id": "ec08.s12.build",
    "kind": "build",
    "en": "It's very cold today.",
@@ -1717,6 +1758,26 @@
     "Prevruće"
    ],
    "answer": "Prevruće",
+   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s14",
+   "id": "ec08.s14.spot",
+   "kind": "spot",
+   "prompt": "Vruće je.",
+   "en": "It's too hot.",
+   "tiles": [
+    "Vruće",
+    "je"
+   ],
+   "answer": "Vruće",
+   "answers": [
+    "Prevruće je."
+   ],
    "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
   },
   {
@@ -3487,6 +3548,26 @@
     "ec08.where"
    ],
    "sentence": "ec08.s33",
+   "id": "ec08.s33.spot",
+   "kind": "spot",
+   "prompt": "Kako je vrijeme?",
+   "en": "What's the weather like?",
+   "tiles": [
+    "Kako",
+    "je",
+    "vrijeme"
+   ],
+   "answer": "Kako",
+   "answers": [
+    "Kakvo je vrijeme?"
+   ],
+   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s33",
    "id": "ec08.s33.build",
    "kind": "build",
    "en": "What's the weather like?",
@@ -3893,12 +3974,14 @@
   {
    "form": "kiša",
    "lemma": "kiša",
-   "en": "rain"
+   "en": "rain",
+   "g": "f"
   },
   {
    "form": "snijeg",
    "lemma": "snijeg",
-   "en": "snow"
+   "en": "snow",
+   "g": "m"
   },
   {
    "form": "puše",
@@ -3908,7 +3991,8 @@
   {
    "form": "vjetar",
    "lemma": "vjetar",
-   "en": "wind"
+   "en": "wind",
+   "g": "m"
   },
   {
    "form": "ovdje",
@@ -3933,7 +4017,8 @@
   {
    "form": "vrijeme",
    "lemma": "vrijeme",
-   "en": "weather; time"
+   "en": "weather; time",
+   "g": "n"
   },
   {
    "form": "kako",
@@ -3944,6 +4029,37 @@
    "form": "unutra",
    "lemma": "unutra",
    "en": "inside"
+  }
+ ],
+ "writing": [
+  {
+   "id": "ec08.w1",
+   "task": "Describe today's weather in two or three short sentences.",
+   "hint": [
+    "je",
+    "nije",
+    "pada kiša"
+   ],
+   "example": "Danas je hladno. Pada kiša. Nije sunčano.",
+   "points": [
+    "ec08.je",
+    "ec08.nije",
+    "ec08.rain"
+   ]
+  },
+  {
+   "id": "ec08.w2",
+   "task": "Say it's very warm outside and cold inside.",
+   "hint": [
+    "jako",
+    "vani",
+    "unutra"
+   ],
+   "example": "Vani je jako toplo. Unutra je hladno.",
+   "points": [
+    "ec08.very",
+    "ec08.where"
+   ]
   }
  ]
 }

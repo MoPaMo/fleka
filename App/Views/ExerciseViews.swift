@@ -16,9 +16,9 @@ struct ChoiceExercise: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text(isEnding ? "Complete the word" : "Pick the right form").font(Theme.rounded(.title2))
+                    Text(isEnding ? "Complete the word" : "Pick the right form").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
                     if let en = exercise.en {
-                        Text(en).font(Theme.rounded(.body, .medium)).foregroundStyle(.secondary)
+                        Text(en).font(Theme.rounded(.body, .medium)).foregroundStyle(Theme.inkSoft)
                     }
                     promptText
                         .font(Theme.rounded(.title, .semibold))
@@ -95,7 +95,7 @@ struct MeaningExercise: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text("What does this mean?").font(Theme.rounded(.title2))
+                    Text("What does this mean?").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
                     HStack(alignment: .top, spacing: 14) {
                         Mascot().frame(width: 64, height: 64)
                         Button(action: play) {
@@ -103,11 +103,12 @@ struct MeaningExercise: View {
                                 Image(systemName: "speaker.wave.2.fill").foregroundStyle(Theme.sea)
                                 Text(exercise.prompt ?? sentence?.hr ?? "")
                                     .font(Theme.rounded(.title2, .semibold))
-                                    .foregroundStyle(.primary)
+                                    .foregroundStyle(Theme.ink)
                                     .multilineTextAlignment(.leading)
                             }
                             .padding(14)
-                            .background(RoundedRectangle(cornerRadius: 16).stroke(Theme.line, lineWidth: 2))
+                            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
+                                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 2))
                         }
                         .buttonStyle(.plain)
                     }
@@ -172,15 +173,17 @@ struct BuildExercise: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text(listening ? "Tap what you hear" : "Build the sentence").font(Theme.rounded(.title2))
+                    Text(listening ? "Tap what you hear" : "Build the sentence").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
                     if listening {
                         ListenButtons { slow in play(slow: slow) }
+                        CantListenButton(model: model)
                     } else if let en = exercise.en {
                         HStack(alignment: .top, spacing: 14) {
                             Mascot().frame(width: 56, height: 56)
                             Text(en).font(Theme.rounded(.title3, .semibold))
                                 .padding(14)
-                                .background(RoundedRectangle(cornerRadius: 16).stroke(Theme.line, lineWidth: 2))
+                                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
+                                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 2))
                         }
                         WordHelp(exercise: exercise, model: model)
                     }
@@ -259,15 +262,17 @@ struct TypeExercise: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text(isListening ? "Type what you hear" : "Write this in Croatian").font(Theme.rounded(.title2))
+                    Text(isListening ? "Type what you hear" : "Write this in Croatian").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
                     if isListening {
                         ListenButtons { slow in play(slow: slow) }
+                        CantListenButton(model: model)
                     } else if let en = exercise.en {
                         HStack(alignment: .top, spacing: 14) {
                             Mascot().frame(width: 56, height: 56)
                             Text(en).font(Theme.rounded(.title3, .semibold))
                                 .padding(14)
-                                .background(RoundedRectangle(cornerRadius: 16).stroke(Theme.line, lineWidth: 2))
+                                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
+                                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 2))
                         }
                         WordHelp(exercise: exercise, model: model)
                     }
@@ -278,7 +283,8 @@ struct TypeExercise: View {
                         .focused($focused)
                         .lineLimit(2...5)
                         .padding(16)
-                        .background(RoundedRectangle(cornerRadius: 14).fill(Theme.card))
+                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.paper))
+                        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(focused ? Theme.sea : Theme.line, lineWidth: 2))
                         .disabled(model.isShowingFeedback)
                     HStack(spacing: 8) {
                         ForEach(["č", "ć", "š", "ž", "đ"], id: \.self) { letter in
@@ -287,8 +293,10 @@ struct TypeExercise: View {
                                 SoundFX.shared.play(.tap)
                             }
                             .font(Theme.rounded(.title3, .semibold))
+                            .foregroundStyle(Theme.ink)
                             .frame(width: 46, height: 42)
-                            .background(RoundedRectangle(cornerRadius: 10).stroke(Theme.line, lineWidth: 2))
+                            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Theme.paper))
+                            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.line, lineWidth: 1.5))
                             .buttonStyle(.plain)
                         }
                     }
@@ -344,18 +352,18 @@ struct SpeakExercise: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text("Say this sentence").font(Theme.rounded(.title2))
+                    Text("Say this sentence").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
                     if let sentence {
                         Button {
                             speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id))
                         } label: {
                             HStack(spacing: 10) {
                                 Image(systemName: "speaker.wave.2.fill").foregroundStyle(Theme.sea)
-                                Text(sentence.hr).font(Theme.rounded(.title, .semibold)).foregroundStyle(.primary)
+                                Text(sentence.hr).font(Theme.rounded(.title, .semibold)).foregroundStyle(Theme.ink)
                             }
                         }
                         .buttonStyle(.plain)
-                        Text(sentence.en).font(Theme.rounded(.body, .medium)).foregroundStyle(.secondary)
+                        Text(sentence.en).font(Theme.rounded(.body, .medium)).foregroundStyle(Theme.inkSoft)
                     }
                     HStack {
                         Spacer()
@@ -378,7 +386,7 @@ struct SpeakExercise: View {
                     .padding(.vertical, 12)
                     Text(statusText)
                         .font(Theme.rounded(.title3, .medium))
-                        .foregroundStyle(recognizer.transcript.isEmpty ? Color.secondary : Color.primary)
+                        .foregroundStyle(recognizer.transcript.isEmpty ? Theme.inkSoft : Theme.ink)
                     switch recognizer.state {
                     case .denied:
                         Text("Allow microphone and speech recognition for Fleka in Settings.").foregroundStyle(Theme.red)
@@ -388,11 +396,16 @@ struct SpeakExercise: View {
                         EmptyView()
                     }
                     if !model.isShowingFeedback {
-                        Button("Can't speak right now") {
+                        Button {
                             recognizer.stop()
-                            model.skip()
+                            Settings.pauseSpeaking()
+                            model.skipAll([.speak])
+                        } label: {
+                            Label("Can't speak now", systemImage: "mic.slash.fill")
                         }
-                        .font(Theme.rounded(.subheadline))
+                        .font(Theme.rounded(.subheadline, .bold))
+                        .foregroundStyle(Theme.inkSoft)
+                        .accessibilityHint("Skips speaking exercises for an hour")
                     }
                 }
                 .padding(20)
@@ -438,7 +451,7 @@ struct MatchExercise: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text("Match the pairs").font(Theme.rounded(.title2))
+                    Text("Match the pairs").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
                     HStack(alignment: .top, spacing: 12) {
                         VStack(spacing: 12) {
                             ForEach(left, id: \.self) { word in
@@ -519,6 +532,115 @@ struct MatchExercise: View {
             SoundFX.shared.play(.wrong)
             Haptics.error()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { wrongFlash = [] }
+        }
+    }
+}
+
+// MARK: - Find the mistake
+
+/// One word in the sentence is wrong: tap it, then check.
+struct SpotExercise: View {
+    let exercise: Exercise
+    @ObservedObject var model: LessonModel
+    @EnvironmentObject var speaker: Speaker
+    @EnvironmentObject var content: ContentStore
+    @State private var selected: Int?
+
+    private var tokens: [String] { exercise.tiles ?? [] }
+    private var correctSentence: String { exercise.acceptedAnswers.first ?? "" }
+
+    /// Where the wrong word is, and what it should be.
+    private var wrongIndex: Int? {
+        guard let answer = exercise.answer else { return nil }
+        return tokens.firstIndex { Normalizer.folded($0) == Normalizer.folded(answer) }
+    }
+
+    private var rightWord: String? {
+        guard let index = wrongIndex else { return nil }
+        let right = Normalizer.displayTokens(correctSentence)
+        return right.count == tokens.count ? right[index] : nil
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text("Find the mistake").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
+                    if let en = exercise.en {
+                        HStack(alignment: .top, spacing: 14) {
+                            Mascot(mood: .oops).frame(width: 56, height: 56)
+                            Text(en).font(Theme.rounded(.title3, .semibold)).foregroundStyle(Theme.ink)
+                                .padding(14)
+                                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
+                                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 2))
+                        }
+                    }
+                    Text("One word is wrong. Tap it.")
+                        .font(Theme.rounded(.subheadline, .semibold)).foregroundStyle(Theme.inkSoft)
+                    FlowLayout(spacing: 10) {
+                        ForEach(tokens.indices, id: \.self) { index in
+                            Button {
+                                selected = index
+                                SoundFX.shared.play(.tap)
+                                Haptics.tap()
+                            } label: {
+                                WordTile(text: tokens[index], tint: tint(index))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(selected == index ? .isSelected : [])
+                        }
+                    }
+                    .padding(.vertical, 6)
+                    WordHelp(exercise: exercise, model: model, hidden: exercise.answer)
+                }
+                .padding(20)
+                .allowsHitTesting(!model.isShowingFeedback)
+            }
+            CheckBar(model: model, canCheck: selected != nil, giveUp: {
+                model.giveUp(solution: correctSentence)
+            }, check: check)
+        }
+    }
+
+    private func tint(_ index: Int) -> Color? {
+        if model.isShowingFeedback {
+            if index == wrongIndex { return Theme.coral }
+            return index == selected ? Theme.inkSoft : nil
+        }
+        return index == selected ? Theme.sea : nil
+    }
+
+    private func check() {
+        guard let selected else { return }
+        var lines: [String] = []
+        if let index = wrongIndex, let right = rightWord {
+            lines.append("**\(tokens[index])** should be **\(right)**.")
+        }
+        if let explain = exercise.explain { lines.append(explain) }
+        if selected == wrongIndex {
+            model.submit(correct: true, solution: correctSentence, lines: lines)
+            speaker.say(correctSentence, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+        } else {
+            model.submit(correct: false, solution: correctSentence, lines: ["The wrong word was **\(exercise.answer ?? "")**."] + lines)
+        }
+    }
+}
+
+/// "Can't listen now": skips listening exercises for an hour.
+struct CantListenButton: View {
+    @ObservedObject var model: LessonModel
+
+    var body: some View {
+        if !model.isShowingFeedback {
+            Button {
+                Settings.pauseListening()
+                model.skipAll([.hear, .listen])
+            } label: {
+                Label("Can't listen now", systemImage: "speaker.slash.fill")
+            }
+            .font(Theme.rounded(.subheadline, .bold))
+            .foregroundStyle(Theme.inkSoft)
+            .accessibilityHint("Skips listening exercises for an hour")
         }
     }
 }

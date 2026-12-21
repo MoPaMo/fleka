@@ -5,6 +5,7 @@ struct LessonView: View {
     @Environment(\.dismiss) private var dismiss
     @StateObject private var model: LessonModel
     @State private var showTip = false
+    @State private var confirmQuit = false
 
     init(plan: LessonPlan, vocabulary: Vocabulary, progress: CourseProgress) {
         _model = StateObject(wrappedValue: LessonModel(plan: plan, vocabulary: vocabulary, progress: progress))
@@ -31,10 +32,25 @@ struct LessonView: View {
         .animation(.easeInOut(duration: 0.25), value: model.introducedNow)
         .animation(.easeInOut(duration: 0.25), value: model.seenNow)
         .animation(.spring(response: 0.4, dampingFraction: 0.6), value: model.comboBanner)
+        .background(Theme.sand.ignoresSafeArea())
         .sheet(isPresented: $showTip) {
             if let point = model.currentPoint {
                 TeachView(point: point, sentence: { model.sentence(id: $0) }, isReview: true) { showTip = false }
             }
+        }
+        .confirmationDialog("End this lesson?", isPresented: $confirmQuit, titleVisibility: .visible) {
+            Button("End lesson", role: .destructive) { dismiss() }
+            Button("Keep learning", role: .cancel) {}
+        } message: {
+            Text("You'll lose the progress you've made in it.")
+        }
+    }
+
+    private func close() {
+        if model.index > 0 || model.isShowingFeedback || !model.introducedNow.isEmpty {
+            confirmQuit = true
+        } else {
+            dismiss()
         }
     }
 
@@ -59,8 +75,9 @@ struct LessonView: View {
 
     private var topBar: some View {
         HStack(spacing: 14) {
-            Button { dismiss() } label: {
-                Image(systemName: "xmark").font(.title3.weight(.bold)).foregroundStyle(Theme.muted)
+            Button { close() } label: {
+                Image(systemName: "xmark").font(.title3.weight(.bold)).foregroundStyle(Theme.inkSoft)
+                    .frame(width: 32, height: 32)
             }
             .accessibilityLabel("Close lesson")
             LessonProgressBar(value: model.progress)
@@ -123,6 +140,8 @@ struct ExerciseHost: View {
             SpeakExercise(exercise: exercise, model: model)
         case .match?:
             MatchExercise(exercise: exercise, model: model)
+        case .spot?:
+            SpotExercise(exercise: exercise, model: model)
         default:
             UnsupportedExercise(model: model)
         }
@@ -142,19 +161,19 @@ struct CheckBar: View {
                 HStack(alignment: .top, spacing: 12) {
                     Mascot(mood: feedback.correct ? .happy : .oops).frame(width: 54, height: 54)
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(feedback.title).font(Theme.rounded(.title2))
+                        Text(feedback.title).font(Theme.display(26, relativeTo: .title2))
                             .foregroundStyle(feedback.correct ? Theme.greenDark : Theme.redDark)
                         if let solution = feedback.solution {
                             if !feedback.correct {
                                 Text("Correct answer:").font(Theme.rounded(.subheadline, .heavy))
                                     .foregroundStyle(Theme.redDark)
                             }
-                            Text(solution).font(Theme.rounded(.title3, .semibold))
+                            Text(solution).font(Theme.rounded(.title3, .semibold)).foregroundStyle(Theme.ink)
                         }
                     }
                 }
                 ForEach(feedback.lines, id: \.self) { line in
-                    Text(rich(line, style: .subheadline)).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(.secondary)
+                    Text(rich(line, style: .subheadline)).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
                 }
                 Button("Continue") { model.next() }
                     .buttonStyle(ChunkyButtonStyle(fill: feedback.correct ? Theme.green : Theme.red,
@@ -167,7 +186,7 @@ struct CheckBar: View {
                             .buttonStyle(OutlineButtonStyle())
                     }
                     Button("Check", action: check)
-                        .buttonStyle(ChunkyButtonStyle(fill: Theme.green, edge: Theme.greenDark))
+                        .buttonStyle(ChunkyButtonStyle())
                         .disabled(!canCheck)
                 }
             }
@@ -176,107 +195,121 @@ struct CheckBar: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(background.ignoresSafeArea(edges: .bottom))
         .animation(.spring(response: 0.3, dampingFraction: 0.8), value: model.phase)
+        .onChange(of: model.phase) { _, phase in
+            if case let .feedback(feedback) = phase {
+                let answer = feedback.solution.map { String($0.characters) } ?? ""
+                AccessibilityNotification.Announcement(feedback.correct ? "\(feedback.title) \(answer)"
+                                                       : "Not quite. Correct answer: \(answer)").post()
+            }
+        }
     }
 
     private var background: Color {
         if case let .feedback(feedback) = model.phase {
-            return (feedback.correct ? Theme.green : Theme.red).opacity(0.16)
+            return feedback.correct ? Theme.olive.opacity(0.16) : Theme.coral.opacity(0.16)
         }
-        return Color(.systemBackground)
+        return Theme.sand
     }
 }
 
-/// The end of a lesson: confetti, stats, streak, daily goal and quests.
+/// The end of a lesson: confetti and stats, then whatever you earned (level, stamp, badges),
+/// the daily goal and quests, and the mistakes to read through once more.
 struct FinishView: View {
     @ObservedObject var model: LessonModel
     let done: () -> Void
     @EnvironmentObject var store: ProgressStore
+    @EnvironmentObject var router: AppRouter
     @State private var outcome: ProgressStore.Outcome?
     @State private var shown = false
 
     var body: some View {
         ZStack {
             ScrollView {
-                VStack(spacing: 22) {
-                    Mascot(mood: .cheer).frame(height: 170).padding(.top, 30)
-                    Text(model.isPerfect ? "Savršeno!" : "Lekcija gotova!").font(Theme.rounded(.largeTitle))
-                    Text(subtitle).font(Theme.rounded(.headline, .semibold)).foregroundStyle(.secondary)
+                VStack(spacing: 18) {
+                    Mascot(mood: .cheer).frame(height: 160).padding(.top, 24)
+                    Text(model.isPerfect ? "Savršeno!" : "Lekcija gotova!")
+                        .font(Theme.display(36, relativeTo: .largeTitle))
+                        .foregroundStyle(Theme.ink)
+                    Text(subtitle).font(Theme.rounded(.headline, .semibold)).foregroundStyle(Theme.inkSoft)
                         .multilineTextAlignment(.center)
                     HStack(spacing: 12) {
-                        stat("TOTAL XP", "\(model.xp + model.perfectBonus)", Theme.sun)
-                        stat(model.isPerfect ? "PERFECT" : "ACCURACY", "\(Int((model.accuracy * 100).rounded()))%", Theme.green)
-                        stat("COMBO", "\(model.bestCombo)", Theme.flame)
+                        BigStat(title: "XP", value: "+\(model.xp + model.perfectBonus)", color: Theme.sunDark)
+                        BigStat(title: model.isPerfect ? "PERFECT" : "ACCURACY", value: "\(Int((model.accuracy * 100).rounded()))%",
+                                color: Theme.olive)
+                        BigStat(title: "COMBO", value: "\(model.bestCombo)", color: Theme.terracotta)
                     }
                     .opacity(shown ? 1 : 0)
                     .offset(y: shown ? 0 : 20)
                     if let outcome {
+                        if let number = outcome.stampChapter, let chapter = model.plan.chapters.first(where: { $0.number == number }) {
+                            StampReveal(chapter: chapter)
+                        }
+                        if outcome.leveledUp { LevelUpCard(level: outcome.levelAfter) }
                         if outcome.streakExtended {
                             Label("\(outcome.streak) day streak!", systemImage: "flame.fill")
-                                .font(Theme.rounded(.title2))
-                                .foregroundStyle(Theme.flame)
+                                .font(Theme.rounded(.title3))
+                                .foregroundStyle(Theme.terracotta)
                         }
+                        if !outcome.unlocks.isEmpty { UnlockList(unlocks: outcome.unlocks) }
+                        if let monthly = outcome.monthly { MonthlyBadgeCard(challenge: monthly) }
                         goalCard(outcome)
                     }
+                    if !model.missedItems.isEmpty { MissedList(items: model.missedItems) }
                 }
                 .padding(24)
             }
             ConfettiView()
         }
+        .background(Theme.sand.ignoresSafeArea())
         .safeAreaInset(edge: .bottom) {
             Button("Continue", action: done)
-                .buttonStyle(ChunkyButtonStyle(fill: Theme.green, edge: Theme.greenDark))
+                .buttonStyle(ChunkyButtonStyle())
                 .padding(20)
-                .background(Color(.systemBackground))
+                .background(Theme.sand)
         }
         .onAppear {
             guard outcome == nil else { return }
             outcome = store.finish(model)
             SoundFX.shared.play(.finish)
             withAnimation(.spring(response: 0.6, dampingFraction: 0.7).delay(0.3)) { shown = true }
+            AccessibilityNotification.Announcement("Lesson complete. \(model.xp + model.perfectBonus) XP").post()
         }
     }
 
     private var subtitle: String {
-        if outcome?.levelUp == true { return "New step unlocked: \(model.plan.title)" }
+        if outcome?.stepUnlocked == true, model.plan.kind == .lesson { return "Step done: \(model.plan.title)" }
         return model.plan.title
     }
 
     private func goalCard(_ outcome: ProgressStore.Outcome) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Daily goal").font(Theme.rounded(.headline))
+                Text("Daily goal").font(Theme.rounded(.headline)).foregroundStyle(Theme.ink)
                 Spacer()
                 Text("\(min(outcome.todayXP, outcome.goal)) / \(outcome.goal) XP")
-                    .font(Theme.rounded(.subheadline, .semibold)).foregroundStyle(.secondary)
+                    .font(Theme.rounded(.subheadline, .semibold)).foregroundStyle(Theme.inkSoft)
             }
-            QuestBar(value: Double(outcome.todayXP) / Double(max(1, outcome.goal)), color: Theme.flame)
+            QuestBar(value: Double(outcome.todayXP) / Double(max(1, outcome.goal)), color: Theme.sun)
             ForEach(outcome.quests) { quest in
                 HStack(spacing: 10) {
                     Image(systemName: quest.done ? "checkmark.circle.fill" : "circle")
-                        .foregroundStyle(quest.done ? Theme.green : Theme.muted)
-                    Text(quest.title).font(Theme.rounded(.subheadline, .medium))
+                        .foregroundStyle(quest.done ? Theme.olive : Theme.inkSoft)
+                    Text(quest.title).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.ink)
                     Spacer()
                 }
             }
             if outcome.chestReady {
-                Label("Chest ready on the home screen!", systemImage: "gift.fill")
-                    .font(Theme.rounded(.subheadline, .bold)).foregroundStyle(Theme.violet)
+                Button {
+                    router.tab = .quests
+                    done()
+                } label: {
+                    Label("Your chest is ready in Quests", systemImage: "gift.fill")
+                        .font(Theme.rounded(.subheadline, .bold)).foregroundStyle(Theme.lavender)
+                }
+                .buttonStyle(.plain)
             }
         }
-        .padding(16)
-        .background(RoundedRectangle(cornerRadius: 18).fill(Theme.card))
-    }
-
-    private func stat(_ title: String, _ value: String, _ color: Color) -> some View {
-        VStack(spacing: 6) {
-            Text(title).font(Theme.rounded(.caption, .heavy)).foregroundStyle(.white)
-            Text(value).font(Theme.rounded(.title2)).foregroundStyle(color)
-                .frame(maxWidth: .infinity, minHeight: 52)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Color(.systemBackground)))
-                .padding(3)
-        }
-        .padding(.top, 6)
-        .background(RoundedRectangle(cornerRadius: 14).fill(color))
+        .paperCard()
     }
 }
 
@@ -292,11 +325,11 @@ struct TipView: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text(String(format: "EC %02d · %@", chapter.number, chapter.title))
+                    Text("\(Journey.stop(chapter: chapter.number).town.uppercased()) · EC \(chapter.number) · \(chapter.title.uppercased())")
                         .font(Theme.rounded(.caption, .heavy)).foregroundStyle(Theme.sea)
-                    Text(tip.title).font(Theme.rounded(.title))
+                    Text(tip.title).font(Theme.display(30, relativeTo: .title)).foregroundStyle(Theme.ink)
                     ForEach(tip.paragraphs, id: \.self) { paragraph in
-                        Text(rich(paragraph, style: .body)).font(Theme.rounded(.body, .medium))
+                        Text(rich(paragraph, style: .body)).font(Theme.rounded(.body, .medium)).foregroundStyle(Theme.ink)
                     }
                     if let table = tip.table {
                         TeachTable(rows: [table.head] + table.rows, header: true)
@@ -313,5 +346,6 @@ struct TipView: View {
                 .buttonStyle(ChunkyButtonStyle())
                 .padding(20)
         }
+        .background(Theme.sand.ignoresSafeArea())
     }
 }

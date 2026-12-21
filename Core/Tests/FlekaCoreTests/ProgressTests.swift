@@ -106,4 +106,96 @@ final class ProgressTests: XCTestCase {
         XCTAssertFalse(AnswerChecker.check("Ana gleda ne televiziju.", accepted: ["Ana ne gleda televiziju."]).accepted)
         XCTAssertFalse(AnswerChecker.check("Ana radi što?", accepted: ["Što Ana radi?"]).accepted, "question word first")
     }
+    // MARK: - Gamification
+
+    func testLevelsAndTitles() {
+        XCTAssertEqual(PlayerLevel.of(xp: 0).number, 1)
+        XCTAssertEqual(PlayerLevel.of(xp: 39).number, 1)
+        XCTAssertEqual(PlayerLevel.of(xp: 40).number, 2)
+        XCTAssertEqual(PlayerLevel.of(xp: 120).number, 3)
+        XCTAssertEqual(PlayerLevel.of(xp: 400).title, "Putnik")
+        let level = PlayerLevel.of(xp: 150)
+        XCTAssertEqual(level.progress, 30)
+        XCTAssertEqual(level.span, 120)
+        XCTAssertEqual(level.toNext, 90)
+    }
+
+    func testFinishingTheLastStepStampsTheTown() {
+        var progress = CourseProgress()
+        progress.finish(LessonSummary(chapterID: "ec03", step: 0, xp: 10, chapterSteps: 2), now: day1, calendar: calendar)
+        XCTAssertNil(progress.stamps["ec03"])
+        progress.finish(LessonSummary(chapterID: "ec03", step: 1, xp: 10, perfect: true, chapterSteps: 2), now: day1, calendar: calendar)
+        XCTAssertNotNil(progress.stamps["ec03"])
+        XCTAssertEqual(progress.counter("perfect"), 1)
+    }
+
+    func testAchievementsUnlockOnce() {
+        var progress = CourseProgress()
+        progress.lessonsDone = 10
+        let first = progress.claimAchievements()
+        XCTAssertTrue(first.contains { $0.achievementID == "lessons" && $0.tier == 1 })
+        XCTAssertTrue(progress.claimAchievements().isEmpty, "nothing new the second time")
+        let status = progress.achievementStatuses().first { $0.id == "lessons" }
+        XCTAssertEqual(status?.tier, 1)
+        XCTAssertEqual(status?.goal, 50)
+    }
+
+    func testActivitiesCountForTheStreakAndBests() {
+        var progress = CourseProgress()
+        progress.finishActivity(.speed, score: 14, xp: 7, now: day1, calendar: calendar)
+        progress.finishActivity(.speed, score: 9, xp: 4, now: day1, calendar: calendar)
+        progress.finishActivity(.sort, score: 18, xp: 9, now: day(1), calendar: calendar)
+        XCTAssertEqual(progress.counter("speedBest"), 14)
+        XCTAssertEqual(progress.counter("sorted"), 18)
+        XCTAssertEqual(progress.streak, 2)
+        XCTAssertEqual(progress.xp, 20)
+        XCTAssertEqual(progress.today(now: day1, calendar: calendar).games, 2)
+    }
+
+    func testFreezesMarkTheDaysTheyCovered() {
+        var progress = CourseProgress()
+        progress.finish(LessonSummary(xp: 10), now: day1, calendar: calendar)
+        progress.streakFreezes = 1
+        progress.finish(LessonSummary(xp: 10), now: day(2), calendar: calendar)
+        XCTAssertEqual(progress.frozenDays, [CourseProgress.day(day(1), calendar)])
+        XCTAssertEqual(progress.bestStreak, 2)
+    }
+
+    func testMonthlyChallengeAndBadge() {
+        var progress = CourseProgress()
+        progress.dailyGoal = 10
+        for n in 0..<10 { progress.finish(LessonSummary(xp: 20), now: day(n), calendar: calendar) }
+        let challenge = progress.monthlyChallenge(now: day(9), calendar: calendar)
+        XCTAssertEqual(challenge.target, 150)
+        XCTAssertGreaterThan(challenge.progress, 0)
+        progress.days = [:]
+        for n in 0..<8 { progress.finish(LessonSummary(xp: 20), now: day1.addingTimeInterval(3600 * Double(n)), calendar: calendar) }
+        XCTAssertNotNil(progress.claimMonthlyBadge(now: day1, calendar: calendar))
+        XCTAssertNil(progress.claimMonthlyBadge(now: day1, calendar: calendar), "one badge a month")
+    }
+
+    func testOlderDayStatsStillDecode() throws {
+        let old = #"{"xp": 30, "lessons": 2, "bestCombo": 5, "goodLessons": 1, "reviews": 0, "newPoints": 1, "spoken": 2}"#
+        let stats = try JSONDecoder().decode(DayStats.self, from: Data(old.utf8))
+        XCTAssertEqual(stats.xp, 30)
+        XCTAssertEqual(stats.games, 0)
+    }
+
+    func testMarkingChaptersDoneForPlacement() throws {
+        let json = #"{"id": "ec01", "number": 1, "title": "One", "unit": 1, "grammarPoints": [{"id": "ec01.a", "title": "A"}], "sentences": [], "exercises": [], "words": [{"form": "kuća", "lemma": "kuća", "en": "house", "g": "f"}]}"#
+        let chapter = try JSONDecoder().decode(Chapter.self, from: Data(json.utf8))
+        var progress = CourseProgress()
+        progress.markDone(before: 2, in: [chapter], now: day1, calendar: calendar)
+        XCTAssertTrue(progress.isDone(chapter))
+        XCTAssertEqual(progress.introducedPoints, ["ec01.a"])
+        XCTAssertEqual(progress.seenWords, ["kuća"])
+        XCTAssertNotNil(progress.stamps["ec01"])
+    }
+
+    func testJourneyRouteNamesTheFirstAndLastTown() {
+        XCTAssertEqual(Journey.route(chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9]), "Zagreb → Rijeka")
+        XCTAssertEqual(Journey.route(chapters: [12, 10, 14]), "Opatija → Motovun")
+        XCTAssertEqual(Journey.route(chapters: [3]), "Varaždin")
+        XCTAssertEqual(Journey.stop(chapter: 99).town, "Stop 99")
+    }
 }

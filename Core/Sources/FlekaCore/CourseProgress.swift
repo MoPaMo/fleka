@@ -28,10 +28,15 @@ public struct LessonSummary: Sendable, Equatable {
     /// Exercise ids missed on the first try, and ids answered right on the first try.
     public var missed: Set<String>
     public var correct: Set<String>
+    /// No mistakes at all.
+    public var perfect: Bool
+    /// How many steps the chapter has, so finishing the last one can stamp the town.
+    public var chapterSteps: Int?
 
     public init(chapterID: String? = nil, step: Int? = nil, xp: Int = 0, results: [String: PointResult] = [:],
                 seen: Set<String> = [], introduced: Set<String> = [], bestCombo: Int = 0, accuracy: Double = 1,
-                isReview: Bool = false, spoken: Int = 0, missed: Set<String> = [], correct: Set<String> = []) {
+                isReview: Bool = false, spoken: Int = 0, missed: Set<String> = [], correct: Set<String> = [],
+                perfect: Bool = false, chapterSteps: Int? = nil) {
         self.chapterID = chapterID
         self.step = step
         self.xp = xp
@@ -44,6 +49,8 @@ public struct LessonSummary: Sendable, Equatable {
         self.spoken = spoken
         self.missed = missed
         self.correct = correct
+        self.perfect = perfect
+        self.chapterSteps = chapterSteps
     }
 }
 
@@ -56,8 +63,22 @@ public struct DayStats: Codable, Sendable, Equatable {
     public var reviews = 0
     public var newPoints = 0
     public var spoken = 0
+    /// Mini-games and writing tasks.
+    public var games = 0
 
     public init() {}
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        xp = try c.decodeIfPresent(Int.self, forKey: .xp) ?? 0
+        lessons = try c.decodeIfPresent(Int.self, forKey: .lessons) ?? 0
+        bestCombo = try c.decodeIfPresent(Int.self, forKey: .bestCombo) ?? 0
+        goodLessons = try c.decodeIfPresent(Int.self, forKey: .goodLessons) ?? 0
+        reviews = try c.decodeIfPresent(Int.self, forKey: .reviews) ?? 0
+        newPoints = try c.decodeIfPresent(Int.self, forKey: .newPoints) ?? 0
+        spoken = try c.decodeIfPresent(Int.self, forKey: .spoken) ?? 0
+        games = try c.decodeIfPresent(Int.self, forKey: .games) ?? 0
+    }
 }
 
 public struct Quest: Sendable, Equatable, Identifiable {
@@ -101,6 +122,18 @@ public struct CourseProgress: Codable, Sendable, Equatable {
     public var chestsOpened: Set<String> = []
     /// Exercise id -> when you last got it wrong. Cleared when you get it right.
     public var mistakes: [String: Date] = [:]
+    public var bestStreak = 0
+    /// Running totals for achievements: perfect, spoken, reviews, fixed, early, late, bestCombo,
+    /// speedBest, speedRounds, sorted, sortBest, written.
+    public var counters: [String: Int] = [:]
+    /// Achievement id -> highest tier reached (1 bronze, 2 silver, 3 gold).
+    public var achievements: [String: Int] = [:]
+    /// Chapter id -> the day its town was stamped in your passport.
+    public var stamps: [String: String] = [:]
+    /// Days a streak freeze covered.
+    public var frozenDays: Set<String> = []
+    /// Months whose challenge you finished, as "2026-12".
+    public var monthlyBadges: Set<String> = []
 
     public init() {}
 
@@ -120,6 +153,12 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         streakFreezes = try c.decodeIfPresent(Int.self, forKey: .streakFreezes) ?? 0
         chestsOpened = try c.decodeIfPresent(Set<String>.self, forKey: .chestsOpened) ?? []
         mistakes = try c.decodeIfPresent([String: Date].self, forKey: .mistakes) ?? [:]
+        bestStreak = max(try c.decodeIfPresent(Int.self, forKey: .bestStreak) ?? 0, streak)
+        counters = try c.decodeIfPresent([String: Int].self, forKey: .counters) ?? [:]
+        achievements = try c.decodeIfPresent([String: Int].self, forKey: .achievements) ?? [:]
+        stamps = try c.decodeIfPresent([String: String].self, forKey: .stamps) ?? [:]
+        frozenDays = try c.decodeIfPresent(Set<String>.self, forKey: .frozenDays) ?? []
+        monthlyBadges = try c.decodeIfPresent(Set<String>.self, forKey: .monthlyBadges) ?? []
         if version < 2 {
             // Old levels counted three rounds per chapter; steps now go per grammar point.
             levels = [:]
@@ -168,6 +207,18 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         if let chapterID = summary.chapterID, let step = summary.step {
             levels[chapterID] = max(level(chapterID), step + 1)
         }
+        let today = CourseProgress.day(now, calendar)
+        if let chapterID = summary.chapterID, let steps = summary.chapterSteps, steps > 0,
+           level(chapterID) >= steps, stamps[chapterID] == nil {
+            stamps[chapterID] = today
+        }
+        counters["fixed", default: 0] += summary.correct.filter { mistakes[$0] != nil }.count
+        if summary.perfect { counters["perfect", default: 0] += 1 }
+        counters["spoken", default: 0] += summary.spoken
+        counters["bestCombo"] = max(counter("bestCombo"), summary.bestCombo)
+        if summary.isReview { counters["reviews", default: 0] += 1 }
+        let hour = calendar.component(.hour, from: now)
+        if hour < 8 { counters["early", default: 0] += 1 } else if hour >= 22 { counters["late", default: 0] += 1 }
         for (point, result) in summary.results where result.total > 0 {
             let rating = Rating(accuracy: result.accuracy)
             if let state = memory[point] {
@@ -183,7 +234,6 @@ public struct CourseProgress: Codable, Sendable, Equatable {
                 mistakes.removeValue(forKey: id)
             }
         }
-        let today = CourseProgress.day(now, calendar)
         var stats = days[today] ?? DayStats()
         stats.xp += summary.xp
         stats.lessons += 1
@@ -204,7 +254,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
                now: now, calendar: calendar, fsrs: fsrs)
     }
 
-    private mutating func bookDay(now: Date, calendar: Calendar) {
+    mutating func bookDay(now: Date, calendar: Calendar) {
         let today = CourseProgress.day(now, calendar)
         guard lastPracticeDay != today else { return }
         if let gap = CourseProgress.daysSince(lastPracticeDay, now: now, calendar: calendar), gap >= 1 {
@@ -214,6 +264,13 @@ public struct CourseProgress: Codable, Sendable, Equatable {
             } else if missed <= streakFreezes {
                 streakFreezes -= missed
                 streak += 1
+                if let last = lastPracticeDay.flatMap({ CourseProgress.date($0, calendar) }) {
+                    for k in 1...missed {
+                        if let frozen = calendar.date(byAdding: .day, value: k, to: last) {
+                            frozenDays.insert(CourseProgress.day(frozen, calendar))
+                        }
+                    }
+                }
             } else {
                 streak = 1
             }
@@ -221,11 +278,17 @@ public struct CourseProgress: Codable, Sendable, Equatable {
             streak = 1
         }
         lastPracticeDay = today
+        bestStreak = max(bestStreak, streak)
     }
 
-    private mutating func pruneDays(now: Date, calendar: Calendar) {
-        guard days.count > 40 else { return }
-        for key in days.keys.sorted().prefix(days.count - 35) { days.removeValue(forKey: key) }
+    /// Keeps about a year of days for the streak calendar and the monthly challenge.
+    mutating func pruneDays(now: Date, calendar: Calendar) {
+        if days.count > 400 {
+            for key in days.keys.sorted().prefix(days.count - 370) { days.removeValue(forKey: key) }
+        }
+        if frozenDays.count > 120 {
+            for key in frozenDays.sorted().prefix(frozenDays.count - 100) { frozenDays.remove(key) }
+        }
     }
 
     // MARK: - Daily goal and quests
@@ -245,6 +308,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
             Quest(id: "speak", title: "Say 3 sentences out loud", target: 3, progress: stats.spoken),
             Quest(id: "new", title: "Learn a new grammar point", target: 1, progress: stats.newPoints),
             Quest(id: "lessons3", title: "Finish 3 lessons", target: 3, progress: stats.lessons),
+            Quest(id: "game", title: "Play a mini-game", target: 1, progress: stats.games),
         ]
         let seed = CourseProgress.stableHash(CourseProgress.day(now, calendar))
         let first = pool[seed % pool.count]
@@ -283,12 +347,16 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
     }
 
+    /// The start of a saved day string ("2026-12-21") in the calendar's time zone.
+    public static func date(_ day: String, _ calendar: Calendar) -> Date? {
+        let parts = day.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return nil }
+        return calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
+    }
+
     /// Whole days from a saved day string to now, in the calendar's time zone.
     static func daysSince(_ day: String?, now: Date, calendar: Calendar) -> Int? {
-        guard let day else { return nil }
-        let parts = day.split(separator: "-").compactMap { Int($0) }
-        guard parts.count == 3,
-              let then = calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2])) else { return nil }
+        guard let day, let then = date(day, calendar) else { return nil }
         return calendar.dateComponents([.day], from: calendar.startOfDay(for: then), to: calendar.startOfDay(for: now)).day
     }
 

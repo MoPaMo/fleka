@@ -434,6 +434,26 @@
     "ec03.a-u"
    ],
    "sentence": "ec03.s1",
+   "id": "ec03.s1.spot",
+   "kind": "spot",
+   "prompt": "Ana čita knjiga.",
+   "en": "Ana is reading a book.",
+   "tiles": [
+    "Ana",
+    "čita",
+    "knjiga"
+   ],
+   "answer": "knjiga",
+   "answers": [
+    "Ana čita knjigu."
+   ],
+   "explain": "The object takes the A case: nouns in -a change -a → -u (knjiga → knjigu)."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s1",
    "id": "ec03.s1.build",
    "kind": "build",
    "en": "Ana is reading a book.",
@@ -640,6 +660,26 @@
     "kava"
    ],
    "answer": "kavu",
+   "explain": "The object takes the A case: nouns in -a change -a → -u (knjiga → knjigu)."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s3",
+   "id": "ec03.s3.spot",
+   "kind": "spot",
+   "prompt": "Ivan pije kava.",
+   "en": "Ivan is drinking coffee.",
+   "tiles": [
+    "Ivan",
+    "pije",
+    "kava"
+   ],
+   "answer": "kava",
+   "answers": [
+    "Ivan pije kavu."
+   ],
    "explain": "The object takes the A case: nouns in -a change -a → -u (knjiga → knjigu)."
   },
   {
@@ -860,6 +900,25 @@
     "ec03.a-u"
    ],
    "sentence": "ec03.s5",
+   "id": "ec03.s5.spot",
+   "kind": "spot",
+   "prompt": "Pijem voda.",
+   "en": "I'm drinking water.",
+   "tiles": [
+    "Pijem",
+    "voda"
+   ],
+   "answer": "voda",
+   "answers": [
+    "Pijem vodu."
+   ],
+   "explain": "The object takes the A case: nouns in -a change -a → -u (knjiga → knjigu)."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s5",
    "id": "ec03.s5.build",
    "kind": "build",
    "en": "I'm drinking water.",
@@ -1072,6 +1131,25 @@
     "ec03.a-u"
    ],
    "sentence": "ec03.s7",
+   "id": "ec03.s7.spot",
+   "kind": "spot",
+   "prompt": "Trebam kava.",
+   "en": "I need coffee.",
+   "tiles": [
+    "Trebam",
+    "kava"
+   ],
+   "answer": "kava",
+   "answers": [
+    "Trebam kavu."
+   ],
+   "explain": "The object takes the A case: nouns in -a change -a → -u (knjiga → knjigu)."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s7",
    "id": "ec03.s7.build",
    "kind": "build",
    "en": "I need coffee.",
@@ -1172,6 +1250,27 @@
     "baku"
    ],
    "answer": "baku",
+   "explain": "čekati, slušati and tražiti take A directly: čekam baku (I'm waiting for Grandma)."
+  },
+  {
+   "points": [
+    "ec03.no-prep",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s8",
+   "id": "ec03.s8.spot",
+   "kind": "spot",
+   "prompt": "Ivan čeka baka.",
+   "en": "Ivan is waiting for his grandma.",
+   "tiles": [
+    "Ivan",
+    "čeka",
+    "baka"
+   ],
+   "answer": "baka",
+   "answers": [
+    "Ivan čeka baku."
+   ],
    "explain": "čekati, slušati and tražiti take A directly: čekam baku (I'm waiting for Grandma)."
   },
   {
@@ -1701,6 +1800,27 @@
     "ec03.no-prep"
    ],
    "sentence": "ec03.s13",
+   "id": "ec03.s13.spot",
+   "kind": "spot",
+   "prompt": "Ivan čeka Ana.",
+   "en": "Ivan is waiting for Ana.",
+   "tiles": [
+    "Ivan",
+    "čeka",
+    "Ana"
+   ],
+   "answer": "Ana",
+   "answers": [
+    "Ivan čeka Anu."
+   ],
+   "explain": "Names in -a change like nouns: Ana → Anu, Luka → Luku. Names like Ines stay the same."
+  },
+  {
+   "points": [
+    "ec03.names",
+    "ec03.no-prep"
+   ],
+   "sentence": "ec03.s13",
    "id": "ec03.s13.build",
    "kind": "build",
    "en": "Ivan is waiting for Ana.",
@@ -1910,6 +2030,27 @@
     "ec03.no-prep"
    ],
    "sentence": "ec03.s15",
+   "id": "ec03.s15.spot",
+   "kind": "spot",
+   "prompt": "Ana traži Luka.",
+   "en": "Ana is looking for Luka.",
+   "tiles": [
+    "Ana",
+    "traži",
+    "Luka"
+   ],
+   "answer": "Luka",
+   "answers": [
+    "Ana traži Luku."
+   ],
+   "explain": "Names in -a change like nouns: Ana → Anu, Luka → Luku. Names like Ines stay the same."
+  },
+  {
+   "points": [
+    "ec03.names",
+    "ec03.no-prep"
+   ],
+   "sentence": "ec03.s15",
    "id": "ec03.s15.build",
    "kind": "build",
    "en": "Ana is looking for Luka.",
@@ -2020,6 +2161,26 @@
     "ec03.names"
    ],
    "sentence": "ec03.s16",
+   "id": "ec03.s16.spot",
+   "kind": "spot",
+   "prompt": "Ivan čeka Inesu.",
+   "en": "Ivan is waiting for Ines.",
+   "tiles": [
+    "Ivan",
+    "čeka",
+    "Inesu"
+   ],
+   "answer": "Inesu",
+   "answers": [
+    "Ivan čeka Ines."
+   ],
+   "explain": "Names in -a change like nouns: Ana → Anu, Luka → Luku. Names like Ines stay the same."
+  },
+  {
+   "points": [
+    "ec03.names"
+   ],
+   "sentence": "ec03.s16",
    "id": "ec03.s16.build",
    "kind": "build",
    "en": "Ivan is waiting for Ines.",
@@ -2120,6 +2281,26 @@
     "radi"
    ],
    "answer": "radi",
+   "explain": "Questions start with the question word: Što Ana radi? (What is Ana doing?)"
+  },
+  {
+   "points": [
+    "ec03.sto"
+   ],
+   "sentence": "ec03.s17",
+   "id": "ec03.s17.spot",
+   "kind": "spot",
+   "prompt": "Što Ana radiš?",
+   "en": "What is Ana doing?",
+   "tiles": [
+    "Što",
+    "Ana",
+    "radiš"
+   ],
+   "answer": "radiš",
+   "answers": [
+    "Što Ana radi?"
+   ],
    "explain": "Questions start with the question word: Što Ana radi? (What is Ana doing?)"
   },
   {
@@ -2326,6 +2507,25 @@
     "ec03.sto"
    ],
    "sentence": "ec03.s19",
+   "id": "ec03.s19.spot",
+   "kind": "spot",
+   "prompt": "Što radi?",
+   "en": "What are you doing?",
+   "tiles": [
+    "Što",
+    "radi"
+   ],
+   "answer": "radi",
+   "answers": [
+    "Što radiš?"
+   ],
+   "explain": "Questions start with the question word: Što Ana radi? (What is Ana doing?)"
+  },
+  {
+   "points": [
+    "ec03.sto"
+   ],
+   "sentence": "ec03.s19",
    "id": "ec03.s19.build",
    "kind": "build",
    "en": "What are you doing?",
@@ -2512,6 +2712,26 @@
     "večera"
    ],
    "answer": "večeru",
+   "explain": "The object takes the A case: nouns in -a change -a → -u (knjiga → knjigu)."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s21",
+   "id": "ec03.s21.spot",
+   "kind": "spot",
+   "prompt": "Mama kuha večera.",
+   "en": "Mom is cooking supper.",
+   "tiles": [
+    "Mama",
+    "kuha",
+    "večera"
+   ],
+   "answer": "večera",
+   "answers": [
+    "Mama kuha večeru."
+   ],
    "explain": "The object takes the A case: nouns in -a change -a → -u (knjiga → knjigu)."
   },
   {
@@ -2716,6 +2936,26 @@
     "ec03.a-u"
    ],
    "sentence": "ec03.s23",
+   "id": "ec03.s23.spot",
+   "kind": "spot",
+   "prompt": "Sestra jede jabuka.",
+   "en": "My sister is eating an apple.",
+   "tiles": [
+    "Sestra",
+    "jede",
+    "jabuka"
+   ],
+   "answer": "jabuka",
+   "answers": [
+    "Sestra jede jabuku."
+   ],
+   "explain": "The object takes the A case: nouns in -a change -a → -u (knjiga → knjigu)."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s23",
    "id": "ec03.s23.build",
    "kind": "build",
    "en": "My sister is eating an apple.",
@@ -2819,6 +3059,27 @@
     "mama"
    ],
    "answer": "mamu",
+   "explain": "Names in -a change like nouns: Ana → Anu, Luka → Luku. Names like Ines stay the same."
+  },
+  {
+   "points": [
+    "ec03.names",
+    "ec03.no-prep"
+   ],
+   "sentence": "ec03.s24",
+   "id": "ec03.s24.spot",
+   "kind": "spot",
+   "prompt": "Ana sluša mama.",
+   "en": "Ana is listening to Mom.",
+   "tiles": [
+    "Ana",
+    "sluša",
+    "mama"
+   ],
+   "answer": "mama",
+   "answers": [
+    "Ana sluša mamu."
+   ],
    "explain": "Names in -a change like nouns: Ana → Anu, Luka → Luku. Names like Ines stay the same."
   },
   {
@@ -3139,6 +3400,27 @@
     "voda"
    ],
    "answer": "vodu",
+   "explain": "čekati, slušati and tražiti take A directly: čekam baku (I'm waiting for Grandma)."
+  },
+  {
+   "points": [
+    "ec03.no-prep",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s27",
+   "id": "ec03.s27.spot",
+   "kind": "spot",
+   "prompt": "Ivana traži voda.",
+   "en": "Ivana is looking for water.",
+   "tiles": [
+    "Ivana",
+    "traži",
+    "voda"
+   ],
+   "answer": "voda",
+   "answers": [
+    "Ivana traži vodu."
+   ],
    "explain": "čekati, slušati and tražiti take A directly: čekam baku (I'm waiting for Grandma)."
   },
   {
@@ -3861,12 +4143,14 @@
   {
    "form": "knjigu",
    "lemma": "knjiga",
-   "en": "book"
+   "en": "book",
+   "g": "f"
   },
   {
    "form": "juhu",
    "lemma": "juha",
-   "en": "soup"
+   "en": "soup",
+   "g": "f"
   },
   {
    "form": "ivan",
@@ -3881,17 +4165,20 @@
   {
    "form": "kavu",
    "lemma": "kava",
-   "en": "coffee"
+   "en": "coffee",
+   "g": "f"
   },
   {
    "form": "večeru",
    "lemma": "večera",
-   "en": "supper"
+   "en": "supper",
+   "g": "f"
   },
   {
    "form": "vodu",
    "lemma": "voda",
-   "en": "water"
+   "en": "water",
+   "g": "f"
   },
   {
    "form": "gleda",
@@ -3901,7 +4188,8 @@
   {
    "form": "televiziju",
    "lemma": "televizija",
-   "en": "TV"
+   "en": "TV",
+   "g": "f"
   },
   {
    "form": "trebam",
@@ -3916,7 +4204,8 @@
   {
    "form": "baku",
    "lemma": "baka",
-   "en": "grandma"
+   "en": "grandma",
+   "g": "f"
   },
   {
    "form": "slušam",
@@ -3926,7 +4215,8 @@
   {
    "form": "pjesmu",
    "lemma": "pjesma",
-   "en": "song"
+   "en": "song",
+   "g": "f"
   },
   {
    "form": "traži",
@@ -3941,7 +4231,8 @@
   {
    "form": "pizzu",
    "lemma": "pizza",
-   "en": "pizza"
+   "en": "pizza",
+   "g": "f"
   },
   {
    "form": "anu",
@@ -3986,42 +4277,79 @@
   {
    "form": "mama",
    "lemma": "mama",
-   "en": "Mom"
+   "en": "Mom",
+   "g": "f"
   },
   {
    "form": "tata",
    "lemma": "tata",
-   "en": "Dad"
+   "en": "Dad",
+   "g": "m"
   },
   {
    "form": "sestra",
    "lemma": "sestra",
-   "en": "sister"
+   "en": "sister",
+   "g": "f"
   },
   {
    "form": "jabuku",
    "lemma": "jabuka",
-   "en": "apple"
+   "en": "apple",
+   "g": "f"
   },
   {
    "form": "mamu",
    "lemma": "mama",
-   "en": "Mom"
+   "en": "Mom",
+   "g": "f"
   },
   {
    "form": "teta",
    "lemma": "teta",
-   "en": "aunt"
+   "en": "aunt",
+   "g": "f"
   },
   {
    "form": "ribu",
    "lemma": "riba",
-   "en": "fish"
+   "en": "fish",
+   "g": "f"
   },
   {
    "form": "tatu",
    "lemma": "tata",
-   "en": "Dad"
+   "en": "Dad",
+   "g": "m"
+  }
+ ],
+ "writing": [
+  {
+   "id": "ec03.w1",
+   "task": "Write what you are eating and drinking today: two sentences with objects.",
+   "hint": [
+    "jesti",
+    "piti",
+    "-a becomes -u"
+   ],
+   "example": "Jedem juhu. Pijem kavu.",
+   "points": [
+    "ec03.a-u"
+   ]
+  },
+  {
+   "id": "ec03.w2",
+   "task": "Ana is waiting for Ivan, and Ivan is listening to Ana. Write it.",
+   "hint": [
+    "čekati",
+    "slušati",
+    "Ivan → Ivana",
+    "Ana → Anu"
+   ],
+   "example": "Ana čeka Ivana. Ivan sluša Anu.",
+   "points": [
+    "ec03.names"
+   ]
   }
  ]
 }

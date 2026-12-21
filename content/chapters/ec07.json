@@ -536,6 +536,26 @@
     "ec07.se-self"
    ],
    "sentence": "ec07.s1",
+   "id": "ec07.s1.spot",
+   "kind": "spot",
+   "prompt": "Ana pere majica.",
+   "en": "Ana is washing a T-shirt.",
+   "tiles": [
+    "Ana",
+    "pere",
+    "majica"
+   ],
+   "answer": "majica",
+   "answers": [
+    "Ana pere majicu."
+   ],
+   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s1",
    "id": "ec07.s1.build",
    "kind": "build",
    "en": "Ana is washing a T-shirt.",
@@ -726,6 +746,25 @@
     "Brijem"
    ],
    "answer": "Brijem",
+   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s3",
+   "id": "ec07.s3.spot",
+   "kind": "spot",
+   "prompt": "Brije se.",
+   "en": "I'm shaving.",
+   "tiles": [
+    "Brije",
+    "se"
+   ],
+   "answer": "Brije",
+   "answers": [
+    "Brijem se."
+   ],
    "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
   },
   {
@@ -1372,6 +1411,25 @@
     "Budim"
    ],
    "answer": "Budim",
+   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s10",
+   "id": "ec07.s10.spot",
+   "kind": "spot",
+   "prompt": "Budi se.",
+   "en": "I'm waking up.",
+   "tiles": [
+    "Budi",
+    "se"
+   ],
+   "answer": "Budi",
+   "answers": [
+    "Budim se."
+   ],
    "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
   },
   {
@@ -3440,6 +3498,26 @@
     "ec07.igrati"
    ],
    "sentence": "ec07.s32",
+   "id": "ec07.s32.spot",
+   "kind": "spot",
+   "prompt": "Ana igra šaha.",
+   "en": "Ana plays chess.",
+   "tiles": [
+    "Ana",
+    "igra",
+    "šaha"
+   ],
+   "answer": "šaha",
+   "answers": [
+    "Ana igra šah."
+   ],
+   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+  },
+  {
+   "points": [
+    "ec07.igrati"
+   ],
+   "sentence": "ec07.s32",
    "id": "ec07.s32.build",
    "kind": "build",
    "en": "Ana plays chess.",
@@ -4241,7 +4319,8 @@
   {
    "form": "majicu",
    "lemma": "majica",
-   "en": "T-shirt"
+   "en": "T-shirt",
+   "g": "f"
   },
   {
    "form": "se",
@@ -4306,12 +4385,14 @@
   {
    "form": "juha",
    "lemma": "juha",
-   "en": "soup"
+   "en": "soup",
+   "g": "f"
   },
   {
    "form": "prozor",
    "lemma": "prozor",
-   "en": "window"
+   "en": "window",
+   "g": "m"
   },
   {
    "form": "otvara",
@@ -4321,7 +4402,8 @@
   {
    "form": "meso",
    "lemma": "meso",
-   "en": "meat"
+   "en": "meat",
+   "g": "n"
   },
   {
    "form": "peče",
@@ -4341,17 +4423,46 @@
   {
    "form": "šah",
    "lemma": "šah",
-   "en": "chess"
+   "en": "chess",
+   "g": "m"
   },
   {
    "form": "košarku",
    "lemma": "košarka",
-   "en": "basketball"
+   "en": "basketball",
+   "g": "f"
   },
   {
    "form": "igram",
    "lemma": "igrati",
    "en": "play (igrati se: play on your own)"
+  }
+ ],
+ "writing": [
+  {
+   "id": "ec07.w1",
+   "task": "Describe your morning: waking up, washing and getting dressed.",
+   "hint": [
+    "se goes second"
+   ],
+   "example": "Budim se. Perem se i oblačim se.",
+   "points": [
+    "ec07.se-self",
+    "ec07.second"
+   ]
+  },
+  {
+   "id": "ec07.w2",
+   "task": "Say your name and a game you play.",
+   "hint": [
+    "zvati se",
+    "igrati"
+   ],
+   "example": "Zovem se Goran. Igram šah.",
+   "points": [
+    "ec07.shift",
+    "ec07.igrati"
+   ]
   }
  ]
 }

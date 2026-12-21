@@ -15,6 +15,8 @@ public struct Chapter: Codable, Sendable, Identifiable, Equatable {
     public let forms: [String: [[String]]]?
     /// English meanings for the word forms this chapter introduces.
     public let words: [Word]?
+    /// Free-writing tasks, checked by the writing grader.
+    public let writing: [WritingPrompt]?
 
     public func sentence(_ id: String?) -> Sentence? {
         guard let id else { return nil }
@@ -64,6 +66,20 @@ public struct Word: Codable, Sendable, Equatable, Hashable {
     public let form: String
     public let lemma: String
     public let en: String
+    /// Gender of a noun: "f", "m" or "n"; nil for other words.
+    public let g: String?
+}
+
+/// A short writing task: a few sentences of your own, checked by the grader.
+public struct WritingPrompt: Codable, Sendable, Identifiable, Equatable, Hashable {
+    public let id: String
+    /// What to write, in English.
+    public let task: String
+    /// Croatian words or patterns to use.
+    public let hint: [String]?
+    /// One good answer, for when there is no grader.
+    public let example: String
+    public let points: [String]?
 }
 
 public struct TipCard: Codable, Sendable, Equatable {
@@ -92,7 +108,7 @@ public struct AudioHint: Codable, Sendable, Equatable {
 }
 
 public enum ExerciseKind: String, Codable, Sendable {
-    case pickForm, chips, build, translate, listen, speak, meaning, hear, match, clitic, transform, aspect, grid, dialogue, write
+    case pickForm, chips, build, translate, listen, speak, meaning, hear, match, spot, clitic, transform, aspect, grid, dialogue, write
 }
 
 public struct Exercise: Codable, Sendable, Identifiable, Equatable {

@@ -73,28 +73,32 @@ jobs:
             xcrun simctl io "$UDID" screenshot "ci-out/$name.png" > /dev/null
           }
           xcrun simctl ui "$UDID" appearance light
-          shot 01-home -demoProgress -noScroll
-          shot 02-path -demoProgress
-          shot 03-teach -screenshotLesson
-          shot 04-teach-table -screenshotLesson -teachPage 1
-          shot 05-teach-check -screenshotLesson -teachPage 2
-          shot 06-words -screenshotLesson -noGrammar
-          shot 07-meaning -screenshotLesson -noTip -jumpTo meaning
-          shot 08-build -screenshotLesson -noTip -jumpTo build
-          shot 09-match -screenshotLesson -noTip -jumpTo match
-          shot 10-feedback -screenshotLesson -noTip -jumpTo pickForm -showFeedback
-          shot 11-finish -screenshotLesson -demoProgress -finishNow
+          shot 01-journey -demoProgress
+          shot 02-journey-top -demoProgress -noScroll
+          shot 03-practice -demoProgress -tab practice
+          shot 04-quests -demoProgress -tab quests
+          shot 05-me -demoProgress -tab me
+          shot 06-settings -demoProgress -tab me -showSettings
+          shot 07-onboarding -freshStart -onboarding
+          shot 08-onboarding-start -freshStart -onboarding -onboardingPage 2
+          shot 09-speed -demoProgress -screenshotGame speed -gamePlay
+          shot 10-speed-done -demoProgress -screenshotGame speed -gameDone
+          shot 11-sort -demoProgress -screenshotGame sort
+          shot 12-writing -demoProgress -tab practice -screenshotWriting -writingDemo
+          shot 13-teach -screenshotLesson
+          shot 14-teach-table -screenshotLesson -teachPage 1
+          shot 15-spot -screenshotLesson -screenshotChapter 10 -screenshotStep 6 -noTip -jumpTo spot
+          shot 16-feedback -screenshotLesson -noTip -jumpTo pickForm -showFeedback
+          shot 17-finish -screenshotLesson -demoProgress -finishNow -celebrate
           xcrun simctl ui "$UDID" appearance dark
-          shot 12-home-dark -demoProgress -noScroll
-          shot 13-teach-dark -screenshotLesson -teachPage 1
-          shot 14-pick-dark -screenshotLesson -noTip -jumpTo pickForm
-          shot 15-finish-dark -screenshotLesson -demoProgress -finishNow
-          xcrun simctl ui "$UDID" appearance light
-          shot 16-ec10-teach -demoProgress -screenshotTeach ec10.masc -teachPage 2
-          shot 17-ec11-teach -demoProgress -screenshotTeach ec11.fleeting
-          shot 18-ec12-teach -demoProgress -screenshotTeach ec12.ti-vi -teachPage 1
-          shot 19-ec13-meaning -screenshotLesson -screenshotChapter 13 -screenshotStep 3 -noTip -jumpTo meaning
-          shot 20-ec14-teach -demoProgress -screenshotTeach ec14.same -teachPage 1
+          shot 18-journey-dark -demoProgress
+          shot 19-practice-dark -demoProgress -tab practice
+          shot 20-me-dark -demoProgress -tab me
+          shot 21-quests-dark -demoProgress -tab quests
+          shot 22-teach-dark -screenshotLesson -teachPage 1
+          shot 23-finish-dark -screenshotLesson -demoProgress -finishNow -celebrate
+          shot 24-sort-dark -demoProgress -screenshotGame sort
+          shot 25-onboarding-dark -freshStart -onboarding
 
       - name: Release and AltStore feed
         if: github.ref == 'refs/heads/main'

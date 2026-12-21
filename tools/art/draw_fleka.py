@@ -2,8 +2,9 @@
 """Draw Fleka, the Dalmatian mascot, and the app icon.
 
 Usage: python3 -I tools/art/draw_fleka.py <assets.xcassets dir>
-Writes Fleka.imageset (neutral), FlekaHappy, FlekaOops and FlekaCheer image sets (transparent)
-and AppIcon.appiconset/AppIcon-1024.png (opaque).
+Writes Fleka.imageset (neutral), FlekaHappy, FlekaOops and FlekaCheer image sets (transparent),
+LaunchMascot.imageset and the LaunchBackground colour for the launch screen,
+and AppIcon.appiconset/AppIcon-1024.png (opaque): Fleka in a captain's cap over the Adriatic.
 Needs: pip install cairocffi
 """
 import json
@@ -19,9 +20,17 @@ CREAM = (0.98, 0.972, 0.953)
 SHADE = (0.91, 0.91, 0.89)
 RED = (0.898, 0.145, 0.165)
 PINK = (1.0, 0.478, 0.565)
-BLUE = (0.106, 0.435, 0.659)
-BLUE_LIGHT = (0.18, 0.545, 0.788)
-SUN = (1.0, 0.784, 0.0)
+def hex_rgb(value):
+    return tuple(((value >> shift) & 0xFF) / 255 for shift in (16, 8, 0))
+
+
+SEA = hex_rgb(0x0E5A8A)
+SEA_DARK = hex_rgb(0x0A4167)
+WATER = hex_rgb(0x3FA9E0)
+FOAM = hex_rgb(0xD7ECF6)
+SUN = hex_rgb(0xF2B33D)
+SAND_LIGHT = hex_rgb(0xF7F1E6)
+SAND_DARK = hex_rgb(0x0B1A24)
 MOODS = {"neutral": "Fleka", "happy": "FlekaHappy", "oops": "FlekaOops", "cheer": "FlekaCheer"}
 
 
@@ -153,23 +162,106 @@ def draw_dog(ctx, mood="neutral"):
         ctx.stroke()
     ellipse(ctx, 512, 590, 58, 40); fill(ctx, INK)
     ellipse(ctx, 494, 578, 16, 9); fill(ctx, WHITE, 0.8)
+    draw_cap(ctx)
     if mood == "cheer":
         for cx, cy, r in [(150, 260, 70), (880, 230, 58), (110, 640, 46), (915, 620, 64)]:
             sparkle(ctx, cx, cy, r)
 
 
-def render(path, background, mood="neutral"):
-    surface = cairo.ImageSurface(cairo.FORMAT_RGB24 if background else cairo.FORMAT_ARGB32, 1024, 1024)
+def draw_cap(ctx):
+    """A captain's cap, tilted a little: white crown, sea-blue band, black peak, gold anchor badge."""
+    ctx.save()
+    ctx.translate(520, 250)
+    ctx.rotate(math.radians(-7))
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    # Crown.
+    ctx.move_to(-150, 22)
+    ctx.curve_to(-176, -40, -150, -96, -60, -104)
+    ctx.curve_to(10, -110, 120, -106, 160, -70)
+    ctx.curve_to(186, -44, 170, 0, 150, 22)
+    ctx.close_path()
+    ctx.set_source_rgb(*WHITE)
+    ctx.fill_preserve()
+    ctx.set_source_rgb(*INK)
+    ctx.set_line_width(11)
+    ctx.stroke()
+    # Band.
+    ctx.move_to(-152, 8)
+    ctx.curve_to(-60, 26, 60, 26, 152, 8)
+    ctx.line_to(152, 46)
+    ctx.curve_to(60, 64, -60, 64, -152, 46)
+    ctx.close_path()
+    ctx.set_source_rgb(*SEA)
+    ctx.fill_preserve()
+    ctx.set_source_rgb(*INK)
+    ctx.set_line_width(11)
+    ctx.stroke()
+    # Peak.
+    ctx.move_to(-140, 50)
+    ctx.curve_to(-70, 104, 90, 104, 160, 46)
+    ctx.curve_to(80, 70, -60, 72, -140, 50)
+    ctx.close_path()
+    ctx.set_source_rgb(*INK)
+    ctx.fill()
+    # Badge with an anchor.
+    ellipse(ctx, 0, -34, 40, 36); fill(ctx, SUN)
+    ellipse(ctx, 0, -34, 40, 36)
+    ctx.set_source_rgb(*INK)
+    ctx.set_line_width(7)
+    ctx.stroke()
+    ctx.set_source_rgb(*SEA_DARK)
+    ctx.set_line_width(7)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.move_to(0, -56); ctx.line_to(0, -14)
+    ctx.move_to(-13, -46); ctx.line_to(13, -46)
+    ctx.stroke()
+    ctx.arc(0, -30, 17, math.radians(20), math.radians(160))
+    ctx.stroke()
+    ctx.restore()
+
+
+def waves(ctx, top, color, amplitude, phase, alpha=1.0):
+    ctx.move_to(0, 1024)
+    ctx.line_to(0, top)
+    for x in range(0, 1025, 8):
+        ctx.line_to(x, top + amplitude * math.sin((x / 1024) * 2.5 * 2 * math.pi + phase))
+    ctx.line_to(1024, 1024)
+    ctx.close_path()
+    fill(ctx, color, alpha)
+
+
+def render(path, background, mood="neutral", size=1024):
+    surface = cairo.ImageSurface(cairo.FORMAT_RGB24 if background else cairo.FORMAT_ARGB32, size, size)
     ctx = cairo.Context(surface)
+    ctx.scale(size / 1024, size / 1024)
     if background:
-        ctx.set_source_rgb(*BLUE)
+        ctx.set_source_rgb(*SEA)
         ctx.paint()
-        ellipse(ctx, 512, 540, 430, 430); fill(ctx, BLUE_LIGHT)
-        ctx.translate(512, 520)
-        ctx.scale(0.86, 0.86)
+        ellipse(ctx, 800, 210, 120, 120); fill(ctx, SUN)
+        ctx.save()
+        ctx.translate(512, 470)
+        ctx.scale(0.8, 0.8)
         ctx.translate(-512, -512)
-    draw_dog(ctx, mood)
+        draw_dog(ctx, mood)
+        ctx.restore()
+        waves(ctx, 838, WATER, 16, 0.0)
+        waves(ctx, 900, FOAM, 14, 1.9)
+    else:
+        draw_dog(ctx, mood)
     surface.write_to_png(path)
+
+
+def colorset(path, light, dark):
+    def entry(rgb):
+        r, g, b = rgb
+        return {"color-space": "srgb", "components": {"red": f"{r:.3f}", "green": f"{g:.3f}", "blue": f"{b:.3f}",
+                                                       "alpha": "1.000"}}
+    os.makedirs(path, exist_ok=True)
+    with open(os.path.join(path, "Contents.json"), "w") as f:
+        json.dump({"colors": [{"color": entry(light), "idiom": "universal"},
+                              {"appearances": [{"appearance": "luminosity", "value": "dark"}],
+                               "color": entry(dark), "idiom": "universal"}],
+                   "info": {"author": "xcode", "version": 1}}, f, indent=2)
 
 
 def main():
@@ -192,9 +284,19 @@ def main():
         with open(os.path.join(img_dir, "Contents.json"), "w") as f:
             json.dump({"images": [{"filename": filename, "idiom": "universal"}],
                        "info": {"author": "xcode", "version": 1}}, f, indent=2)
+    # Launch screen: the mascot at 150 pt on sand.
+    launch_dir = os.path.join(assets, "LaunchMascot.imageset")
+    os.makedirs(launch_dir, exist_ok=True)
+    for scale in (2, 3):
+        render(os.path.join(launch_dir, f"launch@{scale}x.png"), background=False, size=150 * scale)
+    with open(os.path.join(launch_dir, "Contents.json"), "w") as f:
+        json.dump({"images": [{"filename": "launch@2x.png", "idiom": "universal", "scale": "2x"},
+                              {"filename": "launch@3x.png", "idiom": "universal", "scale": "3x"}],
+                   "info": {"author": "xcode", "version": 1}}, f, indent=2)
+    colorset(os.path.join(assets, "LaunchBackground.colorset"), SAND_LIGHT, SAND_DARK)
     with open(os.path.join(assets, "Contents.json"), "w") as f:
         json.dump({"info": {"author": "xcode", "version": 1}}, f, indent=2)
-    print("drew icon and mascot moods:", ", ".join(MOODS))
+    print("drew icon, launch screen and mascot moods:", ", ".join(MOODS))
 
 
 if __name__ == "__main__":
