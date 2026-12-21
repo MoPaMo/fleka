@@ -63,6 +63,52 @@ struct IntroCard: View {
     }
 }
 
+/// New words, each with its meaning and sound, shown before the first exercise that uses them.
+struct NewWordsCard: View {
+    let words: [Word]
+    let done: () -> Void
+    @EnvironmentObject var speaker: Speaker
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    HStack(spacing: 12) {
+                        Mascot().frame(width: 56, height: 56)
+                        Text(words.count == 1 ? "NEW WORD" : "NEW WORDS").font(Theme.rounded(.caption, .heavy)).foregroundStyle(.white)
+                            .padding(.horizontal, 10).padding(.vertical, 5)
+                            .background(Capsule().fill(Theme.sea))
+                    }
+                    ForEach(words, id: \.lemma) { word in
+                        Button {
+                            speaker.say(word.lemma)
+                        } label: {
+                            HStack(spacing: 16) {
+                                Image(systemName: "speaker.wave.2.fill").font(.title2).foregroundStyle(Theme.sea)
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(word.lemma).font(Theme.rounded(.largeTitle)).foregroundStyle(.primary)
+                                    Text(word.en).font(Theme.rounded(.title3, .medium)).foregroundStyle(.secondary)
+                                }
+                                Spacer()
+                            }
+                            .padding(16)
+                            .background(RoundedRectangle(cornerRadius: 16).fill(Color(.secondarySystemBackground)))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(20)
+            }
+            Button("Continue", action: done)
+                .buttonStyle(ChunkyButtonStyle(fill: Theme.green, edge: Theme.greenDark))
+                .padding(20)
+        }
+        .onAppear {
+            if let first = words.first { speaker.say(first.lemma) }
+        }
+    }
+}
+
 /// New words with their meaning, plus a hint button that shows every word of the sentence.
 struct WordHelp: View {
     let exercise: Exercise

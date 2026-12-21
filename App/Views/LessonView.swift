@@ -18,6 +18,10 @@ struct LessonView: View {
                 IntroCard(point: point, example: model.example(for: point)) { model.dismissIntro() }
                     .id("intro-\(point.id)")
                     .transition(.opacity)
+            } else if !model.pendingWords.isEmpty {
+                NewWordsCard(words: model.pendingWords) { model.dismissWords() }
+                    .id("words-\(model.pendingWords.map(\.lemma).joined(separator: "-"))")
+                    .transition(.opacity)
             } else if let exercise = model.current {
                 ExerciseHost(exercise: exercise, model: model)
                     .id("\(exercise.id)#\(model.index)")
@@ -27,6 +31,7 @@ struct LessonView: View {
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.85), value: model.index)
         .animation(.easeInOut(duration: 0.25), value: model.introducedNow)
+        .animation(.easeInOut(duration: 0.25), value: model.seenNow)
     }
 
     private var topBar: some View {

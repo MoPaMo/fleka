@@ -24,6 +24,7 @@ final class LessonModel: ObservableObject {
     private let points: [String: GrammarPoint]
     /// Words and grammar points known before this lesson.
     private let knownWords: Set<String>
+    private let skipWordCards: Bool
     private let knownPoints: Set<String>
     /// Words met and intros read in this lesson.
     @Published private(set) var seenNow: Set<String> = []
@@ -45,7 +46,9 @@ final class LessonModel: ObservableObject {
         self.vocabulary = vocabulary
         knownWords = progress.seenWords
         // CI screenshots launch with -noTip to land straight on an exercise.
-        let skipIntros = ProcessInfo.processInfo.arguments.contains("-noTip")
+        let arguments = ProcessInfo.processInfo.arguments
+        let skipIntros = arguments.contains("-noTip") || arguments.contains("-noGrammar")
+        skipWordCards = arguments.contains("-noTip")
         let allPoints = plan.chapters.flatMap(\.grammarPoints)
         knownPoints = skipIntros ? Set(allPoints.map(\.id)) : progress.introducedPoints
         var pointLookup: [String: GrammarPoint] = [:]
@@ -83,6 +86,17 @@ final class LessonModel: ObservableObject {
 
     func dismissIntro() {
         if let point = pendingIntro { introducedNow.insert(point.id) }
+    }
+
+    /// Words of the coming exercise you have never met: introduced on their own card first,
+    /// so no exercise ever asks for a word you haven't seen.
+    var pendingWords: [Word] {
+        guard !skipWordCards, pendingIntro == nil, let exercise = current, !isShowingFeedback else { return [] }
+        return words(for: exercise).filter { !knownWords.contains($0.lemma) && !seenNow.contains($0.lemma) }
+    }
+
+    func dismissWords() {
+        seenNow.formUnion(pendingWords.map(\.lemma))
     }
 
     func example(for point: GrammarPoint) -> Sentence? { point.example.flatMap { sentences[$0] } }

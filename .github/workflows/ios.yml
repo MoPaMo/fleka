@@ -75,6 +75,9 @@ jobs:
           xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka -screenshotLesson -noTip
           sleep 8
           xcrun simctl io "$UDID" screenshot ci-out/3-exercise.png
+          xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka -screenshotLesson -noGrammar
+          sleep 8
+          xcrun simctl io "$UDID" screenshot ci-out/4-words.png
 
       - name: Release and AltStore feed
         if: github.ref == 'refs/heads/main'
