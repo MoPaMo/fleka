@@ -3,222 +3,260 @@
  "number": 4,
  "title": "No, Often, Probably and Again",
  "unit": 1,
+ "unitName": "Basics",
  "ecUrl": "https://www.easy-croatian.com/2014/11/4.html",
  "grammarPoints": [
   {
    "id": "ec04.ne",
-   "title": "ne goes right before the verb",
-   "terms": [],
-   "intro": [
-    "Put ne right before the verb. Nothing else changes."
-   ],
-   "table": [
-    [
-     "gleda",
-     "ne gleda"
-    ],
-    [
-     "trebam",
-     "ne trebam"
-    ]
-   ],
-   "example": "ec04.s1"
+   "title": "Not: ne before the verb",
+   "rule": "Put ne right before the verb: Ana ne gleda televiziju.",
+   "teach": [
+    {
+     "text": [
+      "To say *not*, put **ne** right before the verb. Nothing else changes: Croatian has no *do* or *does*."
+     ],
+     "table": [
+      [
+       "Ana gleda televiziju.",
+       "Ana is watching TV."
+      ],
+      [
+       "Ana **ne** gleda televiziju.",
+       "Ana isn't watching TV."
+      ]
+     ],
+     "examples": [
+      "ec04.s1",
+      "ec04.s2"
+     ]
+    },
+    {
+     "text": [
+      "**ne** sticks to its verb and never moves elsewhere. Don't use *nije* here: that word is for later."
+     ],
+     "question": {
+      "prompt": "Ana ___ gleda televiziju.",
+      "en": "Ana isn't watching TV.",
+      "options": [
+       "ne",
+       "nije"
+      ],
+      "answer": "ne",
+      "explain": "With an ordinary verb, not is ne, right before it."
+     }
+    }
+   ]
   },
   {
    "id": "ec04.nemam",
-   "title": "imati + ne fuses: nemam, nema",
-   "terms": [],
-   "intro": [
-    "imati fuses with ne into one word."
-   ],
-   "table": [
-    [
-     "imam",
-     "nemam"
-    ],
-    [
-     "ima",
-     "nema"
-    ]
-   ],
-   "example": "ec04.s3"
+   "title": "Don't have: nemam",
+   "rule": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have).",
+   "teach": [
+    {
+     "text": [
+      "One verb breaks the rule: **imati** (have). With ne, it fuses into one word."
+     ],
+     "table": [
+      [
+       "imam",
+       "**nemam**",
+       "I don't have"
+      ],
+      [
+       "ima",
+       "**nema**",
+       "doesn't have"
+      ]
+     ],
+     "examples": [
+      "ec04.s3",
+      "ec04.s4"
+     ]
+    },
+    {
+     "text": [
+      "So never ~~ne imam~~: always **nemam**."
+     ],
+     "question": {
+      "prompt": "Ivan ___ šalicu.",
+      "en": "Ivan doesn't have a mug.",
+      "options": [
+       "nema",
+       "ne ima"
+      ],
+      "answer": "nema",
+      "explain": "ne + ima fuses into nema."
+     }
+    }
+   ]
   },
   {
    "id": "ec04.nikad",
-   "title": "nikad still needs ne",
-   "terms": [],
-   "intro": [
-    "nikad (never) keeps the ne, unlike English."
-   ],
-   "table": [
-    [
-     "never drink",
-     "nikad ne pijem"
-    ],
-    [
-     "never dances",
-     "nikad ne pleše"
-    ]
-   ],
-   "example": "ec04.s6"
+   "title": "Never still needs ne",
+   "rule": "nikad (never) keeps ne: Nikad ne pijem kavu.",
+   "teach": [
+    {
+     "text": [
+      "English uses one negative in *I never drink coffee*. Croatian uses two: **nikad** (never) **and ne**."
+     ],
+     "table": [
+      [
+       "Nikad **ne** pijem kavu.",
+       "I never drink coffee."
+      ],
+      [
+       "Marko nikad **ne** pleše.",
+       "Marko never dances."
+      ]
+     ],
+     "examples": [
+      "ec04.s6",
+      "ec04.s26"
+     ]
+    },
+    {
+     "text": [
+      "Dropping the ne is the classic mistake."
+     ],
+     "question": {
+      "prompt": "I never drink coffee.",
+      "options": [
+       "Nikad ne pijem kavu.",
+       "Nikad pijem kavu."
+      ],
+      "answer": "Nikad ne pijem kavu.",
+      "explain": "nikad always comes with ne."
+     }
+    }
+   ]
   },
   {
    "id": "ec04.jos-vise",
-   "title": "još ne, više ne, uopće ne",
-   "terms": [],
-   "intro": [
-    "Three more partners of ne."
-   ],
-   "table": [
-    [
-     "još ne",
-     "not yet"
-    ],
-    [
-     "više ne",
-     "not anymore"
-    ],
-    [
-     "uopće ne",
-     "not at all"
-    ]
-   ],
-   "example": "ec04.s9"
+   "title": "Not yet, not anymore, not at all",
+   "rule": "još ne = not yet, više ne = not anymore, uopće ne = not at all.",
+   "teach": [
+    {
+     "text": [
+      "Three words team up with ne:"
+     ],
+     "table": [
+      [
+       "**još** ne",
+       "not yet"
+      ],
+      [
+       "**više** ne",
+       "not anymore"
+      ],
+      [
+       "**uopće** ne",
+       "not at all"
+      ]
+     ],
+     "examples": [
+      "ec04.s8",
+      "ec04.s9",
+      "ec04.s7"
+     ]
+    },
+    {
+     "text": [
+      "Remember: još on its own means *still*. With ne it turns into *not yet*."
+     ],
+     "question": {
+      "prompt": "___ ne pijem kavu.",
+      "en": "I don't drink coffee anymore.",
+      "options": [
+       "Više",
+       "Još",
+       "Već"
+      ],
+      "answer": "Više",
+      "explain": "not anymore is više ne."
+     }
+    }
+   ]
   },
   {
    "id": "ec04.adverbs",
-   "title": "How often, how sure, again",
-   "terms": [],
-   "intro": [
-    "Words for how often or how sure usually go before the verb.",
-    "svaki dan (every day) often goes last."
-   ],
-   "table": [
-    [
-     "često",
-     "often"
-    ],
-    [
-     "ponekad",
-     "sometimes"
-    ],
-    [
-     "možda",
-     "maybe"
-    ],
-    [
-     "opet",
-     "again"
-    ]
-   ],
-   "example": "ec04.s14"
-  }
- ],
- "words": [
-  {
-   "form": "ne",
-   "lemma": "ne",
-   "en": "not"
-  },
-  {
-   "form": "nemam",
-   "lemma": "nemati",
-   "en": "not have (ne + imati)"
-  },
-  {
-   "form": "čašu",
-   "lemma": "čaša",
-   "en": "glass"
-  },
-  {
-   "form": "nema",
-   "lemma": "nemati",
-   "en": "not have (ne + imati)"
-  },
-  {
-   "form": "šalicu",
-   "lemma": "šalica",
-   "en": "cup, mug"
-  },
-  {
-   "form": "nikad",
-   "lemma": "nikad",
-   "en": "never"
-  },
-  {
-   "form": "uopće",
-   "lemma": "uopće",
-   "en": "at all (uopće ne: not at all)"
-  },
-  {
-   "form": "više",
-   "lemma": "više",
-   "en": "more (više ne: not anymore)"
-  },
-  {
-   "form": "rijetko",
-   "lemma": "rijetko",
-   "en": "rarely"
-  },
-  {
-   "form": "ponekad",
-   "lemma": "ponekad",
-   "en": "sometimes"
-  },
-  {
-   "form": "svaki",
-   "lemma": "svaki",
-   "en": "every"
-  },
-  {
-   "form": "skoro",
-   "lemma": "skoro",
-   "en": "almost"
-  },
-  {
-   "form": "možda",
-   "lemma": "možda",
-   "en": "maybe"
-  },
-  {
-   "form": "sigurno",
-   "lemma": "sigurno",
-   "en": "surely"
-  },
-  {
-   "form": "opet",
-   "lemma": "opet",
-   "en": "again"
-  },
-  {
-   "form": "prvi",
-   "lemma": "prvi",
-   "en": "first"
-  },
-  {
-   "form": "put",
-   "lemma": "put",
-   "en": "time (prvi put: the first time)"
-  },
-  {
-   "form": "često",
-   "lemma": "često",
-   "en": "often"
-  },
-  {
-   "form": "obično",
-   "lemma": "obično",
-   "en": "usually"
-  },
-  {
-   "form": "stalno",
-   "lemma": "stalno",
-   "en": "all the time"
-  },
-  {
-   "form": "vjerojatno",
-   "lemma": "vjerojatno",
-   "en": "probably"
+   "title": "How often, how sure",
+   "rule": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last.",
+   "teach": [
+    {
+     "text": [
+      "These words say **how often**. They usually sit right before the verb."
+     ],
+     "table": [
+      [
+       "uvijek",
+       "always"
+      ],
+      [
+       "često",
+       "often"
+      ],
+      [
+       "obično",
+       "usually"
+      ],
+      [
+       "ponekad",
+       "sometimes"
+      ],
+      [
+       "rijetko",
+       "rarely"
+      ]
+     ],
+     "examples": [
+      "ec04.s18",
+      "ec04.s10"
+     ]
+    },
+    {
+     "text": [
+      "Same place for **how sure** you are, and for **again**:"
+     ],
+     "table": [
+      [
+       "možda",
+       "maybe"
+      ],
+      [
+       "vjerojatno",
+       "probably"
+      ],
+      [
+       "sigurno",
+       "surely"
+      ],
+      [
+       "opet",
+       "again"
+      ]
+     ],
+     "examples": [
+      "ec04.s14",
+      "ec04.s16"
+     ]
+    },
+    {
+     "text": [
+      "**svaki dan** (every day) often goes at the end of the sentence, but before the verb is fine too."
+     ],
+     "question": {
+      "prompt": "Ana ___ kuha juhu.",
+      "en": "Ana often cooks soup.",
+      "options": [
+       "često",
+       "rijetko",
+       "nikad"
+      ],
+      "answer": "često",
+      "explain": "often is često."
+     }
+    }
+   ]
   }
  ],
  "tip": {
@@ -405,6 +443,22 @@
     "ec04.ne"
    ],
    "sentence": "ec04.s1",
+   "id": "ec04.s1.meaning",
+   "kind": "meaning",
+   "prompt": "Ana ne gleda televiziju.",
+   "options": [
+    "Ana isn't watching TV.",
+    "Ana never watches TV.",
+    "Ana is watching TV."
+   ],
+   "answer": "Ana isn't watching TV.",
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s1",
    "id": "ec04.s1.pick",
    "kind": "pickForm",
    "prompt": "Ana ___ gleda televiziju.",
@@ -415,7 +469,7 @@
     "ne"
    ],
    "answer": "ne",
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -435,7 +489,26 @@
    "answers": [
     "Ana ne gleda televiziju."
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s1",
+   "id": "ec04.s1.hear",
+   "kind": "hear",
+   "tiles": [
+    "gleda",
+    "nije",
+    "ne",
+    "televiziju",
+    "Ana"
+   ],
+   "answers": [
+    "Ana ne gleda televiziju."
+   ],
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -448,7 +521,7 @@
    "answers": [
     "Ana ne gleda televiziju."
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -460,7 +533,7 @@
    "answers": [
     "Ana ne gleda televiziju."
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -472,7 +545,23 @@
    "answers": [
     "Ana ne gleda televiziju"
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s2",
+   "id": "ec04.s2.meaning",
+   "kind": "meaning",
+   "prompt": "Ne trebam kavu.",
+   "options": [
+    "I need coffee.",
+    "I don't drink coffee anymore.",
+    "I don't need coffee."
+   ],
+   "answer": "I don't need coffee.",
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -492,7 +581,25 @@
     "Ne trebam kavu.",
     "Ja ne trebam kavu."
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s2",
+   "id": "ec04.s2.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ne",
+    "nije",
+    "trebam",
+    "kavu"
+   ],
+   "answers": [
+    "Ne trebam kavu."
+   ],
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -506,7 +613,7 @@
     "Ne trebam kavu.",
     "Ja ne trebam kavu."
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -518,7 +625,7 @@
    "answers": [
     "Ne trebam kavu."
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -530,7 +637,23 @@
    "answers": [
     "Ne trebam kavu"
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
+  },
+  {
+   "points": [
+    "ec04.nemam"
+   ],
+   "sentence": "ec04.s3",
+   "id": "ec04.s3.meaning",
+   "kind": "meaning",
+   "prompt": "Nemam čašu.",
+   "options": [
+    "I don't have a glass.",
+    "I don't have a book.",
+    "I have a glass."
+   ],
+   "answer": "I don't have a glass.",
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -547,7 +670,7 @@
     "Ne imam"
    ],
    "answer": "Nemam",
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -566,7 +689,24 @@
     "Nemam čašu.",
     "Ja nemam čašu."
    ],
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
+  },
+  {
+   "points": [
+    "ec04.nemam"
+   ],
+   "sentence": "ec04.s3",
+   "id": "ec04.s3.hear",
+   "kind": "hear",
+   "tiles": [
+    "čašu",
+    "Nije",
+    "Nemam"
+   ],
+   "answers": [
+    "Nemam čašu."
+   ],
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -580,7 +720,7 @@
     "Nemam čašu.",
     "Ja nemam čašu."
    ],
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -592,7 +732,7 @@
    "answers": [
     "Nemam čašu."
    ],
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -604,7 +744,23 @@
    "answers": [
     "Nemam čašu"
    ],
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
+  },
+  {
+   "points": [
+    "ec04.nemam"
+   ],
+   "sentence": "ec04.s4",
+   "id": "ec04.s4.meaning",
+   "kind": "meaning",
+   "prompt": "Ivan nema šalicu.",
+   "options": [
+    "Ivan doesn't have a mug.",
+    "I don't have a book.",
+    "I don't have a glass."
+   ],
+   "answer": "Ivan doesn't have a mug.",
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -621,7 +777,7 @@
     "nema"
    ],
    "answer": "nema",
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -640,7 +796,25 @@
    "answers": [
     "Ivan nema šalicu."
    ],
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
+  },
+  {
+   "points": [
+    "ec04.nemam"
+   ],
+   "sentence": "ec04.s4",
+   "id": "ec04.s4.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ivan",
+    "nije",
+    "šalicu",
+    "nema"
+   ],
+   "answers": [
+    "Ivan nema šalicu."
+   ],
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -653,7 +827,7 @@
    "answers": [
     "Ivan nema šalicu."
    ],
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -665,7 +839,7 @@
    "answers": [
     "Ivan nema šalicu."
    ],
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -677,7 +851,24 @@
    "answers": [
     "Ivan nema šalicu"
    ],
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s5",
+   "id": "ec04.s5.meaning",
+   "kind": "meaning",
+   "prompt": "Ana nikad ne gleda televiziju.",
+   "options": [
+    "Ana always watches TV.",
+    "Ana never watches TV.",
+    "Ana rarely watches TV."
+   ],
+   "answer": "Ana never watches TV.",
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -699,7 +890,28 @@
    "answers": [
     "Ana nikad ne gleda televiziju."
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s5",
+   "id": "ec04.s5.hear",
+   "kind": "hear",
+   "tiles": [
+    "uvijek",
+    "Ana",
+    "televiziju",
+    "gleda",
+    "ne",
+    "nikad"
+   ],
+   "answers": [
+    "Ana nikad ne gleda televiziju."
+   ],
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -713,7 +925,7 @@
    "answers": [
     "Ana nikad ne gleda televiziju."
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -726,7 +938,37 @@
    "answers": [
     "Ana nikad ne gleda televiziju."
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s5",
+   "id": "ec04.s5.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana nikad ne gleda televiziju"
+   ],
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s6",
+   "id": "ec04.s6.meaning",
+   "kind": "meaning",
+   "prompt": "Nikad ne pijem kavu.",
+   "options": [
+    "I sometimes drink coffee.",
+    "I never drink coffee.",
+    "I almost never drink coffee."
+   ],
+   "answer": "I never drink coffee.",
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -748,7 +990,27 @@
     "Nikad ne pijem kavu.",
     "Ja nikad ne pijem kavu."
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s6",
+   "id": "ec04.s6.hear",
+   "kind": "hear",
+   "tiles": [
+    "pijem",
+    "kavu",
+    "Nikad",
+    "nije",
+    "ne"
+   ],
+   "answers": [
+    "Nikad ne pijem kavu."
+   ],
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -763,7 +1025,7 @@
     "Nikad ne pijem kavu.",
     "Ja nikad ne pijem kavu."
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -776,7 +1038,7 @@
    "answers": [
     "Nikad ne pijem kavu."
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -789,7 +1051,23 @@
    "answers": [
     "Nikad ne pijem kavu"
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.jos-vise"
+   ],
+   "sentence": "ec04.s7",
+   "id": "ec04.s7.meaning",
+   "kind": "meaning",
+   "prompt": "Goran uopće ne spava.",
+   "options": [
+    "Goran isn't sleeping yet.",
+    "Goran isn't sleeping at all.",
+    "Goran isn't drinking water."
+   ],
+   "answer": "Goran isn't sleeping at all.",
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -806,7 +1084,7 @@
     "više"
    ],
    "answer": "uopće",
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -826,7 +1104,26 @@
    "answers": [
     "Goran uopće ne spava."
    ],
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise"
+   ],
+   "sentence": "ec04.s7",
+   "id": "ec04.s7.hear",
+   "kind": "hear",
+   "tiles": [
+    "ne",
+    "uopće",
+    "Goran",
+    "spava",
+    "više"
+   ],
+   "answers": [
+    "Goran uopće ne spava."
+   ],
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -839,7 +1136,7 @@
    "answers": [
     "Goran uopće ne spava."
    ],
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -851,7 +1148,7 @@
    "answers": [
     "Goran uopće ne spava."
    ],
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -863,7 +1160,23 @@
    "answers": [
     "Goran uopće ne spava"
    ],
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise"
+   ],
+   "sentence": "ec04.s8",
+   "id": "ec04.s8.meaning",
+   "kind": "meaning",
+   "prompt": "Goran još ne spava.",
+   "options": [
+    "Goran isn't sleeping anymore.",
+    "Goran isn't sleeping yet.",
+    "Goran isn't sleeping at all."
+   ],
+   "answer": "Goran isn't sleeping yet.",
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -880,7 +1193,7 @@
     "više"
    ],
    "answer": "još",
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -900,7 +1213,26 @@
    "answers": [
     "Goran još ne spava."
    ],
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise"
+   ],
+   "sentence": "ec04.s8",
+   "id": "ec04.s8.hear",
+   "kind": "hear",
+   "tiles": [
+    "ne",
+    "Goran",
+    "više",
+    "još",
+    "spava"
+   ],
+   "answers": [
+    "Goran još ne spava."
+   ],
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -913,7 +1245,7 @@
    "answers": [
     "Goran još ne spava."
    ],
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -925,7 +1257,7 @@
    "answers": [
     "Goran još ne spava."
    ],
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -937,7 +1269,23 @@
    "answers": [
     "Goran još ne spava"
    ],
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise"
+   ],
+   "sentence": "ec04.s9",
+   "id": "ec04.s9.meaning",
+   "kind": "meaning",
+   "prompt": "Više ne pijem kavu.",
+   "options": [
+    "I don't drink coffee anymore.",
+    "I don't drink coffee yet.",
+    "I don't need coffee."
+   ],
+   "answer": "I don't drink coffee anymore.",
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -954,7 +1302,7 @@
     "Više"
    ],
    "answer": "Više",
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -975,7 +1323,26 @@
     "Više ne pijem kavu.",
     "Ja više ne pijem kavu."
    ],
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise"
+   ],
+   "sentence": "ec04.s9",
+   "id": "ec04.s9.hear",
+   "kind": "hear",
+   "tiles": [
+    "Još",
+    "kavu",
+    "pijem",
+    "Više",
+    "ne"
+   ],
+   "answers": [
+    "Više ne pijem kavu."
+   ],
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -989,7 +1356,7 @@
     "Više ne pijem kavu.",
     "Ja više ne pijem kavu."
    ],
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -1001,7 +1368,7 @@
    "answers": [
     "Više ne pijem kavu."
    ],
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
    "points": [
@@ -1013,7 +1380,23 @@
    "answers": [
     "Više ne pijem kavu"
    ],
-   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all"
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s10",
+   "id": "ec04.s10.meaning",
+   "kind": "meaning",
+   "prompt": "Ana rijetko gleda televiziju.",
+   "options": [
+    "Ana isn't watching TV.",
+    "Ana rarely watches TV.",
+    "Ana never watches TV."
+   ],
+   "answer": "Ana rarely watches TV.",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1030,7 +1413,7 @@
     "često"
    ],
    "answer": "rijetko",
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1050,7 +1433,26 @@
    "answers": [
     "Ana rijetko gleda televiziju."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s10",
+   "id": "ec04.s10.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ana",
+    "gleda",
+    "televiziju",
+    "rijetko",
+    "često"
+   ],
+   "answers": [
+    "Ana rijetko gleda televiziju."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1063,7 +1465,7 @@
    "answers": [
     "Ana rijetko gleda televiziju."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1075,7 +1477,7 @@
    "answers": [
     "Ana rijetko gleda televiziju."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1087,7 +1489,23 @@
    "answers": [
     "Ana rijetko gleda televiziju"
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s11",
+   "id": "ec04.s11.meaning",
+   "kind": "meaning",
+   "prompt": "Ponekad pijem kavu.",
+   "options": [
+    "I never drink coffee.",
+    "I sometimes drink coffee.",
+    "I almost never drink coffee."
+   ],
+   "answer": "I sometimes drink coffee.",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1106,7 +1524,24 @@
     "Ponekad pijem kavu.",
     "Ja ponekad pijem kavu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s11",
+   "id": "ec04.s11.hear",
+   "kind": "hear",
+   "tiles": [
+    "pijem",
+    "Ponekad",
+    "kavu"
+   ],
+   "answers": [
+    "Ponekad pijem kavu."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1120,7 +1555,7 @@
     "Ponekad pijem kavu.",
     "Ja ponekad pijem kavu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1132,7 +1567,7 @@
    "answers": [
     "Ponekad pijem kavu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1144,7 +1579,23 @@
    "answers": [
     "Ponekad pijem kavu"
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s12",
+   "id": "ec04.s12.meaning",
+   "kind": "meaning",
+   "prompt": "Ivan pije kavu svaki dan.",
+   "options": [
+    "I don't need coffee.",
+    "Ivan drinks coffee every day.",
+    "Ivan is surely drinking coffee."
+   ],
+   "answer": "Ivan drinks coffee every day.",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1165,7 +1616,26 @@
     "Ivan pije kavu svaki dan.",
     "Ivan svaki dan pije kavu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s12",
+   "id": "ec04.s12.hear",
+   "kind": "hear",
+   "tiles": [
+    "dan",
+    "Ivan",
+    "pije",
+    "svaki",
+    "kavu"
+   ],
+   "answers": [
+    "Ivan pije kavu svaki dan."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1179,7 +1649,7 @@
     "Ivan pije kavu svaki dan.",
     "Ivan svaki dan pije kavu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1191,7 +1661,36 @@
    "answers": [
     "Ivan pije kavu svaki dan."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s12",
+   "id": "ec04.s12.speak",
+   "kind": "speak",
+   "answers": [
+    "Ivan pije kavu svaki dan"
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s13",
+   "id": "ec04.s13.meaning",
+   "kind": "meaning",
+   "prompt": "Skoro nikad ne pijem kavu.",
+   "options": [
+    "I never drink coffee.",
+    "I sometimes drink coffee.",
+    "I almost never drink coffee."
+   ],
+   "answer": "I almost never drink coffee.",
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -1213,7 +1712,28 @@
    "answers": [
     "Skoro nikad ne pijem kavu."
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s13",
+   "id": "ec04.s13.hear",
+   "kind": "hear",
+   "tiles": [
+    "Skoro",
+    "ne",
+    "nije",
+    "nikad",
+    "kavu",
+    "pijem"
+   ],
+   "answers": [
+    "Skoro nikad ne pijem kavu."
+   ],
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -1227,7 +1747,7 @@
    "answers": [
     "Skoro nikad ne pijem kavu."
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -1240,7 +1760,36 @@
    "answers": [
     "Skoro nikad ne pijem kavu."
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s13",
+   "id": "ec04.s13.speak",
+   "kind": "speak",
+   "answers": [
+    "Skoro nikad ne pijem kavu"
+   ],
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s14",
+   "id": "ec04.s14.meaning",
+   "kind": "meaning",
+   "prompt": "Goran možda spava.",
+   "options": [
+    "Goran isn't sleeping at all.",
+    "Goran isn't sleeping yet.",
+    "Goran might be sleeping."
+   ],
+   "answer": "Goran might be sleeping.",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1257,7 +1806,7 @@
     "možda"
    ],
    "answer": "možda",
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1276,7 +1825,25 @@
    "answers": [
     "Goran možda spava."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s14",
+   "id": "ec04.s14.hear",
+   "kind": "hear",
+   "tiles": [
+    "spava",
+    "sigurno",
+    "možda",
+    "Goran"
+   ],
+   "answers": [
+    "Goran možda spava."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1289,7 +1856,7 @@
    "answers": [
     "Goran možda spava."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1301,7 +1868,7 @@
    "answers": [
     "Goran možda spava."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1313,7 +1880,23 @@
    "answers": [
     "Goran možda spava"
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s15",
+   "id": "ec04.s15.meaning",
+   "kind": "meaning",
+   "prompt": "Ivan sigurno pije kavu.",
+   "options": [
+    "Ivan is eating all the time.",
+    "Ivan is surely drinking coffee.",
+    "Ivan drinks coffee every day."
+   ],
+   "answer": "Ivan is surely drinking coffee.",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1330,7 +1913,7 @@
     "možda"
    ],
    "answer": "sigurno",
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1350,7 +1933,26 @@
    "answers": [
     "Ivan sigurno pije kavu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s15",
+   "id": "ec04.s15.hear",
+   "kind": "hear",
+   "tiles": [
+    "pije",
+    "kavu",
+    "možda",
+    "sigurno",
+    "Ivan"
+   ],
+   "answers": [
+    "Ivan sigurno pije kavu."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1363,7 +1965,7 @@
    "answers": [
     "Ivan sigurno pije kavu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1375,7 +1977,7 @@
    "answers": [
     "Ivan sigurno pije kavu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1387,7 +1989,23 @@
    "answers": [
     "Ivan sigurno pije kavu"
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s16",
+   "id": "ec04.s16.meaning",
+   "kind": "meaning",
+   "prompt": "Ana opet spava.",
+   "options": [
+    "Ana is sleeping again.",
+    "Ana is probably sleeping.",
+    "I'm not sleeping."
+   ],
+   "answer": "Ana is sleeping again.",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1407,7 +2025,24 @@
     "Ana ponovo spava.",
     "Ana ponovno spava."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s16",
+   "id": "ec04.s16.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ana",
+    "opet",
+    "spava"
+   ],
+   "answers": [
+    "Ana opet spava."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1422,7 +2057,7 @@
     "Ana ponovo spava.",
     "Ana ponovno spava."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1434,7 +2069,7 @@
    "answers": [
     "Ana opet spava."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1446,7 +2081,23 @@
    "answers": [
     "Ana opet spava"
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s17",
+   "id": "ec04.s17.meaning",
+   "kind": "meaning",
+   "prompt": "Goran prvi put čita knjigu.",
+   "options": [
+    "I don't have a book.",
+    "Ivan is eating all the time.",
+    "Goran is reading a book for the first time."
+   ],
+   "answer": "Goran is reading a book for the first time.",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1466,7 +2117,26 @@
    "answers": [
     "Goran prvi put čita knjigu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s17",
+   "id": "ec04.s17.hear",
+   "kind": "hear",
+   "tiles": [
+    "Goran",
+    "prvi",
+    "knjigu",
+    "put",
+    "čita"
+   ],
+   "answers": [
+    "Goran prvi put čita knjigu."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1479,7 +2149,7 @@
    "answers": [
     "Goran prvi put čita knjigu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1491,7 +2161,35 @@
    "answers": [
     "Goran prvi put čita knjigu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s17",
+   "id": "ec04.s17.speak",
+   "kind": "speak",
+   "answers": [
+    "Goran prvi put čita knjigu"
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s18",
+   "id": "ec04.s18.meaning",
+   "kind": "meaning",
+   "prompt": "Ana često kuha juhu.",
+   "options": [
+    "Ana often cooks soup.",
+    "Ana is sleeping again.",
+    "Ana is probably sleeping."
+   ],
+   "answer": "Ana often cooks soup.",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1508,7 +2206,7 @@
     "nikad"
    ],
    "answer": "često",
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1528,7 +2226,26 @@
    "answers": [
     "Ana često kuha juhu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s18",
+   "id": "ec04.s18.hear",
+   "kind": "hear",
+   "tiles": [
+    "često",
+    "kuha",
+    "rijetko",
+    "Ana",
+    "juhu"
+   ],
+   "answers": [
+    "Ana često kuha juhu."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1541,7 +2258,7 @@
    "answers": [
     "Ana često kuha juhu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1553,7 +2270,7 @@
    "answers": [
     "Ana često kuha juhu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1565,7 +2282,23 @@
    "answers": [
     "Ana često kuha juhu"
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s19",
+   "id": "ec04.s19.meaning",
+   "kind": "meaning",
+   "prompt": "Obično čitam knjigu.",
+   "options": [
+    "I don't have a book.",
+    "I usually read a book.",
+    "I don't have a glass."
+   ],
+   "answer": "I usually read a book.",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1584,7 +2317,24 @@
     "Obično čitam knjigu.",
     "Ja obično čitam knjigu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s19",
+   "id": "ec04.s19.hear",
+   "kind": "hear",
+   "tiles": [
+    "knjigu",
+    "Obično",
+    "čitam"
+   ],
+   "answers": [
+    "Obično čitam knjigu."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1598,7 +2348,7 @@
     "Obično čitam knjigu.",
     "Ja obično čitam knjigu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1610,7 +2360,7 @@
    "answers": [
     "Obično čitam knjigu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1622,7 +2372,23 @@
    "answers": [
     "Obično čitam knjigu"
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s20",
+   "id": "ec04.s20.meaning",
+   "kind": "meaning",
+   "prompt": "Ivana uvijek sluša mamu.",
+   "options": [
+    "Ana is probably sleeping.",
+    "Ana is sleeping again.",
+    "Ivana always listens to Mom."
+   ],
+   "answer": "Ivana always listens to Mom.",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1639,7 +2405,7 @@
     "ponekad"
    ],
    "answer": "uvijek",
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1659,7 +2425,26 @@
    "answers": [
     "Ivana uvijek sluša mamu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s20",
+   "id": "ec04.s20.hear",
+   "kind": "hear",
+   "tiles": [
+    "ponekad",
+    "sluša",
+    "mamu",
+    "Ivana",
+    "uvijek"
+   ],
+   "answers": [
+    "Ivana uvijek sluša mamu."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1672,7 +2457,7 @@
    "answers": [
     "Ivana uvijek sluša mamu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1684,7 +2469,7 @@
    "answers": [
     "Ivana uvijek sluša mamu."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1696,7 +2481,23 @@
    "answers": [
     "Ivana uvijek sluša mamu"
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s21",
+   "id": "ec04.s21.meaning",
+   "kind": "meaning",
+   "prompt": "Ivan stalno jede.",
+   "options": [
+    "Goran is reading a book for the first time.",
+    "Ivan is eating all the time.",
+    "Ivan is surely drinking coffee."
+   ],
+   "answer": "Ivan is eating all the time.",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1714,7 +2515,24 @@
    "answers": [
     "Ivan stalno jede."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s21",
+   "id": "ec04.s21.hear",
+   "kind": "hear",
+   "tiles": [
+    "jede",
+    "stalno",
+    "Ivan"
+   ],
+   "answers": [
+    "Ivan stalno jede."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1727,7 +2545,7 @@
    "answers": [
     "Ivan stalno jede."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1739,7 +2557,7 @@
    "answers": [
     "Ivan stalno jede."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1751,7 +2569,23 @@
    "answers": [
     "Ivan stalno jede"
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s22",
+   "id": "ec04.s22.meaning",
+   "kind": "meaning",
+   "prompt": "Ana vjerojatno spava.",
+   "options": [
+    "Ana is sleeping again.",
+    "I'm not sleeping.",
+    "Ana is probably sleeping."
+   ],
+   "answer": "Ana is probably sleeping.",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1768,7 +2602,7 @@
     "opet"
    ],
    "answer": "vjerojatno",
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1787,7 +2621,25 @@
    "answers": [
     "Ana vjerojatno spava."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s22",
+   "id": "ec04.s22.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ana",
+    "spava",
+    "vjerojatno",
+    "sigurno"
+   ],
+   "answers": [
+    "Ana vjerojatno spava."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1800,7 +2652,7 @@
    "answers": [
     "Ana vjerojatno spava."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1812,7 +2664,7 @@
    "answers": [
     "Ana vjerojatno spava."
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
    "points": [
@@ -1824,7 +2676,23 @@
    "answers": [
     "Ana vjerojatno spava"
    ],
-   "explain": "Words like često, možda, opet usually sit before the verb; svaki dan often goes last"
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s23",
+   "id": "ec04.s23.meaning",
+   "kind": "meaning",
+   "prompt": "Ne spavam.",
+   "options": [
+    "I'm not sleeping.",
+    "She's not sleeping.",
+    "We're not sleeping."
+   ],
+   "answer": "I'm not sleeping.",
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -1842,7 +2710,23 @@
     "Ne spavam.",
     "Ja ne spavam."
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s23",
+   "id": "ec04.s23.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ne",
+    "spavam"
+   ],
+   "answers": [
+    "Ne spavam."
+   ],
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -1856,7 +2740,7 @@
     "Ne spavam.",
     "Ja ne spavam."
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -1868,7 +2752,7 @@
    "answers": [
     "Ne spavam."
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -1880,7 +2764,23 @@
    "answers": [
     "Ne spavam"
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s24",
+   "id": "ec04.s24.meaning",
+   "kind": "meaning",
+   "prompt": "Goran ne pije vodu.",
+   "options": [
+    "Goran isn't drinking water.",
+    "Goran isn't sleeping yet.",
+    "Goran isn't sleeping at all."
+   ],
+   "answer": "Goran isn't drinking water.",
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -1900,7 +2800,26 @@
    "answers": [
     "Goran ne pije vodu."
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s24",
+   "id": "ec04.s24.hear",
+   "kind": "hear",
+   "tiles": [
+    "vodu",
+    "nije",
+    "pije",
+    "Goran",
+    "ne"
+   ],
+   "answers": [
+    "Goran ne pije vodu."
+   ],
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -1913,7 +2832,7 @@
    "answers": [
     "Goran ne pije vodu."
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -1925,7 +2844,7 @@
    "answers": [
     "Goran ne pije vodu."
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
   },
   {
    "points": [
@@ -1937,7 +2856,23 @@
    "answers": [
     "Goran ne pije vodu"
    ],
-   "explain": "Negate with ne right before the verb: ne gleda, ne trebam"
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
+  },
+  {
+   "points": [
+    "ec04.nemam"
+   ],
+   "sentence": "ec04.s25",
+   "id": "ec04.s25.meaning",
+   "kind": "meaning",
+   "prompt": "Nemam knjigu.",
+   "options": [
+    "I don't have a glass.",
+    "I usually read a book.",
+    "I don't have a book."
+   ],
+   "answer": "I don't have a book.",
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -1953,7 +2888,7 @@
     "Ne imam"
    ],
    "answer": "Nemam",
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -1971,7 +2906,23 @@
     "Nemam knjigu.",
     "Ja nemam knjigu."
    ],
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
+  },
+  {
+   "points": [
+    "ec04.nemam"
+   ],
+   "sentence": "ec04.s25",
+   "id": "ec04.s25.hear",
+   "kind": "hear",
+   "tiles": [
+    "Nemam",
+    "knjigu"
+   ],
+   "answers": [
+    "Nemam knjigu."
+   ],
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -1985,7 +2936,7 @@
     "Nemam knjigu.",
     "Ja nemam knjigu."
    ],
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -1997,7 +2948,7 @@
    "answers": [
     "Nemam knjigu."
    ],
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
    "points": [
@@ -2009,7 +2960,24 @@
    "answers": [
     "Nemam knjigu"
    ],
-   "explain": "ne + imati fuses into one word: nemam, nema"
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s26",
+   "id": "ec04.s26.meaning",
+   "kind": "meaning",
+   "prompt": "Marko nikad ne pleše.",
+   "options": [
+    "Marko never dances.",
+    "Ana never watches TV.",
+    "I never drink coffee."
+   ],
+   "answer": "Marko never dances.",
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -2030,7 +2998,27 @@
    "answers": [
     "Marko nikad ne pleše."
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s26",
+   "id": "ec04.s26.hear",
+   "kind": "hear",
+   "tiles": [
+    "Marko",
+    "pleše",
+    "uvijek",
+    "nikad",
+    "ne"
+   ],
+   "answers": [
+    "Marko nikad ne pleše."
+   ],
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -2044,7 +3032,7 @@
    "answers": [
     "Marko nikad ne pleše."
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -2057,7 +3045,7 @@
    "answers": [
     "Marko nikad ne pleše."
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -2070,7 +3058,7 @@
    "answers": [
     "Marko nikad ne pleše"
    ],
-   "explain": "nikad (never) keeps the ne: nikad ne pijem"
+   "explain": "nikad (never) keeps ne: Nikad ne pijem kavu."
   }
  ],
  "forms": {
@@ -2402,15 +3390,128 @@
    [
     "imam",
     "pres-1"
+   ]
+  ],
+  "nemati": [
+   [
+    "nemati",
+    "inf"
    ],
    [
     "nema",
-    "neg pres-3"
+    "pres-3"
    ],
    [
     "nemam",
-    "neg pres-1"
+    "pres-1"
    ]
   ]
- }
+ },
+ "words": [
+  {
+   "form": "ne",
+   "lemma": "ne",
+   "en": "not"
+  },
+  {
+   "form": "nemam",
+   "lemma": "nemati",
+   "en": "not have (ne + imati)"
+  },
+  {
+   "form": "čašu",
+   "lemma": "čaša",
+   "en": "glass"
+  },
+  {
+   "form": "nema",
+   "lemma": "nemati",
+   "en": "not have (ne + imati)"
+  },
+  {
+   "form": "šalicu",
+   "lemma": "šalica",
+   "en": "cup, mug"
+  },
+  {
+   "form": "nikad",
+   "lemma": "nikad",
+   "en": "never"
+  },
+  {
+   "form": "uopće",
+   "lemma": "uopće",
+   "en": "at all (uopće ne: not at all)"
+  },
+  {
+   "form": "više",
+   "lemma": "više",
+   "en": "more (više ne: not anymore)"
+  },
+  {
+   "form": "rijetko",
+   "lemma": "rijetko",
+   "en": "rarely"
+  },
+  {
+   "form": "ponekad",
+   "lemma": "ponekad",
+   "en": "sometimes"
+  },
+  {
+   "form": "svaki",
+   "lemma": "svaki",
+   "en": "every"
+  },
+  {
+   "form": "skoro",
+   "lemma": "skoro",
+   "en": "almost"
+  },
+  {
+   "form": "možda",
+   "lemma": "možda",
+   "en": "maybe"
+  },
+  {
+   "form": "sigurno",
+   "lemma": "sigurno",
+   "en": "surely"
+  },
+  {
+   "form": "opet",
+   "lemma": "opet",
+   "en": "again"
+  },
+  {
+   "form": "prvi",
+   "lemma": "prvi",
+   "en": "first"
+  },
+  {
+   "form": "put",
+   "lemma": "put",
+   "en": "time (prvi put: the first time)"
+  },
+  {
+   "form": "često",
+   "lemma": "često",
+   "en": "often"
+  },
+  {
+   "form": "obično",
+   "lemma": "obično",
+   "en": "usually"
+  },
+  {
+   "form": "stalno",
+   "lemma": "stalno",
+   "en": "all the time"
+  },
+  {
+   "form": "vjerojatno",
+   "lemma": "vjerojatno",
+   "en": "probably"
+  }
+ ]
 }

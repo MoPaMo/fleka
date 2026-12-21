@@ -30,6 +30,8 @@ public enum AnswerFlag: Sendable, Equatable {
     case missingDiacritics(typed: String, expected: String)
     case cSwap(typed: String, expected: String)
     case typo(typed: String, expected: String)
+    /// Same words in another order that Croatian allows; the usual order is shown.
+    case wordOrder(expected: String)
 }
 
 /// "You wrote kava (N sg); this needs kavu (A sg)."
@@ -98,6 +100,10 @@ public enum AnswerChecker {
 
         if typedFoldedWords.count == expectedFoldedWords.count,
            typedFoldedWords.sorted() == expectedFoldedWords.sorted() {
+            if freeOrderAllowed(typed: typedFoldedWords, expected: expectedFoldedWords) {
+                return CheckResult(accepted: true, closestAnswer: best.answer, flags: [.wordOrder(expected: best.answer)],
+                                   diagnoses: [], wrongWordIndices: [], wordOrderOnly: true)
+            }
             let wrong = typedFoldedWords.indices.filter { typedFoldedWords[$0] != expectedFoldedWords[$0] }
             return CheckResult(accepted: false, closestAnswer: best.answer, flags: [], diagnoses: [], wrongWordIndices: wrong, wordOrderOnly: true)
         }
@@ -135,6 +141,37 @@ public enum AnswerChecker {
         let isAccepted = wrong.isEmpty && !hasStructuralError && typos.count == 1
         return CheckResult(accepted: isAccepted, closestAnswer: best.answer, flags: isAccepted ? typos : [],
                            diagnoses: diagnoses, wrongWordIndices: wrong, wordOrderOnly: false)
+    }
+
+    // MARK: - Word order
+
+    /// Words that must sit in second position (folded spelling).
+    static let secondPosition: Set<String> = [
+        "je", "sam", "si", "smo", "ste", "su", "se", "mi", "ti", "mu", "joj", "nam", "vam", "im", "me", "te",
+        "ga", "ju", "nas", "vas", "ih", "li", "bi", "bih", "bismo", "biste", "cu", "ces", "ce", "cemo", "cete",
+    ]
+    /// Words glued to the word after them: ne and prepositions.
+    static let gluedToNext: Set<String> = [
+        "ne", "ni", "u", "na", "za", "oko", "s", "sa", "k", "ka", "kod", "iz", "od", "do", "o", "po", "pri",
+        "prema", "bez", "uz", "kroz", "pod", "nad", "pred", "medu", "izmedu", "preko", "osim", "protiv",
+    ]
+    /// Question words stay first.
+    static let questionWords: Set<String> = [
+        "sto", "tko", "koga", "kome", "kamo", "kuda", "gdje", "kada", "kad", "kako", "koliko", "kakav", "kakva",
+        "kakvo", "zasto", "ciji", "koji", "koja", "koje", "odakle",
+    ]
+
+    /// Croatian word order is free, except for second-position words, words glued to the next one,
+    /// and question words, which stay first.
+    static func freeOrderAllowed(typed: [String], expected: [String]) -> Bool {
+        if expected.contains(where: { secondPosition.contains($0) }) { return false }
+        if let first = expected.first, questionWords.contains(first), typed.first != first { return false }
+        for (index, word) in expected.enumerated() where gluedToNext.contains(word) && index + 1 < expected.count {
+            let next = expected[index + 1]
+            let kept = typed.indices.contains { j in typed[j] == word && j + 1 < typed.count && typed[j + 1] == next }
+            if !kept { return false }
+        }
+        return true
     }
 
     // MARK: - Diacritics

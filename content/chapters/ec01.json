@@ -3,131 +3,125 @@
  "number": 1,
  "title": "Alphabet and Pronunciation",
  "unit": 1,
+ "unitName": "Basics",
  "ecUrl": "https://www.easy-croatian.com/2014/11/1.html",
  "grammarPoints": [
   {
    "id": "ec01.cc",
-   "title": "č and ć",
-   "terms": [],
-   "intro": [
-    "č sounds like ch in child.",
-    "ć is a softer ch. Many Croatians say both alike, but spelling keeps them apart."
-   ],
-   "table": [
-    [
-     "č",
-     "čaša (glass)"
-    ],
-    [
-     "ć",
-     "noć (night)"
-    ]
-   ],
-   "example": "ec01.s1"
+   "title": "Croatian is spelled as it sounds",
+   "rule": "One letter, one sound. c = ts, č = hard ch, ć = soft ch.",
+   "teach": [
+    {
+     "text": [
+      "Croatian spelling is wonderfully honest: **one letter, one sound**, always. Once you know the letters, you can read any word aloud.",
+      "Three letters look alike but differ:"
+     ],
+     "table": [
+      [
+       "c",
+       "ts, as in cats",
+       "zec (rabbit)"
+      ],
+      [
+       "č",
+       "ch, as in church",
+       "čaša (glass)"
+      ],
+      [
+       "ć",
+       "a softer ch",
+       "noć (night)"
+      ]
+     ],
+     "examples": [
+      "ec01.s8",
+      "ec01.s1",
+      "ec01.s5"
+     ]
+    },
+    {
+     "text": [
+      "Many Croatians pronounce č and ć almost the same, so don't stress about the sound. But the spelling is fixed, like English *their* and *there*: learn which one a word uses."
+     ],
+     "question": {
+      "prompt": "Which letter sounds like ts?",
+      "options": [
+       "c",
+       "č",
+       "ć"
+      ],
+      "answer": "c",
+      "explain": "c is always ts: zec. č and ć are the two ch sounds."
+     }
+    }
+   ]
   },
   {
    "id": "ec01.hooks",
-   "title": "š, ž, đ and the pairs dž, lj, nj",
-   "terms": [],
-   "intro": [
-    "š = sh, ž = s in pleasure, đ = j in joke.",
-    "dž, lj and nj each count as one letter."
-   ],
-   "table": [
-    [
-     "š",
-     "šalica"
-    ],
-    [
-     "ž",
-     "jež"
-    ],
-    [
-     "đ",
-     "vođa"
-    ],
-    [
-     "lj",
-     "ljudi"
-    ],
-    [
-     "nj",
-     "svinja"
-    ]
-   ],
-   "example": "ec01.s3"
-  }
- ],
- "words": [
-  {
-   "form": "čaša",
-   "lemma": "čaša",
-   "en": "glass"
-  },
-  {
-   "form": "džep",
-   "lemma": "džep",
-   "en": "pocket"
-  },
-  {
-   "form": "jež",
-   "lemma": "jež",
-   "en": "hedgehog"
-  },
-  {
-   "form": "ljudi",
-   "lemma": "ljudi",
-   "en": "people"
-  },
-  {
-   "form": "noć",
-   "lemma": "noć",
-   "en": "night"
-  },
-  {
-   "form": "svinja",
-   "lemma": "svinja",
-   "en": "pig"
-  },
-  {
-   "form": "vođa",
-   "lemma": "vođa",
-   "en": "leader"
-  },
-  {
-   "form": "zec",
-   "lemma": "zec",
-   "en": "rabbit"
-  },
-  {
-   "form": "krv",
-   "lemma": "krv",
-   "en": "blood"
-  },
-  {
-   "form": "lijepo",
-   "lemma": "lijepo",
-   "en": "beautifully"
-  },
-  {
-   "form": "prije",
-   "lemma": "prije",
-   "en": "before"
-  },
-  {
-   "form": "šalica",
-   "lemma": "šalica",
-   "en": "cup, mug"
-  },
-  {
-   "form": "dobar",
-   "lemma": "dobar",
-   "en": "good"
-  },
-  {
-   "form": "dan",
-   "lemma": "dan",
-   "en": "day"
+   "title": "Hooks and letter pairs",
+   "rule": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters.",
+   "teach": [
+    {
+     "text": [
+      "A little hook changes the sound of a letter:"
+     ],
+     "table": [
+      [
+       "s → **š**",
+       "sh, as in ship",
+       "šalica (cup)"
+      ],
+      [
+       "z → **ž**",
+       "s in pleasure",
+       "jež (hedgehog)"
+      ],
+      [
+       "d → **đ**",
+       "j in joke",
+       "vođa (leader)"
+      ]
+     ],
+     "examples": [
+      "ec01.s12",
+      "ec01.s3",
+      "ec01.s7"
+     ]
+    },
+    {
+     "text": [
+      "Three sounds are written with two letters but count as one: **dž** (a harder đ), **lj** (like lli in million) and **nj** (like ni in onion). And **j** is always the y in *yes*."
+     ],
+     "table": [
+      [
+       "dž",
+       "džep (pocket)"
+      ],
+      [
+       "lj",
+       "ljudi (people)"
+      ],
+      [
+       "nj",
+       "svinja (pig)"
+      ]
+     ],
+     "examples": [
+      "ec01.s2",
+      "ec01.s4"
+     ],
+     "question": {
+      "prompt": "How do you spell the sh sound?",
+      "options": [
+       "š",
+       "s",
+       "ž"
+      ],
+      "answer": "š",
+      "explain": "s with a hook is sh: šalica."
+     }
+    }
+   ]
   }
  ],
  "tip": {
@@ -144,11 +138,11 @@
    "rows": [
     [
      "c",
-     "tz in tzar"
+     "ts in cats"
     ],
     [
      "č",
-     "ch in child"
+     "ch in church"
     ],
     [
      "ć",
@@ -164,7 +158,7 @@
     ],
     [
      "j",
-     "y in you"
+     "y in yes"
     ],
     [
      "lj",
@@ -240,7 +234,7 @@
   {
    "id": "ec01.s10",
    "hr": "lijepo",
-   "en": "beautifully"
+   "en": "nice"
   },
   {
    "id": "ec01.s11",
@@ -264,6 +258,22 @@
     "ec01.cc"
    ],
    "sentence": "ec01.s1",
+   "id": "ec01.s1.meaning",
+   "kind": "meaning",
+   "prompt": "čaša",
+   "options": [
+    "blood",
+    "glass",
+    "before"
+   ],
+   "answer": "glass",
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s1",
    "id": "ec01.s1.pick",
    "kind": "pickForm",
    "prompt": "___",
@@ -274,7 +284,7 @@
     "čaša"
    ],
    "answer": "čaša",
-   "explain": "č is a hard ch (child), ć a softer one; many speakers say them alike, but spelling keeps them apart"
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
   },
   {
    "points": [
@@ -291,7 +301,7 @@
     "š"
    ],
    "answer": "š",
-   "explain": "č is a hard ch (child), ć a softer one; many speakers say them alike, but spelling keeps them apart"
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
   },
   {
    "points": [
@@ -304,7 +314,7 @@
    "answers": [
     "čaša"
    ],
-   "explain": "č is a hard ch (child), ć a softer one; many speakers say them alike, but spelling keeps them apart"
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
   },
   {
    "points": [
@@ -316,7 +326,7 @@
    "answers": [
     "čaša"
    ],
-   "explain": "č is a hard ch (child), ć a softer one; many speakers say them alike, but spelling keeps them apart"
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
   },
   {
    "points": [
@@ -328,7 +338,23 @@
    "answers": [
     "čaša"
    ],
-   "explain": "č is a hard ch (child), ć a softer one; many speakers say them alike, but spelling keeps them apart"
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s2",
+   "id": "ec01.s2.meaning",
+   "kind": "meaning",
+   "prompt": "džep",
+   "options": [
+    "pocket",
+    "blood",
+    "before"
+   ],
+   "answer": "pocket",
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -345,7 +371,7 @@
     "đep"
    ],
    "answer": "džep",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -358,7 +384,7 @@
    "answers": [
     "džep"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -370,7 +396,7 @@
    "answers": [
     "džep"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -382,7 +408,23 @@
    "answers": [
     "džep"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s3",
+   "id": "ec01.s3.meaning",
+   "kind": "meaning",
+   "prompt": "jež",
+   "options": [
+    "blood",
+    "hedgehog",
+    "before"
+   ],
+   "answer": "hedgehog",
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -399,7 +441,7 @@
     "ješ"
    ],
    "answer": "jež",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -412,7 +454,7 @@
    "answers": [
     "jež"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -424,7 +466,7 @@
    "answers": [
     "jež"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -436,7 +478,23 @@
    "answers": [
     "jež"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s4",
+   "id": "ec01.s4.meaning",
+   "kind": "meaning",
+   "prompt": "ljudi",
+   "options": [
+    "blood",
+    "before",
+    "people"
+   ],
+   "answer": "people",
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -453,7 +511,7 @@
     "ludi"
    ],
    "answer": "ljudi",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -466,7 +524,7 @@
    "answers": [
     "ljudi"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -478,7 +536,7 @@
    "answers": [
     "ljudi"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -490,7 +548,23 @@
    "answers": [
     "ljudi"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s5",
+   "id": "ec01.s5.meaning",
+   "kind": "meaning",
+   "prompt": "noć",
+   "options": [
+    "before",
+    "blood",
+    "night"
+   ],
+   "answer": "night",
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
   },
   {
    "points": [
@@ -507,7 +581,7 @@
     "noc"
    ],
    "answer": "noć",
-   "explain": "č is a hard ch (child), ć a softer one; many speakers say them alike, but spelling keeps them apart"
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
   },
   {
    "points": [
@@ -520,7 +594,7 @@
    "answers": [
     "noć"
    ],
-   "explain": "č is a hard ch (child), ć a softer one; many speakers say them alike, but spelling keeps them apart"
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
   },
   {
    "points": [
@@ -532,7 +606,7 @@
    "answers": [
     "noć"
    ],
-   "explain": "č is a hard ch (child), ć a softer one; many speakers say them alike, but spelling keeps them apart"
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
   },
   {
    "points": [
@@ -544,7 +618,23 @@
    "answers": [
     "noć"
    ],
-   "explain": "č is a hard ch (child), ć a softer one; many speakers say them alike, but spelling keeps them apart"
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s6",
+   "id": "ec01.s6.meaning",
+   "kind": "meaning",
+   "prompt": "svinja",
+   "options": [
+    "pig",
+    "before",
+    "blood"
+   ],
+   "answer": "pig",
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -561,7 +651,7 @@
     "svina"
    ],
    "answer": "svinja",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -574,7 +664,7 @@
    "answers": [
     "svinja"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -586,7 +676,7 @@
    "answers": [
     "svinja"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -598,7 +688,23 @@
    "answers": [
     "svinja"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s7",
+   "id": "ec01.s7.meaning",
+   "kind": "meaning",
+   "prompt": "vođa",
+   "options": [
+    "blood",
+    "before",
+    "leader"
+   ],
+   "answer": "leader",
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -610,12 +716,12 @@
    "prompt": "___",
    "en": "leader",
    "options": [
-    "vodža",
     "voda",
+    "vodža",
     "vođa"
    ],
    "answer": "vođa",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -628,7 +734,7 @@
    "answers": [
     "vođa"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -640,7 +746,7 @@
    "answers": [
     "vođa"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -652,7 +758,23 @@
    "answers": [
     "vođa"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s8",
+   "id": "ec01.s8.meaning",
+   "kind": "meaning",
+   "prompt": "zec",
+   "options": [
+    "rabbit",
+    "before",
+    "blood"
+   ],
+   "answer": "rabbit",
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
   },
   {
    "points": [
@@ -669,7 +791,7 @@
     "zets"
    ],
    "answer": "zec",
-   "explain": "č is a hard ch (child), ć a softer one; many speakers say them alike, but spelling keeps them apart"
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
   },
   {
    "points": [
@@ -682,7 +804,7 @@
    "answers": [
     "zec"
    ],
-   "explain": "č is a hard ch (child), ć a softer one; many speakers say them alike, but spelling keeps them apart"
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
   },
   {
    "points": [
@@ -694,7 +816,7 @@
    "answers": [
     "zec"
    ],
-   "explain": "č is a hard ch (child), ć a softer one; many speakers say them alike, but spelling keeps them apart"
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
   },
   {
    "points": [
@@ -706,7 +828,23 @@
    "answers": [
     "zec"
    ],
-   "explain": "č is a hard ch (child), ć a softer one; many speakers say them alike, but spelling keeps them apart"
+   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s9",
+   "id": "ec01.s9.meaning",
+   "kind": "meaning",
+   "prompt": "krv",
+   "options": [
+    "before",
+    "blood",
+    "cup"
+   ],
+   "answer": "blood",
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -723,7 +861,7 @@
     "krv"
    ],
    "answer": "krv",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -736,7 +874,7 @@
    "answers": [
     "krv"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -748,7 +886,7 @@
    "answers": [
     "krv"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -760,7 +898,23 @@
    "answers": [
     "krv"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s10",
+   "id": "ec01.s10.meaning",
+   "kind": "meaning",
+   "prompt": "lijepo",
+   "options": [
+    "blood",
+    "before",
+    "nice"
+   ],
+   "answer": "nice",
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -770,14 +924,14 @@
    "id": "ec01.s10.pick",
    "kind": "pickForm",
    "prompt": "___",
-   "en": "beautifully",
+   "en": "nice",
    "options": [
     "ljepo",
     "lepo",
     "lijepo"
    ],
    "answer": "lijepo",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -786,11 +940,11 @@
    "sentence": "ec01.s10",
    "id": "ec01.s10.translate",
    "kind": "translate",
-   "en": "beautifully",
+   "en": "nice",
    "answers": [
     "lijepo"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -802,7 +956,7 @@
    "answers": [
     "lijepo"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -814,7 +968,23 @@
    "answers": [
     "lijepo"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s11",
+   "id": "ec01.s11.meaning",
+   "kind": "meaning",
+   "prompt": "prije",
+   "options": [
+    "cup",
+    "before",
+    "blood"
+   ],
+   "answer": "before",
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -831,7 +1001,7 @@
     "prje"
    ],
    "answer": "prije",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -844,7 +1014,7 @@
    "answers": [
     "prije"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -856,7 +1026,7 @@
    "answers": [
     "prije"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -868,7 +1038,23 @@
    "answers": [
     "prije"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s12",
+   "id": "ec01.s12.meaning",
+   "kind": "meaning",
+   "prompt": "šalica",
+   "options": [
+    "cup",
+    "blood",
+    "before"
+   ],
+   "answer": "cup",
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -885,7 +1071,7 @@
     "salica"
    ],
    "answer": "šalica",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -898,7 +1084,7 @@
    "answers": [
     "šalica"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -910,7 +1096,7 @@
    "answers": [
     "šalica"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -922,7 +1108,23 @@
    "answers": [
     "šalica"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s13",
+   "id": "ec01.s13.meaning",
+   "kind": "meaning",
+   "prompt": "Dobar dan!",
+   "options": [
+    "before",
+    "Good day!",
+    "blood"
+   ],
+   "answer": "Good day!",
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -939,7 +1141,23 @@
    "answers": [
     "Dobar dan!"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s13",
+   "id": "ec01.s13.hear",
+   "kind": "hear",
+   "tiles": [
+    "Dobar",
+    "dan"
+   ],
+   "answers": [
+    "Dobar dan!"
+   ],
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -952,7 +1170,7 @@
    "answers": [
     "Dobar dan!"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -964,7 +1182,7 @@
    "answers": [
     "Dobar dan!"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   },
   {
    "points": [
@@ -976,7 +1194,7 @@
    "answers": [
     "Dobar dan"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj and nj each count as one letter"
+   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
   }
  ],
  "forms": {
@@ -1034,5 +1252,77 @@
     "DL sg"
    ]
   ]
- }
+ },
+ "words": [
+  {
+   "form": "čaša",
+   "lemma": "čaša",
+   "en": "glass"
+  },
+  {
+   "form": "džep",
+   "lemma": "džep",
+   "en": "pocket"
+  },
+  {
+   "form": "jež",
+   "lemma": "jež",
+   "en": "hedgehog"
+  },
+  {
+   "form": "ljudi",
+   "lemma": "ljudi",
+   "en": "people"
+  },
+  {
+   "form": "noć",
+   "lemma": "noć",
+   "en": "night"
+  },
+  {
+   "form": "svinja",
+   "lemma": "svinja",
+   "en": "pig"
+  },
+  {
+   "form": "vođa",
+   "lemma": "vođa",
+   "en": "leader"
+  },
+  {
+   "form": "zec",
+   "lemma": "zec",
+   "en": "rabbit"
+  },
+  {
+   "form": "krv",
+   "lemma": "krv",
+   "en": "blood"
+  },
+  {
+   "form": "lijepo",
+   "lemma": "lijepo",
+   "en": "nice, beautifully"
+  },
+  {
+   "form": "prije",
+   "lemma": "prije",
+   "en": "before"
+  },
+  {
+   "form": "šalica",
+   "lemma": "šalica",
+   "en": "cup, mug"
+  },
+  {
+   "form": "dobar",
+   "lemma": "dobar",
+   "en": "good"
+  },
+  {
+   "form": "dan",
+   "lemma": "dan",
+   "en": "day"
+  }
+ ]
 }

@@ -33,6 +33,29 @@ public struct GrammarPoint: Codable, Sendable, Identifiable, Equatable {
     public let table: [[String]]?
     /// A sentence id to play under the intro.
     public let example: String?
+    /// The short teaching sequence: 2 to 4 cards shown before the point's first exercise.
+    public let teach: [TeachCard]?
+    /// The rule in one line, shown after a mistake.
+    public let rule: String?
+}
+
+/// One screen of teaching. Text may mark the part that matters with **bold**.
+public struct TeachCard: Codable, Sendable, Equatable {
+    public let title: String?
+    public let text: [String]
+    public let table: [[String]]?
+    /// Sentence ids to show and play.
+    public let examples: [String]?
+    /// A quick check at the end of the card.
+    public let question: TeachQuestion?
+}
+
+public struct TeachQuestion: Codable, Sendable, Equatable {
+    public let prompt: String
+    public let en: String?
+    public let options: [String]
+    public let answer: String
+    public let explain: String
 }
 
 /// A word form with its dictionary form and English meaning.
@@ -68,7 +91,7 @@ public struct AudioHint: Codable, Sendable, Equatable {
 }
 
 public enum ExerciseKind: String, Codable, Sendable {
-    case pickForm, chips, build, translate, listen, speak, clitic, transform, aspect, grid, dialogue, write
+    case pickForm, chips, build, translate, listen, speak, meaning, hear, match, clitic, transform, aspect, grid, dialogue, write
 }
 
 public struct Exercise: Codable, Sendable, Identifiable, Equatable {
@@ -83,6 +106,25 @@ public struct Exercise: Codable, Sendable, Identifiable, Equatable {
     public let answers: [String]?
     public let tiles: [String]?
     public let explain: String?
+    /// Match exercises: [Croatian, English] pairs.
+    public let pairs: [[String]]?
+
+    public init(id: String, kind: String, points: [String]? = nil, sentence: String? = nil, prompt: String? = nil,
+                en: String? = nil, options: [String]? = nil, answer: String? = nil, answers: [String]? = nil,
+                tiles: [String]? = nil, explain: String? = nil, pairs: [[String]]? = nil) {
+        self.id = id
+        self.kind = kind
+        self.points = points
+        self.sentence = sentence
+        self.prompt = prompt
+        self.en = en
+        self.options = options
+        self.answer = answer
+        self.answers = answers
+        self.tiles = tiles
+        self.explain = explain
+        self.pairs = pairs
+    }
 
     /// nil for kinds this build doesn't know yet, so newer content packs still load.
     public var type: ExerciseKind? { ExerciseKind(rawValue: kind) }
