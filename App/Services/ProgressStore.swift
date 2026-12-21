@@ -116,12 +116,12 @@ final class ProgressStore: ObservableObject {
     private static func demoProgress() -> CourseProgress {
         var demo = CourseProgress()
         demo.levels = ["ec01": 4, "ec02": 6, "ec03": 2]
-        demo.xp = 1240
+        demo.xp = 310
         demo.streak = 6
         demo.streakFreezes = 1
         demo.lastPracticeDay = CourseProgress.day(.now, .current)
         var today = DayStats()
-        today.xp = 35
+        today.xp = 12
         today.lessons = 1
         today.bestCombo = 6
         demo.days[CourseProgress.day(.now, .current)] = today

@@ -76,13 +76,17 @@ final class LessonModel: ObservableObject {
         total = playable.count
         if playable.isEmpty { phase = .finished }
         if arguments.contains("-finishNow"), total > 0 {
-            xp = 86
+            xp = 14
             bestCombo = 7
             firstTryCorrect = total
             index = queue.count
             phase = .finished
         } else if arguments.contains("-showFeedback"), let exercise = current {
-            submit(correct: false, solution: exercise.acceptedAnswers.first, typed: "Ana čita knjiga.",
+            var solution = exercise.acceptedAnswers.first
+            if let answer = exercise.answer, let prompt = exercise.prompt, prompt.contains(Blank.marker) {
+                solution = Blank.fill(prompt, with: answer).sentence
+            }
+            submit(correct: false, solution: solution, typed: "Sestra jede jabuka.",
                    lines: exercise.explain.map { [$0] } ?? [])
         }
     }
@@ -92,7 +96,7 @@ final class LessonModel: ObservableObject {
     var progress: Double { queue.isEmpty ? 1 : Double(index) / Double(queue.count) }
     var accuracy: Double { total == 0 ? 1 : Double(firstTryCorrect) / Double(total) }
     var isPerfect: Bool { missed.isEmpty && total > 0 }
-    var perfectBonus: Int { isPerfect ? 10 : 0 }
+    var perfectBonus: Int { isPerfect ? 5 : 0 }
 
     func sentence(for exercise: Exercise) -> Sentence? { exercise.sentence.flatMap { sentences[$0] } }
     func sentence(id: String?) -> Sentence? { id.flatMap { sentences[$0] } }
@@ -159,7 +163,7 @@ final class LessonModel: ObservableObject {
         if correct {
             combo += 1
             bestCombo = max(bestCombo, combo)
-            xp += 10 + min(combo, 5) * 2
+            xp += combo >= 5 ? 2 : 1
             if firstTry {
                 firstTryCorrect += 1
                 rightFirstTime.insert(exercise.id)

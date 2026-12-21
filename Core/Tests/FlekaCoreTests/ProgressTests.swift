@@ -90,7 +90,7 @@ final class ProgressTests: XCTestCase {
         XCTAssertEqual(progress.xp, 300)
         XCTAssertEqual(progress.streak, 2)
         XCTAssertEqual(progress.levels, [:])
-        XCTAssertEqual(progress.dailyGoal, 50)
+        XCTAssertEqual(progress.dailyGoal, 20)
         XCTAssertEqual(progress.version, CourseProgress.currentVersion)
         let again = try JSONDecoder().decode(CourseProgress.self, from: JSONEncoder().encode(progress))
         XCTAssertEqual(again, progress)

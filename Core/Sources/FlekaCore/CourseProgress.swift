@@ -95,7 +95,8 @@ public struct CourseProgress: Codable, Sendable, Equatable {
     /// Grammar points whose teaching cards you have been through.
     public var introducedPoints: Set<String> = []
     public var days: [String: DayStats] = [:]
-    public var dailyGoal = 50
+    /// XP per day; a lesson earns roughly 10 to 20.
+    public var dailyGoal = 20
     public var streakFreezes = 0
     public var chestsOpened: Set<String> = []
     /// Exercise id -> when you last got it wrong. Cleared when you get it right.
@@ -115,7 +116,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         seenWords = try c.decodeIfPresent(Set<String>.self, forKey: .seenWords) ?? []
         introducedPoints = try c.decodeIfPresent(Set<String>.self, forKey: .introducedPoints) ?? []
         days = try c.decodeIfPresent([String: DayStats].self, forKey: .days) ?? [:]
-        dailyGoal = try c.decodeIfPresent(Int.self, forKey: .dailyGoal) ?? 50
+        dailyGoal = try c.decodeIfPresent(Int.self, forKey: .dailyGoal) ?? 20
         streakFreezes = try c.decodeIfPresent(Int.self, forKey: .streakFreezes) ?? 0
         chestsOpened = try c.decodeIfPresent(Set<String>.self, forKey: .chestsOpened) ?? []
         mistakes = try c.decodeIfPresent([String: Date].self, forKey: .mistakes) ?? [:]
@@ -265,7 +266,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         guard canOpenChest(now: now, calendar: calendar) else { return nil }
         let today = CourseProgress.day(now, calendar)
         chestsOpened.insert(today)
-        let bonus = 20 + CourseProgress.stableHash(today + "chest") % 31
+        let bonus = 5 + CourseProgress.stableHash(today + "chest") % 11
         xp += bonus
         var stats = days[today] ?? DayStats()
         stats.xp += bonus

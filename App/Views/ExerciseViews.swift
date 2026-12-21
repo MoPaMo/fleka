@@ -463,9 +463,21 @@ struct MatchExercise: View {
         }
         .onAppear {
             guard left.isEmpty else { return }
-            left = pairs.map { $0[0] }.shuffled()
-            right = pairs.map { $0[1] }.shuffled()
+            let words = pairs.map { $0[0] }.shuffled()
+            var meanings = pairs.map { $0[1] }.shuffled()
+            // Reshuffle so the two columns don't line up row by row.
+            var tries = 0
+            while alignedRows(words, meanings) > 1 && tries < 30 {
+                meanings.shuffle()
+                tries += 1
+            }
+            left = words
+            right = meanings
         }
+    }
+
+    private func alignedRows(_ words: [String], _ meanings: [String]) -> Int {
+        zip(words, meanings).filter { pair in pairs.contains { $0[0] == pair.0 && $0[1] == pair.1 } }.count
     }
 
     private func look(_ item: String, picked: String?) -> OptionButton.Look {

@@ -509,9 +509,10 @@ struct SettingsView: View {
             Form {
                 Section("Daily goal") {
                     Picker("XP per day", selection: Binding(get: { store.progress.dailyGoal }, set: { store.setDailyGoal($0) })) {
-                        Text("Casual · 20").tag(20)
-                        Text("Regular · 50").tag(50)
-                        Text("Serious · 100").tag(100)
+                        Text("Casual · 10 XP").tag(10)
+                        Text("Regular · 20 XP").tag(20)
+                        Text("Serious · 30 XP").tag(30)
+                        Text("Intense · 50 XP").tag(50)
                     }
                     .pickerStyle(.inline)
                     .labelsHidden()
