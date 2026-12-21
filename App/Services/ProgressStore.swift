@@ -4,23 +4,27 @@ import FlekaCore
 /// What a lesson session plays: its exercises, plus the chapters that own their sentences and word forms.
 struct LessonPlan: Identifiable {
     let id = UUID()
+    let title: String
     let exercises: [Exercise]
     let chapters: [Chapter]
     let chapterID: String?
-    let level: Int?
-    let tip: TipCard?
-    let tipChapter: Chapter?
+    let step: Int?
 
-    static func lesson(_ chapter: Chapter, level: Int, showTip: Bool, seed: UInt64 = .random(in: 0...UInt64.max)) -> LessonPlan {
-        LessonPlan(exercises: LessonPlanner.lesson(chapter: chapter, level: level, seed: seed),
-                   chapters: [chapter], chapterID: chapter.id, level: level,
-                   tip: showTip ? chapter.tip : nil, tipChapter: chapter)
+    static func lesson(_ chapter: Chapter, step: Int, progress: CourseProgress, vocabulary: Vocabulary,
+                       seed: UInt64 = .random(in: 0...UInt64.max)) -> LessonPlan {
+        let steps = LessonPlanner.steps(for: chapter)
+        let index = min(max(step, 0), steps.count - 1)
+        return LessonPlan(title: steps[index].title,
+                          exercises: LessonPlanner.lesson(chapter: chapter, step: index, seed: seed,
+                                                          known: progress.seenWords, vocabulary: vocabulary),
+                          chapters: [chapter], chapterID: chapter.id, step: index)
     }
 
-    static func review(_ chapters: [Chapter], memory: [String: MemoryState], now: Date = .now) -> LessonPlan? {
-        let exercises = LessonPlanner.review(chapters: chapters, memory: memory, now: now, seed: .random(in: 0...UInt64.max))
+    static func review(_ chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary, now: Date = .now) -> LessonPlan? {
+        let exercises = LessonPlanner.review(chapters: chapters, memory: progress.memory, now: now, seed: .random(in: 0...UInt64.max),
+                                             known: progress.seenWords, vocabulary: vocabulary)
         guard !exercises.isEmpty else { return nil }
-        return LessonPlan(exercises: exercises, chapters: chapters, chapterID: nil, level: nil, tip: nil, tipChapter: nil)
+        return LessonPlan(title: "Review", exercises: exercises, chapters: chapters, chapterID: nil, step: nil)
     }
 }
 
@@ -37,7 +41,7 @@ final class ProgressStore: ObservableObject {
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("-demoProgress") {
             var demo = CourseProgress()
-            demo.levels = ["ec01": 3, "ec02": 2, "ec03": 1]
+            demo.levels = ["ec01": 4, "ec02": 2]
             demo.xp = 840
             demo.streak = 4
             demo.lastPracticeDay = CourseProgress.day(.now, .current)
@@ -57,17 +61,15 @@ final class ProgressStore: ObservableObject {
         }
     }
 
-    /// Books a finished lesson; returns true when the chapter reached a new level.
+    /// Books a finished lesson; returns true when the chapter reached a new step.
     @discardableResult
-    func finish(chapterID: String?, level: Int?, xp: Int, results: [String: PointResult]) -> Bool {
-        guard let chapterID else {
-            progress.finishLesson(chapterID: nil, level: nil, xp: xp, results: results, now: .now)
-            save()
-            return false
-        }
-        let before = progress.level(chapterID)
-        progress.finishLesson(chapterID: chapterID, level: level, xp: xp, results: results, now: .now)
+    func finish(_ model: LessonModel) -> Bool {
+        let plan = model.plan
+        let before = plan.chapterID.map { progress.level($0) } ?? 0
+        progress.finishLesson(chapterID: plan.chapterID, step: plan.step, xp: model.xp, results: model.results,
+                              seen: model.seenNow, introduced: model.introducedNow, now: .now)
         save()
+        guard let chapterID = plan.chapterID else { return false }
         return progress.level(chapterID) > before
     }
 

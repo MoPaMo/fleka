@@ -6,6 +6,7 @@ import FlekaCore
 final class ContentStore: ObservableObject {
     @Published private(set) var chapters: [Chapter] = []
     @Published private(set) var loadError: String?
+    @Published private(set) var vocabulary = Vocabulary(chapters: [])
     private var audioFiles: [String: String] = [:]
 
     init() {
@@ -23,6 +24,7 @@ final class ContentStore: ObservableObject {
             }
         }
         chapters = loaded.sorted { $0.number < $1.number }
+        vocabulary = Vocabulary(chapters: chapters)
 
         if let url = Bundle.main.url(forResource: "manifest", withExtension: "json", subdirectory: "audio"),
            let data = try? Data(contentsOf: url),

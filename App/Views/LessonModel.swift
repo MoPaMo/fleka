@@ -19,7 +19,15 @@ final class LessonModel: ObservableObject {
 
     let plan: LessonPlan
     let lexicon: FormLexicon
+    let vocabulary: Vocabulary
     private let sentences: [String: Sentence]
+    private let points: [String: GrammarPoint]
+    /// Words and grammar points known before this lesson.
+    private let knownWords: Set<String>
+    private let knownPoints: Set<String>
+    /// Words met and intros read in this lesson.
+    @Published private(set) var seenNow: Set<String> = []
+    @Published private(set) var introducedNow: Set<String> = []
     /// First-try results per grammar point, booked into FSRS when the lesson ends.
     private(set) var results: [String: PointResult] = [:]
     @Published private(set) var queue: [Exercise]
@@ -32,8 +40,17 @@ final class LessonModel: ObservableObject {
     private var missed: Set<String> = []
     let total: Int
 
-    init(plan: LessonPlan) {
+    init(plan: LessonPlan, vocabulary: Vocabulary, progress: CourseProgress) {
         self.plan = plan
+        self.vocabulary = vocabulary
+        knownWords = progress.seenWords
+        // CI screenshots launch with -noTip to land straight on an exercise.
+        let skipIntros = ProcessInfo.processInfo.arguments.contains("-noTip")
+        let allPoints = plan.chapters.flatMap(\.grammarPoints)
+        knownPoints = skipIntros ? Set(allPoints.map(\.id)) : progress.introducedPoints
+        var pointLookup: [String: GrammarPoint] = [:]
+        for point in allPoints { pointLookup[point.id] = point }
+        points = pointLookup
         var forms: [String: [[String]]] = [:]
         for chapter in plan.chapters {
             for (lemma, list) in chapter.forms ?? [:] { forms[lemma] = list }
@@ -55,9 +72,45 @@ final class LessonModel: ObservableObject {
 
     func sentence(for exercise: Exercise) -> Sentence? { exercise.sentence.flatMap { sentences[$0] } }
 
+    /// A grammar point this exercise uses that you haven't had an intro for yet.
+    var pendingIntro: GrammarPoint? {
+        guard let exercise = current, !isShowingFeedback else { return nil }
+        for id in exercise.points ?? [] where !knownPoints.contains(id) && !introducedNow.contains(id) {
+            if let point = points[id], point.intro != nil { return point }
+        }
+        return nil
+    }
+
+    func dismissIntro() {
+        if let point = pendingIntro { introducedNow.insert(point.id) }
+    }
+
+    func example(for point: GrammarPoint) -> Sentence? { point.example.flatMap { sentences[$0] } }
+
+    /// Every word of the exercise's sentence with its meaning.
+    func words(for exercise: Exercise) -> [Word] {
+        guard let sentence = sentence(for: exercise) else { return [] }
+        return vocabulary.words(in: sentence.hr)
+    }
+
+    /// Words you haven't met before; shown with their meaning.
+    func newWords(for exercise: Exercise, excluding hidden: String? = nil) -> [Word] {
+        let hiddenLemma = hidden.flatMap { vocabulary.entry($0)?.lemma }
+        return words(for: exercise).filter {
+            !knownWords.contains($0.lemma) && !seenNow.contains($0.lemma) && $0.lemma != hiddenLemma
+        }
+    }
+
+    /// Shows the answer and counts the item as missed, so it comes back at the end.
+    func giveUp(solution: String?) {
+        guard let exercise = current else { return }
+        submit(correct: false, solution: solution, lines: exercise.explain.map { [$0] } ?? [])
+    }
+
     /// Records an answer and shows feedback. Missed items come back once at the end.
     func submit(correct: Bool, solution: String? = nil, lines: [String] = []) {
         guard let exercise = current, !isShowingFeedback else { return }
+        seenNow.formUnion(words(for: exercise).map(\.lemma))
         if !missed.contains(exercise.id) {
             for point in exercise.points ?? [] {
                 var result = results[point] ?? PointResult()
@@ -86,6 +139,7 @@ final class LessonModel: ObservableObject {
 
     /// Moves on without scoring, e.g. when the learner can't speak right now.
     func skip() {
+        if let exercise = current { seenNow.formUnion(words(for: exercise).map(\.lemma)) }
         index += 1
         phase = index >= queue.count ? .finished : .answering
     }

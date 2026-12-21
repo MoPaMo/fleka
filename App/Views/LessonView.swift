@@ -4,11 +4,9 @@ import FlekaCore
 struct LessonView: View {
     @Environment(\.dismiss) private var dismiss
     @StateObject private var model: LessonModel
-    @State private var showTip: Bool
 
-    init(plan: LessonPlan) {
-        _model = StateObject(wrappedValue: LessonModel(plan: plan))
-        _showTip = State(initialValue: plan.tip != nil && !ProcessInfo.processInfo.arguments.contains("-noTip"))
+    init(plan: LessonPlan, vocabulary: Vocabulary, progress: CourseProgress) {
+        _model = StateObject(wrappedValue: LessonModel(plan: plan, vocabulary: vocabulary, progress: progress))
     }
 
     var body: some View {
@@ -16,6 +14,10 @@ struct LessonView: View {
             topBar
             if model.phase == .finished {
                 FinishView(model: model) { dismiss() }
+            } else if let point = model.pendingIntro {
+                IntroCard(point: point, example: model.example(for: point)) { model.dismissIntro() }
+                    .id("intro-\(point.id)")
+                    .transition(.opacity)
             } else if let exercise = model.current {
                 ExerciseHost(exercise: exercise, model: model)
                     .id("\(exercise.id)#\(model.index)")
@@ -24,11 +26,7 @@ struct LessonView: View {
             }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.85), value: model.index)
-        .sheet(isPresented: $showTip) {
-            if let tip = model.plan.tip, let chapter = model.plan.tipChapter {
-                TipView(tip: tip, chapter: chapter)
-            }
-        }
+        .animation(.easeInOut(duration: 0.25), value: model.introducedNow)
     }
 
     private var topBar: some View {
@@ -76,6 +74,7 @@ struct ExerciseHost: View {
 struct CheckBar: View {
     @ObservedObject var model: LessonModel
     let canCheck: Bool
+    var giveUp: (() -> Void)? = nil
     let check: () -> Void
 
     var body: some View {
@@ -98,9 +97,15 @@ struct CheckBar: View {
                                                    edge: feedback.correct ? Theme.greenDark : Theme.redDark))
                     .padding(.top, 4)
             } else {
-                Button("Check", action: check)
-                    .buttonStyle(ChunkyButtonStyle(fill: Theme.green, edge: Theme.greenDark))
-                    .disabled(!canCheck)
+                HStack(spacing: 12) {
+                    if let giveUp {
+                        Button("I don't know", action: giveUp)
+                            .buttonStyle(ChunkyButtonStyle())
+                    }
+                    Button("Check", action: check)
+                        .buttonStyle(ChunkyButtonStyle(fill: Theme.green, edge: Theme.greenDark))
+                        .disabled(!canCheck)
+                }
             }
         }
         .padding(20)
@@ -128,7 +133,11 @@ struct FinishView: View {
         VStack(spacing: 24) {
             Spacer()
             Mascot(cheering: true).frame(height: 180)
-            Text(levelUp ? "Level \(model.plan.level ?? 1) done!" : "Lekcija gotova!").font(Theme.rounded(.largeTitle))
+            Text(levelUp ? "Step done!" : "Lekcija gotova!").font(Theme.rounded(.largeTitle))
+            if levelUp {
+                Text(model.plan.title).font(Theme.rounded(.headline, .semibold)).foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
             HStack(spacing: 12) {
                 stat("XP", "\(model.xp)", Theme.sun)
                 stat("Accuracy", "\(Int((model.accuracy * 100).rounded()))%", Theme.green)
@@ -160,7 +169,7 @@ struct FinishView: View {
     private func save() {
         guard !saved else { return }
         saved = true
-        levelUp = store.finish(chapterID: model.plan.chapterID, level: model.plan.level, xp: model.xp, results: model.results)
+        levelUp = store.finish(model)
     }
 }
 

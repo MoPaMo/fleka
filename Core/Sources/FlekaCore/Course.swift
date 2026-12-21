@@ -12,6 +12,8 @@ public struct Chapter: Codable, Sendable, Identifiable, Equatable {
     public let sentences: [Sentence]
     public let exercises: [Exercise]
     public let forms: [String: [[String]]]?
+    /// English meanings for the word forms this chapter introduces.
+    public let words: [Word]?
 
     public func sentence(_ id: String?) -> Sentence? {
         guard let id else { return nil }
@@ -25,6 +27,19 @@ public struct GrammarPoint: Codable, Sendable, Identifiable, Equatable {
     public let id: String
     public let title: String
     public let terms: [String]?
+    /// One to three short lines, shown right before the point's first exercise.
+    public let intro: [String]?
+    /// A small table of examples for the intro, two or three columns.
+    public let table: [[String]]?
+    /// A sentence id to play under the intro.
+    public let example: String?
+}
+
+/// A word form with its dictionary form and English meaning.
+public struct Word: Codable, Sendable, Equatable, Hashable {
+    public let form: String
+    public let lemma: String
+    public let en: String
 }
 
 public struct TipCard: Codable, Sendable, Equatable {

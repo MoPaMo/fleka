@@ -23,6 +23,7 @@ struct ChoiceExercise: View {
                     promptText
                         .font(Theme.rounded(.title, .semibold))
                         .padding(.vertical, 8)
+                    WordHelp(exercise: exercise, model: model, hidden: gapWord)
                     VStack(spacing: 12) {
                         ForEach(exercise.options ?? [], id: \.self) { option in
                             OptionButton(text: isEnding ? "-\(option)" : option, selected: selected == option) {
@@ -35,8 +36,14 @@ struct ChoiceExercise: View {
                 }
                 .padding(20)
             }
-            CheckBar(model: model, canCheck: selected != nil, check: check)
+            CheckBar(model: model, canCheck: selected != nil, giveUp: {
+                model.giveUp(solution: exercise.answer.map { Blank.fill(exercise.prompt ?? "", with: $0).sentence })
+            }, check: check)
         }
+    }
+
+    private var gapWord: String? {
+        exercise.answer.map { Blank.fill(exercise.prompt ?? "", with: $0).word }
     }
 
     private var promptText: Text {
@@ -83,6 +90,7 @@ struct BuildExercise: View {
                     if let en = exercise.en {
                         Text(en).font(Theme.rounded(.title3, .medium))
                     }
+                    WordHelp(exercise: exercise, model: model)
                     FlowLayout(spacing: 8) {
                         ForEach(picked, id: \.self) { index in
                             Button {
@@ -114,7 +122,9 @@ struct BuildExercise: View {
                 .padding(20)
                 .allowsHitTesting(!model.isShowingFeedback)
             }
-            CheckBar(model: model, canCheck: !picked.isEmpty, check: check)
+            CheckBar(model: model, canCheck: !picked.isEmpty, giveUp: {
+                model.giveUp(solution: exercise.acceptedAnswers.first)
+            }, check: check)
         }
     }
 
@@ -152,6 +162,7 @@ struct TypeExercise: View {
                     } else if let en = exercise.en {
                         Text(en).font(Theme.rounded(.title3, .medium))
                     }
+                    WordHelp(exercise: exercise, model: model, showNew: !isListening)
                     TextField("Type in Croatian", text: $text, axis: .vertical)
                         .font(Theme.rounded(.title3, .medium))
                         .textInputAutocapitalization(.sentences)
@@ -174,7 +185,10 @@ struct TypeExercise: View {
                 }
                 .padding(20)
             }
-            CheckBar(model: model, canCheck: !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, check: check)
+            CheckBar(model: model, canCheck: !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, giveUp: {
+                focused = false
+                model.giveUp(solution: isListening ? sentence?.hr : exercise.acceptedAnswers.first)
+            }, check: check)
         }
         .onAppear {
             if isListening { play(slow: false) }

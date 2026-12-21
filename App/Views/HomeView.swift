@@ -15,7 +15,7 @@ struct HomeView: View {
     private var currentID: String? {
         let chapters = content.chapters
         for chapter in chapters where progress.isUnlocked(chapter, in: chapters) {
-            if progress.level(chapter.id) < LessonPlanner.maxLevel { return chapter.id }
+            if !progress.isDone(chapter) { return chapter.id }
         }
         return nil
     }
@@ -30,7 +30,8 @@ struct HomeView: View {
                     Button {
                         selected = chapter
                     } label: {
-                        PathNode(chapter: chapter, level: progress.level(chapter.id),
+                        PathNode(chapter: chapter, done: progress.level(chapter.id),
+                                 total: LessonPlanner.steps(for: chapter).count,
                                  unlocked: progress.isUnlocked(chapter, in: content.chapters),
                                  current: chapter.id == currentID)
                     }
@@ -56,22 +57,22 @@ struct HomeView: View {
                 activePlan = plan
             }
         }) { chapter in
-            ChapterSheet(chapter: chapter, level: progress.level(chapter.id),
-                         unlocked: progress.isUnlocked(chapter, in: content.chapters)) { level in
-                pendingPlan = .lesson(chapter, level: level, showTip: progress.level(chapter.id) == 0)
+            ChapterSheet(chapter: chapter, done: progress.level(chapter.id),
+                         unlocked: progress.isUnlocked(chapter, in: content.chapters)) { step in
+                pendingPlan = .lesson(chapter, step: step, progress: progress, vocabulary: content.vocabulary)
                 selected = nil
             }
         }
         .fullScreenCover(item: $activePlan) { plan in
-            LessonView(plan: plan)
+            LessonView(plan: plan, vocabulary: content.vocabulary, progress: progress)
         }
         .sheet(isPresented: $showChecks) {
             ChecksView()
         }
         .onAppear {
-            // CI screenshots: -screenshotLesson opens level 1 of the first chapter.
+            // CI screenshots: -screenshotLesson opens the first step of the first chapter.
             if ProcessInfo.processInfo.arguments.contains("-screenshotLesson"), let first = content.chapters.first {
-                activePlan = .lesson(first, level: 1, showTip: true, seed: 1)
+                activePlan = .lesson(first, step: 0, progress: progress, vocabulary: content.vocabulary, seed: 1)
             }
         }
     }
@@ -94,7 +95,7 @@ struct HomeView: View {
 
     private var reviewCard: some View {
         Button {
-            activePlan = LessonPlan.review(content.chapters, memory: progress.memory)
+            activePlan = LessonPlan.review(content.chapters, progress: progress, vocabulary: content.vocabulary)
         } label: {
             HStack(spacing: 14) {
                 Image(systemName: "arrow.triangle.2.circlepath").font(.title2.weight(.bold))
@@ -132,18 +133,19 @@ struct HomeView: View {
 
 struct PathNode: View {
     let chapter: Chapter
-    let level: Int
+    let done: Int
+    let total: Int
     let unlocked: Bool
     let current: Bool
 
-    private var done: Bool { level >= LessonPlanner.maxLevel }
-    private var fill: Color { done ? Theme.sun : unlocked ? Theme.green : Color(.systemGray4) }
-    private var edge: Color { done ? Theme.flame : unlocked ? Theme.greenDark : Color(.systemGray3) }
+    private var complete: Bool { done >= total }
+    private var fill: Color { complete ? Theme.sun : unlocked ? Theme.green : Color(.systemGray4) }
+    private var edge: Color { complete ? Theme.flame : unlocked ? Theme.greenDark : Color(.systemGray3) }
 
     var body: some View {
         VStack(spacing: 8) {
             if current {
-                Text("START")
+                Text(done == 0 ? "START" : "\(done)/\(total)")
                     .font(Theme.rounded(.caption, .heavy))
                     .foregroundStyle(Theme.green)
                     .padding(.horizontal, 12).padding(.vertical, 6)
@@ -152,14 +154,14 @@ struct PathNode: View {
             ZStack {
                 Circle().stroke(Color(.systemGray5), lineWidth: 6).frame(width: 98, height: 98)
                 Circle()
-                    .trim(from: 0, to: CGFloat(level) / CGFloat(LessonPlanner.maxLevel))
+                    .trim(from: 0, to: total == 0 ? 0 : CGFloat(min(done, total)) / CGFloat(total))
                     .stroke(Theme.sun, style: StrokeStyle(lineWidth: 6, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                     .frame(width: 98, height: 98)
                 Circle().fill(edge).frame(width: 76, height: 76).offset(y: 5)
                 Circle().fill(fill).frame(width: 76, height: 76)
                 Group {
-                    if done {
+                    if complete {
                         Image(systemName: "crown.fill")
                     } else if !unlocked {
                         Image(systemName: "lock.fill")
@@ -180,46 +182,54 @@ struct PathNode: View {
     }
 }
 
+/// A chapter's steps: one per grammar point, then two practice rounds.
 struct ChapterSheet: View {
     let chapter: Chapter
-    let level: Int
+    let done: Int
     let unlocked: Bool
     let start: (Int) -> Void
     @State private var showTip = false
 
-    private var nextLevel: Int { min(level + 1, LessonPlanner.maxLevel) }
+    private var steps: [Step] { LessonPlanner.steps(for: chapter) }
+    private var next: Int { min(done, steps.count - 1) }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text(String(format: "EC %02d", chapter.number)).font(Theme.rounded(.caption, .heavy)).foregroundStyle(Theme.sea)
                 Text(chapter.title).font(Theme.rounded(.title))
-                HStack(spacing: 4) {
-                    ForEach(1...LessonPlanner.maxLevel, id: \.self) { step in
-                        Image(systemName: step <= level ? "star.fill" : "star").foregroundStyle(Theme.sun)
+                VStack(alignment: .leading, spacing: 10) {
+                    ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+                        Button {
+                            start(index)
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: index < done ? "checkmark.circle.fill" : index == next ? "play.circle.fill" : "circle")
+                                    .font(.title3)
+                                    .foregroundStyle(index < done ? Theme.green : index == next ? Theme.sea : Color(.systemGray3))
+                                Text(step.title)
+                                    .font(Theme.rounded(.subheadline, index == next ? .bold : .medium))
+                                    .foregroundStyle(.primary)
+                                    .multilineTextAlignment(.leading)
+                                Spacer()
+                            }
+                        }
+                        .buttonStyle(.plain)
                     }
-                    Text(level >= LessonPlanner.maxLevel ? "All levels done" : "Level \(nextLevel) of \(LessonPlanner.maxLevel)")
-                        .font(Theme.rounded(.subheadline, .semibold))
-                        .foregroundStyle(.secondary)
-                        .padding(.leading, 6)
-                }
-                ForEach(chapter.grammarPoints) { point in
-                    Label(point.title, systemImage: "checkmark.seal")
-                        .font(Theme.rounded(.subheadline, .medium))
                 }
                 if !unlocked {
-                    Text("Finish level 1 of the chapter before to open this one, or jump ahead now.")
+                    Text("Learn the grammar points of the chapter before to open this one, or jump ahead now.")
                         .font(Theme.rounded(.footnote, .medium))
                         .foregroundStyle(.secondary)
                 }
-                Button(level >= LessonPlanner.maxLevel ? "Practise" : "Start level \(nextLevel)") {
-                    start(nextLevel)
+                Button(done >= steps.count ? "Practise again" : done == 0 ? "Start" : "Continue") {
+                    start(next)
                 }
                 .buttonStyle(ChunkyButtonStyle(fill: Theme.green, edge: Theme.greenDark))
                 .padding(.top, 4)
                 HStack {
                     if chapter.tip != nil {
-                        Button("Tip card") { showTip = true }
+                        Button("Chapter summary") { showTip = true }
                     }
                     Spacer()
                     if let link = chapter.ecUrl.flatMap(URL.init(string:)) {

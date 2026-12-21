@@ -74,6 +74,96 @@ def lexicon():
 LEX = lexicon()
 
 
+# English meanings: lemma -> meaning, and inflected forms -> lemma.
+NAMES = "Ana Goran Ivana Marko Ivan Ines Luka Josip Ante Dario Hrvoje Kruno Brad Pitt".split()
+MEANING = {
+    "dan": "day", "dobar": "good", "džep": "pocket", "jež": "hedgehog", "krv": "blood", "lijepo": "beautifully",
+    "ljudi": "people", "noć": "night", "prije": "before", "svinja": "pig", "vođa": "leader", "zec": "rabbit",
+    "čaša": "glass", "šalica": "cup, mug", "jesti": "eat", "još": "still", "kuhati": "cook", "on": "he",
+    "ona": "she", "piti": "drink", "pisati": "write", "pjevati": "sing", "plakati": "cry", "plesati": "dance",
+    "plivati": "swim", "sjediti": "sit", "spavati": "sleep", "trčati": "run", "uvijek": "always (još uvijek: still)",
+    "učiti": "study, learn", "već": "already", "voziti": "drive", "zijevati": "yawn", "čitati": "read",
+    "baka": "grandma", "gledati": "watch", "imati": "have", "jabuka": "apple", "juha": "soup", "kava": "coffee",
+    "knjiga": "book", "mama": "Mom", "pizza": "pizza", "pjesma": "song", "raditi": "do, work", "riba": "fish",
+    "sestra": "sister", "slušati": "listen to", "tata": "Dad", "televizija": "TV", "teta": "aunt",
+    "tražiti": "look for", "trebati": "need", "večera": "supper", "voda": "water", "čekati": "wait for",
+    "što": "what", "možda": "maybe", "ne": "not", "nemati": "not have (ne + imati)", "nikad": "never",
+    "obično": "usually", "opet": "again", "ponekad": "sometimes", "prvi": "first", "put": "time (prvi put: the first time)",
+    "rijetko": "rarely", "sigurno": "surely", "skoro": "almost", "stalno": "all the time", "svaki": "every",
+    "uopće": "at all (uopće ne: not at all)", "više": "more (više ne: not anymore)", "vjerojatno": "probably",
+    "često": "often", "auto": "car", "brat": "brother", "film": "movie", "galeb": "seagull",
+    "koga": "who (as the object)", "konj": "horse", "kruh": "bread", "magarac": "donkey", "mlijeko": "milk",
+    "more": "sea", "pismo": "letter", "pivo": "beer", "poznavati": "know (a person)", "pas": "dog",
+    "rezati": "cut", "ručak": "lunch", "sok": "juice", "vidjeti": "see", "vino": "wine", "vlak": "train",
+    "voljeti": "love, like", "voće": "fruit", "znati": "know",
+}
+MEANING.update({n: "a name" for n in NAMES})
+FORM_LEMMA = {
+    "nema": "nemati", "nemam": "nemati", "anu": "Ana", "ivanu": "Ivana", "luku": "Luka", "antu": "Ante",
+    "darija": "Dario", "gorana": "Goran", "hrvoja": "Hrvoje", "krunu": "Kruno", "marka": "Marko",
+    "brada": "Brad", "pitta": "Pitt", "psa": "pas", "brata": "brat", "konja": "konj", "magarca": "magarac",
+    "galeba": "galeb", "čašu": "čaša", "šalicu": "šalica", "radiš": "raditi", "radi": "raditi",
+}
+for lemma, forms in LEX.items():
+    for form, _ in forms:
+        FORM_LEMMA.setdefault(form.lower(), lemma)
+LOWER_LEMMA = {k.lower(): k for k in MEANING}
+
+
+def word_entry(token):
+    t = token.lower()
+    lemma = FORM_LEMMA.get(t) or LOWER_LEMMA.get(t)
+    assert lemma in MEANING, f"no English meaning for '{token}'"
+    return {"form": t, "lemma": lemma, "en": MEANING[lemma]}
+
+
+GLOSSED = set()
+
+
+# Short intro per grammar point, shown in the lesson right before its first exercise:
+# (lines, mini table, example sentence number).
+INTROS = {
+    "ec01.cc": (["č sounds like ch in child.", "ć is a softer ch. Many Croatians say both alike, but spelling keeps them apart."],
+                [["č", "čaša (glass)"], ["ć", "noć (night)"]], 1),
+    "ec01.hooks": (["š = sh, ž = s in pleasure, đ = j in joke.", "dž, lj and nj each count as one letter."],
+                   [["š", "šalica"], ["ž", "jež"], ["đ", "vođa"], ["lj", "ljudi"], ["nj", "svinja"]], 3),
+    "ec02.pres3": (["To say what someone is doing, drop -ti from the infinitive.", "One word means both is reading and reads."],
+                   [["čitati", "čita"], ["spavati", "spava"], ["učiti", "uči"]], 1),
+    "ec02.pres1": (["For I, add -m. Croatian usually leaves out ja (I)."],
+                   [["čita", "čitam"], ["spava", "spavam"], ["uči", "učim"]], 11),
+    "ec02.irregular": (["A few verbs change more than -ti. Learn their he/she form; for I, still add -m."],
+                       [["jesti", "jede", "jedem"], ["pisati", "piše", "pišem"], ["piti", "pije", "pijem"], ["trčati", "trči", "trčim"]], 5),
+    "ec02.jos-vec": (["još = still, već = already.", "Both go right before the verb."],
+                     [["još plače", "still crying"], ["već spava", "already asleep"]], 19),
+    "ec03.a-u": (["What you eat, read or need is the object. Objects take the A case.", "Nouns in -a swap -a for -u."],
+                 [["kava", "kavu"], ["knjiga", "knjigu"], ["voda", "vodu"]], 1),
+    "ec03.no-prep": (["After čekati (wait for), slušati (listen to) and tražiti (look for) comes no extra word, just A."],
+                     [["wait for Grandma", "čekam baku"], ["listen to a song", "slušam pjesmu"]], 8),
+    "ec03.names": (["Names in -a change too.", "Names not in -a, like Ines, never change."],
+                   [["Ana", "Anu"], ["Luka", "Luku"], ["Ines", "Ines"]], 13),
+    "ec03.sto": (["A question starts with its question word, here Što (what).", "radiš asks one person you know."],
+                 [["Što Ana radi?", "What is Ana doing?"], ["Što radiš?", "What are you doing?"]], 19),
+    "ec04.ne": (["Put ne right before the verb. Nothing else changes."],
+                [["gleda", "ne gleda"], ["trebam", "ne trebam"]], 1),
+    "ec04.nemam": (["imati fuses with ne into one word."],
+                   [["imam", "nemam"], ["ima", "nema"]], 3),
+    "ec04.nikad": (["nikad (never) keeps the ne, unlike English."],
+                   [["never drink", "nikad ne pijem"], ["never dances", "nikad ne pleše"]], 6),
+    "ec04.jos-vise": (["Three more partners of ne."],
+                      [["još ne", "not yet"], ["više ne", "not anymore"], ["uopće ne", "not at all"]], 9),
+    "ec04.adverbs": (["Words for how often or how sure usually go before the verb.", "svaki dan (every day) often goes last."],
+                     [["često", "often"], ["ponekad", "sometimes"], ["možda", "maybe"], ["opet", "again"]], 14),
+    "ec05.no-change": (["Nouns in -o or -e don't change in A.", "Neither do things that end in a consonant."],
+                       [["pivo", "pivo"], ["more", "more"], ["film", "film"]], 1),
+    "ec05.add-a": (["People and animals that end in a consonant add -a in A."],
+                   [["brat", "brata"], ["konj", "konja"], ["Goran", "Gorana"]], 16),
+    "ec05.case-base": (["Some nouns shorten before the -a.", "Ante, Ivo and Kruno change like nouns in -a."],
+                       [["pas", "psa"], ["magarac", "magarca"], ["Marko", "Marka"], ["Ante", "Antu"]], 21),
+    "ec05.koga-sto": (["Ask with koga (who) or što (what). The answer stays in A."],
+                      [["Koga Goran čeka?", "Anu."], ["Što Ana gleda?", "Film."]], 29),
+}
+
+
 def S(hr, en, points, pick=None, chip=None, wrong=(), alt=(), why=None, speak=None):
     return dict(hr=hr, en=en, points=points, pick=pick, chip=chip, wrong=list(wrong),
                 alt=list(alt), why=why, speak=speak)
@@ -103,6 +193,13 @@ def blank(hr, word):
 def chapter(num, title, points, tip, sentences):
     cid = f"ec{num:02d}"
     rules = {f"{cid}.{p['id']}": p.pop("rule") for p in points}
+    words_out = []
+    for s in sentences:
+        for t in words(s["hr"]):
+            entry = word_entry(t)
+            if entry["form"] not in GLOSSED:
+                GLOSSED.add(entry["form"])
+                words_out.append(entry)
     out_sentences, exercises = [], []
     used = set()
     for i, s in enumerate(sentences, 1):
@@ -148,7 +245,10 @@ def chapter(num, title, points, tip, sentences):
     tip["examples"] = [f"{cid}.s{n}" for n in tip.pop("example_numbers")]
     return {
         "id": cid, "number": num, "title": title, "unit": 1, "ecUrl": EC.format(num),
-        "grammarPoints": [{"id": f"{cid}.{p['id']}", "title": p["title"], "terms": p.get("terms", [])} for p in points],
+        "grammarPoints": [{"id": f"{cid}.{p['id']}", "title": p["title"], "terms": p.get("terms", []),
+                           "intro": INTROS[f"{cid}.{p['id']}"][0], "table": INTROS[f"{cid}.{p['id']}"][1],
+                           "example": f"{cid}.s{INTROS[f'{cid}.{p[chr(105) + chr(100)]}'][2]}"} for p in points],
+        "words": words_out,
         "tip": tip, "sentences": out_sentences, "exercises": exercises, "forms": forms,
     }
 
