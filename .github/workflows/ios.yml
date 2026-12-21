@@ -90,11 +90,11 @@ jobs:
           shot 14-pick-dark -screenshotLesson -noTip -jumpTo pickForm
           shot 15-finish-dark -screenshotLesson -demoProgress -finishNow
           xcrun simctl ui "$UDID" appearance light
-          shot 16-ec10-teach -screenshotLesson -screenshotChapter 10 -screenshotStep 1 -knowEarlier -teachPage 1
-          shot 17-ec11-teach -screenshotLesson -screenshotChapter 11 -screenshotStep 2 -knowEarlier
-          shot 18-ec12-teach -screenshotLesson -screenshotChapter 12 -screenshotStep 1 -knowEarlier -teachPage 1
+          shot 16-ec10-teach -demoProgress -screenshotTeach ec10.masc -teachPage 2
+          shot 17-ec11-teach -demoProgress -screenshotTeach ec11.fleeting
+          shot 18-ec12-teach -demoProgress -screenshotTeach ec12.ti-vi -teachPage 1
           shot 19-ec13-meaning -screenshotLesson -screenshotChapter 13 -screenshotStep 3 -noTip -jumpTo meaning
-          shot 20-ec14-teach -screenshotLesson -screenshotChapter 14 -screenshotStep 2 -knowEarlier -teachPage 1
+          shot 20-ec14-teach -demoProgress -screenshotTeach ec14.same -teachPage 1
 
       - name: Release and AltStore feed
         if: github.ref == 'refs/heads/main'

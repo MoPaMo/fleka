@@ -11,6 +11,8 @@ struct HomeView: View {
     @State private var showSettings = false
     @State private var showGuidebook = false
     @State private var chestReward: ChestReward?
+    @State private var shownPoint: GrammarPoint?
+    @State private var shownPointChapter: Chapter?
 
     private var progress: CourseProgress { store.progress }
     private var chapters: [Chapter] { content.chapters }
@@ -67,12 +69,24 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showSettings) { SettingsView() }
         .sheet(isPresented: $showGuidebook) { GuidebookView(chapters: chapters) }
+        .sheet(item: $shownPoint) { point in
+            TeachView(point: point, sentence: { shownPointChapter?.sentence($0) }, isReview: true) { shownPoint = nil }
+        }
         .onAppear {
             // CI screenshots: -screenshotLesson opens a step (default: chapter 3, step 1).
             let arguments = ProcessInfo.processInfo.arguments
             func number(after flag: String) -> Int? {
                 guard let i = arguments.firstIndex(of: flag), i + 1 < arguments.count else { return nil }
                 return Int(arguments[i + 1])
+            }
+            // -screenshotTeach <point id> opens that point's teaching cards.
+            if let i = arguments.firstIndex(of: "-screenshotTeach"), i + 1 < arguments.count {
+                for chapter in chapters {
+                    if let point = chapter.grammarPoints.first(where: { $0.id == arguments[i + 1] }) {
+                        shownPointChapter = chapter
+                        shownPoint = point
+                    }
+                }
             }
             let wanted = number(after: "-screenshotChapter") ?? 3
             if arguments.contains("-screenshotLesson"), let chapter = chapters.first(where: { $0.number == wanted }) {
