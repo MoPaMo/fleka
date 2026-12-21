@@ -3,279 +3,222 @@
  "number": 2,
  "title": "Simplest Sentences",
  "unit": 1,
+ "unitName": "Basics",
  "ecUrl": "https://www.easy-croatian.com/2014/11/2.html",
  "grammarPoints": [
   {
    "id": "ec02.pres3",
-   "title": "pres-3: drop -ti (čitati → čita)",
-   "terms": [],
-   "intro": [
-    "To say what someone is doing, drop -ti from the infinitive.",
-    "One word means both is reading and reads."
-   ],
-   "table": [
-    [
-     "čitati",
-     "čita"
-    ],
-    [
-     "spavati",
-     "spava"
-    ],
-    [
-     "učiti",
-     "uči"
-    ]
-   ],
-   "example": "ec02.s1"
+   "title": "He or she does it: drop -ti",
+   "rule": "pres-3 = the dictionary form without -ti: čitati → čita.",
+   "teach": [
+    {
+     "text": [
+      "Croatian verbs change their **ending** to show who does something. In the dictionary, verbs end in **-ti**: that's the *infinitive*."
+     ],
+     "table": [
+      [
+       "čita**ti**",
+       "to read"
+      ],
+      [
+       "spava**ti**",
+       "to sleep"
+      ],
+      [
+       "uči**ti**",
+       "to study"
+      ]
+     ]
+    },
+    {
+     "text": [
+      "For he, she, or a name like Ana, drop the **-ti**. Easy Croatian calls this form **pres-3**.",
+      "There's no word for *is*: **čita** means both *is reading* and *reads*. He is **on**, she is **ona**, but you only need them for emphasis."
+     ],
+     "table": [
+      [
+       "čitati",
+       "→",
+       "**čita**"
+      ],
+      [
+       "spavati",
+       "→",
+       "**spava**"
+      ],
+      [
+       "učiti",
+       "→",
+       "**uči**"
+      ]
+     ],
+     "examples": [
+      "ec02.s1",
+      "ec02.s3"
+     ],
+     "question": {
+      "prompt": "Marko ___.",
+      "en": "Marko is cooking.",
+      "options": [
+       "kuha",
+       "kuhati",
+       "kuham"
+      ],
+      "answer": "kuha",
+      "explain": "kuhati without -ti is kuha."
+     }
+    }
+   ]
   },
   {
    "id": "ec02.pres1",
-   "title": "pres-1: add -m (čita → čitam)",
-   "terms": [],
-   "intro": [
-    "For I, add -m. Croatian usually leaves out ja (I)."
-   ],
-   "table": [
-    [
-     "čita",
-     "čitam"
-    ],
-    [
-     "spava",
-     "spavam"
-    ],
-    [
-     "uči",
-     "učim"
-    ]
-   ],
-   "example": "ec02.s11"
+   "title": "I do it: add -m",
+   "rule": "pres-1 = pres-3 + m: čita → čitam. No ja needed.",
+   "teach": [
+    {
+     "text": [
+      "To talk about yourself, add **-m** to the he/she form. Easy Croatian calls this **pres-1**."
+     ],
+     "table": [
+      [
+       "čita",
+       "čita**m**",
+       "I'm reading"
+      ],
+      [
+       "spava",
+       "spava**m**",
+       "I'm sleeping"
+      ],
+      [
+       "uči",
+       "uči**m**",
+       "I'm studying"
+      ]
+     ],
+     "examples": [
+      "ec02.s11",
+      "ec02.s13"
+     ]
+    },
+    {
+     "text": [
+      "The **-m** already says *I*, so Croatian usually leaves out **ja** (I). *Ja čitam* is fine, but sounds like *I* am the one reading."
+     ],
+     "question": {
+      "prompt": "Which one means *I'm reading*?",
+      "options": [
+       "Čitam.",
+       "Čita.",
+       "Čitati."
+      ],
+      "answer": "Čitam.",
+      "explain": "-m means I. Čita is he or she; čitati is the dictionary form."
+     }
+    }
+   ]
   },
   {
    "id": "ec02.irregular",
-   "title": "Irregular pres-3: jede, piše, pleše, plače, pije, trči",
-   "terms": [],
-   "intro": [
-    "A few verbs change more than -ti. Learn their he/she form; for I, still add -m."
-   ],
-   "table": [
-    [
-     "jesti",
-     "jede",
-     "jedem"
-    ],
-    [
-     "pisati",
-     "piše",
-     "pišem"
-    ],
-    [
-     "piti",
-     "pije",
-     "pijem"
-    ],
-    [
-     "trčati",
-     "trči",
-     "trčim"
-    ]
-   ],
-   "example": "ec02.s5"
+   "title": "A few verbs change more",
+   "rule": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m.",
+   "teach": [
+    {
+     "text": [
+      "Some everyday verbs don't just drop -ti: their he/she form must be learned, like English *go → went*. The good news: for *I* you still just add **-m**."
+     ],
+     "table": [
+      [
+       "jesti",
+       "**jede**",
+       "jedem"
+      ],
+      [
+       "pisati",
+       "**piše**",
+       "pišem"
+      ],
+      [
+       "piti",
+       "**pije**",
+       "pijem"
+      ],
+      [
+       "trčati",
+       "**trči**",
+       "trčim"
+      ]
+     ],
+     "examples": [
+      "ec02.s5",
+      "ec02.s6"
+     ]
+    },
+    {
+     "text": [
+      "Easy Croatian writes the he/she form in brackets: **pisati (piše)**. When you see brackets, use that form."
+     ],
+     "question": {
+      "prompt": "Marko ___.",
+      "en": "Marko is writing.",
+      "options": [
+       "piše",
+       "pisa",
+       "pisati"
+      ],
+      "answer": "piše",
+      "explain": "pisati is irregular: piše."
+     }
+    }
+   ]
   },
   {
    "id": "ec02.jos-vec",
-   "title": "još (still) and već (already) before the verb",
-   "terms": [],
-   "intro": [
-    "još = still, već = already.",
-    "Both go right before the verb."
-   ],
-   "table": [
-    [
-     "još plače",
-     "still crying"
-    ],
-    [
-     "već spava",
-     "already asleep"
-    ]
-   ],
-   "example": "ec02.s19"
-  }
- ],
- "words": [
-  {
-   "form": "ana",
-   "lemma": "Ana",
-   "en": "a name"
-  },
-  {
-   "form": "čita",
-   "lemma": "čitati",
-   "en": "read"
-  },
-  {
-   "form": "marko",
-   "lemma": "Marko",
-   "en": "a name"
-  },
-  {
-   "form": "kuha",
-   "lemma": "kuhati",
-   "en": "cook"
-  },
-  {
-   "form": "ivana",
-   "lemma": "Ivana",
-   "en": "a name"
-  },
-  {
-   "form": "spava",
-   "lemma": "spavati",
-   "en": "sleep"
-  },
-  {
-   "form": "goran",
-   "lemma": "Goran",
-   "en": "a name"
-  },
-  {
-   "form": "uči",
-   "lemma": "učiti",
-   "en": "study, learn"
-  },
-  {
-   "form": "jede",
-   "lemma": "jesti",
-   "en": "eat"
-  },
-  {
-   "form": "piše",
-   "lemma": "pisati",
-   "en": "write"
-  },
-  {
-   "form": "pleše",
-   "lemma": "plesati",
-   "en": "dance"
-  },
-  {
-   "form": "plače",
-   "lemma": "plakati",
-   "en": "cry"
-  },
-  {
-   "form": "ona",
-   "lemma": "ona",
-   "en": "she"
-  },
-  {
-   "form": "on",
-   "lemma": "on",
-   "en": "he"
-  },
-  {
-   "form": "čitam",
-   "lemma": "čitati",
-   "en": "read"
-  },
-  {
-   "form": "kuham",
-   "lemma": "kuhati",
-   "en": "cook"
-  },
-  {
-   "form": "učim",
-   "lemma": "učiti",
-   "en": "study, learn"
-  },
-  {
-   "form": "jedem",
-   "lemma": "jesti",
-   "en": "eat"
-  },
-  {
-   "form": "pišem",
-   "lemma": "pisati",
-   "en": "write"
-  },
-  {
-   "form": "plešem",
-   "lemma": "plesati",
-   "en": "dance"
-  },
-  {
-   "form": "pijem",
-   "lemma": "piti",
-   "en": "drink"
-  },
-  {
-   "form": "trčim",
-   "lemma": "trčati",
-   "en": "run"
-  },
-  {
-   "form": "već",
-   "lemma": "već",
-   "en": "already"
-  },
-  {
-   "form": "još",
-   "lemma": "još",
-   "en": "still"
-  },
-  {
-   "form": "spavam",
-   "lemma": "spavati",
-   "en": "sleep"
-  },
-  {
-   "form": "trči",
-   "lemma": "trčati",
-   "en": "run"
-  },
-  {
-   "form": "zijeva",
-   "lemma": "zijevati",
-   "en": "yawn"
-  },
-  {
-   "form": "sjedi",
-   "lemma": "sjediti",
-   "en": "sit"
-  },
-  {
-   "form": "pjeva",
-   "lemma": "pjevati",
-   "en": "sing"
-  },
-  {
-   "form": "pjevam",
-   "lemma": "pjevati",
-   "en": "sing"
-  },
-  {
-   "form": "pliva",
-   "lemma": "plivati",
-   "en": "swim"
-  },
-  {
-   "form": "vozi",
-   "lemma": "voziti",
-   "en": "drive"
-  },
-  {
-   "form": "uvijek",
-   "lemma": "uvijek",
-   "en": "always (još uvijek: still)"
+   "title": "Still and already: još, već",
+   "rule": "još = still, već = already; both go right before the verb.",
+   "teach": [
+    {
+     "text": [
+      "Two small words change the timing. Both go right **before the verb**."
+     ],
+     "table": [
+      [
+       "Goran **još** plače.",
+       "Goran is still crying."
+      ],
+      [
+       "Ana **već** spava.",
+       "Ana is already asleep."
+      ]
+     ],
+     "examples": [
+      "ec02.s20",
+      "ec02.s19"
+     ]
+    },
+    {
+     "text": [
+      "**još uvijek** means the same as još (still), just a bit stronger."
+     ],
+     "question": {
+      "prompt": "Ana ___ spava.",
+      "en": "Ana is already sleeping.",
+      "options": [
+       "već",
+       "još"
+      ],
+      "answer": "već",
+      "explain": "already is već."
+     }
+    }
+   ]
   }
  ],
  "tip": {
   "title": "One word, one sentence",
   "paragraphs": [
    "Croatian present tense is one word: čita means is reading and reads.",
-   "For most verbs, drop -ti from the infinitive to get pres-3 (he, she, Ana). Add -m for pres-1 (I). Croatian usually leaves out ja (I), on (he) and ona (she).",
+   "Drop -ti from the infinitive for he, she or a name (pres-3). Add -m for I (pres-1). Croatian usually leaves out ja, on and ona.",
    "Some verbs have an irregular pres-3. Learn it with the infinitive; pres-1 still just adds -m."
   ],
   "table": {
@@ -477,6 +420,22 @@
     "ec02.pres3"
    ],
    "sentence": "ec02.s1",
+   "id": "ec02.s1.meaning",
+   "kind": "meaning",
+   "prompt": "Ana čita.",
+   "options": [
+    "I'm reading.",
+    "Ana is reading.",
+    "Ana is eating."
+   ],
+   "answer": "Ana is reading.",
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s1",
    "id": "ec02.s1.pick",
    "kind": "pickForm",
    "prompt": "Ana ___.",
@@ -487,7 +446,7 @@
     "čita"
    ],
    "answer": "čita",
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -505,7 +464,24 @@
    "answers": [
     "Ana čita."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s1",
+   "id": "ec02.s1.hear",
+   "kind": "hear",
+   "tiles": [
+    "čitam",
+    "Ana",
+    "čita"
+   ],
+   "answers": [
+    "Ana čita."
+   ],
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -518,7 +494,7 @@
    "answers": [
     "Ana čita."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -530,7 +506,7 @@
    "answers": [
     "Ana čita."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -542,7 +518,23 @@
    "answers": [
     "Ana čita"
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s2",
+   "id": "ec02.s2.meaning",
+   "kind": "meaning",
+   "prompt": "Marko kuha.",
+   "options": [
+    "Marko is singing.",
+    "Marko is cooking.",
+    "I'm cooking."
+   ],
+   "answer": "Marko is cooking.",
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -559,7 +551,7 @@
     "am"
    ],
    "answer": "a",
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -571,12 +563,30 @@
    "en": "Marko is cooking.",
    "tiles": [
     "kuha",
+    "kuhati",
     "Marko"
    ],
    "answers": [
     "Marko kuha."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s2",
+   "id": "ec02.s2.hear",
+   "kind": "hear",
+   "tiles": [
+    "Marko",
+    "kuhati",
+    "kuha"
+   ],
+   "answers": [
+    "Marko kuha."
+   ],
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -589,7 +599,7 @@
    "answers": [
     "Marko kuha."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -601,7 +611,7 @@
    "answers": [
     "Marko kuha."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -613,7 +623,23 @@
    "answers": [
     "Marko kuha"
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s3",
+   "id": "ec02.s3.meaning",
+   "kind": "meaning",
+   "prompt": "Ivana spava.",
+   "options": [
+    "Ivana is swimming.",
+    "Ivana is sleeping.",
+    "Ivana is dancing."
+   ],
+   "answer": "Ivana is sleeping.",
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -630,7 +656,7 @@
     "spava"
    ],
    "answer": "spava",
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -648,7 +674,24 @@
    "answers": [
     "Ivana spava."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s3",
+   "id": "ec02.s3.hear",
+   "kind": "hear",
+   "tiles": [
+    "spava",
+    "spavam",
+    "Ivana"
+   ],
+   "answers": [
+    "Ivana spava."
+   ],
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -661,7 +704,7 @@
    "answers": [
     "Ivana spava."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -673,7 +716,7 @@
    "answers": [
     "Ivana spava."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -685,7 +728,23 @@
    "answers": [
     "Ivana spava"
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s4",
+   "id": "ec02.s4.meaning",
+   "kind": "meaning",
+   "prompt": "Goran uči.",
+   "options": [
+    "Goran is driving.",
+    "Goran is studying.",
+    "Goran is crying."
+   ],
+   "answer": "Goran is studying.",
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -702,7 +761,7 @@
     "učim"
    ],
    "answer": "uči",
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -720,7 +779,24 @@
    "answers": [
     "Goran uči."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s4",
+   "id": "ec02.s4.hear",
+   "kind": "hear",
+   "tiles": [
+    "Goran",
+    "uči",
+    "učim"
+   ],
+   "answers": [
+    "Goran uči."
+   ],
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -733,7 +809,7 @@
    "answers": [
     "Goran uči."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -745,7 +821,7 @@
    "answers": [
     "Goran uči."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -757,7 +833,23 @@
    "answers": [
     "Goran uči"
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s5",
+   "id": "ec02.s5.meaning",
+   "kind": "meaning",
+   "prompt": "Ana jede.",
+   "options": [
+    "Ana is eating.",
+    "Ana is already sitting.",
+    "Ana is reading."
+   ],
+   "answer": "Ana is eating.",
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -774,7 +866,7 @@
     "jesti"
    ],
    "answer": "jede",
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -792,7 +884,24 @@
    "answers": [
     "Ana jede."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s5",
+   "id": "ec02.s5.hear",
+   "kind": "hear",
+   "tiles": [
+    "jede",
+    "jesti",
+    "Ana"
+   ],
+   "answers": [
+    "Ana jede."
+   ],
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -805,7 +914,7 @@
    "answers": [
     "Ana jede."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -817,7 +926,7 @@
    "answers": [
     "Ana jede."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -829,7 +938,23 @@
    "answers": [
     "Ana jede"
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s6",
+   "id": "ec02.s6.meaning",
+   "kind": "meaning",
+   "prompt": "Marko piše.",
+   "options": [
+    "Marko is cooking.",
+    "Marko is writing.",
+    "Marko is singing."
+   ],
+   "answer": "Marko is writing.",
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -846,7 +971,7 @@
     "pisa"
    ],
    "answer": "piše",
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -864,7 +989,24 @@
    "answers": [
     "Marko piše."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s6",
+   "id": "ec02.s6.hear",
+   "kind": "hear",
+   "tiles": [
+    "Marko",
+    "piše",
+    "pisa"
+   ],
+   "answers": [
+    "Marko piše."
+   ],
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -877,7 +1019,7 @@
    "answers": [
     "Marko piše."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -889,7 +1031,7 @@
    "answers": [
     "Marko piše."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -901,7 +1043,23 @@
    "answers": [
     "Marko piše"
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s7",
+   "id": "ec02.s7.meaning",
+   "kind": "meaning",
+   "prompt": "Ivana pleše.",
+   "options": [
+    "Ivana is sleeping.",
+    "Ivana is swimming.",
+    "Ivana is dancing."
+   ],
+   "answer": "Ivana is dancing.",
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -918,7 +1076,7 @@
     "plesa"
    ],
    "answer": "pleše",
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -936,7 +1094,24 @@
    "answers": [
     "Ivana pleše."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s7",
+   "id": "ec02.s7.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ivana",
+    "plesa",
+    "pleše"
+   ],
+   "answers": [
+    "Ivana pleše."
+   ],
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -949,7 +1124,7 @@
    "answers": [
     "Ivana pleše."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -961,7 +1136,7 @@
    "answers": [
     "Ivana pleše."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -973,7 +1148,23 @@
    "answers": [
     "Ivana pleše"
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s8",
+   "id": "ec02.s8.meaning",
+   "kind": "meaning",
+   "prompt": "Goran plače.",
+   "options": [
+    "Goran is driving.",
+    "Goran is still crying.",
+    "Goran is crying."
+   ],
+   "answer": "Goran is crying.",
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -990,7 +1181,7 @@
     "plaka"
    ],
    "answer": "plače",
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -1008,7 +1199,24 @@
    "answers": [
     "Goran plače."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s8",
+   "id": "ec02.s8.hear",
+   "kind": "hear",
+   "tiles": [
+    "plaka",
+    "Goran",
+    "plače"
+   ],
+   "answers": [
+    "Goran plače."
+   ],
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -1021,7 +1229,7 @@
    "answers": [
     "Goran plače."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -1033,7 +1241,7 @@
    "answers": [
     "Goran plače."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -1045,7 +1253,23 @@
    "answers": [
     "Goran plače"
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s9",
+   "id": "ec02.s9.meaning",
+   "kind": "meaning",
+   "prompt": "Ona jede.",
+   "options": [
+    "I'm eating.",
+    "She's eating.",
+    "We're eating."
+   ],
+   "answer": "She's eating.",
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -1057,13 +1281,31 @@
    "en": "She's eating.",
    "tiles": [
     "Ona",
-    "jede"
+    "jede",
+    "jedem"
    ],
    "answers": [
     "Ona jede.",
     "Jede."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s9",
+   "id": "ec02.s9.hear",
+   "kind": "hear",
+   "tiles": [
+    "jedem",
+    "Ona",
+    "jede"
+   ],
+   "answers": [
+    "Ona jede."
+   ],
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -1077,7 +1319,7 @@
     "Ona jede.",
     "Jede."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -1089,7 +1331,7 @@
    "answers": [
     "Ona jede."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -1101,7 +1343,23 @@
    "answers": [
     "Ona jede"
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s10",
+   "id": "ec02.s10.meaning",
+   "kind": "meaning",
+   "prompt": "On plače.",
+   "options": [
+    "He's crying.",
+    "We're crying.",
+    "I'm crying."
+   ],
+   "answer": "He's crying.",
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -1113,13 +1371,31 @@
    "en": "He's crying.",
    "tiles": [
     "plače",
+    "plačem",
     "On"
    ],
    "answers": [
     "On plače.",
     "Plače."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s10",
+   "id": "ec02.s10.hear",
+   "kind": "hear",
+   "tiles": [
+    "On",
+    "plačem",
+    "plače"
+   ],
+   "answers": [
+    "On plače."
+   ],
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -1133,7 +1409,7 @@
     "On plače.",
     "Plače."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -1145,7 +1421,7 @@
    "answers": [
     "On plače."
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
   },
   {
    "points": [
@@ -1157,7 +1433,23 @@
    "answers": [
     "On plače"
    ],
-   "explain": "Learn these pres-3 forms: jesti → jede, pisati → piše, piti → pije, trčati → trči"
+   "explain": "Learn these he/she forms: jesti → jede, pisati → piše, piti → pije, trčati → trči. For I, still add -m."
+  },
+  {
+   "points": [
+    "ec02.pres1"
+   ],
+   "sentence": "ec02.s11",
+   "id": "ec02.s11.meaning",
+   "kind": "meaning",
+   "prompt": "Čitam.",
+   "options": [
+    "We're reading.",
+    "I'm reading.",
+    "She's reading."
+   ],
+   "answer": "I'm reading.",
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1174,7 +1466,7 @@
     "Čita"
    ],
    "answer": "Čitam",
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1188,7 +1480,7 @@
     "Čitam.",
     "Ja čitam."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1200,7 +1492,7 @@
    "answers": [
     "Čitam."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1212,7 +1504,23 @@
    "answers": [
     "Čitam"
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
+  },
+  {
+   "points": [
+    "ec02.pres1"
+   ],
+   "sentence": "ec02.s12",
+   "id": "ec02.s12.meaning",
+   "kind": "meaning",
+   "prompt": "Kuham.",
+   "options": [
+    "I'm cooking.",
+    "She's cooking.",
+    "We're cooking."
+   ],
+   "answer": "I'm cooking.",
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1224,12 +1532,11 @@
    "prompt": "Kuha___.",
    "en": "I'm cooking.",
    "options": [
-    "ti",
     "m",
-    "š"
+    "ti"
    ],
    "answer": "m",
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1243,7 +1550,7 @@
     "Kuham.",
     "Ja kuham."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1255,7 +1562,7 @@
    "answers": [
     "Kuham."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1267,7 +1574,23 @@
    "answers": [
     "Kuham"
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
+  },
+  {
+   "points": [
+    "ec02.pres1"
+   ],
+   "sentence": "ec02.s13",
+   "id": "ec02.s13.meaning",
+   "kind": "meaning",
+   "prompt": "Učim.",
+   "options": [
+    "I'm studying.",
+    "We're studying.",
+    "She's studying."
+   ],
+   "answer": "I'm studying.",
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1284,7 +1607,7 @@
     "Učam"
    ],
    "answer": "Učim",
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1298,7 +1621,7 @@
     "Učim.",
     "Ja učim."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1310,7 +1633,7 @@
    "answers": [
     "Učim."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1322,7 +1645,24 @@
    "answers": [
     "Učim"
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
+  },
+  {
+   "points": [
+    "ec02.pres1",
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s14",
+   "id": "ec02.s14.meaning",
+   "kind": "meaning",
+   "prompt": "Jedem.",
+   "options": [
+    "We're eating.",
+    "She's eating.",
+    "I'm eating."
+   ],
+   "answer": "I'm eating.",
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1340,7 +1680,7 @@
     "Jede"
    ],
    "answer": "Jedem",
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1355,7 +1695,7 @@
     "Jedem.",
     "Ja jedem."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1368,7 +1708,7 @@
    "answers": [
     "Jedem."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1381,7 +1721,24 @@
    "answers": [
     "Jedem"
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
+  },
+  {
+   "points": [
+    "ec02.pres1",
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s15",
+   "id": "ec02.s15.meaning",
+   "kind": "meaning",
+   "prompt": "Pišem.",
+   "options": [
+    "I'm writing.",
+    "We're writing.",
+    "She's writing."
+   ],
+   "answer": "I'm writing.",
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1399,7 +1756,7 @@
     "Pišem"
    ],
    "answer": "Pišem",
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1414,7 +1771,7 @@
     "Pišem.",
     "Ja pišem."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1427,7 +1784,7 @@
    "answers": [
     "Pišem."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1440,7 +1797,24 @@
    "answers": [
     "Pišem"
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
+  },
+  {
+   "points": [
+    "ec02.pres1",
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s16",
+   "id": "ec02.s16.meaning",
+   "kind": "meaning",
+   "prompt": "Plešem.",
+   "options": [
+    "She's dancing.",
+    "We're dancing.",
+    "I'm dancing."
+   ],
+   "answer": "I'm dancing.",
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1458,7 +1832,7 @@
     "e"
    ],
    "answer": "em",
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1473,7 +1847,7 @@
     "Plešem.",
     "Ja plešem."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1486,7 +1860,7 @@
    "answers": [
     "Plešem."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1499,7 +1873,24 @@
    "answers": [
     "Plešem"
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
+  },
+  {
+   "points": [
+    "ec02.pres1",
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s17",
+   "id": "ec02.s17.meaning",
+   "kind": "meaning",
+   "prompt": "Pijem.",
+   "options": [
+    "I'm drinking.",
+    "We're drinking.",
+    "She's drinking."
+   ],
+   "answer": "I'm drinking.",
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1517,7 +1908,7 @@
     "Pim"
    ],
    "answer": "Pijem",
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1532,7 +1923,7 @@
     "Pijem.",
     "Ja pijem."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1545,7 +1936,7 @@
    "answers": [
     "Pijem."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1558,7 +1949,24 @@
    "answers": [
     "Pijem"
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
+  },
+  {
+   "points": [
+    "ec02.pres1",
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s18",
+   "id": "ec02.s18.meaning",
+   "kind": "meaning",
+   "prompt": "Trčim.",
+   "options": [
+    "I'm running.",
+    "We're running.",
+    "She's running."
+   ],
+   "answer": "I'm running.",
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1576,7 +1984,7 @@
     "Trčim"
    ],
    "answer": "Trčim",
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1591,7 +1999,7 @@
     "Trčim.",
     "Ja trčim."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1604,7 +2012,7 @@
    "answers": [
     "Trčim."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -1617,7 +2025,23 @@
    "answers": [
     "Trčim"
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s19",
+   "id": "ec02.s19.meaning",
+   "kind": "meaning",
+   "prompt": "Ana već spava.",
+   "options": [
+    "Ana is already sleeping.",
+    "Ana is already sitting.",
+    "Ana is still sleeping."
+   ],
+   "answer": "Ana is already sleeping.",
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1633,7 +2057,7 @@
     "već"
    ],
    "answer": "već",
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1652,7 +2076,25 @@
    "answers": [
     "Ana već spava."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s19",
+   "id": "ec02.s19.hear",
+   "kind": "hear",
+   "tiles": [
+    "spava",
+    "Ana",
+    "već",
+    "još"
+   ],
+   "answers": [
+    "Ana već spava."
+   ],
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1665,7 +2107,7 @@
    "answers": [
     "Ana već spava."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1677,7 +2119,7 @@
    "answers": [
     "Ana već spava."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1689,7 +2131,23 @@
    "answers": [
     "Ana već spava"
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s20",
+   "id": "ec02.s20.meaning",
+   "kind": "meaning",
+   "prompt": "Goran još plače.",
+   "options": [
+    "Goran is already crying.",
+    "Goran is crying.",
+    "Goran is still crying."
+   ],
+   "answer": "Goran is still crying.",
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1705,7 +2163,7 @@
     "još"
    ],
    "answer": "još",
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1724,7 +2182,25 @@
    "answers": [
     "Goran još plače."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s20",
+   "id": "ec02.s20.hear",
+   "kind": "hear",
+   "tiles": [
+    "plače",
+    "još",
+    "Goran",
+    "već"
+   ],
+   "answers": [
+    "Goran još plače."
+   ],
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1737,7 +2213,7 @@
    "answers": [
     "Goran još plače."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1749,7 +2225,7 @@
    "answers": [
     "Goran još plače."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1761,7 +2237,24 @@
    "answers": [
     "Goran još plače"
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec",
+    "ec02.pres1"
+   ],
+   "sentence": "ec02.s21",
+   "id": "ec02.s21.meaning",
+   "kind": "meaning",
+   "prompt": "Još spavam.",
+   "options": [
+    "We're still sleeping.",
+    "She's still sleeping.",
+    "I'm still sleeping."
+   ],
+   "answer": "I'm still sleeping.",
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1781,7 +2274,25 @@
     "Još spavam.",
     "Ja još spavam."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec",
+    "ec02.pres1"
+   ],
+   "sentence": "ec02.s21",
+   "id": "ec02.s21.hear",
+   "kind": "hear",
+   "tiles": [
+    "spavam",
+    "već",
+    "Još"
+   ],
+   "answers": [
+    "Još spavam."
+   ],
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1796,7 +2307,7 @@
     "Još spavam.",
     "Ja još spavam."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1809,7 +2320,7 @@
    "answers": [
     "Još spavam."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1822,7 +2333,23 @@
    "answers": [
     "Još spavam"
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s22",
+   "id": "ec02.s22.meaning",
+   "kind": "meaning",
+   "prompt": "Ona već trči.",
+   "options": [
+    "I'm already running.",
+    "We're already running.",
+    "She's already running."
+   ],
+   "answer": "She's already running.",
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1842,7 +2369,25 @@
     "Ona već trči.",
     "Već trči."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s22",
+   "id": "ec02.s22.hear",
+   "kind": "hear",
+   "tiles": [
+    "još",
+    "već",
+    "trči",
+    "Ona"
+   ],
+   "answers": [
+    "Ona već trči."
+   ],
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1856,7 +2401,7 @@
     "Ona već trči.",
     "Već trči."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1868,7 +2413,7 @@
    "answers": [
     "Ona već trči."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1880,7 +2425,23 @@
    "answers": [
     "Ona već trči"
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s23",
+   "id": "ec02.s23.meaning",
+   "kind": "meaning",
+   "prompt": "Goran zijeva.",
+   "options": [
+    "Goran is driving.",
+    "Goran is crying.",
+    "Goran is yawning."
+   ],
+   "answer": "Goran is yawning.",
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -1897,7 +2458,7 @@
     "zijevati"
    ],
    "answer": "zijeva",
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -1915,7 +2476,24 @@
    "answers": [
     "Goran zijeva."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s23",
+   "id": "ec02.s23.hear",
+   "kind": "hear",
+   "tiles": [
+    "zijevam",
+    "Goran",
+    "zijeva"
+   ],
+   "answers": [
+    "Goran zijeva."
+   ],
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -1928,7 +2506,7 @@
    "answers": [
     "Goran zijeva."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -1940,7 +2518,7 @@
    "answers": [
     "Goran zijeva."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -1952,7 +2530,23 @@
    "answers": [
     "Goran zijeva"
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s24",
+   "id": "ec02.s24.meaning",
+   "kind": "meaning",
+   "prompt": "Ana već sjedi.",
+   "options": [
+    "Ana is already sitting.",
+    "Ana is eating.",
+    "Ana is already sleeping."
+   ],
+   "answer": "Ana is already sitting.",
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1971,7 +2565,25 @@
    "answers": [
     "Ana već sjedi."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s24",
+   "id": "ec02.s24.hear",
+   "kind": "hear",
+   "tiles": [
+    "sjedi",
+    "Ana",
+    "već",
+    "još"
+   ],
+   "answers": [
+    "Ana već sjedi."
+   ],
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1984,7 +2596,7 @@
    "answers": [
     "Ana već sjedi."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -1996,7 +2608,7 @@
    "answers": [
     "Ana već sjedi."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -2008,7 +2620,23 @@
    "answers": [
     "Ana već sjedi"
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s25",
+   "id": "ec02.s25.meaning",
+   "kind": "meaning",
+   "prompt": "Marko pjeva.",
+   "options": [
+    "Marko is cooking.",
+    "Marko is singing.",
+    "Marko is writing."
+   ],
+   "answer": "Marko is singing.",
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2025,7 +2653,7 @@
     "ati"
    ],
    "answer": "a",
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2037,12 +2665,30 @@
    "en": "Marko is singing.",
    "tiles": [
     "Marko",
-    "pjeva"
+    "pjeva",
+    "pjevati"
    ],
    "answers": [
     "Marko pjeva."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s25",
+   "id": "ec02.s25.hear",
+   "kind": "hear",
+   "tiles": [
+    "Marko",
+    "pjeva",
+    "pjevati"
+   ],
+   "answers": [
+    "Marko pjeva."
+   ],
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2055,7 +2701,7 @@
    "answers": [
     "Marko pjeva."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2067,7 +2713,7 @@
    "answers": [
     "Marko pjeva."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2079,7 +2725,23 @@
    "answers": [
     "Marko pjeva"
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres1"
+   ],
+   "sentence": "ec02.s26",
+   "id": "ec02.s26.meaning",
+   "kind": "meaning",
+   "prompt": "Pjevam.",
+   "options": [
+    "I'm singing.",
+    "She's singing.",
+    "We're singing."
+   ],
+   "answer": "I'm singing.",
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -2093,7 +2755,7 @@
     "Pjevam.",
     "Ja pjevam."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -2105,7 +2767,7 @@
    "answers": [
     "Pjevam."
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
   },
   {
    "points": [
@@ -2117,7 +2779,23 @@
    "answers": [
     "Pjevam"
    ],
-   "explain": "pres-1 = pres-3 + m: čita → čitam; no pronoun needed"
+   "explain": "pres-1 = pres-3 + m: čita → čitam. No ja needed."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s27",
+   "id": "ec02.s27.meaning",
+   "kind": "meaning",
+   "prompt": "Ivana pliva.",
+   "options": [
+    "Ivana is sleeping.",
+    "Ivana is swimming.",
+    "Ivana is dancing."
+   ],
+   "answer": "Ivana is swimming.",
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2129,12 +2807,30 @@
    "en": "Ivana is swimming.",
    "tiles": [
     "pliva",
+    "plivam",
     "Ivana"
    ],
    "answers": [
     "Ivana pliva."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s27",
+   "id": "ec02.s27.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ivana",
+    "plivam",
+    "pliva"
+   ],
+   "answers": [
+    "Ivana pliva."
+   ],
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2147,7 +2843,7 @@
    "answers": [
     "Ivana pliva."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2159,7 +2855,7 @@
    "answers": [
     "Ivana pliva."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2171,7 +2867,23 @@
    "answers": [
     "Ivana pliva"
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s28",
+   "id": "ec02.s28.meaning",
+   "kind": "meaning",
+   "prompt": "Goran vozi.",
+   "options": [
+    "Goran is crying.",
+    "Goran is studying.",
+    "Goran is driving."
+   ],
+   "answer": "Goran is driving.",
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2188,7 +2900,7 @@
     "vozim"
    ],
    "answer": "vozi",
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2206,7 +2918,24 @@
    "answers": [
     "Goran vozi."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s28",
+   "id": "ec02.s28.hear",
+   "kind": "hear",
+   "tiles": [
+    "Goran",
+    "vozi",
+    "vozim"
+   ],
+   "answers": [
+    "Goran vozi."
+   ],
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2219,7 +2948,7 @@
    "answers": [
     "Goran vozi."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2231,7 +2960,7 @@
    "answers": [
     "Goran vozi."
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
   },
   {
    "points": [
@@ -2243,7 +2972,23 @@
    "answers": [
     "Goran vozi"
    ],
-   "explain": "pres-3 = infinitive without -ti: čitati → čita"
+   "explain": "pres-3 = the dictionary form without -ti: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s29",
+   "id": "ec02.s29.meaning",
+   "kind": "meaning",
+   "prompt": "Ana još uvijek pleše.",
+   "options": [
+    "Ana is eating.",
+    "Ana is still dancing.",
+    "Ana is reading."
+   ],
+   "answer": "Ana is still dancing.",
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -2264,7 +3009,26 @@
     "Ana još uvijek pleše.",
     "Ana još pleše."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s29",
+   "id": "ec02.s29.hear",
+   "kind": "hear",
+   "tiles": [
+    "još",
+    "pleše",
+    "već",
+    "Ana",
+    "uvijek"
+   ],
+   "answers": [
+    "Ana još uvijek pleše."
+   ],
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -2278,7 +3042,7 @@
     "Ana još uvijek pleše.",
     "Ana još pleše."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -2290,7 +3054,7 @@
    "answers": [
     "Ana još uvijek pleše."
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   },
   {
    "points": [
@@ -2302,7 +3066,7 @@
    "answers": [
     "Ana još uvijek pleše"
    ],
-   "explain": "još = still, već = already; both go before the verb"
+   "explain": "još = still, već = already; both go right before the verb."
   }
  ],
  "forms": {
@@ -2562,5 +3326,172 @@
     "pres-1"
    ]
   ]
- }
+ },
+ "words": [
+  {
+   "form": "ana",
+   "lemma": "Ana",
+   "en": "a name"
+  },
+  {
+   "form": "čita",
+   "lemma": "čitati",
+   "en": "read"
+  },
+  {
+   "form": "marko",
+   "lemma": "Marko",
+   "en": "a name"
+  },
+  {
+   "form": "kuha",
+   "lemma": "kuhati",
+   "en": "cook"
+  },
+  {
+   "form": "ivana",
+   "lemma": "Ivana",
+   "en": "a name"
+  },
+  {
+   "form": "spava",
+   "lemma": "spavati",
+   "en": "sleep"
+  },
+  {
+   "form": "goran",
+   "lemma": "Goran",
+   "en": "a name"
+  },
+  {
+   "form": "uči",
+   "lemma": "učiti",
+   "en": "study, learn"
+  },
+  {
+   "form": "jede",
+   "lemma": "jesti",
+   "en": "eat"
+  },
+  {
+   "form": "piše",
+   "lemma": "pisati",
+   "en": "write"
+  },
+  {
+   "form": "pleše",
+   "lemma": "plesati",
+   "en": "dance"
+  },
+  {
+   "form": "plače",
+   "lemma": "plakati",
+   "en": "cry"
+  },
+  {
+   "form": "ona",
+   "lemma": "ona",
+   "en": "she"
+  },
+  {
+   "form": "on",
+   "lemma": "on",
+   "en": "he"
+  },
+  {
+   "form": "čitam",
+   "lemma": "čitati",
+   "en": "read"
+  },
+  {
+   "form": "kuham",
+   "lemma": "kuhati",
+   "en": "cook"
+  },
+  {
+   "form": "učim",
+   "lemma": "učiti",
+   "en": "study, learn"
+  },
+  {
+   "form": "jedem",
+   "lemma": "jesti",
+   "en": "eat"
+  },
+  {
+   "form": "pišem",
+   "lemma": "pisati",
+   "en": "write"
+  },
+  {
+   "form": "plešem",
+   "lemma": "plesati",
+   "en": "dance"
+  },
+  {
+   "form": "pijem",
+   "lemma": "piti",
+   "en": "drink"
+  },
+  {
+   "form": "trčim",
+   "lemma": "trčati",
+   "en": "run"
+  },
+  {
+   "form": "već",
+   "lemma": "već",
+   "en": "already"
+  },
+  {
+   "form": "još",
+   "lemma": "još",
+   "en": "still (još ne: not yet)"
+  },
+  {
+   "form": "spavam",
+   "lemma": "spavati",
+   "en": "sleep"
+  },
+  {
+   "form": "trči",
+   "lemma": "trčati",
+   "en": "run"
+  },
+  {
+   "form": "zijeva",
+   "lemma": "zijevati",
+   "en": "yawn"
+  },
+  {
+   "form": "sjedi",
+   "lemma": "sjediti",
+   "en": "sit"
+  },
+  {
+   "form": "pjeva",
+   "lemma": "pjevati",
+   "en": "sing"
+  },
+  {
+   "form": "pjevam",
+   "lemma": "pjevati",
+   "en": "sing"
+  },
+  {
+   "form": "pliva",
+   "lemma": "plivati",
+   "en": "swim"
+  },
+  {
+   "form": "vozi",
+   "lemma": "voziti",
+   "en": "drive"
+  },
+  {
+   "form": "uvijek",
+   "lemma": "uvijek",
+   "en": "always (još uvijek: still)"
+  }
+ ]
 }

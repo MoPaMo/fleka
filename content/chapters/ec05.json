@@ -3,291 +3,206 @@
  "number": 5,
  "title": "Accusative Case",
  "unit": 1,
+ "unitName": "Basics",
  "ecUrl": "https://www.easy-croatian.com/2014/11/5.html",
  "grammarPoints": [
   {
    "id": "ec05.no-change",
-   "title": "-o, -e and things in a consonant: no change in A",
-   "terms": [
-    "A"
-   ],
-   "intro": [
-    "Nouns in -o or -e don't change in A.",
-    "Neither do things that end in a consonant."
-   ],
-   "table": [
-    [
-     "pivo",
-     "pivo"
-    ],
-    [
-     "more",
-     "more"
-    ],
-    [
-     "film",
-     "film"
-    ]
-   ],
-   "example": "ec05.s1"
+   "title": "Most nouns don't change",
+   "rule": "Nouns in -o or -e, and things ending in a consonant, look the same in A.",
+   "teach": [
+    {
+     "text": [
+      "Good news: the object form (A) only changes some nouns. These stay exactly the same:",
+      "• nouns ending in **-o** or **-e**",
+      "• *things* that end in a consonant"
+     ],
+     "table": [
+      [
+       "pivo",
+       "pivo"
+      ],
+      [
+       "more",
+       "more"
+      ],
+      [
+       "film",
+       "film"
+      ],
+      [
+       "kruh",
+       "kruh"
+      ]
+     ],
+     "examples": [
+      "ec05.s1",
+      "ec05.s10"
+     ]
+    },
+    {
+     "text": [
+      "So it's *Pijem pivo* (no change) but *Pijem kavu* (-a → -u)."
+     ],
+     "question": {
+      "prompt": "Ana gleda ___.",
+      "en": "Ana is watching a movie.",
+      "options": [
+       "film",
+       "filmu",
+       "filma"
+      ],
+      "answer": "film",
+      "explain": "A thing ending in a consonant doesn't change."
+     }
+    }
+   ]
   },
   {
    "id": "ec05.add-a",
-   "title": "People and animals in a consonant add -a",
-   "terms": [
-    "A"
-   ],
-   "intro": [
-    "People and animals that end in a consonant add -a in A."
-   ],
-   "table": [
-    [
-     "brat",
-     "brata"
-    ],
-    [
-     "konj",
-     "konja"
-    ],
-    [
-     "Goran",
-     "Gorana"
-    ]
-   ],
-   "example": "ec05.s16"
+   "title": "People and animals add -a",
+   "rule": "People and animals ending in a consonant add -a in A: brat → brata.",
+   "teach": [
+    {
+     "text": [
+      "Nouns for **people and animals** that end in a consonant are different: they add **-a** as the object."
+     ],
+     "table": [
+      [
+       "brat",
+       "brat**a**",
+       "brother"
+      ],
+      [
+       "konj",
+       "konj**a**",
+       "horse"
+      ],
+      [
+       "Goran",
+       "Goran**a**",
+       "a name"
+      ]
+     ],
+     "examples": [
+      "ec05.s16",
+      "ec05.s18"
+     ]
+    },
+    {
+     "text": [
+      "Compare: *Ana gleda film* (a thing: no change) but *Ana gleda konja* (an animal: -a).",
+      "Watch the pair **Ivan** (a man) and **Ivana** (a woman): Ivan → **Ivana**, but Ivana → **Ivanu**."
+     ],
+     "examples": [
+      "ec05.s19",
+      "ec05.s20"
+     ],
+     "question": {
+      "prompt": "Josip poznaje Ivana. Who does Josip know?",
+      "options": [
+       "Ivan, a man",
+       "Ivana, a woman"
+      ],
+      "answer": "Ivan, a man",
+      "explain": "Ivana here is the object form of Ivan (+a). The woman Ivana would be Ivanu."
+     }
+    }
+   ]
   },
   {
    "id": "ec05.case-base",
-   "title": "Case-base: pas → psa, Marko → Marka, Ante → Antu",
-   "terms": [
-    "A"
-   ],
-   "intro": [
-    "Some nouns shorten before the -a.",
-    "Ante, Ivo and Kruno change like nouns in -a."
-   ],
-   "table": [
-    [
-     "pas",
-     "psa"
-    ],
-    [
-     "magarac",
-     "magarca"
-    ],
-    [
-     "Marko",
-     "Marka"
-    ],
-    [
-     "Ante",
-     "Antu"
-    ]
-   ],
-   "example": "ec05.s21"
+   "title": "Some nouns shorten first",
+   "rule": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu.",
+   "teach": [
+    {
+     "text": [
+      "Some nouns lose a little before adding -a. Easy Croatian shows the short stem in brackets, the **case-base**: pas (ps-)."
+     ],
+     "table": [
+      [
+       "pas (ps-)",
+       "**psa**",
+       "dog"
+      ],
+      [
+       "magarac (magarc-)",
+       "**magarca**",
+       "donkey"
+      ],
+      [
+       "Marko (Mark-)",
+       "**Marka**",
+       "a name"
+      ],
+      [
+       "Dario (Darij-)",
+       "**Darija**",
+       "a name"
+      ]
+     ],
+     "examples": [
+      "ec05.s21",
+      "ec05.s23"
+     ]
+    },
+    {
+     "text": [
+      "Men's names **Ante, Ivo, Kruno** change like nouns in -a: Ante → **Antu**, Kruno → **Krunu**."
+     ],
+     "question": {
+      "prompt": "Ana gleda ___.",
+      "en": "Ana is watching a dog.",
+      "options": [
+       "psa",
+       "pasa",
+       "pas"
+      ],
+      "answer": "psa",
+      "explain": "pas has the case-base ps-, so: psa."
+     }
+    }
+   ]
   },
   {
    "id": "ec05.koga-sto",
-   "title": "Koga? Što? Answers stay in A",
-   "terms": [
-    "A"
-   ],
-   "intro": [
-    "Ask with koga (who) or što (what). The answer stays in A."
-   ],
-   "table": [
-    [
-     "Koga Goran čeka?",
-     "Anu."
-    ],
-    [
-     "Što Ana gleda?",
-     "Film."
-    ]
-   ],
-   "example": "ec05.s29"
-  }
- ],
- "words": [
-  {
-   "form": "pivo",
-   "lemma": "pivo",
-   "en": "beer"
-  },
-  {
-   "form": "more",
-   "lemma": "more",
-   "en": "sea"
-  },
-  {
-   "form": "vino",
-   "lemma": "vino",
-   "en": "wine"
-  },
-  {
-   "form": "voće",
-   "lemma": "voće",
-   "en": "fruit"
-  },
-  {
-   "form": "mlijeko",
-   "lemma": "mlijeko",
-   "en": "milk"
-  },
-  {
-   "form": "pismo",
-   "lemma": "pismo",
-   "en": "letter"
-  },
-  {
-   "form": "auto",
-   "lemma": "auto",
-   "en": "car"
-  },
-  {
-   "form": "vidim",
-   "lemma": "vidjeti",
-   "en": "see"
-  },
-  {
-   "form": "voli",
-   "lemma": "voljeti",
-   "en": "love, like"
-  },
-  {
-   "form": "film",
-   "lemma": "film",
-   "en": "movie"
-  },
-  {
-   "form": "režem",
-   "lemma": "rezati",
-   "en": "cut"
-  },
-  {
-   "form": "kruh",
-   "lemma": "kruh",
-   "en": "bread"
-  },
-  {
-   "form": "sok",
-   "lemma": "sok",
-   "en": "juice"
-  },
-  {
-   "form": "ručak",
-   "lemma": "ručak",
-   "en": "lunch"
-  },
-  {
-   "form": "čekam",
-   "lemma": "čekati",
-   "en": "wait for"
-  },
-  {
-   "form": "vlak",
-   "lemma": "vlak",
-   "en": "train"
-  },
-  {
-   "form": "konja",
-   "lemma": "konj",
-   "en": "horse"
-  },
-  {
-   "form": "brata",
-   "lemma": "brat",
-   "en": "brother"
-  },
-  {
-   "form": "vidi",
-   "lemma": "vidjeti",
-   "en": "see"
-  },
-  {
-   "form": "galeba",
-   "lemma": "galeb",
-   "en": "seagull"
-  },
-  {
-   "form": "gorana",
-   "lemma": "Goran",
-   "en": "a name"
-  },
-  {
-   "form": "josip",
-   "lemma": "Josip",
-   "en": "a name"
-  },
-  {
-   "form": "poznaje",
-   "lemma": "poznavati",
-   "en": "know (a person)"
-  },
-  {
-   "form": "psa",
-   "lemma": "pas",
-   "en": "dog"
-  },
-  {
-   "form": "magarca",
-   "lemma": "magarac",
-   "en": "donkey"
-  },
-  {
-   "form": "marka",
-   "lemma": "Marko",
-   "en": "a name"
-  },
-  {
-   "form": "hrvoja",
-   "lemma": "Hrvoje",
-   "en": "a name"
-  },
-  {
-   "form": "poznajem",
-   "lemma": "poznavati",
-   "en": "know (a person)"
-  },
-  {
-   "form": "darija",
-   "lemma": "Dario",
-   "en": "a name"
-  },
-  {
-   "form": "antu",
-   "lemma": "Ante",
-   "en": "a name"
-  },
-  {
-   "form": "krunu",
-   "lemma": "Kruno",
-   "en": "a name"
-  },
-  {
-   "form": "koga",
-   "lemma": "koga",
-   "en": "who (as the object)"
-  },
-  {
-   "form": "znam",
-   "lemma": "znati",
-   "en": "know"
-  },
-  {
-   "form": "gledam",
-   "lemma": "gledati",
-   "en": "watch"
-  },
-  {
-   "form": "brada",
-   "lemma": "Brad",
-   "en": "a name"
-  },
-  {
-   "form": "pitta",
-   "lemma": "Pitt",
-   "en": "a name"
+   "title": "Who? What? as objects",
+   "rule": "Koga (who, as the object) and što (what) start the question; the answer stays in A.",
+   "teach": [
+    {
+     "text": [
+      "To ask about the object, start with **koga** (who) for people and animals, or **što** (what) for things."
+     ],
+     "table": [
+      [
+       "**Koga** Goran čeka?",
+       "Who is Goran waiting for?"
+      ],
+      [
+       "**Što** Ana gleda?",
+       "What is Ana watching?"
+      ]
+     ],
+     "examples": [
+      "ec05.s29",
+      "ec05.s28"
+     ]
+    },
+    {
+     "text": [
+      "A short answer keeps the object form: *Koga čekaš?* **Anu.** (not Ana). And **Ne znam** means *I don't know*."
+     ],
+     "question": {
+      "prompt": "___ Goran čeka? Anu.",
+      "options": [
+       "Koga",
+       "Što"
+      ],
+      "answer": "Koga",
+      "explain": "The answer is a person, so the question is koga."
+     }
+    }
+   ]
   }
  ],
  "tip": {
@@ -295,7 +210,7 @@
   "paragraphs": [
    "Nouns in -a change -a → -u. Nouns in -o or -e, and things ending in a consonant, don't change at all.",
    "People and animals ending in a consonant add -a: Ana čeka Gorana. Some add it to a shorter 'case-base': pas → psa.",
-   "Ask about objects with koga (who) and što (what). The answer stays in A: Koga čekaš? — Anu."
+   "Ask about objects with koga (who) and što (what). The answer stays in A: Koga čekaš? Anu."
   ],
   "table": {
    "head": [
@@ -503,9 +418,30 @@
    "id": "ec05.s32",
    "hr": "Gledam Brada Pitta.",
    "en": "I'm watching Brad Pitt."
+  },
+  {
+   "id": "ec05.s33",
+   "hr": "Gorana čeka Ana.",
+   "en": "Ana is waiting for Goran."
   }
  ],
  "exercises": [
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s1",
+   "id": "ec05.s1.meaning",
+   "kind": "meaning",
+   "prompt": "Pijem pivo.",
+   "options": [
+    "I'm drinking beer.",
+    "We're drinking beer.",
+    "She's drinking beer."
+   ],
+   "answer": "I'm drinking beer.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
   {
    "points": [
     "ec05.no-change"
@@ -521,7 +457,7 @@
     "pivo"
    ],
    "answer": "pivo",
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -539,7 +475,24 @@
    "answers": [
     "Pijem pivo."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s1",
+   "id": "ec05.s1.hear",
+   "kind": "hear",
+   "tiles": [
+    "pivo",
+    "Pijem",
+    "pivu"
+   ],
+   "answers": [
+    "Pijem pivo."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -553,7 +506,7 @@
     "Pijem pivo.",
     "Ja pijem pivo."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -565,7 +518,7 @@
    "answers": [
     "Pijem pivo."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -577,7 +530,23 @@
    "answers": [
     "Pijem pivo"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s2",
+   "id": "ec05.s2.meaning",
+   "kind": "meaning",
+   "prompt": "Ana gleda more.",
+   "options": [
+    "Ana is watching a dog.",
+    "Ana is watching the sea.",
+    "Ana is watching a horse."
+   ],
+   "answer": "Ana is watching the sea.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -594,7 +563,7 @@
     "moru"
    ],
    "answer": "more",
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -613,7 +582,25 @@
    "answers": [
     "Ana gleda more."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s2",
+   "id": "ec05.s2.hear",
+   "kind": "hear",
+   "tiles": [
+    "moru",
+    "more",
+    "gleda",
+    "Ana"
+   ],
+   "answers": [
+    "Ana gleda more."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -626,7 +613,7 @@
    "answers": [
     "Ana gleda more."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -638,7 +625,7 @@
    "answers": [
     "Ana gleda more."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -650,7 +637,23 @@
    "answers": [
     "Ana gleda more"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s3",
+   "id": "ec05.s3.meaning",
+   "kind": "meaning",
+   "prompt": "Goran pije vino.",
+   "options": [
+    "Goran is drinking wine.",
+    "Goran is drinking juice.",
+    "Ivan is drinking milk."
+   ],
+   "answer": "Goran is drinking wine.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -669,7 +672,25 @@
    "answers": [
     "Goran pije vino."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s3",
+   "id": "ec05.s3.hear",
+   "kind": "hear",
+   "tiles": [
+    "vinu",
+    "Goran",
+    "pije",
+    "vino"
+   ],
+   "answers": [
+    "Goran pije vino."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -682,7 +703,7 @@
    "answers": [
     "Goran pije vino."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -694,7 +715,7 @@
    "answers": [
     "Goran pije vino."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -706,7 +727,23 @@
    "answers": [
     "Goran pije vino"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s4",
+   "id": "ec05.s4.meaning",
+   "kind": "meaning",
+   "prompt": "Jedem voće.",
+   "options": [
+    "I'm eating fruit.",
+    "We're eating fruit.",
+    "She's eating fruit."
+   ],
+   "answer": "I'm eating fruit.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -724,7 +761,24 @@
    "answers": [
     "Jedem voće."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s4",
+   "id": "ec05.s4.hear",
+   "kind": "hear",
+   "tiles": [
+    "voće",
+    "voću",
+    "Jedem"
+   ],
+   "answers": [
+    "Jedem voće."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -738,7 +792,7 @@
     "Jedem voće.",
     "Ja jedem voće."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -750,7 +804,7 @@
    "answers": [
     "Jedem voće."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -762,7 +816,23 @@
    "answers": [
     "Jedem voće"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s5",
+   "id": "ec05.s5.meaning",
+   "kind": "meaning",
+   "prompt": "Ivan pije mlijeko.",
+   "options": [
+    "Goran is drinking wine.",
+    "Goran is drinking juice.",
+    "Ivan is drinking milk."
+   ],
+   "answer": "Ivan is drinking milk.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -779,7 +849,7 @@
     "mlijeku"
    ],
    "answer": "mlijeko",
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -798,7 +868,25 @@
    "answers": [
     "Ivan pije mlijeko."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s5",
+   "id": "ec05.s5.hear",
+   "kind": "hear",
+   "tiles": [
+    "pije",
+    "Ivan",
+    "mlijeko",
+    "mlijeku"
+   ],
+   "answers": [
+    "Ivan pije mlijeko."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -811,7 +899,7 @@
    "answers": [
     "Ivan pije mlijeko."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -823,7 +911,7 @@
    "answers": [
     "Ivan pije mlijeko."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -835,7 +923,23 @@
    "answers": [
     "Ivan pije mlijeko"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s6",
+   "id": "ec05.s6.meaning",
+   "kind": "meaning",
+   "prompt": "Pišem pismo.",
+   "options": [
+    "I'm writing a letter.",
+    "We're writing a letter.",
+    "She's writing a letter."
+   ],
+   "answer": "I'm writing a letter.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -853,7 +957,24 @@
    "answers": [
     "Pišem pismo."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s6",
+   "id": "ec05.s6.hear",
+   "kind": "hear",
+   "tiles": [
+    "Pišem",
+    "pismo",
+    "pismu"
+   ],
+   "answers": [
+    "Pišem pismo."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -867,7 +988,7 @@
     "Pišem pismo.",
     "Ja pišem pismo."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -879,7 +1000,7 @@
    "answers": [
     "Pišem pismo."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -891,7 +1012,23 @@
    "answers": [
     "Pišem pismo"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s7",
+   "id": "ec05.s7.meaning",
+   "kind": "meaning",
+   "prompt": "Ivana vozi auto.",
+   "options": [
+    "Ana is watching a dog.",
+    "Ivana is driving a car.",
+    "Ivana is cooking lunch."
+   ],
+   "answer": "Ivana is driving a car.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -908,7 +1045,7 @@
     "auta"
    ],
    "answer": "auto",
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -927,7 +1064,25 @@
    "answers": [
     "Ivana vozi auto."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s7",
+   "id": "ec05.s7.hear",
+   "kind": "hear",
+   "tiles": [
+    "auto",
+    "autu",
+    "vozi",
+    "Ivana"
+   ],
+   "answers": [
+    "Ivana vozi auto."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -940,7 +1095,7 @@
    "answers": [
     "Ivana vozi auto."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -952,7 +1107,7 @@
    "answers": [
     "Ivana vozi auto."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -964,7 +1119,23 @@
    "answers": [
     "Ivana vozi auto"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s8",
+   "id": "ec05.s8.meaning",
+   "kind": "meaning",
+   "prompt": "Vidim more.",
+   "options": [
+    "I don't know.",
+    "Ana is watching the sea.",
+    "I can see the sea."
+   ],
+   "answer": "I can see the sea.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -982,7 +1153,24 @@
    "answers": [
     "Vidim more."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s8",
+   "id": "ec05.s8.hear",
+   "kind": "hear",
+   "tiles": [
+    "more",
+    "Vidim",
+    "moru"
+   ],
+   "answers": [
+    "Vidim more."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -996,7 +1184,7 @@
     "Vidim more.",
     "Ja vidim more."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1008,7 +1196,7 @@
    "answers": [
     "Vidim more."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1020,7 +1208,23 @@
    "answers": [
     "Vidim more"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s9",
+   "id": "ec05.s9.meaning",
+   "kind": "meaning",
+   "prompt": "Ana voli pivo.",
+   "options": [
+    "Ana likes beer.",
+    "I'm drinking beer.",
+    "Ana sees a donkey."
+   ],
+   "answer": "Ana likes beer.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1036,7 +1240,7 @@
     "pivu"
    ],
    "answer": "pivo",
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1055,7 +1259,25 @@
    "answers": [
     "Ana voli pivo."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s9",
+   "id": "ec05.s9.hear",
+   "kind": "hear",
+   "tiles": [
+    "pivu",
+    "voli",
+    "Ana",
+    "pivo"
+   ],
+   "answers": [
+    "Ana voli pivo."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1068,7 +1290,7 @@
    "answers": [
     "Ana voli pivo."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1080,7 +1302,7 @@
    "answers": [
     "Ana voli pivo."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1092,7 +1314,23 @@
    "answers": [
     "Ana voli pivo"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s10",
+   "id": "ec05.s10.meaning",
+   "kind": "meaning",
+   "prompt": "Ana gleda film.",
+   "options": [
+    "Ana is watching a dog.",
+    "Ana is watching a horse.",
+    "Ana is watching a movie."
+   ],
+   "answer": "Ana is watching a movie.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1109,7 +1347,7 @@
     "filma"
    ],
    "answer": "film",
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1128,7 +1366,25 @@
    "answers": [
     "Ana gleda film."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s10",
+   "id": "ec05.s10.hear",
+   "kind": "hear",
+   "tiles": [
+    "film",
+    "filma",
+    "gleda",
+    "Ana"
+   ],
+   "answers": [
+    "Ana gleda film."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1141,7 +1397,7 @@
    "answers": [
     "Ana gleda film."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1153,7 +1409,7 @@
    "answers": [
     "Ana gleda film."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1165,7 +1421,23 @@
    "answers": [
     "Ana gleda film"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s11",
+   "id": "ec05.s11.meaning",
+   "kind": "meaning",
+   "prompt": "Režem kruh.",
+   "options": [
+    "She's cutting bread.",
+    "I'm cutting bread.",
+    "We're cutting bread."
+   ],
+   "answer": "I'm cutting bread.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1182,7 +1454,7 @@
     "kruha"
    ],
    "answer": "kruh",
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1200,7 +1472,24 @@
    "answers": [
     "Režem kruh."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s11",
+   "id": "ec05.s11.hear",
+   "kind": "hear",
+   "tiles": [
+    "Režem",
+    "kruha",
+    "kruh"
+   ],
+   "answers": [
+    "Režem kruh."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1214,7 +1503,7 @@
     "Režem kruh.",
     "Ja režem kruh."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1226,7 +1515,7 @@
    "answers": [
     "Režem kruh."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1238,7 +1527,23 @@
    "answers": [
     "Režem kruh"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s12",
+   "id": "ec05.s12.meaning",
+   "kind": "meaning",
+   "prompt": "Goran pije sok.",
+   "options": [
+    "Goran is drinking wine.",
+    "Goran is drinking juice.",
+    "Ivan is drinking milk."
+   ],
+   "answer": "Goran is drinking juice.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1254,7 +1559,7 @@
     "soka"
    ],
    "answer": "sok",
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1273,7 +1578,25 @@
    "answers": [
     "Goran pije sok."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s12",
+   "id": "ec05.s12.hear",
+   "kind": "hear",
+   "tiles": [
+    "sok",
+    "soka",
+    "Goran",
+    "pije"
+   ],
+   "answers": [
+    "Goran pije sok."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1286,7 +1609,7 @@
    "answers": [
     "Goran pije sok."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1298,7 +1621,7 @@
    "answers": [
     "Goran pije sok."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1310,7 +1633,23 @@
    "answers": [
     "Goran pije sok"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s13",
+   "id": "ec05.s13.meaning",
+   "kind": "meaning",
+   "prompt": "Ivana kuha ručak.",
+   "options": [
+    "Goran is drinking juice.",
+    "Ivana is driving a car.",
+    "Ivana is cooking lunch."
+   ],
+   "answer": "Ivana is cooking lunch.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1326,7 +1665,7 @@
     "ručak"
    ],
    "answer": "ručak",
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1345,7 +1684,25 @@
    "answers": [
     "Ivana kuha ručak."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s13",
+   "id": "ec05.s13.hear",
+   "kind": "hear",
+   "tiles": [
+    "ručak",
+    "ručka",
+    "Ivana",
+    "kuha"
+   ],
+   "answers": [
+    "Ivana kuha ručak."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1358,7 +1715,7 @@
    "answers": [
     "Ivana kuha ručak."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1370,7 +1727,7 @@
    "answers": [
     "Ivana kuha ručak."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1382,7 +1739,23 @@
    "answers": [
     "Ivana kuha ručak"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s14",
+   "id": "ec05.s14.meaning",
+   "kind": "meaning",
+   "prompt": "Čekam vlak.",
+   "options": [
+    "She's waiting for a train.",
+    "We're waiting for a train.",
+    "I'm waiting for a train."
+   ],
+   "answer": "I'm waiting for a train.",
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1398,7 +1771,7 @@
     "vlaka"
    ],
    "answer": "vlak",
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1416,7 +1789,24 @@
    "answers": [
     "Čekam vlak."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.no-change"
+   ],
+   "sentence": "ec05.s14",
+   "id": "ec05.s14.hear",
+   "kind": "hear",
+   "tiles": [
+    "Čekam",
+    "vlaka",
+    "vlak"
+   ],
+   "answers": [
+    "Čekam vlak."
+   ],
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1430,7 +1820,7 @@
     "Čekam vlak.",
     "Ja čekam vlak."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1442,7 +1832,7 @@
    "answers": [
     "Čekam vlak."
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
   },
   {
    "points": [
@@ -1454,7 +1844,23 @@
    "answers": [
     "Čekam vlak"
    ],
-   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A"
+   "explain": "Nouns in -o or -e, and things ending in a consonant, look the same in A."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s15",
+   "id": "ec05.s15.meaning",
+   "kind": "meaning",
+   "prompt": "Ana gleda konja.",
+   "options": [
+    "Ana is watching a horse.",
+    "Ana is watching a movie.",
+    "Ana is watching a dog."
+   ],
+   "answer": "Ana is watching a horse.",
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1471,7 +1877,7 @@
     "konj"
    ],
    "answer": "konja",
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1490,7 +1896,25 @@
    "answers": [
     "Ana gleda konja."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s15",
+   "id": "ec05.s15.hear",
+   "kind": "hear",
+   "tiles": [
+    "konja",
+    "konj",
+    "Ana",
+    "gleda"
+   ],
+   "answers": [
+    "Ana gleda konja."
+   ],
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1503,7 +1927,7 @@
    "answers": [
     "Ana gleda konja."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1515,7 +1939,7 @@
    "answers": [
     "Ana gleda konja."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1527,7 +1951,23 @@
    "answers": [
     "Ana gleda konja"
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s16",
+   "id": "ec05.s16.meaning",
+   "kind": "meaning",
+   "prompt": "Ivan čeka brata.",
+   "options": [
+    "Ivan is waiting for his brother.",
+    "Ana is waiting for Goran.",
+    "Ana is waiting for Marko."
+   ],
+   "answer": "Ivan is waiting for his brother.",
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1544,7 +1984,7 @@
     "a"
    ],
    "answer": "a",
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1555,14 +1995,33 @@
    "kind": "build",
    "en": "Ivan is waiting for his brother.",
    "tiles": [
+    "bratu",
+    "brata",
     "čeka",
-    "Ivan",
-    "brata"
+    "Ivan"
    ],
    "answers": [
     "Ivan čeka brata."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s16",
+   "id": "ec05.s16.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ivan",
+    "bratu",
+    "brata",
+    "čeka"
+   ],
+   "answers": [
+    "Ivan čeka brata."
+   ],
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1575,7 +2034,7 @@
    "answers": [
     "Ivan čeka brata."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1587,7 +2046,7 @@
    "answers": [
     "Ivan čeka brata."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1599,7 +2058,23 @@
    "answers": [
     "Ivan čeka brata"
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s17",
+   "id": "ec05.s17.meaning",
+   "kind": "meaning",
+   "prompt": "Goran vidi galeba.",
+   "options": [
+    "Ana sees a donkey.",
+    "Goran sees a seagull.",
+    "Goran is drinking juice."
+   ],
+   "answer": "Goran sees a seagull.",
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1618,7 +2093,25 @@
    "answers": [
     "Goran vidi galeba."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s17",
+   "id": "ec05.s17.hear",
+   "kind": "hear",
+   "tiles": [
+    "galeba",
+    "galeb",
+    "vidi",
+    "Goran"
+   ],
+   "answers": [
+    "Goran vidi galeba."
+   ],
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1631,7 +2124,7 @@
    "answers": [
     "Goran vidi galeba."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1643,7 +2136,7 @@
    "answers": [
     "Goran vidi galeba."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1655,7 +2148,23 @@
    "answers": [
     "Goran vidi galeba"
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s18",
+   "id": "ec05.s18.meaning",
+   "kind": "meaning",
+   "prompt": "Ana čeka Gorana.",
+   "options": [
+    "Ana is waiting for Marko.",
+    "Ana is waiting for Goran.",
+    "Goran is waiting for Ana."
+   ],
+   "answer": "Ana is waiting for Goran.",
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1672,7 +2181,7 @@
     "Goranu"
    ],
    "answer": "Gorana",
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1691,7 +2200,25 @@
    "answers": [
     "Ana čeka Gorana."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s18",
+   "id": "ec05.s18.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ana",
+    "čeka",
+    "Gorana",
+    "Goran"
+   ],
+   "answers": [
+    "Ana čeka Gorana."
+   ],
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1704,7 +2231,7 @@
    "answers": [
     "Ana čeka Gorana."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1716,7 +2243,7 @@
    "answers": [
     "Ana čeka Gorana."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1728,7 +2255,23 @@
    "answers": [
     "Ana čeka Gorana"
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s19",
+   "id": "ec05.s19.meaning",
+   "kind": "meaning",
+   "prompt": "Josip poznaje Ivana.",
+   "options": [
+    "Ivan is drinking milk.",
+    "Josip knows Ivana.",
+    "Josip knows Ivan."
+   ],
+   "answer": "Josip knows Ivan.",
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1744,7 +2287,7 @@
     "Ivana"
    ],
    "answer": "Ivana",
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1763,7 +2306,25 @@
    "answers": [
     "Josip poznaje Ivana."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s19",
+   "id": "ec05.s19.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ivana",
+    "Josip",
+    "poznaje",
+    "Ivan"
+   ],
+   "answers": [
+    "Josip poznaje Ivana."
+   ],
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1776,7 +2337,7 @@
    "answers": [
     "Josip poznaje Ivana."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1788,7 +2349,7 @@
    "answers": [
     "Josip poznaje Ivana."
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
   },
   {
    "points": [
@@ -1800,7 +2361,23 @@
    "answers": [
     "Josip poznaje Ivana"
    ],
-   "explain": "People and animals ending in a consonant add -a in A: brat → brata"
+   "explain": "People and animals ending in a consonant add -a in A: brat → brata."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s20",
+   "id": "ec05.s20.meaning",
+   "kind": "meaning",
+   "prompt": "Čekam Ivanu.",
+   "options": [
+    "She's waiting for Ivana.",
+    "I'm waiting for Ivan.",
+    "I'm waiting for Ivana."
+   ],
+   "answer": "I'm waiting for Ivana.",
+   "explain": "Ivana (a woman) → Ivanu; Ivan (a man) → Ivana"
   },
   {
    "points": [
@@ -1830,6 +2407,23 @@
     "Ivanu",
     "Ivana",
     "Čekam"
+   ],
+   "answers": [
+    "Čekam Ivanu."
+   ],
+   "explain": "Ivana (a woman) → Ivanu; Ivan (a man) → Ivana"
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s20",
+   "id": "ec05.s20.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ivanu",
+    "Čekam",
+    "Ivana"
    ],
    "answers": [
     "Čekam Ivanu."
@@ -1879,6 +2473,22 @@
     "ec05.case-base"
    ],
    "sentence": "ec05.s21",
+   "id": "ec05.s21.meaning",
+   "kind": "meaning",
+   "prompt": "Ana gleda psa.",
+   "options": [
+    "Ana is watching a horse.",
+    "Ana is watching a dog.",
+    "Ana is watching a movie."
+   ],
+   "answer": "Ana is watching a dog.",
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s21",
    "id": "ec05.s21.pick",
    "kind": "pickForm",
    "prompt": "Ana gleda ___.",
@@ -1889,7 +2499,7 @@
     "pas"
    ],
    "answer": "psa",
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -1908,7 +2518,25 @@
    "answers": [
     "Ana gleda psa."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s21",
+   "id": "ec05.s21.hear",
+   "kind": "hear",
+   "tiles": [
+    "gleda",
+    "Ana",
+    "pas",
+    "psa"
+   ],
+   "answers": [
+    "Ana gleda psa."
+   ],
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -1921,7 +2549,7 @@
    "answers": [
     "Ana gleda psa."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -1933,7 +2561,7 @@
    "answers": [
     "Ana gleda psa."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -1945,7 +2573,23 @@
    "answers": [
     "Ana gleda psa"
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s22",
+   "id": "ec05.s22.meaning",
+   "kind": "meaning",
+   "prompt": "Ana vidi magarca.",
+   "options": [
+    "Goran sees a seagull.",
+    "Ana sees a donkey.",
+    "Ana is watching a dog."
+   ],
+   "answer": "Ana sees a donkey.",
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -1962,7 +2606,7 @@
     "magarac"
    ],
    "answer": "magarca",
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -1981,7 +2625,25 @@
    "answers": [
     "Ana vidi magarca."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s22",
+   "id": "ec05.s22.hear",
+   "kind": "hear",
+   "tiles": [
+    "magarac",
+    "Ana",
+    "magarca",
+    "vidi"
+   ],
+   "answers": [
+    "Ana vidi magarca."
+   ],
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -1994,7 +2656,7 @@
    "answers": [
     "Ana vidi magarca."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2006,7 +2668,7 @@
    "answers": [
     "Ana vidi magarca."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2018,7 +2680,23 @@
    "answers": [
     "Ana vidi magarca"
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s23",
+   "id": "ec05.s23.meaning",
+   "kind": "meaning",
+   "prompt": "Ana čeka Marka.",
+   "options": [
+    "Ana is waiting for Goran.",
+    "Ana is waiting for Marko.",
+    "Marko is waiting for Ana."
+   ],
+   "answer": "Ana is waiting for Marko.",
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2035,7 +2713,7 @@
     "Marko"
    ],
    "answer": "Marka",
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2054,7 +2732,25 @@
    "answers": [
     "Ana čeka Marka."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s23",
+   "id": "ec05.s23.hear",
+   "kind": "hear",
+   "tiles": [
+    "Marko",
+    "Marka",
+    "Ana",
+    "čeka"
+   ],
+   "answers": [
+    "Ana čeka Marka."
+   ],
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2067,7 +2763,7 @@
    "answers": [
     "Ana čeka Marka."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2079,7 +2775,7 @@
    "answers": [
     "Ana čeka Marka."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2091,7 +2787,23 @@
    "answers": [
     "Ana čeka Marka"
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s24",
+   "id": "ec05.s24.meaning",
+   "kind": "meaning",
+   "prompt": "Josip ne poznaje Hrvoja.",
+   "options": [
+    "Josip doesn't know Hrvoje.",
+    "I don't know.",
+    "Josip knows Ivan."
+   ],
+   "answer": "Josip doesn't know Hrvoje.",
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2107,7 +2819,7 @@
     "Hrvoja"
    ],
    "answer": "Hrvoja",
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2127,7 +2839,26 @@
    "answers": [
     "Josip ne poznaje Hrvoja."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s24",
+   "id": "ec05.s24.hear",
+   "kind": "hear",
+   "tiles": [
+    "Hrvoje",
+    "ne",
+    "Hrvoja",
+    "Josip",
+    "poznaje"
+   ],
+   "answers": [
+    "Josip ne poznaje Hrvoja."
+   ],
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2140,7 +2871,7 @@
    "answers": [
     "Josip ne poznaje Hrvoja."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2152,7 +2883,7 @@
    "answers": [
     "Josip ne poznaje Hrvoja."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2164,7 +2895,23 @@
    "answers": [
     "Josip ne poznaje Hrvoja"
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s25",
+   "id": "ec05.s25.meaning",
+   "kind": "meaning",
+   "prompt": "Ne poznajem Darija.",
+   "options": [
+    "I don't know Kruno.",
+    "I don't know Dario.",
+    "I don't know."
+   ],
+   "answer": "I don't know Dario.",
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2181,7 +2928,7 @@
     "Dario"
    ],
    "answer": "Darija",
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2200,7 +2947,25 @@
    "answers": [
     "Ne poznajem Darija."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s25",
+   "id": "ec05.s25.hear",
+   "kind": "hear",
+   "tiles": [
+    "Dario",
+    "Ne",
+    "poznajem",
+    "Darija"
+   ],
+   "answers": [
+    "Ne poznajem Darija."
+   ],
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2213,7 +2978,7 @@
    "answers": [
     "Ne poznajem Darija."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2225,7 +2990,7 @@
    "answers": [
     "Ne poznajem Darija."
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
   },
   {
    "points": [
@@ -2237,7 +3002,23 @@
    "answers": [
     "Ne poznajem Darija"
    ],
-   "explain": "Some nouns shorten first (pas → psa, magarac → magarca); Marko → Marka, Dario → Darija, Ante → Antu"
+   "explain": "Some nouns shorten before the ending: pas → psa, magarac → magarca, Marko → Marka; Ante → Antu."
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s26",
+   "id": "ec05.s26.meaning",
+   "kind": "meaning",
+   "prompt": "Čekam Antu.",
+   "options": [
+    "She's waiting for Ante.",
+    "We're waiting for Ante.",
+    "I'm waiting for Ante."
+   ],
+   "answer": "I'm waiting for Ante.",
+   "explain": "Ante, Ivo and Kruno change like nouns in -a: Antu, Ivu, Krunu"
   },
   {
    "points": [
@@ -2268,6 +3049,23 @@
     "Ante",
     "Antu",
     "Čekam"
+   ],
+   "answers": [
+    "Čekam Antu."
+   ],
+   "explain": "Ante, Ivo and Kruno change like nouns in -a: Antu, Ivu, Krunu"
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s26",
+   "id": "ec05.s26.hear",
+   "kind": "hear",
+   "tiles": [
+    "Čekam",
+    "Ante",
+    "Antu"
    ],
    "answers": [
     "Čekam Antu."
@@ -2317,6 +3115,22 @@
     "ec05.case-base"
    ],
    "sentence": "ec05.s27",
+   "id": "ec05.s27.meaning",
+   "kind": "meaning",
+   "prompt": "Ne poznajem Krunu.",
+   "options": [
+    "I don't know Dario.",
+    "I don't know.",
+    "I don't know Kruno."
+   ],
+   "answer": "I don't know Kruno.",
+   "explain": "Ante, Ivo and Kruno change like nouns in -a: Antu, Ivu, Krunu"
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s27",
    "id": "ec05.s27.pick",
    "kind": "pickForm",
    "prompt": "Ne poznajem ___.",
@@ -2341,6 +3155,24 @@
     "Krunu",
     "Kruno",
     "poznajem",
+    "Ne"
+   ],
+   "answers": [
+    "Ne poznajem Krunu."
+   ],
+   "explain": "Ante, Ivo and Kruno change like nouns in -a: Antu, Ivu, Krunu"
+  },
+  {
+   "points": [
+    "ec05.case-base"
+   ],
+   "sentence": "ec05.s27",
+   "id": "ec05.s27.hear",
+   "kind": "hear",
+   "tiles": [
+    "Kruno",
+    "poznajem",
+    "Krunu",
     "Ne"
    ],
    "answers": [
@@ -2390,6 +3222,22 @@
     "ec05.koga-sto"
    ],
    "sentence": "ec05.s28",
+   "id": "ec05.s28.meaning",
+   "kind": "meaning",
+   "prompt": "Što Ana gleda?",
+   "options": [
+    "What is Ana watching?",
+    "Who is Goran waiting for?",
+    "What is Ivan drinking?"
+   ],
+   "answer": "What is Ana watching?",
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
+  },
+  {
+   "points": [
+    "ec05.koga-sto"
+   ],
+   "sentence": "ec05.s28",
    "id": "ec05.s28.pick",
    "kind": "pickForm",
    "prompt": "___ Ana gleda?",
@@ -2399,7 +3247,7 @@
     "Što"
    ],
    "answer": "Što",
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
   },
   {
    "points": [
@@ -2418,7 +3266,25 @@
    "answers": [
     "Što Ana gleda?"
    ],
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
+  },
+  {
+   "points": [
+    "ec05.koga-sto"
+   ],
+   "sentence": "ec05.s28",
+   "id": "ec05.s28.hear",
+   "kind": "hear",
+   "tiles": [
+    "gleda",
+    "Ana",
+    "Što",
+    "Koga"
+   ],
+   "answers": [
+    "Što Ana gleda?"
+   ],
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
   },
   {
    "points": [
@@ -2431,7 +3297,7 @@
    "answers": [
     "Što Ana gleda?"
    ],
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
   },
   {
    "points": [
@@ -2443,7 +3309,7 @@
    "answers": [
     "Što Ana gleda?"
    ],
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
   },
   {
    "points": [
@@ -2455,7 +3321,23 @@
    "answers": [
     "Što Ana gleda"
    ],
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
+  },
+  {
+   "points": [
+    "ec05.koga-sto"
+   ],
+   "sentence": "ec05.s29",
+   "id": "ec05.s29.meaning",
+   "kind": "meaning",
+   "prompt": "Koga Goran čeka?",
+   "options": [
+    "What is Ana watching?",
+    "Who is Goran waiting for?",
+    "Who is waiting for Goran?"
+   ],
+   "answer": "Who is Goran waiting for?",
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
   },
   {
    "points": [
@@ -2468,11 +3350,10 @@
    "en": "Who is Goran waiting for?",
    "options": [
     "Što",
-    "Koga",
-    "Tko"
+    "Koga"
    ],
    "answer": "Koga",
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
   },
   {
    "points": [
@@ -2491,7 +3372,25 @@
    "answers": [
     "Koga Goran čeka?"
    ],
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
+  },
+  {
+   "points": [
+    "ec05.koga-sto"
+   ],
+   "sentence": "ec05.s29",
+   "id": "ec05.s29.hear",
+   "kind": "hear",
+   "tiles": [
+    "Koga",
+    "Što",
+    "Goran",
+    "čeka"
+   ],
+   "answers": [
+    "Koga Goran čeka?"
+   ],
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
   },
   {
    "points": [
@@ -2504,7 +3403,7 @@
    "answers": [
     "Koga Goran čeka?"
    ],
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
   },
   {
    "points": [
@@ -2516,7 +3415,7 @@
    "answers": [
     "Koga Goran čeka?"
    ],
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
   },
   {
    "points": [
@@ -2528,7 +3427,23 @@
    "answers": [
     "Koga Goran čeka"
    ],
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
+  },
+  {
+   "points": [
+    "ec05.koga-sto"
+   ],
+   "sentence": "ec05.s30",
+   "id": "ec05.s30.meaning",
+   "kind": "meaning",
+   "prompt": "Ne znam.",
+   "options": [
+    "I don't know Dario.",
+    "I don't know Kruno.",
+    "I don't know."
+   ],
+   "answer": "I don't know.",
+   "explain": "znati (know): ne znam (I don't know)"
   },
   {
    "points": [
@@ -2540,12 +3455,30 @@
    "en": "I don't know.",
    "tiles": [
     "znam",
+    "Ne",
+    "zna"
+   ],
+   "answers": [
+    "Ne znam."
+   ],
+   "explain": "znati (know): ne znam (I don't know)"
+  },
+  {
+   "points": [
+    "ec05.koga-sto"
+   ],
+   "sentence": "ec05.s30",
+   "id": "ec05.s30.hear",
+   "kind": "hear",
+   "tiles": [
+    "zna",
+    "znam",
     "Ne"
    ],
    "answers": [
     "Ne znam."
    ],
-   "explain": "znati: ne znam (I don't know)"
+   "explain": "znati (know): ne znam (I don't know)"
   },
   {
    "points": [
@@ -2558,7 +3491,7 @@
    "answers": [
     "Ne znam."
    ],
-   "explain": "znati: ne znam (I don't know)"
+   "explain": "znati (know): ne znam (I don't know)"
   },
   {
    "points": [
@@ -2570,7 +3503,7 @@
    "answers": [
     "Ne znam."
    ],
-   "explain": "znati: ne znam (I don't know)"
+   "explain": "znati (know): ne znam (I don't know)"
   },
   {
    "points": [
@@ -2582,7 +3515,23 @@
    "answers": [
     "Ne znam"
    ],
-   "explain": "znati: ne znam (I don't know)"
+   "explain": "znati (know): ne znam (I don't know)"
+  },
+  {
+   "points": [
+    "ec05.koga-sto"
+   ],
+   "sentence": "ec05.s31",
+   "id": "ec05.s31.meaning",
+   "kind": "meaning",
+   "prompt": "Što Ivan pije?",
+   "options": [
+    "Who is Goran waiting for?",
+    "What is Ana watching?",
+    "What is Ivan drinking?"
+   ],
+   "answer": "What is Ivan drinking?",
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
   },
   {
    "points": [
@@ -2601,7 +3550,25 @@
    "answers": [
     "Što Ivan pije?"
    ],
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
+  },
+  {
+   "points": [
+    "ec05.koga-sto"
+   ],
+   "sentence": "ec05.s31",
+   "id": "ec05.s31.hear",
+   "kind": "hear",
+   "tiles": [
+    "pije",
+    "Koga",
+    "Ivan",
+    "Što"
+   ],
+   "answers": [
+    "Što Ivan pije?"
+   ],
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
   },
   {
    "points": [
@@ -2614,7 +3581,7 @@
    "answers": [
     "Što Ivan pije?"
    ],
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
   },
   {
    "points": [
@@ -2626,7 +3593,7 @@
    "answers": [
     "Što Ivan pije?"
    ],
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
   },
   {
    "points": [
@@ -2638,7 +3605,23 @@
    "answers": [
     "Što Ivan pije"
    ],
-   "explain": "Koga = who as the object, što = what; the answer is still in A"
+   "explain": "Koga (who, as the object) and što (what) start the question; the answer stays in A."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s32",
+   "id": "ec05.s32.meaning",
+   "kind": "meaning",
+   "prompt": "Gledam Brada Pitta.",
+   "options": [
+    "She's watching Brad Pitt.",
+    "We're watching Brad Pitt.",
+    "I'm watching Brad Pitt."
+   ],
+   "answer": "I'm watching Brad Pitt.",
+   "explain": "Every word of a man's name adds -a: Brad Pitt → Brada Pitta"
   },
   {
    "points": [
@@ -2650,8 +3633,27 @@
    "en": "I'm watching Brad Pitt.",
    "tiles": [
     "Gledam",
+    "Pitta",
     "Brada",
-    "Pitta"
+    "Gleda"
+   ],
+   "answers": [
+    "Gledam Brada Pitta."
+   ],
+   "explain": "Every word of a man's name adds -a: Brad Pitt → Brada Pitta"
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s32",
+   "id": "ec05.s32.hear",
+   "kind": "hear",
+   "tiles": [
+    "Brada",
+    "Gledam",
+    "Pitta",
+    "Gleda"
    ],
    "answers": [
     "Gledam Brada Pitta."
@@ -2695,6 +3697,84 @@
     "Gledam Brada Pitta"
    ],
    "explain": "Every word of a man's name adds -a: Brad Pitt → Brada Pitta"
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s33",
+   "id": "ec05.s33.meaning",
+   "kind": "meaning",
+   "prompt": "Gorana čeka Ana.",
+   "options": [
+    "Goran is waiting for Ana.",
+    "Ana is waiting for Goran.",
+    "Ana is waiting for Marko."
+   ],
+   "answer": "Ana is waiting for Goran.",
+   "explain": "Gorana is the object form (A): Ana waits for Goran."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s33",
+   "id": "ec05.s33.build",
+   "kind": "build",
+   "en": "Ana is waiting for Goran.",
+   "tiles": [
+    "čeka",
+    "Gorana",
+    "Ana",
+    "Goran"
+   ],
+   "answers": [
+    "Gorana čeka Ana."
+   ],
+   "explain": "Gorana is the object form (A): Ana waits for Goran."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s33",
+   "id": "ec05.s33.hear",
+   "kind": "hear",
+   "tiles": [
+    "Goran",
+    "čeka",
+    "Gorana",
+    "Ana"
+   ],
+   "answers": [
+    "Gorana čeka Ana."
+   ],
+   "explain": "Gorana is the object form (A): Ana waits for Goran."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s33",
+   "id": "ec05.s33.translate",
+   "kind": "translate",
+   "en": "Ana is waiting for Goran.",
+   "answers": [
+    "Gorana čeka Ana."
+   ],
+   "explain": "Gorana is the object form (A): Ana waits for Goran."
+  },
+  {
+   "points": [
+    "ec05.add-a"
+   ],
+   "sentence": "ec05.s33",
+   "id": "ec05.s33.listen",
+   "kind": "listen",
+   "answers": [
+    "Gorana čeka Ana."
+   ],
+   "explain": "Gorana is the object form (A): Ana waits for Goran."
   }
  ],
  "forms": {
@@ -3178,5 +4258,187 @@
     "pres-1"
    ]
   ]
- }
+ },
+ "words": [
+  {
+   "form": "pivo",
+   "lemma": "pivo",
+   "en": "beer"
+  },
+  {
+   "form": "more",
+   "lemma": "more",
+   "en": "sea (na more: to the seaside)"
+  },
+  {
+   "form": "vino",
+   "lemma": "vino",
+   "en": "wine"
+  },
+  {
+   "form": "voće",
+   "lemma": "voće",
+   "en": "fruit"
+  },
+  {
+   "form": "mlijeko",
+   "lemma": "mlijeko",
+   "en": "milk"
+  },
+  {
+   "form": "pismo",
+   "lemma": "pismo",
+   "en": "letter"
+  },
+  {
+   "form": "auto",
+   "lemma": "auto",
+   "en": "car"
+  },
+  {
+   "form": "vidim",
+   "lemma": "vidjeti",
+   "en": "see"
+  },
+  {
+   "form": "voli",
+   "lemma": "voljeti",
+   "en": "love, like"
+  },
+  {
+   "form": "film",
+   "lemma": "film",
+   "en": "movie"
+  },
+  {
+   "form": "režem",
+   "lemma": "rezati",
+   "en": "cut"
+  },
+  {
+   "form": "kruh",
+   "lemma": "kruh",
+   "en": "bread"
+  },
+  {
+   "form": "sok",
+   "lemma": "sok",
+   "en": "juice"
+  },
+  {
+   "form": "ručak",
+   "lemma": "ručak",
+   "en": "lunch"
+  },
+  {
+   "form": "čekam",
+   "lemma": "čekati",
+   "en": "wait for"
+  },
+  {
+   "form": "vlak",
+   "lemma": "vlak",
+   "en": "train"
+  },
+  {
+   "form": "konja",
+   "lemma": "konj",
+   "en": "horse"
+  },
+  {
+   "form": "brata",
+   "lemma": "brat",
+   "en": "brother"
+  },
+  {
+   "form": "vidi",
+   "lemma": "vidjeti",
+   "en": "see"
+  },
+  {
+   "form": "galeba",
+   "lemma": "galeb",
+   "en": "seagull"
+  },
+  {
+   "form": "gorana",
+   "lemma": "Goran",
+   "en": "a name"
+  },
+  {
+   "form": "josip",
+   "lemma": "Josip",
+   "en": "a name"
+  },
+  {
+   "form": "poznaje",
+   "lemma": "poznavati",
+   "en": "know (a person)"
+  },
+  {
+   "form": "psa",
+   "lemma": "pas",
+   "en": "dog"
+  },
+  {
+   "form": "magarca",
+   "lemma": "magarac",
+   "en": "donkey"
+  },
+  {
+   "form": "marka",
+   "lemma": "Marko",
+   "en": "a name"
+  },
+  {
+   "form": "hrvoja",
+   "lemma": "Hrvoje",
+   "en": "a name"
+  },
+  {
+   "form": "poznajem",
+   "lemma": "poznavati",
+   "en": "know (a person)"
+  },
+  {
+   "form": "darija",
+   "lemma": "Dario",
+   "en": "a name"
+  },
+  {
+   "form": "antu",
+   "lemma": "Ante",
+   "en": "a name"
+  },
+  {
+   "form": "krunu",
+   "lemma": "Kruno",
+   "en": "a name"
+  },
+  {
+   "form": "koga",
+   "lemma": "koga",
+   "en": "who (as the object)"
+  },
+  {
+   "form": "znam",
+   "lemma": "znati",
+   "en": "know"
+  },
+  {
+   "form": "gledam",
+   "lemma": "gledati",
+   "en": "watch"
+  },
+  {
+   "form": "brada",
+   "lemma": "Brad",
+   "en": "a name"
+  },
+  {
+   "form": "pitta",
+   "lemma": "Pitt",
+   "en": "a name"
+  }
+ ]
 }

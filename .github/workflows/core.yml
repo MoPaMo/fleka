@@ -23,3 +23,7 @@ jobs:
         run: |
           for f in content/chapters/*.json content/*.json; do python3 -I -m json.tool "$f" > /dev/null; done
           python3 -I tools/tts/generate_audio.py --content content --dry-run
+      - name: Chapter files match their source in tools/content
+        run: |
+          python3 tools/content/build.py
+          git diff --exit-code content/chapters

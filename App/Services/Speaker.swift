@@ -24,14 +24,15 @@ final class Speaker: NSObject, ObservableObject {
         }
     }
 
-    func say(_ text: String, recording: URL? = nil, slow: Bool = false) {
+    /// `delay` leaves room for a sound effect first, e.g. the "correct" chime.
+    func say(_ text: String, recording: URL? = nil, slow: Bool = false, delay: TimeInterval = 0) {
         stop()
         activatePlayback()
         if let recording, let player = try? AVAudioPlayer(contentsOf: recording) {
             player.enableRate = true
             player.rate = slow ? 0.75 : 1
             self.player = player
-            player.play()
+            player.play(atTime: player.deviceCurrentTime + delay)
             return
         }
         guard let voice = croatianVoice else { return }  // never read Croatian with an English voice
@@ -39,6 +40,7 @@ final class Speaker: NSObject, ObservableObject {
         utterance.voice = voice
         let factor: Float = slow ? 0.7 : 0.95
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * factor
+        utterance.preUtteranceDelay = delay
         synthesizer.speak(utterance)
     }
 

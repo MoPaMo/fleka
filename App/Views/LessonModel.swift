@@ -1,13 +1,15 @@
 import Foundation
+import SwiftUI
 import FlekaCore
 
-/// Runs one lesson: the exercise queue, combo, XP, and retries of missed items.
+/// Runs one lesson: teaching cards, new words, the exercise queue, combo, XP and retries.
 @MainActor
 final class LessonModel: ObservableObject {
     struct Feedback: Equatable {
         let correct: Bool
         let title: String
-        let solution: String?
+        /// The right answer, with the words that differ from yours highlighted.
+        let solution: AttributedString?
         let lines: [String]
     }
 
@@ -22,15 +24,10 @@ final class LessonModel: ObservableObject {
     let vocabulary: Vocabulary
     private let sentences: [String: Sentence]
     private let points: [String: GrammarPoint]
-    /// Words and grammar points known before this lesson.
     private let knownWords: Set<String>
-    private let skipWordCards: Bool
     private let knownPoints: Set<String>
-    /// Words met and intros read in this lesson.
-    @Published private(set) var seenNow: Set<String> = []
-    @Published private(set) var introducedNow: Set<String> = []
-    /// First-try results per grammar point, booked into FSRS when the lesson ends.
-    private(set) var results: [String: PointResult] = [:]
+    private let skipWordCards: Bool
+
     @Published private(set) var queue: [Exercise]
     @Published private(set) var index = 0
     @Published private(set) var phase: Phase = .answering
@@ -38,19 +35,26 @@ final class LessonModel: ObservableObject {
     @Published private(set) var bestCombo = 0
     @Published private(set) var xp = 0
     @Published private(set) var firstTryCorrect = 0
+    /// Set for a moment when the combo reaches 3, 5, 10, ... so the view can celebrate.
+    @Published var comboBanner: Int?
+    @Published private(set) var seenNow: Set<String> = []
+    @Published private(set) var introducedNow: Set<String> = []
+    private(set) var results: [String: PointResult] = [:]
+    private(set) var spoken = 0
     private var missed: Set<String> = []
+    private var rightFirstTime: Set<String> = []
     let total: Int
 
     init(plan: LessonPlan, vocabulary: Vocabulary, progress: CourseProgress) {
         self.plan = plan
         self.vocabulary = vocabulary
         knownWords = progress.seenWords
-        // CI screenshots launch with -noTip to land straight on an exercise.
+        // CI screenshots: -noTip lands straight on an exercise, -noGrammar on the word cards.
         let arguments = ProcessInfo.processInfo.arguments
-        let skipIntros = arguments.contains("-noTip") || arguments.contains("-noGrammar")
+        let skipTeaching = arguments.contains("-noTip") || arguments.contains("-noGrammar")
         skipWordCards = arguments.contains("-noTip")
         let allPoints = plan.chapters.flatMap(\.grammarPoints)
-        knownPoints = skipIntros ? Set(allPoints.map(\.id)) : progress.introducedPoints
+        knownPoints = skipTeaching ? Set(allPoints.map(\.id)) : progress.introducedPoints
         var pointLookup: [String: GrammarPoint] = [:]
         for point in allPoints { pointLookup[point.id] = point }
         points = pointLookup
@@ -62,36 +66,65 @@ final class LessonModel: ObservableObject {
         var lookup: [String: Sentence] = [:]
         for sentence in plan.chapters.flatMap(\.sentences) { lookup[sentence.id] = sentence }
         sentences = lookup
-        let playable = plan.exercises.filter { $0.type != nil }
+        var playable = plan.exercises.filter { $0.type != nil }
+        // CI screenshots: -jumpTo <kind> starts with the first exercise of that kind.
+        if let flag = arguments.firstIndex(of: "-jumpTo"), flag + 1 < arguments.count,
+           let found = playable.firstIndex(where: { $0.kind == arguments[flag + 1] }) {
+            playable.insert(playable.remove(at: found), at: 0)
+        }
         queue = playable
         total = playable.count
         if playable.isEmpty { phase = .finished }
+        if arguments.contains("-finishNow"), total > 0 {
+            xp = 14
+            bestCombo = 7
+            firstTryCorrect = total
+            index = queue.count
+            phase = .finished
+        } else if arguments.contains("-showFeedback"), let exercise = current {
+            var solution = exercise.acceptedAnswers.first
+            if let answer = exercise.answer, let prompt = exercise.prompt, prompt.contains(Blank.marker) {
+                solution = Blank.fill(prompt, with: answer).sentence
+            }
+            submit(correct: false, solution: solution, typed: "Sestra jede jabuka.",
+                   lines: exercise.explain.map { [$0] } ?? [])
+        }
     }
 
     var current: Exercise? { index < queue.count ? queue[index] : nil }
     var isShowingFeedback: Bool { if case .feedback = phase { return true }; return false }
     var progress: Double { queue.isEmpty ? 1 : Double(index) / Double(queue.count) }
     var accuracy: Double { total == 0 ? 1 : Double(firstTryCorrect) / Double(total) }
+    var isPerfect: Bool { missed.isEmpty && total > 0 }
+    var perfectBonus: Int { isPerfect ? 5 : 0 }
 
     func sentence(for exercise: Exercise) -> Sentence? { exercise.sentence.flatMap { sentences[$0] } }
+    func sentence(id: String?) -> Sentence? { id.flatMap { sentences[$0] } }
 
-    /// A grammar point this exercise uses that you haven't had an intro for yet.
-    var pendingIntro: GrammarPoint? {
+    // MARK: - Teaching and new words
+
+    /// A grammar point this exercise uses that you haven't been taught yet.
+    var pendingTeach: GrammarPoint? {
         guard let exercise = current, !isShowingFeedback else { return nil }
         for id in exercise.points ?? [] where !knownPoints.contains(id) && !introducedNow.contains(id) {
-            if let point = points[id], point.intro != nil { return point }
+            if let point = points[id], !(point.teach ?? []).isEmpty { return point }
         }
         return nil
     }
 
-    func dismissIntro() {
-        if let point = pendingIntro { introducedNow.insert(point.id) }
+    func finishTeaching() {
+        if let point = pendingTeach { introducedNow.insert(point.id) }
     }
 
-    /// Words of the coming exercise you have never met: introduced on their own card first,
-    /// so no exercise ever asks for a word you haven't seen.
+    /// The grammar point behind the current exercise, for the light-bulb button.
+    var currentPoint: GrammarPoint? {
+        guard let id = current?.points?.first else { return nil }
+        return points[id]
+    }
+
+    /// Words of the coming exercise you have never met: each gets a card first.
     var pendingWords: [Word] {
-        guard !skipWordCards, pendingIntro == nil, let exercise = current, !isShowingFeedback else { return [] }
+        guard !skipWordCards, pendingTeach == nil, let exercise = current, !isShowingFeedback else { return [] }
         return words(for: exercise).filter { !knownWords.contains($0.lemma) && !seenNow.contains($0.lemma) }
     }
 
@@ -99,33 +132,27 @@ final class LessonModel: ObservableObject {
         seenNow.formUnion(pendingWords.map(\.lemma))
     }
 
-    func example(for point: GrammarPoint) -> Sentence? { point.example.flatMap { sentences[$0] } }
-
-    /// Every word of the exercise's sentence with its meaning.
     func words(for exercise: Exercise) -> [Word] {
-        guard let sentence = sentence(for: exercise) else { return [] }
-        return vocabulary.words(in: sentence.hr)
+        if let pairs = exercise.pairs {
+            return pairs.compactMap { pair in pair.first.flatMap { vocabulary.entry($0) } }
+        }
+        return vocabulary.words(of: exercise)
     }
 
-    /// Words you haven't met before; shown with their meaning.
-    func newWords(for exercise: Exercise, excluding hidden: String? = nil) -> [Word] {
-        let hiddenLemma = hidden.flatMap { vocabulary.entry($0)?.lemma }
-        return words(for: exercise).filter {
-            !knownWords.contains($0.lemma) && !seenNow.contains($0.lemma) && $0.lemma != hiddenLemma
-        }
-    }
+    // MARK: - Answers
 
     /// Shows the answer and counts the item as missed, so it comes back at the end.
     func giveUp(solution: String?) {
         guard let exercise = current else { return }
-        submit(correct: false, solution: solution, lines: exercise.explain.map { [$0] } ?? [])
+        submit(correct: false, solution: solution, typed: nil, lines: exercise.explain.map { [$0] } ?? [])
     }
 
     /// Records an answer and shows feedback. Missed items come back once at the end.
-    func submit(correct: Bool, solution: String? = nil, lines: [String] = []) {
+    func submit(correct: Bool, solution: String? = nil, typed: String? = nil, lines: [String] = []) {
         guard let exercise = current, !isShowingFeedback else { return }
         seenNow.formUnion(words(for: exercise).map(\.lemma))
-        if !missed.contains(exercise.id) {
+        let firstTry = !missed.contains(exercise.id)
+        if firstTry {
             for point in exercise.points ?? [] {
                 var result = results[point] ?? PointResult()
                 result.total += 1
@@ -136,22 +163,36 @@ final class LessonModel: ObservableObject {
         if correct {
             combo += 1
             bestCombo = max(bestCombo, combo)
-            xp += 10 + min(combo, 5) * 2
-            if !missed.contains(exercise.id) { firstTryCorrect += 1 }
+            xp += combo >= 5 ? 2 : 1
+            if firstTry {
+                firstTryCorrect += 1
+                rightFirstTime.insert(exercise.id)
+            }
+            if [3, 5, 10, 15, 20, 30].contains(combo) {
+                comboBanner = combo
+                SoundFX.shared.play(.combo)
+            } else {
+                SoundFX.shared.play(.correct)
+            }
             Haptics.success()
         } else {
             combo = 0
-            if !missed.contains(exercise.id) {
+            if firstTry {
                 missed.insert(exercise.id)
                 queue.append(exercise)
             }
+            SoundFX.shared.play(.wrong)
             Haptics.error()
         }
-        let title = correct ? Theme.praise(combo: combo) : "Netočno"
-        phase = .feedback(Feedback(correct: correct, title: title, solution: solution, lines: lines))
+        let title = correct ? Theme.praise(combo: combo) : "Not quite"
+        let shown = solution.map { highlight($0, against: typed) }
+        phase = .feedback(Feedback(correct: correct, title: title, solution: shown, lines: lines))
     }
 
-    /// Moves on without scoring, e.g. when the learner can't speak right now.
+    /// Counts a sentence said out loud, for the speaking quest.
+    func countSpoken() { spoken += 1 }
+
+    /// Moves on without scoring, e.g. when you can't speak right now.
     func skip() {
         if let exercise = current { seenNow.formUnion(words(for: exercise).map(\.lemma)) }
         index += 1
@@ -163,23 +204,49 @@ final class LessonModel: ObservableObject {
         phase = index >= queue.count ? .finished : .answering
     }
 
-    /// Feedback lines for a typed or built answer.
+    var summary: LessonSummary {
+        LessonSummary(chapterID: plan.chapterID, step: plan.step, xp: xp + perfectBonus, results: results,
+                      seen: seenNow, introduced: introducedNow, bestCombo: bestCombo, accuracy: accuracy,
+                      isReview: plan.kind != .lesson, spoken: spoken, missed: missed, correct: rightFirstTime)
+    }
+
+    /// Feedback for a typed or built answer.
     func feedback(for result: CheckResult, exercise: Exercise) -> (solution: String?, lines: [String]) {
         if result.accepted {
             let notes = result.flags.map { flag -> String in
                 switch flag {
-                case let .missingDiacritics(_, expected): return "Watch the diacritics: \(expected)"
+                case let .missingDiacritics(_, expected): return "Watch the letters with hooks: \(expected)"
                 case let .cSwap(_, expected): return "č and ć are different letters: \(expected)"
                 case let .typo(_, expected): return "Small typo: \(expected)"
+                case let .wordOrder(expected): return "Correct! The usual order is: \(expected)"
                 }
             }
             return (notes.isEmpty ? nil : result.closestAnswer, notes)
         }
         var lines = result.diagnoses.map(\.message)
         if result.wordOrderOnly {
-            lines.append("Right words, wrong order. Little words like sam, je, mu and se go second.")
+            lines.append("Right words, wrong order. Little words like se and je go second.")
         }
         if let explain = exercise.explain { lines.append(explain) }
         return (result.closestAnswer, lines)
+    }
+
+    /// The solution with the words you didn't have shown in bold colour.
+    private func highlight(_ solution: String, against typed: String?) -> AttributedString {
+        guard let typed else { return AttributedString(solution) }
+        let have = Set(Normalizer.foldedTokens(typed))
+        var out = AttributedString()
+        let parts = solution.split(separator: " ", omittingEmptySubsequences: false)
+        for (i, part) in parts.enumerated() {
+            var piece = AttributedString(String(part))
+            let token = Normalizer.folded(String(part)).trimmingCharacters(in: .punctuationCharacters)
+            if !token.isEmpty && !have.contains(token) {
+                piece[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] = Theme.greenDark
+                piece.inlinePresentationIntent = .stronglyEmphasized
+            }
+            out += piece
+            if i < parts.count - 1 { out += AttributedString(" ") }
+        }
+        return out
     }
 }

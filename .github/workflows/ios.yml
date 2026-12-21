@@ -66,18 +66,29 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           APP=build-sim/Build/Products/Debug-iphonesimulator/Fleka.app
           xcrun simctl install "$UDID" "$APP"
-          xcrun simctl launch "$UDID" com.mopamo.fleka -demoProgress
-          sleep 8
-          xcrun simctl io "$UDID" screenshot ci-out/1-home.png
-          xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka -screenshotLesson
-          sleep 8
-          xcrun simctl io "$UDID" screenshot ci-out/2-tip.png
-          xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka -screenshotLesson -noTip
-          sleep 8
-          xcrun simctl io "$UDID" screenshot ci-out/3-exercise.png
-          xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka -screenshotLesson -noGrammar
-          sleep 8
-          xcrun simctl io "$UDID" screenshot ci-out/4-words.png
+          shot() {
+            name=$1; shift
+            xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka "$@" > /dev/null
+            sleep 7
+            xcrun simctl io "$UDID" screenshot "ci-out/$name.png" > /dev/null
+          }
+          xcrun simctl ui "$UDID" appearance light
+          shot 01-home -demoProgress -noScroll
+          shot 02-path -demoProgress
+          shot 03-teach -screenshotLesson
+          shot 04-teach-table -screenshotLesson -teachPage 1
+          shot 05-teach-check -screenshotLesson -teachPage 2
+          shot 06-words -screenshotLesson -noGrammar
+          shot 07-meaning -screenshotLesson -noTip -jumpTo meaning
+          shot 08-build -screenshotLesson -noTip -jumpTo build
+          shot 09-match -screenshotLesson -noTip -jumpTo match
+          shot 10-feedback -screenshotLesson -noTip -jumpTo pickForm -showFeedback
+          shot 11-finish -screenshotLesson -demoProgress -finishNow
+          xcrun simctl ui "$UDID" appearance dark
+          shot 12-home-dark -demoProgress -noScroll
+          shot 13-teach-dark -screenshotLesson -teachPage 1
+          shot 14-pick-dark -screenshotLesson -noTip -jumpTo pickForm
+          shot 15-finish-dark -screenshotLesson -demoProgress -finishNow
 
       - name: Release and AltStore feed
         if: github.ref == 'refs/heads/main'
