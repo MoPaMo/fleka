@@ -14,7 +14,7 @@ public struct PointResult: Codable, Sendable, Equatable {
 }
 
 /// Everything Fleka remembers about you; saved as one JSON file on the phone.
-public struct Progress: Codable, Sendable, Equatable {
+public struct CourseProgress: Codable, Sendable, Equatable {
     public var xp = 0
     public var streak = 0
     public var lastPracticeDay: String?
@@ -37,8 +37,8 @@ public struct Progress: Codable, Sendable, Equatable {
     /// The streak as it stands today: it lapses if the last lesson was before yesterday.
     public func currentStreak(now: Date, calendar: Calendar = .current) -> Int {
         guard let last = lastPracticeDay else { return 0 }
-        let today = Progress.day(now, calendar)
-        let yesterday = calendar.date(byAdding: .day, value: -1, to: now).map { Progress.day($0, calendar) }
+        let today = CourseProgress.day(now, calendar)
+        let yesterday = calendar.date(byAdding: .day, value: -1, to: now).map { CourseProgress.day($0, calendar) }
         return last == today || last == yesterday ? streak : 0
     }
 
@@ -47,8 +47,8 @@ public struct Progress: Codable, Sendable, Equatable {
                                       now: Date, calendar: Calendar = .current, fsrs: FSRS = FSRS()) {
         xp += gained
         lessonsDone += 1
-        let today = Progress.day(now, calendar)
-        let yesterday = calendar.date(byAdding: .day, value: -1, to: now).map { Progress.day($0, calendar) }
+        let today = CourseProgress.day(now, calendar)
+        let yesterday = calendar.date(byAdding: .day, value: -1, to: now).map { CourseProgress.day($0, calendar) }
         if lastPracticeDay == yesterday {
             streak += 1
         } else if lastPracticeDay != today {

@@ -87,7 +87,7 @@ final class ContentTests: XCTestCase {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "Europe/Berlin")!
         let day1 = Date(timeIntervalSince1970: 1_800_000_000)
-        var progress = Progress()
+        var progress = CourseProgress()
         progress.finishLesson(chapterID: "ec02", level: 1, xp: 120, results: ["ec02.pres3": PointResult(correct: 3, total: 3)],
                               now: day1, calendar: calendar)
         XCTAssertEqual(progress.streak, 1)

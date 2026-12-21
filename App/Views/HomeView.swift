@@ -10,10 +10,14 @@ struct HomeView: View {
     @State private var selected: Chapter?
     @State private var showChecks = false
 
-    private var progress: Progress { store.progress }
+    private var progress: CourseProgress { store.progress }
     private var dueCount: Int { LessonPlanner.duePoints(chapters: content.chapters, memory: progress.memory, now: .now).count }
     private var currentID: String? {
-        content.chapters.first { progress.isUnlocked($0, in: content.chapters) && progress.level($0.id) < LessonPlanner.maxLevel }?.id
+        let chapters = content.chapters
+        for chapter in chapters where progress.isUnlocked(chapter, in: chapters) {
+            if progress.level(chapter.id) < LessonPlanner.maxLevel { return chapter.id }
+        }
+        return nil
     }
 
     var body: some View {

@@ -27,7 +27,7 @@ struct LessonPlan: Identifiable {
 /// Loads and saves progress.json in Application Support.
 @MainActor
 final class ProgressStore: ObservableObject {
-    @Published private(set) var progress: Progress
+    @Published private(set) var progress: CourseProgress
     private let url: URL
 
     init() {
@@ -36,19 +36,19 @@ final class ProgressStore: ObservableObject {
         url = directory.appendingPathComponent("progress.json")
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("-demoProgress") {
-            var demo = Progress()
+            var demo = CourseProgress()
             demo.levels = ["ec01": 3, "ec02": 2, "ec03": 1]
             demo.xp = 840
             demo.streak = 4
-            demo.lastPracticeDay = Progress.day(.now, .current)
+            demo.lastPracticeDay = CourseProgress.day(.now, .current)
             demo.memory["ec02.pres1"] = MemoryState(stability: 1, difficulty: 5, lastReview: .now.addingTimeInterval(-172_800),
                                                     due: .now.addingTimeInterval(-3600), reps: 1, lapses: 0)
             progress = demo
-        } else if let data = try? Data(contentsOf: url), let saved = try? JSONDecoder().decode(Progress.self, from: data) {
+        } else if let data = try? Data(contentsOf: url), let saved = try? JSONDecoder().decode(CourseProgress.self, from: data) {
             progress = saved
         } else {
             // Carry over XP and streak from the Phase 0 builds.
-            var migrated = Progress()
+            var migrated = CourseProgress()
             let defaults = UserDefaults.standard
             migrated.xp = defaults.integer(forKey: "xp")
             migrated.streak = defaults.integer(forKey: "streak")
