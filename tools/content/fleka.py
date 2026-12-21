@@ -36,13 +36,42 @@ def noun_alive(lemma, ag, dl):
     LEX[lemma] = [[lemma, "N sg"], [ag, "A/G sg"], [dl, "DL sg"]]
 
 
-def verb(inf, p3, p1, p1pl=None, p2=None):
+def verb(inf, p3, p1, p1pl=None, p2=None, p2pl=None):
     forms = [[inf, "inf"], [p3, "pres-3"], [p1, "pres-1"]]
     if p1pl:
         forms.append([p1pl, "pres-1pl"])
     if p2:
         forms.append([p2, "pres-2"])
+    if p2pl:
+        forms.append([p2pl, "pres-2pl"])
     LEX[inf] = forms
+
+
+# Adjective tags, shown to the learner in "You wrote X (tag); this needs Y (tag)".
+MASC, FEM, NEUT = "masc", "fem", "neut"
+LONG = "masc before a noun, or plural (men or mixed)"
+FEM_A = "fem A"
+ALIVE_A = "A, male person or animal"
+PLURAL_F = "plural (only women)"
+NEUT_SOFT = "neut, or plural (only women)"
+SOFT = ("č", "ć", "š", "ž", "đ", "j")
+
+
+def adj(m, stem=None, skip=()):
+    """An adjective by its dictionary (masculine) form. stem is needed when the a drops (dobar: dobr).
+    skip leaves out forms that double as other words (jako, malo, puno)."""
+    st = stem or (m[:-1] if m.endswith("i") else m)
+    soft = st.endswith(SOFT)
+    fs = [[m, MASC], [st + "a", FEM], [st + ("e" if soft else "o"), NEUT_SOFT if soft else NEUT]]
+    if not m.endswith("i"):
+        fs.append([st + "i", LONG])
+    fs += [[st + "u", FEM_A], [st + ("eg" if soft else "og"), ALIVE_A]]
+    if not soft:
+        fs.append([st + "e", PLURAL_F])
+    LEX[m] = [f for f in fs if f[0] not in skip]
+
+
+ADJ_SWAP = {FEM: MASC, NEUT: MASC, NEUT_SOFT: MASC, MASC: FEM, FEM_A: FEM, ALIVE_A: LONG, LONG: MASC, PLURAL_F: LONG}
 
 
 # MEANING: lemma -> English. FORM_LEMMA: inflected form (lowercase) -> lemma.
@@ -115,6 +144,12 @@ def auto_wrong(s, toks):
         hit = lex_entry(t)
         if hit and hit[1] in ("A sg", "A/G sg") and hit[0].lower() not in low:
             return [match_case(hit[0], t)]
+    for t in reversed(toks):
+        hit = lex_entry(t)
+        if hit and hit[1] in ADJ_SWAP:
+            for form, tag in hit[2]:
+                if tag == ADJ_SWAP[hit[1]] and form.lower() not in low:
+                    return [match_case(form, t)]
     for t in toks:
         hit = lex_entry(t)
         if hit and hit[1] in ("pres-1", "pres-3"):
@@ -191,22 +226,87 @@ def dedupe(items):
     return out
 
 
+# Minimal pairs for comprehension items: one word swapped for its opposite.
+OPPOSITES = {
+    "big": "small", "small": "big", "little": "big", "new": "old", "old": "new", "young": "old",
+    "cold": "warm", "warm": "cold", "hot": "cold", "expensive": "cheap", "cheap": "expensive",
+    "slow": "fast", "fast": "slow", "slowly": "fast", "long": "short", "short": "long", "full": "empty",
+    "empty": "full", "healthy": "sick", "tall": "short", "deep": "shallow", "strong": "weak", "weak": "strong",
+    "happy": "sad", "sad": "happy", "hungry": "thirsty", "thirsty": "hungry", "good": "bad", "bad": "good",
+    "well": "badly", "badly": "well", "heavy": "light", "light": "dark", "dark": "light", "sweet": "salty",
+    "salty": "sweet", "black": "white", "white": "black", "red": "green", "green": "red", "blue": "green",
+    "yellow": "red", "brown": "black", "grey": "white", "open": "closed", "closed": "open",
+    "me": "us", "us": "me", "him": "her", "her": "him", "morning": "evening", "evening": "morning",
+    "tomorrow": "today", "today": "tomorrow", "early": "late", "late": "early", "north": "south", "south": "north",
+}
+STOP = {"the", "a", "an", "is", "are", "i'm", "she's", "he's", "we're", "you're", "it's", "to", "of", "and", "i",
+        "you", "my", "at", "in", "on", "for", "isn't", "a", "very"}
+
+
+SECONDARY = {"me", "us", "him", "her", "morning", "evening", "tomorrow", "today", "north", "south"}
+PHRASES = [("a little", "a lot"), ("a lot", "a little")]
+GREETING = {"morning", "evening", "day", "night", "trip", "luck"}
+
+
+def opposite(en):
+    """The sentence with one word flipped to its opposite (describing words first), or None."""
+    for a, b in PHRASES:
+        m = re.search(r"(?<![\w'-])" + a + r"(?=[.,!?)]|$)", en)
+        if m:
+            return en[:m.start()] + b + en[m.end():]
+    words = list(re.finditer(r"(?<![\w'-])[A-Za-z]+(?![\w'-])", en))
+    for secondary in (False, True):
+        for i, m in enumerate(words):
+            word = m.group(0)
+            low = word.lower()
+            if low not in OPPOSITES or (low in SECONDARY) != secondary:
+                continue
+            after = words[i + 1].group(0).lower() if i + 1 < len(words) else None
+            before = words[i - 1].group(0).lower() if i > 0 else None
+            if low in ("good", "bad") and after in GREETING:
+                continue
+            if before == "as" and low in ("early", "late"):
+                continue
+            if low in ("him", "her") and re.match(r"\s*\w", en[m.end():]):
+                continue  # her name, her book: possessive, not object
+            swap = OPPOSITES[low]
+            swap = swap.capitalize() if word[0].isupper() else swap
+            out = en[:m.start()] + swap + en[m.end():]
+            if before in ("a", "an"):
+                article = "an" if swap[0].lower() in "aeiou" else "a"
+                b = words[i - 1]
+                out = out[:b.start()] + (article.capitalize() if b.group(0)[0].isupper() else article) + out[b.end():]
+            return out
+    return None
+
+
 # He and she share one verb form in Croatian, so they are never swapped for each other.
 PERSON_SWAPS = [("I'm ", ["She's ", "We're "]), ("She's ", ["I'm ", "We're "]), ("He's ", ["I'm ", "We're "]),
                 ("We're ", ["I'm ", "She's "]), ("I ", ["She "])]
 
 
 def auto_meanings(s, others):
-    """Wrong meanings: a person swap if the English allows it, then the closest other sentences."""
+    """Wrong meanings: a person swap if the English allows it, a minimal pair with one word flipped,
+    then other sentences that share content words."""
     out = []
+    hinted = "(" in s["en"]
     for prefix, swaps in PERSON_SWAPS:
-        if s["en"].startswith(prefix) and prefix != "I ":
-            out += [swap + s["en"][len(prefix):] for swap in swaps]
+        if s["en"].startswith(prefix) and prefix != "I " and not hinted:
+            rest = s["en"][len(prefix):]
+            singular = rest.startswith(("a ", "an "))
+            out += [swap + rest for swap in swaps if not (singular and swap == "We're ")]
             break
-    mine = set(re.findall(r"[a-z']+", s["en"].lower()))
+    flipped = opposite(s["en"])
+    if flipped:
+        out.insert(min(1, len(out)), flipped)
+
+    def content(text):
+        return set(re.findall(r"[a-z']+", text.lower())) - STOP
+
+    mine = content(s["en"])
 
     def closeness(other):
-        theirs = set(re.findall(r"[a-z']+", other.lower()))
+        theirs = content(other)
         return len(mine & theirs) / max(1, len(mine | theirs))
 
     def shape(text):
@@ -214,7 +314,7 @@ def auto_meanings(s, others):
 
     alike = [o for o in others if shape(o) == shape(s["en"]) and o != s["en"]]
     pool = alike if len(alike) >= 2 else [o for o in others if o != s["en"]]
-    for other in sorted(pool, key=lambda o: (-closeness(o), o)):
+    for other in sorted(pool, key=lambda o: (-closeness(o), zlib.crc32((s["en"] + o).encode("utf-8")))):
         out.append(other)
     return out
 

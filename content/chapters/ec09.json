@@ -666,8 +666,8 @@
    "kind": "meaning",
    "prompt": "jedan",
    "options": [
-    "eight",
     "fifteen",
+    "sixty",
     "one"
    ],
    "answer": "one",
@@ -737,7 +737,7 @@
    "prompt": "dva",
    "options": [
     "two",
-    "eight",
+    "fourteen",
     "forty-two"
    ],
    "answer": "two",
@@ -791,7 +791,7 @@
    "options": [
     "fifteen",
     "three",
-    "eight"
+    "two"
    ],
    "answer": "three",
    "explain": "0-10: nula, jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset; 11-19 end in -naest."
@@ -843,8 +843,8 @@
    "prompt": "četiri",
    "options": [
     "four",
-    "fifteen",
-    "eight"
+    "fourteen",
+    "forty-two"
    ],
    "answer": "four",
    "explain": "0-10: nula, jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset; 11-19 end in -naest."
@@ -966,8 +966,8 @@
    "prompt": "šest",
    "options": [
     "six",
-    "fifteen",
-    "eight"
+    "eight",
+    "four"
    ],
    "answer": "six",
    "explain": "0-10: nula, jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset; 11-19 end in -naest."
@@ -1018,9 +1018,9 @@
    "kind": "meaning",
    "prompt": "sedam",
    "options": [
-    "eight",
+    "twenty",
     "seven",
-    "fifteen"
+    "fifty"
    ],
    "answer": "seven",
    "explain": "0-10: nula, jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset; 11-19 end in -naest."
@@ -1071,8 +1071,8 @@
    "kind": "meaning",
    "prompt": "osam",
    "options": [
-    "fifteen",
-    "fifty",
+    "six",
+    "fourteen",
     "eight"
    ],
    "answer": "eight",
@@ -1124,8 +1124,8 @@
    "kind": "meaning",
    "prompt": "devet",
    "options": [
-    "eight",
-    "fifteen",
+    "twelve",
+    "twenty",
     "nine"
    ],
    "answer": "nine",
@@ -1336,9 +1336,9 @@
    "kind": "meaning",
    "prompt": "četrnaest",
    "options": [
-    "eight",
+    "seven",
     "fourteen",
-    "fifteen"
+    "thirty-five"
    ],
    "answer": "fourteen",
    "explain": "0-10: nula, jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset; 11-19 end in -naest."
@@ -1600,7 +1600,7 @@
    "kind": "meaning",
    "prompt": "četrdeset i dva",
    "options": [
-    "eight",
+    "one",
     "two",
     "forty-two"
    ],
@@ -1688,9 +1688,9 @@
    "kind": "meaning",
    "prompt": "šezdeset",
    "options": [
-    "eight",
+    "nine",
     "sixty",
-    "fifteen"
+    "seven"
    ],
    "answer": "sixty",
    "explain": "Tens end in -deset: dvadeset, trideset, četrdeset, pedeset; 35 = trideset i pet."
@@ -2373,7 +2373,7 @@
    "options": [
     "Ana is coming back at four.",
     "Ana is leaving on Saturday.",
-    "Today is Wednesday."
+    "We're going back to Zagreb on Wednesday."
    ],
    "answer": "Ana is coming back at four.",
    "explain": "At a time = u + number: u tri, u tri i dvadeset, u tri i pol; oko = around, točno = exactly."
@@ -2465,8 +2465,8 @@
    "kind": "meaning",
    "prompt": "Koliko je sati?",
    "options": [
-    "When does the train to Osijek arrive?",
     "When is Ana leaving for Split?",
+    "When does the train to Osijek arrive?",
     "What time is it?"
    ],
    "answer": "What time is it?",
@@ -3009,7 +3009,7 @@
    "kind": "meaning",
    "prompt": "Danas je srijeda.",
    "options": [
-    "Ana is leaving on Saturday.",
+    "Tomorrow is Wednesday.",
     "Today is Saturday.",
     "Today is Wednesday."
    ],
@@ -3370,8 +3370,8 @@
    "prompt": "Kada Ana odlazi u Split?",
    "options": [
     "When is Ana leaving for Split?",
-    "What time is it?",
-    "When does the train to Osijek arrive?"
+    "When does the train to Osijek arrive?",
+    "What time is it?"
    ],
    "answer": "When is Ana leaving for Split?",
    "explain": "On a day = u + A: u srijedu, u subotu, u petak; at the weekend = za vikend. Kada = when."
@@ -3574,9 +3574,9 @@
    "kind": "meaning",
    "prompt": "Vlak za Rijeku odlazi u pet.",
    "options": [
-    "The bus to Split leaves at seven.",
+    "Almost five.",
     "The train to Rijeka leaves at five.",
-    "The bus to Zadar leaves at one."
+    "The train arrives at 3:20."
    ],
    "answer": "The train to Rijeka leaves at five.",
    "explain": "A train or bus to a place = vlak/autobus za + A: vlak za Rijeku."
@@ -4260,7 +4260,7 @@
   {
    "form": "tek",
    "lemma": "tek",
-   "en": "only, not until"
+   "en": "only, not until (dobar tek: enjoy your meal)"
   },
   {
    "form": "koliko",

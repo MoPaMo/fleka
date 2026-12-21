@@ -406,8 +406,8 @@
    "prompt": "Ana čita knjigu.",
    "options": [
     "Ana is reading a book.",
-    "I'm reading a book.",
-    "Dad is reading a book."
+    "Dad is reading a book.",
+    "I'm reading a book."
    ],
    "answer": "Ana is reading a book.",
    "explain": "The object takes the A case: nouns in -a change -a → -u (knjiga → knjigu)."
@@ -619,8 +619,8 @@
    "prompt": "Ivan pije kavu.",
    "options": [
     "Ivan is drinking coffee.",
-    "Ivan is waiting for Ines.",
-    "Ivan is waiting for Ana."
+    "I need coffee.",
+    "I'm drinking water."
    ],
    "answer": "Ivan is drinking coffee.",
    "explain": "The object takes the A case: nouns in -a change -a → -u (knjiga → knjigu)."
@@ -938,7 +938,7 @@
    "prompt": "Ana gleda televiziju.",
    "options": [
     "She's watching TV.",
-    "Ana is listening to Mom.",
+    "Ana is reading a book.",
     "Ana is watching TV."
    ],
    "answer": "Ana is watching TV.",
@@ -1044,7 +1044,7 @@
    "kind": "meaning",
    "prompt": "Trebam kavu.",
    "options": [
-    "Ana is listening to Mom.",
+    "My aunt is cooking fish.",
     "I need coffee.",
     "Ivan is drinking coffee."
    ],
@@ -1150,8 +1150,8 @@
    "kind": "meaning",
    "prompt": "Ivan čeka baku.",
    "options": [
-    "Ivan is waiting for Ines.",
     "Ivan is waiting for Ana.",
+    "Ivan is waiting for Ines.",
     "Ivan is waiting for his grandma."
    ],
    "answer": "Ivan is waiting for his grandma.",
@@ -1361,8 +1361,8 @@
    "prompt": "Goran traži knjigu.",
    "options": [
     "Goran is looking for the book.",
-    "Ivana is looking for water.",
-    "Ana is looking for Luka."
+    "Ana is looking for Luka.",
+    "I'm reading a book."
    ],
    "answer": "Goran is looking for the book.",
    "explain": "čekati, slušati and tražiti take A directly: čekam baku (I'm waiting for Grandma)."
@@ -1458,7 +1458,7 @@
    "prompt": "Ivan ima knjigu.",
    "options": [
     "Ivan has a book.",
-    "Ana is reading a book.",
+    "Ivan is waiting for Ana.",
     "I'm reading a book."
    ],
    "answer": "Ivan has a book.",
@@ -1565,8 +1565,8 @@
    "prompt": "Goran jede pizzu.",
    "options": [
     "Goran is eating a pizza.",
-    "Ana is reading a book.",
-    "Dad is reading a book."
+    "I'm eating supper.",
+    "Goran is listening to Ivana."
    ],
    "answer": "Goran is eating a pizza.",
    "explain": "The object takes the A case: nouns in -a change -a → -u (knjiga → knjigu)."
@@ -1785,7 +1785,7 @@
    "prompt": "Goran sluša Ivanu.",
    "options": [
     "Goran is listening to Ivana.",
-    "Ana is listening to Mom.",
+    "I'm listening to a song.",
     "Ivana is listening to Goran."
    ],
    "answer": "Goran is listening to Ivana.",
@@ -1882,7 +1882,7 @@
    "options": [
     "Ana is looking for Luka.",
     "Luka is looking for Ana.",
-    "Ivan is waiting for Ana."
+    "Ivana is looking for water."
    ],
    "answer": "Ana is looking for Luka.",
    "explain": "Names in -a change like nouns: Ana → Anu, Luka → Luku. Names like Ines stay the same."
@@ -2098,8 +2098,8 @@
    "kind": "meaning",
    "prompt": "Što Ana radi?",
    "options": [
-    "Ana is watching TV.",
     "What are you doing?",
+    "Ana is watching TV.",
     "What is Ana doing?"
    ],
    "answer": "What is Ana doing?",
@@ -2491,9 +2491,9 @@
    "kind": "meaning",
    "prompt": "Mama kuha večeru.",
    "options": [
-    "Ana is listening to Mom.",
+    "I'm cooking soup.",
     "Mom is cooking supper.",
-    "My aunt is cooking fish."
+    "I'm eating supper."
    ],
    "answer": "Mom is cooking supper.",
    "explain": "The object takes the A case: nouns in -a change -a → -u (knjiga → knjigu)."
@@ -2597,8 +2597,8 @@
    "kind": "meaning",
    "prompt": "Tata čita knjigu.",
    "options": [
-    "Ana is reading a book.",
     "I'm reading a book.",
+    "Ana is reading a book.",
     "Dad is reading a book."
    ],
    "answer": "Dad is reading a book.",
@@ -2687,8 +2687,8 @@
    "kind": "meaning",
    "prompt": "Sestra jede jabuku.",
    "options": [
+    "I'm eating supper.",
     "Goran is eating a pizza.",
-    "My aunt is cooking fish.",
     "My sister is eating an apple."
    ],
    "answer": "My sister is eating an apple.",
@@ -2797,7 +2797,7 @@
    "kind": "meaning",
    "prompt": "Ana sluša mamu.",
    "options": [
-    "Goran is listening to Ivana.",
+    "I'm listening to a song.",
     "Ana is listening to Mom.",
     "Mom is listening to Ana."
    ],
@@ -2909,9 +2909,9 @@
    "kind": "meaning",
    "prompt": "Teta kuha ribu.",
    "options": [
-    "Mom is cooking supper.",
+    "I'm cooking soup.",
     "My aunt is cooking fish.",
-    "My sister is eating an apple."
+    "Mom is cooking supper."
    ],
    "answer": "My aunt is cooking fish.",
    "explain": "The object takes the A case: nouns in -a change -a → -u (knjiga → knjigu)."
@@ -3019,7 +3019,7 @@
    "kind": "meaning",
    "prompt": "Goran čeka tatu.",
    "options": [
-    "Ivan is waiting for Ana.",
+    "Goran is listening to Ivana.",
     "Goran is waiting for his dad.",
     "Ivan is waiting for his grandma."
    ],
@@ -3118,8 +3118,8 @@
    "prompt": "Ivana traži vodu.",
    "options": [
     "Ivana is looking for water.",
-    "Ana is looking for Luka.",
-    "Goran is looking for the book."
+    "I'm drinking water.",
+    "Goran is listening to Ivana."
    ],
    "answer": "Ivana is looking for water.",
    "explain": "čekati, slušati and tražiti take A directly: čekam baku (I'm waiting for Grandma)."
@@ -3309,7 +3309,7 @@
    "options": [
     "Ana is listening to Mom.",
     "Mom is listening to Ana.",
-    "Goran is listening to Ivana."
+    "I'm listening to a song."
    ],
    "answer": "Ana is listening to Mom.",
    "explain": "Mamu is the object (A): Ana listens to Mom."
