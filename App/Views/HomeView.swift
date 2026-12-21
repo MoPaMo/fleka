@@ -68,10 +68,16 @@ struct HomeView: View {
         .sheet(isPresented: $showSettings) { SettingsView() }
         .sheet(isPresented: $showGuidebook) { GuidebookView(chapters: chapters) }
         .onAppear {
-            // CI screenshots: -screenshotLesson opens the first step of chapter 3.
+            // CI screenshots: -screenshotLesson opens a step (default: chapter 3, step 1).
             let arguments = ProcessInfo.processInfo.arguments
-            if arguments.contains("-screenshotLesson"), let chapter = chapters.first(where: { $0.number == 3 }) {
-                activePlan = .lesson(chapter, step: 0, progress: progress, vocabulary: content.vocabulary, seed: 1)
+            func number(after flag: String) -> Int? {
+                guard let i = arguments.firstIndex(of: flag), i + 1 < arguments.count else { return nil }
+                return Int(arguments[i + 1])
+            }
+            let wanted = number(after: "-screenshotChapter") ?? 3
+            if arguments.contains("-screenshotLesson"), let chapter = chapters.first(where: { $0.number == wanted }) {
+                activePlan = .lesson(chapter, step: number(after: "-screenshotStep") ?? 0, progress: progress,
+                                     vocabulary: content.vocabulary, seed: 1)
             }
         }
     }
