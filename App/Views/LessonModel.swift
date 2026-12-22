@@ -111,6 +111,8 @@ final class LessonModel: ObservableObject {
             }
             submit(correct: false, solution: solution, typed: "Sestra jede jabuka.",
                    lines: exercise.explain.map { [$0] } ?? [])
+        } else if arguments.contains("-showCorrect"), current != nil {
+            submit(correct: true, solution: nil, typed: "", lines: [])
         }
     }
 

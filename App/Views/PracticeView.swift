@@ -18,8 +18,24 @@ struct PracticeView: View {
         chapters.contains { $0.number >= 10 && progress.level($0.id) > 0 }
     }
 
+    /// Left to right, so the pinned title bar and the hero below it meet without a seam.
+    private var heroGradient: LinearGradient {
+        LinearGradient(colors: [Theme.adaptive(light: 0x0DA58A, dark: 0x1F5E52), Theme.adaptive(light: 0x1478AA, dark: 0x1D3F7A)],
+                       startPoint: .leading, endPoint: .trailing)
+    }
+
     var body: some View {
-        ScrollView {
+        VStack(spacing: 0) {
+            Text("Practice")
+                .font(Theme.heading(28))
+                .foregroundStyle(.white)
+                .accessibilityAddTraits(.isHeader)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .padding(.horizontal, 20)
+                .padding(.top, 6)
+                .padding(.bottom, 8)
+                .background(heroGradient.ignoresSafeArea(edges: .top))
+            ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 hero
                 VStack(alignment: .leading, spacing: 18) {
@@ -66,9 +82,18 @@ struct PracticeView: View {
                     }
                 }
                 .padding(20)
+                .background(Theme.bg)
+            }
+            }
+            .scrollIndicators(.hidden)
+            // Pulling down shows more gradient above the hero, not a white gap.
+            .background {
+                VStack(spacing: 0) {
+                    heroGradient.frame(height: 420)
+                    Theme.bg
+                }
             }
         }
-        .scrollIndicators(.hidden)
         .background(Theme.bg.ignoresSafeArea())
         .sheet(isPresented: $showWriting) { WritingListView() }
         .sheet(isPresented: $showGuidebook) { GuidebookView(chapters: chapters) }
@@ -103,11 +128,6 @@ struct PracticeView: View {
         let due = LessonPlanner.duePoints(chapters: chapters, memory: progress.memory, now: .now).count
         let weakest = grammarRows.first
         return VStack(alignment: .leading, spacing: 18) {
-            Text("Practice")
-                .font(Theme.heading(30, relativeTo: .largeTitle))
-                .foregroundStyle(.white)
-                .padding(.top, 10)
-                .accessibilityAddTraits(.isHeader)
             HStack(alignment: .bottom, spacing: 0) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(due > 0 ? "Smart review" : "Strengthen")
@@ -144,12 +164,9 @@ struct PracticeView: View {
             .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.white.opacity(0.16)))
         }
         .padding(.horizontal, 20)
+        .padding(.top, 8)
         .padding(.bottom, 24)
-        .background(
-            LinearGradient(colors: [Theme.adaptive(light: 0x0DA58A, dark: 0x1F5E52), Theme.adaptive(light: 0x1478AA, dark: 0x1D3F7A)],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-                .ignoresSafeArea(edges: .top)
-        )
+        .background(heroGradient)
     }
 
     // MARK: - Grammar strength

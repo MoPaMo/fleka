@@ -38,6 +38,7 @@ struct OnboardingView: View {
             }
             .padding(.horizontal, 16)
             .padding(.top, 10)
+            .opacity(page == 0 ? 0 : 1)
             ScrollView {
                 Group {
                     switch page {

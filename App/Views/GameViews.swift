@@ -439,7 +439,8 @@ struct GenderSortView: View {
         } label: {
             VStack(spacing: 2) {
                 Text(title).font(Theme.heading(26, relativeTo: .title2)).textCase(nil).tracking(0)
-                Text(subtitle).font(Theme.font(12, .heavy, relativeTo: .caption)).opacity(0.85)
+                Text(subtitle).font(Theme.font(13, .bold, relativeTo: .caption)).textCase(nil).tracking(0)
+                    .lineLimit(1).minimumScaleFactor(0.7).opacity(0.9)
             }
             .frame(maxWidth: .infinity, minHeight: 72)
         }
@@ -514,7 +515,11 @@ struct GameResultView: View {
             ScrollView {
                 VStack(spacing: 18) {
                     Mascot(mood: score > 0 ? .cheer : .oops).frame(height: 170).padding(.top, 24)
-                    Text(title).font(Theme.heading(32, relativeTo: .largeTitle)).foregroundStyle(Theme.goldText)
+                    VStack(spacing: 6) {
+                        Text(title).font(Theme.heading(32, relativeTo: .largeTitle)).foregroundStyle(Theme.goldText)
+                        Text("\(score) \(caption)").font(Theme.font(19, .medium, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                    }
+                    .accessibilityElement(children: .combine)
                     HStack(spacing: 12) {
                         BigStat(title: "Score", value: "\(score)", icon: "checkmark.circle.fill", color: Theme.green,
                                 text: Theme.greenText)
@@ -527,7 +532,6 @@ struct GameResultView: View {
                             }
                         }
                     }
-                    Text(caption).font(Theme.font(17, .medium, relativeTo: .body)).foregroundStyle(Theme.inkSoft)
                     if let outcome {
                         if outcome.streakExtended {
                             Label("\(outcome.streak) day streak!", systemImage: "flame.fill")

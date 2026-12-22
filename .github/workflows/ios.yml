@@ -98,6 +98,7 @@ jobs:
           shot 31-onboarding-goal -freshStart -onboarding -onboardingPage 1
           shot 32-guidebook -demoProgress -tab practice -showGuidebook
           shot 33-lesson-build -screenshotLesson -noTip -jumpTo build
+          shot 37-correct -screenshotLesson -noTip -jumpTo build -showCorrect
           xcrun simctl ui "$UDID" appearance dark
           shot 18-journey-dark -demoProgress
           shot 19-practice-dark -demoProgress -tab practice

@@ -161,9 +161,10 @@ struct TabHeader<Trailing: View>: View {
             Spacer()
             trailing()
         }
+        .frame(minHeight: 44)
         .padding(.horizontal, 20)
-        .padding(.top, 8)
-        .padding(.bottom, 10)
+        .padding(.top, 6)
+        .padding(.bottom, 8)
         .background(Theme.bg.ignoresSafeArea(edges: .top))
     }
 }
