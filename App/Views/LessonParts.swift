@@ -345,7 +345,8 @@ struct WordHelp: View {
     @ObservedObject var model: LessonModel
     /// A word that is the answer itself, so it isn't given away.
     var hidden: String? = nil
-    @State private var showAll = false
+    /// CI screenshots: -showHints opens the hints.
+    @State private var showAll = ProcessInfo.processInfo.arguments.contains("-showHints")
 
     var body: some View {
         let hiddenLemma = hidden.flatMap { model.vocabulary.entry($0)?.lemma }
@@ -357,7 +358,7 @@ struct WordHelp: View {
                         WordChip(word: word)
                     }
                 }
-            } else if !all.isEmpty && !model.isShowingFeedback {
+            } else if !all.isEmpty && !model.isShowingFeedback && !model.isTest {
                 Button {
                     showAll = true
                     model.countHint()
@@ -378,10 +379,12 @@ struct WordChip: View {
     let word: Word
 
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
             Text(word.entry).font(Theme.font(16, .bold, relativeTo: .subheadline)).foregroundStyle(Theme.ink)
+                .layoutPriority(1)
             Text(word.en).font(Theme.font(16, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
         }
+        .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
         .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.surface))

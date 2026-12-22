@@ -300,33 +300,34 @@ struct LessonProgressBar: View {
     }
 }
 
-/// Fleka the Dalmatian in her captain's cap, in four moods, gently bouncing.
+/// Fleka the Dalmatian in his captain's cap, in five moods: a small hop when he turns up, then he just breathes.
 struct Mascot: View {
     enum Mood: String {
         case neutral = "Fleka", happy = "FlekaHappy", oops = "FlekaOops", cheer = "FlekaCheer", love = "FlekaLove"
     }
 
     var mood: Mood = .neutral
-    @State private var bounce = false
+    @State private var landed = false
+    @State private var breathe = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Image(mood.rawValue)
             .resizable()
             .scaledToFit()
-            .rotationEffect(.degrees(mood == .cheer && !reduceMotion ? (bounce ? -6 : 6) : 0))
-            .scaleEffect(bounce && !reduceMotion ? 1.04 : 1)
+            .scaleEffect(x: 1, y: breathe ? 1.012 : 1, anchor: .bottom)
+            .scaleEffect(landed || reduceMotion ? 1 : 0.92, anchor: .bottom)
             .onAppear {
                 guard !reduceMotion else { return }
-                withAnimation(.easeInOut(duration: mood == .cheer ? 0.4 : 1.1).repeatForever(autoreverses: true)) {
-                    bounce = true
-                }
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.55)) { landed = true }
+                withAnimation(.easeInOut(duration: 2.6).repeatForever(autoreverses: true)) { breathe = true }
             }
             .accessibilityHidden(true)
     }
 }
 
-/// Wraps its children onto new lines, like words in a sentence; rows can be centred.
+/// Wraps its children onto new lines, like words in a sentence; rows can be centred. A child that is wider than
+/// the whole layout is squeezed into it, so it never pushes the screen apart.
 struct FlowLayout: Layout {
     var spacing: CGFloat = 8
     var lineSpacing: CGFloat? = nil
@@ -336,7 +337,11 @@ struct FlowLayout: Layout {
         var rows: [[(index: Int, size: CGSize)]] = [[]]
         var x: CGFloat = 0
         for (index, subview) in subviews.enumerated() {
-            let size = subview.sizeThatFits(.unspecified)
+            var size = subview.sizeThatFits(.unspecified)
+            if size.width > maxWidth {
+                size = subview.sizeThatFits(ProposedViewSize(width: maxWidth, height: nil))
+                size.width = min(size.width, maxWidth)
+            }
             if x > 0, x + size.width > maxWidth {
                 rows.append([])
                 x = 0
@@ -410,17 +415,21 @@ struct OptionButton: View {
 
     let text: AttributedString
     let look: Look
+    /// Takes the height of its row, with at most two lines: for the pairs game.
+    let fills: Bool
     let action: () -> Void
 
-    init(text: String, look: Look, action: @escaping () -> Void) {
+    init(text: String, look: Look, fills: Bool = false, action: @escaping () -> Void) {
         self.text = AttributedString(text)
         self.look = look
+        self.fills = fills
         self.action = action
     }
 
     init(rich text: AttributedString, look: Look, action: @escaping () -> Void) {
         self.text = text
         self.look = look
+        self.fills = false
         self.action = action
     }
 
@@ -456,9 +465,11 @@ struct OptionButton: View {
             Text(text)
                 .font(Theme.font(19, .semibold, relativeTo: .title3))
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, 16)
+                .lineLimit(fills ? 2 : nil)
+                .minimumScaleFactor(fills ? 0.7 : 1)
+                .padding(.horizontal, fills ? 10 : 16)
                 .padding(.vertical, 14)
-                .frame(maxWidth: .infinity, minHeight: 58)
+                .frame(maxWidth: .infinity, minHeight: fills ? 64 : 58, maxHeight: fills ? .infinity : nil)
                 .foregroundStyle(ink)
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)

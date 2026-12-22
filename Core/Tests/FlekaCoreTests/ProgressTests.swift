@@ -50,8 +50,59 @@ final class ProgressTests: XCTestCase {
         XCTAssertTrue(learner.isUnlocked(chapters[0], in: chapters))
         XCTAssertFalse(learner.isUnlocked(chapters[1], in: chapters))
         learner.levels[chapters[0].id] = chapters[0].grammarPoints.count
+        XCTAssertFalse(learner.isUnlocked(chapters[1], in: chapters), "practice rounds still open")
+        learner.levels[chapters[0].id] = LessonPlanner.steps(for: chapters[0]).count
         XCTAssertTrue(learner.isUnlocked(chapters[1], in: chapters))
-        XCTAssertFalse(learner.isDone(chapters[0]), "practice rounds still open")
+        learner.levels[chapters[1].id] = LessonPlanner.steps(for: chapters[1]).count - 1
+        XCTAssertTrue(learner.isUnlocked(chapters[2], in: chapters), "the story can wait")
+        XCTAssertFalse(learner.isDone(chapters[1]))
+    }
+
+    func testJumpingTakesATestOnEverythingSkipped() throws {
+        let chapters = try ContentTests.loadChapters()
+        let vocabulary = Vocabulary(chapters: chapters)
+        let ec10 = try XCTUnwrap(chapters.first { $0.number == 10 }), ec12 = try XCTUnwrap(chapters.first { $0.number == 12 })
+        let ec11 = try XCTUnwrap(chapters.first { $0.number == 11 })
+        var progress = CourseProgress()
+        progress.markDone(before: 10, in: chapters, now: day1, calendar: calendar)
+        progress.levels["ec10"] = 2
+        // Inside a chapter: only the points in between.
+        XCTAssertEqual(progress.skipped(to: ec10, step: 4, in: chapters).map(\.id), ec10.grammarPoints[2..<4].map(\.id))
+        // Past practice rounds: the whole chapter, and all of the next one.
+        let all = progress.skipped(to: ec12, step: 0, in: chapters).map(\.id)
+        XCTAssertEqual(all, (ec10.grammarPoints + ec11.grammarPoints).map(\.id))
+        // Only a review in between: what it repeats.
+        progress.levels["ec10"] = LessonPlanner.steps(for: ec10).count
+        let review = try XCTUnwrap(LessonPlanner.steps(for: ec11).firstIndex { if case .review = $0 { return true } else { return false } })
+        progress.levels["ec11"] = review
+        XCTAssertEqual(progress.skipped(to: ec11, step: review + 1, in: chapters).map(\.id),
+                       chapters.filter { (7...10).contains($0.number) }.flatMap(\.grammarPoints).map(\.id))
+
+        let kinds: Set<ExerciseKind> = [.pickForm, .chips, .spot, .build, .translate]
+        for count in [1, 3, 5, 9, 14, 40] {
+            let points = Array(chapters.flatMap(\.grammarPoints).dropFirst(8).prefix(count))
+            let size = LessonPlanner.testSize(points: count)
+            for seed in 1...5 as ClosedRange<UInt64> {
+                let test = LessonPlanner.test(points: points, chapters: chapters, seed: seed, learner: Learner(), vocabulary: vocabulary)
+                XCTAssertEqual(test.count, size.questions, "\(count) points")
+                XCTAssertEqual(Set(test.map(\.id)).count, test.count, "a question twice")
+                XCTAssertTrue(test.allSatisfy { $0.type.map(kinds.contains) ?? false }, "no listening or guessing")
+                XCTAssertTrue(test.allSatisfy { item in points.contains { $0.id == item.points?.first } })
+                XCTAssertGreaterThanOrEqual(Set(test.compactMap { $0.points?.first }).count, min(count, size.questions) - 1, "\(count) points")
+            }
+            XCTAssertLessThanOrEqual(Double(size.hearts - 1), Double(size.questions) * 0.2, "most of it has to be right")
+        }
+
+        // A passed test opens the step; what lies before it counts as known.
+        var jumped = CourseProgress()
+        jumped.jump(to: ec12, step: 2, in: chapters, now: day1, calendar: calendar)
+        XCTAssertTrue(jumped.isDone(ec10))
+        XCTAssertEqual(jumped.level("ec12"), 2)
+        XCTAssertTrue(jumped.introducedPoints.contains(ec12.grammarPoints[1].id))
+        XCTAssertFalse(jumped.introducedPoints.contains(ec12.grammarPoints[2].id))
+        let next = try XCTUnwrap(jumped.next(in: chapters))
+        XCTAssertEqual(next.chapter.id, "ec12")
+        XCTAssertEqual(next.step, 2)
     }
 
     func testQuestsAndChest() {
@@ -194,9 +245,10 @@ final class ProgressTests: XCTestCase {
     }
 
     func testJourneyRouteNamesTheFirstAndLastTown() {
-        XCTAssertEqual(Journey.route(chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9]), "Zagreb → Rijeka")
-        XCTAssertEqual(Journey.route(chapters: [12, 10, 14]), "Opatija → Motovun")
-        XCTAssertEqual(Journey.route(chapters: [3]), "Varaždin")
+        XCTAssertEqual(Journey.route(chapters: [1, 2, 3, 4, 5, 6, 7, 8, 9]), "Ilok → Krapina")
+        XCTAssertEqual(Journey.route(chapters: [12, 10, 14]), "Zagreb → Motovun")
+        XCTAssertEqual(Journey.route(chapters: [3]), "Vinkovci")
         XCTAssertEqual(Journey.stop(chapter: 99).town, "Stop 99")
+        XCTAssertEqual(Set(Journey.stops.map(\.town)).count, Journey.stops.count, "no town twice")
     }
 }

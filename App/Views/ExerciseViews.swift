@@ -579,20 +579,18 @@ struct MatchExercise: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     ExerciseTitle(title: "Tap the matching pairs")
-                    HStack(alignment: .top, spacing: 14) {
-                        VStack(spacing: 14) {
-                            ForEach(left, id: \.self) { word in
-                                OptionButton(text: word, look: look(word, picked: pickedLeft)) { tapLeft(word) }
+                    // Row by row, so both columns keep the same height.
+                    VStack(spacing: 14) {
+                        ForEach(Array(zip(left, right)), id: \.0) { word, meaning in
+                            HStack(spacing: 14) {
+                                OptionButton(text: word, look: look(word, picked: pickedLeft), fills: true) { tapLeft(word) }
                                     .disabled(matched.contains(word))
                                     .opacity(matched.contains(word) ? 0.45 : 1)
-                            }
-                        }
-                        VStack(spacing: 14) {
-                            ForEach(right, id: \.self) { meaning in
-                                OptionButton(text: meaning, look: look(meaning, picked: pickedRight)) { tapRight(meaning) }
+                                OptionButton(text: meaning, look: look(meaning, picked: pickedRight), fills: true) { tapRight(meaning) }
                                     .disabled(matched.contains(meaning))
                                     .opacity(matched.contains(meaning) ? 0.45 : 1)
                             }
+                            .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                     .allowsHitTesting(!model.isShowingFeedback)

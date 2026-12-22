@@ -17,6 +17,8 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 - A grammar point comes in bites: a card or two with a question, then practice on just that, then the next bite.
 - A lesson brings six new words at most, and you only ever write words you've met.
 - Every lesson warms up with two older items; practice rounds mix in three from earlier chapters. A short story closes the chapter.
+- From EC 5 on, every other chapter has a review step on the path: 14 items on the four chapters before it, the shakiest rules first.
+- A chapter opens once the one before it is practised. Jumping ahead takes a test on everything in between, with a few hearts.
 - `tools/check/cards.py` finds words that no card has explained, `tools/check/dictionary.py` checks every word and form against open Croatian dictionaries, and `CurriculumTests` walks through the whole course as a learner would.
 
 ## CI

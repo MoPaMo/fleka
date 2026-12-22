@@ -109,8 +109,9 @@ public struct ChestReward: Sendable, Equatable {
 
 /// Everything Fleka remembers about you; saved as one JSON file on the phone.
 public struct CourseProgress: Codable, Sendable, Equatable {
-    /// 3 = more, smaller grammar points and a story per chapter; 2 = steps per grammar point; 1 = the first three-level builds.
-    public static let currentVersion = 3
+    /// 4 = a review step in every other chapter; 3 = more, smaller grammar points and a story per chapter;
+    /// 2 = steps per grammar point; 1 = the first three-level builds.
+    public static let currentVersion = 4
     public static let maxFreezes = 2
 
     public var version = CourseProgress.currentVersion
@@ -193,15 +194,54 @@ public struct CourseProgress: Codable, Sendable, Equatable {
 
     public func level(_ chapterID: String) -> Int { levels[chapterID] ?? 0 }
 
-    /// The first chapter is open; each next one opens once every grammar point of the one before is learned.
+    /// The first chapter is open, and so is one you have begun. Any other opens once the one before it is practised.
     public func isUnlocked(_ chapter: Chapter, in chapters: [Chapter]) -> Bool {
         guard let index = chapters.firstIndex(where: { $0.id == chapter.id }), index > 0 else { return true }
-        let previous = chapters[index - 1]
-        return level(previous.id) >= previous.grammarPoints.count
+        return level(chapter.id) > 0 || isPractised(chapters[index - 1])
     }
 
     public func isDone(_ chapter: Chapter) -> Bool {
         level(chapter.id) >= LessonPlanner.steps(for: chapter).count
+    }
+
+    /// Everything but the story is done.
+    public func isPractised(_ chapter: Chapter) -> Bool {
+        level(chapter.id) >= LessonPlanner.steps(for: chapter).count - (chapter.story == nil ? 0 : 1)
+    }
+
+    // MARK: - Jumping ahead
+
+    /// The grammar you would skip by jumping to a step: what a test to get there has to cover.
+    public func skipped(to chapter: Chapter, step: Int, in chapters: [Chapter]) -> [GrammarPoint] {
+        var points: [GrammarPoint] = []
+        var reviews: [ClosedRange<Int>] = []
+        for other in chapters where other.number <= chapter.number {
+            let isTarget = other.id == chapter.id
+            if !isTarget && isPractised(other) { continue }
+            let steps = LessonPlanner.steps(for: other)
+            var learned: [GrammarPoint] = []
+            var practice = false
+            for missed in steps.prefix(isTarget ? step : steps.count).dropFirst(level(other.id)) {
+                switch missed {
+                case let .learn(point): learned.append(point)
+                case .practice: practice = true
+                case let .review(range): reviews.append(range)
+                case .story: break
+                }
+            }
+            // A practice round goes over the whole chapter, so skipping one takes all of it.
+            points += practice ? other.grammarPoints : learned
+        }
+        if points.isEmpty { points = chapters.filter { chapter in reviews.contains { $0.contains(chapter.number) } }.flatMap(\.grammarPoints) }
+        return points
+    }
+
+    /// A passed test: everything before the step counts as known.
+    public mutating func jump(to chapter: Chapter, step: Int, in chapters: [Chapter], now: Date, calendar: Calendar = .current) {
+        markDone(before: chapter.number, in: chapters, now: now, calendar: calendar)
+        for case let .learn(point) in LessonPlanner.steps(for: chapter).prefix(step) { introducedPoints.insert(point.id) }
+        levels[chapter.id] = max(level(chapter.id), step)
+        counters["jumps", default: 0] += 1
     }
 
     /// The chapter and step to do next. A story you left out doesn't call you back once a later town is under way.
@@ -230,10 +270,25 @@ public struct CourseProgress: Codable, Sendable, Equatable {
     /// Points that version 3 added with something new in them; their cards still show when they first come up.
     static let newInVersion3: Set<String> = ["ec12.name", "ec12.wishes", "ec13.nisam"]
 
-    /// Fits saved steps to the course as it is now: what you had finished stays finished, with the new story open,
-    /// and a chapter you were in the middle of continues after the last point you had learned.
-    public mutating func upgrade(for chapters: [Chapter]) {
-        guard version < 3, !chapters.isEmpty else { return }
+    /// Fits saved steps to the course as it is now.
+    public mutating func upgrade(for chapters: [Chapter], now: Date = Date()) {
+        guard version < CourseProgress.currentVersion, !chapters.isEmpty else { return }
+        if version < 3 { fitToSmallerPoints(chapters) }
+        // Whoever is past the place of a new review step has it behind them.
+        for chapter in chapters where LessonPlanner.reviewRange(in: chapter) != nil {
+            let done = level(chapter.id)
+            if done > LessonPlanner.reviewPosition(in: chapter) { levels[chapter.id] = done + 1 }
+        }
+        // Chapters you had jumped over, before that took a test, count as known.
+        if let home = chapters.lastIndex(where: { chapter in chapter.grammarPoints.filter { memory[$0.id] != nil }.count >= 3 }) {
+            for chapter in chapters[..<home] where !isPractised(chapter) { markDone(chapter, now: now) }
+        }
+        version = CourseProgress.currentVersion
+    }
+
+    /// Version 3: what you had finished stays finished, with the new story open, and a chapter you were in the middle
+    /// of continues after the last point you had learned.
+    private mutating func fitToSmallerPoints(_ chapters: [Chapter]) {
         for chapter in chapters {
             guard let old = CourseProgress.version2Points[chapter.id], let level = levels[chapter.id], level > 0 else { continue }
             let points = chapter.grammarPoints.map(\.id)
@@ -248,7 +303,6 @@ public struct CourseProgress: Codable, Sendable, Equatable {
             // Points split off from ones you know hold nothing new.
             introducedPoints.formUnion(points.prefix(new).filter { !CourseProgress.newInVersion3.contains($0) })
         }
-        version = 3
     }
 
     // MARK: - Streak

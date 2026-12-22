@@ -116,6 +116,12 @@ struct RootView: View {
                                         vocabulary: content.vocabulary, seed: 1)
             }
         }
+        if arguments.contains("-screenshotTest") {
+            let wanted = value(after: "-screenshotChapter").flatMap(Int.init) ?? 12
+            if let chapter = content.chapters.first(where: { $0.number == wanted }) {
+                router.lesson = .test(to: chapter, step: 0, in: content.chapters, progress: store.progress, vocabulary: content.vocabulary, seed: 1)
+            }
+        }
         if arguments.contains("-screenshotSpot"), let spot = progress.weakSpots().first {
             router.lesson = .weakSpot(spot, chapters: content.chapters, progress: progress, vocabulary: content.vocabulary,
                                       analyzer: content.analyzer)

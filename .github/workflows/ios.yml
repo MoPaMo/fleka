@@ -125,6 +125,15 @@ jobs:
           shot 66-teach-numbers -screenshotLesson -screenshotChapter 9 -screenshotStep 0 -teachFirst -knowEarlier
           shot 67-teach-colors -screenshotLesson -demoProgress -screenshotChapter 11 -screenshotStep 0 -secondBite -knowEarlier
           shot 69-teach-ec18 -screenshotLesson -demoProgress -screenshotChapter 18 -screenshotStep 1 -secondBite -knowEarlier -teachAnswer
+          shot 70-locked -demoProgress -showLocked
+          shot 71-test -demoProgress -screenshotTest -screenshotChapter 12
+          shot 72-test-passed -demoProgress -screenshotTest -screenshotChapter 12 -finishNow
+          shot 73-test-failed -demoProgress -screenshotTest -screenshotChapter 12 -finishNow -failTest
+          shot 74-review -screenshotLesson -demoProgress -screenshotChapter 11 -screenshotStep 3
+          shot 75-review-done -screenshotLesson -demoProgress -screenshotChapter 11 -screenshotStep 3 -finishNow
+          shot 76-match -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -noTip -jumpTo match
+          shot 77-hints -screenshotLesson -demoProgress -screenshotChapter 13 -screenshotStep 5 -noTip -jumpTo build -showHints
+          shot 78-hints-ec18 -screenshotLesson -demoProgress -screenshotChapter 18 -screenshotStep 2 -noTip -jumpTo build -showHints
           shot 68-teach-ec16 -screenshotLesson -demoProgress -screenshotChapter 16 -screenshotStep 0 -teachFirst -knowEarlier
           shot 39-spot-wrong -screenshotLesson -screenshotChapter 10 -screenshotStep 6 -noTip -jumpTo spot -showFeedback
           xcrun simctl ui "$UDID" appearance dark

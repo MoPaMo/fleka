@@ -3,7 +3,7 @@
 no outlines, simple rounded shapes, one darker tone for shading, big heads and a soft ground shadow.
 
 Usage: python3 -I tools/art/draw_fleka.py <assets.xcassets dir>
-Writes Fleka, FlekaHappy, FlekaCheer, FlekaOops and FlekaLove; CastAna, CastIvan and CastBaka, each with
+Writes Fleka, FlekaTalk, FlekaHappy, FlekaCheer, FlekaOops and FlekaLove; CastAna, CastIvan and CastBaka, each with
 Happy, Sad and Talk (mouth open) variants; the tab icons, the flag and the chests; LaunchMascot, the LaunchBackground colour,
 and AppIcon.appiconset/AppIcon-1024.png.
 Needs: pip install cairocffi pillow
@@ -625,9 +625,9 @@ def fleka_head(ctx, mood, cap=True):
     fill(ctx, F_NOSE)
     ellipse(ctx, 494, 466, 16, 8, math.radians(-10)); fill(ctx, WHITE, 0.7)
     # Mouth.
-    if mood in ("happy", "cheer"):
-        big = mood == "cheer"
-        open_mouth(ctx, 512, 534, 62 if big else 52, 50 if big else 38, teeth=False)
+    if mood in ("happy", "cheer", "talk"):
+        width, height = {"cheer": (62, 50), "talk": (40, 34)}.get(mood, (52, 38))
+        open_mouth(ctx, 512, 534, width, height, teeth=False)
     elif mood == "oops":
         ctx.move_to(474, 552); ctx.curve_to(494, 536, 506, 566, 524, 548); ctx.curve_to(536, 538, 546, 548, 552, 556)
         stroke(ctx, F_NOSE, 11)
@@ -765,7 +765,9 @@ def draw_fleka(ctx, mood="neutral"):
     fleka_deco(ctx, mood)
 
 
-FLEKA_MOODS = {"Fleka": "neutral", "FlekaHappy": "happy", "FlekaCheer": "cheer", "FlekaOops": "oops", "FlekaLove": "love"}
+# Talk is the neutral pose with the mouth open: the two alternate while the voice reads, and nothing else may move.
+FLEKA_MOODS = {"Fleka": "neutral", "FlekaTalk": "talk", "FlekaHappy": "happy", "FlekaCheer": "cheer", "FlekaOops": "oops",
+               "FlekaLove": "love"}
 
 
 

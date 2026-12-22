@@ -55,6 +55,7 @@ final class CurriculumTests: XCTestCase {
                 switch lesson.step {
                 case .practice(1): limit = 4
                 case .practice: limit = 0
+                case .review: limit = 0
                 default: limit = LessonPlanner.maxNewWords
                 }
                 XCTAssertLessThanOrEqual(new.count, limit, "\(lesson.label): \(new)")
@@ -87,6 +88,38 @@ final class CurriculumTests: XCTestCase {
             if case .story = lesson.step { continue }
             let older = lesson.items.filter { ($0.points ?? []).allSatisfy { !$0.hasPrefix(lesson.chapter.id + ".") } && $0.type != .match }
             XCTAssertGreaterThanOrEqual(older.count, 1, "\(lesson.label): nothing from earlier chapters")
+        }
+    }
+
+    func testReviewsRepeatTheFourChaptersBefore() throws {
+        var reviewed: [Int: Int] = [:]
+        for lesson in Self.walk(seed: 3) {
+            guard case let .review(range) = lesson.step else { continue }
+            XCTAssertEqual(range.upperBound, lesson.chapter.number - 1)
+            XCTAssertEqual(lesson.items.count, LessonPlanner.lookBackLength, lesson.label)
+            XCTAssertTrue(lesson.items.allSatisfy { $0.bucket > 0 }, "\(lesson.label): recognising a meaning is too easy here")
+            let chapters = lesson.items.compactMap { $0.points?.first?.prefix(4) }.compactMap { Int($0.dropFirst(2)) }
+            XCTAssertEqual(Set(chapters), Set(range), "\(lesson.label): every chapter comes up")
+            XCTAssertGreaterThanOrEqual(Set(lesson.items.compactMap { $0.points?.first }).count, 12, "\(lesson.label): too few rules")
+            for number in range { reviewed[number, default: 0] += 1 }
+        }
+        XCTAssertEqual(reviewed[8], 2, "each chapter is repeated twice")
+        XCTAssertEqual(LessonPlanner.reviewRange(in: try XCTUnwrap(Self.chapters.first { $0.number == 9 })), 5...8)
+        XCTAssertNil(LessonPlanner.reviewRange(in: try XCTUnwrap(Self.chapters.first { $0.number == 10 })))
+    }
+
+    func testReviewsTakeTheShakiestRulesFirst() throws {
+        let ec13 = try XCTUnwrap(Self.chapters.first { $0.number == 13 })
+        let earlier = Self.chapters.filter { $0.number < 13 }
+        let points = earlier.filter { $0.number >= 9 }.flatMap(\.grammarPoints).map(\.id)
+        let shaky = Set(["ec09.at", "ec10.before", "ec11.fleeting", "ec11.how", "ec12.name"])
+        XCTAssertTrue(shaky.isSubset(of: points))
+        let learner = Learner(words: Set(earlier.flatMap { $0.words ?? [] }.map(\.lemma)), points: Set(earlier.flatMap(\.grammarPoints).map(\.id)),
+                              strength: Dictionary(uniqueKeysWithValues: points.map { ($0, shaky.contains($0) ? 0.2 : 0.95) }))
+        let step = LessonPlanner.reviewPosition(in: ec13)
+        for seed in 1...6 as ClosedRange<UInt64> {
+            let lesson = LessonPlanner.lesson(chapter: ec13, step: step, seed: seed, learner: learner, earlier: earlier, vocabulary: Self.vocabulary)
+            XCTAssertTrue(shaky.isSubset(of: lesson.compactMap { $0.points?.first }), "seed \(seed)")
         }
     }
 
@@ -134,7 +167,11 @@ final class CurriculumTests: XCTestCase {
     func testJumpingAheadStillGivesALesson() {
         // Someone who starts at a later chapter knows none of its words.
         for chapter in Self.chapters.dropFirst(4) {
-            for index in 0..<(chapter.grammarPoints.count + LessonPlanner.practiceRounds) {
+            for (index, step) in LessonPlanner.steps(for: chapter).enumerated() {
+                switch step {
+                case .learn, .practice: break
+                default: continue
+                }
                 let lesson = LessonPlanner.lesson(chapter: chapter, step: index, seed: 5, vocabulary: Self.vocabulary)
                 XCTAssertGreaterThanOrEqual(lesson.count, 8, "\(chapter.id) step \(index + 1)")
             }
@@ -154,7 +191,7 @@ final class CurriculumTests: XCTestCase {
         // EC 1 and 2 finished, EC 3 learned up to "names" (step 3 of 6), nothing after that.
         var progress = try saved(["ec01": 4, "ec02": 6, "ec03": 3], introduced: ["ec03.a-u", "ec03.no-prep", "ec03.names"])
         progress.upgrade(for: Self.chapters)
-        XCTAssertEqual(progress.version, 3)
+        XCTAssertEqual(progress.version, CourseProgress.currentVersion)
         XCTAssertEqual(progress.xp, 300)
         XCTAssertTrue(progress.isDone(Self.chapters[0]), "EC 1 has no story, so it stays finished")
         XCTAssertEqual(progress.level("ec02"), LessonPlanner.steps(for: Self.chapters[1]).count - 1, "only the story is left")
@@ -179,13 +216,41 @@ final class CurriculumTests: XCTestCase {
         XCTAssertFalse(progress.introducedPoints.contains("ec13.nisam"))
         XCTAssertTrue(progress.introducedPoints.contains("ec12.greet"))
         let ec13 = try XCTUnwrap(Self.chapters.first { $0.id == "ec13" })
-        XCTAssertEqual(progress.level("ec13"), ec13.grammarPoints.count + 1, "one practice round was done")
+        XCTAssertEqual(progress.level("ec13"), ec13.grammarPoints.count + 2, "one practice round was done, and the new review counts as done")
+    }
+
+    func testChaptersJumpedOverCountAsKnown() throws {
+        // Jumped straight to EC 10 in an early build, with a peek at EC 14.
+        var progress = try saved(["ec01": 1, "ec10": 5, "ec14": 1])
+        let now = Date()
+        for id in ["ec01.cc", "ec10.fem", "ec10.neut", "ec10.masc", "ec10.i-nouns", "ec10.before", "ec14.fem-u"] {
+            progress.memory[id] = MemoryState(stability: 2, difficulty: 5, lastReview: now, due: now, reps: 1, lapses: 0)
+        }
+        progress.upgrade(for: Self.chapters)
+        XCTAssertTrue(Self.chapters.filter { $0.number < 10 }.allSatisfy(progress.isDone))
+        XCTAssertEqual(progress.level("ec11"), 0, "a peek ahead doesn't skip anything")
+        let next = try XCTUnwrap(progress.next(in: Self.chapters))
+        XCTAssertEqual(next.chapter.id, "ec10")
+        XCTAssertEqual(next.step, 5)
+    }
+
+    func testFinishedChaptersStayFinishedWithTheNewReview() throws {
+        // Saved by 0.1.34, before reviews were on the path.
+        let ec11 = try XCTUnwrap(Self.chapters.first { $0.number == 11 }), ec13 = try XCTUnwrap(Self.chapters.first { $0.number == 13 })
+        var progress = CourseProgress()
+        progress.version = 3
+        progress.levels = ["ec11": ec11.grammarPoints.count + 3, "ec13": 2]
+        progress.upgrade(for: Self.chapters)
+        XCTAssertTrue(progress.isDone(ec11))
+        XCTAssertEqual(progress.level("ec13"), 2, "the review is still ahead")
+        XCTAssertEqual(LessonPlanner.steps(for: ec13)[LessonPlanner.reviewPosition(in: ec13)], .review(9...12))
     }
 
     func testTheStoryIsNextOnceItsChapterIsPractised() {
         var progress = CourseProgress()
         progress.levels = ["ec01": 6, "ec02": LessonPlanner.steps(for: Self.chapters[1]).count - 1]
         XCTAssertEqual(progress.next(in: Self.chapters)?.chapter.id, "ec02")
+        XCTAssertTrue(progress.isUnlocked(Self.chapters[2], in: Self.chapters))
         progress.levels["ec03"] = 1
         XCTAssertEqual(progress.next(in: Self.chapters)?.chapter.id, "ec03", "a skipped story doesn't hold you up")
     }

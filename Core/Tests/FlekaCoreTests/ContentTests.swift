@@ -129,8 +129,11 @@ final class ContentTests: XCTestCase {
         let vocabulary = Vocabulary(chapters: chapters)
         for chapter in chapters {
             let steps = LessonPlanner.steps(for: chapter)
-            XCTAssertEqual(steps.count, chapter.grammarPoints.count + LessonPlanner.practiceRounds + (chapter.story == nil ? 0 : 1))
+            XCTAssertEqual(steps.count, chapter.grammarPoints.count + LessonPlanner.practiceRounds + (chapter.story == nil ? 0 : 1)
+                           + (LessonPlanner.reviewRange(in: chapter) == nil ? 0 : 1))
             for (index, step) in steps.enumerated() {
+                // Reviews draw on earlier chapters: see CurriculumTests.
+                if case .review = step { continue }
                 let lesson = LessonPlanner.lesson(chapter: chapter, step: index, seed: 42, vocabulary: vocabulary)
                 if case .story = step {
                     XCTAssertTrue(lesson.isEmpty)
@@ -139,7 +142,8 @@ final class ContentTests: XCTestCase {
                 XCTAssertGreaterThanOrEqual(lesson.count, 6, "\(chapter.id) step \(index) is too short")
                 XCTAssertEqual(lesson, LessonPlanner.lesson(chapter: chapter, step: index, seed: 42, vocabulary: vocabulary))
                 if case let .learn(point) = step {
-                    let allowed = Set(chapter.grammarPoints.prefix(index + 1).map(\.id))
+                    let taught = try XCTUnwrap(chapter.grammarPoints.firstIndex(of: point))
+                    let allowed = Set(chapter.grammarPoints.prefix(taught + 1).map(\.id))
                     XCTAssertTrue(lesson.allSatisfy { Set($0.points ?? []).isSubset(of: allowed) }, "\(point.id): a later point leaked in")
                     XCTAssertTrue(lesson.contains { ($0.points ?? []).contains(point.id) })
                     XCTAssertFalse(lesson.contains { $0.stage == 3 }, "no speaking while learning")
@@ -169,6 +173,29 @@ final class ContentTests: XCTestCase {
         XCTAssertTrue((4...5).contains(pairs.count))
         XCTAssertEqual(Set(pairs.map { $0[1] }).count, pairs.count, "meanings are unique")
         XCTAssertFalse(pairs.contains { $0[1] == "a name" })
+    }
+
+    func testPairsAreShortAndClear() throws {
+        let chapters = try loadChapters()
+        let vocabulary = Vocabulary(chapters: chapters)
+        for chapter in chapters {
+            for index in LessonPlanner.steps(for: chapter).indices {
+                for seed in 1...4 as ClosedRange<UInt64> {
+                    let lesson = LessonPlanner.lesson(chapter: chapter, step: index, seed: seed, earlier: chapters.filter { $0.number < chapter.number },
+                                                      vocabulary: vocabulary)
+                    for pair in lesson.compactMap(\.pairs).flatMap({ $0 }) {
+                        XCTAssertLessThanOrEqual(pair[1].count, 24, "\(chapter.id): \(pair)")
+                        XCTAssertFalse(pair[1].contains("(") || pair[1].contains(";"), "\(chapter.id): \(pair)")
+                        XCTAssertFalse(LessonPlanner.unpaired.contains(pair[0]), "\(chapter.id): \(pair)")
+                    }
+                }
+            }
+        }
+        // Word hints have to fit on the screen too.
+        for word in chapters.flatMap({ $0.words ?? [] }) {
+            XCTAssertLessThanOrEqual(word.en.count, 30, "\(word.form): \(word.en)")
+            XCTAssertFalse(word.brief.isEmpty)
+        }
     }
 
     func testReviewDrawsOnlyDuePointsAndMistakesComeBack() throws {

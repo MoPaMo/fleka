@@ -1,5 +1,5 @@
 """EC 12: greetings, ti and vi, how are you, what's your name, ordering and wishes."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, forms, means, noun_a, noun_thing, phrases, show, verbs)
+from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, noun_a, noun_thing, phrases, show, verbs)
 
 noun_a("karta", "kartu", "karte", "karti")
 noun_thing("jutro", "jutra", "jutru")
@@ -15,7 +15,6 @@ karta: ticket
 hvala: thanks
 a: and, but
 ti: you (a friend)
-biti: to be (si: you are, ste: you are, politely)
 """)
 phrases("""
 dobro jutro: good morning
@@ -39,8 +38,11 @@ forms("""
 si ste: biti
 izvoli izvolite: izvoliti
 """)
+form_means("""
+si: you are (to a friend)
+ste: you are (polite)
+""")
 show("""
-biti: biti (sam, si, je)
 izvoliti: izvoli, izvolite
 """)
 decoys("""

@@ -135,7 +135,7 @@ public struct JourneyStop: Sendable, Equatable {
 }
 
 public enum Journey {
-    /// "Zagreb → Rijeka": the leg of the trip a unit covers.
+    /// "Zagreb → Rab": the leg of the trip a unit covers.
     public static func route(chapters numbers: [Int]) -> String {
         guard let first = numbers.min(), let last = numbers.max() else { return "" }
         if first == last { return stop(chapter: first).town }
@@ -147,41 +147,57 @@ public enum Journey {
         return JourneyStop(town: "Stop \(number)", icon: "mappin.circle.fill", fact: "A new stop on the map.")
     }
 
+    /// In chapter order. The trip starts in the east, so the best-known places are still ahead for anyone who joins at EC 10.
     static let stops: [JourneyStop] = [
-        JourneyStop(town: "Zagreb", icon: "tram.fill", fact: "Croatia's capital, known for its blue trams."),
-        JourneyStop(town: "Samobor", icon: "birthday.cake.fill", fact: "Famous for kremšnita, a vanilla cream cake."),
-        JourneyStop(town: "Varaždin", icon: "music.note", fact: "A baroque town that hosts the Špancirfest street festival."),
+        // EC 1–9: Slavonia and the north, on the way to the capital.
+        JourneyStop(town: "Ilok", icon: "wineglass.fill", fact: "Croatia's easternmost town, known for its wine."),
+        JourneyStop(town: "Vukovar", icon: "drop.fill", fact: "A town on the Danube with a famous water tower."),
+        JourneyStop(town: "Vinkovci", icon: "crown.fill", fact: "Two Roman emperors, Valentinian I and Valens, were born here."),
+        JourneyStop(town: "Đakovo", icon: "building.columns.fill", fact: "Known for its cathedral and Lipizzaner horses."),
+        JourneyStop(town: "Osijek", icon: "building.2.fill", fact: "Its Tvrđa is an 18th-century baroque fortress town."),
+        JourneyStop(town: "Požega", icon: "leaf.fill", fact: "The Romans called its valley Vallis Aurea, the Golden Valley."),
+        JourneyStop(town: "Koprivnica", icon: "fork.knife", fact: "Home of Podravka, the company behind Vegeta seasoning."),
         JourneyStop(town: "Čakovec", icon: "leaf.fill", fact: "The main town of Međimurje, between the Mura and Drava rivers."),
         JourneyStop(town: "Krapina", icon: "mountain.2.fill", fact: "Home to one of the richest Neanderthal sites in the world."),
-        JourneyStop(town: "Karlovac", icon: "drop.fill", fact: "The town of four rivers: Kupa, Korana, Mrežnica and Dobra."),
+        // EC 10–19: the capital, the lakes, Istria and the northern islands.
+        JourneyStop(town: "Zagreb", icon: "tram.fill", fact: "Croatia's capital, known for its blue trams."),
         JourneyStop(town: "Plitvice", icon: "water.waves", fact: "Sixteen lakes linked by waterfalls, a national park."),
-        JourneyStop(town: "Ogulin", icon: "book.closed.fill", fact: "The homeland of fairy tales, under Mount Klek."),
         JourneyStop(town: "Rijeka", icon: "ferry.fill", fact: "Croatia's biggest port, famous for its carnival."),
         JourneyStop(town: "Opatija", icon: "figure.walk", fact: "An old seaside resort with a 12 km promenade, the Lungomare."),
+        JourneyStop(town: "Motovun", icon: "film.fill", fact: "A hilltop town known for truffles and a film festival."),
         JourneyStop(town: "Rovinj", icon: "paintpalette.fill", fact: "Pastel houses around the hilltop church of St Euphemia."),
         JourneyStop(town: "Pula", icon: "building.columns.fill", fact: "Its Roman amphitheatre is one of the best preserved anywhere."),
-        JourneyStop(town: "Poreč", icon: "sparkles", fact: "The Euphrasian Basilica, with its golden mosaics, is a UNESCO site."),
-        JourneyStop(town: "Motovun", icon: "film.fill", fact: "A hilltop town known for truffles and a film festival."),
-        JourneyStop(town: "Krk", icon: "sailboat.fill", fact: "An island joined to the mainland by a bridge."),
         JourneyStop(town: "Cres", icon: "bird.fill", fact: "Home to rare griffon vultures."),
-        JourneyStop(town: "Lošinj", icon: "fish.fill", fact: "Bottlenose dolphins live in the sea around it."),
+        JourneyStop(town: "Krk", icon: "sailboat.fill", fact: "An island joined to the mainland by a bridge."),
         JourneyStop(town: "Rab", icon: "birthday.cake.fill", fact: "Known for rapska torta, an almond cake."),
-        JourneyStop(town: "Senj", icon: "shield.fill", fact: "Guarded by the Nehaj fortress."),
+        // EC 20–29: Dalmatia, from Zadar to the foot of Mount Biokovo.
         JourneyStop(town: "Zadar", icon: "music.note", fact: "Its Sea Organ plays music with the waves."),
-        JourneyStop(town: "Nin", icon: "crown.fill", fact: "One of Croatia's oldest royal towns."),
+        JourneyStop(town: "Kornati", icon: "circle.hexagongrid.fill", fact: "A maze of about 150 bare islands, islets and rocks."),
         JourneyStop(town: "Šibenik", icon: "building.columns.fill", fact: "St James's Cathedral, a UNESCO site, is built entirely of stone."),
+        JourneyStop(town: "Skradin", icon: "water.waves", fact: "The gateway to the waterfalls of the river Krka."),
         JourneyStop(town: "Trogir", icon: "building.2.fill", fact: "A UNESCO old town on a tiny island."),
         JourneyStop(town: "Split", icon: "building.columns.fill", fact: "People still live inside Diocletian's Palace."),
         JourneyStop(town: "Brač", icon: "sun.max.fill", fact: "Zlatni rat beach changes shape with the wind."),
         JourneyStop(town: "Hvar", icon: "leaf.fill", fact: "Lavender fields and some of Croatia's sunniest days."),
         JourneyStop(town: "Vis", icon: "binoculars.fill", fact: "A far-out island that was closed to visitors until 1989."),
+        JourneyStop(town: "Makarska", icon: "beach.umbrella.fill", fact: "A beach town at the foot of Mount Biokovo."),
+        // EC 30–39: the south, and back up the coast by ship.
         JourneyStop(town: "Korčula", icon: "globe.europe.africa.fill", fact: "Said to be the birthplace of Marco Polo."),
+        JourneyStop(town: "Lastovo", icon: "moon.stars.fill", fact: "A remote island with some of Europe's darkest skies."),
         JourneyStop(town: "Mljet", icon: "tree.fill", fact: "A green island with two saltwater lakes."),
+        JourneyStop(town: "Ston", icon: "cube.fill", fact: "Long stone walls guard its old salt pans."),
         JourneyStop(town: "Dubrovnik", icon: "shield.fill", fact: "You can walk all the way round the old town on its walls."),
-        JourneyStop(town: "Osijek", icon: "building.2.fill", fact: "Its Tvrđa is an 18th-century baroque fortress town."),
-        JourneyStop(town: "Vukovar", icon: "drop.fill", fact: "A town on the Danube with a famous water tower."),
-        JourneyStop(town: "Đakovo", icon: "building.columns.fill", fact: "Known for its cathedral and Lipizzaner horses."),
-        JourneyStop(town: "Ilok", icon: "wineglass.fill", fact: "Croatia's easternmost town, known for its wine."),
+        JourneyStop(town: "Cavtat", icon: "ferry.fill", fact: "A harbour town near Dubrovnik, where ancient Epidaurum stood."),
+        JourneyStop(town: "Pag", icon: "square.grid.3x3.fill", fact: "Known for its lace, its salt and its sheep's cheese."),
+        JourneyStop(town: "Nin", icon: "crown.fill", fact: "One of Croatia's oldest royal towns."),
+        JourneyStop(town: "Lošinj", icon: "fish.fill", fact: "Bottlenose dolphins live in the sea around it."),
+        JourneyStop(town: "Poreč", icon: "sparkles", fact: "The Euphrasian Basilica, with its golden mosaics, is a UNESCO site."),
+        // EC 40 on: inland again.
+        JourneyStop(town: "Senj", icon: "shield.fill", fact: "Guarded by the Nehaj fortress."),
+        JourneyStop(town: "Ogulin", icon: "book.closed.fill", fact: "The homeland of fairy tales, under Mount Klek."),
+        JourneyStop(town: "Karlovac", icon: "drop.fill", fact: "The town of four rivers: Kupa, Korana, Mrežnica and Dobra."),
+        JourneyStop(town: "Samobor", icon: "birthday.cake.fill", fact: "Famous for kremšnita, a vanilla cream cake."),
+        JourneyStop(town: "Varaždin", icon: "music.note", fact: "A baroque town that hosts the Špancirfest street festival."),
     ]
 }
 
@@ -281,13 +297,14 @@ extension CourseProgress {
     /// For learners who already know some chapters: marks every chapter before `number` as done,
     /// its grammar as taught and its words as met, and stamps its town.
     public mutating func markDone(before number: Int, in chapters: [Chapter], now: Date, calendar: Calendar = .current) {
-        let today = CourseProgress.day(now, calendar)
-        for chapter in chapters where chapter.number < number {
-            levels[chapter.id] = max(level(chapter.id), LessonPlanner.steps(for: chapter).count)
-            introducedPoints.formUnion(chapter.grammarPoints.map(\.id))
-            seenWords.formUnion((chapter.words ?? []).map(\.lemma))
-            if stamps[chapter.id] == nil { stamps[chapter.id] = today }
-        }
+        for chapter in chapters where chapter.number < number { markDone(chapter, now: now, calendar: calendar) }
+    }
+
+    mutating func markDone(_ chapter: Chapter, now: Date, calendar: Calendar = .current) {
+        levels[chapter.id] = max(level(chapter.id), LessonPlanner.steps(for: chapter).count)
+        introducedPoints.formUnion(chapter.grammarPoints.map(\.id))
+        seenWords.formUnion((chapter.words ?? []).map(\.lemma))
+        if stamps[chapter.id] == nil { stamps[chapter.id] = CourseProgress.day(now, calendar) }
     }
 
     /// How well you remember a grammar point right now (0 to 1), or nil if you haven't practised it.

@@ -180,6 +180,17 @@ def forms(table):
             FORM_LEMMA[form.lower()] = lemma.strip()
 
 
+# FORM_MEANING: forms of biti that are learned one by one, each with its own meaning: "si" is "you are".
+FORM_MEANING = {}
+
+
+def form_means(table):
+    """Meanings for single forms, from 'form: meaning' lines; the word card then shows the form itself."""
+    for line in table.strip().splitlines():
+        form, meaning = line.split(":", 1)
+        FORM_MEANING[form.strip()] = meaning.strip()
+
+
 def names(*items):
     for name in items:
         MEANING[name] = "a name"
@@ -338,7 +349,9 @@ def word_entry(toks, phrase):
     lemma = lemma_of(token)
     assert lemma in MEANING, f"no English meaning for '{token}'"
     entry = {"form": token.lower(), "lemma": lemma, "en": MEANING[lemma]}
-    if shown(lemma):
+    if token.lower() in FORM_MEANING:
+        entry.update(en=FORM_MEANING[token.lower()], show=token.lower())
+    elif shown(lemma):
         entry["show"] = shown(lemma)
     # Only common nouns get a gender: names and places stay out of the gender game.
     if lemma in GENDER and lemma[0].islower() and MEANING[lemma] != "a name":

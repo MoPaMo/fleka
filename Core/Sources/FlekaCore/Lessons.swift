@@ -102,15 +102,18 @@ public struct SeededGenerator: RandomNumberGenerator {
     }
 }
 
-/// One node of a chapter's path: learn one grammar point, practise the whole chapter, or read its story.
+/// One node of a chapter's path: learn one grammar point, repeat earlier chapters, practise this one, or read its story.
 public enum Step: Equatable, Sendable {
     case learn(GrammarPoint)
+    /// Repeats the rules of these chapters, such as EC 7 to 10 in EC 11.
+    case review(ClosedRange<Int>)
     case practice(Int)
     case story(Story)
 
     public var title: String {
         switch self {
         case let .learn(point): return point.title
+        case let .review(range): return "Review: EC \(range.lowerBound)–\(range.upperBound)"
         case let .practice(round): return round == 1 ? "Practice: mix it up" : "Practice: write and speak"
         case let .story(story): return "Story: \(story.title)"
         }
@@ -125,15 +128,20 @@ public struct Learner: Sendable, Equatable {
     public var points: Set<String>
     /// Sentences you have already practised.
     public var sentences: Set<String>
+    /// How well each grammar point you've practised still sits, from 0 to 1.
+    public var strength: [String: Double]
 
-    public init(words: Set<String> = [], points: Set<String> = [], sentences: Set<String> = []) {
+    public init(words: Set<String> = [], points: Set<String> = [], sentences: Set<String> = [], strength: [String: Double] = [:]) {
         self.words = words
         self.points = points
         self.sentences = sentences
+        self.strength = strength
     }
 
-    public init(_ progress: CourseProgress) {
-        self.init(words: progress.seenWords, points: progress.introducedPoints, sentences: progress.seenSentences)
+    public init(_ progress: CourseProgress, now: Date = Date()) {
+        var strength: [String: Double] = [:]
+        for id in progress.memory.keys { strength[id] = progress.strength(of: id, now: now) }
+        self.init(words: progress.seenWords, points: progress.introducedPoints, sentences: progress.seenSentences, strength: strength)
     }
 }
 
@@ -144,16 +152,31 @@ public enum LessonPlanner {
     public static let maxNewWords = 6
     public static let practiceLength = 12
     public static let reviewLength = 12
+    public static let lookBackLength = 14
     public static let practiceRounds = 2
 
     static let reviewMix = [0.1, 0.2, 0.3, 0.35, 0.05]
     /// Items that make you recall, for warming up and for mixing in older rules.
     static let recall: Set<ExerciseKind> = [.pickForm, .chips, .build, .hear, .translate]
 
-    /// One learn step per grammar point, two practice rounds, and the story.
+    /// One learn step per grammar point, with a review of earlier chapters among them in every other chapter, then two
+    /// practice rounds and the story.
     public static func steps(for chapter: Chapter) -> [Step] {
-        chapter.grammarPoints.map(Step.learn) + (1...practiceRounds).map(Step.practice) + (chapter.story.map { [Step.story($0)] } ?? [])
+        var steps = chapter.grammarPoints.map(Step.learn)
+        if let range = reviewRange(in: chapter) { steps.insert(.review(range), at: reviewPosition(in: chapter)) }
+        steps += (1...practiceRounds).map(Step.practice)
+        if let story = chapter.story { steps.append(.story(story)) }
+        return steps
     }
+
+    /// The four chapters before this one, from EC 5 on in every other chapter: each chapter is repeated twice,
+    /// once soon after it and once a while later.
+    public static func reviewRange(in chapter: Chapter) -> ClosedRange<Int>? {
+        chapter.number >= 5 && chapter.number % 2 == 1 ? (chapter.number - 4)...(chapter.number - 1) : nil
+    }
+
+    /// Halfway through the new grammar: a few lessons after the last chapter, and a break from new things.
+    static func reviewPosition(in chapter: Chapter) -> Int { (chapter.grammarPoints.count + 1) / 2 }
 
     /// A lesson for one step of a chapter. `earlier` are the chapters before it, for older rules to mix in.
     /// A story step has no exercises.
@@ -169,8 +192,11 @@ public enum LessonPlanner {
         var picker = Picker(learner: learner, vocabulary: vocabulary)
         var lesson: [Exercise]
         switch all[index] {
+        case let .review(range):
+            return lookBack(at: earlier.filter { range.contains($0.number) }, seed: seed, learner: learner,
+                            vocabulary: vocabulary, speaking: speaking)
         case let .learn(point):
-            let before = Set(chapter.grammarPoints.prefix(index).map(\.id))
+            let before = Set(chapter.grammarPoints.prefix { $0.id != point.id }.map(\.id))
             // No speaking while a point is new: it comes in the practice rounds.
             let quiet = playable.filter { $0.stage < 3 }
             let own = quiet.filter { !($0.points ?? []).isEmpty && before.isSuperset(of: $0.points ?? []) }
@@ -238,6 +264,84 @@ public enum LessonPlanner {
         }
     }
 
+    // MARK: - Tests
+
+    /// How many questions a test on this many grammar points has, and how many hearts: every mistake costs one,
+    /// and without hearts it's over.
+    public static func testSize(points: Int) -> (questions: Int, hearts: Int) {
+        let questions = min(20, max(8, 2 * points))
+        return (questions, questions <= 10 ? 2 : questions <= 15 ? 3 : 4)
+    }
+
+    /// A test on the grammar you'd skip by jumping ahead: every point gets a form to pick or a mistake to find, and a
+    /// sentence to build or write. With more than twenty points, it samples them evenly.
+    public static func test(points: [GrammarPoint], chapters: [Chapter], seed: UInt64, learner: Learner, vocabulary: Vocabulary) -> [Exercise] {
+        guard !points.isEmpty else { return [] }
+        let questions = testSize(points: points.count).questions
+        var generator = SeededGenerator(seed: seed)
+        let ids = points.map(\.id)
+        let count = min(ids.count, questions)
+        let start = Int.random(in: 0..<ids.count, using: &generator)
+        let sample = (0..<count).map { ids[(start + $0 * ids.count / count) % ids.count] }.shuffled(using: &generator)
+
+        let last = chapters.lastIndex { chapter in chapter.grammarPoints.contains { ids.contains($0.id) } } ?? 0
+        let reached = chapters.prefix(last + 1)
+        let known = Set(reached.dropLast().flatMap { $0.grammarPoints.map(\.id) }).union(ids).union(learner.points)
+        let recognise: Set<ExerciseKind> = [.pickForm, .chips, .spot], produce: Set<ExerciseKind> = [.build, .translate]
+        let pool = reached.flatMap(\.exercises).filter {
+            ($0.type.map(recognise.union(produce).contains) ?? false) && !($0.points ?? []).isEmpty && known.isSuperset(of: $0.points ?? [])
+        }.shuffled(using: &generator)
+        var picker = Picker(learner: learner, vocabulary: vocabulary)
+        var picked: [Exercise] = []
+        for round in 0..<8 {
+            for (index, id) in sample.enumerated() where picked.count < questions {
+                let own = pool.filter { $0.points?.first == id }
+                let kinds = (index + round) % 2 == 0 ? recognise : produce
+                let recent = picked.suffix(2).map(\.kind)
+                let next = picker.best(own, budget: .max, perItem: .max, kinds: kinds, avoiding: recent)
+                    ?? picker.best(own, budget: .max, perItem: .max, avoiding: recent)
+                if let next { picker.take(next, into: &picked) }
+            }
+        }
+        return familiar(picked, known: learner.words, vocabulary: vocabulary)
+    }
+
+    /// The review step of a chapter: one item each on as many rules of the chapters before as fit, the shakiest first,
+    /// from picking a form to writing and speaking. Nothing here is just "what does it mean".
+    static func lookBack(at chapters: [Chapter], seed: UInt64, learner: Learner, vocabulary: Vocabulary, speaking: Bool) -> [Exercise] {
+        guard !chapters.isEmpty else { return [] }
+        var generator = SeededGenerator(seed: seed)
+        // Rules you never practised in the app sit in the middle; a little luck makes a second go differ from the first.
+        var strength: [String: Double] = [:]
+        for point in chapters.flatMap(\.grammarPoints) {
+            strength[point.id] = (learner.strength[point.id] ?? 0.6) + Double.random(in: 0..<0.2, using: &generator)
+        }
+        func shakiest(_ points: [String]) -> [String] { points.sorted { (strength[$0] ?? 1, $0) < (strength[$1] ?? 1, $1) } }
+        // Two from every chapter, then the shakiest of all the others.
+        var points = chapters.flatMap { shakiest($0.grammarPoints.map(\.id)).prefix(2) }
+        let firsts = Set(points)
+        points += shakiest(chapters.flatMap { $0.grammarPoints.map(\.id) }.filter { !firsts.contains($0) })
+        points = points.prefix(lookBackLength).shuffled(using: &generator)
+
+        let taught = learner.points.union(chapters.flatMap { $0.grammarPoints.map(\.id) })
+        let pool = chapters.flatMap(\.exercises).filter {
+            $0.type != nil && $0.bucket > 0 && (speaking || $0.stage < 3) && !($0.points ?? []).isEmpty && taught.isSuperset(of: $0.points ?? [])
+        }.shuffled(using: &generator)
+        let buckets = [1, 1, 2, 3, 1, 2, 3, 2, 3, 1, 3, 2, 3, speaking ? 4 : 3]
+        var picker = Picker(learner: learner, vocabulary: vocabulary)
+        var picked: [Exercise] = []
+        for index in 0..<lookBackLength where !points.isEmpty {
+            let own = pool.filter { $0.points?.first == points[index % points.count] }
+            let recent = picked.suffix(2).map(\.kind)
+            let left = maxNewWords - picker.new.count
+            let next = picker.best(own, budget: left, avoiding: recent, bucket: buckets[index]) ?? picker.best(own, budget: left, avoiding: recent)
+                ?? picker.best(pool, budget: left, avoiding: recent, bucket: buckets[index]) ?? picker.best(pool, budget: .max, perItem: .max)
+            if let next { picker.take(next, into: &picked) }
+        }
+        let lesson = picked.enumerated().sorted { ($0.element.bucket, $0.offset) < ($1.element.bucket, $1.offset) }.map(\.element)
+        return familiar(lesson, known: learner.words, vocabulary: vocabulary)
+    }
+
     /// The kinds of item after each bite's cards: understand, recognise, assemble, write.
     static func slots(bites: Int) -> [Int] {
         switch bites {
@@ -270,17 +374,20 @@ public enum LessonPlanner {
         }
     }
 
+    /// Little words with too many meanings to pair up with one: they are learned in sentences.
+    static let unpaired: Set<String> = ["biti", "se", "u", "na", "za", "i", "a", "ne", "nije", "nisam", "me", "te", "ga", "ju", "nas", "vas"]
+
     /// "Match the pairs": up to five words from these exercises with their meanings, this lesson's new words first.
     static func matchRound(for exercises: [Exercise], first: Set<String> = [], vocabulary: Vocabulary, seed: UInt64, id: String) -> Exercise? {
         var words: [Word] = []
         var lemmas: Set<String> = []
         var meanings: Set<String> = []
         for exercise in exercises {
-            for word in vocabulary.words(of: exercise) where !word.isName {
-                if lemmas.contains(word.lemma) || meanings.contains(word.en) { continue }
-                if Normalizer.folded(word.lemma) == Normalizer.folded(word.en) { continue }
+            for word in vocabulary.words(of: exercise) where !word.isName && !unpaired.contains(word.lemma) {
+                if lemmas.contains(word.lemma) || meanings.contains(word.brief) { continue }
+                if Normalizer.folded(word.lemma) == Normalizer.folded(word.brief) { continue }
                 lemmas.insert(word.lemma)
-                meanings.insert(word.en)
+                meanings.insert(word.brief)
                 words.append(word)
             }
         }
@@ -288,7 +395,7 @@ public enum LessonPlanner {
         var generator = SeededGenerator(seed: seed &+ 17)
         let shuffled = words.shuffled(using: &generator)
         let chosen = (shuffled.filter { first.contains($0.lemma) } + shuffled.filter { !first.contains($0.lemma) }).prefix(5)
-        return Exercise(id: id, kind: ExerciseKind.match.rawValue, pairs: chosen.map { [$0.lemma, $0.en] })
+        return Exercise(id: id, kind: ExerciseKind.match.rawValue, pairs: chosen.map { [$0.lemma, $0.brief] })
     }
 
     /// Grammar points whose review is due, most overdue first.

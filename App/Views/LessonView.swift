@@ -41,11 +41,11 @@ struct LessonView: View {
                 TeachView(point: point, sentence: { model.sentence(id: $0) }, isReview: true) { showTip = false }
             }
         }
-        .confirmationDialog("End this lesson?", isPresented: $confirmQuit, titleVisibility: .visible) {
-            Button("End lesson", role: .destructive) { dismiss() }
-            Button("Keep learning", role: .cancel) {}
+        .confirmationDialog(model.isTest ? "End this test?" : "End this lesson?", isPresented: $confirmQuit, titleVisibility: .visible) {
+            Button(model.isTest ? "End test" : "End lesson", role: .destructive) { dismiss() }
+            Button("Keep going", role: .cancel) {}
         } message: {
-            Text("You'll lose the progress you've made in it.")
+            Text(model.isTest ? "You can take it again whenever you like." : "You'll lose the progress you've made in it.")
         }
     }
 
@@ -91,7 +91,15 @@ struct LessonView: View {
             }
             .accessibilityLabel("Close lesson")
             LessonProgressBar(value: model.progress)
-            if model.combo >= 3 {
+            if let hearts = model.hearts {
+                HStack(spacing: 4) {
+                    Image(systemName: "heart.fill")
+                    Text("\(hearts)").contentTransition(.numericText())
+                }
+                .font(Theme.font(18, .heavy, relativeTo: .headline))
+                .foregroundStyle(Theme.redText)
+                .accessibilityLabel(hearts == 1 ? "1 heart left" : "\(hearts) hearts left")
+            } else if model.combo >= 3 {
                 HStack(spacing: 3) {
                     Image(systemName: "flame.fill")
                     Text("\(model.combo)")
@@ -101,7 +109,7 @@ struct LessonView: View {
                 .transition(.scale.combined(with: .opacity))
                 .accessibilityLabel("\(model.combo) in a row")
             }
-            if model.currentPoint?.teach != nil && model.pendingTeach == nil {
+            if model.currentPoint?.teach != nil && model.pendingTeach == nil && !model.isTest {
                 Button { showTip = true } label: {
                     Image(systemName: "lightbulb.fill").font(.system(size: 22, weight: .bold)).foregroundStyle(Theme.gold)
                 }
@@ -300,7 +308,7 @@ struct FinishView: View {
             }
             .id(index)
             .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
-            if page == .lesson { ConfettiView() }
+            if page == .lesson && !(model.isTest && !model.testPassed) { ConfettiView() }
         }
         .animation(.easeInOut(duration: 0.3), value: index)
         .background(Theme.bg.ignoresSafeArea())
@@ -332,14 +340,19 @@ struct FinishView: View {
                 index = found
             }
         }
+        if model.isTest && !model.testPassed {
+            Haptics.tap()
+            AccessibilityNotification.Announcement("Test not passed yet.").post()
+            return
+        }
         SoundFX.shared.play(.finish)
         Haptics.celebrate()
-        AccessibilityNotification.Announcement("Lesson complete. \(model.xp + model.perfectBonus) XP").post()
+        AccessibilityNotification.Announcement("\(model.isTest ? "Test passed" : "Lesson complete"). \(model.xp + model.perfectBonus) XP").post()
     }
 
     @ViewBuilder private var pageContent: some View {
         switch page {
-        case .lesson: lessonPage
+        case .lesson: if model.isTest { testPage } else { lessonPage }
         case .spots:
             SpotsPage(fixed: outcome?.fixedSpots ?? [], found: outcome?.foundSpots ?? [], practised: practisedSpot,
                       chapters: content.chapters)
@@ -382,6 +395,28 @@ struct FinishView: View {
                         text: Theme.blueText)
             }
             if let point = model.plan.learnedPoint { RecapCard(point: point, words: model.learnedWords) }
+            if model.plan.reviewed != nil { RulesCard(results: model.ruleResults) }
+            Spacer(minLength: 10)
+        }
+    }
+
+    private var testPage: some View {
+        let passed = model.testPassed
+        return VStack(spacing: 22) {
+            Spacer(minLength: 10)
+            Mascot(mood: passed ? .cheer : .oops).frame(height: 190)
+            VStack(spacing: 10) {
+                Text(passed ? "Položeno!" : "Još ne!")
+                    .font(Theme.heading(32, relativeTo: .largeTitle))
+                    .foregroundStyle(passed ? Theme.goldText : Theme.ink)
+                Text(passed ? "Test passed. Your journey goes on in \(model.plan.target.map { Journey.stop(chapter: $0.number).town } ?? "the next town")."
+                     : "Not yet: that was your last heart. The steps in between teach what's missing, or try again with other questions.")
+                    .font(Theme.font(19, .medium, relativeTo: .title3))
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            RulesCard(results: model.ruleResults)
             Spacer(minLength: 10)
         }
     }
@@ -389,6 +424,7 @@ struct FinishView: View {
     private var subtitle: String {
         if let story = model.plan.story { return "You've read “\(story.title)”." }
         if model.plan.learnedPoint?.goal != nil { return "One more thing you can say." }
+        if let range = model.plan.reviewed { return "EC \(range.lowerBound) to \(range.upperBound), repeated." }
         if model.plan.kind == .lesson { return "You finished \(model.plan.title)." }
         return model.plan.title
     }
@@ -413,6 +449,41 @@ struct FinishView: View {
         }
         .padding(20)
         .background(Theme.bg)
+    }
+}
+
+/// After a review or a test: which rules sit, and which need another look.
+struct RulesCard: View {
+    let results: (solid: [GrammarPoint], shaky: [GrammarPoint])
+
+    var body: some View {
+        let solid = results.solid.count, shaky = results.shaky
+        VStack(alignment: .leading, spacing: 12) {
+            if solid > 0 {
+                row("checkmark.circle.fill", Theme.greenText, solid == 1 ? "1 rule sits" : "\(solid) rules sit", weight: .bold)
+            }
+            if !shaky.isEmpty {
+                Text("Another look").capsLabel(Theme.orangeText, size: 13)
+                ForEach(shaky.prefix(5)) { point in
+                    row("arrow.triangle.2.circlepath", Theme.orangeText, point.title, weight: .semibold)
+                }
+                if shaky.count > 5 {
+                    Text("and \(shaky.count - 5) more").font(Theme.font(15, .medium, relativeTo: .footnote)).foregroundStyle(Theme.inkSoft)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
+        .opacity(solid + shaky.count == 0 ? 0 : 1)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func row(_ icon: String, _ color: Color, _ text: String, weight: Font.Weight) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Image(systemName: icon).font(.system(size: 16, weight: .bold)).foregroundStyle(color)
+            Text(text).font(Theme.font(17, weight, relativeTo: .body)).foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 
