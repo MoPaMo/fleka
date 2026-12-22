@@ -25,6 +25,7 @@ struct QuestsView: View {
             }
             .padding(20)
         }
+        .sandStatusBar()
         .sandBackground()
         .toolbarBackground(Theme.paper, for: .tabBar)
         .toolbarBackground(.visible, for: .tabBar)

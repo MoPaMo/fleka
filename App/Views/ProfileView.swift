@@ -41,6 +41,7 @@ struct ProfileView: View {
             }
         }
         }
+        .sandStatusBar()
         .sandBackground()
         .toolbarBackground(Theme.paper, for: .tabBar)
         .toolbarBackground(.visible, for: .tabBar)
