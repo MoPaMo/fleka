@@ -65,8 +65,7 @@ struct RootView: View {
     /// The town you're heading for, for the reminder text.
     private var nextTown: String? {
         let chapters = content.chapters
-        let next = chapters.first { progress.isUnlocked($0, in: chapters) && !progress.isDone($0) }
-        return next.map { Journey.stop(chapter: $0.number).town }
+        return progress.next(in: chapters).map { Journey.stop(chapter: $0.chapter.number).town }
     }
 
     private func refreshReminders() {
@@ -77,6 +76,7 @@ struct RootView: View {
         guard !didLaunchHooks else { return }
         didLaunchHooks = true
         Haptics.prepare()
+        store.upgrade(for: content.allChapters)
         content.hide(store.progress.flags)
         store.backfillStamps(chapters: content.chapters)
         let arguments = ProcessInfo.processInfo.arguments
@@ -109,8 +109,11 @@ struct RootView: View {
         if arguments.contains("-screenshotLesson") {
             let wanted = value(after: "-screenshotChapter").flatMap(Int.init) ?? 3
             if let chapter = content.chapters.first(where: { $0.number == wanted }) {
-                router.lesson = .lesson(chapter, step: value(after: "-screenshotStep").flatMap(Int.init) ?? 0,
-                                        progress: progress, vocabulary: content.vocabulary, seed: 1)
+                // -screenshotStep takes a number, or "story" for the last step.
+                let last = LessonPlanner.steps(for: chapter).count - 1
+                let step = value(after: "-screenshotStep").map { $0 == "story" ? last : Int($0) ?? 0 } ?? 0
+                router.lesson = .lesson(chapter, step: step, in: content.chapters, progress: store.progress,
+                                        vocabulary: content.vocabulary, seed: 1)
             }
         }
         if arguments.contains("-screenshotSpot"), let spot = progress.weakSpots().first {

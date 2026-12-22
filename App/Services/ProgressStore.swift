@@ -17,6 +17,24 @@ struct LessonPlan: Identifiable {
     /// The weak spot this session practises.
     var spotKey: String? = nil
 
+    /// The chapter this step belongs to, and the step itself.
+    var chapter: Chapter? { chapterID.flatMap { id in chapters.first { $0.id == id } } }
+    private var pathStep: Step? {
+        guard let step, let chapter else { return nil }
+        let steps = LessonPlanner.steps(for: chapter)
+        return steps.indices.contains(step) ? steps[step] : nil
+    }
+    /// The story this step tells, if it is one.
+    var story: Story? {
+        if case let .story(story)? = pathStep { return story }
+        return nil
+    }
+    /// The grammar point this step teaches, if it is a learn step.
+    var learnedPoint: GrammarPoint? {
+        if case let .learn(point)? = pathStep { return point }
+        return nil
+    }
+
     static var speaking: Bool { Settings.speakingAllowed }
 
     /// Drops listening items while "Can't listen now" is on.
@@ -25,19 +43,21 @@ struct LessonPlan: Identifiable {
         return exercises.filter { $0.type != .hear && $0.type != .listen }
     }
 
-    static func lesson(_ chapter: Chapter, step: Int, progress: CourseProgress, vocabulary: Vocabulary,
+    /// One step of a chapter; `chapters` is the whole course, so older rules can come back in it.
+    static func lesson(_ chapter: Chapter, step: Int, in chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary,
                        seed: UInt64 = .random(in: 0...UInt64.max)) -> LessonPlan {
         let steps = LessonPlanner.steps(for: chapter)
         let index = min(max(step, 0), steps.count - 1)
-        let exercises = LessonPlanner.lesson(chapter: chapter, step: index, seed: seed, known: progress.seenWords,
+        let earlier = chapters.filter { $0.number < chapter.number }
+        let exercises = LessonPlanner.lesson(chapter: chapter, step: index, seed: seed, learner: Learner(progress), earlier: earlier,
                                              vocabulary: vocabulary, speaking: speaking)
         return LessonPlan(kind: .lesson, title: steps[index].title, exercises: playable(exercises),
-                          chapters: [chapter], chapterID: chapter.id, step: index, chapterSteps: steps.count)
+                          chapters: earlier + [chapter], chapterID: chapter.id, step: index, chapterSteps: steps.count)
     }
 
     static func review(_ chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary) -> LessonPlan? {
         let exercises = LessonPlanner.review(chapters: chapters, memory: progress.memory, now: .now,
-                                             seed: .random(in: 0...UInt64.max), known: progress.seenWords,
+                                             seed: .random(in: 0...UInt64.max), learner: Learner(progress),
                                              vocabulary: vocabulary, speaking: speaking)
         guard !playable(exercises).isEmpty else { return nil }
         return LessonPlan(kind: .review, title: "Review", exercises: playable(exercises), chapters: chapters,
@@ -52,8 +72,9 @@ struct LessonPlan: Identifiable {
                           chapterID: nil, step: nil)
     }
 
-    static func practice(_ kind: PracticeKind, chapters: [Chapter], progress: CourseProgress) -> LessonPlan? {
-        let exercises = LessonPlanner.practice(kind, chapters: chapters, progress: progress, seed: .random(in: 0...UInt64.max))
+    static func practice(_ kind: PracticeKind, chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary) -> LessonPlan? {
+        let exercises = LessonPlanner.practice(kind, chapters: chapters, progress: progress, vocabulary: vocabulary,
+                                               seed: .random(in: 0...UInt64.max))
         guard !exercises.isEmpty else { return nil }
         return LessonPlan(kind: .practice, title: kind == .listening ? "Listening workout" : "Speaking workout",
                           exercises: exercises, chapters: chapters, chapterID: nil, step: nil)
@@ -73,7 +94,7 @@ struct LessonPlan: Identifiable {
             }
             guard let id else { return nil }
             exercises = playable(LessonPlanner.point(id, chapters: chapters, seed: .random(in: 0...UInt64.max),
-                                                     known: progress.seenWords, vocabulary: vocabulary, speaking: speaking))
+                                                     learner: Learner(progress), vocabulary: vocabulary, speaking: speaking))
         }
         guard !exercises.isEmpty else { return nil }
         return LessonPlan(kind: .practice, title: SpotInfo(key: spot.key, chapters: chapters)?.title ?? "Weak spot",
@@ -82,7 +103,7 @@ struct LessonPlan: Identifiable {
 
     static func point(_ point: GrammarPoint, chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary) -> LessonPlan? {
         let exercises = LessonPlanner.point(point.id, chapters: chapters, seed: .random(in: 0...UInt64.max),
-                                            known: progress.seenWords, vocabulary: vocabulary, speaking: speaking)
+                                            learner: Learner(progress), vocabulary: vocabulary, speaking: speaking)
         guard !playable(exercises).isEmpty else { return nil }
         return LessonPlan(kind: .practice, title: point.title, exercises: playable(exercises), chapters: chapters,
                           chapterID: nil, step: nil)
@@ -190,7 +211,7 @@ final class ProgressStore: ObservableObject {
                            },
                            chestReady: true,
                            levelBefore: PlayerLevel.of(xp: 1100), levelAfter: PlayerLevel.of(xp: 1130),
-                           stampChapter: model.plan.chapters.first?.number ?? 3,
+                           stampChapter: model.plan.chapter?.number ?? 3,
                            unlocks: [AchievementUnlock(achievementID: "perfect", title: "Flawless", icon: "sparkles", tier: 2,
                                                        detail: "Finish 10 lessons without a mistake")],
                            monthly: nil)
@@ -258,6 +279,13 @@ final class ProgressStore: ObservableObject {
         save()
     }
 
+    /// Fits progress from an earlier build to the course as it is now.
+    func upgrade(for chapters: [Chapter]) {
+        guard progress.version < CourseProgress.currentVersion else { return }
+        progress.upgrade(for: chapters)
+        save()
+    }
+
     /// Stamps for towns finished in builds that had no stamps yet, recorded quietly.
     func backfillStamps(chapters: [Chapter]) {
         let day = progress.lastPracticeDay ?? CourseProgress.day(.now, .current)
@@ -302,8 +330,9 @@ final class ProgressStore: ObservableObject {
         return try JSONDecoder().decode(CourseProgress.self, from: Data(contentsOf: file))
     }
 
-    func replace(with backup: CourseProgress) {
+    func replace(with backup: CourseProgress, chapters: [Chapter]) {
         progress = backup
+        progress.upgrade(for: chapters)
         save()
     }
 

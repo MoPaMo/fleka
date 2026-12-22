@@ -53,6 +53,7 @@ enum Theme {
 
     static let teal = adaptive(light: 0x1CC6A4, dark: 0x2CD3B1)
     static let tealEdge = adaptive(light: 0x14A386, dark: 0x1BA88C)
+    static let tealText = adaptive(light: 0x0A8570, dark: 0x2CD3B1)
     static let ice = adaptive(light: 0x5ACBFF, dark: 0x84D8FF)
 
     /// Dark text for gold and other light fills, in both modes.

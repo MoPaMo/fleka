@@ -35,7 +35,7 @@ struct SentenceBubble: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .top, spacing: 6) {
                     SpeakerGlyph(action: play)
-                    HintText(text: text, lookup: { model.vocabulary.entry($0) }, newWords: model.newWords,
+                    HintText(text: text, vocabulary: model.vocabulary, newWords: model.newWords,
                              hidden: hidden, gap: gap, speak: { word in
                                  model.countHint()
                                  speaker.say(word)
@@ -107,13 +107,22 @@ struct ChoiceExercise: View {
     @State var selected: String?
 
     private var isEnding: Bool { exercise.type == .chips }
+    /// EC 1: the whole word is missing, and what counts is hearing it and picking the letters.
+    private var isSpelling: Bool {
+        exercise.points?.first?.hasPrefix("ec01.") == true && exercise.prompt == Blank.marker
+    }
     private var sentence: Sentence? { model.sentence(for: exercise) }
+
+    private var title: String {
+        if isSpelling { return Settings.listeningAllowed ? "Listen. How is it spelled?" : "How is it spelled?" }
+        return isEnding ? "Complete the word" : "Fill in the gap"
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    ExerciseTitle(title: isEnding ? "Complete the word" : "Fill in the gap", isNew: hasNewWord)
+                    ExerciseTitle(title: title, isNew: hasNewWord)
                     SentenceBubble(exercise: exercise, text: exercise.prompt ?? "", model: model, hidden: gapWord,
                                    gap: selected, english: exercise.en) { play() }
                     FlowLayout(spacing: 12, lineSpacing: 12, centered: true) {
@@ -137,6 +146,9 @@ struct ChoiceExercise: View {
             CheckBar(model: model, canCheck: selected != nil, autoCheck: true, giveUp: {
                 model.giveUp(solution: exercise.answer.map { Blank.fill(exercise.prompt ?? "", with: $0).sentence })
             }, check: check)
+        }
+        .onAppear {
+            if isSpelling && Settings.listeningAllowed { play() }
         }
     }
 
@@ -163,7 +175,7 @@ struct ChoiceExercise: View {
 
     private func play() {
         let text = exercise.answer.map { Blank.fill(exercise.prompt ?? "", with: $0).sentence } ?? sentence?.hr ?? ""
-        if model.isShowingFeedback {
+        if model.isShowingFeedback || isSpelling {
             speaker.say(text, recording: content.audioURL(for: exercise.sentence))
         } else {
             // Before answering, read the sentence with a pause where the gap is.
@@ -190,6 +202,7 @@ struct ChoiceExercise: View {
 
 // MARK: - What does it mean?
 
+/// "What does this mean?", or a question about the sentence ("Who is Ana waiting for?").
 struct MeaningExercise: View {
     let exercise: Exercise
     @ObservedObject var model: LessonModel
@@ -203,7 +216,7 @@ struct MeaningExercise: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    ExerciseTitle(title: "What does this mean?", isNew: hasNewWord)
+                    ExerciseTitle(title: exercise.type == .ask ? exercise.en ?? "" : "What does this mean?", isNew: hasNewWord)
                     SentenceBubble(exercise: exercise, text: exercise.prompt ?? sentence?.hr ?? "", model: model, play: play)
                     VStack(spacing: 12) {
                         ForEach(exercise.options ?? [], id: \.self) { option in
@@ -250,10 +263,12 @@ struct MeaningExercise: View {
 
     private func check() {
         guard let selected else { return }
+        let why = exercise.explain.map { [$0] } ?? []
         if selected == exercise.answer {
-            model.submit(correct: true)
+            // After a question, the reason is worth reading either way.
+            model.submit(correct: true, lines: exercise.type == .ask ? why : [])
         } else {
-            model.submit(correct: false, solution: exercise.answer, lines: exercise.explain.map { [$0] } ?? [], picked: selected)
+            model.submit(correct: false, solution: exercise.answer, lines: why, picked: selected)
         }
     }
 }

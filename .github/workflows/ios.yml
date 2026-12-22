@@ -108,6 +108,15 @@ jobs:
           shot 47-flagged -screenshotLesson -noTip -jumpTo translate -showFeedback -sendFlag
           shot 48-flag-list -demoProgress -demoFlags -tab me -showSettings -showFlags
           shot 38-meaning -screenshotLesson -noTip -jumpTo meaning
+          shot 50-teach-bite -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -secondBite -knowEarlier
+          shot 51-ask -screenshotLesson -demoProgress -screenshotChapter 5 -screenshotStep 3 -noTip -jumpTo ask
+          shot 52-spelling -screenshotLesson -screenshotChapter 1 -noTip -jumpTo pickForm
+          shot 53-story -screenshotLesson -demoProgress -screenshotChapter 3 -screenshotStep story
+          shot 54-story-question -screenshotLesson -demoProgress -screenshotChapter 3 -screenshotStep story -storyLine 2
+          shot 55-story-end -screenshotLesson -demoProgress -screenshotChapter 3 -screenshotStep story -storyLine 6
+          shot 56-words -screenshotLesson -noGrammar
+          shot 57-phrase -screenshotLesson -demoProgress -screenshotChapter 12 -screenshotStep 0
+          shot 58-diagnosis -screenshotLesson -noTip -jumpTo translate -wrongForm
           shot 39-spot-wrong -screenshotLesson -screenshotChapter 10 -screenshotStep 6 -noTip -jumpTo spot -showFeedback
           xcrun simctl ui "$UDID" appearance dark
           shot 18-journey-dark -demoProgress
@@ -116,6 +125,8 @@ jobs:
           shot 21-quests-dark -demoProgress -tab quests
           shot 22-teach-dark -screenshotLesson -teachPage 1
           shot 23-finish-dark -screenshotLesson -demoProgress -finishNow -celebrate
+          shot 59-story-dark -screenshotLesson -demoProgress -screenshotChapter 3 -screenshotStep story -storyLine 4
+          shot 60-teach-bite-dark -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -secondBite -knowEarlier
           shot 24-sort-dark -demoProgress -screenshotGame sort
           shot 25-onboarding-dark -freshStart -onboarding
           shot 34-feedback-dark -screenshotLesson -noTip -jumpTo pickForm -showFeedback

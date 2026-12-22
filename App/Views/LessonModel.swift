@@ -45,7 +45,10 @@ final class LessonModel: ObservableObject {
     /// Set for a moment when the combo reaches 3, 5, 10, ... so the view can celebrate.
     @Published var comboBanner: Int?
     @Published private(set) var seenNow: Set<String> = []
-    @Published private(set) var introducedNow: Set<String> = []
+    /// Grammar point -> how many of its bites you've been shown in this lesson.
+    @Published private(set) var shownBites: [String: Int] = [:]
+    /// Lines of the story on screen, for a story step.
+    @Published private(set) var storyLine = 0
     private(set) var spoken = 0
     @Published private(set) var missedItems: [MissedItem] = []
     private var missed: Set<String> = []
@@ -54,6 +57,9 @@ final class LessonModel: ObservableObject {
     private let analyzer: ErrorAnalyzer
     private var shownAt = Date()
     private var usedHint = false
+    /// Sentences practised here, and those whose note you've read.
+    private var practised: Set<String> = []
+    private var noted: Set<String> = []
     /// The rule and your last errors, shown before weak-spot practice.
     @Published private(set) var showsReminder = false
     let total: Int
@@ -74,10 +80,10 @@ final class LessonModel: ObservableObject {
         let allPoints = plan.chapters.flatMap(\.grammarPoints)
         var known = skipTeaching ? Set(allPoints.map(\.id)) : progress.introducedPoints
         // CI screenshots: -knowEarlier treats the chapter's earlier points as taught, so the step's own cards show.
-        if arguments.contains("-knowEarlier"), let step = plan.step, let chapter = plan.chapters.first {
+        if arguments.contains("-knowEarlier"), let step = plan.step, let chapter = plan.chapter {
             let steps = LessonPlanner.steps(for: chapter)
             if step < steps.count, case let .learn(point) = steps[step] {
-                known.formUnion(chapter.grammarPoints.map(\.id).filter { $0 != point.id })
+                known.formUnion(allPoints.map(\.id).filter { $0 != point.id })
             }
         }
         knownPoints = known
@@ -99,9 +105,14 @@ final class LessonModel: ObservableObject {
            let found = playable.firstIndex(where: { $0.kind == arguments[flag + 1] }) {
             playable.insert(playable.remove(at: found), at: 0)
         }
+        // CI screenshots: -secondBite starts with the cards of a point's second bite.
+        if arguments.contains("-secondBite"), let found = playable.firstIndex(where: { $0.part == 2 }), let point = playable[found].points?.first {
+            playable.insert(playable.remove(at: found), at: 0)
+            shownBites = [point: 1]
+        }
         queue = playable
-        total = playable.count
-        if playable.isEmpty { phase = .finished }
+        total = plan.story?.questions ?? playable.count
+        if playable.isEmpty && plan.story == nil { phase = .finished }
         showsReminder = plan.spotKey != nil && !playable.isEmpty && !arguments.contains("-noTip")
         if arguments.contains("-finishNow"), total > 0 {
             xp = 14
@@ -122,6 +133,11 @@ final class LessonModel: ObservableObject {
             }
             submit(correct: false, solution: solution, typed: "Sestra jede jabuka.",
                    lines: exercise.explain.map { [$0] } ?? [])
+        } else if arguments.contains("-wrongForm"), let exercise = current, let answer = exercise.acceptedAnswers.first {
+            let typed = answer.replacingOccurrences(of: "u.", with: "a.")
+            let result = AnswerChecker.check(typed, accepted: exercise.acceptedAnswers, lexicon: lexicon)
+            let shown = feedback(for: result, exercise: exercise)
+            submit(correct: false, solution: shown.solution, typed: typed, lines: shown.lines, result: result)
         } else if arguments.contains("-showCorrect"), current != nil {
             submit(correct: true, solution: nil, typed: "", lines: [])
         }
@@ -135,7 +151,10 @@ final class LessonModel: ObservableObject {
         return .neutral
     }
     var isShowingFeedback: Bool { if case .feedback = phase { return true }; return false }
-    var progress: Double { queue.isEmpty ? 1 : Double(index) / Double(queue.count) }
+    var progress: Double {
+        if let story = plan.story { return Double(storyLine) / Double(max(1, story.lines.count)) }
+        return queue.isEmpty ? 1 : Double(index) / Double(queue.count)
+    }
     /// Out of the items you answered; skipped and flagged ones don't count.
     var accuracy: Double {
         let answered = firstTryCorrect + missed.count
@@ -158,18 +177,36 @@ final class LessonModel: ObservableObject {
 
     // MARK: - Teaching and new words
 
-    /// A grammar point this exercise uses that you haven't been taught yet.
-    var pendingTeach: GrammarPoint? {
+    /// Cards to show before the current exercise: the next bite of a point you haven't been taught yet.
+    struct Teaching: Equatable {
+        let point: GrammarPoint
+        let cards: [TeachCard]
+        /// The bite these cards end with.
+        let bite: Int
+    }
+
+    var pendingTeach: Teaching? {
         guard let exercise = current, !isShowingFeedback else { return nil }
-        for id in exercise.points ?? [] where !knownPoints.contains(id) && !introducedNow.contains(id) {
-            if let point = points[id], !(point.teach ?? []).isEmpty { return point }
+        for (position, id) in (exercise.points ?? []).enumerated() where !knownPoints.contains(id) {
+            guard let point = points[id] else { continue }
+            let needed = position == 0 ? min(exercise.part, point.bites) : point.bites
+            let shown = shownBites[id] ?? 0
+            let cards = point.cards(after: shown, upTo: needed)
+            if shown < needed && !cards.isEmpty { return Teaching(point: point, cards: cards, bite: needed) }
         }
         return nil
     }
 
     func finishTeaching() {
-        if let point = pendingTeach { introducedNow.insert(point.id) }
+        if let teaching = pendingTeach { shownBites[teaching.point.id] = teaching.bite }
         shownAt = Date()
+    }
+
+    /// Points whose cards you've seen to the end; a finished learn step counts, even if its last items were left out.
+    private var introducedNow: Set<String> {
+        var out = Set(shownBites.filter { id, bite in bite >= (points[id]?.bites ?? 1) }.keys)
+        if phase == .finished, let point = plan.learnedPoint { out.insert(point.id) }
+        return out
     }
 
     /// The grammar point behind the current exercise, for the light-bulb button.
@@ -181,7 +218,7 @@ final class LessonModel: ObservableObject {
     /// Words of the coming exercise you have never met: each gets a card first.
     var pendingWords: [Word] {
         guard !skipWordCards, pendingTeach == nil, let exercise = current, !isShowingFeedback else { return [] }
-        return words(for: exercise).filter { !knownWords.contains($0.lemma) && !seenNow.contains($0.lemma) }
+        return words(for: exercise).filter { !$0.isName && !knownWords.contains($0.lemma) && !seenNow.contains($0.lemma) }
     }
 
     func dismissWords() {
@@ -218,6 +255,7 @@ final class LessonModel: ObservableObject {
                 picked: String? = nil, result: CheckResult? = nil, gaveUp: Bool = false) {
         guard let exercise = current, !isShowingFeedback else { return }
         seenNow.formUnion(words(for: exercise).map(\.lemma))
+        if let sentence = exercise.sentence { practised.insert(sentence) }
         let firstTry = !missed.contains(exercise.id)
         if firstTry && !rightFirstTime.contains(exercise.id) {
             // Cap the time, so a phone left on the table doesn't count as thinking.
@@ -228,7 +266,7 @@ final class LessonModel: ObservableObject {
                 attempt.tested = analyzer.tested(exercise)
             } else {
                 attempt.findings = analyzer.findings(for: exercise, typed: picked ?? typed, result: result, gaveUp: gaveUp,
-                                                     known: knownPoints.union(introducedNow))
+                                                     known: knownPoints.union(shownBites.keys))
             }
             attempts.append(attempt)
         }
@@ -266,7 +304,42 @@ final class LessonModel: ObservableObject {
         }
         let title = correct ? Theme.praise(combo: combo) : "Not quite"
         let shown = solution.map { highlight($0, against: typed) }
+        var lines = lines
+        // A remark about the sentence itself, once.
+        if let note = exercise.note, noted.insert(exercise.sentence ?? exercise.id).inserted { lines.append(note) }
         phase = .feedback(Feedback(correct: correct, title: title, solution: shown, lines: lines))
+    }
+
+    // MARK: - Stories
+
+    /// Shows the next line, or ends the story.
+    func nextStoryLine() {
+        guard let story = plan.story else { return }
+        if storyLine < story.lines.count { seenNow.formUnion(vocabulary.words(in: story.lines[storyLine].hr).map(\.lemma)) }
+        storyLine += 1
+        if storyLine >= story.lines.count {
+            xp += 5
+            phase = .finished
+        }
+    }
+
+    /// Books the answer to a question in the story.
+    func answerStory(_ line: StoryLine, picked: String) {
+        guard let ask = line.ask, !rightFirstTime.contains(line.id), !missed.contains(line.id) else { return }
+        if picked == ask.answer {
+            combo += 1
+            bestCombo = max(bestCombo, combo)
+            xp += 2
+            firstTryCorrect += 1
+            rightFirstTime.insert(line.id)
+            SoundFX.shared.play(.correct)
+            Haptics.success()
+        } else {
+            combo = 0
+            missed.insert(line.id)
+            SoundFX.shared.play(.wrong)
+            Haptics.error()
+        }
     }
 
     // MARK: - Flags
@@ -325,13 +398,22 @@ final class LessonModel: ObservableObject {
     }
 
     var summary: LessonSummary {
+        // Questions in a story are about the story: nothing to repeat in the mistakes review.
+        let isStory = plan.story != nil
         var summary = LessonSummary(chapterID: plan.chapterID, step: plan.step, xp: xp + perfectBonus,
                       results: Blame.results(attempts),
                       seen: seenNow, introduced: introducedNow, bestCombo: bestCombo, accuracy: accuracy,
-                      isReview: plan.kind != .lesson, spoken: spoken, missed: missed, correct: rightFirstTime,
+                      isReview: plan.kind != .lesson, spoken: spoken, missed: isStory ? [] : missed, correct: isStory ? [] : rightFirstTime,
                       perfect: isPerfect, chapterSteps: plan.chapterSteps)
         summary.attempts = attempts
+        summary.sentences = practised
         return summary
+    }
+
+    /// Words met here for the first time, for the finish page.
+    var learnedWords: [Word] {
+        newWords.compactMap { lemma in plan.chapters.lazy.flatMap { $0.words ?? [] }.first { $0.lemma == lemma && !$0.isName } }
+            .sorted { $0.lemma < $1.lemma }
     }
 
     /// Feedback for a typed or built answer.
@@ -349,10 +431,20 @@ final class LessonModel: ObservableObject {
         }
         var lines = result.diagnoses.map(\.message)
         if result.wordOrderOnly {
-            lines.append("Right words, wrong order. Little words like se and je go second.")
+            lines.append(Self.orderHint(result.closestAnswer))
         }
         if let explain = exercise.explain { lines.append(explain) }
         return (result.closestAnswer, lines)
+    }
+
+    /// Why the order matters here, naming the little word in question.
+    private static func orderHint(_ answer: String) -> String {
+        let tokens = Normalizer.displayTokens(answer)
+        let second: Set<String> = ["se", "je", "sam", "si", "smo", "ste", "me", "te", "ga", "ju", "nas", "vas", "mi", "ti", "li"]
+        if let little = tokens.dropFirst().first(where: { second.contains($0.lowercased()) }) {
+            return "Right words, wrong order. **\(little)** goes second."
+        }
+        return "Right words, wrong order."
     }
 
     /// The solution with the words you didn't have in bold, underlined.

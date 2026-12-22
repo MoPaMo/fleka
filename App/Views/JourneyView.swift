@@ -37,10 +37,7 @@ struct JourneyView: View {
 
     /// The chapter and step to do next.
     private var current: (chapter: Chapter, node: String)? {
-        for chapter in chapters where progress.isUnlocked(chapter, in: chapters) && !progress.isDone(chapter) {
-            return (chapter, "\(chapter.id)-\(progress.level(chapter.id))")
-        }
-        return nil
+        progress.next(in: chapters).map { ($0.chapter, "\($0.chapter.id)-\($0.step)") }
     }
 
     private var currentVisible: Bool {
@@ -115,7 +112,7 @@ struct JourneyView: View {
                 stampChapter = nil
                 let steps = LessonPlanner.steps(for: chapter)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                    router.lesson = .lesson(chapter, step: max(0, steps.count - 1), progress: progress,
+                    router.lesson = .lesson(chapter, step: max(0, steps.count - 1), in: chapters, progress: progress,
                                             vocabulary: content.vocabulary)
                 }
             })
@@ -155,7 +152,7 @@ struct JourneyView: View {
                     StepButton(step: step, chapter: chapter, index: index, count: steps.count,
                                status: status(index: index, level: level, unlocked: unlocked),
                                isCurrent: id == currentNode, isFirst: level == 0) {
-                        router.lesson = .lesson(chapter, step: index, progress: progress, vocabulary: content.vocabulary)
+                        router.lesson = .lesson(chapter, step: index, in: chapters, progress: progress, vocabulary: content.vocabulary)
                     }
                     .frame(height: Self.row)
                     // Room for the bobbing "Next" tag, so it doesn't touch the step above.
@@ -405,10 +402,12 @@ struct StepButton: View {
 
     private var icon: String {
         if status == .locked { return "lock.fill" }
+        if status == .done, case .story = step { return "book.fill" }
         if status == .done { return "checkmark" }
         switch step {
         case .learn: return "star.fill"
         case let .practice(round): return round == 1 ? "dumbbell.fill" : "trophy.fill"
+        case .story: return "book.fill"
         }
     }
 
@@ -528,7 +527,7 @@ struct StepCard: View {
                 .foregroundStyle(locked ? Theme.inkSoft : Color.white.opacity(0.88))
                 .fixedSize(horizontal: false, vertical: true)
             Button(action: start) {
-                Text(status == .done ? "Practise again" : locked ? "Jump here" : "Start")
+                Text(status == .done ? (isStory ? "Read again" : "Practise again") : locked ? "Jump here" : isStory ? "Read" : "Start")
             }
             .buttonStyle(locked ? ChunkyButtonStyle(.secondary) : ChunkyButtonStyle(.white(Theme.unitFill(chapter.unit))))
             .padding(.top, 6)
@@ -541,10 +540,16 @@ struct StepCard: View {
         let place = "\(Journey.stop(chapter: chapter.number).town) · Step \(index + 1) of \(count)"
         switch (step, status) {
         case (_, .locked): return "\(place). Finish the steps above first, or jump here if you know them."
-        case (.learn, _): return "\(place). New grammar in small steps, then practice."
+        case let (.learn(point), _): return "\(place). \(point.goal ?? "New grammar in small steps, then practice.")"
         case let (.practice(round), _):
-            return round == 1 ? "\(place). Mix the chapter's grammar together." : "\(place). Write and speak whole sentences to earn the stamp."
+            return round == 1 ? "\(place). Mix the chapter's grammar together." : "\(place). Write and speak whole sentences."
+        case let (.story(story), _): return "\(place). \(story.en): a short story to earn the stamp."
         }
+    }
+
+    private var isStory: Bool {
+        if case .story = step { return true }
+        return false
     }
 }
 
@@ -573,7 +578,7 @@ struct TownSheet: View {
                 .padding(.horizontal, 30)
             Spacer(minLength: 0)
             if date != nil, let replay {
-                Button("Replay the final step", action: replay)
+                Button(chapter.story == nil ? "Replay the final step" : "Read the story again", action: replay)
                     .buttonStyle(OutlineButtonStyle(text: Theme.blueText))
                     .padding(.horizontal, 24)
             }
