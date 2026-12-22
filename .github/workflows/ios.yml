@@ -72,6 +72,16 @@ jobs:
             sleep 7
             xcrun simctl io "$UDID" screenshot "ci-out/$name.png" > /dev/null
           }
+          # A few seconds of video, to judge the animations.
+          clip() {
+            name=$1; shift
+            xcrun simctl io "$UDID" recordVideo --codec h264 --force "ci-out/$name.mov" 2> /dev/null & recorder=$!
+            sleep 2
+            xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka "$@" > /dev/null
+            sleep 9
+            kill -INT "$recorder" || true
+            wait "$recorder" || true
+          }
           xcrun simctl ui "$UDID" appearance light
           shot 01-journey -demoProgress
           shot 02-journey-top -demoProgress -noScroll
@@ -129,11 +139,14 @@ jobs:
           shot 71-test -demoProgress -screenshotTest -screenshotChapter 12
           shot 72-test-passed -demoProgress -screenshotTest -screenshotChapter 12 -finishNow
           shot 73-test-failed -demoProgress -screenshotTest -screenshotChapter 12 -finishNow -failTest
-          shot 74-review -screenshotLesson -demoProgress -screenshotChapter 11 -screenshotStep 3
-          shot 75-review-done -screenshotLesson -demoProgress -screenshotChapter 11 -screenshotStep 3 -finishNow
+          shot 74-review -screenshotLesson -demoProgress -demoChapter 11 -demoStep 3 -screenshotChapter 11 -screenshotStep 3
+          shot 75-review-done -screenshotLesson -demoProgress -demoChapter 11 -demoStep 3 -screenshotChapter 11 -screenshotStep 3 -finishNow
+          shot 79-review-step -demoProgress -demoChapter 11 -demoStep 3 -showStep
           shot 76-match -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -noTip -jumpTo match
           shot 77-hints -screenshotLesson -demoProgress -screenshotChapter 13 -screenshotStep 5 -noTip -jumpTo build -showHints
           shot 78-hints-ec18 -screenshotLesson -demoProgress -screenshotChapter 18 -screenshotStep 2 -noTip -jumpTo build -showHints
+          clip clip-finish -screenshotLesson -demoProgress -finishNow
+          clip clip-talk -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -noTip -jumpTo pickForm -talk
           shot 68-teach-ec16 -screenshotLesson -demoProgress -screenshotChapter 16 -screenshotStep 0 -teachFirst -knowEarlier
           shot 39-spot-wrong -screenshotLesson -screenshotChapter 10 -screenshotStep 6 -noTip -jumpTo spot -showFeedback
           xcrun simctl ui "$UDID" appearance dark

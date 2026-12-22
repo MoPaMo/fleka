@@ -410,7 +410,7 @@ struct FinishView: View {
                     .font(Theme.heading(32, relativeTo: .largeTitle))
                     .foregroundStyle(passed ? Theme.goldText : Theme.ink)
                 Text(passed ? "Test passed. Your journey goes on in \(model.plan.target.map { Journey.stop(chapter: $0.number).town } ?? "the next town")."
-                     : "Not yet: that was your last heart. The steps in between teach what's missing, or try again with other questions.")
+                     : "That was your last heart. Learn the steps in between, or try again with other questions.")
                     .font(Theme.font(19, .medium, relativeTo: .title3))
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
@@ -452,7 +452,7 @@ struct FinishView: View {
     }
 }
 
-/// After a review or a test: which rules sit, and which need another look.
+/// After a review or a test: which rules are solid, and which need another look.
 struct RulesCard: View {
     let results: (solid: [GrammarPoint], shaky: [GrammarPoint])
 
@@ -460,7 +460,7 @@ struct RulesCard: View {
         let solid = results.solid.count, shaky = results.shaky
         VStack(alignment: .leading, spacing: 12) {
             if solid > 0 {
-                row("checkmark.circle.fill", Theme.greenText, solid == 1 ? "1 rule sits" : "\(solid) rules sit", weight: .bold)
+                row("checkmark.circle.fill", Theme.greenText, solid == 1 ? "1 rule is solid" : "\(solid) rules are solid", weight: .bold)
             }
             if !shaky.isEmpty {
                 Text("Another look").capsLabel(Theme.orangeText, size: 13)

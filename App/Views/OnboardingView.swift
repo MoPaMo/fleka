@@ -86,7 +86,7 @@ struct OnboardingView: View {
                 .background(DownBubbleShape().fill(Theme.bg))
                 .overlay(DownBubbleShape().stroke(Theme.line, lineWidth: 2))
             Mascot(mood: .cheer).frame(height: 190)
-            Text("I'll take you along the Croatian coast, one grammar point at a time. Every chapter of Easy Croatian is a town, and every town has a stamp for your passport.")
+            Text("I'll take you across Croatia, one grammar point at a time. Every chapter of Easy Croatian is a town, and every town has a stamp for your passport.")
                 .font(Theme.font(18, .medium, relativeTo: .body))
                 .foregroundStyle(Theme.inkSoft)
                 .multilineTextAlignment(.center)

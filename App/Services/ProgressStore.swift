@@ -383,23 +383,31 @@ final class ProgressStore: ObservableObject {
 
     // MARK: - Demo
 
-    /// For CI screenshots: a learner who has visited the towns of EC 1–9 and is two steps into EC 10.
+    /// For CI screenshots: a learner who has visited the towns of EC 1–9 and is two steps into EC 10,
+    /// or as far as -demoChapter and -demoStep say.
     private static func demoProgress() -> CourseProgress {
         var demo = CourseProgress()
         let calendar = Calendar.current
+        let arguments = ProcessInfo.processInfo.arguments
+        func number(after flag: String) -> Int? {
+            guard let index = arguments.firstIndex(of: flag), arguments.indices.contains(index + 1) else { return nil }
+            return Int(arguments[index + 1])
+        }
+        let current = number(after: "-demoChapter") ?? 10
+        let stepsDone = number(after: "-demoStep") ?? 2
         let chapters = (Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "chapters") ?? [])
             .compactMap { try? JSONDecoder().decode(Chapter.self, from: Data(contentsOf: $0)) }
             .sorted { $0.number < $1.number }
         func daysAgo(_ n: Int) -> Date { calendar.date(byAdding: .day, value: -n, to: .now) ?? .now }
         var pointIndex = 0
-        for chapter in chapters where chapter.number <= 10 {
+        for chapter in chapters where chapter.number <= current {
             let steps = LessonPlanner.steps(for: chapter).count
-            let done = chapter.number < 10
-            demo.levels[chapter.id] = done ? steps : 2
-            let points = done ? chapter.grammarPoints : Array(chapter.grammarPoints.prefix(1))
+            let done = chapter.number < current
+            demo.levels[chapter.id] = done ? steps : stepsDone
+            let points = done ? chapter.grammarPoints : Array(chapter.grammarPoints.prefix(max(1, stepsDone - 1)))
             demo.introducedPoints.formUnion(points.map(\.id))
             demo.seenWords.formUnion((chapter.words ?? []).map(\.lemma))
-            if done { demo.stamps[chapter.id] = CourseProgress.day(daysAgo(40 - chapter.number * 4), calendar) }
+            if done { demo.stamps[chapter.id] = CourseProgress.day(daysAgo(max(0, 40 - chapter.number * 4)), calendar) }
             for point in points {
                 pointIndex += 1
                 let age = Double(pointIndex % 9 + 1)

@@ -61,14 +61,19 @@ struct CharacterView: View {
     @State private var breathe = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    /// Mouth open or closed, beat by beat: uneven, like syllables.
+    private static let syllables = [true, false, true, true, false, true, false, false]
+    /// CI recordings: -talk moves the mouth without a voice.
+    private static let alwaysTalks = ProcessInfo.processInfo.arguments.contains("-talk")
+
     var body: some View {
         Group {
             if silhouette {
                 Image(cast.image(.neutral)).resizable().renderingMode(.template).scaledToFit().foregroundStyle(Theme.stone)
-            } else if talking && mood == .neutral {
-                TimelineView(.periodic(from: .now, by: 0.2)) { context in
-                    let open = Int(context.date.timeIntervalSinceReferenceDate / 0.2) % 2 == 0
-                    Image(open ? cast.talkImage : cast.image(.neutral)).resizable().scaledToFit()
+            } else if (talking || Self.alwaysTalks) && mood == .neutral && !reduceMotion {
+                TimelineView(.periodic(from: .now, by: 0.18)) { context in
+                    let beat = Int(context.date.timeIntervalSinceReferenceDate / 0.18) % Self.syllables.count
+                    Image(Self.syllables[beat] ? cast.talkImage : cast.image(.neutral)).resizable().scaledToFit()
                 }
             } else {
                 Image(cast.image(mood)).resizable().scaledToFit()

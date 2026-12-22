@@ -155,7 +155,7 @@ public enum Journey {
         JourneyStop(town: "Vinkovci", icon: "crown.fill", fact: "Two Roman emperors, Valentinian I and Valens, were born here."),
         JourneyStop(town: "Đakovo", icon: "building.columns.fill", fact: "Known for its cathedral and Lipizzaner horses."),
         JourneyStop(town: "Osijek", icon: "building.2.fill", fact: "Its Tvrđa is an 18th-century baroque fortress town."),
-        JourneyStop(town: "Požega", icon: "leaf.fill", fact: "The Romans called its valley Vallis Aurea, the Golden Valley."),
+        JourneyStop(town: "Požega", icon: "sun.max.fill", fact: "The Romans called its valley Vallis Aurea, the Golden Valley."),
         JourneyStop(town: "Koprivnica", icon: "fork.knife", fact: "Home of Podravka, the company behind Vegeta seasoning."),
         JourneyStop(town: "Čakovec", icon: "leaf.fill", fact: "The main town of Međimurje, between the Mura and Drava rivers."),
         JourneyStop(town: "Krapina", icon: "mountain.2.fill", fact: "Home to one of the richest Neanderthal sites in the world."),
