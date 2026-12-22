@@ -32,6 +32,8 @@ public struct LessonSummary: Sendable, Equatable {
     public var perfect: Bool
     /// How many steps the chapter has, so finishing the last one can stamp the town.
     public var chapterSteps: Int?
+    /// Every first try, with what went wrong, for the error log and weak spots.
+    public var attempts: [Attempt] = []
 
     public init(chapterID: String? = nil, step: Int? = nil, xp: Int = 0, results: [String: PointResult] = [:],
                 seen: Set<String> = [], introduced: Set<String> = [], bestCombo: Int = 0, accuracy: Double = 1,
@@ -141,6 +143,10 @@ public struct CourseProgress: Codable, Sendable, Equatable {
     public var frozenDays: Set<String> = []
     /// Months whose challenge you finished, as "2026-12".
     public var monthlyBadges: Set<String> = []
+    /// Your wrong answers with their causes, oldest first.
+    public var errorLog: [ErrorEntry] = []
+    /// Recent results per skill, grammar point or word (see `SpotKey`), for finding weak spots.
+    public var spots: [String: SpotRecord] = [:]
 
     public init() {}
 
@@ -166,6 +172,8 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         stamps = try c.decodeIfPresent([String: String].self, forKey: .stamps) ?? [:]
         frozenDays = try c.decodeIfPresent(Set<String>.self, forKey: .frozenDays) ?? []
         monthlyBadges = try c.decodeIfPresent(Set<String>.self, forKey: .monthlyBadges) ?? []
+        errorLog = (try? c.decodeIfPresent([ErrorEntry].self, forKey: .errorLog)) ?? []
+        spots = (try? c.decodeIfPresent([String: SpotRecord].self, forKey: .spots)) ?? [:]
         if version < 2 {
             // Old levels counted three rounds per chapter; steps now go per grammar point.
             levels = [:]
@@ -226,7 +234,19 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         if summary.isReview { counters["reviews", default: 0] += 1 }
         let hour = calendar.component(.hour, from: now)
         if hour < 8 { counters["early", default: 0] += 1 } else if hour >= 22 { counters["late", default: 0] += 1 }
-        for (point, result) in summary.results where result.total > 0 {
+        var results = summary.results
+        if !summary.attempts.isEmpty {
+            // An error on an older rule counts against the point that teaches it, not against this lesson's.
+            for (skill, moved) in Blame.movedResults(summary.attempts) {
+                guard let point = Skill.with(id: skill)?.points.first(where: { memory[$0] != nil }) else { continue }
+                var result = results[point] ?? PointResult()
+                result.correct += moved.correct
+                result.total += moved.total
+                results[point] = result
+            }
+            book(attempts: summary.attempts, now: now, calendar: calendar)
+        }
+        for (point, result) in results where result.total > 0 {
             let rating = Rating(accuracy: result.accuracy)
             if let state = memory[point] {
                 memory[point] = fsrs.next(state, rating, now: now)

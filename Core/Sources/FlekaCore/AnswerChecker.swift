@@ -57,6 +57,15 @@ public struct CheckResult: Sendable, Equatable {
     public let wrongWordIndices: [Int]
     /// Right words, wrong order (typical for clitics).
     public let wordOrderOnly: Bool
+    /// Differences no form diagnosis explains: other words, missing words, extra words, typos.
+    public var edits: [WordEdit] = []
+}
+
+/// One word that differs from the answer: swapped (both set), missing (`typed` nil) or extra (`expected` nil).
+public struct WordEdit: Sendable, Equatable {
+    public let typed: String?
+    public let expected: String?
+    public var isTypo = false
 }
 
 public enum AnswerChecker {
@@ -111,6 +120,7 @@ public enum AnswerChecker {
         var diagnoses: [Diagnosis] = []
         var wrong: [Int] = []
         var typos: [AnswerFlag] = []
+        var edits: [WordEdit] = []
         for op in best.ops {
             switch op {
             case .match:
@@ -123,13 +133,16 @@ public enum AnswerChecker {
                     wrong.append(i)
                 } else if isTypo(typed: t, expected: e, lexicon: lexicon) {
                     typos.append(.typo(typed: typedShown[i], expected: expectedShown[j]))
+                    edits.append(WordEdit(typed: typedShown[i], expected: expectedShown[j], isTypo: true))
                 } else {
                     wrong.append(i)
+                    edits.append(WordEdit(typed: typedShown[i], expected: expectedShown[j]))
                 }
             case let .insert(i):
                 wrong.append(i)
-            case .delete:
-                continue
+                edits.append(WordEdit(typed: typedShown[i], expected: nil))
+            case let .delete(j):
+                edits.append(WordEdit(typed: nil, expected: expectedShown[j]))
             }
         }
         let hasStructuralError = best.ops.contains { op in
@@ -140,7 +153,7 @@ public enum AnswerChecker {
         }
         let isAccepted = wrong.isEmpty && !hasStructuralError && typos.count == 1
         return CheckResult(accepted: isAccepted, closestAnswer: best.answer, flags: isAccepted ? typos : [],
-                           diagnoses: diagnoses, wrongWordIndices: wrong, wordOrderOnly: false)
+                           diagnoses: diagnoses, wrongWordIndices: wrong, wordOrderOnly: false, edits: edits)
     }
 
     // MARK: - Word order
