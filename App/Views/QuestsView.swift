@@ -9,9 +9,10 @@ struct QuestsView: View {
     private var progress: CourseProgress { store.progress }
 
     var body: some View {
+        VStack(spacing: 0) {
+        TabHeader(title: "Quests")
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                DisplayTitle(text: "Quests", subtitle: "New quests every day at midnight.")
                 StreakCard(progress: progress)
                 DailyQuestsCard(quests: progress.quests(now: .now), canOpen: progress.canOpenChest(now: .now),
                                 opened: progress.chestsOpened.contains(CourseProgress.day(.now, .current))) {
@@ -25,7 +26,7 @@ struct QuestsView: View {
             }
             .padding(20)
         }
-        .sandStatusBar()
+        }
         .sandBackground()
         .toolbarBackground(Theme.paper, for: .tabBar)
         .toolbarBackground(.visible, for: .tabBar)

@@ -19,9 +19,12 @@ struct PracticeView: View {
     }
 
     var body: some View {
+        VStack(spacing: 0) {
+        TabHeader(title: "Practice")
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                DisplayTitle(text: "Practice", subtitle: "Keep what you've learned fresh.")
+                Text("Keep what you've learned fresh.")
+                    .font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
                 reviewHero
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     let mistakes = progress.mistakes.count
@@ -59,7 +62,7 @@ struct PracticeView: View {
             }
             .padding(20)
         }
-        .sandStatusBar()
+        }
         .sandBackground()
         .toolbarBackground(Theme.paper, for: .tabBar)
         .toolbarBackground(.visible, for: .tabBar)

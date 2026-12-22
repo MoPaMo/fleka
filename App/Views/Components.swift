@@ -92,12 +92,7 @@ extension View {
     /// The sand page behind every tab.
     func sandBackground() -> some View { background(Theme.sand.ignoresSafeArea()) }
 
-    /// Paints the status bar area sand, so scrolled content doesn't run under the clock.
-    func sandStatusBar() -> some View {
-        overlay(alignment: .top) {
-            Theme.sand.frame(height: 0).ignoresSafeArea(edges: .top)
-        }
-    }
+
 }
 
 /// A screen or section title in the display face, with an optional line under it.
@@ -117,6 +112,36 @@ struct DisplayTitle: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// A tab's title bar: pinned above the scroll view, sand under the status bar, so content never
+/// scrolls under the clock.
+struct TabHeader<Trailing: View>: View {
+    let title: String
+    @ViewBuilder var trailing: () -> Trailing
+
+    var body: some View {
+        HStack(alignment: .center) {
+            Text(title)
+                .font(Theme.display(30))
+                .foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+            Spacer()
+            trailing()
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 6)
+        .padding(.bottom, 8)
+        .background(Theme.sand.ignoresSafeArea(edges: .top))
+        .overlay(alignment: .bottom) { Rectangle().fill(Theme.line.opacity(0.7)).frame(height: 1) }
+    }
+}
+
+extension TabHeader where Trailing == EmptyView {
+    init(title: String) {
+        self.title = title
+        self.trailing = { EmptyView() }
     }
 }
 

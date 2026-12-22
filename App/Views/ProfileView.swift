@@ -13,19 +13,19 @@ struct ProfileView: View {
     private var progress: CourseProgress { store.progress }
 
     var body: some View {
+        VStack(spacing: 0) {
+        TabHeader(title: "Me") {
+            Button { showSettings = true } label: {
+                Image(systemName: "gearshape.fill")
+                    .font(.title2)
+                    .foregroundStyle(Theme.inkSoft)
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel("Settings")
+        }
         ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                HStack {
-                    DisplayTitle(text: "Me")
-                    Button { showSettings = true } label: {
-                        Image(systemName: "gearshape.fill")
-                            .font(.title2)
-                            .foregroundStyle(Theme.inkSoft)
-                            .frame(width: 44, height: 44)
-                    }
-                    .accessibilityLabel("Settings")
-                }
                 levelCard
                 statsGrid
                 ActivityCard(progress: progress)
@@ -41,7 +41,7 @@ struct ProfileView: View {
             }
         }
         }
-        .sandStatusBar()
+        }
         .sandBackground()
         .toolbarBackground(Theme.paper, for: .tabBar)
         .toolbarBackground(.visible, for: .tabBar)
