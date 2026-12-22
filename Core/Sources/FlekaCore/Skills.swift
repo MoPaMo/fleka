@@ -11,11 +11,11 @@ public struct Skill: Sendable, Equatable, Identifiable {
     public let points: [String]
     /// The skill it is usually confused with, for contrast practice.
     public let contrast: String?
-    /// Points after which it counts as taught, when no point teaches it directly.
+    /// Other points after which it already counts as taught.
     var unlockedBy: [String] = []
 
     public func isTaught(_ known: Set<String>) -> Bool {
-        !known.isDisjoint(with: points.isEmpty ? unlockedBy : points)
+        !known.isDisjoint(with: points + unlockedBy)
     }
 
     public static func with(id: String) -> Skill? { byID[id] }
@@ -33,7 +33,7 @@ public struct Skill: Sendable, Equatable, Identifiable {
               points: ["ec05.no-change", "ec14.same"], contrast: "acc-live"),
         Skill(id: "nom", title: "The subject keeps its form",
               rule: "Whoever does it keeps the dictionary form: **Ana** čita. So does the noun after biti: Ivan je **student**.",
-              points: [], contrast: "acc-fem", unlockedBy: ["ec03.a-u"]),
+              points: ["ec13.biti"], contrast: "acc-fem", unlockedBy: ["ec03.a-u"]),
         Skill(id: "verb-i", title: "I do it: -m",
               rule: "For I, add **-m** to the he/she form: čita → čita**m**.",
               points: ["ec02.pres1", "ec02.irregular"], contrast: "verb-he"),

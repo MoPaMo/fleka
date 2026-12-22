@@ -103,7 +103,7 @@ jobs:
           shot 41-spot-reminder -demoProgress -screenshotSpot
           shot 42-spot-finish -demoProgress -screenshotSpot -finishNow
           shot 43-spot-finish-page -demoProgress -screenshotSpot -finishNow -finishPage spots
-          shot 44-practice-empty -freshStart -tab practice
+          shot 44-practice-empty -demoProgress -noSpots -tab practice
           shot 38-meaning -screenshotLesson -noTip -jumpTo meaning
           shot 39-spot-wrong -screenshotLesson -screenshotChapter 10 -screenshotStep 6 -noTip -jumpTo spot -showFeedback
           xcrun simctl ui "$UDID" appearance dark

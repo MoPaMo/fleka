@@ -356,7 +356,7 @@ final class ProgressStore: ObservableObject {
         demo.counters = ["perfect": 6, "spoken": 48, "bestCombo": 14, "reviews": 9, "fixed": 23,
                          "speedBest": 17, "speedRounds": 4, "sorted": 64, "sortBest": 18, "written": 3, "early": 1]
         demo.monthlyBadges = ["2026-11"]
-        demoErrors(into: &demo, chapters: chapters)
+        if !ProcessInfo.processInfo.arguments.contains("-noSpots") { demoErrors(into: &demo, chapters: chapters) }
         demo.mistakes = ["ec02.s15.pick": .now, "ec03.s3.pick": .now, "ec03.s7.translate": .now]
         _ = demo.claimAchievements()
         return demo

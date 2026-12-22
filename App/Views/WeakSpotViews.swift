@@ -119,7 +119,8 @@ struct WeakSpotSheet: View {
                         Text(spot.scoreText).font(Theme.heading(20, relativeTo: .title3)).foregroundStyle(Theme.redText)
                         Text(spot.modeText).font(Theme.font(16, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
                         if let other = spot.confusedWith.flatMap({ Skill.with(id: $0) }) {
-                            Text("Mixed up with: \(other.title)").font(Theme.font(16, .medium, relativeTo: .subheadline))
+                            Text(other.id == "nom" ? "You mostly use the dictionary form instead."
+                                 : "You mostly mix it up with “\(other.title)”.").font(Theme.font(16, .medium, relativeTo: .subheadline))
                                 .foregroundStyle(Theme.inkSoft)
                         }
                     }
@@ -305,7 +306,8 @@ struct SpotsPage: View {
 
     private var title: String {
         if !fixed.isEmpty { return fixed.count == 1 ? "Weak spot fixed!" : "\(fixed.count) weak spots fixed!" }
-        return practised != nil ? "Getting stronger" : "Fleka noticed a pattern"
+        guard let practised else { return "Fleka noticed a pattern" }
+        return practised.fix.right > 0 ? "Getting stronger" : "Keep at it"
     }
 
     private func note(_ text: String) -> some View {
