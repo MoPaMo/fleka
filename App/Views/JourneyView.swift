@@ -158,6 +158,8 @@ struct JourneyView: View {
                         router.lesson = .lesson(chapter, step: index, progress: progress, vocabulary: content.vocabulary)
                     }
                     .frame(height: Self.row)
+                    // Room for the bobbing "Next" tag, so it doesn't touch the step above.
+                    .padding(.top, id == currentNode ? 24 : 0)
                     .background {
                         if id == currentNode {
                             GeometryReader { geo in
