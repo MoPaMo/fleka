@@ -7,6 +7,8 @@ final class ContentStore: ObservableObject {
     @Published private(set) var chapters: [Chapter] = []
     @Published private(set) var loadError: String?
     @Published private(set) var vocabulary = Vocabulary(chapters: [])
+    /// Every item, flagged ones included; `chapters` leaves those out.
+    private(set) var allChapters: [Chapter] = []
     private(set) var analyzer = ErrorAnalyzer(chapters: [])
     private var audioFiles: [String: String] = [:]
 
@@ -24,7 +26,8 @@ final class ContentStore: ObservableObject {
                 loadError = "\(url.lastPathComponent): \(error)"
             }
         }
-        chapters = loaded.sorted { $0.number < $1.number }
+        allChapters = loaded.sorted { $0.number < $1.number }
+        chapters = allChapters
         vocabulary = Vocabulary(chapters: chapters)
         analyzer = ErrorAnalyzer(chapters: chapters)
 
@@ -33,6 +36,12 @@ final class ContentStore: ObservableObject {
            let manifest = try? JSONDecoder().decode([String: AudioEntry].self, from: data) {
             audioFiles = manifest.mapValues(\.file)
         }
+    }
+
+    /// Takes flagged items out of practice, except those an update has fixed.
+    func hide(_ flags: [ItemFlag]) {
+        let open = flags.filter { !$0.isFixed(in: allChapters) }
+        chapters = allChapters.map { $0.hiding(open) }
     }
 
     /// Recorded audio for a sentence, if the pipeline has voiced it yet.

@@ -77,6 +77,7 @@ struct RootView: View {
         guard !didLaunchHooks else { return }
         didLaunchHooks = true
         Haptics.prepare()
+        content.hide(store.progress.flags)
         store.backfillStamps(chapters: content.chapters)
         let arguments = ProcessInfo.processInfo.arguments
         func value(after flag: String) -> String? {

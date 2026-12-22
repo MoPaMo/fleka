@@ -27,3 +27,11 @@ jobs:
         run: |
           python3 tools/content/build.py
           git diff --exit-code content/chapters
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/fleka-dictionaries
+          key: dictionaries-${{ hashFiles('tools/check/dictionary.py') }}
+      - name: Croatian words and forms match the dictionaries
+        run: |
+          pip install -q spylls
+          python3 tools/check/dictionary.py

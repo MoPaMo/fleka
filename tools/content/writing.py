@@ -27,7 +27,7 @@ TASKS = {
     6: [W("Write where you're going: one town, one island and one event.", "Idem u Zagreb. Idem na Krk. Idemo na koncert.",
           ["u-dest", "na-place", "na-event"], ["u + A", "na + A"]),
         W("Ask where Ana is going and answer: to work.", "Kamo Ana ide? Na posao.", ["kamo"], ["Kamo", "na posao"])],
-    7: [W("Describe your morning: waking up, washing and getting dressed.", "Budim se. Perem se i oblačim se.",
+    7: [W("Describe your morning: waking up, washing and getting dressed.", "Budim se. Perem se. Oblačim se.",
           ["se-self", "second"], ["se goes second"]),
         W("Say your name and a game you play.", "Zovem se Goran. Igram šah.", ["shift", "igrati"], ["zvati se", "igrati"])],
     8: [W("Describe today's weather in two or three short sentences.", "Danas je hladno. Pada kiša. Nije sunčano.",

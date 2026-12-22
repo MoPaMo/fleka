@@ -228,6 +228,18 @@ final class ProgressStore: ObservableObject {
                                levelAfter: progress.playerLevel, unlocks: unlocks, monthly: monthly)
     }
 
+    // MARK: - Flags
+
+    func add(flag: ItemFlag) {
+        progress.add(flag: flag)
+        save()
+    }
+
+    func removeFlag(_ exercise: String) {
+        progress.removeFlag(exercise)
+        save()
+    }
+
     func isWritingDone(_ id: String) -> Bool { progress.counters["w:" + id] != nil }
 
     func markWritingDone(_ id: String) {
@@ -356,6 +368,15 @@ final class ProgressStore: ObservableObject {
         demo.counters = ["perfect": 6, "spoken": 48, "bestCombo": 14, "reviews": 9, "fixed": 23,
                          "speedBest": 17, "speedRounds": 4, "sorted": 64, "sortBest": 18, "written": 3, "early": 1]
         demo.monthlyBadges = ["2026-11"]
+        if ProcessInfo.processInfo.arguments.contains("-demoFlags") {
+            for (id, reason, note, typed) in [("ec05.s22.translate", ItemFlag.Reason.croatian, "Does anyone say this?", "Ana vidi magarca."),
+                                              ("ec07.s26.translate", .answer, "", "Sutra dolazim natrag.")] {
+                let chapter = chapters.first { $0.exercises.contains { $0.id == id } }
+                guard let chapter, let item = chapter.exercises.first(where: { $0.id == id }) else { continue }
+                demo.add(flag: ItemFlag(exercise: item, sentence: chapter.sentence(item.sentence), reason: reason, note: note,
+                                        typed: typed, date: .now, version: "0.1.30"))
+            }
+        }
         if !ProcessInfo.processInfo.arguments.contains("-noSpots") { demoErrors(into: &demo, chapters: chapters) }
         demo.mistakes = ["ec02.s15.pick": .now, "ec03.s3.pick": .now, "ec03.s7.translate": .now]
         _ = demo.claimAchievements()

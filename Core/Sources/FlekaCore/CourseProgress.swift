@@ -147,6 +147,8 @@ public struct CourseProgress: Codable, Sendable, Equatable {
     public var errorLog: [ErrorEntry] = []
     /// Recent results per skill, grammar point or word (see `SpotKey`), for finding weak spots.
     public var spots: [String: SpotRecord] = [:]
+    /// Items you flagged as wrong; they stay out of practice until an update fixes them.
+    public var flags: [ItemFlag] = []
 
     public init() {}
 
@@ -173,6 +175,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         frozenDays = try c.decodeIfPresent(Set<String>.self, forKey: .frozenDays) ?? []
         monthlyBadges = try c.decodeIfPresent(Set<String>.self, forKey: .monthlyBadges) ?? []
         errorLog = (try? c.decodeIfPresent([ErrorEntry].self, forKey: .errorLog)) ?? []
+        flags = (try? c.decodeIfPresent([ItemFlag].self, forKey: .flags)) ?? []
         spots = (try? c.decodeIfPresent([String: SpotRecord].self, forKey: .spots)) ?? [:]
         if version < 2 {
             // Old levels counted three rounds per chapter; steps now go per grammar point.

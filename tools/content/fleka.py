@@ -10,6 +10,8 @@ import random
 import re
 import zlib
 
+import alternatives
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "content", "chapters")
 WORD = r"[\wčćđšžČĆĐŠŽ]+"
@@ -408,7 +410,7 @@ def chapter(num, points, tip, sentences):
             exercises.append({**base, "id": f"{sid}.chip", "kind": "chips",
                               "prompt": blank(s["hr"], word).replace("___", stem + "___" + word[len(stem + ending):], 1),
                               "en": s["en"], "options": shuffled(options, sid + "c"), "answer": ending, "explain": why})
-        answers = dedupe([s["hr"]] + s["alt"])
+        answers = dedupe([s["hr"]] + s["alt"] + alternatives.ALSO.get(s["hr"], []))
         if len(toks) >= 2:
             wrong = s["wrong"] or ([o for o in s["pick"][1] if o != s["pick"][0] and " " not in o][:1] if s["pick"] else [])
             wrong = wrong or auto_wrong(s, toks)
@@ -421,6 +423,7 @@ def chapter(num, points, tip, sentences):
         variant = with_pronoun(s["hr"], toks)
         if variant:
             translations.append(variant)
+        translations = alternatives.extra(s["hr"], translations, lambda w: (lex_entry(w) or (None, None, None))[1])
         exercises.append({**base, "id": f"{sid}.translate", "kind": "translate", "en": s["en"],
                           "answers": dedupe(translations), "explain": why})
         listen = s["listen"] if s["listen"] is not None else len(toks) <= 5
