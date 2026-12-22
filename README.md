@@ -26,7 +26,7 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 | Workflow | Runs | Result |
 | --- | --- | --- |
 | Core tests | every push | Swift tests on Linux, Python tools check |
-| iOS build | pushes to `App/`, `Core/`, `content/` | unsigned `.ipa` as a GitHub release, AltStore feed update, simulator screenshots on the `ci-ios` branch |
+| iOS build | pushes to `App/`, `Core/`, `content/` | unsigned `.ipa` as a GitHub release and AltStore feed update; simulator screenshots only when started by hand with a `shots` pattern |
 | Grading bake-off | manual | report on the `ci-bakeoff` branch |
 | Audio | manual (off) | recordings committed to `content/audio/` |
 
