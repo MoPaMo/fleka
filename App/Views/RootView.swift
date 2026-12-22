@@ -116,6 +116,9 @@ struct RootView: View {
                                         vocabulary: content.vocabulary, seed: 1)
             }
         }
+        if let id = value(after: "-screenshotItem"), let item = content.chapters.lazy.flatMap(\.exercises).first(where: { $0.id == id }) {
+            router.lesson = LessonPlan(kind: .practice, title: "One item", exercises: [item], chapters: content.chapters, chapterID: nil, step: nil)
+        }
         if arguments.contains("-screenshotTest") {
             let wanted = value(after: "-screenshotChapter").flatMap(Int.init) ?? 12
             if let chapter = content.chapters.first(where: { $0.number == wanted }) {

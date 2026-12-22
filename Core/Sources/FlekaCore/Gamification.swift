@@ -179,7 +179,7 @@ public enum Journey {
         JourneyStop(town: "Split", icon: "building.columns.fill", fact: "People still live inside Diocletian's Palace."),
         JourneyStop(town: "Brač", icon: "sun.max.fill", fact: "Zlatni rat beach changes shape with the wind."),
         JourneyStop(town: "Hvar", icon: "leaf.fill", fact: "Lavender fields and some of Croatia's sunniest days."),
-        JourneyStop(town: "Vis", icon: "binoculars.fill", fact: "A far-out island that was closed to visitors until 1989."),
+        JourneyStop(town: "Vis", icon: "binoculars.fill", fact: "A far-out island, closed to foreign visitors until 1989."),
         JourneyStop(town: "Makarska", icon: "beach.umbrella.fill", fact: "A beach town at the foot of Mount Biokovo."),
         // EC 30–39: the south, and back up the coast by ship.
         JourneyStop(town: "Korčula", icon: "globe.europe.africa.fill", fact: "Said to be the birthplace of Marco Polo."),
