@@ -8,6 +8,7 @@ import UIKit
 enum Haptics {
     private static var on: Bool { Settings.flag(Settings.haptics) }
 
+    @MainActor
     private final class Engine {
         let view: UIView?
         let light: UIImpactFeedbackGenerator

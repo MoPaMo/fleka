@@ -174,7 +174,7 @@ struct JourneyView: View {
                             // Face the path: characters on the right look left.
                             CharacterView(cast: Self.cast(for: chapter, index: index), silhouette: !unlocked,
                                           mirrored: Self.zigzag(index) <= 0, idle: true)
-                                .frame(width: 118, height: 142)
+                                .characterFrame(Self.cast(for: chapter, index: index), height: 176)
                                 .padding(.horizontal, 30)
                         }
                     }

@@ -69,7 +69,7 @@ struct ListenBubble: View {
     let play: (_ slow: Bool) -> Void
 
     var body: some View {
-        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id), mood: mood, height: 140) {
+        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id), mood: mood, height: 160) {
             HStack(spacing: 18) {
                 Button { play(false) } label: {
                     Image(systemName: "speaker.wave.3.fill")

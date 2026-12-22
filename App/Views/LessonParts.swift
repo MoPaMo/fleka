@@ -194,7 +194,7 @@ struct NewWordsCard: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     Tag(text: words.count == 1 ? "New word" : "New words")
-                    SpeakerLine(cast: .fleka, height: 110) {
+                    SpeakerLine(cast: .fleka, height: 140) {
                         Text(words.count == 1 ? "Here's a word you'll need." : "Here are \(words.count) words you'll need.")
                             .font(Theme.font(19, .medium, relativeTo: .title3)).foregroundStyle(Theme.ink)
                     }

@@ -19,6 +19,9 @@ enum Cast: String, CaseIterable {
         }
     }
 
+    /// The mouth-open frame shown every other beat while the voice reads.
+    var talkImage: String { self == .fleka ? "Fleka" : rawValue + "Talk" }
+
     /// The image for a mood: CastAna, CastAnaHappy, CastAnaSad; Fleka uses its own moods.
     func image(_ mood: CastMood) -> String {
         if self == .fleka {
@@ -52,6 +55,8 @@ struct CharacterView: View {
     var mirrored = false
     /// Breathe gently while idle.
     var idle = false
+    /// Move the mouth, while the voice reads their line.
+    var talking = false
     @State private var pop = false
     @State private var breathe = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -60,6 +65,11 @@ struct CharacterView: View {
         Group {
             if silhouette {
                 Image(cast.image(.neutral)).resizable().renderingMode(.template).scaledToFit().foregroundStyle(Theme.stone)
+            } else if talking && mood == .neutral {
+                TimelineView(.periodic(from: .now, by: 0.13)) { context in
+                    let open = Int(context.date.timeIntervalSinceReferenceDate / 0.13) % 2 == 0
+                    Image(open ? cast.talkImage : cast.image(.neutral)).resizable().scaledToFit()
+                }
             } else {
                 Image(cast.image(mood)).resizable().scaledToFit()
             }
@@ -131,13 +141,14 @@ struct SpeechBubble<Content: View>: View {
 struct SpeakerLine<Content: View>: View {
     let cast: Cast
     var mood: CastMood = .neutral
-    var height: CGFloat = 128
+    var height: CGFloat = 150
     @ViewBuilder var content: () -> Content
+    @EnvironmentObject private var speaker: Speaker
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 4) {
-            CharacterView(cast: cast, mood: mood)
-                .frame(width: height * 0.8, height: height, alignment: .bottom)
+            CharacterView(cast: cast, mood: mood, talking: speaker.isSpeaking)
+                .characterFrame(cast, height: height)
             SpeechBubble(content: content)
                 .padding(.bottom, height * 0.28)
             Spacer(minLength: 0)
@@ -270,5 +281,15 @@ struct SpeakerGlyph: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Play the sentence")
+    }
+}
+
+extension View {
+    /// Sizes a cast member by height and trims the empty canvas at their sides, so they stand close
+    /// to whatever is next to them. Fleka's canvas is square and he is wide, so he keeps more.
+    func characterFrame(_ cast: Cast, height: CGFloat) -> some View {
+        let wide = cast == .fleka
+        return frame(width: height * (wide ? 0.96 : 0.833), height: height, alignment: .bottom)
+            .padding(.horizontal, -height * (wide ? 0.05 : 0.15))
     }
 }

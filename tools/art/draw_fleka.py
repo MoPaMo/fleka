@@ -4,7 +4,7 @@ no outlines, simple rounded shapes, one darker tone for shading, big heads and a
 
 Usage: python3 -I tools/art/draw_fleka.py <assets.xcassets dir>
 Writes Fleka, FlekaHappy, FlekaCheer, FlekaOops and FlekaLove; CastAna, CastIvan and CastBaka, each with
-Happy and Sad variants; the tab icons, the flag and the chests; LaunchMascot, the LaunchBackground colour,
+Happy, Sad and Talk (mouth open) variants; the tab icons, the flag and the chests; LaunchMascot, the LaunchBackground colour,
 and AppIcon.appiconset/AppIcon-1024.png.
 Needs: pip install cairocffi pillow
 """
@@ -335,6 +335,9 @@ def draw_ana(ctx, mood="neutral"):
     elif mood == "sad":
         ctx.move_to(352, 300); ctx.curve_to(366, 288, 382, 288, 394, 298); stroke(ctx, MOUTH, 9)
         drop(ctx, 456, 150, 16)
+    elif mood == "talk":
+        open_mouth(ctx, 376, 282, 20, 16, teeth=False)
+        blush(ctx, 290, 276)
     else:
         smile(ctx, 376, 288, 24, 16)
         blush(ctx, 290, 276)
@@ -424,6 +427,8 @@ def draw_ivan(ctx, mood="neutral"):
         open_mouth(ctx, 372, 300, 32, 24)
     elif mood == "sad":
         ctx.move_to(350, 316); ctx.curve_to(364, 304, 382, 304, 394, 316); stroke(ctx, MOUTH, 9)
+    elif mood == "talk":
+        open_mouth(ctx, 374, 298, 20, 18, teeth=False)
     else:
         smile(ctx, 374, 304, 22, 14)
     # Moustache over the mouth.
@@ -543,6 +548,8 @@ def draw_baka(ctx, mood="neutral"):
         open_mouth(ctx, 368, 312, 30, 22)
     elif mood == "sad":
         o_mouth(ctx, 370, 318, 13, 15)
+    elif mood == "talk":
+        open_mouth(ctx, 370, 306, 18, 15, teeth=False)
     else:
         smile(ctx, 370, 312, 22, 15)
 
@@ -1015,7 +1022,7 @@ def imageset(assets, name, draw_file, scales=(3,)):
 
 
 CAST_DRAW = {"CastAna": draw_ana, "CastIvan": draw_ivan, "CastBaka": draw_baka}
-CAST_MOODS = {"": "neutral", "Happy": "happy", "Sad": "sad"}
+CAST_MOODS = {"": "neutral", "Happy": "happy", "Sad": "sad", "Talk": "talk"}
 
 
 def main():

@@ -111,7 +111,7 @@ struct OnboardingView: View {
     }
 
     private func ask(_ question: String, _ cast: Cast = .fleka) -> some View {
-        SpeakerLine(cast: cast, height: 120) {
+        SpeakerLine(cast: cast, height: 140) {
             Text(question)
                 .font(Theme.font(19, .bold, relativeTo: .title3))
                 .foregroundStyle(Theme.ink)
@@ -192,7 +192,7 @@ struct OnboardingView: View {
 
     private var voicePage: some View {
         VStack(alignment: .leading, spacing: 16) {
-            SpeakerLine(cast: .fleka, height: 120) {
+            SpeakerLine(cast: .fleka, height: 140) {
                 HStack(spacing: 6) {
                     SpeakerGlyph(size: 22) { speaker.say("Dobar dan! Ja sam Fleka.") }
                         .accessibilityLabel("Play")

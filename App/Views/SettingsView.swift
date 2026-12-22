@@ -216,7 +216,7 @@ struct StartPointView: View {
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 18) {
-                SpeakerLine(cast: .fleka, height: 110) {
+                SpeakerLine(cast: .fleka, height: 140) {
                     Text("Already read some of Easy Croatian? Pick the chapter you're on.")
                         .font(Theme.font(18, .bold, relativeTo: .headline))
                         .foregroundStyle(Theme.ink)

@@ -6,6 +6,13 @@ import AVFoundation
 final class Speaker: NSObject, ObservableObject {
     private let synthesizer = AVSpeechSynthesizer()
     private var player: AVAudioPlayer?
+    /// True while the voice is reading, so the speaker on screen can move their mouth.
+    @Published private(set) var isSpeaking = false
+
+    override init() {
+        super.init()
+        synthesizer.delegate = self
+    }
 
     /// The highest-quality Croatian voice installed: premium, then enhanced, then the default one.
     var croatianVoice: AVSpeechSynthesisVoice? {
@@ -55,5 +62,19 @@ final class Speaker: NSObject, ObservableObject {
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
         try? session.setActive(true)
+    }
+}
+
+extension Speaker: AVSpeechSynthesizerDelegate {
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
+        Task { @MainActor in self.isSpeaking = true }
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        Task { @MainActor in self.isSpeaking = self.synthesizer.isSpeaking }
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        Task { @MainActor in self.isSpeaking = self.synthesizer.isSpeaking }
     }
 }

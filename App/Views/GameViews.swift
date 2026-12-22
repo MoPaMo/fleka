@@ -107,7 +107,7 @@ struct SpeedRoundView: View {
             Spacer()
             IconBadge(symbol: "stopwatch.fill", color: Theme.gold, edge: Theme.goldEdge, size: 130)
             Text("Speed round").font(Theme.heading(34, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
-            SpeakerLine(cast: .ivan, height: 120) {
+            SpeakerLine(cast: .ivan, height: 140) {
                 Text("60 seconds. Tap the right answer as fast as you can. A wrong tap only costs time.")
                     .font(Theme.font(17, .medium, relativeTo: .body))
                     .foregroundStyle(Theme.ink)

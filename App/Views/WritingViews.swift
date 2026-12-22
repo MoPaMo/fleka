@@ -17,7 +17,7 @@ struct WritingListView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    SpeakerLine(cast: .ana, height: 112) {
+                    SpeakerLine(cast: .ana, height: 140) {
                         Text(GeminiGrader.hasKey
                              ? "Write a sentence or two. Gemini checks it and explains each mistake."
                              : "Write a sentence or two, then compare with an example. Add a Gemini key in Settings to get every mistake explained.")
