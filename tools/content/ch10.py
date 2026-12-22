@@ -215,7 +215,7 @@ CH = chapter(10, [
     S("Restoran nije preskup.", "The restaurant isn't too expensive.", "very", bite=2, mean=["The restaurant is too expensive."]),
     # Practice
     X("Knjiga je poznata.", "The book is well-known.", "fem", chip=("poznat", "a", ["a", "o", "i"])),
-    X("Plaža je jako lijepa.", "The beach is very nice.", "fem very", wrong=["lijep"], mean=["The beach is quite nice."]),
+    X("Plaža je jako lijepa.", "The beach is very nice.", "very fem", wrong=["lijep"], mean=["The beach is quite nice."]),
     X("Kava je jaka.", "The coffee is strong.", "fem", pick=("jaka", ["jaka", "jak"]), mean=["The coffee is weak."]),
     X("Salata je svježa.", "The salad is fresh.", "fem", pick=("svježa", ["svježa", "svjež", "svježe"])),
     X("Pizza je slana.", "The pizza is salty.", "fem", wrong=["slan", "hladna"], mean=["The pizza is cold."]),

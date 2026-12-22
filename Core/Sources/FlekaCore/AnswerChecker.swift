@@ -34,7 +34,7 @@ public enum AnswerFlag: Sendable, Equatable {
     case wordOrder(expected: String)
 }
 
-/// "You wrote kava (N sg); this needs kavu (A sg)."
+/// The right word in the wrong form: "kava is the dictionary form. You need the object form: kavu."
 public struct Diagnosis: Sendable, Equatable {
     public let typed: String
     public let typedTags: String
@@ -43,8 +43,24 @@ public struct Diagnosis: Sendable, Equatable {
     public let lemma: String
 
     public var message: String {
-        "You wrote \(typed) (\(typedTags)); this needs \(expected) (\(expectedTags))."
+        let yours = Diagnosis.name(typedTags), needed = Diagnosis.name(expectedTags)
+        if yours == needed { return "Not **\(typed)** but **\(expected)**." }
+        return "**\(typed)** is \(yours). You need \(needed): **\(expected)**."
     }
+
+    /// What a form is called when Fleka talks to you.
+    static func name(_ tags: String) -> String { names[tags] ?? tags }
+
+    static let names: [String: String] = [
+        "N sg": "the dictionary form", "N/A sg": "the dictionary form", "A sg": "the object form", "A/G sg": "the object form",
+        "DL sg": "the form for *where* and *to whom*", "G sg": "the *of* form",
+        "inf": "the dictionary form", "pres-1": "the *I* form", "pres-2": "the *you* form for a friend", "pres-3": "the *he/she* form",
+        "pres-1pl": "the *we* form", "pres-2pl": "the polite *you* form", "pres-3pl": "the *they* form",
+        "masc": "masculine", "fem": "feminine", "neut": "neuter", "neut, or plural (only women)": "neuter",
+        "masc before a noun, or plural (men or mixed)": "the form with -i", "fem A": "the feminine object form",
+        "A, male person or animal": "the object form for someone alive", "plural (only women)": "the form for several women",
+        "N": "the form for whoever does it", "A": "the object form",
+    ]
 }
 
 public struct CheckResult: Sendable, Equatable {

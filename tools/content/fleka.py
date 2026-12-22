@@ -580,6 +580,7 @@ def chapter(num, points, tip, sentences, story=None):
         pts = [f"{cid}.{p}" for p in s["points"]]
         for p in pts:
             assert p in rules, f"{sid}: unknown point {p}"
+        assert max(s["points"], key=order.get) == s["points"][0], f"{sid} {s['hr']}: list the newest point first"
         assert 1 <= s["bite"] <= bites[s["points"][0]], f"{sid} {s['hr']}: {s['points'][0]} has no bite {s['bite']}"
         why = s["why"] or rules[pts[0]]
         base = {"points": pts, "sentence": sid}

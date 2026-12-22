@@ -139,7 +139,7 @@ CH = chapter(7, [
     S("Danas se brijem.", "I'm shaving today.", "second se-self", pick=("se", ["se", "me"]), wrong=["brije"]),
     S("Ivan se budi.", "Ivan is waking up.", "second se-self", wrong=["budim", "pere"], mean=["Ivan is washing."]),
     S("Ana se često pere.", "Ana often washes.", "second se-self", mean=["Ana rarely washes."]),
-    S("Sutra se vraćam.", "I'm coming back tomorrow.", "second shift", wrong=["vraća"]),
+    S("Sutra se vraćam.", "I'm coming back tomorrow.", "shift second", bite=2, wrong=["vraća"]),
     S("Ne brijem se.", "I'm not shaving.", "second se-self", bite=2, wrong=["brije", "me"], mean=["I'm shaving."]),
     S("Goran se ne brije.", "Goran isn't shaving.", "second se-self", bite=2, mean=["Goran is shaving."], wrong=["brijem"]),
     S("Ivan se ne budi.", "Ivan isn't waking up.", "second se-self", bite=2, mean=["Ivan isn't waking Ana up."]),

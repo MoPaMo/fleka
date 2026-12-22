@@ -188,7 +188,7 @@ CH = chapter(12, [
     X("Što radiš?", "What are you doing? (to a friend)", "ti-vi", mean=["What are you doing? (polite)", "What is he doing?"], wrong=["radite", "Kamo"]),
     X("Voliš kavu.", "You like coffee. (to a friend)", "ti-vi", mean=["I like coffee.", "You like coffee. (polite)"], wrong=["Volite", "kava"]),
     X("Ne znam.", "I don't know.", "kako", mean=["I know.", "I don't want to."], wrong=["zna", "Nije"]),
-    X("Dobro jutro, kako ste?", "Good morning, how are you? (polite)", "greet kako", wrong=["si"], mean=["Good evening, how are you? (polite)"]),
+    X("Dobro jutro, kako ste?", "Good morning, how are you? (polite)", "kako greet", wrong=["si"], mean=["Good evening, how are you? (polite)"]),
     X("Bok, vidimo se u petak!", "Bye, see you on Friday!", "greet", bite=2, wrong=["petka"], mean=["Bye, see you on Saturday!"]),
     X("Kako se zove pas?", "What's the dog's name?", "name", wrong=["psa"], mean=["How is the dog?"], ask=[("Choose the answer.", ["Fleka.", "Fleku."], "Fleka.", "zvati se keeps the dictionary form.")]),
     X("Čaj i vodu, molim Vas.", "A tea and a water, please. (polite)", "please", wrong=["voda"], mean=["A coffee and a water, please. (polite)"]),

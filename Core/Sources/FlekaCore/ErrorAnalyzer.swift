@@ -8,7 +8,7 @@ public enum PracticeMode: String, Codable, Sendable, CaseIterable {
 public extension Exercise {
     var mode: PracticeMode {
         switch type {
-        case .meaning?, .pickForm?, .chips?, .spot?, .match?: return .choose
+        case .meaning?, .ask?, .pickForm?, .chips?, .spot?, .match?: return .choose
         case .build?: return .build
         case .hear?, .listen?: return .listen
         case .speak?: return .speak
@@ -97,7 +97,7 @@ public struct ErrorAnalyzer: Sendable {
         switch exercise.type {
         case .match?:
             return []
-        case .meaning?:
+        case .meaning?, .ask?:
             keys.formUnion(vocabulary.lemmas(of: exercise).map { SpotKey.word($0).raw })
         case .pickForm?, .chips?:
             if let answer = exercise.answer, let key = skill(of: Blank.fill(exercise.prompt ?? "", with: answer).word) { keys.insert(key) }
@@ -158,6 +158,11 @@ public struct ErrorAnalyzer: Sendable {
             return [Finding(key: nil, cause: .speech, typed: typed, expected: answer)]
         case .meaning?:
             return [Finding(key: point, cause: .meaning, typed: typed, expected: exercise.answer)]
+        case .ask?:
+            // "Who is she waiting for?" Goran. or Gorana.: one word in two forms shows the rule you missed.
+            let found = classify(typed: typed, expected: exercise.answer)
+            return [Finding(key: usable(found?.key) ?? point, cause: .choice, typed: typed, expected: exercise.answer,
+                            confusedWith: found?.confusedWith)]
         case .spot?:
             guard let pair = spotPair(exercise) else { return [Finding(key: point, cause: .unclear)] }
             let found = classify(typed: pair.wrong, expected: pair.right)
