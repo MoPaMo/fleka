@@ -86,7 +86,7 @@ struct OnboardingView: View {
                 .background(DownBubbleShape().fill(Theme.bg))
                 .overlay(DownBubbleShape().stroke(Theme.line, lineWidth: 2))
             Mascot(mood: .cheer).frame(height: 190)
-            Text("I'll take you along the Croatian coast, one grammar point at a time. Every chapter of Easy Croatian is a town, and every town has a stamp for your passport.")
+            Text("I'll take you across Croatia, one grammar point at a time. Every chapter of Easy Croatian is a town, and every town has a stamp for your passport.")
                 .font(Theme.font(18, .medium, relativeTo: .body))
                 .foregroundStyle(Theme.inkSoft)
                 .multilineTextAlignment(.center)
@@ -147,7 +147,7 @@ struct OnboardingView: View {
             OptionCard(selected: !knowsSome) {
                 knowsSome = false
             } label: {
-                choiceLabel("leaf.fill", Theme.green, Theme.greenEdge, "I'm new to Croatian", "Start in Zagreb with the alphabet.")
+                choiceLabel("leaf.fill", Theme.green, Theme.greenEdge, "I'm new to Croatian", "Start in \(Journey.stop(chapter: 1).town) with the alphabet.")
             }
             OptionCard(selected: knowsSome) {
                 knowsSome = true
@@ -157,7 +157,7 @@ struct OnboardingView: View {
             }
             if knowsSome {
                 StartPointPicker(chapters: content.chapters, number: $startChapter)
-                Text("Chapters before EC \(startChapter) count as done. Their grammar comes back in reviews.")
+                Text("Chapters before EC \(startChapter) count as done. Their grammar comes back in warm-ups and reviews.")
                     .font(Theme.font(15, .medium, relativeTo: .footnote)).foregroundStyle(Theme.inkSoft)
             }
         }

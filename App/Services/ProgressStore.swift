@@ -3,7 +3,14 @@ import FlekaCore
 
 /// What a lesson session plays: its exercises, plus the chapters that own their sentences and word forms.
 struct LessonPlan: Identifiable {
-    enum Kind { case lesson, review, mistakes, practice }
+    enum Kind { case lesson, review, mistakes, practice, test }
+
+    /// Where a passed test takes you, and how many mistakes end it.
+    struct Jump: Equatable {
+        let chapterID: String
+        let step: Int
+        let hearts: Int
+    }
 
     let id = UUID()
     let kind: Kind
@@ -16,6 +23,8 @@ struct LessonPlan: Identifiable {
     var chapterSteps: Int? = nil
     /// The weak spot this session practises.
     var spotKey: String? = nil
+    /// Set for a test: the locked step it opens.
+    var jump: Jump? = nil
 
     /// The chapter this step belongs to, and the step itself.
     var chapter: Chapter? { chapterID.flatMap { id in chapters.first { $0.id == id } } }
@@ -29,6 +38,13 @@ struct LessonPlan: Identifiable {
         if case let .story(story)? = pathStep { return story }
         return nil
     }
+    /// The chapters this step repeats, if it is a review on the path.
+    var reviewed: ClosedRange<Int>? {
+        if case let .review(range)? = pathStep { return range }
+        return nil
+    }
+    /// The chapter a passed test opens.
+    var target: Chapter? { jump.flatMap { jump in chapters.first { $0.id == jump.chapterID } } }
     /// The grammar point this step teaches, if it is a learn step.
     var learnedPoint: GrammarPoint? {
         if case let .learn(point)? = pathStep { return point }
@@ -53,6 +69,17 @@ struct LessonPlan: Identifiable {
                                              vocabulary: vocabulary, speaking: speaking)
         return LessonPlan(kind: .lesson, title: steps[index].title, exercises: playable(exercises),
                           chapters: earlier + [chapter], chapterID: chapter.id, step: index, chapterSteps: steps.count)
+    }
+
+    /// The test that opens a locked step: it covers everything you'd skip.
+    static func test(to chapter: Chapter, step: Int, in chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary,
+                     seed: UInt64 = .random(in: 0...UInt64.max)) -> LessonPlan? {
+        let points = progress.skipped(to: chapter, step: step, in: chapters)
+        let exercises = LessonPlanner.test(points: points, chapters: chapters, seed: seed, learner: Learner(progress), vocabulary: vocabulary)
+        guard !exercises.isEmpty else { return nil }
+        return LessonPlan(kind: .test, title: "Test: \(Journey.stop(chapter: chapter.number).town)", exercises: exercises,
+                          chapters: chapters, chapterID: nil, step: nil,
+                          jump: Jump(chapterID: chapter.id, step: step, hearts: LessonPlanner.testSize(points: points.count).hearts))
     }
 
     static func review(_ chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary) -> LessonPlan? {
@@ -195,13 +222,17 @@ final class ProgressStore: ObservableObject {
         let questsBefore = progress.quests(now: .now)
         let weakBefore = progress.weakSpots().map(\.key)
         progress.finish(model.summary, now: .now)
+        if let jump = model.plan.jump, let target = model.plan.target, model.testPassed {
+            progress.jump(to: target, step: jump.step, in: model.plan.chapters, now: .now)
+        }
         let weakAfter = progress.weakSpots().map(\.key)
         let unlocks = progress.claimAchievements()
         let monthly = progress.claimMonthlyBadge(now: .now)
         save()
         let after = model.plan.chapterID.map { progress.level($0) } ?? 0
         let newStamp = Set(progress.stamps.keys).subtracting(stampsBefore).first
-        let stampChapter = newStamp.flatMap { id in model.plan.chapters.first { $0.id == id }?.number }
+        // A passed test stamps every town on the way: no single one to celebrate.
+        let stampChapter = model.isTest ? nil : newStamp.flatMap { id in model.plan.chapters.first { $0.id == id }?.number }
         let today = progress.today(now: .now)
         if arguments.contains("-celebrate") {
             return Outcome(stepUnlocked: true, streakExtended: true, streak: progress.streak, todayXP: today.xp,
@@ -352,23 +383,31 @@ final class ProgressStore: ObservableObject {
 
     // MARK: - Demo
 
-    /// For CI screenshots: a learner who has visited the towns of EC 1–9 and is two steps into EC 10.
+    /// For CI screenshots: a learner who has visited the towns of EC 1–9 and is two steps into EC 10,
+    /// or as far as -demoChapter and -demoStep say.
     private static func demoProgress() -> CourseProgress {
         var demo = CourseProgress()
         let calendar = Calendar.current
+        let arguments = ProcessInfo.processInfo.arguments
+        func number(after flag: String) -> Int? {
+            guard let index = arguments.firstIndex(of: flag), arguments.indices.contains(index + 1) else { return nil }
+            return Int(arguments[index + 1])
+        }
+        let current = number(after: "-demoChapter") ?? 10
+        let stepsDone = number(after: "-demoStep") ?? 2
         let chapters = (Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "chapters") ?? [])
             .compactMap { try? JSONDecoder().decode(Chapter.self, from: Data(contentsOf: $0)) }
             .sorted { $0.number < $1.number }
         func daysAgo(_ n: Int) -> Date { calendar.date(byAdding: .day, value: -n, to: .now) ?? .now }
         var pointIndex = 0
-        for chapter in chapters where chapter.number <= 10 {
+        for chapter in chapters where chapter.number <= current {
             let steps = LessonPlanner.steps(for: chapter).count
-            let done = chapter.number < 10
-            demo.levels[chapter.id] = done ? steps : 2
-            let points = done ? chapter.grammarPoints : Array(chapter.grammarPoints.prefix(1))
+            let done = chapter.number < current
+            demo.levels[chapter.id] = done ? steps : stepsDone
+            let points = done ? chapter.grammarPoints : Array(chapter.grammarPoints.prefix(max(1, stepsDone - 1)))
             demo.introducedPoints.formUnion(points.map(\.id))
             demo.seenWords.formUnion((chapter.words ?? []).map(\.lemma))
-            if done { demo.stamps[chapter.id] = CourseProgress.day(daysAgo(40 - chapter.number * 4), calendar) }
+            if done { demo.stamps[chapter.id] = CourseProgress.day(daysAgo(max(0, 40 - chapter.number * 4)), calendar) }
             for point in points {
                 pointIndex += 1
                 let age = Double(pointIndex % 9 + 1)

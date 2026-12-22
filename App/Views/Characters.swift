@@ -19,15 +19,15 @@ enum Cast: String, CaseIterable {
         }
     }
 
-    /// The mouth-open frame shown every other beat while the voice reads.
-    var talkImage: String { self == .fleka ? "Fleka" : rawValue + "Talk" }
+    /// The mouth-open frame shown every other beat while the voice reads: the same pose, so nothing else moves.
+    var talkImage: String { rawValue + "Talk" }
 
-    /// The image for a mood: CastAna, CastAnaHappy, CastAnaSad; Fleka uses its own moods.
+    /// The image for a mood: CastAna, CastAnaHappy, CastAnaSad; Fleka has moods of his own.
     func image(_ mood: CastMood) -> String {
         if self == .fleka {
             switch mood {
-            case .neutral: return "FlekaHappy"
-            case .happy: return "FlekaCheer"
+            case .neutral: return "Fleka"
+            case .happy: return "FlekaHappy"
             case .sad: return "FlekaOops"
             }
         }
@@ -61,33 +61,38 @@ struct CharacterView: View {
     @State private var breathe = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    /// Mouth open or closed, beat by beat: uneven, like syllables.
+    private static let syllables = [true, false, true, true, false, true, false, false]
+    /// CI recordings: -talk moves the mouth without a voice.
+    private static let alwaysTalks = ProcessInfo.processInfo.arguments.contains("-talk")
+
     var body: some View {
         Group {
             if silhouette {
                 Image(cast.image(.neutral)).resizable().renderingMode(.template).scaledToFit().foregroundStyle(Theme.stone)
-            } else if talking && mood == .neutral {
-                TimelineView(.periodic(from: .now, by: 0.13)) { context in
-                    let open = Int(context.date.timeIntervalSinceReferenceDate / 0.13) % 2 == 0
-                    Image(open ? cast.talkImage : cast.image(.neutral)).resizable().scaledToFit()
+            } else if (talking || Self.alwaysTalks) && mood == .neutral && !reduceMotion {
+                TimelineView(.periodic(from: .now, by: 0.18)) { context in
+                    let beat = Int(context.date.timeIntervalSinceReferenceDate / 0.18) % Self.syllables.count
+                    Image(Self.syllables[beat] ? cast.talkImage : cast.image(.neutral)).resizable().scaledToFit()
                 }
             } else {
                 Image(cast.image(mood)).resizable().scaledToFit()
             }
         }
         .scaleEffect(x: mirrored ? -1 : 1, y: 1)
-        .scaleEffect(x: 1, y: breathe ? 1.025 : 1, anchor: .bottom)
-        .scaleEffect(pop ? 1.08 : 1, anchor: .bottom)
+        .scaleEffect(x: 1, y: breathe ? 1.015 : 1, anchor: .bottom)
+        .scaleEffect(pop ? 1.04 : 1, anchor: .bottom)
         .accessibilityHidden(true)
         .onChange(of: mood) { _, _ in
             guard !reduceMotion else { return }
-            withAnimation(.spring(response: 0.18, dampingFraction: 0.5)) { pop = true }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { pop = false }
+            withAnimation(.easeOut(duration: 0.15)) { pop = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) { pop = false }
             }
         }
         .onAppear {
             guard idle, !reduceMotion, !silhouette else { return }
-            withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { breathe = true }
+            withAnimation(.easeInOut(duration: 2.6).repeatForever(autoreverses: true)) { breathe = true }
         }
     }
 }

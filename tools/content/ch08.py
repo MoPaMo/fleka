@@ -1,5 +1,5 @@
 """EC 8: the weather and other sentences with je, very and too, nije."""
-from fleka import (BITE, L, P, Q, S, Story, T, X, chapter, decoys, forms, means, noun_a, noun_thing, phrases, show, verbs)
+from fleka import (BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, noun_a, noun_thing, phrases, verbs)
 
 noun_a("kiša", "kišu", "kiše", "kiši")
 noun_thing("snijeg", "snijega", "snijegu")
@@ -9,7 +9,7 @@ puhati puše
 """)
 means("""
 hladno: cold
-biti: is
+biti: to be
 toplo: warm
 kasno: late
 rano: early
@@ -46,7 +46,7 @@ uopće nije > uopće ne
 forms("""
 je: biti
 """)
-show("biti: je")
+form_means("je: is")
 decoys("""
 hladno: toplo
 kasno: rano

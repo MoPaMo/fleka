@@ -130,6 +130,13 @@ final class LessonModel: ObservableObject {
                 missedItems = [MissedItem(id: "a", question: "My sister is eating an apple.", answer: "Sestra jede jabuku."),
                                MissedItem(id: "b", question: "I'm not tired.", answer: "Nisam umoran.")]
             }
+            // The result of a review or a test needs answers; -failTest gets a third of them wrong.
+            if plan.reviewed != nil || isTest {
+                let gap = arguments.contains("-failTest") ? 3 : 8
+                attempts = queue.enumerated().map { Attempt(exercise: $1, right: $0 % gap != 1) }
+                missed = Set(attempts.filter { !$0.right }.map(\.exercise.id))
+                firstTryCorrect = total - missed.count
+            }
             phase = .finished
         } else if arguments.contains("-showFeedback"), let exercise = current {
             var solution = exercise.acceptedAnswers.first
@@ -166,6 +173,24 @@ final class LessonModel: ObservableObject {
         return answered == 0 ? 1 : Double(firstTryCorrect) / Double(answered)
     }
     var isPerfect: Bool { missed.isEmpty && firstTryCorrect > 0 }
+
+    /// A test to jump ahead: no cards, no hints, nothing comes back, and every mistake costs a heart.
+    var isTest: Bool { plan.jump != nil }
+    var hearts: Int? { plan.jump.map { max(0, $0.hearts - missed.count) } }
+    var testPassed: Bool { (hearts ?? 0) > 0 && index >= queue.count }
+    private var isOver: Bool { index >= queue.count || hearts == 0 }
+
+    /// The rules this session asked for, by how they went.
+    var ruleResults: (solid: [GrammarPoint], shaky: [GrammarPoint]) {
+        var solid: [GrammarPoint] = []
+        var shaky: [GrammarPoint] = []
+        for attempt in attempts {
+            guard let id = attempt.exercise.points?.first, let point = points[id], !solid.contains(point), !shaky.contains(point) else { continue }
+            let missedOnce = attempts.contains { !$0.right && $0.exercise.points?.first == id }
+            if missedOnce { shaky.append(point) } else { solid.append(point) }
+        }
+        return (solid, shaky)
+    }
     var perfectBonus: Int { isPerfect ? 5 : 0 }
     /// Words met for the first time in this lesson, shown in purple.
     var newWords: Set<String> { seenNow.subtracting(knownWords) }
@@ -191,7 +216,7 @@ final class LessonModel: ObservableObject {
     }
 
     var pendingTeach: Teaching? {
-        guard let exercise = current, !isShowingFeedback else { return nil }
+        guard let exercise = current, !isShowingFeedback, !isTest else { return nil }
         for (position, id) in (exercise.points ?? []).enumerated() where !knownPoints.contains(id) {
             guard let point = points[id] else { continue }
             let needed = position == 0 ? min(exercise.part, point.bites) : point.bites
@@ -222,7 +247,7 @@ final class LessonModel: ObservableObject {
 
     /// Words of the coming exercise you have never met: each gets a card first.
     var pendingWords: [Word] {
-        guard !skipWordCards, pendingTeach == nil, let exercise = current, !isShowingFeedback else { return [] }
+        guard !skipWordCards, !isTest, pendingTeach == nil, let exercise = current, !isShowingFeedback else { return [] }
         return words(for: exercise).filter { !$0.isName && !knownWords.contains($0.lemma) && !seenNow.contains($0.lemma) }
     }
 
@@ -238,6 +263,9 @@ final class LessonModel: ObservableObject {
 
     /// You looked up the words of this sentence.
     func countHint() { usedHint = true }
+
+    /// Words of this exercise you had never met when the session began. A test tells you what they mean: it's about the rules.
+    func unmet(in exercise: Exercise) -> [Word] { words(for: exercise).filter { !$0.isName && !knownWords.contains($0.lemma) } }
 
     func words(for exercise: Exercise) -> [Word] {
         if let pairs = exercise.pairs {
@@ -298,7 +326,7 @@ final class LessonModel: ObservableObject {
             combo = 0
             if firstTry {
                 missed.insert(exercise.id)
-                queue.append(exercise)
+                if !isTest { queue.append(exercise) }
                 if let answer = solution ?? exercise.acceptedAnswers.first {
                     let question = exercise.en ?? sentence(for: exercise)?.en ?? exercise.prompt ?? ""
                     missedItems.append(MissedItem(id: exercise.id, question: question, answer: answer))
@@ -384,7 +412,7 @@ final class LessonModel: ObservableObject {
         index += 1
         shownAt = Date()
         usedHint = false
-        phase = index >= queue.count ? .finished : .answering
+        phase = isOver ? .finished : .answering
     }
 
     /// "Can't listen now" / "Can't speak now": skips this item and every later one of those kinds.
@@ -399,18 +427,22 @@ final class LessonModel: ObservableObject {
         index += 1
         shownAt = Date()
         usedHint = false
-        phase = index >= queue.count ? .finished : .answering
+        phase = isOver ? .finished : .answering
     }
 
     var summary: LessonSummary {
         // Questions in a story are about the story: nothing to repeat in the mistakes review.
         let isStory = plan.story != nil
+        // A failed test says nothing about grammar you haven't been taught.
+        let failed = isTest && !testPassed
+        let counted = failed ? attempts.filter { Set($0.exercise.points ?? []).isSubset(of: knownPoints) } : attempts
+        let wrong = failed ? missed.intersection(counted.map(\.exercise.id)) : missed
         var summary = LessonSummary(chapterID: plan.chapterID, step: plan.step, xp: xp + perfectBonus,
-                      results: Blame.results(attempts),
-                      seen: seenNow, introduced: introducedNow, bestCombo: bestCombo, accuracy: accuracy,
-                      isReview: plan.kind != .lesson, spoken: spoken, missed: isStory ? [] : missed, correct: isStory ? [] : rightFirstTime,
+                      results: Blame.results(counted),
+                      seen: failed ? [] : seenNow, introduced: introducedNow, bestCombo: bestCombo, accuracy: accuracy,
+                      isReview: plan.kind != .lesson || plan.reviewed != nil, spoken: spoken, missed: isStory ? [] : wrong, correct: isStory ? [] : rightFirstTime,
                       perfect: isPerfect, chapterSteps: plan.chapterSteps)
-        summary.attempts = attempts
+        summary.attempts = counted
         summary.sentences = practised
         return summary
     }

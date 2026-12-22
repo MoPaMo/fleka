@@ -93,6 +93,13 @@ public struct Word: Codable, Sendable, Equatable, Hashable {
     public var entry: String { show ?? lemma }
     /// Ana, Goran: recognised without a word card.
     public var isName: Bool { en == "a name" }
+    /// The meaning without remarks, short enough for a button: "here", not "here (to this place)".
+    public var brief: String {
+        var text = en.prefix { $0 != "(" && $0 != ";" }
+        if text.count > 18, let comma = text.firstIndex(of: ",") { text = text[..<comma] }
+        let trimmed = text.trimmingCharacters(in: .whitespaces)
+        return trimmed.isEmpty ? en : trimmed
+    }
 
     public init(form: String, lemma: String, en: String, g: String? = nil, show: String? = nil) {
         self.form = form

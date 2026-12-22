@@ -10,6 +10,10 @@ on:
       - "project.yml"
       - ".github/workflows/ios.yml"
   workflow_dispatch:
+    inputs:
+      shots:
+        description: "Screens to photograph, as a pattern of names such as ^7 or 01|17 (empty: all of them)"
+        default: ""
 
 permissions:
   contents: write
@@ -24,6 +28,8 @@ jobs:
     env:
       BUILD_NUMBER: ${{ github.run_number }}
       VERSION: 0.1.${{ github.run_number }}
+      # Each screen takes about 14 seconds, so a release only photographs a few.
+      SHOTS: ${{ github.event_name == 'workflow_dispatch' && (inputs.shots || '.') || '^(01|05|33|71|79|80|81)-' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -52,6 +58,25 @@ jobs:
           zip -qry Fleka.ipa Payload
           ls -la Fleka.ipa
 
+      # Before the screenshots, which take much longer than the build: screens are checked on the branch.
+      - name: Release and AltStore feed
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-$BUILD_NUMBER"
+          NOTES="$(git log -1 --pretty=%s)"
+          gh release create "$TAG" Fleka.ipa --title "Fleka $VERSION" --notes "$NOTES" --target "$GITHUB_SHA"
+          python3 -I tools/altstore/make_source.py --source altstore/source.json --version "$VERSION" \
+            --build "$BUILD_NUMBER" --ipa Fleka.ipa \
+            --url "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Fleka.ipa" \
+            --repo "$GITHUB_REPOSITORY" --notes "$NOTES"
+          git config user.name "fleka-bot"
+          git config user.email "fleka-bot@users.noreply.github.com"
+          git add altstore/source.json
+          git commit -m "AltStore feed: $VERSION [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+
       - name: Build for simulator
         run: |
           xcodebuild -project Fleka.xcodeproj -scheme Fleka -configuration Debug \
@@ -66,11 +91,24 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           APP=build-sim/Build/Products/Debug-iphonesimulator/Fleka.app
           xcrun simctl install "$UDID" "$APP"
+          wanted() { [[ "$1" =~ $SHOTS ]]; }
           shot() {
+            wanted "$1" || return 0
             name=$1; shift
             xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka "$@" > /dev/null
             sleep 7
             xcrun simctl io "$UDID" screenshot "ci-out/$name.png" > /dev/null
+          }
+          # A few seconds of video, to judge the animations.
+          clip() {
+            wanted "$1" || return 0
+            name=$1; shift
+            xcrun simctl io "$UDID" recordVideo --codec h264 --force "ci-out/$name.mov" 2> /dev/null & recorder=$!
+            sleep 2
+            xcrun simctl launch --terminate-running-process "$UDID" com.mopamo.fleka "$@" > /dev/null
+            sleep 9
+            kill -INT "$recorder" || true
+            wait "$recorder" || true
           }
           xcrun simctl ui "$UDID" appearance light
           shot 01-journey -demoProgress
@@ -125,6 +163,20 @@ jobs:
           shot 66-teach-numbers -screenshotLesson -screenshotChapter 9 -screenshotStep 0 -teachFirst -knowEarlier
           shot 67-teach-colors -screenshotLesson -demoProgress -screenshotChapter 11 -screenshotStep 0 -secondBite -knowEarlier
           shot 69-teach-ec18 -screenshotLesson -demoProgress -screenshotChapter 18 -screenshotStep 1 -secondBite -knowEarlier -teachAnswer
+          shot 70-locked -demoProgress -showLocked
+          shot 71-test -demoProgress -screenshotTest -screenshotChapter 12
+          shot 72-test-passed -demoProgress -screenshotTest -screenshotChapter 12 -finishNow
+          shot 73-test-failed -demoProgress -screenshotTest -screenshotChapter 12 -finishNow -failTest
+          shot 74-review -screenshotLesson -demoProgress -demoChapter 11 -demoStep 3 -screenshotChapter 11 -screenshotStep 3
+          shot 75-review-done -screenshotLesson -demoProgress -demoChapter 11 -demoStep 3 -screenshotChapter 11 -screenshotStep 3 -finishNow
+          shot 79-review-step -demoProgress -demoChapter 11 -demoStep 3 -showStep
+          shot 76-match -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -noTip -jumpTo match
+          shot 77-hints -screenshotLesson -demoProgress -screenshotChapter 13 -screenshotStep 5 -noTip -jumpTo build -showHints
+          shot 78-hints-ec18 -screenshotLesson -demoProgress -screenshotChapter 18 -screenshotStep 2 -noTip -jumpTo build -showHints
+          shot 80-hints-long -demoProgress -demoChapter 18 -screenshotItem ec17.s44.build -showHints
+          shot 81-test-build -demoProgress -screenshotTest -screenshotChapter 12 -jumpTo build
+          clip clip-finish -screenshotLesson -demoProgress -finishNow
+          clip clip-talk -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -noTip -jumpTo pickForm -talk
           shot 68-teach-ec16 -screenshotLesson -demoProgress -screenshotChapter 16 -screenshotStep 0 -teachFirst -knowEarlier
           shot 39-spot-wrong -screenshotLesson -screenshotChapter 10 -screenshotStep 6 -noTip -jumpTo spot -showFeedback
           xcrun simctl ui "$UDID" appearance dark
@@ -144,24 +196,6 @@ jobs:
           shot 49-flag-dark -screenshotLesson -noTip -jumpTo translate -showFeedback -showFlag
           shot 50-flag-list-dark -demoProgress -demoFlags -tab me -showSettings -showFlags
           shot 36-step-bubble-dark -demoProgress -showStep
-
-      - name: Release and AltStore feed
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TAG="build-$BUILD_NUMBER"
-          NOTES="$(git log -1 --pretty=%s)"
-          gh release create "$TAG" Fleka.ipa --title "Fleka $VERSION" --notes "$NOTES" --target "$GITHUB_SHA"
-          python3 -I tools/altstore/make_source.py --source altstore/source.json --version "$VERSION" \
-            --build "$BUILD_NUMBER" --ipa Fleka.ipa \
-            --url "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Fleka.ipa" \
-            --repo "$GITHUB_REPOSITORY" --notes "$NOTES"
-          git config user.name "fleka-bot"
-          git config user.email "fleka-bot@users.noreply.github.com"
-          git add altstore/source.json
-          git commit -m "AltStore feed: $VERSION [skip ci]"
-          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
 
       - name: Report to the ci-ios branch
         if: always()

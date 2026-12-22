@@ -1,5 +1,5 @@
 """EC 13: me, te, nas, vas, ga, ju; the whole of biti; hungry men and hungry women."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, forms, means, noun_a, noun_alive, phrases, show)
+from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, noun_a, noun_alive, phrases, show)
 
 for lemma, a, g, dl in [
     ("studentica", "studenticu", "studentice", "studentici"), ("profesorica", "profesoricu", "profesorice", "profesorici"),
@@ -23,7 +23,6 @@ ga: him; it (masculine or neuter)
 ju: her; it (feminine)
 mi: we
 vi: you (polite, several)
-biti: to be
 nisam: am not (ni + sam)
 student: student
 studentica: student (a woman)
@@ -48,8 +47,15 @@ mi: mi
 vi: vi
 nisi nismo niste: nisam
 """)
+form_means("""
+sam: I am
+smo: we are
+nisam: I'm not
+nisi: you're not
+nismo: we're not
+niste: you're not (polite)
+""")
 show("""
-biti: biti (sam, si, je, smo, ste)
 glumac: glumac (glumca)
 """)
 decoys("""

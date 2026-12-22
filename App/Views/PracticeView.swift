@@ -70,7 +70,7 @@ struct PracticeView: View {
                                 badge: progress.counter("speedRounds") == 0 ? "New" : nil) {
                         router.game = .speed
                     }
-                    PracticeRow(title: "On, ona, ono", subtitle: genderUnlocked ? "Sort nouns by gender" : "Opens in Opatija (EC 10)",
+                    PracticeRow(title: "On, ona, ono", subtitle: genderUnlocked ? "Sort nouns by gender" : "Opens in \(Journey.stop(chapter: 10).town) (EC 10)",
                                 symbol: "square.stack.3d.up.fill", color: Theme.red, edge: Theme.redEdge,
                                 badge: genderUnlocked && progress.counter("sorted") == 0 ? "New" : nil, enabled: genderUnlocked) {
                         router.game = .sort

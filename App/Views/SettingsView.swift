@@ -14,7 +14,6 @@ struct SettingsView: View {
     @AppStorage(Settings.remindersOn) private var remindersOn = false
     @State private var reminderTime = Settings.reminderDate
     @State private var showChecks = false
-    @State private var showStartPoint = false
     @State private var showFlags = ProcessInfo.processInfo.arguments.contains("-showFlags")
     @State private var importing = false
     @State private var pendingBackup: CourseProgress?
@@ -93,7 +92,6 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Button("Change where I start") { showStartPoint = true }
                     Button("Voice and speech check") { showChecks = true }
                     NavigationLink {
                         FlagsView()
@@ -103,7 +101,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Course")
                 } footer: {
-                    Text("Seen a wrong sentence? Tap the flag next to the result in a lesson.")
+                    Text("To skip ahead, tap a locked step on the path and take its test. Seen a wrong sentence? Tap the flag next to the result in a lesson.")
                 }
 
                 Section {
@@ -140,13 +138,6 @@ struct SettingsView: View {
         .onAppear { exportURL = store.exportFile() }
         .onChange(of: store.progress.flags) { _, flags in content.hide(flags) }
         .sheet(isPresented: $showChecks) { ChecksView() }
-        .sheet(isPresented: $showStartPoint) {
-            StartPointView(chapters: content.chapters) { number in
-                store.start(atChapter: number, chapters: content.chapters)
-                showStartPoint = false
-                message = number > 1 ? "EC 1 to \(number - 1) are marked as done. Your journey continues in \(Journey.stop(chapter: number).town)." : nil
-            }
-        }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
             switch result {
             case let .success(file):
@@ -214,41 +205,6 @@ extension Settings {
         set {
             let parts = Calendar.current.dateComponents([.hour, .minute], from: newValue)
             reminderTime = (parts.hour ?? 19) * 60 + (parts.minute ?? 0)
-        }
-    }
-}
-
-/// Pick the chapter to continue from; everything before it counts as done.
-struct StartPointView: View {
-    let chapters: [Chapter]
-    let choose: (Int) -> Void
-    @State private var number = 1
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            VStack(alignment: .leading, spacing: 18) {
-                SpeakerLine(cast: .fleka, height: 140) {
-                    Text("Already read some of Easy Croatian? Pick the chapter you're on.")
-                        .font(Theme.font(18, .bold, relativeTo: .headline))
-                        .foregroundStyle(Theme.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Text("Earlier chapters are marked as done, their grammar as learned and their towns as stamped.")
-                    .font(Theme.font(16, .medium, relativeTo: .body))
-                    .foregroundStyle(Theme.inkSoft)
-                StartPointPicker(chapters: chapters, number: $number)
-                Spacer()
-                Button(number == 1 ? "Start at the beginning" : "Continue from EC \(number)") { choose(number) }
-                    .buttonStyle(ChunkyButtonStyle())
-            }
-            .padding(20)
-            .background(Theme.bg.ignoresSafeArea())
-            .navigationTitle("Where to start")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-            }
         }
     }
 }

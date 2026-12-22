@@ -151,8 +151,13 @@ struct JourneyView: View {
                     let id = "\(chapter.id)-\(index)"
                     StepButton(step: step, chapter: chapter, index: index, count: steps.count,
                                status: status(index: index, level: level, unlocked: unlocked),
-                               isCurrent: id == currentNode, isFirst: level == 0) {
-                        router.lesson = .lesson(chapter, step: index, in: chapters, progress: progress, vocabulary: content.vocabulary)
+                               isCurrent: id == currentNode, isFirst: level == 0,
+                               testSize: { LessonPlanner.testSize(points: progress.skipped(to: chapter, step: index, in: chapters).count) }) {
+                        if status(index: index, level: level, unlocked: unlocked) == .locked {
+                            router.lesson = .test(to: chapter, step: index, in: chapters, progress: progress, vocabulary: content.vocabulary)
+                        } else {
+                            router.lesson = .lesson(chapter, step: index, in: chapters, progress: progress, vocabulary: content.vocabulary)
+                        }
                     }
                     .frame(height: Self.row)
                     // Room for the bobbing "Next" tag, so it doesn't touch the step above.
@@ -296,7 +301,7 @@ struct JourneyTopBar: View {
 
 // MARK: - Banner and dividers
 
-/// "UNIT 2 · EC 10–14 / Opatija → Motovun", in the unit's colour, with the guidebook on the right.
+/// "UNIT 2 · EC 10–19 / Zagreb → Rab", in the unit's colour, with the guidebook on the right.
 struct UnitBanner: View {
     let unit: Int
     let name: String
@@ -339,7 +344,7 @@ struct UnitBanner: View {
     }
 }
 
-/// "—— Opatija · Gender ——": where a town begins. Tap it for the chapter summary.
+/// "—— Zagreb · Gender ——": where a town begins. Tap it for the chapter summary.
 struct TownDivider: View {
     let chapter: Chapter
     let stop: JourneyStop
@@ -395,6 +400,8 @@ struct StepButton: View {
     let status: Status
     let isCurrent: Bool
     let isFirst: Bool
+    /// How long the test to get here would be, if the step is locked.
+    let testSize: () -> (questions: Int, hearts: Int)
     let start: () -> Void
     @State private var showCard = false
     @State private var bob = false
@@ -406,6 +413,7 @@ struct StepButton: View {
         if status == .done { return "checkmark" }
         switch step {
         case .learn: return "star.fill"
+        case .review: return "arrow.triangle.2.circlepath"
         case let .practice(round): return round == 1 ? "dumbbell.fill" : "trophy.fill"
         case .story: return "book.fill"
         }
@@ -449,14 +457,16 @@ struct StepButton: View {
             }
         }
         .onAppear {
-            if isCurrent && ProcessInfo.processInfo.arguments.contains("-showStep") {
+            // CI screenshots: -showStep opens the next step's bubble, -showLocked that of the locked step after it.
+            let arguments = ProcessInfo.processInfo.arguments
+            if (isCurrent && arguments.contains("-showStep")) || (index == 3 && chapter.number == 10 && arguments.contains("-showLocked")) {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { showCard = true }
             }
             guard isCurrent, !reduceMotion else { return }
             withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { bob = true }
         }
         .popover(isPresented: $showCard, arrowEdge: .bottom) {
-            StepCard(step: step, chapter: chapter, index: index, count: count, status: status) {
+            StepCard(step: step, chapter: chapter, index: index, count: count, status: status, testSize: testSize) {
                 showCard = false
                 // Let the bubble close before the lesson covers the screen.
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { start() }
@@ -513,6 +523,7 @@ struct StepCard: View {
     let index: Int
     let count: Int
     let status: StepButton.Status
+    let testSize: () -> (questions: Int, hearts: Int)
     let start: () -> Void
 
     var body: some View {
@@ -527,7 +538,7 @@ struct StepCard: View {
                 .foregroundStyle(locked ? Theme.inkSoft : Color.white.opacity(0.88))
                 .fixedSize(horizontal: false, vertical: true)
             Button(action: start) {
-                Text(status == .done ? (isStory ? "Read again" : "Practise again") : locked ? "Jump here" : isStory ? "Read" : "Start")
+                Text(status == .done ? (isStory ? "Read again" : "Practise again") : locked ? "Take the test" : isStory ? "Read" : "Start")
             }
             .buttonStyle(locked ? ChunkyButtonStyle(.secondary) : ChunkyButtonStyle(.white(Theme.unitFill(chapter.unit))))
             .padding(.top, 6)
@@ -539,8 +550,12 @@ struct StepCard: View {
     private var detail: String {
         let place = "\(Journey.stop(chapter: chapter.number).town) · Step \(index + 1) of \(count)"
         switch (step, status) {
-        case (_, .locked): return "\(place). Finish the steps above first, or jump here if you know them."
+        case (_, .locked):
+            let test = testSize()
+            return "\(place). Opens once the steps before it are done. Know them already? \(test.questions) questions, \(test.hearts) hearts."
         case let (.learn(point), _): return "\(place). \(point.goal ?? "New grammar in small steps, then practice.")"
+        case let (.review(range), _):
+            return "\(place). The rules of EC \(range.lowerBound) to \(range.upperBound) once more, the shaky ones first."
         case let (.practice(round), _):
             return round == 1 ? "\(place). Mix the chapter's grammar together." : "\(place). Write and speak whole sentences."
         case let (.story(story), _): return "\(place). \(story.en): a short story to earn the stamp."
