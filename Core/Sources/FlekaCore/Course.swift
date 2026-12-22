@@ -88,6 +88,12 @@ public struct Word: Codable, Sendable, Equatable, Hashable {
     public let g: String?
     /// The dictionary entry with the form worth learning, as "pisati (piše)", where that differs from the lemma.
     public let show: String?
+    /// Its picture, by file name, and whether that says it all without the word beside it.
+    public var pic: String? = nil
+    public var clear: Bool? = nil
+
+    /// The picture, if it can stand for the word.
+    public var clearPicture: String? { clear == true ? pic : nil }
 
     /// What a word card prints.
     public var entry: String { show ?? lemma }
@@ -169,7 +175,7 @@ public struct AudioHint: Codable, Sendable, Equatable {
 }
 
 public enum ExerciseKind: String, Codable, Sendable {
-    case pickForm, chips, build, translate, listen, speak, meaning, ask, hear, match, spot, clitic, transform, aspect, grid, dialogue, write
+    case pickForm, chips, build, translate, listen, speak, meaning, ask, picture, hear, match, spot, clitic, transform, aspect, grid, dialogue, write
 }
 
 public struct Exercise: Codable, Sendable, Identifiable, Equatable {

@@ -314,7 +314,8 @@ struct NewWordsCard: View {
                                             .fixedSize(horizontal: false, vertical: true)
                                         Text(word.en).font(Theme.font(18, .medium, relativeTo: .title3)).foregroundStyle(Theme.inkSoft)
                                     }
-                                    Spacer()
+                                    Spacer(minLength: 0)
+                                    if let picture = word.pic { PictureView(name: picture, size: 60) }
                                 }
                                 .card()
                             }

@@ -48,6 +48,9 @@ struct JourneyView: View {
     var body: some View {
         VStack(spacing: 0) {
             JourneyTopBar(chapter: current?.chapter.number ?? chapters.last?.number ?? 1) { showGuidebook = true }
+            if !content.news.isEmpty {
+                NewsCard(chapters: content.news) { withAnimation { content.news = [] } }
+            }
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {

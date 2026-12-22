@@ -190,6 +190,8 @@ final class ProgressStore: ObservableObject {
     @Published private(set) var progress: CourseProgress
     private let url: URL
     private let demo: Bool
+    /// Screenshots run without network or saved progress.
+    var isDemo: Bool { demo }
     private let arguments = ProcessInfo.processInfo.arguments
 
     init() {

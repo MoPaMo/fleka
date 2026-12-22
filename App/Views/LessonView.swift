@@ -152,6 +152,8 @@ struct ExerciseHost: View {
             ChoiceExercise(exercise: exercise, model: model)
         case .meaning?, .ask?:
             MeaningExercise(exercise: exercise, model: model)
+        case .picture?:
+            PictureExercise(exercise: exercise, model: model)
         case .build?:
             BuildExercise(exercise: exercise, model: model, listening: false)
         case .hear?:

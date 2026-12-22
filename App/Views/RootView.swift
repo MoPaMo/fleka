@@ -53,8 +53,16 @@ struct RootView: View {
         }
         .onAppear(perform: launch)
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { refreshReminders() }
+            if phase == .active {
+                refreshReminders()
+                checkCourse()
+            }
         }
+        // A new course waits until the lesson or game is over.
+        .onChange(of: content.pending) { _, _ in useNewCourse() }
+        .onChange(of: router.lesson?.id) { _, _ in useNewCourse() }
+        .onChange(of: router.game) { _, _ in useNewCourse() }
+        .onChange(of: showOnboarding) { _, _ in useNewCourse() }
         .onChange(of: store.progress.lastPracticeDay) { _, _ in refreshReminders() }
     }
 
@@ -72,8 +80,21 @@ struct RootView: View {
         Reminders.reschedule(progress: progress, nextTown: nextTown)
     }
 
+    private func checkCourse() {
+        guard !store.isDemo else { return }
+        Task { await content.checkForUpdate() }
+    }
+
+    private func useNewCourse() {
+        guard content.pending != nil, router.lesson == nil, router.game == nil, !showOnboarding else { return }
+        content.usePending()
+        content.hide(store.progress.flags)
+        store.backfillStamps(chapters: content.chapters)
+    }
+
     private func launch() {
         guard !didLaunchHooks else { return }
+        checkCourse()
         didLaunchHooks = true
         Haptics.prepare()
         store.upgrade(for: content.allChapters)

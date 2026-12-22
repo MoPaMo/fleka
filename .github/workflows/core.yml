@@ -26,7 +26,7 @@ jobs:
       - name: Chapter files match their source in tools/content
         run: |
           python3 tools/content/build.py
-          git diff --exit-code content/chapters content/ids.json
+          git diff --exit-code content/chapters content/ids.json content/pack.json
       - name: Teaching cards explain every word they use
         run: python3 tools/check/cards.py
       - uses: actions/cache@v4
@@ -37,3 +37,32 @@ jobs:
         run: |
           pip install -q spylls
           python3 tools/check/dictionary.py
+
+  # The app downloads the course from the "course" branch, so nothing gets there before the tests above have passed.
+  publish:
+    needs: [swift, tools]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: publish-course
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the course pack
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          remote="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          version() { python3 -I -c 'import json,sys; print(json.load(sys.stdin)["version"])'; }
+          new=$(version < content/pack.json)
+          old=0
+          if git fetch -q --depth 1 "$remote" course; then old=$(git show FETCH_HEAD:pack.json | version); fi
+          echo "published: $old, here: $new"
+          [ "$new" -gt "$old" ] || exit 0
+          mkdir course && cp -R content/chapters content/pictures content/pack.json course/ && cd course
+          git init -q -b course
+          git config user.name "fleka-bot"
+          git config user.email "fleka-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "Course $new"
+          git push -qf "$remote" course

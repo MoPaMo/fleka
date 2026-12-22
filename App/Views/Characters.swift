@@ -269,6 +269,7 @@ private struct HintWord: View {
                 VStack(spacing: 10) {
                     ForEach(words, id: \.lemma) { word in
                         VStack(spacing: 2) {
+                            if let picture = word.pic { PictureView(name: picture, size: 44).padding(.bottom, 4) }
                             Text(word.entry).font(Theme.font(17, .heavy, relativeTo: .headline)).foregroundStyle(Theme.ink)
                             Text(word.en).font(Theme.font(17, .medium)).foregroundStyle(Theme.inkSoft)
                         }

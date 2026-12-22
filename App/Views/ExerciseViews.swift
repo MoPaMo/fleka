@@ -597,7 +597,7 @@ struct MatchExercise: View {
                                 OptionButton(text: word, look: look(word, picked: pickedLeft), fills: true) { tapLeft(word) }
                                     .disabled(matched.contains(word))
                                     .opacity(matched.contains(word) ? 0.45 : 1)
-                                OptionButton(text: meaning, look: look(meaning, picked: pickedRight), fills: true) { tapRight(meaning) }
+                                OptionButton(text: meaning, picture: picture(for: meaning), look: look(meaning, picked: pickedRight), fills: true) { tapRight(meaning) }
                                     .disabled(matched.contains(meaning))
                                     .opacity(matched.contains(meaning) ? 0.45 : 1)
                             }
@@ -625,6 +625,11 @@ struct MatchExercise: View {
             left = words
             right = meanings
         }
+    }
+
+    /// Words a picture shows clearly are matched to it, without the detour through English.
+    private func picture(for meaning: String) -> String? {
+        pairs.first { $0[1] == meaning }.flatMap { model.vocabulary.entry($0[0])?.clearPicture }
     }
 
     private func alignedRows(_ words: [String], _ meanings: [String]) -> Int {

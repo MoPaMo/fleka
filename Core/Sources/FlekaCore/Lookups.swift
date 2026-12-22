@@ -32,7 +32,7 @@ extension CourseProgress {
     mutating func bookWords(_ summary: LessonSummary, today: String) {
         var needed = summary.lookups
         for attempt in summary.attempts where !attempt.right {
-            for finding in attempt.findings where finding.cause == .word {
+            for finding in attempt.findings where finding.cause == .word || attempt.exercise.type == .picture {
                 if let key = finding.key, case let .word(lemma) = SpotKey(key) { needed[lemma] = attempt.exercise.sentence ?? "" }
             }
         }

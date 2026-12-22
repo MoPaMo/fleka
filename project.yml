@@ -22,6 +22,11 @@ targets:
       - path: content/chapters
         type: folder
         buildPhase: resources
+      - path: content/pictures
+        type: folder
+        buildPhase: resources
+      - path: content/pack.json
+        buildPhase: resources
       - path: content/audio
         type: folder
         buildPhase: resources
