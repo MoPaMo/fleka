@@ -232,7 +232,8 @@ public enum LessonPlanner {
             let closing = picker.closing(from: pool, length: 3)
             let fresh = Set(picker.new)
             let taught = before.union([point.id]).union(learner.points)
-            let picture = picker.picture(from: [chapter] + earlier, taught: taught, first: fresh, vocabulary: vocabulary, seed: seed)
+            let picture = picker.picture(from: [chapter] + earlier, taught: taught, first: fresh, teaching: point.id,
+                                         vocabulary: vocabulary, seed: seed)
             lesson = warmup + main + (picture.map { [$0] } ?? []) + closing
             lesson = familiar(lesson, known: learner.words, vocabulary: vocabulary)
             if let match = matchRound(for: main, first: fresh, vocabulary: vocabulary, seed: seed, id: "\(point.id).match") {
@@ -595,10 +596,12 @@ struct Picker {
     }
 
     /// "Which picture fits?": a sentence made of words you know, not used in this lesson, best about one of its new words.
-    func picture(from chapters: [Chapter], taught: Set<String>, first: Set<String>, vocabulary: Vocabulary, seed: UInt64) -> Exercise? {
+    func picture(from chapters: [Chapter], taught: Set<String>, first: Set<String>, teaching point: String? = nil, vocabulary: Vocabulary,
+                 seed: UInt64) -> Exercise? {
         var generator = SeededGenerator(seed: seed &+ 29)
         let pool = chapters.flatMap(\.exercises).filter {
             $0.type == .picture && taught.isSuperset(of: $0.points ?? []) && newWords($0).isEmpty && fresh($0)
+                && !($0.extra == true && $0.points?.first == point)  // kept for later practice
         }.shuffled(using: &generator)
         let own = pool.first { exercise in vocabulary.pictured(in: exercise).map { first.contains($0.lemma) } ?? false }
         return own ?? pool.first { !practised.contains($0.sentence ?? $0.id) } ?? pool.first

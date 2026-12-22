@@ -37,7 +37,7 @@ public struct ContentFolder: Sendable, Equatable {
         guard let data = try? Data(contentsOf: url.appendingPathComponent("pack.json")),
               let pack = try? JSONDecoder().decode(ContentPack.self, from: data),
               pack.format <= ContentPack.supportedFormat, pack.isSafe else { return nil }
-        self.url = url
+        self.url = URL(fileURLWithPath: url.path, isDirectory: true)
         self.pack = pack
     }
 
