@@ -13,6 +13,7 @@ GROUPS = {
     "place": """kuća=House, škola=School, bolnica=Hospital, planina=Snow-capped mountain, hotel=Hotel, grad=Cityscape""",
     "place/water": """plaža=Beach with umbrella, otok=Desert island, more=Water wave""",
     "thing": """knjiga=Closed book, novac=Money bag, televizija=Television, pismo=Envelope, prozor=Window, ključ=Key, torba=Handbag, slika=Framed picture, telefon=Mobile phone, poklon=Wrapped gift, karta=Ticket, vrata=Door, novine=Newspaper""",
+    "body": """oči=Eyes, uho=Ear, nos=Nose, zub=Tooth, noga=Leg, ruka=Raised hand, usta=Mouth""",
     "wear": """majica=T-shirt, jakna=Coat, hlače=Jeans, naočale=Glasses, cipela=Mans shoe""",
     "sport": """nogomet=Soccer ball, košarka=Basketball, šah=Chess pawn""",
     "weather": """kiša=Cloud with rain, snijeg=Snowflake, sunce=Sun, vjetar=Wind face""",
@@ -23,7 +24,7 @@ GROUPS = {
 # On word cards and in bubbles only: what they show is clear beside the word, not on its own.
 ALONE = """magarac=Donkey, mlijeko=Glass of milk, čaj=Teacup without handle, kolač=Cupcake, noć=Crescent moon, krv=Drop of blood, ljubav=Red heart, baka=Old woman, film=Clapper board, rođendan=Birthday cake, posao=Briefcase,
 restoran=Fork and knife with plate, hrast=Deciduous tree, selo=Houses, most=Bridge at night, student=Student, profesor=Man teacher,
-profesorica=Woman teacher, dijete=Child, zubar=Tooth, put=Motorway, poruka=Speech balloon, žena=Woman, brijati=Razor,
+profesorica=Woman teacher, dijete=Child, put=Motorway, poruka=Speech balloon, žena=Woman, brijati=Razor,
 smijati=Face with tears of joy, govoriti=Speaking head, sretan=Grinning face, tužan=Crying face, umoran=Weary face, oblačno=Cloud,
 vruće=Hot face, hladno=Cold face, kamen=Rock, drvo=Wood"""
 

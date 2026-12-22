@@ -197,7 +197,9 @@ def extra(hr, answers, tag_of):
     """Everything else to accept as a translation of hr, beyond the answers given."""
     out = list(answers)
     for text in list(out):
-        said = subject(text, tag_of)
+        # Not in "Od koga je to pismo?" or "Da, imam.": the pronoun can't just go in front there.
+        plain = not re.match(r"(Da|Ne)[ ,]*,|Da ", text) and not re.search(r"\b(li|koga|čega)\b", text)
+        said = subject(text, tag_of) if plain else None
         if said:
             out.append(said)
     # I'd like: the polite conditional is as good as želim.
@@ -206,7 +208,7 @@ def extra(hr, answers, tag_of):
             out += [f"{polite} bih {text[6:]}" for polite in ("Želio", "Željela", "Htio", "Htjela")]
     for a, b in SWAPS:
         for text in list(out):
-            if (text, a) in KEEP or (a == "još" and re.search(r"\bjoš jed(an|n)", text, re.IGNORECASE)):
+            if (text, a) in KEEP or (a == "još" and re.search(r"\bjoš (jed(an|n)|dv|tri|četiri)", text, re.IGNORECASE)):
                 continue
             new = swap(text, a, b)
             if new and new not in out:

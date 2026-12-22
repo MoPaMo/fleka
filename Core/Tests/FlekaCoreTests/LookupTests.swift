@@ -36,7 +36,7 @@ final class LookupTests: XCTestCase {
     }
 
     /// Words English often does without: the helper of the past (Ana worked), od in apple juice.
-    private static let silent: Set<String> = ["past³", "notpast³", "od", "biti", "se"]
+    private static let silent: Set<String> = ["past³", "notpast³", "od", "biti", "se", "li"]
 
     func testAWordCanHaveASecondMeaning() throws {
         func meanings(_ hr: String) throws -> [String] {
