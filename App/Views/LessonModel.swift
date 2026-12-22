@@ -52,6 +52,7 @@ final class LessonModel: ObservableObject {
     private var missed: Set<String> = []
     private var rightFirstTime: Set<String> = []
     let total: Int
+    let startedAt = Date()
 
     init(plan: LessonPlan, vocabulary: Vocabulary, progress: CourseProgress) {
         self.plan = plan
@@ -110,6 +111,8 @@ final class LessonModel: ObservableObject {
             }
             submit(correct: false, solution: solution, typed: "Sestra jede jabuka.",
                    lines: exercise.explain.map { [$0] } ?? [])
+        } else if arguments.contains("-showCorrect"), current != nil {
+            submit(correct: true, solution: nil, typed: "", lines: [])
         }
     }
 
@@ -119,6 +122,15 @@ final class LessonModel: ObservableObject {
     var accuracy: Double { total == 0 ? 1 : Double(firstTryCorrect) / Double(total) }
     var isPerfect: Bool { missed.isEmpty && total > 0 }
     var perfectBonus: Int { isPerfect ? 5 : 0 }
+    /// Words met for the first time in this lesson, shown in purple.
+    var newWords: Set<String> { seenNow.subtracting(knownWords) }
+
+    /// How long the lesson took, as "3:35".
+    func elapsedText(now: Date = .now) -> String {
+        let arguments = ProcessInfo.processInfo.arguments
+        let seconds = arguments.contains("-finishNow") ? 215 : max(0, Int(now.timeIntervalSince(startedAt)))
+        return String(format: "%d:%02d", seconds / 60, seconds % 60)
+    }
 
     func sentence(for exercise: Exercise) -> Sentence? { exercise.sentence.flatMap { sentences[$0] } }
     func sentence(id: String?) -> Sentence? { id.flatMap { sentences[$0] } }
@@ -266,7 +278,7 @@ final class LessonModel: ObservableObject {
         return (result.closestAnswer, lines)
     }
 
-    /// The solution with the words you didn't have shown in bold colour.
+    /// The solution with the words you didn't have in bold, underlined.
     private func highlight(_ solution: String, against typed: String?) -> AttributedString {
         guard let typed else { return AttributedString(solution) }
         let have = Set(Normalizer.foldedTokens(typed))
@@ -276,7 +288,7 @@ final class LessonModel: ObservableObject {
             var piece = AttributedString(String(part))
             let token = Normalizer.folded(String(part)).trimmingCharacters(in: .punctuationCharacters)
             if !token.isEmpty && !have.contains(token) {
-                piece[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] = Theme.oliveDark
+                piece[AttributeScopes.SwiftUIAttributes.UnderlineStyleAttribute.self] = .single
                 piece.inlinePresentationIntent = .stronglyEmphasized
             }
             out += piece

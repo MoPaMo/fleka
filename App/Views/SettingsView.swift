@@ -27,10 +27,9 @@ struct SettingsView: View {
             Form {
                 Section("Daily goal") {
                     Picker("XP per day", selection: Binding(get: { store.progress.dailyGoal }, set: { store.setDailyGoal($0) })) {
-                        Text("Casual · 10 XP · about 5 min").tag(10)
-                        Text("Regular · 20 XP · about 10 min").tag(20)
-                        Text("Serious · 30 XP · about 15 min").tag(30)
-                        Text("Intense · 50 XP · about 25 min").tag(50)
+                        ForEach(GoalOption.all) { option in
+                            Text("\(option.name) · \(option.id) XP · \(option.time)").tag(option.id)
+                        }
                     }
                     .pickerStyle(.inline)
                     .labelsHidden()
@@ -68,7 +67,7 @@ struct SettingsView: View {
                 Section {
                     if hasKey {
                         Label("Gemini key saved on this iPhone", systemImage: "checkmark.seal.fill")
-                            .foregroundStyle(Theme.olive)
+                            .foregroundStyle(Theme.greenText)
                         Button("Remove key", role: .destructive) {
                             Keychain.delete(account: GeminiGrader.keyAccount)
                             hasKey = false
@@ -113,13 +112,15 @@ struct SettingsView: View {
                     LabeledContent("Version", value: Self.version)
                     Link("Easy Croatian, the course Fleka follows", destination: URL(string: "https://www.easy-croatian.com/")!)
                     Link("Source code on GitHub", destination: URL(string: "https://github.com/MoPaMo/fleka")!)
-                    Text("Fleka is an unofficial companion to Easy Croatian. Display type: Fraunces, under the SIL Open Font License.")
+                    Text("Fleka is an unofficial companion to Easy Croatian. Ana, Ivan, Baka Mara and Fleka are drawn for this app.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(Theme.sand.ignoresSafeArea())
+            .background(Theme.bg.ignoresSafeArea())
+            .tint(Theme.blue)
+            .font(Theme.font(17, .medium, relativeTo: .body))
             .navigationTitle("Settings")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
@@ -215,8 +216,14 @@ struct StartPointView: View {
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 18) {
-                Text("Already read some of Easy Croatian? Pick the chapter you're on. Earlier chapters are marked as done, their grammar as learned and their towns as stamped.")
-                    .font(Theme.rounded(.body, .medium))
+                SpeakerLine(cast: .fleka, height: 110) {
+                    Text("Already read some of Easy Croatian? Pick the chapter you're on.")
+                        .font(Theme.font(18, .bold, relativeTo: .headline))
+                        .foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Text("Earlier chapters are marked as done, their grammar as learned and their towns as stamped.")
+                    .font(Theme.font(16, .medium, relativeTo: .body))
                     .foregroundStyle(Theme.inkSoft)
                 StartPointPicker(chapters: chapters, number: $number)
                 Spacer()
@@ -224,7 +231,7 @@ struct StartPointView: View {
                     .buttonStyle(ChunkyButtonStyle())
             }
             .padding(20)
-            .background(Theme.sand.ignoresSafeArea())
+            .background(Theme.bg.ignoresSafeArea())
             .navigationTitle("Where to start")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -244,15 +251,15 @@ struct StartPointPicker: View {
         HStack(spacing: 16) {
             StampView(stop: Journey.stop(chapter: number), chapter: number, unit: chapter?.unit ?? 1, collected: true, size: 84)
             VStack(alignment: .leading, spacing: 4) {
-                Text("EC \(number)").font(Theme.rounded(.caption, .heavy)).foregroundStyle(Theme.sea)
-                Text(Journey.stop(chapter: number).town).font(Theme.display(26)).foregroundStyle(Theme.ink)
-                Text(chapter?.title ?? "").font(Theme.rounded(.subheadline, .semibold)).foregroundStyle(Theme.inkSoft)
+                Text("EC \(number)").capsLabel(Theme.unitText(chapter?.unit ?? 1), size: 13)
+                Text(Journey.stop(chapter: number).town).font(Theme.heading(26)).foregroundStyle(Theme.ink)
+                Text(chapter?.title ?? "").font(Theme.font(15, .semibold, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
                     .lineLimit(2)
                 Stepper("Chapter \(number)", value: $number, in: 1...max(1, chapters.count))
                     .labelsHidden()
             }
         }
-        .paperCard()
+        .card()
     }
 }
 
@@ -267,33 +274,56 @@ struct GuidebookView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                ForEach(chapters) { chapter in
-                    Section {
-                        ForEach(chapter.grammarPoints) { grammar in
-                            Button {
-                                pointChapter = chapter
-                                point = grammar
-                            } label: {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(grammar.title).font(Theme.rounded(.body, .semibold)).foregroundStyle(Theme.ink)
-                                    if let rule = grammar.rule {
-                                        Text(rule).font(Theme.rounded(.footnote, .regular)).foregroundStyle(Theme.inkSoft)
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 22) {
+                    ForEach(chapters) { chapter in
+                        VStack(alignment: .leading, spacing: 10) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("EC \(chapter.number) · \(Journey.stop(chapter: chapter.number).town)")
+                                    .capsLabel(.white.opacity(0.85), size: 13)
+                                Text(chapter.title).font(Theme.heading(21, relativeTo: .title3)).foregroundStyle(.white)
+                            }
+                            .padding(16)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.unitFill(chapter.unit)))
+                            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.unitEdge(chapter.unit)).offset(y: 4))
+                            .accessibilityElement(children: .combine)
+                            .accessibilityAddTraits(.isHeader)
+                            VStack(spacing: 0) {
+                                ForEach(Array(chapter.grammarPoints.enumerated()), id: \.element.id) { index, grammar in
+                                    Button {
+                                        pointChapter = chapter
+                                        point = grammar
+                                    } label: {
+                                        HStack(spacing: 12) {
+                                            VStack(alignment: .leading, spacing: 4) {
+                                                Text(grammar.title).font(Theme.font(17, .bold, relativeTo: .body)).foregroundStyle(Theme.ink)
+                                                if let rule = grammar.rule {
+                                                    Text(rule).font(Theme.font(15, .medium, relativeTo: .footnote)).foregroundStyle(Theme.inkSoft)
+                                                        .multilineTextAlignment(.leading)
+                                                }
+                                            }
+                                            Spacer(minLength: 0)
+                                            Image(systemName: "chevron.right").font(.system(size: 14, weight: .heavy)).foregroundStyle(Theme.muted)
+                                        }
+                                        .padding(14)
+                                        .contentShape(Rectangle())
                                     }
+                                    .buttonStyle(.plain)
+                                    if index < chapter.grammarPoints.count - 1 { Divider().overlay(Theme.line) }
                                 }
                             }
+                            .card(padding: 2)
+                            if chapter.tip != nil {
+                                Button("Chapter summary") { tipChapter = chapter }
+                                    .buttonStyle(OutlineButtonStyle(text: Theme.unitText(chapter.unit)))
+                            }
                         }
-                        if chapter.tip != nil {
-                            Button("Chapter summary") { tipChapter = chapter }
-                                .font(Theme.rounded(.subheadline, .bold))
-                        }
-                    } header: {
-                        Text("\(Journey.stop(chapter: chapter.number).town) · EC \(chapter.number) · \(chapter.title)")
                     }
                 }
+                .padding(20)
             }
-            .scrollContentBackground(.hidden)
-            .background(Theme.sand.ignoresSafeArea())
+            .background(Theme.bg.ignoresSafeArea())
             .navigationTitle("Guidebook")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }

@@ -1,16 +1,45 @@
 import SwiftUI
 import FlekaCore
 
-// MARK: - Buttons
+// MARK: - Buttons: everything you can press stands on a thicker bottom edge and sinks when pressed
 
-/// Big rounded button with a solid edge that presses down. Sea blue unless told otherwise.
 struct ChunkyButtonStyle: ButtonStyle {
-    var fill: Color = Theme.seaFill
-    var edge: Color = Theme.seaFillEdge
-    var text: Color = .white
+    enum Kind {
+        /// Green: check, continue, start.
+        case primary
+        /// Blue: secondary actions.
+        case secondary
+        case danger
+        case gold
+        /// White, for buttons on a coloured card; the text takes the card's colour.
+        case white(Color)
+    }
+
+    var fill: Color
+    var edge: Color
+    var text: Color
+    var height: CGFloat = 50
+
+    init(_ kind: Kind = .primary, height: CGFloat = 50) {
+        self.height = height
+        switch kind {
+        case .primary: (fill, edge, text) = (Theme.green, Theme.greenEdge, Theme.onGreen)
+        case .secondary: (fill, edge, text) = (Theme.blue, Theme.blueEdge, Theme.onBlue)
+        case .danger: (fill, edge, text) = (Theme.red, Theme.redEdge, .white)
+        case .gold: (fill, edge, text) = (Theme.gold, Theme.goldEdge, Theme.onLight)
+        case let .white(color): (fill, edge, text) = (.white, Color.black.opacity(0.2), color)
+        }
+    }
+
+    init(fill: Color, edge: Color, text: Color = .white, height: CGFloat = 50) {
+        self.fill = fill
+        self.edge = edge
+        self.text = text
+        self.height = height
+    }
 
     func makeBody(configuration: ButtonStyleConfiguration) -> some View {
-        ChunkyButton(configuration: configuration, fill: fill, edge: edge, text: text)
+        ChunkyButton(configuration: configuration, fill: fill, edge: edge, text: text, height: height)
     }
 
     private struct ChunkyButton: View {
@@ -18,105 +47,107 @@ struct ChunkyButtonStyle: ButtonStyle {
         let fill: Color
         let edge: Color
         let text: Color
+        let height: CGFloat
         @Environment(\.isEnabled) private var isEnabled
 
         var body: some View {
-            let pressed = configuration.isPressed
+            let pressed = configuration.isPressed && isEnabled
             configuration.label
-                .font(Theme.rounded(.headline))
-                .foregroundStyle(isEnabled ? text : Theme.inkSoft)
-                .frame(maxWidth: .infinity, minHeight: 52)
+                .font(Theme.font(16, .heavy, relativeTo: .headline))
+                .textCase(.uppercase)
+                .tracking(0.8)
+                .multilineTextAlignment(.center)
+                .foregroundStyle(isEnabled ? text : Theme.muted)
+                .padding(.horizontal, 16)
+                .frame(maxWidth: .infinity, minHeight: height)
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .fill(isEnabled ? fill : Theme.stone)
-                        .shadow(color: isEnabled ? edge : Theme.stoneDark, radius: 0, x: 0, y: pressed ? 0 : 4)
+                        .shadow(color: isEnabled ? edge : .clear, radius: 0, x: 0, y: pressed ? 0 : 4)
                 )
                 .offset(y: pressed ? 4 : 0)
-                .animation(.spring(response: 0.2, dampingFraction: 0.6), value: pressed)
+                .animation(.spring(response: 0.18, dampingFraction: 0.7), value: pressed)
         }
     }
 }
 
-/// A quieter button on paper: for "I don't know", "Skip" and secondary actions.
+/// An outlined button on the page: for "I don't know", "Skip" and other second choices.
 struct OutlineButtonStyle: ButtonStyle {
-    var text: Color = Theme.inkSoft
+    var text: Color = Theme.blueText
 
     func makeBody(configuration: ButtonStyleConfiguration) -> some View {
         let pressed = configuration.isPressed
         configuration.label
-            .font(Theme.rounded(.headline))
+            .font(Theme.font(16, .heavy, relativeTo: .headline))
+            .textCase(.uppercase)
+            .tracking(0.8)
+            .multilineTextAlignment(.center)
             .foregroundStyle(text)
-            .frame(maxWidth: .infinity, minHeight: 52)
+            .padding(.horizontal, 16)
+            .frame(maxWidth: .infinity, minHeight: 50)
             .background(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(Theme.paper)
+                    .fill(Theme.bg)
                     .shadow(color: Theme.line, radius: 0, x: 0, y: pressed ? 0 : 4)
             )
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 2))
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.line, lineWidth: 2))
             .offset(y: pressed ? 4 : 0)
-            .animation(.spring(response: 0.2, dampingFraction: 0.6), value: pressed)
+            .animation(.spring(response: 0.18, dampingFraction: 0.7), value: pressed)
     }
 }
 
-/// Plain pressable card (no styling of its own): scales a little when pressed.
+/// A card or tile that sinks a little when pressed, for rows that carry their own styling.
 struct PressableStyle: ButtonStyle {
     func makeBody(configuration: ButtonStyleConfiguration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.spring(response: 0.2, dampingFraction: 0.7), value: configuration.isPressed)
+            .offset(y: configuration.isPressed ? 2 : 0)
+            .scaleEffect(configuration.isPressed ? 0.985 : 1)
+            .animation(.spring(response: 0.18, dampingFraction: 0.7), value: configuration.isPressed)
     }
 }
 
-// MARK: - Surfaces and titles
+// MARK: - Cards
 
-/// A paper card: off-white with a hairline and a solid sand-coloured edge, like a postcard on a table.
-struct PaperCard: ViewModifier {
+/// An outlined card: a 2 pt border, thicker at the bottom.
+struct OutlinedCard: ViewModifier {
     var padding: CGFloat = 16
+    var border: Color = Theme.line
+    var fill: Color = Theme.bg
+    var radius: CGFloat = 16
 
     func body(content: Content) -> some View {
         content
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(Theme.paper)
-                    .shadow(color: Theme.line, radius: 0, x: 0, y: 3)
+                RoundedRectangle(cornerRadius: radius, style: .continuous)
+                    .fill(fill)
+                    .shadow(color: border, radius: 0, x: 0, y: 2)
             )
-            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Theme.line, lineWidth: 1.5))
+            .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(border, lineWidth: 2))
+            .padding(.bottom, 2)
     }
 }
 
 extension View {
-    func paperCard(padding: CGFloat = 16) -> some View { modifier(PaperCard(padding: padding)) }
+    func card(padding: CGFloat = 16, border: Color = Theme.line, fill: Color = Theme.bg) -> some View {
+        modifier(OutlinedCard(padding: padding, border: border, fill: fill))
+    }
 
-    /// The sand page behind every tab.
-    func sandBackground() -> some View { background(Theme.sand.ignoresSafeArea()) }
+    func paperCard(padding: CGFloat = 16) -> some View { card(padding: padding) }
 
+    func sandBackground() -> some View { background(Theme.bg.ignoresSafeArea()) }
 
-}
-
-/// A screen or section title in the display face, with an optional line under it.
-struct DisplayTitle: View {
-    let text: String
-    var subtitle: String?
-    var size: CGFloat = 30
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(text)
-                .font(Theme.display(size))
-                .foregroundStyle(Theme.ink)
-                .accessibilityAddTraits(.isHeader)
-            if let subtitle {
-                Text(subtitle).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
+    /// Small uppercase label: "UNIT 2", "NEW WORD", "RECENTS".
+    func capsLabel(_ color: Color = Theme.inkSoft, size: CGFloat = 14) -> some View {
+        font(Theme.font(size, .heavy, relativeTo: .caption))
+            .textCase(.uppercase)
+            .tracking(1)
+            .foregroundStyle(color)
     }
 }
 
-/// A tab's title bar: pinned above the scroll view, sand under the status bar, so content never
-/// scrolls under the clock.
+/// A tab's title bar, pinned above the scroll view so content never runs under the clock.
 struct TabHeader<Trailing: View>: View {
     let title: String
     @ViewBuilder var trailing: () -> Trailing
@@ -124,17 +155,17 @@ struct TabHeader<Trailing: View>: View {
     var body: some View {
         HStack(alignment: .center) {
             Text(title)
-                .font(Theme.display(30))
+                .font(Theme.heading(28))
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             trailing()
         }
+        .frame(minHeight: 44)
         .padding(.horizontal, 20)
         .padding(.top, 6)
         .padding(.bottom, 8)
-        .background(Theme.sand.ignoresSafeArea(edges: .top))
-        .overlay(alignment: .bottom) { Rectangle().fill(Theme.line.opacity(0.7)).frame(height: 1) }
+        .background(Theme.bg.ignoresSafeArea(edges: .top))
     }
 }
 
@@ -145,21 +176,92 @@ extension TabHeader where Trailing == EmptyView {
     }
 }
 
-/// A gentle sine wave, for banners.
-struct WaveShape: Shape {
-    var waves: Double = 3
-    var amplitude: CGFloat = 5
+/// "Skill practice", "Daily quests": a section heading.
+struct SectionTitle: View {
+    let text: String
+    var trailing: String? = nil
 
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.midY))
-        let steps = 60
-        for i in 0...steps {
-            let x = rect.minX + rect.width * CGFloat(i) / CGFloat(steps)
-            let angle = Double(i) / Double(steps) * waves * 2 * .pi
-            path.addLine(to: CGPoint(x: x, y: rect.midY + amplitude * CGFloat(sin(angle))))
+    var body: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(text).font(Theme.heading(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
+                .accessibilityAddTraits(.isHeader)
+            Spacer()
+            if let trailing {
+                Text(trailing).font(Theme.font(15, .bold, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
+            }
         }
-        return path
+    }
+}
+
+// MARK: - Badges and icons
+
+/// A round, raised icon with a shine: the practice rows' illustrations.
+struct IconBadge: View {
+    let symbol: String
+    let color: Color
+    let edge: Color
+    var size: CGFloat = 64
+
+    var body: some View {
+        ZStack {
+            Circle().fill(edge).offset(y: size * 0.06)
+            Circle().fill(color)
+            Circle().fill(.white.opacity(0.28))
+                .frame(width: size * 0.3, height: size * 0.3)
+                .offset(x: -size * 0.2, y: -size * 0.2)
+            Image(systemName: symbol)
+                .font(.system(size: size * 0.4, weight: .heavy))
+                .foregroundStyle(.white)
+                .shadow(color: edge, radius: 0, x: 0, y: 2)
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
+    }
+}
+
+/// "30+", "NEW": a red pill on a card's corner.
+struct CountBadge: View {
+    let text: String
+    var color: Color = Theme.red
+
+    var body: some View {
+        Text(text)
+            .font(Theme.font(14, .heavy, relativeTo: .caption))
+            .textCase(.uppercase)
+            .tracking(0.6)
+            .foregroundStyle(.white)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(Capsule().fill(color))
+            .overlay(Capsule().strokeBorder(Theme.bg, lineWidth: 2))
+    }
+}
+
+/// "NEW WORD", "NEW GRAMMAR": a small icon and a coloured label above a title.
+struct Tag: View {
+    let text: String
+    var symbol: String = "sparkles"
+    var color: Color = Theme.purpleText
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: symbol)
+                .font(.system(size: 15, weight: .heavy))
+                .foregroundStyle(.white)
+                .frame(width: 30, height: 30)
+                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(color))
+            Text(text).capsLabel(color, size: 16)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// A treasure chest, closed or open.
+struct ChestImage: View {
+    var open = false
+
+    var body: some View {
+        Image(open ? "ChestOpen" : "Chest").resizable().scaledToFit().accessibilityHidden(true)
     }
 }
 
@@ -175,10 +277,10 @@ struct LessonProgressBar: View {
             ZStack(alignment: .leading) {
                 Capsule().fill(Theme.stone)
                 Capsule()
-                    .fill(Theme.olive)
+                    .fill(Theme.green)
                     .frame(width: width)
                     .overlay(alignment: .top) {
-                        Capsule().fill(Color.white.opacity(0.35))
+                        Capsule().fill(Color.white.opacity(0.3))
                             .frame(width: max(0, width - 16), height: 4)
                             .padding(.top, 3)
                     }
@@ -192,7 +294,7 @@ struct LessonProgressBar: View {
     }
 }
 
-/// Fleka the Dalmatian in her sailor cap, in four moods, gently bouncing.
+/// Fleka the Dalmatian in her captain's cap, in four moods, gently bouncing.
 struct Mascot: View {
     enum Mood: String {
         case neutral = "Fleka", happy = "FlekaHappy", oops = "FlekaOops", cheer = "FlekaCheer"
@@ -207,7 +309,7 @@ struct Mascot: View {
             .resizable()
             .scaledToFit()
             .rotationEffect(.degrees(mood == .cheer && !reduceMotion ? (bounce ? -6 : 6) : 0))
-            .scaleEffect(bounce && !reduceMotion ? 1.05 : 1)
+            .scaleEffect(bounce && !reduceMotion ? 1.04 : 1)
             .onAppear {
                 guard !reduceMotion else { return }
                 withAnimation(.easeInOut(duration: mood == .cheer ? 0.4 : 1.1).repeatForever(autoreverses: true)) {
@@ -218,69 +320,85 @@ struct Mascot: View {
     }
 }
 
-/// Wraps its children onto new lines, like words in a sentence.
+/// Wraps its children onto new lines, like words in a sentence; rows can be centred.
 struct FlowLayout: Layout {
     var spacing: CGFloat = 8
+    var lineSpacing: CGFloat? = nil
+    var centered = false
+
+    private func rows(_ subviews: Subviews, maxWidth: CGFloat) -> [[(index: Int, size: CGSize)]] {
+        var rows: [[(index: Int, size: CGSize)]] = [[]]
+        var x: CGFloat = 0
+        for (index, subview) in subviews.enumerated() {
+            let size = subview.sizeThatFits(.unspecified)
+            if x > 0, x + size.width > maxWidth {
+                rows.append([])
+                x = 0
+            }
+            rows[rows.count - 1].append((index, size))
+            x += size.width + spacing
+        }
+        return rows
+    }
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let maxWidth = proposal.width ?? .infinity
-        var x: CGFloat = 0, y: CGFloat = 0, rowHeight: CGFloat = 0, width: CGFloat = 0
-        for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
-            if x > 0, x + size.width > maxWidth {
-                x = 0
-                y += rowHeight + spacing
-                rowHeight = 0
-            }
-            x += size.width + spacing
-            rowHeight = max(rowHeight, size.height)
-            width = max(width, x - spacing)
+        let rows = rows(subviews, maxWidth: maxWidth)
+        let gap = lineSpacing ?? spacing
+        var width: CGFloat = 0
+        var height: CGFloat = 0
+        for (i, row) in rows.enumerated() {
+            let rowWidth = row.reduce(0) { $0 + $1.size.width } + spacing * CGFloat(max(row.count - 1, 0))
+            width = max(width, rowWidth)
+            height += (row.map(\.size.height).max() ?? 0) + (i > 0 ? gap : 0)
         }
-        return CGSize(width: width, height: y + rowHeight)
+        return CGSize(width: centered && proposal.width != nil ? maxWidth : width, height: height)
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        var x = bounds.minX, y = bounds.minY, rowHeight: CGFloat = 0
-        for subview in subviews {
-            let size = subview.sizeThatFits(.unspecified)
-            if x > bounds.minX, x + size.width > bounds.maxX {
-                x = bounds.minX
-                y += rowHeight + spacing
-                rowHeight = 0
+        let gap = lineSpacing ?? spacing
+        var y = bounds.minY
+        for row in rows(subviews, maxWidth: bounds.width) {
+            let rowWidth = row.reduce(0) { $0 + $1.size.width } + spacing * CGFloat(max(row.count - 1, 0))
+            var x = centered ? bounds.minX + (bounds.width - rowWidth) / 2 : bounds.minX
+            let rowHeight = row.map(\.size.height).max() ?? 0
+            for item in row {
+                subviews[item.index].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(item.size))
+                x += item.size.width + spacing
             }
-            subview.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
-            x += size.width + spacing
-            rowHeight = max(rowHeight, size.height)
+            y += rowHeight + gap
         }
     }
 }
 
-/// A word tile for the sentence builder.
+/// A word tile for the sentence builder. A used tile leaves a grey placeholder of the same size.
 struct WordTile: View {
     let text: String
     var hidden = false
     var tint: Color? = nil
 
     var body: some View {
+        let border = tint ?? Theme.line
         Text(text)
-            .font(Theme.rounded(.title3, .semibold))
+            .font(Theme.font(19, .semibold, relativeTo: .title3))
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
             .foregroundStyle(hidden ? Color.clear : (tint ?? Theme.ink))
             .background(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(hidden ? Theme.stone.opacity(0.7) : (tint.map { $0.opacity(0.12) } ?? Theme.paper))
-                    .shadow(color: hidden ? .clear : (tint ?? Theme.line), radius: 0, x: 0, y: 3)
+                    .fill(hidden ? Theme.stone : (tint.map { $0.opacity(0.12) } ?? Theme.bg))
+                    .shadow(color: hidden ? .clear : border, radius: 0, x: 0, y: 2)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(tint ?? Theme.line, lineWidth: hidden ? 0 : 2)
+                    .strokeBorder(hidden ? Color.clear : border, lineWidth: 2)
             )
+            .padding(.bottom, 2)
             .accessibilityHidden(hidden)
     }
 }
 
-/// A selectable answer. After checking, it turns olive or coral.
+/// A selectable answer: an outlined card that turns blue when picked, then green or red.
 struct OptionButton: View {
     enum Look { case idle, selected, correct, wrong }
 
@@ -300,70 +418,89 @@ struct OptionButton: View {
         self.action = action
     }
 
-    private var tint: Color {
+    private var border: Color {
         switch look {
         case .idle: return Theme.line
-        case .selected: return Theme.sea
-        case .correct: return Theme.olive
-        case .wrong: return Theme.coral
+        case .selected: return Theme.blue
+        case .correct: return Theme.green
+        case .wrong: return Theme.red
+        }
+    }
+
+    private var fill: Color {
+        switch look {
+        case .idle: return Theme.bg
+        case .selected: return Theme.blueTint
+        case .correct: return Theme.greenTint
+        case .wrong: return Theme.redTint
+        }
+    }
+
+    private var ink: Color {
+        switch look {
+        case .idle: return Theme.ink
+        case .selected: return Theme.blueText
+        case .correct: return Theme.greenText
+        case .wrong: return Theme.redText
         }
     }
 
     var body: some View {
         Button(action: action) {
             Text(text)
-                .font(Theme.rounded(.title3, .semibold))
+                .font(Theme.font(19, .semibold, relativeTo: .title3))
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
-                .frame(maxWidth: .infinity, minHeight: 56)
-                .foregroundStyle(look == .idle ? Theme.ink : tint)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 14)
+                .frame(maxWidth: .infinity, minHeight: 58)
+                .foregroundStyle(ink)
                 .background(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(look == .idle ? Theme.paper : tint.opacity(0.14))
-                        .shadow(color: tint.opacity(look == .idle ? 1 : 0.6), radius: 0, x: 0, y: 3)
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(fill)
+                        .shadow(color: border, radius: 0, x: 0, y: 2)
                 )
-                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(tint, lineWidth: 2))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(border, lineWidth: 2))
+                .padding(.bottom, 2)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableStyle())
         .accessibilityAddTraits(look == .selected ? .isSelected : [])
         .accessibilityValue(look == .correct ? "correct" : look == .wrong ? "wrong" : "")
     }
 }
 
-/// Speaker buttons: normal speed and slow.
+/// The big speaker button and the slow one, for listening exercises.
 struct ListenButtons: View {
     let play: (_ slow: Bool) -> Void
 
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(alignment: .bottom, spacing: 16) {
             Button { play(false) } label: {
-                Image(systemName: "speaker.wave.2.fill").font(.title)
-                    .frame(width: 84, height: 70)
+                Image(systemName: "speaker.wave.2.fill").font(.system(size: 40, weight: .bold))
             }
-            .buttonStyle(ChunkyButtonStyle())
-            .frame(width: 84)
+            .buttonStyle(ChunkyButtonStyle(.secondary, height: 120))
+            .frame(width: 120)
             .accessibilityLabel("Play")
             Button { play(true) } label: {
-                Image(systemName: "tortoise.fill").font(.title3)
-                    .frame(width: 60, height: 52)
+                Image(systemName: "tortoise.fill").font(.system(size: 26, weight: .bold))
             }
-            .buttonStyle(ChunkyButtonStyle())
-            .frame(width: 60)
+            .buttonStyle(ChunkyButtonStyle(.secondary, height: 76))
+            .frame(width: 76)
             .accessibilityLabel("Play slowly")
         }
+        .frame(maxWidth: .infinity)
     }
 }
 
-/// A ring that fills up: the daily goal, a level.
+/// A ring that fills up: the daily goal, a level, the next step.
 struct ProgressRing: View {
     let value: Double
-    var color: Color = Theme.terracotta
+    var color: Color = Theme.gold
     var lineWidth: CGFloat = 6
+    var track: Color = Theme.stone
 
     var body: some View {
         ZStack {
-            Circle().stroke(Theme.stone, lineWidth: lineWidth)
+            Circle().stroke(track, lineWidth: lineWidth)
             Circle()
                 .trim(from: 0, to: CGFloat(min(max(value, 0), 1)))
                 .stroke(color, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
@@ -373,17 +510,38 @@ struct ProgressRing: View {
     }
 }
 
-/// A simple horizontal bar for quests, levels and goals.
+/// A thick bar for quests, levels and goals, with "1 / 2" written inside if you like.
 struct QuestBar: View {
     let value: Double
-    var color: Color = Theme.sun
-    var height: CGFloat = 12
+    var color: Color = Theme.gold
+    var height: CGFloat = 14
+    var label: String? = nil
 
     var body: some View {
+        let fraction = min(max(value, 0), 1)
         GeometryReader { geo in
             ZStack(alignment: .leading) {
                 Capsule().fill(Theme.stone)
-                Capsule().fill(color).frame(width: max(height, geo.size.width * CGFloat(min(max(value, 0), 1))))
+                if fraction > 0 {
+                    Capsule()
+                        .fill(color)
+                        .frame(width: max(height, geo.size.width * CGFloat(fraction)))
+                        .overlay(alignment: .top) {
+                            Capsule().fill(Color.white.opacity(0.28))
+                                .frame(height: max(2, height * 0.22))
+                                .padding(.horizontal, height * 0.5)
+                                .padding(.top, height * 0.18)
+                        }
+                }
+            }
+            .overlay {
+                if let label {
+                    Text(label)
+                        .font(Theme.font(max(12, height * 0.62), .heavy, relativeTo: .caption))
+                        .monospacedDigit()
+                        .foregroundStyle(fraction >= 0.5 ? Color.white : Theme.inkSoft)
+                        .shadow(color: .black.opacity(fraction >= 0.5 ? 0.18 : 0), radius: 0, x: 0, y: 1)
+                }
             }
         }
         .frame(height: height)
@@ -400,7 +558,7 @@ struct ConfettiView: View {
         let x: Double, vx: Double, vy: Double, spin: Double, size: Double, color: Int
     }
 
-    private static let colors: [Color] = [Theme.sea, Theme.sun, Theme.terracotta, Theme.olive, Theme.lavender, Theme.ice]
+    private static let colors: [Color] = [Theme.blue, Theme.gold, Theme.orange, Theme.green, Theme.purple, Theme.red]
     @State private var start = Date()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let pieces: [Piece] = {
@@ -451,12 +609,12 @@ struct StampView: View {
     var collected: Bool
     var size: CGFloat = 96
 
-    private var ink: Color { collected ? Theme.regionColor(unit) : Theme.stoneDark }
+    private var ink: Color { collected ? Theme.unitText(unit) : Theme.muted }
 
     var body: some View {
         ZStack {
             Circle()
-                .fill(collected ? ink.opacity(0.08) : Theme.paper)
+                .fill(collected ? ink.opacity(0.1) : Theme.bg)
             Circle()
                 .strokeBorder(ink, style: StrokeStyle(lineWidth: size * 0.03, dash: [size * 0.06, size * 0.035]))
             Circle()
@@ -493,25 +651,28 @@ struct StampView: View {
 struct MedalView: View {
     let status: AchievementStatus
     var size: CGFloat = 64
+    var pips = true
 
     var body: some View {
         VStack(spacing: 6) {
             ZStack {
                 Circle()
                     .fill(status.tier > 0 ? Theme.tierColor(status.tier) : Theme.stone)
-                    .shadow(color: status.tier > 0 ? Theme.tierColor(status.tier).opacity(0.5) : Theme.stoneDark, radius: 0, x: 0, y: 3)
+                    .shadow(color: status.tier > 0 ? Color.black.opacity(0.25) : Theme.stoneDark, radius: 0, x: 0, y: 3)
                 Circle()
-                    .strokeBorder(Color.white.opacity(status.tier > 0 ? 0.55 : 0.3), lineWidth: 3)
+                    .strokeBorder(Color.white.opacity(status.tier > 0 ? 0.55 : 0.25), lineWidth: 3)
                     .padding(5)
                 Image(systemName: status.icon)
                     .font(.system(size: size * 0.38, weight: .bold))
-                    .foregroundStyle(status.tier > 0 ? Color.white : Theme.stoneDark)
+                    .foregroundStyle(status.tier > 0 ? Color.white : Theme.muted)
                     .shadow(color: .black.opacity(status.tier > 0 ? 0.3 : 0), radius: 0, x: 0, y: 1.5)
             }
             .frame(width: size, height: size)
-            HStack(spacing: 3) {
-                ForEach(1...3, id: \.self) { tier in
-                    Circle().fill(tier <= status.tier ? Theme.tierColor(tier) : Theme.stone).frame(width: 6, height: 6)
+            if pips {
+                HStack(spacing: 3) {
+                    ForEach(1...3, id: \.self) { tier in
+                        Circle().fill(tier <= status.tier ? Theme.tierColor(tier) : Theme.stone).frame(width: 6, height: 6)
+                    }
                 }
             }
         }
@@ -524,17 +685,17 @@ struct MedalView: View {
     }
 }
 
-/// Your level in a sun-coloured roundel.
+/// Your level in a gold ring.
 struct LevelBadge: View {
     let level: PlayerLevel
     var size: CGFloat = 52
 
     var body: some View {
         ZStack {
-            ProgressRing(value: level.fraction, color: Theme.sun, lineWidth: size * 0.09)
-            Circle().fill(Theme.seaFill).padding(size * 0.14)
+            ProgressRing(value: level.fraction, color: Theme.gold, lineWidth: size * 0.1)
+            Circle().fill(Theme.blueEdge).padding(size * 0.15)
             Text("\(level.number)")
-                .font(Theme.display(size * 0.38, relativeTo: .headline))
+                .font(Theme.heading(size * 0.38, relativeTo: .headline))
                 .foregroundStyle(.white)
         }
         .frame(width: size, height: size)
@@ -543,28 +704,28 @@ struct LevelBadge: View {
     }
 }
 
-/// A small stat: icon, number and label.
+/// A stat in an outlined tile: icon, number and label.
 struct StatTile: View {
     let icon: String
     let value: String
     let label: String
-    var color: Color = Theme.sea
+    var color: Color = Theme.blueText
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(alignment: .top, spacing: 10) {
             Image(systemName: icon)
-                .font(.title3.weight(.bold))
+                .font(.title3.weight(.heavy))
                 .foregroundStyle(color)
-                .frame(width: 28)
+                .frame(width: 26)
             VStack(alignment: .leading, spacing: 0) {
-                Text(value).font(Theme.display(22, relativeTo: .title3)).foregroundStyle(Theme.ink)
-                Text(label).font(Theme.rounded(.caption, .semibold)).foregroundStyle(Theme.inkSoft)
+                Text(value).font(Theme.heading(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                Text(label).font(Theme.font(14, .semibold, relativeTo: .caption)).foregroundStyle(Theme.inkSoft)
+                    .lineLimit(1).minimumScaleFactor(0.8)
             }
             Spacer(minLength: 0)
         }
-        .padding(12)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 1.5))
+        .card(padding: 12)
         .accessibilityElement(children: .combine)
     }
 }

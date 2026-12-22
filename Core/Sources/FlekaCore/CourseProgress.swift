@@ -89,6 +89,13 @@ public struct Quest: Sendable, Equatable, Identifiable {
 
     public var done: Bool { progress >= target }
     public var fraction: Double { target == 0 ? 1 : min(1, Double(progress) / Double(target)) }
+
+    public init(id: String, title: String, target: Int, progress: Int) {
+        self.id = id
+        self.title = title
+        self.target = target
+        self.progress = progress
+    }
 }
 
 public struct ChestReward: Sendable, Equatable {

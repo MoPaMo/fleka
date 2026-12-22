@@ -1,6 +1,97 @@
 import SwiftUI
 import FlekaCore
 
+/// "What does this mean?", with a NEW WORD tag when the sentence brings a word you just met.
+struct ExerciseTitle: View {
+    let title: String
+    var isNew = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if isNew { Tag(text: "New word") }
+            Text(title)
+                .font(Theme.heading(26, relativeTo: .title2))
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// A sentence in a bubble that you can tap word by word, with a speaker before it.
+struct SentenceBubble: View {
+    let exercise: Exercise
+    let text: String
+    @ObservedObject var model: LessonModel
+    var hidden: String? = nil
+    var gap: String? = nil
+    var english: String? = nil
+    let play: () -> Void
+    @EnvironmentObject var speaker: Speaker
+
+    var body: some View {
+        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id)) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .top, spacing: 6) {
+                    SpeakerGlyph(action: play)
+                    HintText(text: text, lookup: { model.vocabulary.entry($0) }, newWords: model.newWords,
+                             hidden: hidden, gap: gap, speak: { speaker.say($0) })
+                }
+                if let english {
+                    Text(english).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
+                }
+            }
+        }
+    }
+}
+
+/// English (or another plain line) in a bubble.
+struct PlainBubble: View {
+    let exercise: Exercise
+    let text: String
+
+    var body: some View {
+        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id)) {
+            Text(text)
+                .font(Theme.font(19, .medium, relativeTo: .title3))
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// A bubble with a big speaker and a slow one, for listening.
+struct ListenBubble: View {
+    let exercise: Exercise
+    let play: (_ slow: Bool) -> Void
+
+    var body: some View {
+        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id), height: 140) {
+            HStack(spacing: 18) {
+                Button { play(false) } label: {
+                    Image(systemName: "speaker.wave.3.fill")
+                        .font(.system(size: 30, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 70, height: 60)
+                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.blue)
+                            .shadow(color: Theme.blueEdge, radius: 0, y: 4))
+                }
+                .buttonStyle(PressableStyle())
+                .accessibilityLabel("Play")
+                Button { play(true) } label: {
+                    Image(systemName: "tortoise.fill")
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundStyle(Theme.blueText)
+                        .frame(width: 50, height: 50)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Play slowly")
+            }
+        }
+    }
+}
+
 // MARK: - Pick the form / complete the ending
 
 struct ChoiceExercise: View {
@@ -11,28 +102,30 @@ struct ChoiceExercise: View {
     @State var selected: String?
 
     private var isEnding: Bool { exercise.type == .chips }
+    private var sentence: Sentence? { model.sentence(for: exercise) }
 
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text(isEnding ? "Complete the word" : "Pick the right form").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
-                    if let en = exercise.en {
-                        Text(en).font(Theme.rounded(.body, .medium)).foregroundStyle(Theme.inkSoft)
-                    }
-                    promptText
-                        .font(Theme.rounded(.title, .semibold))
-                        .padding(.vertical, 8)
-                    WordHelp(exercise: exercise, model: model, hidden: gapWord)
-                    VStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 22) {
+                    ExerciseTitle(title: isEnding ? "Complete the word" : "Fill in the gap", isNew: hasNewWord)
+                    SentenceBubble(exercise: exercise, text: exercise.prompt ?? "", model: model, hidden: gapWord,
+                                   gap: selected, english: exercise.en) { play() }
+                    FlowLayout(spacing: 12, lineSpacing: 12, centered: true) {
                         ForEach(exercise.options ?? [], id: \.self) { option in
-                            OptionButton(text: isEnding ? "-\(option)" : option, look: look(option)) {
+                            Button {
                                 selected = option
                                 SoundFX.shared.play(.tap)
                                 Haptics.tap()
+                            } label: {
+                                WordTile(text: isEnding ? "-\(option)" : option, hidden: option == selected && !model.isShowingFeedback,
+                                         tint: tint(option))
                             }
+                            .buttonStyle(PressableStyle())
+                            .accessibilityAddTraits(option == selected ? .isSelected : [])
                         }
                     }
+                    .padding(.top, 20)
                     .allowsHitTesting(!model.isShowingFeedback)
                 }
                 .padding(20)
@@ -43,24 +136,28 @@ struct ChoiceExercise: View {
         }
     }
 
-    private func look(_ option: String) -> OptionButton.Look {
-        if model.isShowingFeedback {
-            if option == exercise.answer { return .correct }
-            return option == selected ? .wrong : .idle
-        }
-        return option == selected ? .selected : .idle
+    private var hasNewWord: Bool {
+        !Set(model.words(for: exercise).map(\.lemma)).isDisjoint(with: model.newWords)
+    }
+
+    private func tint(_ option: String) -> Color? {
+        guard model.isShowingFeedback else { return nil }
+        if option == exercise.answer { return Theme.greenText }
+        return option == selected ? Theme.redText : nil
     }
 
     private var gapWord: String? {
         exercise.answer.map { Blank.fill(exercise.prompt ?? "", with: $0).word }
     }
 
-    private var promptText: Text {
-        let prompt = exercise.prompt ?? ""
-        let parts = prompt.components(separatedBy: Blank.marker)
-        guard parts.count == 2 else { return Text(prompt) }
-        let gap = selected ?? (isEnding ? "__" : "_____")
-        return Text(parts[0]) + Text(gap).foregroundColor(Theme.sea).underline() + Text(parts[1])
+    private func play() {
+        let text = exercise.answer.map { Blank.fill(exercise.prompt ?? "", with: $0).sentence } ?? sentence?.hr ?? ""
+        if model.isShowingFeedback {
+            speaker.say(text, recording: content.audioURL(for: exercise.sentence))
+        } else {
+            // Before answering, read the sentence with a pause where the gap is.
+            speaker.say((exercise.prompt ?? "").replacingOccurrences(of: Blank.marker, with: "…"))
+        }
     }
 
     private func check() {
@@ -94,25 +191,9 @@ struct MeaningExercise: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text("What does this mean?").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
-                    HStack(alignment: .top, spacing: 14) {
-                        Mascot().frame(width: 64, height: 64)
-                        Button(action: play) {
-                            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                                Image(systemName: "speaker.wave.2.fill").foregroundStyle(Theme.sea)
-                                Text(exercise.prompt ?? sentence?.hr ?? "")
-                                    .font(Theme.rounded(.title2, .semibold))
-                                    .foregroundStyle(Theme.ink)
-                                    .multilineTextAlignment(.leading)
-                            }
-                            .padding(14)
-                            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
-                                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 2))
-                        }
-                        .buttonStyle(.plain)
-                    }
-                    WordHelp(exercise: exercise, model: model)
+                VStack(alignment: .leading, spacing: 22) {
+                    ExerciseTitle(title: "What does this mean?", isNew: hasNewWord)
+                    SentenceBubble(exercise: exercise, text: exercise.prompt ?? sentence?.hr ?? "", model: model, play: play)
                     VStack(spacing: 12) {
                         ForEach(exercise.options ?? [], id: \.self) { option in
                             OptionButton(text: option, look: look(option)) {
@@ -131,6 +212,10 @@ struct MeaningExercise: View {
             }, check: check)
         }
         .onAppear(perform: play)
+    }
+
+    private var hasNewWord: Bool {
+        !Set(model.words(for: exercise).map(\.lemma)).isDisjoint(with: model.newWords)
     }
 
     private func play() {
@@ -172,37 +257,16 @@ struct BuildExercise: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    Text(listening ? "Tap what you hear" : "Build the sentence").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
+                VStack(alignment: .leading, spacing: 22) {
+                    ExerciseTitle(title: listening ? "Tap what you hear" : "Write this in Croatian")
                     if listening {
-                        ListenButtons { slow in play(slow: slow) }
-                        CantListenButton(model: model)
+                        ListenBubble(exercise: exercise) { slow in play(slow: slow) }
                     } else if let en = exercise.en {
-                        HStack(alignment: .top, spacing: 14) {
-                            Mascot().frame(width: 56, height: 56)
-                            Text(en).font(Theme.rounded(.title3, .semibold))
-                                .padding(14)
-                                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
-                                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 2))
-                        }
+                        PlainBubble(exercise: exercise, text: en)
                         WordHelp(exercise: exercise, model: model)
                     }
-                    FlowLayout(spacing: 8) {
-                        ForEach(picked, id: \.self) { index in
-                            Button {
-                                picked.removeAll { $0 == index }
-                                SoundFX.shared.play(.tap)
-                                Haptics.tap()
-                            } label: {
-                                WordTile(text: tiles[index])
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, minHeight: 110, alignment: .topLeading)
-                    .padding(.vertical, 8)
-                    .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 2) }
-                    FlowLayout(spacing: 8) {
+                    answerLines
+                    FlowLayout(spacing: 10, lineSpacing: 12, centered: true) {
                         ForEach(tiles.indices, id: \.self) { index in
                             let used = picked.contains(index)
                             Button {
@@ -212,10 +276,12 @@ struct BuildExercise: View {
                             } label: {
                                 WordTile(text: tiles[index], hidden: used)
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(PressableStyle())
                             .disabled(used)
                         }
                     }
+                    .padding(.top, 8)
+                    if listening { CantListenButton(model: model) }
                 }
                 .padding(20)
                 .allowsHitTesting(!model.isShowingFeedback)
@@ -227,6 +293,32 @@ struct BuildExercise: View {
         .onAppear {
             if listening { play(slow: false) }
         }
+    }
+
+    /// The tiles you've picked, sitting on two ruled lines.
+    private var answerLines: some View {
+        FlowLayout(spacing: 8, lineSpacing: 10) {
+            ForEach(picked, id: \.self) { index in
+                Button {
+                    picked.removeAll { $0 == index }
+                    SoundFX.shared.play(.tap)
+                    Haptics.tap()
+                } label: {
+                    WordTile(text: tiles[index])
+                }
+                .buttonStyle(PressableStyle())
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: 124, alignment: .topLeading)
+        .background(alignment: .top) {
+            VStack(spacing: 0) {
+                Spacer().frame(height: 58)
+                Rectangle().fill(Theme.line).frame(height: 2)
+                Spacer().frame(height: 60)
+                Rectangle().fill(Theme.line).frame(height: 2)
+            }
+        }
+        .accessibilityLabel(picked.isEmpty ? "Your answer, empty" : "Your answer: " + picked.map { tiles[$0] }.joined(separator: " "))
     }
 
     private func play(slow: Bool) {
@@ -261,46 +353,33 @@ struct TypeExercise: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text(isListening ? "Type what you hear" : "Write this in Croatian").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
+                VStack(alignment: .leading, spacing: 20) {
+                    ExerciseTitle(title: isListening ? "Type what you hear" : "Write this in Croatian")
                     if isListening {
-                        ListenButtons { slow in play(slow: slow) }
-                        CantListenButton(model: model)
+                        ListenBubble(exercise: exercise) { slow in play(slow: slow) }
                     } else if let en = exercise.en {
-                        HStack(alignment: .top, spacing: 14) {
-                            Mascot().frame(width: 56, height: 56)
-                            Text(en).font(Theme.rounded(.title3, .semibold))
-                                .padding(14)
-                                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
-                                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 2))
-                        }
+                        PlainBubble(exercise: exercise, text: en)
                         WordHelp(exercise: exercise, model: model)
                     }
                     TextField("Type in Croatian", text: $text, axis: .vertical)
-                        .font(Theme.rounded(.title3, .medium))
+                        .font(Theme.font(19, .medium, relativeTo: .title3))
+                        .foregroundStyle(Theme.ink)
                         .textInputAutocapitalization(.sentences)
                         .autocorrectionDisabled()
                         .focused($focused)
-                        .lineLimit(2...5)
+                        .lineLimit(3...6)
                         .padding(16)
-                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.paper))
-                        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(focused ? Theme.sea : Theme.line, lineWidth: 2))
+                        .frame(minHeight: 120, alignment: .topLeading)
+                        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.surface))
+                        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .strokeBorder(focused ? Theme.blue : Theme.line, lineWidth: 2))
                         .disabled(model.isShowingFeedback)
-                    HStack(spacing: 8) {
-                        ForEach(["č", "ć", "š", "ž", "đ"], id: \.self) { letter in
-                            Button(letter) {
-                                text.append(letter)
-                                SoundFX.shared.play(.tap)
-                            }
-                            .font(Theme.rounded(.title3, .semibold))
-                            .foregroundStyle(Theme.ink)
-                            .frame(width: 46, height: 42)
-                            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Theme.paper))
-                            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.line, lineWidth: 1.5))
-                            .buttonStyle(.plain)
-                        }
+                    DiacriticKeys { letter in
+                        text.append(letter)
+                        SoundFX.shared.play(.tap)
                     }
                     .disabled(model.isShowingFeedback)
+                    if isListening { CantListenButton(model: model) }
                 }
                 .padding(20)
             }
@@ -332,6 +411,28 @@ struct TypeExercise: View {
     }
 }
 
+/// č ć š ž đ, for keyboards without Croatian letters.
+struct DiacriticKeys: View {
+    let type: (String) -> Void
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ForEach(["č", "ć", "š", "ž", "đ"], id: \.self) { letter in
+                Button(letter) { type(letter) }
+                    .font(Theme.font(19, .bold, relativeTo: .title3))
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: 48, height: 44)
+                    .background(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.bg)
+                            .shadow(color: Theme.line, radius: 0, y: 2)
+                    )
+                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Theme.line, lineWidth: 2))
+                    .buttonStyle(PressableStyle())
+            }
+        }
+    }
+}
+
 // MARK: - Speaking
 
 struct SpeakExercise: View {
@@ -343,55 +444,45 @@ struct SpeakExercise: View {
 
     private var sentence: Sentence? { model.sentence(for: exercise) }
 
-    private var statusText: String {
-        if !recognizer.transcript.isEmpty { return recognizer.transcript }
-        return recognizer.isListening ? "Listening…" : "Tap the microphone and speak."
-    }
-
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text("Say this sentence").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
+                VStack(alignment: .leading, spacing: 22) {
+                    ExerciseTitle(title: "Speak this sentence")
                     if let sentence {
-                        Button {
+                        SentenceBubble(exercise: exercise, text: sentence.hr, model: model, english: sentence.en) {
                             speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id))
-                        } label: {
-                            HStack(spacing: 10) {
-                                Image(systemName: "speaker.wave.2.fill").foregroundStyle(Theme.sea)
-                                Text(sentence.hr).font(Theme.rounded(.title, .semibold)).foregroundStyle(Theme.ink)
-                            }
                         }
-                        .buttonStyle(.plain)
-                        Text(sentence.en).font(Theme.rounded(.body, .medium)).foregroundStyle(Theme.inkSoft)
                     }
-                    HStack {
-                        Spacer()
-                        Button {
-                            Task {
-                                if recognizer.isListening { recognizer.finish() } else { await recognizer.start() }
+                    Group {
+                        if recognizer.isListening {
+                            Button { recognizer.finish() } label: {
+                                Label("Done", systemImage: "stop.fill")
                             }
-                        } label: {
-                            Image(systemName: recognizer.isListening ? "stop.fill" : "mic.fill")
-                                .font(.system(size: 34, weight: .bold))
-                                .foregroundStyle(.white)
-                                .frame(width: 96, height: 96)
-                                .background(Circle().fill(recognizer.isListening ? Theme.coralFill : Theme.seaFill))
-                                .shadow(color: recognizer.isListening ? Theme.coralFillEdge : Theme.seaFillEdge, radius: 0, x: 0, y: 5)
+                            .buttonStyle(ChunkyButtonStyle(.danger, height: 64))
+                        } else {
+                            Button {
+                                Task { await recognizer.start() }
+                            } label: {
+                                Label("Tap to speak", systemImage: "mic.fill")
+                            }
+                            .buttonStyle(OutlineButtonStyle(text: Theme.blueText))
+                            .frame(minHeight: 64)
                         }
-                        .buttonStyle(.plain)
-                        .disabled(model.isShowingFeedback)
-                        Spacer()
                     }
-                    .padding(.vertical, 12)
-                    Text(statusText)
-                        .font(Theme.rounded(.title3, .medium))
-                        .foregroundStyle(recognizer.transcript.isEmpty ? Theme.inkSoft : Theme.ink)
+                    .disabled(model.isShowingFeedback)
+                    .padding(.top, 8)
+                    if !recognizer.transcript.isEmpty || recognizer.isListening {
+                        Text(recognizer.transcript.isEmpty ? "Listening…" : recognizer.transcript)
+                            .font(Theme.font(19, .medium, relativeTo: .title3))
+                            .foregroundStyle(recognizer.transcript.isEmpty ? Theme.inkSoft : Theme.ink)
+                            .frame(maxWidth: .infinity, alignment: .center)
+                    }
                     switch recognizer.state {
                     case .denied:
-                        Text("Allow microphone and speech recognition for Fleka in Settings.").foregroundStyle(Theme.red)
+                        Text("Allow microphone and speech recognition for Fleka in Settings.").foregroundStyle(Theme.redText)
                     case let .unavailable(message):
-                        Text(message).foregroundStyle(Theme.red)
+                        Text(message).foregroundStyle(Theme.redText)
                     default:
                         EmptyView()
                     }
@@ -401,10 +492,9 @@ struct SpeakExercise: View {
                             Settings.pauseSpeaking()
                             model.skipAll([.speak])
                         } label: {
-                            Label("Can't speak now", systemImage: "mic.slash.fill")
+                            Text("Can't speak now").capsLabel(Theme.blueText, size: 15)
                         }
-                        .font(Theme.rounded(.subheadline, .bold))
-                        .foregroundStyle(Theme.inkSoft)
+                        .frame(maxWidth: .infinity)
                         .accessibilityHint("Skips speaking exercises for an hour")
                     }
                 }
@@ -450,19 +540,21 @@ struct MatchExercise: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text("Match the pairs").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
-                    HStack(alignment: .top, spacing: 12) {
-                        VStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 22) {
+                    ExerciseTitle(title: "Tap the matching pairs")
+                    HStack(alignment: .top, spacing: 14) {
+                        VStack(spacing: 14) {
                             ForEach(left, id: \.self) { word in
                                 OptionButton(text: word, look: look(word, picked: pickedLeft)) { tapLeft(word) }
                                     .disabled(matched.contains(word))
+                                    .opacity(matched.contains(word) ? 0.45 : 1)
                             }
                         }
-                        VStack(spacing: 12) {
+                        VStack(spacing: 14) {
                             ForEach(right, id: \.self) { meaning in
                                 OptionButton(text: meaning, look: look(meaning, picked: pickedRight)) { tapRight(meaning) }
                                     .disabled(matched.contains(meaning))
+                                    .opacity(matched.contains(meaning) ? 0.45 : 1)
                             }
                         }
                     }
@@ -564,20 +656,13 @@ struct SpotExercise: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text("Find the mistake").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
+                VStack(alignment: .leading, spacing: 22) {
+                    ExerciseTitle(title: "Find the mistake")
                     if let en = exercise.en {
-                        HStack(alignment: .top, spacing: 14) {
-                            Mascot(mood: .oops).frame(width: 56, height: 56)
-                            Text(en).font(Theme.rounded(.title3, .semibold)).foregroundStyle(Theme.ink)
-                                .padding(14)
-                                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
-                                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 2))
-                        }
+                        PlainBubble(exercise: exercise, text: en)
                     }
-                    Text("One word is wrong. Tap it.")
-                        .font(Theme.rounded(.subheadline, .semibold)).foregroundStyle(Theme.inkSoft)
-                    FlowLayout(spacing: 10) {
+                    Text("One word is wrong. Tap it.").capsLabel(Theme.inkSoft, size: 14)
+                    FlowLayout(spacing: 10, lineSpacing: 12, centered: true) {
                         ForEach(tokens.indices, id: \.self) { index in
                             Button {
                                 selected = index
@@ -586,7 +671,7 @@ struct SpotExercise: View {
                             } label: {
                                 WordTile(text: tokens[index], tint: tint(index))
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(PressableStyle())
                             .accessibilityAddTraits(selected == index ? .isSelected : [])
                         }
                     }
@@ -605,10 +690,10 @@ struct SpotExercise: View {
 
     private func tint(_ index: Int) -> Color? {
         if model.isShowingFeedback {
-            if index == wrongIndex { return Theme.coral }
+            if index == wrongIndex { return Theme.redText }
             return index == selected ? Theme.inkSoft : nil
         }
-        return index == selected ? Theme.sea : nil
+        return index == selected ? Theme.blueText : nil
     }
 
     private func check() {
@@ -637,10 +722,10 @@ struct CantListenButton: View {
                 Settings.pauseListening()
                 model.skipAll([.hear, .listen])
             } label: {
-                Label("Can't listen now", systemImage: "speaker.slash.fill")
+                Text("Can't listen now").capsLabel(Theme.blueText, size: 15)
             }
-            .font(Theme.rounded(.subheadline, .bold))
-            .foregroundStyle(Theme.inkSoft)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 4)
             .accessibilityHint("Skips listening exercises for an hour")
         }
     }
@@ -652,7 +737,7 @@ struct UnsupportedExercise: View {
     var body: some View {
         VStack(spacing: 20) {
             Spacer()
-            Text("This exercise type arrives in a later build.").font(Theme.rounded(.title3))
+            Text("This exercise type arrives in a later build.").font(Theme.rounded(.title3)).foregroundStyle(Theme.ink)
             Button("Skip") { model.skip() }
                 .buttonStyle(ChunkyButtonStyle())
             Spacer()

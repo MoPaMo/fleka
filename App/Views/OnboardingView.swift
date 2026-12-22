@@ -19,15 +19,26 @@ struct OnboardingView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 6) {
-                ForEach(0..<pages, id: \.self) { i in
-                    Capsule().fill(i <= page ? Theme.sea : Theme.stone).frame(height: 6)
+            HStack(spacing: 14) {
+                Button {
+                    page = max(0, page - 1)
+                } label: {
+                    Image(systemName: "arrow.left")
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundStyle(Theme.muted)
+                        .frame(width: 36, height: 36)
                 }
+                .opacity(page == 0 ? 0 : 1)
+                .disabled(page == 0)
+                .accessibilityLabel("Back")
+                LessonProgressBar(value: Double(page + 1) / Double(pages))
+                    .frame(height: 16)
+                    .accessibilityElement()
+                    .accessibilityLabel("Step \(page + 1) of \(pages)")
             }
-            .padding(.horizontal, 24)
-            .padding(.top, 12)
-            .accessibilityElement()
-            .accessibilityLabel("Step \(page + 1) of \(pages)")
+            .padding(.horizontal, 16)
+            .padding(.top, 10)
+            .opacity(page == 0 ? 0 : 1)
             ScrollView {
                 Group {
                     switch page {
@@ -38,15 +49,19 @@ struct OnboardingView: View {
                     default: voicePage
                     }
                 }
-                .padding(24)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 24)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .id(page)
                 .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
             }
-            buttons
-                .padding(20)
+            .scrollIndicators(.hidden)
+            VStack(spacing: 0) {
+                Rectangle().fill(Theme.line).frame(height: 2)
+                buttons.padding(20)
+            }
         }
-        .background(Theme.sand.ignoresSafeArea())
+        .background(Theme.bg.ignoresSafeArea())
         .animation(.easeInOut(duration: 0.25), value: page)
         .onAppear {
             goal = store.progress.dailyGoal
@@ -61,134 +76,149 @@ struct OnboardingView: View {
     // MARK: - Pages
 
     private var welcome: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Mascot(mood: .cheer).frame(height: 190).frame(maxWidth: .infinity)
-            Text("Bok! Ja sam Fleka.").font(Theme.display(36, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
-            Text("I'll take you along the Croatian coast, one grammar point at a time. Every chapter of Easy Croatian is a town to visit, and every town has a stamp for your passport.")
-                .font(Theme.rounded(.title3, .medium))
+        VStack(spacing: 18) {
+            Text("Bok! Ja sam Fleka.")
+                .font(Theme.heading(24, relativeTo: .title2))
+                .foregroundStyle(Theme.ink)
+                .padding(.horizontal, 20)
+                .padding(.top, 14)
+                .padding(.bottom, 26)
+                .background(DownBubbleShape().fill(Theme.bg))
+                .overlay(DownBubbleShape().stroke(Theme.line, lineWidth: 2))
+            Mascot(mood: .cheer).frame(height: 190)
+            Text("I'll take you along the Croatian coast, one grammar point at a time. Every chapter of Easy Croatian is a town, and every town has a stamp for your passport.")
+                .font(Theme.font(18, .medium, relativeTo: .body))
                 .foregroundStyle(Theme.inkSoft)
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            VStack(alignment: .leading, spacing: 12) {
-                feature("text.book.closed.fill", Theme.sea, "Grammar explained in small steps, then practised")
-                feature("arrow.triangle.2.circlepath", Theme.olive, "Reviews come back right before you'd forget")
-                feature("mic.fill", Theme.terracotta, "Speak, listen and write, not just tap")
+            VStack(alignment: .leading, spacing: 14) {
+                feature("text.book.closed.fill", Theme.blue, Theme.blueEdge, "Grammar in small steps, then practised")
+                feature("arrow.triangle.2.circlepath", Theme.green, Theme.greenEdge, "Reviews come back right before you'd forget")
+                feature("mic.fill", Theme.purple, Theme.purpleEdge, "Speak, listen and write, not just tap")
             }
-            .paperCard()
+            .card()
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func feature(_ icon: String, _ color: Color, _ edge: Color, _ text: String) -> some View {
+        HStack(spacing: 14) {
+            IconBadge(symbol: icon, color: color, edge: edge, size: 40)
+            Text(text).font(Theme.font(16, .bold, relativeTo: .subheadline)).foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
         }
     }
 
-    private func feature(_ icon: String, _ color: Color, _ text: String) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: icon).font(.headline).foregroundStyle(color).frame(width: 26)
-            Text(text).font(Theme.rounded(.subheadline, .semibold)).foregroundStyle(Theme.ink)
+    private func ask(_ question: String, _ cast: Cast = .fleka) -> some View {
+        SpeakerLine(cast: cast, height: 120) {
+            Text(question)
+                .font(Theme.font(19, .bold, relativeTo: .title3))
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
     private var goalPage: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("How much a day?").font(Theme.display(32)).foregroundStyle(Theme.ink)
-            Text("A short lesson earns 10 to 20 XP. You can change this any time.")
-                .font(Theme.rounded(.body, .medium)).foregroundStyle(Theme.inkSoft)
+        VStack(alignment: .leading, spacing: 12) {
+            ask("How much do you want to practise each day?")
             ForEach(GoalOption.all) { option in
-                Button {
+                OptionCard(selected: goal == option.id) {
                     goal = option.id
-                    Haptics.tap()
                 } label: {
                     HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(option.name).font(Theme.rounded(.headline)).foregroundStyle(Theme.ink)
-                            Text(option.time).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
-                        }
+                        Text(option.time).font(Theme.font(18, .bold, relativeTo: .headline))
                         Spacer()
-                        Text("\(option.id) XP").font(Theme.rounded(.headline)).foregroundStyle(goal == option.id ? Theme.sea : Theme.inkSoft)
+                        Text(option.name).font(Theme.font(16, .medium, relativeTo: .subheadline))
+                            .foregroundStyle(goal == option.id ? Theme.blueText : Theme.inkSoft)
                     }
-                    .padding(16)
-                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(goal == option.id ? Theme.foam : Theme.paper))
-                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .stroke(goal == option.id ? Theme.sea : Theme.line, lineWidth: 2))
                 }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(goal == option.id ? .isSelected : [])
+                .accessibilityLabel("\(option.name), \(option.time), \(option.id) XP a day")
             }
+            Text("A short lesson earns 10 to 20 XP. You can change this any time.")
+                .font(Theme.font(15, .medium, relativeTo: .footnote)).foregroundStyle(Theme.inkSoft)
+                .padding(.top, 4)
         }
     }
 
     private var startPage: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("Where do you start?").font(Theme.display(32)).foregroundStyle(Theme.ink)
-            choice(selected: !knowsSome, title: "I'm new to Croatian", subtitle: "Start in Zagreb with the alphabet.") {
+        VStack(alignment: .leading, spacing: 12) {
+            ask("How much Croatian do you know?")
+            OptionCard(selected: !knowsSome) {
                 knowsSome = false
+            } label: {
+                choiceLabel("leaf.fill", Theme.green, Theme.greenEdge, "I'm new to Croatian", "Start in Zagreb with the alphabet.")
             }
-            choice(selected: knowsSome, title: "I've read some of Easy Croatian", subtitle: "Pick the chapter you're on.") {
+            OptionCard(selected: knowsSome) {
                 knowsSome = true
                 if startChapter == 1 { startChapter = min(2, max(1, content.chapters.count)) }
+            } label: {
+                choiceLabel("book.fill", Theme.blue, Theme.blueEdge, "I've read some Easy Croatian", "Pick the chapter you're on.")
             }
             if knowsSome {
                 StartPointPicker(chapters: content.chapters, number: $startChapter)
                 Text("Chapters before EC \(startChapter) count as done. Their grammar comes back in reviews.")
-                    .font(Theme.rounded(.footnote, .medium)).foregroundStyle(Theme.inkSoft)
+                    .font(Theme.font(15, .medium, relativeTo: .footnote)).foregroundStyle(Theme.inkSoft)
             }
         }
     }
 
-    private func choice(selected: Bool, title: String, subtitle: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 14) {
-                Image(systemName: selected ? "largecircle.fill.circle" : "circle")
-                    .font(.title2).foregroundStyle(selected ? Theme.sea : Theme.stoneDark)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(Theme.rounded(.headline)).foregroundStyle(Theme.ink)
-                    Text(subtitle).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
-                }
-                Spacer()
+    private func choiceLabel(_ icon: String, _ color: Color, _ edge: Color, _ title: String, _ subtitle: String) -> some View {
+        HStack(spacing: 14) {
+            IconBadge(symbol: icon, color: color, edge: edge, size: 44)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(Theme.font(18, .bold, relativeTo: .headline))
+                Text(subtitle).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
             }
-            .padding(16)
-            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(selected ? Theme.foam : Theme.paper))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(selected ? Theme.sea : Theme.line, lineWidth: 2))
+            Spacer(minLength: 0)
         }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     private var reminderPage: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Image(systemName: "bell.badge.fill")
-                .font(.system(size: 54, weight: .bold))
-                .foregroundStyle(Theme.terracotta)
-            Text("A nudge at the right time").font(Theme.display(32)).foregroundStyle(Theme.ink)
-            Text("People who practise at the same time each day keep their streak far longer. Fleka sends one reminder, and none once you've practised.")
-                .font(Theme.rounded(.body, .medium)).foregroundStyle(Theme.inkSoft)
-                .fixedSize(horizontal: false, vertical: true)
+            ask("Shall I remind you to practise?")
+            HStack(spacing: 14) {
+                IconBadge(symbol: "bell.badge.fill", color: Theme.orange, edge: Theme.orangeEdge, size: 52)
+                Text("Practising at the same time each day keeps a streak alive far longer. Fleka sends one reminder, and none once you've practised.")
+                    .font(Theme.font(16, .medium, relativeTo: .body)).foregroundStyle(Theme.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             DatePicker("Remind me at", selection: $reminderTime, displayedComponents: .hourAndMinute)
-                .font(Theme.rounded(.headline))
-                .paperCard()
+                .font(Theme.font(18, .bold, relativeTo: .headline))
+                .foregroundStyle(Theme.ink)
+                .card()
         }
     }
 
     private var voicePage: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Image(systemName: "speaker.wave.3.fill")
-                .font(.system(size: 50, weight: .bold))
-                .foregroundStyle(Theme.sea)
-            Text("Listen to Fleka").font(Theme.display(32)).foregroundStyle(Theme.ink)
+            SpeakerLine(cast: .fleka, height: 120) {
+                HStack(spacing: 6) {
+                    SpeakerGlyph(size: 22) { speaker.say("Dobar dan! Ja sam Fleka.") }
+                        .accessibilityLabel("Play")
+                    Text("Dobar dan! Ja sam Fleka.")
+                        .font(Theme.font(19, .bold, relativeTo: .title3))
+                        .foregroundStyle(Theme.ink)
+                }
+            }
             Text("Fleka speaks with your iPhone's Croatian voice, offline.")
-                .font(Theme.rounded(.body, .medium)).foregroundStyle(Theme.inkSoft)
+                .font(Theme.font(16, .medium, relativeTo: .body)).foregroundStyle(Theme.inkSoft)
             Button {
                 speaker.say("Dobar dan! Ja sam Fleka.")
             } label: {
-                Label("Play “Dobar dan! Ja sam Fleka.”", systemImage: "play.fill")
+                Label("Play", systemImage: "speaker.wave.2.fill")
             }
-            .buttonStyle(ChunkyButtonStyle())
+            .buttonStyle(ChunkyButtonStyle(.secondary))
             if let voice = speaker.croatianVoice {
                 Label("Voice: \(voice.name)", systemImage: "checkmark.circle.fill")
-                    .font(Theme.rounded(.subheadline, .semibold)).foregroundStyle(Theme.olive)
+                    .font(Theme.font(16, .bold, relativeTo: .subheadline)).foregroundStyle(Theme.greenText)
             } else {
                 Text("No Croatian voice yet. Download one under Settings → Accessibility → Spoken Content → Voices → Croatian.")
-                    .font(Theme.rounded(.subheadline, .semibold)).foregroundStyle(Theme.coral)
+                    .font(Theme.font(16, .bold, relativeTo: .subheadline)).foregroundStyle(Theme.redText)
                     .fixedSize(horizontal: false, vertical: true)
             }
             Text("Speaking exercises use the microphone and Apple's speech recognition. iOS asks for permission the first time you speak.")
-                .font(Theme.rounded(.footnote, .medium)).foregroundStyle(Theme.inkSoft)
+                .font(Theme.font(14, .medium, relativeTo: .footnote)).foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -212,9 +242,9 @@ struct OnboardingView: View {
             }
         case pages - 1:
             Button("Start the journey") { finish() }
-                .buttonStyle(ChunkyButtonStyle(fill: Theme.terracottaFill, edge: Theme.terracottaFillEdge))
+                .buttonStyle(ChunkyButtonStyle())
         default:
-            Button(page == 0 ? "Let's go" : "Continue") {
+            Button(page == 0 ? "Get started" : "Continue") {
                 if page == 1 { store.setDailyGoal(goal) }
                 page += 1
             }
@@ -231,15 +261,72 @@ struct OnboardingView: View {
     }
 }
 
+/// A selectable outlined card: blue border and tint when chosen.
+struct OptionCard<Label: View>: View {
+    let selected: Bool
+    let action: () -> Void
+    @ViewBuilder var label: () -> Label
+
+    var body: some View {
+        Button {
+            action()
+            Haptics.tap()
+        } label: {
+            label()
+                .foregroundStyle(selected ? Theme.blueText : Theme.ink)
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(selected ? Theme.blueTint : Theme.bg))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(selected ? Theme.blue : Theme.line, lineWidth: 2))
+                .background(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(selected ? Theme.blue : Theme.line).offset(y: 3))
+        }
+        .buttonStyle(PressableStyle())
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+/// A speech bubble with its tail at the bottom centre, for a line above a character.
+struct DownBubbleShape: Shape {
+    var radius: CGFloat = 16
+    var tail: CGFloat = 12
+
+    func path(in rect: CGRect) -> Path {
+        let bottom = rect.maxY - tail
+        let r = min(radius, (bottom - rect.minY) / 2)
+        let mid = rect.midX
+        var p = Path()
+        p.move(to: CGPoint(x: rect.minX + r, y: rect.minY))
+        p.addLine(to: CGPoint(x: rect.maxX - r, y: rect.minY))
+        p.addArc(center: CGPoint(x: rect.maxX - r, y: rect.minY + r), radius: r,
+                 startAngle: .degrees(-90), endAngle: .degrees(0), clockwise: false)
+        p.addLine(to: CGPoint(x: rect.maxX, y: bottom - r))
+        p.addArc(center: CGPoint(x: rect.maxX - r, y: bottom - r), radius: r,
+                 startAngle: .degrees(0), endAngle: .degrees(90), clockwise: false)
+        p.addLine(to: CGPoint(x: mid + tail, y: bottom))
+        p.addLine(to: CGPoint(x: mid, y: rect.maxY))
+        p.addLine(to: CGPoint(x: mid - tail, y: bottom))
+        p.addLine(to: CGPoint(x: rect.minX + r, y: bottom))
+        p.addArc(center: CGPoint(x: rect.minX + r, y: bottom - r), radius: r,
+                 startAngle: .degrees(90), endAngle: .degrees(180), clockwise: false)
+        p.addLine(to: CGPoint(x: rect.minX, y: rect.minY + r))
+        p.addArc(center: CGPoint(x: rect.minX + r, y: rect.minY + r), radius: r,
+                 startAngle: .degrees(180), endAngle: .degrees(270), clockwise: false)
+        p.closeSubpath()
+        return p
+    }
+}
+
 struct GoalOption: Identifiable {
     let id: Int
     let name: String
     let time: String
 
     static let all = [
-        GoalOption(id: 10, name: "Casual", time: "About 5 minutes"),
-        GoalOption(id: 20, name: "Regular", time: "About 10 minutes"),
-        GoalOption(id: 30, name: "Serious", time: "About 15 minutes"),
-        GoalOption(id: 50, name: "Intense", time: "About 25 minutes"),
+        GoalOption(id: 10, name: "Casual", time: "5 min a day"),
+        GoalOption(id: 20, name: "Regular", time: "10 min a day"),
+        GoalOption(id: 30, name: "Serious", time: "15 min a day"),
+        GoalOption(id: 50, name: "Intense", time: "25 min a day"),
     ]
 }

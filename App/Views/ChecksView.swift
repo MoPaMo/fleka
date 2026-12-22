@@ -17,7 +17,7 @@ struct ChecksView: View {
                         }
                     } else {
                         Text("No Croatian voice on this iPhone yet. Download one under Settings → Accessibility → Spoken Content → Voices → Croatian.")
-                            .foregroundStyle(Theme.red)
+                            .foregroundStyle(Theme.redText)
                     }
                     Button("Play “Dobar dan, ja sam Fleka.”") {
                         speaker.say("Dobar dan, ja sam Fleka.")
@@ -33,17 +33,20 @@ struct ChecksView: View {
                         }
                     }
                     Text(recognizer.transcript.isEmpty ? "…" : recognizer.transcript)
-                        .font(Theme.rounded(.title3, .medium))
+                        .font(Theme.font(19, .medium, relativeTo: .title3))
                     switch recognizer.state {
                     case .denied:
-                        Text("Allow microphone and speech recognition for Fleka in Settings.").foregroundStyle(Theme.red)
+                        Text("Allow microphone and speech recognition for Fleka in Settings.").foregroundStyle(Theme.redText)
                     case let .unavailable(message):
-                        Text(message).foregroundStyle(Theme.red)
+                        Text(message).foregroundStyle(Theme.redText)
                     default:
                         EmptyView()
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Theme.bg.ignoresSafeArea())
+            .tint(Theme.blue)
             .navigationTitle("Checks")
         }
         .onDisappear { recognizer.stop() }

@@ -1,13 +1,13 @@
 import SwiftUI
 import FlekaCore
 
-/// Everything outside the journey: reviews, mistakes, mini-games, workouts, writing and grammar strength.
+/// Everything outside the journey: smart review, mistakes, workouts, games, writing and grammar strength.
 struct PracticeView: View {
     @EnvironmentObject var content: ContentStore
     @EnvironmentObject var store: ProgressStore
     @EnvironmentObject var router: AppRouter
     @State private var showWriting = ProcessInfo.processInfo.arguments.contains("-screenshotWriting")
-    @State private var showGuidebook = false
+    @State private var showGuidebook = ProcessInfo.processInfo.arguments.contains("-showGuidebook")
     @State private var showAllGrammar = false
     @State private var notice: String?
 
@@ -18,54 +18,83 @@ struct PracticeView: View {
         chapters.contains { $0.number >= 10 && progress.level($0.id) > 0 }
     }
 
+    /// Left to right, so the pinned title bar and the hero below it meet without a seam.
+    private var heroGradient: LinearGradient {
+        LinearGradient(colors: [Theme.adaptive(light: 0x0DA58A, dark: 0x1F5E52), Theme.adaptive(light: 0x1478AA, dark: 0x1D3F7A)],
+                       startPoint: .leading, endPoint: .trailing)
+    }
+
     var body: some View {
         VStack(spacing: 0) {
-        TabHeader(title: "Practice")
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                Text("Keep what you've learned fresh.")
-                    .font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
-                reviewHero
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+            Text("Practice")
+                .font(Theme.heading(28))
+                .foregroundStyle(.white)
+                .accessibilityAddTraits(.isHeader)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .padding(.horizontal, 20)
+                .padding(.top, 6)
+                .padding(.bottom, 8)
+                .background(heroGradient.ignoresSafeArea(edges: .top))
+            ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                hero
+                VStack(alignment: .leading, spacing: 18) {
+                    SectionTitle(text: "Skill practice")
                     let mistakes = progress.mistakes.count
-                    PracticeCard(title: "Mistakes", subtitle: mistakes == 0 ? "Nothing to fix" : "\(mistakes) to fix",
-                                 icon: "bandage.fill", color: Theme.coralFill, enabled: mistakes > 0) {
+                    PracticeRow(title: "Mistakes", subtitle: mistakes == 0 ? "Nothing to fix right now" : "Fix what tripped you up",
+                                symbol: "arrow.triangle.2.circlepath", color: Theme.orange, edge: Theme.orangeEdge,
+                                badge: mistakes > 0 ? (mistakes > 30 ? "30+" : "\(mistakes)") : nil, enabled: mistakes > 0) {
                         open(LessonPlan.mistakes(chapters, progress: progress), otherwise: "Nothing to fix right now.")
                     }
-                    PracticeCard(title: "Speed round", subtitle: speedSubtitle, icon: "stopwatch.fill", color: Theme.sunDark) {
-                        router.game = .speed
+                    PracticeRow(title: "Listen", subtitle: Settings.listeningAllowed ? "Ears only" : "Paused for now",
+                                symbol: "speaker.wave.2.fill", color: Theme.blue, edge: Theme.blueEdge,
+                                enabled: Settings.listeningAllowed) {
+                        open(LessonPlan.practice(.listening, chapters: chapters, progress: progress), otherwise: "Start a chapter first.")
                     }
-                    PracticeCard(title: "On, ona, ono", subtitle: genderUnlocked ? "Sort nouns by gender" : "Opens in Rijeka (EC 10)",
-                                 icon: "square.stack.3d.up.fill", color: Theme.lavenderFill, enabled: genderUnlocked) {
-                        router.game = .sort
-                    }
-                    PracticeCard(title: "Writing", subtitle: "Short tasks, checked by Gemini", icon: "pencil.line",
-                                 color: Theme.terracottaFill) {
-                        showWriting = true
-                    }
-                    PracticeCard(title: "Listening", subtitle: Settings.listeningAllowed ? "Ears only" : "Paused for now",
-                                 icon: "headphones", color: Theme.seaFill, enabled: Settings.listeningAllowed) {
-                        open(LessonPlan.practice(.listening, chapters: chapters, progress: progress),
-                             otherwise: "Start a chapter first.")
-                    }
-                    PracticeCard(title: "Speaking", subtitle: Settings.speakingAllowed ? "Say it out loud" : "Off or paused",
-                                 icon: "mic.fill", color: Theme.oliveFill, enabled: Settings.speakingAllowed) {
+                    PracticeRow(title: "Speak", subtitle: Settings.speakingAllowed ? "Say it out loud" : "Off or paused",
+                                symbol: "mic.fill", color: Theme.teal, edge: Theme.tealEdge, enabled: Settings.speakingAllowed) {
                         open(LessonPlan.practice(.speaking, chapters: chapters, progress: progress),
                              otherwise: "Speaking items come in each chapter's last step.")
                     }
+                    PracticeRow(title: "Write", subtitle: "Short tasks, checked by Gemini", symbol: "pencil",
+                                color: Theme.purple, edge: Theme.purpleEdge) {
+                        showWriting = true
+                    }
+
+                    SectionTitle(text: "Games").padding(.top, 14)
+                    PracticeRow(title: "Speed round", subtitle: speedSubtitle, symbol: "stopwatch.fill",
+                                color: Theme.gold, edge: Theme.goldEdge,
+                                badge: progress.counter("speedRounds") == 0 ? "New" : nil) {
+                        router.game = .speed
+                    }
+                    PracticeRow(title: "On, ona, ono", subtitle: genderUnlocked ? "Sort nouns by gender" : "Opens in Opatija (EC 10)",
+                                symbol: "square.stack.3d.up.fill", color: Theme.red, edge: Theme.redEdge,
+                                badge: genderUnlocked && progress.counter("sorted") == 0 ? "New" : nil, enabled: genderUnlocked) {
+                        router.game = .sort
+                    }
+
+                    grammarSection.padding(.top, 14)
+
+                    SectionTitle(text: "Collections").padding(.top, 14)
+                    PracticeRow(title: "Guidebook", subtitle: "Every rule, chapter by chapter", symbol: "book.fill",
+                                color: Theme.green, edge: Theme.greenEdge) {
+                        showGuidebook = true
+                    }
                 }
-                grammarSection
-                Button { showGuidebook = true } label: {
-                    Label("Open the guidebook", systemImage: "book.fill")
-                }
-                .buttonStyle(OutlineButtonStyle(text: Theme.sea))
+                .padding(20)
+                .background(Theme.bg)
             }
-            .padding(20)
+            }
+            .scrollIndicators(.hidden)
+            // Pulling down shows more gradient above the hero, not a white gap.
+            .background {
+                VStack(spacing: 0) {
+                    heroGradient.frame(height: 420)
+                    Theme.bg
+                }
+            }
         }
-        }
-        .sandBackground()
-        .toolbarBackground(Theme.paper, for: .tabBar)
-        .toolbarBackground(.visible, for: .tabBar)
+        .background(Theme.bg.ignoresSafeArea())
         .sheet(isPresented: $showWriting) { WritingListView() }
         .sheet(isPresented: $showGuidebook) { GuidebookView(chapters: chapters) }
         .sheet(isPresented: $showAllGrammar) {
@@ -93,53 +122,51 @@ struct PracticeView: View {
              otherwise: "No practice items for this point yet.")
     }
 
-    // MARK: - Review
+    // MARK: - Hero: today's smart review
 
-    private var reviewHero: some View {
+    private var hero: some View {
         let due = LessonPlanner.duePoints(chapters: chapters, memory: progress.memory, now: .now).count
         let weakest = grammarRows.first
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .top) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Smart review").font(Theme.display(26)).foregroundStyle(.white)
-                    Text(due > 0 ? "\(due) grammar point\(due == 1 ? " is" : "s are") ready for review."
-                         : weakest != nil ? "Nothing is due. Strengthen your weakest point instead."
-                         : "Finish your first step and reviews will appear here.")
-                        .font(Theme.rounded(.subheadline, .semibold))
+        return VStack(alignment: .leading, spacing: 18) {
+            HStack(alignment: .bottom, spacing: 0) {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(due > 0 ? "Smart review" : "Strengthen")
+                        .font(Theme.heading(22, relativeTo: .title2))
+                        .foregroundStyle(.white)
+                    Text(due > 0 ? "\(due) grammar point\(due == 1 ? " is" : "s are") ready to review before you forget."
+                         : weakest.map { "Nothing is due. Practise your weakest point: \($0.point.title)." }
+                         ?? "Finish your first step and reviews will appear here.")
+                        .font(Theme.font(16, .semibold, relativeTo: .subheadline))
                         .foregroundStyle(.white.opacity(0.9))
                         .fixedSize(horizontal: false, vertical: true)
+                    Button {
+                        if due > 0 {
+                            open(LessonPlan.review(chapters, progress: progress, vocabulary: content.vocabulary),
+                                 otherwise: "Nothing to review right now.")
+                        } else if let weakest {
+                            practise(weakest.point)
+                        }
+                    } label: {
+                        Text("Start")
+                    }
+                    .buttonStyle(ChunkyButtonStyle(.white(Theme.blueEdge)))
+                    .frame(width: 150)
+                    .disabled(due == 0 && weakest == nil)
+                    .padding(.top, 6)
                 }
-                Spacer(minLength: 8)
-                Image(systemName: "arrow.triangle.2.circlepath")
-                    .font(.system(size: 30, weight: .bold))
-                    .foregroundStyle(.white.opacity(0.85))
-                    .accessibilityHidden(true)
+                .padding(20)
+                Spacer(minLength: 0)
+                Mascot(mood: .happy)
+                    .frame(width: 118, height: 118)
+                    .padding(.trailing, 4)
+                    .padding(.bottom, 4)
             }
-            Button {
-                if due > 0 {
-                    open(LessonPlan.review(chapters, progress: progress, vocabulary: content.vocabulary),
-                         otherwise: "Nothing to review right now.")
-                } else if let weakest {
-                    practise(weakest.point)
-                }
-            } label: {
-                Text(due > 0 ? "Start review" : "Practise \(weakest?.point.title ?? "")")
-                    .lineLimit(1)
-            }
-            .buttonStyle(ChunkyButtonStyle(fill: .white, edge: Theme.seaFillEdge, text: Theme.seaFill))
-            .disabled(due == 0 && weakest == nil)
+            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.white.opacity(0.16)))
         }
-        .padding(18)
-        .background(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(Theme.seaFill)
-                .overlay(alignment: .bottomLeading) {
-                    WaveShape(waves: 3, amplitude: 6).stroke(.white.opacity(0.12), lineWidth: 2)
-                        .frame(height: 14).padding(.bottom, 70)
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                .shadow(color: Theme.seaFillEdge, radius: 0, x: 0, y: 4)
-        )
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+        .padding(.bottom, 24)
+        .background(heroGradient)
     }
 
     // MARK: - Grammar strength
@@ -157,31 +184,73 @@ struct PracticeView: View {
     private var grammarSection: some View {
         let rows = grammarRows
         return VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("Your grammar").font(Theme.display(22, relativeTo: .title2)).foregroundStyle(Theme.ink)
-                Spacer()
-                if rows.count > 5 {
-                    Button("See all \(rows.count)") { showAllGrammar = true }
-                        .font(Theme.rounded(.subheadline, .bold))
-                }
-            }
-            Text("Weakest first. Tap one to practise just that.")
-                .font(Theme.rounded(.footnote, .medium)).foregroundStyle(Theme.inkSoft)
+            SectionTitle(text: "Your grammar", trailing: rows.isEmpty ? nil : "Weakest first")
             if rows.isEmpty {
                 Text("Grammar you've learned shows up here, with how well you remember it.")
-                    .font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
-                    .paperCard()
+                    .font(Theme.font(16, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
+                    .card()
             } else {
                 VStack(spacing: 0) {
-                    ForEach(Array(rows.prefix(5).enumerated()), id: \.element.id) { index, row in
+                    ForEach(Array(rows.prefix(4).enumerated()), id: \.element.id) { index, row in
                         Button { practise(row.point) } label: { GrammarStrengthRow(row: row) }
                             .buttonStyle(.plain)
-                        if index < min(rows.count, 5) - 1 { Divider().overlay(Theme.line) }
+                        if index < min(rows.count, 4) - 1 { Divider().overlay(Theme.line) }
                     }
                 }
-                .paperCard(padding: 4)
+                .card(padding: 2)
+                if rows.count > 4 {
+                    Button("See all \(rows.count)") { showAllGrammar = true }
+                        .buttonStyle(OutlineButtonStyle(text: Theme.blueText))
+                }
             }
         }
+    }
+}
+
+/// A practice row: title on the left, a big round icon on the right that runs off the card's bottom.
+struct PracticeRow: View {
+    let title: String
+    let subtitle: String
+    let symbol: String
+    let color: Color
+    let edge: Color
+    var badge: String? = nil
+    var enabled = true
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title).font(Theme.heading(22, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                    Text(subtitle).font(Theme.font(15, .semibold, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.leading, 20)
+                .padding(.vertical, 22)
+                Spacer(minLength: 0)
+                IconBadge(symbol: symbol, color: enabled ? color : Theme.stone, edge: enabled ? edge : Theme.stoneDark, size: 84)
+                    .padding(.trailing, 18)
+                    .offset(y: 18)
+            }
+            .frame(maxWidth: .infinity, minHeight: 96)
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(Theme.bg)
+                    .shadow(color: Theme.line, radius: 0, y: 2)
+            )
+            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.line, lineWidth: 2))
+            .overlay(alignment: .topTrailing) {
+                if let badge { CountBadge(text: badge).offset(x: 8, y: -10) }
+            }
+            .opacity(enabled ? 1 : 0.6)
+        }
+        .buttonStyle(PressableStyle())
+        .disabled(!enabled)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
     }
 }
 
@@ -199,10 +268,17 @@ struct GrammarRow: Identifiable {
     }
 
     var color: Color {
-        guard let strength else { return Theme.sea }
-        if strength >= 0.85 { return Theme.olive }
-        if strength >= 0.6 { return Theme.sunDark }
-        return Theme.coral
+        guard let strength else { return Theme.blue }
+        if strength >= 0.85 { return Theme.green }
+        if strength >= 0.6 { return Theme.gold }
+        return Theme.red
+    }
+
+    var textColor: Color {
+        guard let strength else { return Theme.blueText }
+        if strength >= 0.85 { return Theme.greenText }
+        if strength >= 0.6 { return Theme.goldText }
+        return Theme.redText
     }
 }
 
@@ -210,21 +286,21 @@ struct GrammarStrengthRow: View {
     let row: GrammarRow
 
     var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(row.point.title).font(Theme.rounded(.subheadline, .bold)).foregroundStyle(Theme.ink)
-                    .lineLimit(2)
+        HStack(spacing: 14) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(row.point.title).font(Theme.font(17, .heavy, relativeTo: .headline)).foregroundStyle(Theme.ink)
+                        .lineLimit(2)
+                    Spacer(minLength: 8)
+                    Text(row.label).capsLabel(row.textColor, size: 13)
+                }
+                QuestBar(value: row.strength ?? 0.04, color: row.color, height: 12)
                 Text("\(Journey.stop(chapter: row.chapter.number).town) · EC \(row.chapter.number)")
-                    .font(Theme.rounded(.caption, .semibold)).foregroundStyle(Theme.inkSoft)
-                QuestBar(value: row.strength ?? 0.05, color: row.color, height: 8)
+                    .font(Theme.font(14, .semibold, relativeTo: .caption)).foregroundStyle(Theme.inkSoft)
             }
-            VStack(alignment: .trailing, spacing: 4) {
-                Text(row.label).font(Theme.rounded(.caption, .heavy)).foregroundStyle(row.color)
-                Image(systemName: "play.circle.fill").font(.title2).foregroundStyle(Theme.sea)
-            }
-            .frame(width: 92, alignment: .trailing)
+            Image(systemName: "chevron.right").font(.system(size: 15, weight: .heavy)).foregroundStyle(Theme.muted)
         }
-        .padding(12)
+        .padding(14)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(row.point.title), \(row.label)")
@@ -249,57 +325,15 @@ struct GrammarListView: View {
                         if index < rows.count - 1 { Divider().overlay(Theme.line) }
                     }
                 }
-                .paperCard(padding: 4)
+                .card(padding: 2)
                 .padding(20)
             }
-            .sandBackground()
+            .background(Theme.bg.ignoresSafeArea())
             .navigationTitle("Your grammar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
         }
-    }
-}
-
-/// A tile in the practice grid.
-struct PracticeCard: View {
-    let title: String
-    let subtitle: String
-    let icon: String
-    let color: Color
-    var enabled = true
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 10) {
-                Image(systemName: icon)
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 44, height: 44)
-                    .background(RoundedRectangle(cornerRadius: 13, style: .continuous).fill(enabled ? color : Theme.stoneDark))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(Theme.rounded(.headline)).foregroundStyle(Theme.ink)
-                    Text(subtitle).font(Theme.rounded(.caption, .semibold)).foregroundStyle(Theme.inkSoft)
-                        .lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: 0)
-            }
-            .frame(maxWidth: .infinity, minHeight: 128, alignment: .topLeading)
-            .padding(14)
-            .background(
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(Theme.paper)
-                    .shadow(color: Theme.line, radius: 0, x: 0, y: 3)
-            )
-            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Theme.line, lineWidth: 1.5))
-            .opacity(enabled ? 1 : 0.6)
-        }
-        .buttonStyle(PressableStyle())
-        .disabled(!enabled)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
     }
 }
