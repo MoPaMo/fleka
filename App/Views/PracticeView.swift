@@ -219,7 +219,10 @@ struct PracticeRow: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
+        Button {
+            Haptics.tap()
+            action()
+        } label: {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title).font(Theme.heading(22, relativeTo: .title3)).foregroundStyle(Theme.ink)

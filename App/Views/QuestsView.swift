@@ -135,10 +135,12 @@ struct StreakCard: View {
                     Text("day streak").font(Theme.font(17, .heavy, relativeTo: .headline)).foregroundStyle(Theme.inkSoft)
                 }
                 Spacer()
-                Image(systemName: "flame.fill")
-                    .font(.system(size: 64, weight: .bold))
-                    .foregroundStyle(practised ? Theme.orange : Theme.stone)
-                    .shadow(color: practised ? Theme.orangeEdge : Theme.stoneDark, radius: 0, y: 3)
+                Image("Flame")
+                    .resizable()
+                    .renderingMode(practised ? .original : .template)
+                    .scaledToFit()
+                    .foregroundStyle(Theme.stone)
+                    .frame(width: 72, height: 72)
                     .accessibilityHidden(true)
             }
             WeekStrip(progress: progress)

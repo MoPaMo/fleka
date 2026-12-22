@@ -171,7 +171,9 @@ struct JourneyView: View {
                     .frame(maxWidth: .infinity)
                     .background(alignment: Self.zigzag(index) > 0 ? .leading : .trailing) {
                         if index == 2 || (index == 6 && steps.count > 7) {
-                            CharacterView(cast: Self.cast(for: chapter, index: index), silhouette: !unlocked)
+                            // Face the path: characters on the right look left.
+                            CharacterView(cast: Self.cast(for: chapter, index: index), silhouette: !unlocked,
+                                          mirrored: Self.zigzag(index) <= 0, idle: true)
                                 .frame(width: 118, height: 142)
                                 .padding(.horizontal, 30)
                         }
@@ -180,6 +182,7 @@ struct JourneyView: View {
                 }
                 Button {
                     SoundFX.shared.play(.tap)
+                    Haptics.tap()
                     stampChapter = chapter
                 } label: {
                     StampView(stop: stop, chapter: chapter.number, unit: unit, date: progress.stamps[chapter.id],
@@ -252,8 +255,12 @@ struct JourneyTopBar: View {
             .accessibilityLabel("Croatian, chapter \(chapter). Opens the guidebook")
             Button { router.tab = .quests } label: {
                 HStack(spacing: 5) {
-                    Image(systemName: "flame.fill").font(.system(size: 24, weight: .bold))
-                        .foregroundStyle(practised ? Theme.orange : Theme.stone)
+                    Image("Flame")
+                        .resizable()
+                        .renderingMode(practised ? .original : .template)
+                        .scaledToFit()
+                        .foregroundStyle(Theme.stone)
+                        .frame(width: 26, height: 26)
                     Text("\(streak)").foregroundStyle(practised ? Theme.orangeText : Theme.muted)
                 }
             }

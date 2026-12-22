@@ -76,6 +76,7 @@ struct RootView: View {
     private func launch() {
         guard !didLaunchHooks else { return }
         didLaunchHooks = true
+        Haptics.prepare()
         store.backfillStamps(chapters: content.chapters)
         let arguments = ProcessInfo.processInfo.arguments
         func value(after flag: String) -> String? {
@@ -138,14 +139,15 @@ struct FlekaTabBar: View {
                 let selected = selection == item.tab
                 Button {
                     if selection != item.tab {
-                        selection = item.tab
-                        Haptics.tap()
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.55)) { selection = item.tab }
+                        Haptics.select()
                     }
                 } label: {
                     Image(item.image)
                         .resizable()
                         .scaledToFit()
                         .frame(width: 34, height: 34)
+                        .scaleEffect(selected ? 1.08 : 0.94)
                         .padding(.horizontal, 18)
                         .padding(.vertical, 8)
                         .background(

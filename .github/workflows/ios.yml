@@ -99,6 +99,8 @@ jobs:
           shot 32-guidebook -demoProgress -tab practice -showGuidebook
           shot 33-lesson-build -screenshotLesson -noTip -jumpTo build
           shot 37-correct -screenshotLesson -noTip -jumpTo build -showCorrect
+          shot 38-meaning -screenshotLesson -noTip -jumpTo meaning
+          shot 39-spot-wrong -screenshotLesson -screenshotChapter 10 -screenshotStep 6 -noTip -jumpTo spot -showFeedback
           xcrun simctl ui "$UDID" appearance dark
           shot 18-journey-dark -demoProgress
           shot 19-practice-dark -demoProgress -tab practice

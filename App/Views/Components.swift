@@ -67,6 +67,9 @@ struct ChunkyButtonStyle: ButtonStyle {
                 )
                 .offset(y: pressed ? 4 : 0)
                 .animation(.spring(response: 0.18, dampingFraction: 0.7), value: pressed)
+                .onChange(of: configuration.isPressed) { _, down in
+                    if down && isEnabled { Haptics.press() }
+                }
         }
     }
 }
@@ -93,6 +96,9 @@ struct OutlineButtonStyle: ButtonStyle {
             .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.line, lineWidth: 2))
             .offset(y: pressed ? 4 : 0)
             .animation(.spring(response: 0.18, dampingFraction: 0.7), value: pressed)
+            .onChange(of: configuration.isPressed) { _, down in
+                if down { Haptics.tap() }
+            }
     }
 }
 
@@ -297,7 +303,7 @@ struct LessonProgressBar: View {
 /// Fleka the Dalmatian in her captain's cap, in four moods, gently bouncing.
 struct Mascot: View {
     enum Mood: String {
-        case neutral = "Fleka", happy = "FlekaHappy", oops = "FlekaOops", cheer = "FlekaCheer"
+        case neutral = "Fleka", happy = "FlekaHappy", oops = "FlekaOops", cheer = "FlekaCheer", love = "FlekaLove"
     }
 
     var mood: Mood = .neutral
