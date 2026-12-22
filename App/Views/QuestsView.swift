@@ -151,8 +151,8 @@ struct DailyQuestsCard: View {
                         .frame(width: 60, height: 60)
                         .background(
                             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                .fill(canOpen ? Theme.lavender : Theme.stone)
-                                .shadow(color: canOpen ? Theme.lavenderDark : .clear, radius: 0, y: 4)
+                                .fill(canOpen ? Theme.lavenderFill : Theme.stone)
+                                .shadow(color: canOpen ? Theme.lavenderFillEdge : .clear, radius: 0, y: 4)
                         )
                         .rotationEffect(.degrees(canOpen && wiggle ? 8 : 0))
                 }
@@ -274,7 +274,7 @@ struct MonthBadge: View {
     var body: some View {
         let name = CourseProgress.monthNames[max(0, min(11, Self.month(id) - 1))]
         ZStack {
-            Circle().fill(earned ? Theme.lavender : Theme.stone)
+            Circle().fill(earned ? Theme.lavenderFill : Theme.stone)
             Circle().strokeBorder(.white.opacity(earned ? 0.6 : 0.3), lineWidth: 3).padding(4)
             Text(String(name.prefix(1)))
                 .font(Theme.display(size * 0.45, relativeTo: .title))

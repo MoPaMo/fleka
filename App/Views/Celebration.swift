@@ -70,6 +70,7 @@ struct UnlockList: View {
                     ZStack {
                         Circle().fill(Theme.tierColor(unlock.tier))
                         Image(systemName: unlock.icon).font(.title3.weight(.bold)).foregroundStyle(.white)
+                            .shadow(color: .black.opacity(0.3), radius: 0, x: 0, y: 1.5)
                     }
                     .frame(width: 48, height: 48)
                     VStack(alignment: .leading, spacing: 2) {

@@ -24,7 +24,7 @@ struct TeachView: View {
                         Text(isReview ? "GRAMMAR" : "NEW GRAMMAR")
                             .font(Theme.rounded(.caption, .heavy)).foregroundStyle(.white)
                             .padding(.horizontal, 10).padding(.vertical, 5)
-                            .background(Capsule().fill(Theme.sea))
+                            .background(Capsule().fill(Theme.seaFill))
                         Spacer()
                         HStack(spacing: 6) {
                             ForEach(cards.indices, id: \.self) { i in
@@ -190,7 +190,7 @@ struct NewWordsCard: View {
                         Mascot().frame(width: 52, height: 52)
                         Text(words.count == 1 ? "NEW WORD" : "NEW WORDS").font(Theme.rounded(.caption, .heavy)).foregroundStyle(.white)
                             .padding(.horizontal, 10).padding(.vertical, 5)
-                            .background(Capsule().fill(Theme.violet))
+                            .background(Capsule().fill(Theme.lavenderFill))
                     }
                     ForEach(words, id: \.lemma) { word in
                         Button {

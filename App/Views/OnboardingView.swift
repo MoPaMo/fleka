@@ -212,7 +212,7 @@ struct OnboardingView: View {
             }
         case pages - 1:
             Button("Start the journey") { finish() }
-                .buttonStyle(ChunkyButtonStyle(fill: Theme.terracotta, edge: Theme.terracottaDark))
+                .buttonStyle(ChunkyButtonStyle(fill: Theme.terracottaFill, edge: Theme.terracottaFillEdge))
         default:
             Button(page == 0 ? "Let's go" : "Continue") {
                 if page == 1 { store.setDailyGoal(goal) }

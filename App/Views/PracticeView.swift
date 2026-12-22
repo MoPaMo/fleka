@@ -26,27 +26,27 @@ struct PracticeView: View {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     let mistakes = progress.mistakes.count
                     PracticeCard(title: "Mistakes", subtitle: mistakes == 0 ? "Nothing to fix" : "\(mistakes) to fix",
-                                 icon: "bandage.fill", color: Theme.coral, enabled: mistakes > 0) {
+                                 icon: "bandage.fill", color: Theme.coralFill, enabled: mistakes > 0) {
                         open(LessonPlan.mistakes(chapters, progress: progress), otherwise: "Nothing to fix right now.")
                     }
                     PracticeCard(title: "Speed round", subtitle: speedSubtitle, icon: "stopwatch.fill", color: Theme.sunDark) {
                         router.game = .speed
                     }
                     PracticeCard(title: "On, ona, ono", subtitle: genderUnlocked ? "Sort nouns by gender" : "Opens in Rijeka (EC 10)",
-                                 icon: "square.stack.3d.up.fill", color: Theme.lavender, enabled: genderUnlocked) {
+                                 icon: "square.stack.3d.up.fill", color: Theme.lavenderFill, enabled: genderUnlocked) {
                         router.game = .sort
                     }
                     PracticeCard(title: "Writing", subtitle: "Short tasks, checked by Gemini", icon: "pencil.line",
-                                 color: Theme.terracotta) {
+                                 color: Theme.terracottaFill) {
                         showWriting = true
                     }
                     PracticeCard(title: "Listening", subtitle: Settings.listeningAllowed ? "Ears only" : "Paused for now",
-                                 icon: "headphones", color: Theme.sea, enabled: Settings.listeningAllowed) {
+                                 icon: "headphones", color: Theme.seaFill, enabled: Settings.listeningAllowed) {
                         open(LessonPlan.practice(.listening, chapters: chapters, progress: progress),
                              otherwise: "Start a chapter first.")
                     }
                     PracticeCard(title: "Speaking", subtitle: Settings.speakingAllowed ? "Say it out loud" : "Off or paused",
-                                 icon: "mic.fill", color: Theme.olive, enabled: Settings.speakingAllowed) {
+                                 icon: "mic.fill", color: Theme.oliveFill, enabled: Settings.speakingAllowed) {
                         open(LessonPlan.practice(.speaking, chapters: chapters, progress: progress),
                              otherwise: "Speaking items come in each chapter's last step.")
                     }
@@ -122,19 +122,19 @@ struct PracticeView: View {
                 Text(due > 0 ? "Start review" : "Practise \(weakest?.point.title ?? "")")
                     .lineLimit(1)
             }
-            .buttonStyle(ChunkyButtonStyle(fill: .white, edge: Theme.seaDark.opacity(0.5), text: Theme.sea))
+            .buttonStyle(ChunkyButtonStyle(fill: .white, edge: Theme.seaFillEdge, text: Theme.seaFill))
             .disabled(due == 0 && weakest == nil)
         }
         .padding(18)
         .background(
             RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(Theme.sea)
+                .fill(Theme.seaFill)
                 .overlay(alignment: .bottomLeading) {
                     WaveShape(waves: 3, amplitude: 6).stroke(.white.opacity(0.12), lineWidth: 2)
                         .frame(height: 14).padding(.bottom, 70)
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                .shadow(color: Theme.seaDark, radius: 0, x: 0, y: 4)
+                .shadow(color: Theme.seaFillEdge, radius: 0, x: 0, y: 4)
         )
     }
 

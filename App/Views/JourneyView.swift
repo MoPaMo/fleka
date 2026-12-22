@@ -85,7 +85,7 @@ struct JourneyView: View {
                                 .font(.title3.weight(.bold))
                                 .foregroundStyle(.white)
                                 .frame(width: 54, height: 54)
-                                .background(Circle().fill(Theme.terracotta).shadow(color: Theme.terracottaDark, radius: 0, y: 4))
+                                .background(Circle().fill(Theme.terracottaFill).shadow(color: Theme.terracottaFillEdge, radius: 0, y: 4))
                         }
                         .padding(20)
                         .transition(.scale.combined(with: .opacity))
@@ -261,7 +261,7 @@ struct RegionBanner: View {
     let guidebook: () -> Void
 
     var body: some View {
-        let color = Theme.regionColor(unit)
+        let color = Theme.regionFill(unit)
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text("UNIT \(unit) · \(name.uppercased())")
@@ -429,7 +429,7 @@ struct BuoyButton: View {
     private var fill: Color {
         switch status {
         case .done: return Theme.sun
-        case .open: return Theme.terracotta
+        case .open: return Theme.terracottaFill
         case .locked: return Theme.stone
         }
     }
@@ -437,7 +437,7 @@ struct BuoyButton: View {
     private var edge: Color {
         switch status {
         case .done: return Theme.sunDark
-        case .open: return Theme.terracottaDark
+        case .open: return Theme.terracottaFillEdge
         case .locked: return Theme.stoneDark
         }
     }
@@ -460,6 +460,7 @@ struct BuoyButton: View {
                 Image(systemName: icon)
                     .font(.system(size: 26, weight: .heavy, design: .rounded))
                     .foregroundStyle(status == .locked ? Theme.inkSoft : .white)
+                    .shadow(color: .black.opacity(status == .done ? 0.25 : 0), radius: 0, x: 0, y: 1.5)
             }
             .frame(width: 96, height: 80)
         }
@@ -487,6 +488,10 @@ struct BuoyButton: View {
             }
         }
         .onAppear {
+            // CI screenshots: -showStep opens the next step's bubble.
+            if isCurrent && ProcessInfo.processInfo.arguments.contains("-showStep") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { showCard = true }
+            }
             guard isCurrent, !reduceMotion else { return }
             withAnimation(.easeOut(duration: 1.6).repeatForever(autoreverses: false)) { pulse = true }
             withAnimation(.easeInOut(duration: 1.2).repeatForever(autoreverses: true)) { bob = true }
@@ -535,9 +540,9 @@ struct StepCard: View {
             Button(action: start) {
                 Text(status == .done ? "Practise again" : status == .locked ? "Jump here" : "Start")
             }
-            .buttonStyle(status == .done ? ChunkyButtonStyle(fill: Theme.sun, edge: Theme.sunDark, text: Theme.ink)
-                         : status == .locked ? ChunkyButtonStyle(fill: Theme.inkSoft, edge: Theme.ink)
-                         : ChunkyButtonStyle(fill: Theme.terracotta, edge: Theme.terracottaDark))
+            .buttonStyle(status == .done ? ChunkyButtonStyle(fill: Theme.sun, edge: Theme.sunDark, text: Theme.onSun)
+                         : status == .locked ? ChunkyButtonStyle(fill: Theme.stoneDark, edge: Theme.inkSoft, text: Theme.ink)
+                         : ChunkyButtonStyle(fill: Theme.terracottaFill, edge: Theme.terracottaFillEdge))
             .padding(.top, 4)
         }
         .padding(18)

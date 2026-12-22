@@ -124,7 +124,7 @@ struct SpeedRoundView: View {
                     .font(Theme.rounded(.subheadline, .semibold)).foregroundStyle(Theme.coral)
             }
             Button("Start") { start() }
-                .buttonStyle(ChunkyButtonStyle(fill: Theme.sun, edge: Theme.sunDark, text: Theme.ink))
+                .buttonStyle(ChunkyButtonStyle(fill: Theme.sun, edge: Theme.sunDark, text: Theme.onSun))
                 .disabled(items.isEmpty)
         }
         .padding(24)
@@ -407,13 +407,13 @@ struct GenderSortView: View {
             Spacer()
             if let feedback, !feedback.right {
                 Button("Continue") { advance() }
-                    .buttonStyle(ChunkyButtonStyle(fill: Theme.coral, edge: Theme.coralDark))
+                    .buttonStyle(ChunkyButtonStyle(fill: Theme.coralFill, edge: Theme.coralFillEdge))
                     .padding(20)
             } else {
                 HStack(spacing: 12) {
-                    genderButton("on", "masculine", "m", Theme.sea, Theme.seaDark, word)
-                    genderButton("ona", "feminine", "f", Theme.terracotta, Theme.terracottaDark, word)
-                    genderButton("ono", "neuter", "n", Theme.olive, Theme.oliveDark, word)
+                    genderButton("on", "masculine", "m", Theme.seaFill, Theme.seaFillEdge, word)
+                    genderButton("ona", "feminine", "f", Theme.terracottaFill, Theme.terracottaFillEdge, word)
+                    genderButton("ono", "neuter", "n", Theme.oliveFill, Theme.oliveFillEdge, word)
                 }
                 .padding(20)
                 .allowsHitTesting(feedback == nil)

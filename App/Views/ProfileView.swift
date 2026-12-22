@@ -13,6 +13,7 @@ struct ProfileView: View {
     private var progress: CourseProgress { store.progress }
 
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
@@ -28,10 +29,17 @@ struct ProfileView: View {
                 levelCard
                 statsGrid
                 ActivityCard(progress: progress)
-                passport
+                passport.id("passport")
                 achievements
             }
             .padding(20)
+        }
+        .onAppear {
+            // CI screenshots: -scrollMe shows the passport and achievements.
+            if ProcessInfo.processInfo.arguments.contains("-scrollMe") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { proxy.scrollTo("passport", anchor: .top) }
+            }
+        }
         }
         .sandBackground()
         .toolbarBackground(Theme.paper, for: .tabBar)

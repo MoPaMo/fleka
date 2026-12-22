@@ -32,6 +32,21 @@ enum Theme {
     static let stoneDark = adaptive(light: 0xC9BCA3, dark: 0x2B4E6B)
     static let ice = adaptive(light: 0x3FA9E0, dark: 0x7CCBF0)
 
+    // Fills that carry white text or icons: the same in light mode, deeper in dark mode,
+    // where the accent colours above are brightened for text on navy.
+    static let seaFill = adaptive(light: 0x0E5A8A, dark: 0x2878B8)
+    static let seaFillEdge = adaptive(light: 0x0A4167, dark: 0x1A5687)
+    static let terracottaFill = adaptive(light: 0xD9573B, dark: 0xC8553A)
+    static let terracottaFillEdge = adaptive(light: 0xA63B24, dark: 0x8E3826)
+    static let oliveFill = adaptive(light: 0x5B9A2A, dark: 0x4E8A24)
+    static let oliveFillEdge = adaptive(light: 0x3E6D1A, dark: 0x33601A)
+    static let coralFill = adaptive(light: 0xD64535, dark: 0xC9483A)
+    static let coralFillEdge = adaptive(light: 0xA32F22, dark: 0x8C2F25)
+    static let lavenderFill = adaptive(light: 0x7E6BB8, dark: 0x6E5CB0)
+    static let lavenderFillEdge = adaptive(light: 0x5A4B8F, dark: 0x4D3F87)
+    /// Dark text for sun-yellow buttons, in both modes.
+    static let onSun = Color(UIColor(hex: 0x1F2A33))
+
     // Achievement tiers
     static let bronze = adaptive(light: 0xB9733F, dark: 0xD08E5B)
     static let silver = adaptive(light: 0x8D9BA6, dark: 0xB4C1CB)
@@ -70,6 +85,17 @@ enum Theme {
         case 2: return silver
         case 3: return gold
         default: return stoneDark
+        }
+    }
+
+    /// A region's colour as a fill behind white text.
+    static func regionFill(_ unit: Int) -> Color {
+        switch unit {
+        case 1: return seaFill
+        case 2: return terracottaFill
+        case 3: return lavenderFill
+        case 4: return oliveFill
+        default: return seaFillEdge
         }
     }
 

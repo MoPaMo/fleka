@@ -115,7 +115,7 @@ struct ComboBanner: View {
         .foregroundStyle(.white)
         .padding(.horizontal, 18)
         .padding(.vertical, 10)
-        .background(Capsule().fill(Theme.flame).shadow(color: Theme.flame.opacity(0.4), radius: 10, y: 4))
+        .background(Capsule().fill(Theme.terracottaFill).shadow(color: Theme.terracotta.opacity(0.4), radius: 10, y: 4))
     }
 }
 
@@ -176,8 +176,8 @@ struct CheckBar: View {
                     Text(rich(line, style: .subheadline)).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
                 }
                 Button("Continue") { model.next() }
-                    .buttonStyle(ChunkyButtonStyle(fill: feedback.correct ? Theme.green : Theme.red,
-                                                   edge: feedback.correct ? Theme.greenDark : Theme.redDark))
+                    .buttonStyle(ChunkyButtonStyle(fill: feedback.correct ? Theme.oliveFill : Theme.coralFill,
+                                                   edge: feedback.correct ? Theme.oliveFillEdge : Theme.coralFillEdge))
                     .padding(.top, 4)
             } else {
                 HStack(spacing: 12) {
@@ -235,8 +235,8 @@ struct FinishView: View {
                     HStack(spacing: 12) {
                         BigStat(title: "XP", value: "+\(model.xp + model.perfectBonus)", color: Theme.sunDark)
                         BigStat(title: model.isPerfect ? "PERFECT" : "ACCURACY", value: "\(Int((model.accuracy * 100).rounded()))%",
-                                color: Theme.olive)
-                        BigStat(title: "COMBO", value: "\(model.bestCombo)", color: Theme.terracotta)
+                                color: Theme.oliveFill)
+                        BigStat(title: "COMBO", value: "\(model.bestCombo)", color: Theme.terracottaFill)
                     }
                     .opacity(shown ? 1 : 0)
                     .offset(y: shown ? 0 : 20)

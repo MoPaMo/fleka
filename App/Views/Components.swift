@@ -5,8 +5,8 @@ import FlekaCore
 
 /// Big rounded button with a solid edge that presses down. Sea blue unless told otherwise.
 struct ChunkyButtonStyle: ButtonStyle {
-    var fill: Color = Theme.sea
-    var edge: Color = Theme.seaDark
+    var fill: Color = Theme.seaFill
+    var edge: Color = Theme.seaFillEdge
     var text: Color = .white
 
     func makeBody(configuration: ButtonStyleConfiguration) -> some View {
@@ -474,6 +474,7 @@ struct MedalView: View {
                 Image(systemName: status.icon)
                     .font(.system(size: size * 0.38, weight: .bold))
                     .foregroundStyle(status.tier > 0 ? Color.white : Theme.stoneDark)
+                    .shadow(color: .black.opacity(status.tier > 0 ? 0.3 : 0), radius: 0, x: 0, y: 1.5)
             }
             .frame(width: size, height: size)
             HStack(spacing: 3) {
@@ -499,7 +500,7 @@ struct LevelBadge: View {
     var body: some View {
         ZStack {
             ProgressRing(value: level.fraction, color: Theme.sun, lineWidth: size * 0.09)
-            Circle().fill(Theme.sea).padding(size * 0.14)
+            Circle().fill(Theme.seaFill).padding(size * 0.14)
             Text("\(level.number)")
                 .font(Theme.display(size * 0.38, relativeTo: .headline))
                 .foregroundStyle(.white)

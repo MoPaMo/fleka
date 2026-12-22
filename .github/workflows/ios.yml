@@ -90,6 +90,8 @@ jobs:
           shot 15-spot -screenshotLesson -screenshotChapter 10 -screenshotStep 6 -noTip -jumpTo spot
           shot 16-feedback -screenshotLesson -noTip -jumpTo pickForm -showFeedback
           shot 17-finish -screenshotLesson -demoProgress -finishNow -celebrate
+          shot 26-step-bubble -demoProgress -showStep
+          shot 27-me-passport -demoProgress -tab me -scrollMe
           xcrun simctl ui "$UDID" appearance dark
           shot 18-journey-dark -demoProgress
           shot 19-practice-dark -demoProgress -tab practice

@@ -376,8 +376,8 @@ struct SpeakExercise: View {
                                 .font(.system(size: 34, weight: .bold))
                                 .foregroundStyle(.white)
                                 .frame(width: 96, height: 96)
-                                .background(Circle().fill(recognizer.isListening ? Theme.red : Theme.sea))
-                                .shadow(color: recognizer.isListening ? Theme.redDark : Theme.seaDark, radius: 0, x: 0, y: 5)
+                                .background(Circle().fill(recognizer.isListening ? Theme.coralFill : Theme.seaFill))
+                                .shadow(color: recognizer.isListening ? Theme.coralFillEdge : Theme.seaFillEdge, radius: 0, x: 0, y: 5)
                         }
                         .buttonStyle(.plain)
                         .disabled(model.isShowingFeedback)
@@ -593,6 +593,7 @@ struct SpotExercise: View {
                     .padding(.vertical, 6)
                     WordHelp(exercise: exercise, model: model, hidden: exercise.answer)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)
                 .allowsHitTesting(!model.isShowingFeedback)
             }

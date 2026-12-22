@@ -98,6 +98,7 @@ final class LessonModel: ObservableObject {
             index = queue.count
             if arguments.contains("-celebrate") {
                 firstTryCorrect = max(0, total - 2)
+                missed = ["a", "b"]
                 missedItems = [MissedItem(id: "a", question: "My sister is eating an apple.", answer: "Sestra jede jabuku."),
                                MissedItem(id: "b", question: "I'm not tired.", answer: "Nisam umoran.")]
             }
