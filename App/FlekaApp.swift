@@ -5,14 +5,17 @@ struct FlekaApp: App {
     @StateObject private var content = ContentStore()
     @StateObject private var speaker = Speaker()
     @StateObject private var store = ProgressStore()
+    @StateObject private var router = AppRouter()
 
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            RootView()
                 .environmentObject(content)
                 .environmentObject(speaker)
                 .environmentObject(store)
+                .environmentObject(router)
                 .tint(Theme.sea)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         }
     }
 }

@@ -24,7 +24,7 @@ struct TeachView: View {
                         Text(isReview ? "GRAMMAR" : "NEW GRAMMAR")
                             .font(Theme.rounded(.caption, .heavy)).foregroundStyle(.white)
                             .padding(.horizontal, 10).padding(.vertical, 5)
-                            .background(Capsule().fill(Theme.sea))
+                            .background(Capsule().fill(Theme.seaFill))
                         Spacer()
                         HStack(spacing: 6) {
                             ForEach(cards.indices, id: \.self) { i in
@@ -33,9 +33,10 @@ struct TeachView: View {
                             }
                         }
                     }
-                    Text(card.title ?? point.title).font(Theme.rounded(.title2))
+                    Text(card.title ?? point.title).font(Theme.display(26, relativeTo: .title2)).foregroundStyle(Theme.ink)
                     ForEach(card.text, id: \.self) { line in
-                        Text(rich(line, style: .title3)).font(Theme.rounded(.title3, .medium)).fixedSize(horizontal: false, vertical: true)
+                        Text(rich(line, style: .title3)).font(Theme.rounded(.title3, .medium)).foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     if let rows = card.table, !rows.isEmpty {
                         TeachTable(rows: rows, header: false)
@@ -52,10 +53,11 @@ struct TeachView: View {
                 .padding(20)
             }
             Button(isLast ? (isReview ? "Close" : "Let's practise") : "Next") { advance() }
-                .buttonStyle(ChunkyButtonStyle(fill: Theme.green, edge: Theme.greenDark))
+                .buttonStyle(ChunkyButtonStyle())
                 .disabled(card.question != nil && picked == nil && !isReview)
                 .padding(20)
         }
+        .background(Theme.sand.ignoresSafeArea())
         .id(page)
         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
         .animation(.easeInOut(duration: 0.25), value: page)
@@ -92,7 +94,7 @@ struct TeachTable: View {
                     ForEach(rows[r].indices, id: \.self) { c in
                         Text(rich(rows[r][c], style: .body))
                             .font(Theme.rounded(.body, header && r == 0 ? .heavy : (c == 0 ? .semibold : .medium)))
-                            .foregroundStyle(header && r == 0 ? Color.secondary : Color.primary)
+                            .foregroundStyle(header && r == 0 ? Theme.inkSoft : Theme.ink)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -103,7 +105,8 @@ struct TeachTable: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Theme.card))
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 1.5))
     }
 }
 
@@ -120,8 +123,8 @@ struct ExampleRow: View {
             HStack(spacing: 12) {
                 Image(systemName: "speaker.wave.2.fill").foregroundStyle(Theme.sea)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(sentence.hr).font(Theme.rounded(.title3, .semibold)).foregroundStyle(.primary)
-                    Text(sentence.en).font(Theme.rounded(.subheadline, .regular)).foregroundStyle(.secondary)
+                    Text(sentence.hr).font(Theme.rounded(.title3, .semibold)).foregroundStyle(Theme.ink)
+                    Text(sentence.en).font(Theme.rounded(.subheadline, .regular)).foregroundStyle(Theme.inkSoft)
                 }
                 Spacer(minLength: 0)
             }
@@ -138,9 +141,9 @@ struct QuickCheck: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("QUICK CHECK").font(Theme.rounded(.caption, .heavy)).foregroundStyle(Theme.violet)
-            Text(rich(question.prompt, style: .title3, weight: .semibold)).font(Theme.rounded(.title3, .semibold))
+            Text(rich(question.prompt, style: .title3, weight: .semibold)).font(Theme.rounded(.title3, .semibold)).foregroundStyle(Theme.ink)
             if let en = question.en {
-                Text(en).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(.secondary)
+                Text(en).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
             }
             ForEach(question.options, id: \.self) { option in
                 OptionButton(text: option, look: look(option)) {
@@ -161,7 +164,8 @@ struct QuickCheck: View {
             }
         }
         .padding(16)
-        .background(RoundedRectangle(cornerRadius: 16).stroke(Theme.violet.opacity(0.5), lineWidth: 2))
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.violet.opacity(0.5), lineWidth: 2))
         .animation(.easeInOut(duration: 0.2), value: picked)
     }
 
@@ -186,7 +190,7 @@ struct NewWordsCard: View {
                         Mascot().frame(width: 52, height: 52)
                         Text(words.count == 1 ? "NEW WORD" : "NEW WORDS").font(Theme.rounded(.caption, .heavy)).foregroundStyle(.white)
                             .padding(.horizontal, 10).padding(.vertical, 5)
-                            .background(Capsule().fill(Theme.violet))
+                            .background(Capsule().fill(Theme.lavenderFill))
                     }
                     ForEach(words, id: \.lemma) { word in
                         Button {
@@ -195,13 +199,13 @@ struct NewWordsCard: View {
                             HStack(spacing: 16) {
                                 Image(systemName: "speaker.wave.2.fill").font(.title2).foregroundStyle(Theme.violet)
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text(word.lemma).font(Theme.rounded(.largeTitle)).foregroundStyle(.primary)
-                                    Text(word.en).font(Theme.rounded(.title3, .medium)).foregroundStyle(.secondary)
+                                    Text(word.lemma).font(Theme.display(34, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
+                                    Text(word.en).font(Theme.rounded(.title3, .medium)).foregroundStyle(Theme.inkSoft)
                                 }
                                 Spacer()
                             }
                             .padding(16)
-                            .background(RoundedRectangle(cornerRadius: 16).fill(Theme.violet.opacity(0.12)))
+                            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.violet.opacity(0.12)))
                         }
                         .buttonStyle(.plain)
                     }
@@ -209,7 +213,7 @@ struct NewWordsCard: View {
                 .padding(20)
             }
             Button("Continue", action: done)
-                .buttonStyle(ChunkyButtonStyle(fill: Theme.green, edge: Theme.greenDark))
+                .buttonStyle(ChunkyButtonStyle())
                 .padding(20)
         }
         .onAppear {
@@ -254,10 +258,11 @@ struct WordChip: View {
     var body: some View {
         HStack(spacing: 6) {
             Text(word.lemma).font(Theme.rounded(.subheadline, .bold))
-            Text(word.en).font(Theme.rounded(.subheadline, .regular)).foregroundStyle(.secondary)
+            Text(word.en).font(Theme.rounded(.subheadline, .regular)).foregroundStyle(Theme.inkSoft)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
-        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.card))
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Theme.paper))
+        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.line, lineWidth: 1))
     }
 }

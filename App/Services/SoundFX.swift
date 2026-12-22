@@ -36,7 +36,4 @@ final class SoundFX {
 }
 
 /// UserDefaults keys for the settings screen.
-enum Settings {
-    static let sounds = "soundsOn"
-    static let speaking = "speakingOn"
-}
+

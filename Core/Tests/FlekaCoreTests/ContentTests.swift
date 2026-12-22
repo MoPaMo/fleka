@@ -42,6 +42,17 @@ final class ContentTests: XCTestCase {
                     XCTAssertTrue(options.contains(sentence.en), label)
                     XCTAssertGreaterThanOrEqual(options.count, 2, label)
                     XCTAssertEqual(Set(options).count, options.count, "\(label): duplicate options")
+                case .spot?:
+                    let wrong = try XCTUnwrap(exercise.answer, label)
+                    let shown = Normalizer.displayTokens(exercise.prompt ?? "")
+                    let right = Normalizer.displayTokens(sentence.hr)
+                    XCTAssertEqual(shown.count, right.count, "\(label): one word is swapped")
+                    let differing = zip(shown, right).filter { $0.0 != $0.1 }
+                    XCTAssertEqual(differing.count, 1, "\(label): exactly one wrong word")
+                    XCTAssertEqual(differing.first?.0, wrong, "\(label): the wrong word is the answer")
+                    XCTAssertEqual(shown.filter { $0 == wrong }.count, 1, "\(label): the wrong word appears once")
+                    XCTAssertEqual(exercise.tiles ?? [], shown, label)
+                    XCTAssertEqual(exercise.acceptedAnswers, [sentence.hr], label)
                 case .build?, .hear?:
                     var tiles = exercise.tiles ?? []
                     for word in Normalizer.displayTokens(sentence.hr) {
@@ -55,6 +66,26 @@ final class ContentTests: XCTestCase {
                 }
             }
         }
+    }
+
+    func testNounsHaveAGenderAndChaptersHaveWritingTasks() throws {
+        for chapter in try loadChapters() {
+            for word in chapter.words ?? [] {
+                if let g = word.g { XCTAssertTrue(["f", "m", "n"].contains(g), "\(chapter.id) \(word.form): gender \(g)") }
+            }
+            let tasks = chapter.writing ?? []
+            XCTAssertFalse(tasks.isEmpty, "\(chapter.id): no writing task")
+            for task in tasks {
+                XCTAssertFalse(task.example.isEmpty, "\(task.id): no example answer")
+                XCTAssertTrue((task.points ?? []).allSatisfy(Set(chapter.grammarPoints.map(\.id)).contains), "\(task.id): unknown point")
+            }
+        }
+        let chapters = try loadChapters()
+        var progress = CourseProgress()
+        progress.levels["ec10"] = 1
+        XCTAssertGreaterThan(LessonPlanner.sortingWords(chapters: chapters, progress: progress, seed: 1).count, 20)
+        XCTAssertGreaterThan(LessonPlanner.speedRound(chapters: chapters, progress: progress, seed: 1).count, 20)
+        XCTAssertFalse(LessonPlanner.practice(.listening, chapters: chapters, progress: progress, seed: 1).isEmpty)
     }
 
     func testEveryWordHasAMeaningAndEveryPointIsTaught() throws {

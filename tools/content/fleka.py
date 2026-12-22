@@ -22,18 +22,34 @@ EC_INDEX = {c["number"]: c for c in (_index["chapters"] if isinstance(_index, di
 # ------------------------------------------------------------------ word forms
 # LEX: lemma -> [[form, tags]], used by the app to say "you wrote X (tags); this needs Y (tags)".
 LEX = {}
+# GENDER: noun lemma -> "f", "m" or "n", for the word list and the gender game.
+GENDER = {}
+MASCULINE_A = {"tata", "vođa"}
+MASCULINE_O = {"auto", "posao"}
+FEMININE_CONSONANT = {"noć", "krv", "obitelj", "večer", "riječ", "ljubav", "sol", "kost", "bol", "jesen", "ponoć"}
+GENDER.update({w: "m" for w in "autobus brod dan džep galeb jež kruh put ručak sat sjever jug sok tjedan vjetar vlak".split()})
+GENDER.update({w: "f" for w in "krv noć ponoć pjesma svinja šalica televizija večera".split()})
+GENDER.update({w: "n" for w in "more pismo podne voće vrijeme".split()})
 
 
 def noun_a(lemma, a, g, dl):
     LEX[lemma] = [[lemma, "N sg"], [a, "A sg"], [g, "G sg"], [dl, "DL sg"]]
+    GENDER[lemma] = "m" if lemma in MASCULINE_A else "f"
 
 
 def noun_thing(lemma, g, dl):
     LEX[lemma] = [[lemma, "N/A sg"], [g, "G sg"], [dl, "DL sg"]]
+    if lemma in FEMININE_CONSONANT:
+        GENDER[lemma] = "f"
+    elif lemma.endswith(("o", "e")) and lemma not in MASCULINE_O:
+        GENDER[lemma] = "n"
+    else:
+        GENDER[lemma] = "m"
 
 
 def noun_alive(lemma, ag, dl):
     LEX[lemma] = [[lemma, "N sg"], [ag, "A/G sg"], [dl, "DL sg"]]
+    GENDER[lemma] = "m"
 
 
 def verb(inf, p3, p1, p1pl=None, p2=None, p2pl=None):
@@ -163,7 +179,11 @@ def auto_wrong(s, toks):
 def word_entry(token):
     lemma = lemma_of(token)
     assert lemma in MEANING, f"no English meaning for '{token}'"
-    return {"form": token.lower(), "lemma": lemma, "en": MEANING[lemma]}
+    entry = {"form": token.lower(), "lemma": lemma, "en": MEANING[lemma]}
+    # Only common nouns get a gender: names and places stay out of the gender game.
+    if lemma in GENDER and lemma[0].islower() and MEANING[lemma] != "a name":
+        entry["g"] = GENDER[lemma]
+    return entry
 
 
 # Words that must stay second in the sentence (as in the app's answer checker).
@@ -373,6 +393,14 @@ def chapter(num, points, tip, sentences):
             assert word in options and len(set(options)) == len(options), s
             exercises.append({**base, "id": f"{sid}.pick", "kind": "pickForm", "prompt": blank(s["hr"], word),
                               "en": s["en"], "options": shuffled(options, sid + "p"), "answer": word, "explain": why})
+        if s["pick"] and len(toks) >= 2:
+            word, options = s["pick"]
+            lowered = {t.lower() for t in toks}
+            wrongs = [o for o in options if o != word and " " not in o and o.lower() not in lowered]
+            if wrongs and toks.count(word) == 1:
+                shown = blank(s["hr"], word).replace("___", wrongs[0], 1)
+                exercises.append({**base, "id": f"{sid}.spot", "kind": "spot", "prompt": shown, "en": s["en"],
+                                  "tiles": words(shown), "answer": wrongs[0], "answers": [s["hr"]], "explain": why})
         if s["chip"]:
             stem, ending, options = s["chip"]
             assert ending in options, s
@@ -425,12 +453,19 @@ def chapter(num, points, tip, sentences):
         assert any(q["question"] for q in p["teach"]), f"{cid}.{p['id']}: needs a check question"
         grammar.append({"id": f"{cid}.{p['id']}", "title": p["title"], "rule": p["rule"],
                         "teach": [card(c) for c in p["teach"]]})
+    from writing import TASKS
+    writing = []
+    for i, task in enumerate(TASKS.get(num, []), 1):
+        for p in task["points"]:
+            assert f"{cid}.{p}" in rules, f"{cid} writing task {i}: unknown point {p}"
+        writing.append({"id": f"{cid}.w{i}", "task": task["task"], "hint": task["hint"], "example": task["example"],
+                        "points": [f"{cid}.{p}" for p in task["points"]]})
     tip = dict(tip)
     tip["examples"] = [f"{cid}.s{n}" for n in tip.pop("example_numbers")]
     return {
         "id": cid, "number": num, "title": meta["title"], "unit": meta["unit"], "unitName": meta["unitName"],
         "ecUrl": meta["url"], "grammarPoints": grammar, "tip": tip, "sentences": out_sentences,
-        "exercises": exercises, "forms": lexicon, "words": words_out,
+        "exercises": exercises, "forms": lexicon, "words": words_out, "writing": writing,
     }
 
 

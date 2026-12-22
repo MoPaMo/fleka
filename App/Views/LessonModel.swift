@@ -19,6 +19,13 @@ final class LessonModel: ObservableObject {
         case finished
     }
 
+    /// Something you got wrong, for the review list on the finish screen.
+    struct MissedItem: Identifiable, Equatable {
+        let id: String
+        let question: String
+        let answer: String
+    }
+
     let plan: LessonPlan
     let lexicon: FormLexicon
     let vocabulary: Vocabulary
@@ -41,6 +48,7 @@ final class LessonModel: ObservableObject {
     @Published private(set) var introducedNow: Set<String> = []
     private(set) var results: [String: PointResult] = [:]
     private(set) var spoken = 0
+    @Published private(set) var missedItems: [MissedItem] = []
     private var missed: Set<String> = []
     private var rightFirstTime: Set<String> = []
     let total: Int
@@ -88,6 +96,12 @@ final class LessonModel: ObservableObject {
             bestCombo = 7
             firstTryCorrect = total
             index = queue.count
+            if arguments.contains("-celebrate") {
+                firstTryCorrect = max(0, total - 2)
+                missed = ["a", "b"]
+                missedItems = [MissedItem(id: "a", question: "My sister is eating an apple.", answer: "Sestra jede jabuku."),
+                               MissedItem(id: "b", question: "I'm not tired.", answer: "Nisam umoran.")]
+            }
             phase = .finished
         } else if arguments.contains("-showFeedback"), let exercise = current {
             var solution = exercise.acceptedAnswers.first
@@ -188,6 +202,10 @@ final class LessonModel: ObservableObject {
             if firstTry {
                 missed.insert(exercise.id)
                 queue.append(exercise)
+                if let answer = solution ?? exercise.acceptedAnswers.first {
+                    let question = exercise.en ?? sentence(for: exercise)?.en ?? exercise.prompt ?? ""
+                    missedItems.append(MissedItem(id: exercise.id, question: question, answer: answer))
+                }
             }
             SoundFX.shared.play(.wrong)
             Haptics.error()
@@ -207,6 +225,14 @@ final class LessonModel: ObservableObject {
         phase = index >= queue.count ? .finished : .answering
     }
 
+    /// "Can't listen now" / "Can't speak now": skips this item and every later one of those kinds.
+    func skipAll(_ kinds: Set<ExerciseKind>) {
+        guard index < queue.count else { return }
+        let later = queue[(index + 1)...].filter { !($0.type.map(kinds.contains) ?? false) }
+        queue = Array(queue[...index]) + later
+        skip()
+    }
+
     func next() {
         index += 1
         phase = index >= queue.count ? .finished : .answering
@@ -215,7 +241,8 @@ final class LessonModel: ObservableObject {
     var summary: LessonSummary {
         LessonSummary(chapterID: plan.chapterID, step: plan.step, xp: xp + perfectBonus, results: results,
                       seen: seenNow, introduced: introducedNow, bestCombo: bestCombo, accuracy: accuracy,
-                      isReview: plan.kind != .lesson, spoken: spoken, missed: missed, correct: rightFirstTime)
+                      isReview: plan.kind != .lesson, spoken: spoken, missed: missed, correct: rightFirstTime,
+                      perfect: isPerfect, chapterSteps: plan.chapterSteps)
     }
 
     /// Feedback for a typed or built answer.
@@ -249,7 +276,7 @@ final class LessonModel: ObservableObject {
             var piece = AttributedString(String(part))
             let token = Normalizer.folded(String(part)).trimmingCharacters(in: .punctuationCharacters)
             if !token.isEmpty && !have.contains(token) {
-                piece[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] = Theme.greenDark
+                piece[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] = Theme.oliveDark
                 piece.inlinePresentationIntent = .stronglyEmphasized
             }
             out += piece

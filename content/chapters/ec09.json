@@ -1769,6 +1769,27 @@
     "ec09.at"
    ],
    "sentence": "ec09.s19",
+   "id": "ec09.s19.spot",
+   "kind": "spot",
+   "prompt": "Vlak dolazi na tri.",
+   "en": "The train arrives at three.",
+   "tiles": [
+    "Vlak",
+    "dolazi",
+    "na",
+    "tri"
+   ],
+   "answer": "na",
+   "answers": [
+    "Vlak dolazi u tri."
+   ],
+   "explain": "At a time = u + number: u tri, u tri i dvadeset, u tri i pol; oko = around, točno = exactly."
+  },
+  {
+   "points": [
+    "ec09.at"
+   ],
+   "sentence": "ec09.s19",
    "id": "ec09.s19.build",
    "kind": "build",
    "en": "The train arrives at three.",
@@ -2493,6 +2514,26 @@
     "ec09.time"
    ],
    "sentence": "ec09.s27",
+   "id": "ec09.s27.spot",
+   "kind": "spot",
+   "prompt": "Kako je sati?",
+   "en": "What time is it?",
+   "tiles": [
+    "Kako",
+    "je",
+    "sati"
+   ],
+   "answer": "Kako",
+   "answers": [
+    "Koliko je sati?"
+   ],
+   "explain": "Koliko je sati? Short answers are normal: Tri. Skoro pet. Noon is podne, midnight ponoć."
+  },
+  {
+   "points": [
+    "ec09.time"
+   ],
+   "sentence": "ec09.s27",
    "id": "ec09.s27.build",
    "kind": "build",
    "en": "What time is it?",
@@ -3125,6 +3166,27 @@
     "ec09.days"
    ],
    "sentence": "ec09.s34",
+   "id": "ec09.s34.spot",
+   "kind": "spot",
+   "prompt": "Ana odlazi u subota.",
+   "en": "Ana is leaving on Saturday.",
+   "tiles": [
+    "Ana",
+    "odlazi",
+    "u",
+    "subota"
+   ],
+   "answer": "subota",
+   "answers": [
+    "Ana odlazi u subotu."
+   ],
+   "explain": "On a day = u + A: u srijedu, u subotu, u petak; at the weekend = za vikend. Kada = when."
+  },
+  {
+   "points": [
+    "ec09.days"
+   ],
+   "sentence": "ec09.s34",
    "id": "ec09.s34.build",
    "kind": "build",
    "en": "Ana is leaving on Saturday.",
@@ -3398,6 +3460,28 @@
     "ec09.days"
    ],
    "sentence": "ec09.s37",
+   "id": "ec09.s37.spot",
+   "kind": "spot",
+   "prompt": "Kamo Ana odlazi u Split?",
+   "en": "When is Ana leaving for Split?",
+   "tiles": [
+    "Kamo",
+    "Ana",
+    "odlazi",
+    "u",
+    "Split"
+   ],
+   "answer": "Kamo",
+   "answers": [
+    "Kada Ana odlazi u Split?"
+   ],
+   "explain": "On a day = u + A: u srijedu, u subotu, u petak; at the weekend = za vikend. Kada = when."
+  },
+  {
+   "points": [
+    "ec09.days"
+   ],
+   "sentence": "ec09.s37",
    "id": "ec09.s37.build",
    "kind": "build",
    "en": "When is Ana leaving for Split?",
@@ -3598,6 +3682,30 @@
     "na"
    ],
    "answer": "za",
+   "explain": "A train or bus to a place = vlak/autobus za + A: vlak za Rijeku."
+  },
+  {
+   "points": [
+    "ec09.za",
+    "ec09.at"
+   ],
+   "sentence": "ec09.s39",
+   "id": "ec09.s39.spot",
+   "kind": "spot",
+   "prompt": "Vlak na Rijeku odlazi u pet.",
+   "en": "The train to Rijeka leaves at five.",
+   "tiles": [
+    "Vlak",
+    "na",
+    "Rijeku",
+    "odlazi",
+    "u",
+    "pet"
+   ],
+   "answer": "na",
+   "answers": [
+    "Vlak za Rijeku odlazi u pet."
+   ],
    "explain": "A train or bus to a place = vlak/autobus za + A: vlak za Rijeku."
   },
   {
@@ -4241,7 +4349,8 @@
   {
    "form": "brod",
    "lemma": "brod",
-   "en": "ship"
+   "en": "ship",
+   "g": "m"
   },
   {
    "form": "pol",
@@ -4271,32 +4380,38 @@
   {
    "form": "sati",
    "lemma": "sat",
-   "en": "hour (Koliko je sati? What time is it?)"
+   "en": "hour (Koliko je sati? What time is it?)",
+   "g": "m"
   },
   {
    "form": "ponoć",
    "lemma": "ponoć",
-   "en": "midnight"
+   "en": "midnight",
+   "g": "f"
   },
   {
    "form": "podne",
    "lemma": "podne",
-   "en": "noon"
+   "en": "noon",
+   "g": "n"
   },
   {
    "form": "srijeda",
    "lemma": "srijeda",
-   "en": "Wednesday"
+   "en": "Wednesday",
+   "g": "f"
   },
   {
    "form": "subotu",
    "lemma": "subota",
-   "en": "Saturday"
+   "en": "Saturday",
+   "g": "f"
   },
   {
    "form": "srijedu",
    "lemma": "srijeda",
-   "en": "Wednesday"
+   "en": "Wednesday",
+   "g": "f"
   },
   {
    "form": "vraćamo",
@@ -4311,7 +4426,8 @@
   {
    "form": "vikend",
    "lemma": "vikend",
-   "en": "weekend"
+   "en": "weekend",
+   "g": "m"
   },
   {
    "form": "kada",
@@ -4321,7 +4437,8 @@
   {
    "form": "petak",
    "lemma": "petak",
-   "en": "Friday"
+   "en": "Friday",
+   "g": "m"
   },
   {
    "form": "rijeku",
@@ -4331,7 +4448,8 @@
   {
    "form": "autobus",
    "lemma": "autobus",
-   "en": "bus"
+   "en": "bus",
+   "g": "m"
   },
   {
    "form": "zadar",
@@ -4342,6 +4460,33 @@
    "form": "osijek",
    "lemma": "Osijek",
    "en": "Osijek (a city)"
+  }
+ ],
+ "writing": [
+  {
+   "id": "ec09.w1",
+   "task": "Write when your train leaves and where it goes.",
+   "hint": [
+    "vlak za",
+    "u + time"
+   ],
+   "example": "Vlak za Split odlazi u sedam.",
+   "points": [
+    "ec09.za",
+    "ec09.at"
+   ]
+  },
+  {
+   "id": "ec09.w2",
+   "task": "Write what day it is today and what you're doing on Saturday.",
+   "hint": [
+    "Danas je",
+    "u subotu"
+   ],
+   "example": "Danas je srijeda. U subotu idem na koncert.",
+   "points": [
+    "ec09.days"
+   ]
   }
  ]
 }

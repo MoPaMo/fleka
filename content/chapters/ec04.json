@@ -476,6 +476,27 @@
     "ec04.ne"
    ],
    "sentence": "ec04.s1",
+   "id": "ec04.s1.spot",
+   "kind": "spot",
+   "prompt": "Ana nije gleda televiziju.",
+   "en": "Ana isn't watching TV.",
+   "tiles": [
+    "Ana",
+    "nije",
+    "gleda",
+    "televiziju"
+   ],
+   "answer": "nije",
+   "answers": [
+    "Ana ne gleda televiziju."
+   ],
+   "explain": "Put ne right before the verb: Ana ne gleda televiziju."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s1",
    "id": "ec04.s1.build",
    "kind": "build",
    "en": "Ana isn't watching TV.",
@@ -677,6 +698,25 @@
     "ec04.nemam"
    ],
    "sentence": "ec04.s3",
+   "id": "ec04.s3.spot",
+   "kind": "spot",
+   "prompt": "Nije čašu.",
+   "en": "I don't have a glass.",
+   "tiles": [
+    "Nije",
+    "čašu"
+   ],
+   "answer": "Nije",
+   "answers": [
+    "Nemam čašu."
+   ],
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
+  },
+  {
+   "points": [
+    "ec04.nemam"
+   ],
+   "sentence": "ec04.s3",
    "id": "ec04.s3.build",
    "kind": "build",
    "en": "I don't have a glass.",
@@ -777,6 +817,26 @@
     "nema"
    ],
    "answer": "nema",
+   "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
+  },
+  {
+   "points": [
+    "ec04.nemam"
+   ],
+   "sentence": "ec04.s4",
+   "id": "ec04.s4.spot",
+   "kind": "spot",
+   "prompt": "Ivan nije šalicu.",
+   "en": "Ivan doesn't have a mug.",
+   "tiles": [
+    "Ivan",
+    "nije",
+    "šalicu"
+   ],
+   "answer": "nije",
+   "answers": [
+    "Ivan nema šalicu."
+   ],
    "explain": "ne + imati fuses into one word: nemam (I don't have), nema (doesn't have)."
   },
   {
@@ -1091,6 +1151,27 @@
     "ec04.jos-vise"
    ],
    "sentence": "ec04.s7",
+   "id": "ec04.s7.spot",
+   "kind": "spot",
+   "prompt": "Goran više ne spava.",
+   "en": "Goran isn't sleeping at all.",
+   "tiles": [
+    "Goran",
+    "više",
+    "ne",
+    "spava"
+   ],
+   "answer": "više",
+   "answers": [
+    "Goran uopće ne spava."
+   ],
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise"
+   ],
+   "sentence": "ec04.s7",
    "id": "ec04.s7.build",
    "kind": "build",
    "en": "Goran isn't sleeping at all.",
@@ -1193,6 +1274,27 @@
     "više"
    ],
    "answer": "još",
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise"
+   ],
+   "sentence": "ec04.s8",
+   "id": "ec04.s8.spot",
+   "kind": "spot",
+   "prompt": "Goran više ne spava.",
+   "en": "Goran isn't sleeping yet.",
+   "tiles": [
+    "Goran",
+    "više",
+    "ne",
+    "spava"
+   ],
+   "answer": "više",
+   "answers": [
+    "Goran još ne spava."
+   ],
    "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
   },
   {
@@ -1309,6 +1411,27 @@
     "ec04.jos-vise"
    ],
    "sentence": "ec04.s9",
+   "id": "ec04.s9.spot",
+   "kind": "spot",
+   "prompt": "Još ne pijem kavu.",
+   "en": "I don't drink coffee anymore.",
+   "tiles": [
+    "Još",
+    "ne",
+    "pijem",
+    "kavu"
+   ],
+   "answer": "Još",
+   "answers": [
+    "Više ne pijem kavu."
+   ],
+   "explain": "još ne = not yet, više ne = not anymore, uopće ne = not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise"
+   ],
+   "sentence": "ec04.s9",
    "id": "ec04.s9.build",
    "kind": "build",
    "en": "I don't drink coffee anymore.",
@@ -1413,6 +1536,27 @@
     "često"
    ],
    "answer": "rijetko",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s10",
+   "id": "ec04.s10.spot",
+   "kind": "spot",
+   "prompt": "Ana često gleda televiziju.",
+   "en": "Ana rarely watches TV.",
+   "tiles": [
+    "Ana",
+    "često",
+    "gleda",
+    "televiziju"
+   ],
+   "answer": "često",
+   "answers": [
+    "Ana rijetko gleda televiziju."
+   ],
    "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
@@ -1817,6 +1961,26 @@
     "ec04.adverbs"
    ],
    "sentence": "ec04.s14",
+   "id": "ec04.s14.spot",
+   "kind": "spot",
+   "prompt": "Goran sigurno spava.",
+   "en": "Goran might be sleeping.",
+   "tiles": [
+    "Goran",
+    "sigurno",
+    "spava"
+   ],
+   "answer": "sigurno",
+   "answers": [
+    "Goran možda spava."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s14",
    "id": "ec04.s14.build",
    "kind": "build",
    "en": "Goran might be sleeping.",
@@ -1917,6 +2081,27 @@
     "možda"
    ],
    "answer": "sigurno",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s15",
+   "id": "ec04.s15.spot",
+   "kind": "spot",
+   "prompt": "Ivan možda pije kavu.",
+   "en": "Ivan is surely drinking coffee.",
+   "tiles": [
+    "Ivan",
+    "možda",
+    "pije",
+    "kavu"
+   ],
+   "answer": "možda",
+   "answers": [
+    "Ivan sigurno pije kavu."
+   ],
    "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
@@ -2221,6 +2406,27 @@
     "ec04.adverbs"
    ],
    "sentence": "ec04.s18",
+   "id": "ec04.s18.spot",
+   "kind": "spot",
+   "prompt": "Ana rijetko kuha juhu.",
+   "en": "Ana often cooks soup.",
+   "tiles": [
+    "Ana",
+    "rijetko",
+    "kuha",
+    "juhu"
+   ],
+   "answer": "rijetko",
+   "answers": [
+    "Ana često kuha juhu."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s18",
    "id": "ec04.s18.build",
    "kind": "build",
    "en": "Ana often cooks soup.",
@@ -2422,6 +2628,27 @@
     "ec04.adverbs"
    ],
    "sentence": "ec04.s20",
+   "id": "ec04.s20.spot",
+   "kind": "spot",
+   "prompt": "Ivana ponekad sluša mamu.",
+   "en": "Ivana always listens to Mom.",
+   "tiles": [
+    "Ivana",
+    "ponekad",
+    "sluša",
+    "mamu"
+   ],
+   "answer": "ponekad",
+   "answers": [
+    "Ivana uvijek sluša mamu."
+   ],
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s20",
    "id": "ec04.s20.build",
    "kind": "build",
    "en": "Ivana always listens to Mom.",
@@ -2614,6 +2841,26 @@
     "opet"
    ],
    "answer": "vjerojatno",
+   "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s22",
+   "id": "ec04.s22.spot",
+   "kind": "spot",
+   "prompt": "Ana sigurno spava.",
+   "en": "Ana is probably sleeping.",
+   "tiles": [
+    "Ana",
+    "sigurno",
+    "spava"
+   ],
+   "answer": "sigurno",
+   "answers": [
+    "Ana vjerojatno spava."
+   ],
    "explain": "Words like često, možda, opet usually go right before the verb; svaki dan often goes last."
   },
   {
@@ -3437,7 +3684,8 @@
   {
    "form": "čašu",
    "lemma": "čaša",
-   "en": "glass"
+   "en": "glass",
+   "g": "f"
   },
   {
    "form": "nema",
@@ -3447,7 +3695,8 @@
   {
    "form": "šalicu",
    "lemma": "šalica",
-   "en": "cup, mug"
+   "en": "cup, mug",
+   "g": "f"
   },
   {
    "form": "nikad",
@@ -3507,7 +3756,8 @@
   {
    "form": "put",
    "lemma": "put",
-   "en": "time (prvi put: the first time); trip (sretan put: have a good trip)"
+   "en": "time (prvi put: the first time); trip (sretan put: have a good trip)",
+   "g": "m"
   },
   {
    "form": "često",
@@ -3528,6 +3778,34 @@
    "form": "vjerojatno",
    "lemma": "vjerojatno",
    "en": "probably"
+  }
+ ],
+ "writing": [
+  {
+   "id": "ec04.w1",
+   "task": "Write two things you don't do, one of them never.",
+   "hint": [
+    "ne",
+    "nikad ne"
+   ],
+   "example": "Ne pijem kavu. Nikad ne plešem.",
+   "points": [
+    "ec04.ne",
+    "ec04.nikad"
+   ]
+  },
+  {
+   "id": "ec04.w2",
+   "task": "Write that you don't have a car and that Ana often cooks.",
+   "hint": [
+    "nemam",
+    "često"
+   ],
+   "example": "Nemam auto. Ana često kuha.",
+   "points": [
+    "ec04.nemam",
+    "ec04.adverbs"
+   ]
   }
  ]
 }

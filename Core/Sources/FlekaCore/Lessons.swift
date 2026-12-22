@@ -5,7 +5,7 @@ public extension Exercise {
     /// Stages 2 and 3 only use sentences whose words you already know.
     var stage: Int {
         switch type {
-        case .meaning?, .pickForm?, .chips?, .build?, .match?: return 1
+        case .meaning?, .pickForm?, .chips?, .build?, .match?, .spot?: return 1
         case .speak?: return 3
         default: return 2
         }
@@ -16,7 +16,7 @@ public extension Exercise {
     var bucket: Int {
         switch type {
         case .meaning?: return 0
-        case .pickForm?, .chips?, .match?: return 1
+        case .pickForm?, .chips?, .match?, .spot?: return 1
         case .build?, .hear?: return 2
         case .speak?: return 4
         default: return 3
@@ -194,6 +194,64 @@ public enum LessonPlanner {
         let recent = mistakes.sorted { $0.value > $1.value }.compactMap { byID[$0.key] }.prefix(length)
         var generator = SeededGenerator(seed: seed)
         return recent.shuffled(using: &generator).sorted { $0.bucket < $1.bucket }
+    }
+}
+
+public enum PracticeKind: String, Sendable, CaseIterable {
+    case listening, speaking
+}
+
+extension LessonPlanner {
+    /// Chapters you have started, or the first one if you haven't started any.
+    static func started(_ chapters: [Chapter], _ progress: CourseProgress) -> [Chapter] {
+        let started = chapters.filter { progress.level($0.id) > 0 }
+        return started.isEmpty ? Array(chapters.prefix(1)) : started
+    }
+
+    /// Items whose grammar points you have been taught (all items if you have been taught none).
+    static func taught(_ exercises: [Exercise], _ progress: CourseProgress) -> [Exercise] {
+        guard !progress.introducedPoints.isEmpty else { return exercises }
+        let taught = exercises.filter { Set($0.points ?? []).isSubset(of: progress.introducedPoints) }
+        return taught.isEmpty ? exercises : taught
+    }
+
+    /// The 60-second speed round: quick recognition items from chapters you have started.
+    public static func speedRound(chapters: [Chapter], progress: CourseProgress, seed: UInt64) -> [Exercise] {
+        let quick: Set<ExerciseKind> = [.pickForm, .meaning, .chips, .spot]
+        let pool = started(chapters, progress).flatMap(\.exercises).filter { $0.type.map(quick.contains) ?? false }
+        var generator = SeededGenerator(seed: seed)
+        return Array(taught(pool, progress).shuffled(using: &generator).prefix(150))
+    }
+
+    /// Nouns for the gender game, one per dictionary form, from chapters you have started.
+    public static func sortingWords(chapters: [Chapter], progress: CourseProgress, seed: UInt64) -> [Word] {
+        var seen: Set<String> = []
+        var words: [Word] = []
+        let source = chapters.filter { progress.level($0.id) > 0 || $0.number <= 3 }
+        for word in source.flatMap({ $0.words ?? [] }) where word.g != nil && word.en != "a name" {
+            if seen.insert(word.lemma).inserted { words.append(word) }
+        }
+        var generator = SeededGenerator(seed: seed)
+        return words.shuffled(using: &generator)
+    }
+
+    /// A listening or speaking workout from chapters you have started.
+    public static func practice(_ kind: PracticeKind, chapters: [Chapter], progress: CourseProgress,
+                                seed: UInt64, length: Int = 12) -> [Exercise] {
+        let kinds: Set<ExerciseKind> = kind == .listening ? [.hear, .listen, .meaning] : [.speak]
+        let pool = started(chapters, progress).flatMap(\.exercises).filter { $0.type.map(kinds.contains) ?? false }
+        var generator = SeededGenerator(seed: seed)
+        return Array(taught(pool, progress).shuffled(using: &generator).prefix(length)).sorted { $0.bucket < $1.bucket }
+    }
+
+    /// Practice for one grammar point, easiest items first.
+    public static func point(_ pointID: String, chapters: [Chapter], seed: UInt64, known: Set<String>,
+                             vocabulary: Vocabulary, speaking: Bool = true) -> [Exercise] {
+        let pool = chapters.flatMap(\.exercises)
+            .filter { $0.type != nil && (speaking || $0.stage < 3) && ($0.points ?? []).contains(pointID) }
+        var generator = SeededGenerator(seed: seed)
+        var picker = Picker(known: known, vocabulary: vocabulary)
+        return picker.pick(from: pool.shuffled(using: &generator), shares: reviewMix, length: reviewLength, cover: [pointID])
     }
 }
 
