@@ -93,9 +93,9 @@ CH = chapter(18, [
         q=Q("You liked your beer. ___ pivo, molim!", ["Još jedno", "Drugo"], "Još jedno",
             "One more of the same: još jedno. drugo pivo would be a different beer.")),
       goal="Order one more, or ask for a different one."),
-    P("tonight", "This morning, tonight", "večeras is this evening, jutros this morning, noćas in the night. They need no little word.",
+    P("tonight", "This morning, tonight", "večeras is this evening, jutros this morning, noćas during the night. They need no little word.",
       T("*This evening* is one word:",
-        table=[["jutro", "**jutros**", "this morning"], ["večer", "**večeras**", "this evening, tonight"], ["noć", "**noćas**", "in the night"]],
+        table=[["jutro", "**jutros**", "this morning"], ["večer", "**večeras**", "this evening, tonight"], ["noć", "**noćas**", "during the night"]],
         q=Q("*We're going to the cinema tonight.*", ["Večeras idemo u kino.", "Jutros idemo u kino."], "Večeras idemo u kino.", "večer is evening, so večeras is this evening.")),
       goal="Say what's happening tonight."),
 ], {

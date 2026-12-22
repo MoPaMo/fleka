@@ -110,7 +110,8 @@ final class LessonModel: ObservableObject {
             playable = Array(playable.drop { $0.points?.first != id })
         }
         // CI screenshots: -secondBite starts with the cards of a point's second bite.
-        if arguments.contains("-secondBite"), let found = playable.firstIndex(where: { $0.part == 2 }), let point = playable[found].points?.first {
+        if arguments.contains("-secondBite"), let point = plan.learnedPoint?.id,
+           let found = playable.firstIndex(where: { $0.part == 2 && $0.points?.first == point }) {
             playable.insert(playable.remove(at: found), at: 0)
             shownBites = [point: 1]
         }

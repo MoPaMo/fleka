@@ -169,10 +169,13 @@ struct TeachTable: View {
                     }
                 }
                 if r < rows.count - 1 {
-                    Rectangle().fill(Theme.line).frame(height: 2).gridCellUnsizedAxes(.horizontal)
+                    // Runs past the last column; the card's edge cuts it off.
+                    Rectangle().fill(Theme.line).frame(height: 2).padding(.trailing, -600).gridCellUnsizedAxes(.horizontal)
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .clipped()
         .card()
     }
 }
