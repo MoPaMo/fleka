@@ -161,7 +161,8 @@ struct SpeakerLine<Content: View>: View {
 /// spoken. New words are purple; a blank shows the chosen word.
 struct HintText: View {
     let text: String
-    let lookup: (String) -> Word?
+    /// Finds words and fixed phrases: every word of laku noć shows "good night".
+    let vocabulary: Vocabulary
     var newWords: Set<String> = []
     /// A word that is the answer, so its meaning isn't given away.
     var hidden: String? = nil
@@ -172,14 +173,18 @@ struct HintText: View {
 
     private var tokens: [String] { text.split(separator: " ").map(String.init) }
 
+    private static func core(_ token: String) -> String {
+        token.contains(Blank.marker) ? "" : token.trimmingCharacters(in: .punctuationCharacters.union(.symbols))
+    }
+
     var body: some View {
+        let words = vocabulary.lookup(tokens.map(Self.core))
         FlowLayout(spacing: 5, lineSpacing: 8) {
-            ForEach(Array(tokens.enumerated()), id: \.offset) { _, token in
+            ForEach(Array(tokens.enumerated()), id: \.offset) { index, token in
                 if token.contains(Blank.marker) {
                     GapToken(token: token, fill: gap, size: size)
                 } else {
-                    let core = token.trimmingCharacters(in: .punctuationCharacters.union(.symbols))
-                    let word = core == hidden ? nil : lookup(core)
+                    let word = Self.core(token) == hidden ? nil : words[index]
                     HintWord(token: token, word: word, isNew: word.map { newWords.contains($0.lemma) } ?? false,
                              size: size, speak: speak)
                 }
@@ -217,7 +222,7 @@ private struct HintWord: View {
             .buttonStyle(.plain)
             .popover(isPresented: $show, arrowEdge: .top) {
                 VStack(spacing: 2) {
-                    Text(word.lemma).font(Theme.font(17, .heavy, relativeTo: .headline)).foregroundStyle(Theme.ink)
+                    Text(word.entry).font(Theme.font(17, .heavy, relativeTo: .headline)).foregroundStyle(Theme.ink)
                     Text(word.en).font(Theme.font(17, .medium)).foregroundStyle(Theme.inkSoft)
                 }
                 .padding(.horizontal, 18)

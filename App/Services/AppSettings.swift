@@ -6,6 +6,7 @@ enum Settings {
     static let haptics = "hapticsOn"
     static let speaking = "speakingOn"
     static let listening = "listeningOn"
+    static let german = "germanOn"
     static let speakingOffUntil = "speakingOffUntil"
     static let listeningOffUntil = "listeningOffUntil"
     static let onboarded = "onboarded"

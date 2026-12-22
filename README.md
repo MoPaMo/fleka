@@ -6,9 +6,18 @@ A personal, Duolingo-style iPhone course for Croatian that follows [Easy Croatia
 
 - **App:** SwiftUI, iOS 17+. `project.yml` is an [XcodeGen](https://github.com/yonaskolb/XcodeGen) spec; the Xcode project is generated, not committed.
 - **Core logic:** `Core/` is a Swift package (answer checking, diacritics, form diagnosis, speech scoring, FSRS-6). Its tests run on Linux in CI.
-- **Content:** `content/chapters/*.json`, one file per EC chapter. `content/ec-index.json` lists all EC chapters.
+- **Content:** `content/chapters/*.json`, one file per EC chapter (1 to 20 so far). `content/ec-index.json` lists all EC chapters.
 - **Audio:** the iOS Croatian voice, offline, at the best quality installed on the phone. `tools/tts/generate_audio.py` can still record sentences with ElevenLabs (`content/audio/config.json`, off), should recordings ever come back.
 - **Grading model:** `tools/bakeoff/` compares Gemini models on 40 Croatian learner sentences.
+
+## How a chapter teaches
+
+Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build.py` turns it into the JSON the app ships.
+
+- A grammar point comes in bites: a card or two with a question, then practice on just that, then the next bite.
+- A lesson brings six new words at most, and you only ever write words you've met.
+- Every lesson warms up with two older items; practice rounds mix in three from earlier chapters. A short story closes the chapter.
+- `tools/check/cards.py` finds words that no card has explained, `tools/check/dictionary.py` checks every word and form against open Croatian dictionaries, and `CurriculumTests` walks through the whole course as a learner would.
 
 ## CI
 

@@ -60,7 +60,8 @@ struct SpeedRoundView: View {
     }
 
     private func load() {
-        items = LessonPlanner.speedRound(chapters: content.chapters, progress: store.progress, seed: .random(in: 0...UInt64.max))
+        items = LessonPlanner.speedRound(chapters: content.chapters, progress: store.progress, vocabulary: content.vocabulary,
+                                        seed: .random(in: 0...UInt64.max))
     }
 
     private func start() {

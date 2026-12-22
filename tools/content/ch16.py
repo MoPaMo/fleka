@@ -1,0 +1,199 @@
+"""EC 16: to whom (-u and -i without a preposition), verbs that take it, hvala na, going to people and home."""
+from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, noun_alive, noun_thing, show, verbs)
+
+for lemma, g, dl in [("kolač", "kolača", "kolaču"), ("poklon", "poklona", "poklonu")]:
+    noun_thing(lemma, g, dl)
+LEX["pomoć"] = [["pomoć", "N/A sg"], ["pomoći", "DL sg"]]
+LEX["dijete"] = [["dijete", "N/A sg"], ["djeteta", "G sg"], ["djetetu", "DL sg"]]
+noun_a("poruka", "poruku", "poruke", "poruci")
+noun_alive("zubar", "zubara", "zubaru")
+verbs("""
+davati daje
+slati šalje
+pomagati pomaže
+pripadati
+smijati smije
+""")
+adj("sličan", "sličn")
+means("""
+davati: to give
+slati: to send
+poruka: message
+kolač: cake
+poklon: present
+pomagati: to help
+pripadati: to belong to
+smijati: to laugh
+pomoć: help
+zubar: dentist
+doma: at home
+sličan: similar, like
+dijete: child
+kome: to whom
+""")
+show("""
+smijati: smijati se (smije se)
+dijete: dijete (djeteta)
+sličan: sličan (slična)
+""")
+decoys("""
+daje: ima
+pomaže: čeka
+kavi > poruci
+poruci > kavi
+pomoći > ručku
+ručku > pomoći
+kući: doma
+baki > mami
+mami > baki
+bratu > sestri
+sestri > bratu
+pripada > voli
+""")
+
+CH = chapter(16, [
+    P("whom", "Giving to someone: -u and -i", "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki.",
+      T("**davati (daje)** is to give. Ana has a fish. Who gets it?",
+        table=[["Ana daje ps**u** ribu.", "**The dog** gets it."], ["Ana daje Ivan**u** ribu.", "**Ivan** gets it."]],
+        de="Sie gibt **dem** Hund einen Fisch: the German dative.",
+        q=Q("*brat* is a brother. Ivan piše ___.", ["bratu", "brata"], "bratu", "The letter goes *to* his brother: -u, the same form as in u Zagreb**u**.",
+            en="Ivan is writing to his brother.")),
+      BITE,
+      T("Women, and everyone else in **-a**, get the **-i**. This time the k stays:",
+        table=[["mama", "Pišem mam**i**."], ["Ana", "Pišem An**i**."], ["baka", "Pišem bak**i**."]],
+        q=Q("Ivan daje ___ knjigu. (Luka)", ["Luki", "Luci"], "Luki", "In names and family words, k stays k: Luka → Luki, baka → baki.", en="Ivan is giving Luka a book.")),
+      goal="Say who gives, sends or writes something to whom."),
+    P("verbs-to", "Help, belong, laugh at", "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani.",
+      T("Some verbs always want this form:",
+        table=[["pomagati (pomaže)", "Pomažem bak**i**.", "I'm helping Grandma."], ["pripadati", "Pas pripada An**i**.", "The dog belongs to Ana."]],
+        de="Ich helfe **der** Oma, der Hund gehört **der** Ana: German uses the dative after the same verbs.",
+        q=Q("Ana pomaže ___.", ["Goranu", "Gorana"], "Goranu", "helfen takes the dative, and so does pomagati: Goran**u**.", en="Ana is helping Goran.")),
+      BITE,
+      T("**smijati se (smije se)** is to laugh. Whoever you laugh *at* takes the same form:",
+        table=[["Smijem se.", "I'm laughing."], ["Smijem se ps**u**.", "I'm laughing at the dog."]],
+        q=Q("*Ana is laughing at Ivan.*", ["Ana se smije Ivanu.", "Ana se smije Ivana."], "Ana se smije Ivanu.", "At whom? Ivan**u**. And se goes second, as always.")),
+      goal="Say who you're helping and what belongs to whom."),
+    P("thanks", "Thanks for the coffee: hvala na", "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći.",
+      T("You can say **hvala**. Now say what for:",
+        table=[["kava", "Hvala **na** kav**i**.", "Thanks for the coffee."], ["ručak", "Hvala **na** ručk**u**.", "Thanks for lunch."]],
+        de="Danke **für** den Kaffee. Croatian thanks you *on* the coffee.",
+        q=Q("*poklon* is a present. Hvala na ___.", ["poklonu", "poklon"], "poklonu", "The form after na is the one you know from na stolu.", en="Thanks for the present.")),
+      goal="Thank someone for something."),
+    P("to-people", "Off to Grandma's, off home", "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home.",
+      T("Going to a *place* takes u or na. Going to a *person* takes neither:",
+        table=[["Idem **u** školu.", "a place"], ["Idem bak**i**.", "a person"], ["Idem zubar**u**.", "I'm going to the dentist."]],
+        de="**zur** Oma, **zum** Zahnarzt: the dative again. Croatian leaves out the *zu*.",
+        q=Q("Ana ide ___. (sestra)", ["sestri", "u sestru"], "sestri", "Her sister is a person: just the -i form.", en="Ana is going to her sister's.")),
+      BITE,
+      T("Your own home works like a person you go to:",
+        table=[["Idem **kući**.", "I'm going home."], ["**Doma** sam.", "I'm at home."], ["U kući sam.", "I'm in the house."]],
+        de="**nach Hause**, **zu Hause**, **im Haus**.",
+        q=Q("It's late and you're leaving the party.", ["Idem kući.", "Idem u kuću."], "Idem kući.", "Home is kući, without u. Idem u kuću would be: I'm going into the house.")),
+      goal="Say you're going to someone's place, or home."),
+    P("body", "Washing someone's hair", "For someone's hair or hands, Croatian says to whom: Ana pere Goranu kosu.",
+      T("Whose hair is it? Croatian doesn't say *Goran's hair* here:",
+        table=[["Ana pere Goran**u** kosu.", "Ana is washing Goran's hair."]],
+        de="Ana wäscht **dem** Goran die Haare: just like German.",
+        q=Q("Baka reže ___ kosu. (Ivan)", ["Ivanu", "Ivana"], "Ivanu", "She does something *to him*: Ivan**u**.", en="Grandma is cutting Ivan's hair.")),
+      goal="Say whose hair is being washed or cut."),
+], {
+    "title": "To whom",
+    "paragraphs": [
+        "Whoever gets something takes the form you know from EC 15, without u or na: -u for nouns in a consonant, -i for nouns in -a. The person usually comes before the thing: Ana daje psu ribu.",
+        "Names, family words and mačka keep their k: baki, Luki, mački.",
+        "pomagati (help), pripadati (belong) and smijati se (laugh at) take it too. Thanks for something is hvala na: Hvala na kavi.",
+        "Going to a person needs no preposition: Idem zubaru. Idem kući is I'm going home, doma is at home.",
+        "Doing something to someone's hair or hands: Ana pere Goranu kosu.",
+    ],
+    "table": {"head": ["", "to whom", "example"], "rows": [
+        ["pas", "psu", "Dajem psu ribu."], ["Ivan", "Ivanu", "Pomažem Ivanu."], ["mama", "mami", "Pišem mami."],
+        ["baka", "baki", "Idem baki."], ["pomoć", "pomoći", "Hvala na pomoći."]]},
+    "examples": ["Ana daje psu ribu.", "Pišem mami.", "Ivan pomaže baki.", "Idem kući."],
+}, [
+    # To whom: -u
+    S("Ana daje psu ribu.", "Ana is giving the dog a fish.", "whom", pick=("psu", ["psu", "psa", "pas"])),
+    S("Baka daje Ivanu kolač.", "Grandma is giving Ivan a cake.", "whom", pick=("Ivanu", ["Ivanu", "Ivana", "Ivan"]), mean=["Ivan is giving Grandma a cake."]),
+    S("Ivan piše bratu.", "Ivan is writing to his brother.", "whom", pick=("bratu", ["bratu", "brata", "brat"]), alt=["Ivan piše svom bratu."],
+      mean=["His brother is writing to Ivan."]),
+    S("Šaljem Goranu poruku.", "I'm sending Goran a message.", "whom", pick=("Goranu", ["Goranu", "Gorana", "Goran"]), mean=["Goran is sending me a message."]),
+    S("Ana daje zecu jabuku.", "Ana is giving the rabbit an apple.", "whom", pick=("zecu", ["zecu", "zeca", "zec"]), mean=["Ana is giving the dog an apple."]),
+    # To whom: -i
+    S("Goran daje Ani knjigu.", "Goran is giving Ana a book.", "whom", bite=2, pick=("Ani", ["Ani", "Anu", "Ana"]), mean=["Ana is giving Goran a book."]),
+    S("Pišem mami.", "I'm writing to Mom.", "whom", bite=2, pick=("mami", ["mami", "mamu", "mama"]), mean=["Mom is writing to me."]),
+    S("Ana daje mački mlijeko.", "Ana is giving the cat milk.", "whom", bite=2, pick=("mački", ["mački", "mačku", "mačka"]), mean=["Ana is giving the dog milk."]),
+    S("Šaljem sestri poruku.", "I'm sending my sister a message.", "whom", bite=2, pick=("sestri", ["sestri", "sestru", "sestra"]), alt=["Šaljem svojoj sestri poruku."],
+      mean=["My sister is sending me a message."]),
+    S("Ivan daje baki kolač.", "Ivan is giving Grandma a cake.", "whom", bite=2, pick=("baki", ["baki", "baci", "baku"]), mean=["Grandma is giving Ivan a cake."]),
+    # Help, belong
+    S("Ivan pomaže baki.", "Ivan is helping Grandma.", "verbs-to", pick=("baki", ["baki", "baku", "baka"]), mean=["Grandma is helping Ivan."]),
+    S("Pomažem mami.", "I'm helping Mom.", "verbs-to", pick=("mami", ["mami", "mamu"]), mean=["Mom is helping me."]),
+    S("Ana pomaže bratu.", "Ana is helping her brother.", "verbs-to", pick=("bratu", ["bratu", "brata"]), alt=["Ana pomaže svom bratu."],
+      mean=["Ana is waiting for her brother."]),
+    S("Pas pripada Ani.", "The dog belongs to Ana.", "verbs-to", pick=("Ani", ["Ani", "Anu", "Ana"]), mean=["The dog loves Ana."]),
+    S("Auto pripada Goranu.", "The car belongs to Goran.", "verbs-to", pick=("Goranu", ["Goranu", "Gorana"]), mean=["Goran is driving the car."]),
+    # Laugh
+    S("Goran se smije.", "Goran is laughing.", "verbs-to", bite=2, mean=["Goran is crying."], wrong=["plače", "smijem"]),
+    S("Goran se smije Ivanu.", "Goran is laughing at Ivan.", "verbs-to", bite=2, pick=("Ivanu", ["Ivanu", "Ivana"]), mean=["Ivan is laughing at Goran."]),
+    S("Ana se smije psu.", "Ana is laughing at the dog.", "verbs-to", bite=2, pick=("psu", ["psu", "psa"]), mean=["Ana is helping the dog."]),
+    S("Smijem se.", "I'm laughing.", "verbs-to", bite=2, mean=["I'm crying."], wrong=["Plačem", "smije"], alt=["Ja se smijem."]),
+    S("Baka se smije Goranu.", "Grandma is laughing at Goran.", "verbs-to", bite=2, pick=("Goranu", ["Goranu", "Gorana"]), mean=["Goran is laughing at Grandma."]),
+    # Thanks for
+    S("Hvala na kavi.", "Thanks for the coffee.", "thanks", pick=("kavi", ["kavi", "kavu"]), mean=["Thanks for the message."], alt=["Hvala za kavu."]),
+    S("Hvala na pomoći.", "Thanks for the help.", "thanks", pick=("pomoći", ["pomoći", "pomoć"]), mean=["Thanks for lunch."], alt=["Hvala za pomoć."]),
+    S("Hvala na poklonu.", "Thanks for the present.", "thanks", pick=("poklonu", ["poklonu", "poklon"]), mean=["Thanks for the cake."], alt=["Hvala za poklon."]),
+    S("Hvala na poruci.", "Thanks for the message.", "thanks", pick=("poruci", ["poruci", "poruki", "poruku"]), mean=["Thanks for the coffee."], alt=["Hvala za poruku."]),
+    S("Hvala na ručku.", "Thanks for lunch.", "thanks", pick=("ručku", ["ručku", "ručak"]), mean=["Thanks for the help."], alt=["Hvala za ručak."]),
+    # Going to people
+    S("Idem zubaru.", "I'm going to the dentist.", "to-people", pick=("zubaru", ["zubaru", "zubara", "zubar"]), mean=["The dentist is coming to me."],
+      wrong=["zubara", "Ide"], alt=["Idem kod zubara."]),
+    S("Idemo baki.", "We're going to Grandma's.", "to-people", pick=("baki", ["baki", "baku"]), mean=["Grandma is coming to us."], wrong=["baku", "Idem"],
+      alt=["Idemo kod bake."]),
+    S("Ana ide sestri.", "Ana is going to her sister's.", "to-people", pick=("sestri", ["sestri", "sestru"]), mean=["Ana's sister is going to school."],
+      alt=["Ana ide svojoj sestri.", "Ana ide kod sestre."]),
+    S("Goran ide bratu.", "Goran is going to his brother's.", "to-people", pick=("bratu", ["bratu", "brata"]), mean=["Goran is looking for his brother."],
+      alt=["Goran ide svom bratu.", "Goran ide kod brata."]),
+    S("Fleka trči Ani.", "Fleka is running to Ana.", "to-people", pick=("Ani", ["Ani", "Anu"]), mean=["Ana is running to Fleka."]),
+    # Home
+    S("Idem kući.", "I'm going home.", "to-people", bite=2, pick=("kući", ["kući", "kuću"]), mean=["I'm at home."], wrong=["doma", "u"]),
+    S("Doma sam.", "I'm at home.", "to-people", bite=2, mean=["I'm going home."], wrong=["Kući", "idem"], alt=["Ja sam doma.", "Kod kuće sam."]),
+    S("Mama je doma.", "Mom is at home.", "to-people", bite=2, pick=("doma", ["doma", "kući"]), mean=["Mom is going home."], alt=["Mama je kod kuće."]),
+    S("Tata se vraća kući.", "Dad is coming back home.", "to-people", bite=2, pick=("kući", ["kući", "kuću"]), mean=["Dad is at home."]),
+    S("Kasno je, idemo kući.", "It's late, we're going home.", "to-people", bite=2, pick=("kući", ["kući", "doma"]), mean=["It's early, we're at home."]),
+    # Hair
+    S("Ana pere Goranu kosu.", "Ana is washing Goran's hair.", "body", pick=("Goranu", ["Goranu", "Gorana", "Goran"])),
+    S("Mama pere sestri kosu.", "Mom is washing my sister's hair.", "body", pick=("sestri", ["sestri", "sestru"]), mean=["My sister is washing Mom's hair."],
+      alt=["Mama pere mojoj sestri kosu."]),
+    S("Baka reže Ivanu kosu.", "Grandma is cutting Ivan's hair.", "body", pick=("Ivanu", ["Ivanu", "Ivana"]), mean=["Ivan is cutting Grandma's hair."]),
+    S("Ivan reže bratu kosu.", "Ivan is cutting his brother's hair.", "body", pick=("bratu", ["bratu", "brata"]), mean=["Ivan is washing his brother's hair."],
+      alt=["Ivan reže svom bratu kosu."]),
+    S("Teta reže Ani kosu.", "My aunt is cutting Ana's hair.", "body", pick=("Ani", ["Ani", "Anu", "Ana"]), alt=["Moja teta reže Ani kosu."],
+      mean=["Ana is cutting my aunt's hair."]),
+    # Practice
+    X("Pišem pismo profesoru.", "I'm writing a letter to my teacher.", "whom", pick=("profesoru", ["profesoru", "profesora"]), alt=["Pišem profesoru pismo."],
+      mean=["My teacher is writing me a letter."]),
+    X("Kome pišeš?", "Who are you writing to? (to a friend)", "whom", bite=2, mean=["What are you writing? (to a friend)"], wrong=["Što", "piše"],
+      ask=[("Choose the answer.", ["Mami.", "Mamu."], "Mami.", "kome asks *to whom*, German wem: -i.")]),
+    X("Vraćam Ani knjigu.", "I'm giving the book back to Ana.", "whom", bite=2, pick=("Ani", ["Ani", "Anu"]), mean=["Ana is giving me the book back."]),
+    X("Ne pomažem Goranu.", "I'm not helping Goran.", "verbs-to", pick=("Goranu", ["Goranu", "Gorana"]), mean=["Goran isn't helping me."]),
+    X("Ivan je sličan bratu.", "Ivan is like his brother.", "verbs-to", pick=("bratu", ["bratu", "brata"]), alt=["Ivan je sličan svom bratu."],
+      why="sličan takes this form too, like German dem Bruder ähnlich.", mean=["Ivan is waiting for his brother.", "Ivan is taller than his brother."]),
+    X("Mama daje djetetu jabuku.", "Mom is giving the child an apple.", "whom", pick=("djetetu", ["djetetu", "dijete"]), mean=["The child is giving Mom an apple."]),
+    X("Dijete trči mami.", "The child is running to its mom.", "to-people", pick=("mami", ["mami", "mamu"]), alt=["Dijete trči svojoj mami."],
+      mean=["Mom is running to the child."]),
+    X("Sutra idem zubaru.", "I'm going to the dentist tomorrow.", "to-people", pick=("zubaru", ["zubaru", "zubara"]), alt=["Sutra idem kod zubara."],
+      mean=["I'm at the dentist's tomorrow."]),
+    X("Hvala na večeri, mama!", "Thanks for supper, Mom!", "thanks", pick=("večeri", ["večeri", "večeru"]), mean=["Good evening, Mom!"], alt=["Hvala za večeru, mama!"]),
+    X("Više nisam na poslu, doma sam.", "I'm not at work anymore, I'm at home.", "to-people", bite=2, wrong=["kući"], mean=["I'm still at work, I'm not at home."]),
+], Story("Rođendan", "The birthday",
+    L("ana", "Danas idemo baki. Baka ima rođendan!", "We're going to Grandma's today. It's Grandma's birthday!"),
+    L("ivan", "Ja dajem baki knjigu.", "I'm giving Grandma a book.",
+      ask=("Who gets the book?", ["Grandma", "Ivan", "Ana"], "Grandma", "bak**i**: *to* Grandma.")),
+    L("ana", "Ja dajem baki kolač. Kolač je u torbi.", "I'm giving Grandma a cake. The cake is in the bag."),
+    L(None, "Fleka čeka. Fleka jako voli kolač.", "Fleka is waiting. Fleka loves cake very much."),
+    L("baka", "Hvala na knjizi! A gdje je kolač?", "Thanks for the book! And where's the cake?",
+      ask=("What did Grandma get?", ["the book", "the cake", "the book and the cake"], "the book", "Hvala na knjizi: thanks for the book. The cake is missing.")),
+    L("ana", "Torba je prazna. Fleka!", "The bag is empty. Fleka!"),
+    L("baka", "Fleka, hvala na pomoći!", "Fleka, thanks for your help!",
+      ask=("Does she mean it?", ["No, she's joking.", "Yes, he cooked lunch."], "No, she's joking.", "He did help, with the eating.")),
+    L(None, "Baka se smije Fleki. Fleka je sretan.", "Grandma is laughing at Fleka. Fleka is happy."),
+))

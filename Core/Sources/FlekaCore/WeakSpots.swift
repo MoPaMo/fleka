@@ -225,7 +225,7 @@ extension LessonPlanner {
         let ordered = (0...2).flatMap { level in targets.filter { rank($0) == level } }
         guard Set(ordered.map { $0.sentence ?? $0.id }).count >= WeakSpot.rightsToFix else { return [] }
 
-        var picker = Picker(known: progress.seenWords, vocabulary: analyzer.vocabulary)
+        var picker = Picker(learner: Learner(progress), vocabulary: analyzer.vocabulary)
         let shares = spot.errorModes.contains(.type) ? [0.1, 0.2, 0.2, 0.5, 0] : [0.15, 0.35, 0.25, 0.25, 0]
         var lesson = picker.pick(from: ordered, shares: shares, length: 8)
 

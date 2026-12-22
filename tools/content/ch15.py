@@ -1,0 +1,215 @@
+"""EC 15: where something is (u and na with -u or -i), gdje, and being there instead of going there."""
+from fleka import (BITE, L, P, Q, S, Story, T, X, chapter, decoys, means, names, noun_a, noun_thing, verbs)
+
+for lemma, g, dl in [
+    ("džep", "džepa", "džepu"), ("ključ", "ključa", "ključu"), ("telefon", "telefona", "telefonu"), ("odmor", "odmora", "odmoru"),
+    ("put", "puta", "putu"), ("otok", "otoka", "otoku"), ("Krk", "Krka", "Krku"), ("Berlin", "Berlina", "Berlinu"),
+]:
+    noun_thing(lemma, g, dl)
+for lemma, a, g, dl in [
+    ("kuhinja", "kuhinju", "kuhinje", "kuhinji"), ("torba", "torbu", "torbe", "torbi"), ("slika", "sliku", "slike", "slici"),
+    ("Italija", "Italiju", "Italije", "Italiji"), ("Fleka", "Fleku", "Fleke", "Fleki"),
+]:
+    noun_a(lemma, a, g, dl)
+verbs("živjeti živi")
+names("Berlin")
+means("""
+ključ: key
+telefon: phone
+torba: bag
+kuhinja: kitchen
+slika: picture
+otok: island
+odmor: holiday, rest
+put: trip, way
+gdje: where
+živjeti: to live
+Italija: Italy
+""")
+decoys("""
+gdje: kamo
+radi > ide
+sjedi > spava
+poslu > kinu
+na > u
+živi > ide
+kinu > školi
+""")
+
+CH = chapter(15, [
+    P("where-u", "In Zagreb, at the cinema: -u", "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu.",
+      T("You know how to go somewhere. And once you're there?",
+        table=[["Idem u Zagreb.", "I'm going **to** Zagreb."], ["Ana je u Zagreb**u**.", "Ana is **in** Zagreb."]],
+        de="Ich gehe **ins** Kino, ich bin **im** Kino: German switches from accusative to dative, and so does Croatian.",
+        q=Q("Baka sjedi u ___. (park)", ["parku", "park"], "parku", "She isn't on her way, she's there already. So park gets an -u. Easy Croatian calls this form DL.",
+            en="Grandma is sitting in the park.")),
+      BITE,
+      T("Nouns in **-o** and **-e** swap their ending for the same **-u**:",
+        table=[["kino", "u kin**u**", "at the cinema"], ["more", "u mor**u**", "in the sea"], ["auto", "u aut**u**", "in the car"]],
+        q=Q("*jezero* is a lake. Riba je u ___.", ["jezeru", "jezero"], "jezeru", "jezero loses its -o and takes -u.", en="The fish is in the lake.")),
+      goal="Say that someone is in town, at the cinema or in the car."),
+    P("where-i", "At school, in the kitchen: -i", "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi.",
+      T("And the nouns in **-a**?",
+        table=[["Idem u škol**u**.", "I'm going to school."], ["Ana je u škol**i**.", "Ana is at school."]],
+        de="in **die** Schule, in **der** Schule.",
+        q=Q("*kuhinja* is a kitchen. Mama kuha u ___.", ["kuhinji", "kuhinju"], "kuhinji", "She's there, not on her way: -a becomes -i.", en="Mom is cooking in the kitchen.")),
+      BITE,
+      T("**k** and **g** don't get along with that -i. Look what they turn into:",
+        table=[["Rijeka", "u Rije**ci**"], ["Amerika", "u Ameri**ci**"], ["knjiga", "u knji**zi**"]],
+        q=Q("*slika* is a picture. In the picture: na ___.", ["slici", "sliki"], "slici", "-ka becomes -ci, and -ga becomes -zi.")),
+      goal="Say who is at school, in the kitchen or in America."),
+    P("na-where", "At the seaside, at work, on the table: na", "Whatever takes na for going there takes na for being there: na moru, na poslu. And na is also on: na stolu.",
+      T("The places that took **na** keep it. Only the ending changes:",
+        table=[["Idem na more.", "Ana je na mor**u**."], ["Idem na plažu.", "Goran je na plaž**i**."]],
+        q=Q("Ivan is standing in the square. Ivan je ___ trgu.", ["na", "u"], "na", "Going there was na trg, so being there is na trgu.")),
+      BITE,
+      T("It's the same with everything you go to do:",
+        table=[["na posao", "na posl**u**", "at work"], ["na sastanak", "na sastank**u**", "in a meeting"], ["na koncert", "na koncert**u**", "at a concert"]],
+        de="**auf** der Arbeit, **auf** einem Konzert: na is a good match for auf.",
+        q=Q("Ana je na ___. (ručak)", ["ručku", "ručaku"], "ručku", "ručak loses its last a first, as in pas → psu: na ručku.", en="Ana is at lunch.")),
+      BITE,
+      T("**na** is also simply *on*: on the table, on TV, on the phone. Only pictures may surprise you:",
+        table=[["na stol**u**", "on the table"], ["na televizij**i**", "on TV"], ["na slic**i**", "in the picture"]],
+        de="**auf** dem Tisch, **auf** dem Bild.",
+        q=Q("*The cat is on the table.*", ["Mačka je na stolu.", "Mačka je na stol."], "Mačka je na stolu.", "It's lying there, so: na stolu.")),
+      goal="Say that someone is at work, at the seaside or on the phone."),
+    P("gdje", "Where? gdje", "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu.",
+      T("You know **kamo**. For the place where something *is*, ask **gdje**:",
+        table=[["**Kamo** ideš?", "Where are you going?"], ["**Gdje** si?", "Where are you?"]],
+        de="kamo is **wohin**, gdje is **wo**.",
+        q=Q("*Gdje je Ivan?*", ["Na plaži.", "Na plažu."], "Na plaži.", "gdje asks where he is, so the answer ends in -i: na plaži.")),
+      BITE,
+      T("**živjeti (živi)** is to live. Now you can say where you live:",
+        table=[["Gdje živi**š**?", "Where do you live?"], ["Živi**m** u Berlinu.", "I live in Berlin."]],
+        q=Q("*We live in Split.* ___ u Splitu.", ["Živimo", "Živim"], "Živimo", "-mo is we, as always.")),
+      goal="Ask where someone is, and say where you live."),
+    P("go-or-be", "Going there, or there already?", "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam.",
+      T("**sam** wants the second place, and *u školi* counts as one piece:",
+        table=[["**U školi** sam.", "I'm at school."], ["**Na poslu** smo.", "We're at work."]],
+        q=Q("*I'm in Zagreb.*", ["U Zagrebu sam.", "U sam Zagrebu."], "U Zagrebu sam.", "u never leaves its noun. Then comes sam. Ja sam u Zagrebu is fine too.")),
+      BITE,
+      T("Now both together. Ask yourself: is somebody on the move, or there already?",
+        table=[["on the move", "Idem u škol**u**."], ["there already", "U škol**i** sam."]],
+        de="**Wohin?** In die Schule. **Wo?** In der Schule. The same question decides it.",
+        q=Q("Ana putuje na ___.", ["more", "moru"], "more", "She's on her way: the object form.", en="Ana is travelling to the seaside.")),
+      goal="Tell going there from being there."),
+], {
+    "title": "Where something is",
+    "paragraphs": [
+        "Going somewhere takes u or na and the object form. Being somewhere takes u or na and a new form, which Easy Croatian calls DL.",
+        "Nouns in a consonant, -o or -e end in -u: u Zagrebu, u kinu. Nouns in -a end in -i: u školi. Feminine nouns without -a add -i: u ljubavi.",
+        "Before that -i, k becomes c and g becomes z: Rijeka → u Rijeci, knjiga → u knjizi.",
+        "Places and events that take na keep it: na moru, na plaži, na poslu. na is also on: na stolu.",
+        "gdje is where, kamo is where to. In everyday speech, many people say gdje for both.",
+    ],
+    "table": {"head": ["", "Going there", "Being there"], "rows": [
+        ["Zagreb", "u Zagreb", "u Zagrebu"], ["kino", "u kino", "u kinu"], ["škola", "u školu", "u školi"],
+        ["Rijeka", "u Rijeku", "u Rijeci"], ["more", "na more", "na moru"], ["posao", "na posao", "na poslu"]]},
+    "examples": ["Ana je u Zagrebu.", "Mama kuha u kuhinji.", "Tata je na poslu.", "Gdje živiš?"],
+}, [
+    # u + -u
+    S("Ana je u Zagrebu.", "Ana is in Zagreb.", "where-u", pick=("Zagrebu", ["Zagrebu", "Zagreb", "Zagreba"]), mean=["Ana is going to Zagreb."]),
+    S("Ivan je u hotelu.", "Ivan is at the hotel.", "where-u", chip=("hotel", "u", ["u", "a", "i"]), mean=["Ivan is going to the hotel."]),
+    S("Baka sjedi u parku.", "Grandma is sitting in the park.", "where-u", pick=("parku", ["parku", "park", "parka"])),
+    S("Goran radi u restoranu.", "Goran works in a restaurant.", "where-u", pick=("restoranu", ["restoranu", "restoran", "restorana"]),
+      mean=["Goran is going to a restaurant."]),
+    S("Ključ je u džepu.", "The key is in my pocket.", "where-u", pick=("džepu", ["džepu", "džep", "džepa"]), alt=["Ključ je u mom džepu."],
+      mean=["The phone is in my pocket."]),
+    S("Ivan je u kinu.", "Ivan is at the cinema.", "where-u", bite=2, pick=("kinu", ["kinu", "kino", "kina"]), mean=["Ivan is going to the cinema."]),
+    S("Ana pliva u moru.", "Ana is swimming in the sea.", "where-u", bite=2, pick=("moru", ["moru", "more", "mora"]), mean=["Ana is swimming in the lake."]),
+    S("Riba je u jezeru.", "The fish is in the lake.", "where-u", bite=2, pick=("jezeru", ["jezeru", "jezero", "jezera"]), mean=["The dog is in the lake."]),
+    S("Fleka spava u autu.", "Fleka is sleeping in the car.", "where-u", bite=2, pick=("autu", ["autu", "auto", "auta"]), mean=["Fleka is driving the car."]),
+    # u + -i
+    S("Ana je u školi.", "Ana is at school.", "where-i", pick=("školi", ["školi", "školu", "škola"]), mean=["Ana is going to school."]),
+    S("Mama kuha u kuhinji.", "Mom is cooking in the kitchen.", "where-i", pick=("kuhinji", ["kuhinji", "kuhinju", "kuhinja"])),
+    S("Ivan spava u sobi.", "Ivan is sleeping in his room.", "where-i", pick=("sobi", ["sobi", "sobu"]), alt=["Ivan spava u svojoj sobi."],
+      mean=["Ivan is sleeping in the kitchen."]),
+    S("Baka je u bolnici.", "Grandma is in the hospital.", "where-i", pick=("bolnici", ["bolnici", "bolnicu"]), mean=["Grandma is going to the hospital."]),
+    S("Knjiga je u torbi.", "The book is in the bag.", "where-i", chip=("torb", "i", ["i", "u", "a"]), mean=["The key is in the bag."]),
+    S("Ana je u Americi.", "Ana is in America.", "where-i", bite=2, pick=("Americi", ["Americi", "Ameriki", "Ameriku"]), mean=["Ana is going to America."]),
+    S("Vlak je u Rijeci.", "The train is in Rijeka.", "where-i", bite=2, pick=("Rijeci", ["Rijeci", "Rijeki", "Rijeku"]), mean=["The train is going to Rijeka."]),
+    S("Novac je u knjizi.", "The money is in the book.", "where-i", bite=2, pick=("knjizi", ["knjizi", "knjigi", "knjigu"]), mean=["The money is in the bag."]),
+    S("Goran radi u Rijeci.", "Goran works in Rijeka.", "where-i", bite=2, pick=("Rijeci", ["Rijeci", "Rijeki", "Rijeku"]), mean=["Goran is leaving for Rijeka."]),
+    # na: places
+    S("Ana je na moru.", "Ana is at the seaside.", "na-where", pick=("na", ["na", "u"]), mean=["Ana is swimming in the sea."],
+      why="Going there is na more, so being there is na moru. In the water would be u moru."),
+    S("Goran spava na plaži.", "Goran is sleeping on the beach.", "na-where", pick=("plaži", ["plaži", "plažu", "plaža"])),
+    S("Baka sjedi na trgu.", "Grandma is sitting in the square.", "na-where", pick=("na", ["na", "u"]), mean=["Grandma is sitting in the park."]),
+    S("Mi smo na Krku.", "We're on the island of Krk.", "na-where", pick=("Krku", ["Krku", "Krk"]), alt=["Na Krku smo.", "Mi smo na otoku Krku."],
+      mean=["We're going to the island of Krk."]),
+    # na: things you do
+    S("Tata je na poslu.", "Dad is at work.", "na-where", bite=2, pick=("poslu", ["poslu", "posao", "posalu"]), mean=["Dad is going to work."]),
+    S("Mama je na sastanku.", "Mom is in a meeting.", "na-where", bite=2, pick=("sastanku", ["sastanku", "sastanak", "sastanaku"]),
+      mean=["Mom is at a concert."]),
+    S("Ana je na koncertu.", "Ana is at a concert.", "na-where", bite=2, chip=("koncert", "u", ["u", "a", "i"]), mean=["Ana is in a meeting."]),
+    S("Baka je na odmoru.", "Grandma is on holiday.", "na-where", bite=2, pick=("odmoru", ["odmoru", "odmor"]), mean=["Grandma is at work."]),
+    S("Goran je na putu.", "Goran is on a trip.", "na-where", bite=2, pick=("na", ["na", "u"]), mean=["Goran is on holiday."],
+      note="**na putu** can also mean *on the way*."),
+    # na: on
+    S("Juha je na stolu.", "The soup is on the table.", "na-where", bite=3, pick=("stolu", ["stolu", "stol", "stola"])),
+    S("Mačka spava na stolu.", "The cat is sleeping on the table.", "na-where", bite=3, pick=("na", ["na", "u"]), mean=["The cat is sleeping in the car."]),
+    S("Pas je na slici.", "The dog is in the picture.", "na-where", bite=3, pick=("slici", ["slici", "sliki", "sliku"]), mean=["The dog is in the kitchen."]),
+    S("Nogomet je na televiziji.", "Football is on TV.", "na-where", bite=3, pick=("televiziji", ["televiziji", "televiziju"]), alt=["Na televiziji je nogomet."],
+      mean=["The movie is on TV.", "Football is on the beach."]),
+    S("Mama je na telefonu.", "Mom is on the phone.", "na-where", bite=3, pick=("telefonu", ["telefonu", "telefon"]), mean=["Mom is on TV."]),
+    # gdje
+    S("Gdje je Ivan?", "Where is Ivan?", "gdje", pick=("Gdje", ["Gdje", "Kamo"]), mean=["Where is Ivan going?"],
+      ask=[("Choose the answer.", ["U školi.", "U školu."], "U školi.", "gdje asks where he is: -i.")]),
+    S("Gdje je moj telefon?", "Where is my phone?", "gdje", pick=("Gdje", ["Gdje", "Kamo"]), mean=["Where is my bag?"],
+      ask=[("Choose the answer.", ["U torbi.", "U torbu."], "U torbi.", "It's in there already: -i.")]),
+    S("Gdje si?", "Where are you? (to a friend)", "gdje", pick=("Gdje", ["Gdje", "Kamo"]), mean=["Where are you going? (to a friend)"], wrong=["Kamo", "ste"],
+      ask=[("Choose the answer.", ["Na poslu.", "Na posao."], "Na poslu.", "The question is where you *are*.")]),
+    S("Gdje radiš?", "Where do you work? (to a friend)", "gdje", mean=["Where are you going? (to a friend)"], wrong=["Kamo", "ideš"],
+      ask=[("Choose the answer.", ["U restoranu.", "U restoran."], "U restoranu.", "You work *in* it: -u.")]),
+    S("Gdje je kava?", "Where is the coffee?", "gdje", mean=["Who has the coffee?"], wrong=["Kamo"],
+      ask=[("Choose the answer.", ["Na stolu.", "Na stol."], "Na stolu.", "It's standing there: -u.")]),
+    S("Gdje živiš?", "Where do you live? (to a friend)", "gdje", bite=2, pick=("živiš", ["živiš", "živi", "živim"]), mean=["Where do you work? (to a friend)"],
+      wrong=["Kamo"], ask=[("Choose the answer.", ["Živim u Berlinu.", "Idem u Berlin."], "Živim u Berlinu.", "The question is where you live.")]),
+    S("Živim u Berlinu.", "I live in Berlin.", "gdje", bite=2, pick=("Berlinu", ["Berlinu", "Berlin", "Berlina"]), mean=["I'm going to Berlin."]),
+    S("Ana živi u Zagrebu.", "Ana lives in Zagreb.", "gdje", bite=2, pick=("Zagrebu", ["Zagrebu", "Zagreb"]), mean=["Ana works in Zagreb."]),
+    S("Baka živi na otoku.", "Grandma lives on an island.", "gdje", bite=2, pick=("na", ["na", "u"]), mean=["Grandma is travelling to an island."]),
+    S("Živimo u Splitu.", "We live in Split.", "gdje", bite=2, pick=("Živimo", ["Živimo", "Živim", "Žive"]), mean=["I live in Split."]),
+    # Going or being
+    S("U školi sam.", "I'm at school.", "go-or-be", pick=("školi", ["školi", "školu"]), alt=["Ja sam u školi."], mean=["I'm going to school."], wrong=["školu", "smo"]),
+    S("Na poslu sam.", "I'm at work.", "go-or-be", pick=("poslu", ["poslu", "posao"]), alt=["Ja sam na poslu."], mean=["I'm going to work."], wrong=["posao"]),
+    S("Na moru smo.", "We're at the seaside.", "go-or-be", pick=("moru", ["moru", "more"]), alt=["Mi smo na moru."], mean=["We're going to the seaside."], wrong=["more", "sam"]),
+    S("U kinu smo.", "We're at the cinema.", "go-or-be", pick=("kinu", ["kinu", "kino"]), alt=["Mi smo u kinu."], mean=["We're going to the cinema."], wrong=["kino", "sam"]),
+    S("Već sam na plaži.", "I'm already at the beach.", "go-or-be", pick=("plaži", ["plaži", "plažu"]), alt=["Ja sam već na plaži."], mean=["I'm still at the beach."]),
+    S("Sutra idemo u Rijeku.", "We're going to Rijeka tomorrow.", "go-or-be", bite=2, pick=("Rijeku", ["Rijeku", "Rijeci"]), alt=["Idemo sutra u Rijeku."],
+      mean=["We're in Rijeka tomorrow."]),
+    S("Danas sam u Splitu.", "I'm in Split today.", "go-or-be", bite=2, pick=("Splitu", ["Splitu", "Split"]), alt=["Ja sam danas u Splitu."],
+      mean=["I'm going to Split today."]),
+    S("Ivan ide u bolnicu.", "Ivan is going to the hospital.", "go-or-be", bite=2, pick=("bolnicu", ["bolnicu", "bolnici"]), mean=["Ivan is in the hospital."]),
+    S("Goran više nije na poslu.", "Goran isn't at work anymore.", "go-or-be", bite=2, pick=("poslu", ["poslu", "posao"]), mean=["Goran doesn't go to work anymore."]),
+    S("Tata vozi auto, mama je u autu.", "Dad is driving the car, Mom is in the car.", "go-or-be", bite=2, pick=("autu", ["autu", "auto"]),
+      alt=["Tata vozi auto, a mama je u autu."], mean=["Mom is driving the car, Dad is in the car."]),
+    # Practice
+    X("Pas je u jezeru.", "The dog is in the lake.", "where-u", bite=2, pick=("jezeru", ["jezeru", "jezero"]), mean=["The dog is at the seaside."]),
+    X("Moj ključ je u autu.", "My key is in the car.", "where-u", bite=2, pick=("autu", ["autu", "auto"]), mean=["My key is in the bag."]),
+    X("Goran nije sretan u ljubavi.", "Goran isn't lucky in love.", "where-i", pick=("ljubavi", ["ljubavi", "ljubavu"]),
+      why="ljubav is feminine without -a. Here it adds -i: u ljubavi.", mean=["Goran is lucky in love."]),
+    X("Moj brat je u Americi.", "My brother is in America.", "where-i", bite=2, pick=("Americi", ["Americi", "Ameriku"]), mean=["My brother is going to America."]),
+    X("Moj pas nije u kući.", "My dog isn't in the house.", "where-i", pick=("kući", ["kući", "kuću"]), mean=["My dog isn't in the car."]),
+    X("Goran sjedi na suncu.", "Goran is sitting in the sun.", "na-where", bite=3, pick=("na", ["na", "u"]), mean=["Goran is sitting on the table."],
+      why="Croatians sit *on* the sun: na suncu. In the same way: na kiši, in the rain."),
+    X("Koncert je na trgu.", "The concert is in the square.", "na-where", pick=("trgu", ["trgu", "trg"]), mean=["The concert is at the beach."]),
+    X("Kakvo je vrijeme na moru?", "What's the weather like at the seaside?", "na-where", pick=("moru", ["moru", "more"]), mean=["What's the sea like?", "What's the weather like in the mountains?"]),
+    X("Gdje živi Ana?", "Where does Ana live?", "gdje", bite=2, mean=["Where is Ana going?"], wrong=["Kamo"], alt=["Gdje Ana živi?"],
+      ask=[("Choose the answer.", ["U Zagrebu.", "U Zagreb."], "U Zagrebu.", "She lives there: -u.")]),
+    X("Moja sestra živi u Italiji.", "My sister lives in Italy.", "gdje where-i", bite=2, pick=("Italiji", ["Italiji", "Italiju"]), mean=["My sister is travelling to Italy."],
+      alt=["Sestra živi u Italiji."]),
+    X("Još smo na putu.", "We're still on the way.", "go-or-be na-where", pick=("putu", ["putu", "put"]), alt=["Mi smo još na putu."], mean=["We're already on the way."]),
+    X("Idem u kuhinju, gladan sam.", "I'm going to the kitchen, I'm hungry. (a man speaking)", "go-or-be", bite=2, pick=("kuhinju", ["kuhinju", "kuhinji"]),
+      wrong=["gladna"], mean=["I'm in the kitchen, I'm hungry. (a man speaking)"]),
+], Story("Gdje je Fleka?", "Where is Fleka?",
+    L("ana", "Gdje je Fleka? Nije u kući.", "Where is Fleka? He isn't in the house."),
+    L("ivan", "Možda je u autu. Voli auto.", "Maybe he's in the car. He loves the car."),
+    L("ana", "Ne, auto je prazan.", "No, the car is empty."),
+    L("baka", "Gdje je moja torba? Ručak je u torbi!", "Where's my bag? Lunch is in the bag!",
+      ask=("What else is missing?", ["the bag with the lunch", "the car", "Ivan's phone"], "the bag with the lunch", "Ručak je u torbi: lunch is in the bag.")),
+    L("ivan", "Vidim Fleku! Na plaži je!", "I can see Fleka! He's at the beach!"),
+    L(None, "Fleka sjedi na suncu. Torba više nije puna.", "Fleka is sitting in the sun. The bag isn't full anymore.",
+      ask=("Where is the lunch now?", ["in Fleka", "in the car", "on the table"], "in Fleka", "više nije puna: not full anymore.")),
+    L("baka", "Idem na plažu!", "I'm going to the beach!",
+      ask=("Is Grandma at the beach yet?", ["No, she's on her way.", "Yes, she's there."], "No, she's on her way.", "na plaž**u**: going there. At the beach would be na plaž**i**.")),
+))

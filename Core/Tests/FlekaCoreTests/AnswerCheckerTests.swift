@@ -53,7 +53,7 @@ final class AnswerCheckerTests: XCTestCase {
         XCTAssertEqual(r.wrongWordIndices, [1])
         XCTAssertEqual(r.diagnoses.first?.typedTags, "N sg")
         XCTAssertEqual(r.diagnoses.first?.expectedTags, "A sg")
-        XCTAssertEqual(r.diagnoses.first?.message, "You wrote kava (N sg); this needs kavu (A sg).")
+        XCTAssertEqual(r.diagnoses.first?.message, "**kava** is the dictionary form. You need the object form: **kavu**.")
     }
 
     func testOneLetterOffFromAnotherFormIsNotATypo() {
@@ -71,7 +71,7 @@ final class AnswerCheckerTests: XCTestCase {
     func testLocationInsteadOfDestinationIsDiagnosed() {
         let r = AnswerChecker.check("Idem u Zagrebu", accepted: ["Idem u Zagreb."], lexicon: lexicon)
         XCTAssertFalse(r.accepted)
-        XCTAssertEqual(r.diagnoses.first?.message, "You wrote Zagrebu (DL sg); this needs Zagreb (N/A sg).")
+        XCTAssertEqual(r.diagnoses.first?.message, "**Zagrebu** is the form for *where* and *to whom*. You need the dictionary form: **Zagreb**.")
     }
 
     func testWordOrderOnly() {

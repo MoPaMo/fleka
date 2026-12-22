@@ -10,6 +10,7 @@ struct SettingsView: View {
     @AppStorage(Settings.haptics) private var haptics = true
     @AppStorage(Settings.speaking) private var speaking = true
     @AppStorage(Settings.listening) private var listening = true
+    @AppStorage(Settings.german) private var german = true
     @AppStorage(Settings.remindersOn) private var remindersOn = false
     @State private var reminderTime = Settings.reminderDate
     @State private var showChecks = false
@@ -59,6 +60,7 @@ struct SettingsView: View {
                     Toggle("Haptics", isOn: $haptics)
                     Toggle("Listening exercises", isOn: $listening)
                     Toggle("Speaking exercises", isOn: $speaking)
+                    Toggle("Compare with German", isOn: $german)
                 } header: {
                     Text("Lessons")
                 } footer: {
@@ -159,7 +161,7 @@ struct SettingsView: View {
         }
         .alert("Replace your progress?", isPresented: Binding(get: { pendingBackup != nil }, set: { if !$0 { pendingBackup = nil } })) {
             Button("Replace", role: .destructive) {
-                if let backup = pendingBackup { store.replace(with: backup) }
+                if let backup = pendingBackup { store.replace(with: backup, chapters: content.allChapters) }
                 pendingBackup = nil
             }
             Button("Cancel", role: .cancel) { pendingBackup = nil }
@@ -197,8 +199,8 @@ struct SettingsView: View {
 
     private func reschedule() {
         let chapters = content.chapters
-        let next = chapters.first { store.progress.isUnlocked($0, in: chapters) && !store.progress.isDone($0) }
-        Reminders.reschedule(progress: store.progress, nextTown: next.map { Journey.stop(chapter: $0.number).town })
+        let next = store.progress.next(in: chapters)
+        Reminders.reschedule(progress: store.progress, nextTown: next.map { Journey.stop(chapter: $0.chapter.number).town })
     }
 }
 

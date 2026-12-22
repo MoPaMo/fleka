@@ -34,6 +34,8 @@ public struct LessonSummary: Sendable, Equatable {
     public var chapterSteps: Int?
     /// Every first try, with what went wrong, for the error log and weak spots.
     public var attempts: [Attempt] = []
+    /// Sentences practised, so the next lesson can choose others.
+    public var sentences: Set<String> = []
 
     public init(chapterID: String? = nil, step: Int? = nil, xp: Int = 0, results: [String: PointResult] = [:],
                 seen: Set<String> = [], introduced: Set<String> = [], bestCombo: Int = 0, accuracy: Double = 1,
@@ -107,8 +109,8 @@ public struct ChestReward: Sendable, Equatable {
 
 /// Everything Fleka remembers about you; saved as one JSON file on the phone.
 public struct CourseProgress: Codable, Sendable, Equatable {
-    /// 2 = steps per grammar point; 1 = the first three-level builds.
-    public static let currentVersion = 2
+    /// 3 = more, smaller grammar points and a story per chapter; 2 = steps per grammar point; 1 = the first three-level builds.
+    public static let currentVersion = 3
     public static let maxFreezes = 2
 
     public var version = CourseProgress.currentVersion
@@ -122,6 +124,8 @@ public struct CourseProgress: Codable, Sendable, Equatable {
     public var lessonsDone = 0
     /// Lemmas you have met in an exercise.
     public var seenWords: Set<String> = []
+    /// Sentences you have practised.
+    public var seenSentences: Set<String> = []
     /// Grammar points whose teaching cards you have been through.
     public var introducedPoints: Set<String> = []
     public var days: [String: DayStats] = [:]
@@ -162,6 +166,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         memory = try c.decodeIfPresent([String: MemoryState].self, forKey: .memory) ?? [:]
         lessonsDone = try c.decodeIfPresent(Int.self, forKey: .lessonsDone) ?? 0
         seenWords = try c.decodeIfPresent(Set<String>.self, forKey: .seenWords) ?? []
+        seenSentences = try c.decodeIfPresent(Set<String>.self, forKey: .seenSentences) ?? []
         introducedPoints = try c.decodeIfPresent(Set<String>.self, forKey: .introducedPoints) ?? []
         days = try c.decodeIfPresent([String: DayStats].self, forKey: .days) ?? [:]
         dailyGoal = try c.decodeIfPresent(Int.self, forKey: .dailyGoal) ?? 20
@@ -180,7 +185,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         if version < 2 {
             // Old levels counted three rounds per chapter; steps now go per grammar point.
             levels = [:]
-            version = CourseProgress.currentVersion
+            version = 2
         }
     }
 
@@ -197,6 +202,53 @@ public struct CourseProgress: Codable, Sendable, Equatable {
 
     public func isDone(_ chapter: Chapter) -> Bool {
         level(chapter.id) >= LessonPlanner.steps(for: chapter).count
+    }
+
+    /// The chapter and step to do next. A story you left out doesn't call you back once a later town is under way.
+    public func next(in chapters: [Chapter]) -> (chapter: Chapter, step: Int)? {
+        let open = chapters.indices.filter { isUnlocked(chapters[$0], in: chapters) && !isDone(chapters[$0]) }
+        let furthest = chapters.lastIndex { level($0.id) > 0 } ?? 0
+        func onlyStoryLeft(_ index: Int) -> Bool {
+            chapters[index].story != nil && level(chapters[index].id) == LessonPlanner.steps(for: chapters[index]).count - 1
+        }
+        guard let index = open.first(where: { !(onlyStoryLeft($0) && $0 < furthest) }) ?? open.first else { return nil }
+        return (chapters[index], level(chapters[index].id))
+    }
+
+    // MARK: - Updates to the course
+
+    /// The grammar points version 2 taught, chapter by chapter, each followed by two practice steps.
+    static let version2Points: [String: [String]] = [
+        "ec01": ["cc", "hooks"], "ec02": ["pres3", "pres1", "irregular", "jos-vec"], "ec03": ["a-u", "no-prep", "names", "sto"],
+        "ec04": ["ne", "nemam", "nikad", "jos-vise", "adverbs"], "ec05": ["no-change", "add-a", "case-base", "koga-sto"],
+        "ec06": ["u-dest", "na-place", "na-event", "we", "kamo"], "ec07": ["se-self", "second", "shift", "itself", "igrati"],
+        "ec08": ["je", "very", "nije", "rain", "where"], "ec09": ["numbers", "tens", "at", "time", "days", "za"],
+        "ec10": ["fem", "neut", "masc", "i-nouns", "before", "very"], "ec11": ["colors", "shades", "fleeting", "how", "kao"],
+        "ec12": ["greet", "ti-vi", "kako", "please"], "ec13": ["me-te", "ga-ju", "biti", "agree"],
+        "ec14": ["fem-u", "alive", "same", "moj"],
+    ]
+    /// Points that version 3 added with something new in them; their cards still show when they first come up.
+    static let newInVersion3: Set<String> = ["ec12.name", "ec12.wishes", "ec13.nisam"]
+
+    /// Fits saved steps to the course as it is now: what you had finished stays finished, with the new story open,
+    /// and a chapter you were in the middle of continues after the last point you had learned.
+    public mutating func upgrade(for chapters: [Chapter]) {
+        guard version < 3, !chapters.isEmpty else { return }
+        for chapter in chapters {
+            guard let old = CourseProgress.version2Points[chapter.id], let level = levels[chapter.id], level > 0 else { continue }
+            let points = chapter.grammarPoints.map(\.id)
+            let new: Int
+            if level >= old.count {
+                new = points.count + min(level - old.count, LessonPlanner.practiceRounds)
+            } else {
+                let learned = Set(old.prefix(level).map { "\(chapter.id).\($0)" })
+                new = (points.lastIndex { learned.contains($0) } ?? -1) + 1
+            }
+            levels[chapter.id] = new
+            // Points split off from ones you know hold nothing new.
+            introducedPoints.formUnion(points.prefix(new).filter { !CourseProgress.newInVersion3.contains($0) })
+        }
+        version = 3
     }
 
     // MARK: - Streak
@@ -220,6 +272,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         xp += summary.xp
         lessonsDone += 1
         seenWords.formUnion(summary.seen)
+        seenSentences.formUnion(summary.sentences)
         let newPoints = summary.introduced.subtracting(introducedPoints).count
         introducedPoints.formUnion(summary.introduced)
         if let chapterID = summary.chapterID, let step = summary.step {

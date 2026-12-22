@@ -108,6 +108,24 @@ jobs:
           shot 47-flagged -screenshotLesson -noTip -jumpTo translate -showFeedback -sendFlag
           shot 48-flag-list -demoProgress -demoFlags -tab me -showSettings -showFlags
           shot 38-meaning -screenshotLesson -noTip -jumpTo meaning
+          shot 50-teach-bite -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -secondBite -knowEarlier
+          shot 51-ask -screenshotLesson -demoProgress -screenshotChapter 5 -screenshotStep 3 -noTip -jumpTo ask
+          shot 52-spelling -screenshotLesson -screenshotChapter 1 -noTip -jumpTo pickForm
+          shot 53-story -screenshotLesson -demoProgress -screenshotChapter 3 -screenshotStep story
+          shot 54-story-question -screenshotLesson -demoProgress -screenshotChapter 3 -screenshotStep story -storyLine 2
+          shot 55-story-end -screenshotLesson -demoProgress -screenshotChapter 3 -screenshotStep story -storyLine 6
+          shot 56-words -screenshotLesson -noGrammar
+          shot 57-phrase -screenshotLesson -demoProgress -screenshotChapter 12 -screenshotStep 0
+          shot 58-diagnosis -screenshotLesson -noTip -jumpTo translate -wrongForm
+          shot 61-teach-ec15 -screenshotLesson -demoProgress -screenshotChapter 15 -screenshotStep 0 -teachFirst -knowEarlier
+          shot 62-teach-ec20 -screenshotLesson -demoProgress -screenshotChapter 20 -screenshotStep 3 -teachFirst -knowEarlier
+          shot 63-story-ec17 -screenshotLesson -demoProgress -screenshotChapter 17 -screenshotStep story -storyLine 5
+          shot 64-finish-ec18 -screenshotLesson -demoProgress -screenshotChapter 18 -screenshotStep 3 -finishNow
+          shot 65-teach-answer -screenshotLesson -teachAnswer
+          shot 66-teach-numbers -screenshotLesson -screenshotChapter 9 -screenshotStep 0 -teachFirst -knowEarlier
+          shot 67-teach-colors -screenshotLesson -demoProgress -screenshotChapter 11 -screenshotStep 0 -secondBite -knowEarlier
+          shot 69-teach-ec18 -screenshotLesson -demoProgress -screenshotChapter 18 -screenshotStep 1 -secondBite -knowEarlier -teachAnswer
+          shot 68-teach-ec16 -screenshotLesson -demoProgress -screenshotChapter 16 -screenshotStep 0 -teachFirst -knowEarlier
           shot 39-spot-wrong -screenshotLesson -screenshotChapter 10 -screenshotStep 6 -noTip -jumpTo spot -showFeedback
           xcrun simctl ui "$UDID" appearance dark
           shot 18-journey-dark -demoProgress
@@ -116,6 +134,8 @@ jobs:
           shot 21-quests-dark -demoProgress -tab quests
           shot 22-teach-dark -screenshotLesson -teachPage 1
           shot 23-finish-dark -screenshotLesson -demoProgress -finishNow -celebrate
+          shot 59-story-dark -screenshotLesson -demoProgress -screenshotChapter 3 -screenshotStep story -storyLine 4
+          shot 60-teach-bite-dark -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -secondBite -knowEarlier
           shot 24-sort-dark -demoProgress -screenshotGame sort
           shot 25-onboarding-dark -freshStart -onboarding
           shot 34-feedback-dark -screenshotLesson -noTip -jumpTo pickForm -showFeedback

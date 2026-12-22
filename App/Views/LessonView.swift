@@ -30,7 +30,7 @@ struct LessonView: View {
             }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.85), value: model.index)
-        .animation(.easeInOut(duration: 0.25), value: model.introducedNow)
+        .animation(.easeInOut(duration: 0.25), value: model.shownBites)
         .animation(.easeInOut(duration: 0.25), value: model.seenNow)
         .animation(.easeInOut(duration: 0.25), value: model.showsReminder)
         .animation(.spring(response: 0.4, dampingFraction: 0.6), value: model.comboBanner)
@@ -50,7 +50,7 @@ struct LessonView: View {
     }
 
     private func close() {
-        if model.index > 0 || model.isShowingFeedback || !model.introducedNow.isEmpty {
+        if model.index > 0 || model.storyLine > 0 || model.isShowingFeedback || !model.shownBites.isEmpty {
             confirmQuit = true
         } else {
             dismiss()
@@ -65,9 +65,11 @@ struct LessonView: View {
                 model.finishReminder()
             }
             .transition(.opacity)
-        } else if let point = model.pendingTeach {
-            TeachView(point: point, sentence: { model.sentence(id: $0) }) { model.finishTeaching() }
-                .id("teach-\(point.id)")
+        } else if let story = model.plan.story {
+            StoryView(story: story, model: model)
+        } else if let teaching = model.pendingTeach {
+            TeachView(point: teaching.point, bite: teaching, sentence: { model.sentence(id: $0) }) { model.finishTeaching() }
+                .id("teach-\(teaching.point.id)-\(teaching.bite)")
                 .transition(.opacity)
         } else if !model.pendingWords.isEmpty {
             NewWordsCard(words: model.pendingWords) { model.dismissWords() }
@@ -140,7 +142,7 @@ struct ExerciseHost: View {
         switch exercise.type {
         case .pickForm?, .chips?:
             ChoiceExercise(exercise: exercise, model: model)
-        case .meaning?:
+        case .meaning?, .ask?:
             MeaningExercise(exercise: exercise, model: model)
         case .build?:
             BuildExercise(exercise: exercise, model: model, listening: false)
@@ -379,11 +381,14 @@ struct FinishView: View {
                 BigStat(title: "Time", value: model.elapsedText(), icon: "stopwatch.fill", color: Theme.blue,
                         text: Theme.blueText)
             }
+            if let point = model.plan.learnedPoint { RecapCard(point: point, words: model.learnedWords) }
             Spacer(minLength: 10)
         }
     }
 
     private var subtitle: String {
+        if let story = model.plan.story { return "You've read “\(story.title)”." }
+        if model.plan.learnedPoint?.goal != nil { return "One more thing you can say." }
         if model.plan.kind == .lesson { return "You finished \(model.plan.title)." }
         return model.plan.title
     }
@@ -408,6 +413,43 @@ struct FinishView: View {
         }
         .padding(20)
         .background(Theme.bg)
+    }
+}
+
+/// What you take away from a learn step: what you can do now, the rule in a line, and the new words.
+struct RecapCard: View {
+    let point: GrammarPoint
+    let words: [Word]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let goal = point.goal {
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Image(systemName: "checkmark.circle.fill").font(.title3).foregroundStyle(Theme.greenText)
+                    Text("You can now \(goal.prefix(1).lowercased() + goal.dropFirst())")
+                        .font(Theme.font(18, .bold, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            if let rule = point.rule {
+                Text(rich(rule, style: .subheadline)).font(Theme.font(16, .medium, relativeTo: .subheadline))
+                    .foregroundStyle(Theme.inkSoft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if !words.isEmpty {
+                FlowLayout(spacing: 8) {
+                    ForEach(words, id: \.lemma) { word in
+                        Text(word.lemma).font(Theme.font(15, .bold, relativeTo: .subheadline)).foregroundStyle(Theme.purpleText)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(Capsule().strokeBorder(Theme.purple.opacity(0.5), lineWidth: 2))
+                    }
+                }
+                .accessibilityLabel("New words: " + words.map(\.lemma).joined(separator: ", "))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
     }
 }
 

@@ -76,7 +76,7 @@ extension Chapter {
         return Chapter(id: id, number: number, title: title, unit: unit, unitName: unitName, ecUrl: ecUrl,
                        grammarPoints: grammarPoints, tip: tip, sentences: sentences,
                        exercises: exercises.filter { !items.contains($0.id) && !($0.sentence.map(doubtful.contains) ?? false) },
-                       forms: forms, words: words, writing: writing)
+                       forms: forms, words: words, writing: writing, story: story)
     }
 }
 

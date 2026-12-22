@@ -8,154 +8,183 @@
  "grammarPoints": [
   {
    "id": "ec08.je",
-   "title": "It's cold: hladno je",
-   "rule": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno.",
+   "title": "It's cold: Hladno je",
+   "rule": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno.",
    "teach": [
     {
      "text": [
-      "For *it's cold*, Croatian has no *it*. You only need **je** (is) and a word like **hladno** (cold)."
+      "No *it* anywhere:"
      ],
      "table": [
       [
-       "hladno",
-       "cold",
-       "Hladno **je**."
+       "Hladno **je**.",
+       "It's cold."
       ],
       [
-       "toplo",
-       "warm",
-       "Toplo **je**."
-      ],
-      [
-       "kasno",
-       "late",
-       "Kasno **je**."
+       "Toplo **je**.",
+       "It's warm."
       ]
      ],
-     "examples": [
-      "ec08.s1",
-      "ec08.s3"
-     ]
+     "question": {
+      "prompt": "*kasno* is late. *It's late.*",
+      "options": [
+       "Kasno je.",
+       "Je kasno."
+      ],
+      "answer": "Kasno je.",
+      "explain": "je is *is*, and it can't come first. There's no word for *it*."
+     },
+     "compare": "**Es** ist kalt. Croatian drops the *es*: Hladno je."
     },
     {
      "text": [
-      "**je** behaves like se: it goes **second**. Everything else can move around it."
+      "**je** goes second, just like se. Start with *danas* and it follows danas:"
      ],
      "table": [
+      [
+       "Hladno **je**.",
+       "It's cold."
+      ],
       [
        "Danas **je** hladno.",
        "It's cold today."
-      ],
-      [
-       "Hladno **je** danas.",
-       "(the same)"
       ]
      ],
-     "examples": [
-      "ec08.s2"
-     ]
-    },
+     "question": {
+      "prompt": "*It's warm today.*",
+      "options": [
+       "Danas je toplo.",
+       "Danas toplo je."
+      ],
+      "answer": "Danas je toplo.",
+      "explain": "Whatever comes first, je is second."
+     },
+     "compare": "Heute **ist** es kalt: the verb is second in German too.",
+     "bite": 2
+    }
+   ],
+   "goal": "Say that it's cold, warm or late."
+  },
+  {
+   "id": "ec08.weather",
+   "title": "Sunny, cloudy, hot",
+   "rule": "Weather words work like hladno: Sunčano je. Danas je oblačno.",
+   "teach": [
     {
      "text": [
-      "Weather words:"
+      "More words you can put before **je**:"
      ],
      "table": [
       [
-       "sunčano",
+       "**sunčano**",
        "sunny"
       ],
       [
-       "oblačno",
+       "**oblačno**",
        "cloudy"
       ],
       [
-       "vruće",
+       "**vruće**",
        "hot"
       ],
       [
-       "mračno",
+       "**mračno**",
        "dark"
       ]
      ],
      "examples": [
-      "ec08.s5",
       "ec08.s6"
      ],
      "question": {
-      "prompt": "It's warm.",
+      "prompt": "The sky is grey today: Danas je ___.",
       "options": [
-       "Toplo je.",
-       "Je toplo."
+       "oblačno",
+       "sunčano"
       ],
-      "answer": "Toplo je.",
-      "explain": "je never comes first: it goes second."
+      "answer": "oblačno",
+      "explain": "cloudy is oblačno, sunny is sunčano."
      }
     }
-   ]
+   ],
+   "goal": "Describe the weather."
   },
   {
    "id": "ec08.very",
    "title": "Very, a bit, too",
-   "rule": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće.",
+   "rule": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće.",
    "teach": [
     {
      "text": [
-      "Put these right **before** the word they strengthen:"
+      "How cold is it?"
      ],
      "table": [
       [
-       "malo",
-       "a bit"
+       "Danas je **malo** hladno.",
+       "It's a bit cold today."
       ],
       [
-       "jako",
-       "very"
-      ],
-      [
-       "prilično",
-       "quite"
-      ],
-      [
-       "stvarno",
-       "really"
-      ],
-      [
-       "užasno",
-       "terribly"
+       "Danas je **jako** hladno.",
+       "It's very cold today."
       ]
      ],
-     "examples": [
-      "ec08.s12",
-      "ec08.s13"
-     ]
+     "question": {
+      "prompt": "*It's very warm today.*",
+      "options": [
+       "Danas je jako toplo.",
+       "Danas je toplo jako."
+      ],
+      "answer": "Danas je jako toplo.",
+      "explain": "jako goes right before the word it strengthens."
+     }
     },
     {
      "text": [
-      "**pre-** (too) is glued onto the word: **pre**vruće = too hot. And je still goes second: *Danas je jako hladno.*"
+      "**stvarno** is *really*, **užasno** is *terribly*. When they come first, where does **je** go?"
+     ],
+     "examples": [
+      "ec08.s16",
+      "ec08.s15"
+     ],
+     "question": {
+      "prompt": "*It's terribly hot.*",
+      "options": [
+       "Užasno je vruće.",
+       "Užasno vruće je."
+      ],
+      "answer": "Užasno je vruće.",
+      "explain": "je is second, even if that splits up *terribly hot*."
+     },
+     "bite": 2
+    },
+    {
+     "text": [
+      "*Too* is just **pre-**, glued on: vruće → **pre**vruće."
      ],
      "examples": [
       "ec08.s14"
      ],
      "question": {
-      "prompt": "It's very cold today.",
+      "prompt": "*It's too hot.*",
       "options": [
-       "Danas je jako hladno.",
-       "Danas je hladno jako."
+       "Prevruće je.",
+       "Jako je vruće."
       ],
-      "answer": "Danas je jako hladno.",
-      "explain": "jako goes right before hladno."
-     }
+      "answer": "Prevruće je.",
+      "explain": "pre- is too. jako is only very."
+     },
+     "bite": 2
     }
-   ]
+   ],
+   "goal": "Say how cold or how hot it is."
   },
   {
    "id": "ec08.nije",
    "title": "It isn't: nije",
-   "rule": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno.",
+   "rule": "je turns into nije, and nije may come first: Nije hladno.",
    "teach": [
     {
      "text": [
-      "For *isn't*, use **nije** (ne + je). Unlike je, nije can come first, and usually sits before the word it negates."
+      "**ne** doesn't work with je. The two melt together, like nemam:"
      ],
      "table": [
       [
@@ -171,35 +200,28 @@
        "It isn't cold today."
       ]
      ],
-     "examples": [
-      "ec08.s18",
-      "ec08.s19"
-     ]
-    },
-    {
-     "text": [
-      "So ordinary verbs take **ne** (ne gleda), but je becomes **nije**."
-     ],
      "question": {
-      "prompt": "It isn't cold.",
+      "prompt": "*It isn't late.*",
       "options": [
-       "Nije hladno.",
-       "Ne je hladno."
+       "Nije kasno.",
+       "Ne je kasno."
       ],
-      "answer": "Nije hladno.",
-      "explain": "ne + je becomes nije."
-     }
+      "answer": "Nije kasno.",
+      "explain": "ne + je = nije. Unlike je, it can start the sentence."
+     },
+     "compare": "nije is **ist nicht** in one word."
     }
-   ]
+   ],
+   "goal": "Say that it isn't cold."
   },
   {
    "id": "ec08.rain",
    "title": "Rain falls, wind blows",
-   "rule": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar.",
+   "rule": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar.",
    "teach": [
     {
      "text": [
-      "In Croatian the rain **falls**: padati (fall) + kiša (rain). The verb usually comes first."
+      "In Croatian, the rain *falls*:"
      ],
      "table": [
       [
@@ -215,77 +237,96 @@
        "The wind is blowing."
       ]
      ],
-     "examples": [
-      "ec08.s23",
-      "ec08.s25"
-     ]
-    },
-    {
-     "text": [
-      "puhati (**puše**) is irregular. When it's clear what's falling, the verb alone will do: *Jako pada.* It's pouring."
-     ],
      "question": {
-      "prompt": "It's snowing.",
+      "prompt": "You need an umbrella:",
       "options": [
-       "Pada snijeg.",
        "Pada kiša.",
        "Puše vjetar."
       ],
-      "answer": "Pada snijeg.",
-      "explain": "Snow falls: Pada snijeg."
-     }
-    }
-   ]
-  },
-  {
-   "id": "ec08.where",
-   "title": "Here, outside; what's it like?",
-   "rule": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?",
-   "teach": [
-    {
-     "text": [
-      "Say where with **ovdje** (here), **vani** (outside), **tamo** (there), **unutra** (inside). They often come first, with je right after."
-     ],
-     "table": [
-      [
-       "**Ovdje** je toplo.",
-       "It's warm here."
-      ],
-      [
-       "**Vani** je oblačno.",
-       "It's cloudy outside."
-      ]
-     ],
-     "examples": [
-      "ec08.s30",
-      "ec08.s31"
-     ]
+      "answer": "Pada kiša.",
+      "explain": "kiša is rain, vjetar is wind, snijeg is snow."
+     },
+     "compare": "As in **Es fällt Schnee**. The verb usually comes first."
     },
     {
      "text": [
-      "Ask about the weather with **Kakvo je vrijeme?** A one-word answer is perfectly normal: *Hladno.* And **Kako je?** asks how things are in general."
+      "Everybody can see what's falling, so the verb is enough: **Jako pada.** It's pouring."
+     ],
+     "examples": [
+      "ec08.s26"
+     ],
+     "question": {
+      "prompt": "*Malo pada.* How wet will you get?",
+      "options": [
+       "a little",
+       "very"
+      ],
+      "answer": "a little",
+      "explain": "malo is a bit: it's drizzling."
+     },
+     "bite": 2
+    }
+   ],
+   "goal": "Say that it's raining, snowing or windy."
+  },
+  {
+   "id": "ec08.where",
+   "title": "Here, outside, inside",
+   "rule": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno.",
+   "teach": [
+    {
+     "text": [
+      "Where is it cold? The place comes first, and je right after it:"
+     ],
+     "table": [
+      [
+       "**Vani** je hladno.",
+       "It's cold outside."
+      ],
+      [
+       "**Unutra** je toplo.",
+       "It's warm inside."
+      ]
+     ],
+     "question": {
+      "prompt": "*It's warm here (ovdje).*",
+      "options": [
+       "Ovdje je toplo.",
+       "Ovdje toplo je."
+      ],
+      "answer": "Ovdje je toplo.",
+      "explain": "je is second again."
+     },
+     "compare": "**Draußen** ist es kalt."
+    },
+    {
+     "text": [
+      "Ask with **Kakvo je vrijeme?** One word is a perfectly good answer: *Hladno.*"
      ],
      "examples": [
       "ec08.s33"
      ],
      "question": {
-      "prompt": "It's cloudy outside.",
+      "prompt": "*Kakvo je vrijeme?*",
       "options": [
-       "Vani je oblačno.",
-       "Vani oblačno je."
+       "Sunčano.",
+       "Dobar dan."
       ],
-      "answer": "Vani je oblačno.",
-      "explain": "je goes second, right after vani."
-     }
+      "answer": "Sunčano.",
+      "explain": "What's the weather like? Sunny."
+     },
+     "compare": "**Wie ist das Wetter?**",
+     "bite": 2
     }
-   ]
+   ],
+   "goal": "Ask what the weather is like, and say where it's cold."
   }
  ],
  "tip": {
-  "title": "It's cold: general statements",
+  "title": "It's cold: sentences with je",
   "paragraphs": [
-   "No 'it' in Croatian: Hladno je (it's cold). je goes second: Danas je hladno.",
-   "Intensity words go before: jako hladno, malo toplo; pre- means too: prevruće.",
+   "Croatian has no it here: Hladno je (it's cold). je goes second: Danas je hladno.",
+   "Words like jako go right before the word they strengthen: jako hladno. pre- means too: prevruće.",
    "The negative is nije, and it can come first: Nije hladno.",
    "Rain falls and wind blows: Pada kiša. Puše vjetar."
   ],
@@ -331,11 +372,6 @@
    "en": "It's cold."
   },
   {
-   "id": "ec08.s2",
-   "hr": "Danas je hladno.",
-   "en": "It's cold today."
-  },
-  {
    "id": "ec08.s3",
    "hr": "Toplo je.",
    "en": "It's warm."
@@ -344,6 +380,31 @@
    "id": "ec08.s4",
    "hr": "Kasno je.",
    "en": "It's late."
+  },
+  {
+   "id": "ec08.s11",
+   "hr": "Lijepo je.",
+   "en": "It's nice."
+  },
+  {
+   "id": "ec08.s2",
+   "hr": "Danas je hladno.",
+   "en": "It's cold today."
+  },
+  {
+   "id": "ec08.s36",
+   "hr": "Danas je toplo.",
+   "en": "It's warm today."
+  },
+  {
+   "id": "ec08.s37",
+   "hr": "Već je kasno.",
+   "en": "It's already late."
+  },
+  {
+   "id": "ec08.s38",
+   "hr": "Još je rano.",
+   "en": "It's still early."
   },
   {
    "id": "ec08.s5",
@@ -361,24 +422,19 @@
    "en": "It's hot."
   },
   {
-   "id": "ec08.s8",
-   "hr": "Rano je.",
-   "en": "It's early."
-  },
-  {
-   "id": "ec08.s9",
-   "hr": "Dosadno je.",
-   "en": "It's boring."
-  },
-  {
    "id": "ec08.s10",
    "hr": "Mračno je.",
    "en": "It's dark."
   },
   {
-   "id": "ec08.s11",
-   "hr": "Lijepo je.",
-   "en": "It's nice."
+   "id": "ec08.s39",
+   "hr": "Danas je sunčano.",
+   "en": "It's sunny today."
+  },
+  {
+   "id": "ec08.s53",
+   "hr": "Vruće je, trebam vodu.",
+   "en": "It's hot, I need water."
   },
   {
    "id": "ec08.s12",
@@ -386,19 +442,14 @@
    "en": "It's very cold today."
   },
   {
-   "id": "ec08.s13",
-   "hr": "Malo je hladno.",
-   "en": "It's a bit cold."
+   "id": "ec08.s41",
+   "hr": "Danas je malo hladno.",
+   "en": "It's a bit cold today."
   },
   {
-   "id": "ec08.s14",
-   "hr": "Prevruće je.",
-   "en": "It's too hot."
-  },
-  {
-   "id": "ec08.s15",
-   "hr": "Užasno je dosadno.",
-   "en": "It's terribly boring."
+   "id": "ec08.s42",
+   "hr": "Danas je jako vruće.",
+   "en": "It's very hot today."
   },
   {
    "id": "ec08.s16",
@@ -406,9 +457,19 @@
    "en": "It's really late."
   },
   {
-   "id": "ec08.s17",
-   "hr": "Prilično je toplo.",
-   "en": "It's quite warm."
+   "id": "ec08.s15",
+   "hr": "Užasno je dosadno.",
+   "en": "It's terribly boring."
+  },
+  {
+   "id": "ec08.s14",
+   "hr": "Prevruće je.",
+   "en": "It's too hot."
+  },
+  {
+   "id": "ec08.s13",
+   "hr": "Malo je hladno.",
+   "en": "It's a bit cold."
   },
   {
    "id": "ec08.s18",
@@ -421,11 +482,6 @@
    "en": "It isn't cold today."
   },
   {
-   "id": "ec08.s20",
-   "hr": "Uopće nije hladno.",
-   "en": "It isn't cold at all."
-  },
-  {
    "id": "ec08.s21",
    "hr": "Nije kasno.",
    "en": "It isn't late."
@@ -434,6 +490,11 @@
    "id": "ec08.s22",
    "hr": "Danas nije toplo.",
    "en": "It isn't warm today."
+  },
+  {
+   "id": "ec08.s43",
+   "hr": "Nije dosadno.",
+   "en": "It isn't boring."
   },
   {
    "id": "ec08.s23",
@@ -451,14 +512,14 @@
    "en": "The wind is blowing."
   },
   {
+   "id": "ec08.s44",
+   "hr": "Opet pada kiša.",
+   "en": "It's raining again."
+  },
+  {
    "id": "ec08.s26",
    "hr": "Jako pada.",
    "en": "It's pouring."
-  },
-  {
-   "id": "ec08.s27",
-   "hr": "Često puše vjetar.",
-   "en": "The wind often blows."
   },
   {
    "id": "ec08.s28",
@@ -466,9 +527,19 @@
    "en": "It's drizzling."
   },
   {
-   "id": "ec08.s29",
-   "hr": "Ovdje pada kiša.",
-   "en": "It's raining here."
+   "id": "ec08.s45",
+   "hr": "Jako puše vjetar.",
+   "en": "The wind is blowing hard."
+  },
+  {
+   "id": "ec08.s46",
+   "hr": "Vani je hladno.",
+   "en": "It's cold outside."
+  },
+  {
+   "id": "ec08.s35",
+   "hr": "Unutra je toplo.",
+   "en": "It's warm inside."
   },
   {
    "id": "ec08.s30",
@@ -496,9 +567,64 @@
    "en": "How is it?"
   },
   {
-   "id": "ec08.s35",
-   "hr": "Unutra je toplo.",
-   "en": "It's warm inside."
+   "id": "ec08.s29",
+   "hr": "Ovdje pada kiša.",
+   "en": "It's raining here."
+  },
+  {
+   "id": "ec08.s8",
+   "hr": "Rano je.",
+   "en": "It's early."
+  },
+  {
+   "id": "ec08.s9",
+   "hr": "Dosadno je.",
+   "en": "It's boring."
+  },
+  {
+   "id": "ec08.s17",
+   "hr": "Prilično je toplo.",
+   "en": "It's quite warm."
+  },
+  {
+   "id": "ec08.s20",
+   "hr": "Uopće nije hladno.",
+   "en": "It isn't cold at all."
+  },
+  {
+   "id": "ec08.s27",
+   "hr": "Često puše vjetar.",
+   "en": "The wind often blows."
+  },
+  {
+   "id": "ec08.s47",
+   "hr": "Vani puše vjetar.",
+   "en": "The wind is blowing outside."
+  },
+  {
+   "id": "ec08.s48",
+   "hr": "Unutra nije hladno.",
+   "en": "It isn't cold inside."
+  },
+  {
+   "id": "ec08.s49",
+   "hr": "Danas ne pada kiša.",
+   "en": "It isn't raining today."
+  },
+  {
+   "id": "ec08.s50",
+   "hr": "Vani je jako vruće.",
+   "en": "It's very hot outside."
+  },
+  {
+   "id": "ec08.s51",
+   "hr": "Još nije kasno.",
+   "en": "It isn't late yet."
+  },
+  {
+   "id": "ec08.s52",
+   "hr": "Danas je lijepo, idemo na plažu.",
+   "en": "It's nice today, we're going to the beach."
   }
  ],
  "exercises": [
@@ -516,7 +642,7 @@
     "It isn't cold."
    ],
    "answer": "It's cold.",
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -527,13 +653,15 @@
    "kind": "build",
    "en": "It's cold.",
    "tiles": [
+    "se",
     "Hladno",
-    "je"
+    "je",
+    "Toplo"
    ],
    "answers": [
     "Hladno je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -543,13 +671,15 @@
    "id": "ec08.s1.hear",
    "kind": "hear",
    "tiles": [
+    "Toplo",
+    "je",
     "Hladno",
-    "je"
+    "se"
    ],
    "answers": [
     "Hladno je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -562,7 +692,7 @@
    "answers": [
     "Hladno je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -574,7 +704,7 @@
    "answers": [
     "Hladno je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -586,97 +716,7 @@
    "answers": [
     "Hladno je"
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s2",
-   "id": "ec08.s2.meaning",
-   "kind": "meaning",
-   "prompt": "Danas je hladno.",
-   "options": [
-    "It's very cold today.",
-    "It's cold today.",
-    "It's warm today."
-   ],
-   "answer": "It's cold today.",
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s2",
-   "id": "ec08.s2.build",
-   "kind": "build",
-   "en": "It's cold today.",
-   "tiles": [
-    "je",
-    "hladno",
-    "Danas"
-   ],
-   "answers": [
-    "Danas je hladno.",
-    "Hladno je danas."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s2",
-   "id": "ec08.s2.hear",
-   "kind": "hear",
-   "tiles": [
-    "Danas",
-    "je",
-    "hladno"
-   ],
-   "answers": [
-    "Danas je hladno."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s2",
-   "id": "ec08.s2.translate",
-   "kind": "translate",
-   "en": "It's cold today.",
-   "answers": [
-    "Danas je hladno.",
-    "Hladno je danas."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s2",
-   "id": "ec08.s2.listen",
-   "kind": "listen",
-   "answers": [
-    "Danas je hladno."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s2",
-   "id": "ec08.s2.speak",
-   "kind": "speak",
-   "answers": [
-    "Danas je hladno"
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -692,7 +732,7 @@
     "It's warm."
    ],
    "answer": "It's warm.",
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -708,7 +748,7 @@
     "Toplo"
    ],
    "answer": "Toplo",
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -727,7 +767,7 @@
    "answers": [
     "Toplo je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -738,14 +778,15 @@
    "kind": "build",
    "en": "It's warm.",
    "tiles": [
-    "je",
     "Toplo",
-    "Hladno"
+    "se",
+    "Hladno",
+    "je"
    ],
    "answers": [
     "Toplo je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -755,14 +796,15 @@
    "id": "ec08.s3.hear",
    "kind": "hear",
    "tiles": [
-    "Hladno",
+    "je",
+    "se",
     "Toplo",
-    "je"
+    "Hladno"
    ],
    "answers": [
     "Toplo je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -775,7 +817,7 @@
    "answers": [
     "Toplo je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -787,7 +829,7 @@
    "answers": [
     "Toplo je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -799,7 +841,7 @@
    "answers": [
     "Toplo je"
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -815,7 +857,7 @@
     "It's really late."
    ],
    "answer": "It's late.",
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -826,13 +868,15 @@
    "kind": "build",
    "en": "It's late.",
    "tiles": [
+    "se",
     "je",
+    "Rano",
     "Kasno"
    ],
    "answers": [
     "Kasno je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -842,13 +886,15 @@
    "id": "ec08.s4.hear",
    "kind": "hear",
    "tiles": [
+    "se",
     "je",
+    "Rano",
     "Kasno"
    ],
    "answers": [
     "Kasno je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -861,7 +907,7 @@
    "answers": [
     "Kasno je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -873,7 +919,7 @@
    "answers": [
     "Kasno je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -885,527 +931,7 @@
    "answers": [
     "Kasno je"
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s5",
-   "id": "ec08.s5.meaning",
-   "kind": "meaning",
-   "prompt": "Sunčano je.",
-   "options": [
-    "It's sunny.",
-    "It's cloudy.",
-    "It's boring."
-   ],
-   "answer": "It's sunny.",
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s5",
-   "id": "ec08.s5.build",
-   "kind": "build",
-   "en": "It's sunny.",
-   "tiles": [
-    "Sunčano",
-    "je"
-   ],
-   "answers": [
-    "Sunčano je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s5",
-   "id": "ec08.s5.hear",
-   "kind": "hear",
-   "tiles": [
-    "Sunčano",
-    "je"
-   ],
-   "answers": [
-    "Sunčano je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s5",
-   "id": "ec08.s5.translate",
-   "kind": "translate",
-   "en": "It's sunny.",
-   "answers": [
-    "Sunčano je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s5",
-   "id": "ec08.s5.listen",
-   "kind": "listen",
-   "answers": [
-    "Sunčano je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s5",
-   "id": "ec08.s5.speak",
-   "kind": "speak",
-   "answers": [
-    "Sunčano je"
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s6",
-   "id": "ec08.s6.meaning",
-   "kind": "meaning",
-   "prompt": "Danas je oblačno.",
-   "options": [
-    "It's sunny today.",
-    "It's cloudy today.",
-    "It's cloudy tomorrow."
-   ],
-   "answer": "It's cloudy today.",
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s6",
-   "id": "ec08.s6.build",
-   "kind": "build",
-   "en": "It's cloudy today.",
-   "tiles": [
-    "je",
-    "Danas",
-    "oblačno"
-   ],
-   "answers": [
-    "Danas je oblačno.",
-    "Oblačno je danas."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s6",
-   "id": "ec08.s6.hear",
-   "kind": "hear",
-   "tiles": [
-    "je",
-    "oblačno",
-    "Danas"
-   ],
-   "answers": [
-    "Danas je oblačno."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s6",
-   "id": "ec08.s6.translate",
-   "kind": "translate",
-   "en": "It's cloudy today.",
-   "answers": [
-    "Danas je oblačno.",
-    "Oblačno je danas."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s6",
-   "id": "ec08.s6.listen",
-   "kind": "listen",
-   "answers": [
-    "Danas je oblačno."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s6",
-   "id": "ec08.s6.speak",
-   "kind": "speak",
-   "answers": [
-    "Danas je oblačno"
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s7",
-   "id": "ec08.s7.meaning",
-   "kind": "meaning",
-   "prompt": "Vruće je.",
-   "options": [
-    "It's hot.",
-    "It's too hot.",
-    "It's cold."
-   ],
-   "answer": "It's hot.",
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s7",
-   "id": "ec08.s7.build",
-   "kind": "build",
-   "en": "It's hot.",
-   "tiles": [
-    "Vruće",
-    "je"
-   ],
-   "answers": [
-    "Vruće je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s7",
-   "id": "ec08.s7.hear",
-   "kind": "hear",
-   "tiles": [
-    "Vruće",
-    "je"
-   ],
-   "answers": [
-    "Vruće je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s7",
-   "id": "ec08.s7.translate",
-   "kind": "translate",
-   "en": "It's hot.",
-   "answers": [
-    "Vruće je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s7",
-   "id": "ec08.s7.listen",
-   "kind": "listen",
-   "answers": [
-    "Vruće je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s7",
-   "id": "ec08.s7.speak",
-   "kind": "speak",
-   "answers": [
-    "Vruće je"
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s8",
-   "id": "ec08.s8.meaning",
-   "kind": "meaning",
-   "prompt": "Rano je.",
-   "options": [
-    "It's early.",
-    "It's sunny.",
-    "It's late."
-   ],
-   "answer": "It's early.",
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s8",
-   "id": "ec08.s8.build",
-   "kind": "build",
-   "en": "It's early.",
-   "tiles": [
-    "Rano",
-    "je"
-   ],
-   "answers": [
-    "Rano je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s8",
-   "id": "ec08.s8.hear",
-   "kind": "hear",
-   "tiles": [
-    "Rano",
-    "je"
-   ],
-   "answers": [
-    "Rano je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s8",
-   "id": "ec08.s8.translate",
-   "kind": "translate",
-   "en": "It's early.",
-   "answers": [
-    "Rano je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s8",
-   "id": "ec08.s8.listen",
-   "kind": "listen",
-   "answers": [
-    "Rano je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s8",
-   "id": "ec08.s8.speak",
-   "kind": "speak",
-   "answers": [
-    "Rano je"
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s9",
-   "id": "ec08.s9.meaning",
-   "kind": "meaning",
-   "prompt": "Dosadno je.",
-   "options": [
-    "It's terribly boring.",
-    "It's boring there.",
-    "It's boring."
-   ],
-   "answer": "It's boring.",
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s9",
-   "id": "ec08.s9.build",
-   "kind": "build",
-   "en": "It's boring.",
-   "tiles": [
-    "je",
-    "Dosadno"
-   ],
-   "answers": [
-    "Dosadno je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s9",
-   "id": "ec08.s9.hear",
-   "kind": "hear",
-   "tiles": [
-    "Dosadno",
-    "je"
-   ],
-   "answers": [
-    "Dosadno je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s9",
-   "id": "ec08.s9.translate",
-   "kind": "translate",
-   "en": "It's boring.",
-   "answers": [
-    "Dosadno je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s9",
-   "id": "ec08.s9.listen",
-   "kind": "listen",
-   "answers": [
-    "Dosadno je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s9",
-   "id": "ec08.s9.speak",
-   "kind": "speak",
-   "answers": [
-    "Dosadno je"
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s10",
-   "id": "ec08.s10.meaning",
-   "kind": "meaning",
-   "prompt": "Mračno je.",
-   "options": [
-    "It's light.",
-    "It's dark.",
-    "It's warm inside."
-   ],
-   "answer": "It's dark.",
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s10",
-   "id": "ec08.s10.build",
-   "kind": "build",
-   "en": "It's dark.",
-   "tiles": [
-    "je",
-    "Mračno"
-   ],
-   "answers": [
-    "Mračno je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s10",
-   "id": "ec08.s10.hear",
-   "kind": "hear",
-   "tiles": [
-    "Mračno",
-    "je"
-   ],
-   "answers": [
-    "Mračno je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s10",
-   "id": "ec08.s10.translate",
-   "kind": "translate",
-   "en": "It's dark.",
-   "answers": [
-    "Mračno je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s10",
-   "id": "ec08.s10.listen",
-   "kind": "listen",
-   "answers": [
-    "Mračno je."
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
-  },
-  {
-   "points": [
-    "ec08.je"
-   ],
-   "sentence": "ec08.s10",
-   "id": "ec08.s10.speak",
-   "kind": "speak",
-   "answers": [
-    "Mračno je"
-   ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -1416,12 +942,12 @@
    "kind": "meaning",
    "prompt": "Lijepo je.",
    "options": [
-    "It's too hot.",
+    "It's boring.",
     "It's nice.",
-    "It's terribly boring."
+    "It's nice today, we're going to the beach."
    ],
    "answer": "It's nice.",
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -1432,13 +958,15 @@
    "kind": "build",
    "en": "It's nice.",
    "tiles": [
+    "je",
     "Lijepo",
-    "je"
+    "Hladno",
+    "se"
    ],
    "answers": [
     "Lijepo je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -1448,13 +976,15 @@
    "id": "ec08.s11.hear",
    "kind": "hear",
    "tiles": [
+    "je",
     "Lijepo",
-    "je"
+    "se",
+    "Hladno"
    ],
    "answers": [
     "Lijepo je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -1467,7 +997,7 @@
    "answers": [
     "Lijepo je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -1479,7 +1009,7 @@
    "answers": [
     "Lijepo je."
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   },
   {
    "points": [
@@ -1491,7 +1021,999 @@
    "answers": [
     "Lijepo je"
    ],
-   "explain": "General statements: a word like hladno + je (is), no 'it': Hladno je. Danas je hladno."
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s2",
+   "bite": 2,
+   "id": "ec08.s2.meaning",
+   "kind": "meaning",
+   "prompt": "Danas je hladno.",
+   "options": [
+    "It's very cold today.",
+    "It's cold today.",
+    "It's warm today."
+   ],
+   "answer": "It's cold today.",
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s2",
+   "bite": 2,
+   "id": "ec08.s2.build",
+   "kind": "build",
+   "en": "It's cold today.",
+   "tiles": [
+    "Sutra",
+    "toplo",
+    "hladno",
+    "Danas",
+    "je"
+   ],
+   "answers": [
+    "Danas je hladno.",
+    "Hladno je danas."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s2",
+   "bite": 2,
+   "id": "ec08.s2.hear",
+   "kind": "hear",
+   "tiles": [
+    "hladno",
+    "je",
+    "Danas",
+    "Sutra",
+    "toplo"
+   ],
+   "answers": [
+    "Danas je hladno."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s2",
+   "bite": 2,
+   "id": "ec08.s2.translate",
+   "kind": "translate",
+   "en": "It's cold today.",
+   "answers": [
+    "Danas je hladno.",
+    "Hladno je danas."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s2",
+   "bite": 2,
+   "id": "ec08.s2.listen",
+   "kind": "listen",
+   "answers": [
+    "Danas je hladno."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s2",
+   "bite": 2,
+   "id": "ec08.s2.speak",
+   "kind": "speak",
+   "answers": [
+    "Danas je hladno"
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s36",
+   "bite": 2,
+   "id": "ec08.s36.meaning",
+   "kind": "meaning",
+   "prompt": "Danas je toplo.",
+   "options": [
+    "It isn't warm today.",
+    "It's cold today.",
+    "It's warm today."
+   ],
+   "answer": "It's warm today.",
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s36",
+   "bite": 2,
+   "id": "ec08.s36.build",
+   "kind": "build",
+   "en": "It's warm today.",
+   "tiles": [
+    "je",
+    "Danas",
+    "toplo",
+    "Sutra",
+    "hladno"
+   ],
+   "answers": [
+    "Danas je toplo.",
+    "Toplo je danas."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s36",
+   "bite": 2,
+   "id": "ec08.s36.hear",
+   "kind": "hear",
+   "tiles": [
+    "toplo",
+    "Danas",
+    "Sutra",
+    "je",
+    "hladno"
+   ],
+   "answers": [
+    "Danas je toplo."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s36",
+   "bite": 2,
+   "id": "ec08.s36.translate",
+   "kind": "translate",
+   "en": "It's warm today.",
+   "answers": [
+    "Danas je toplo.",
+    "Toplo je danas."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s36",
+   "bite": 2,
+   "id": "ec08.s36.listen",
+   "kind": "listen",
+   "answers": [
+    "Danas je toplo."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s36",
+   "bite": 2,
+   "id": "ec08.s36.speak",
+   "kind": "speak",
+   "answers": [
+    "Danas je toplo"
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s37",
+   "bite": 2,
+   "id": "ec08.s37.meaning",
+   "kind": "meaning",
+   "prompt": "Već je kasno.",
+   "options": [
+    "It's already early.",
+    "It's already late.",
+    "It's still early."
+   ],
+   "answer": "It's already late.",
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s37",
+   "bite": 2,
+   "id": "ec08.s37.build",
+   "kind": "build",
+   "en": "It's already late.",
+   "tiles": [
+    "je",
+    "Još",
+    "Već",
+    "rano",
+    "kasno"
+   ],
+   "answers": [
+    "Već je kasno.",
+    "Kasno je već."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s37",
+   "bite": 2,
+   "id": "ec08.s37.hear",
+   "kind": "hear",
+   "tiles": [
+    "je",
+    "Već",
+    "kasno",
+    "rano",
+    "Još"
+   ],
+   "answers": [
+    "Već je kasno."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s37",
+   "bite": 2,
+   "id": "ec08.s37.translate",
+   "kind": "translate",
+   "en": "It's already late.",
+   "answers": [
+    "Već je kasno.",
+    "Kasno je već."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s37",
+   "bite": 2,
+   "id": "ec08.s37.listen",
+   "kind": "listen",
+   "answers": [
+    "Već je kasno."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s37",
+   "bite": 2,
+   "id": "ec08.s37.speak",
+   "kind": "speak",
+   "answers": [
+    "Već je kasno"
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s38",
+   "bite": 2,
+   "id": "ec08.s38.meaning",
+   "kind": "meaning",
+   "prompt": "Još je rano.",
+   "options": [
+    "It's still early.",
+    "It's still late.",
+    "It's already late."
+   ],
+   "answer": "It's still early.",
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s38",
+   "bite": 2,
+   "id": "ec08.s38.build",
+   "kind": "build",
+   "en": "It's still early.",
+   "tiles": [
+    "kasno",
+    "Već",
+    "rano",
+    "Još",
+    "je"
+   ],
+   "answers": [
+    "Još je rano.",
+    "Rano je još."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s38",
+   "bite": 2,
+   "id": "ec08.s38.hear",
+   "kind": "hear",
+   "tiles": [
+    "Još",
+    "rano",
+    "je",
+    "Već",
+    "kasno"
+   ],
+   "answers": [
+    "Još je rano."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s38",
+   "bite": 2,
+   "id": "ec08.s38.translate",
+   "kind": "translate",
+   "en": "It's still early.",
+   "answers": [
+    "Još je rano.",
+    "Rano je još.",
+    "Još uvijek je rano.",
+    "Rano je još uvijek."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s38",
+   "bite": 2,
+   "id": "ec08.s38.listen",
+   "kind": "listen",
+   "answers": [
+    "Još je rano."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s38",
+   "bite": 2,
+   "id": "ec08.s38.speak",
+   "kind": "speak",
+   "answers": [
+    "Još je rano"
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s5",
+   "id": "ec08.s5.meaning",
+   "kind": "meaning",
+   "prompt": "Sunčano je.",
+   "options": [
+    "It's sunny.",
+    "It's cloudy.",
+    "It's sunny today."
+   ],
+   "answer": "It's sunny.",
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s5",
+   "id": "ec08.s5.build",
+   "kind": "build",
+   "en": "It's sunny.",
+   "tiles": [
+    "Oblačno",
+    "je",
+    "Sunčano",
+    "nije"
+   ],
+   "answers": [
+    "Sunčano je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s5",
+   "id": "ec08.s5.hear",
+   "kind": "hear",
+   "tiles": [
+    "Sunčano",
+    "Oblačno",
+    "je",
+    "nije"
+   ],
+   "answers": [
+    "Sunčano je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s5",
+   "id": "ec08.s5.translate",
+   "kind": "translate",
+   "en": "It's sunny.",
+   "answers": [
+    "Sunčano je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s5",
+   "id": "ec08.s5.listen",
+   "kind": "listen",
+   "answers": [
+    "Sunčano je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s5",
+   "id": "ec08.s5.speak",
+   "kind": "speak",
+   "answers": [
+    "Sunčano je"
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s6",
+   "id": "ec08.s6.meaning",
+   "kind": "meaning",
+   "prompt": "Danas je oblačno.",
+   "options": [
+    "It's sunny today.",
+    "It's cloudy today.",
+    "It's cloudy tomorrow."
+   ],
+   "answer": "It's cloudy today.",
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s6",
+   "id": "ec08.s6.build",
+   "kind": "build",
+   "en": "It's cloudy today.",
+   "tiles": [
+    "sunčano",
+    "oblačno",
+    "Danas",
+    "je",
+    "se"
+   ],
+   "answers": [
+    "Danas je oblačno.",
+    "Oblačno je danas."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s6",
+   "id": "ec08.s6.hear",
+   "kind": "hear",
+   "tiles": [
+    "se",
+    "sunčano",
+    "oblačno",
+    "Danas",
+    "je"
+   ],
+   "answers": [
+    "Danas je oblačno."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s6",
+   "id": "ec08.s6.translate",
+   "kind": "translate",
+   "en": "It's cloudy today.",
+   "answers": [
+    "Danas je oblačno.",
+    "Oblačno je danas."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s6",
+   "id": "ec08.s6.listen",
+   "kind": "listen",
+   "answers": [
+    "Danas je oblačno."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s6",
+   "id": "ec08.s6.speak",
+   "kind": "speak",
+   "answers": [
+    "Danas je oblačno"
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s7",
+   "id": "ec08.s7.meaning",
+   "kind": "meaning",
+   "prompt": "Vruće je.",
+   "options": [
+    "It's hot.",
+    "It's very hot today.",
+    "It's cold."
+   ],
+   "answer": "It's hot.",
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s7",
+   "id": "ec08.s7.build",
+   "kind": "build",
+   "en": "It's hot.",
+   "tiles": [
+    "je",
+    "se",
+    "Vruće",
+    "Hladno"
+   ],
+   "answers": [
+    "Vruće je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s7",
+   "id": "ec08.s7.hear",
+   "kind": "hear",
+   "tiles": [
+    "Vruće",
+    "je",
+    "Hladno",
+    "se"
+   ],
+   "answers": [
+    "Vruće je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s7",
+   "id": "ec08.s7.translate",
+   "kind": "translate",
+   "en": "It's hot.",
+   "answers": [
+    "Vruće je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s7",
+   "id": "ec08.s7.listen",
+   "kind": "listen",
+   "answers": [
+    "Vruće je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s7",
+   "id": "ec08.s7.speak",
+   "kind": "speak",
+   "answers": [
+    "Vruće je"
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s10",
+   "id": "ec08.s10.meaning",
+   "kind": "meaning",
+   "prompt": "Mračno je.",
+   "options": [
+    "It's light.",
+    "It's dark.",
+    "It isn't boring."
+   ],
+   "answer": "It's dark.",
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s10",
+   "id": "ec08.s10.build",
+   "kind": "build",
+   "en": "It's dark.",
+   "tiles": [
+    "je",
+    "Sunčano",
+    "se",
+    "Mračno"
+   ],
+   "answers": [
+    "Mračno je.",
+    "Tamno je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s10",
+   "id": "ec08.s10.hear",
+   "kind": "hear",
+   "tiles": [
+    "Sunčano",
+    "Mračno",
+    "je",
+    "se"
+   ],
+   "answers": [
+    "Mračno je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s10",
+   "id": "ec08.s10.translate",
+   "kind": "translate",
+   "en": "It's dark.",
+   "answers": [
+    "Mračno je.",
+    "Tamno je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s10",
+   "id": "ec08.s10.listen",
+   "kind": "listen",
+   "answers": [
+    "Mračno je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s10",
+   "id": "ec08.s10.speak",
+   "kind": "speak",
+   "answers": [
+    "Mračno je"
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s39",
+   "id": "ec08.s39.meaning",
+   "kind": "meaning",
+   "prompt": "Danas je sunčano.",
+   "options": [
+    "It's cloudy today.",
+    "It's sunny tomorrow.",
+    "It's sunny today."
+   ],
+   "answer": "It's sunny today.",
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s39",
+   "id": "ec08.s39.build",
+   "kind": "build",
+   "en": "It's sunny today.",
+   "tiles": [
+    "Sutra",
+    "Danas",
+    "sunčano",
+    "oblačno",
+    "je"
+   ],
+   "answers": [
+    "Danas je sunčano.",
+    "Sunčano je danas."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s39",
+   "id": "ec08.s39.hear",
+   "kind": "hear",
+   "tiles": [
+    "sunčano",
+    "oblačno",
+    "Danas",
+    "Sutra",
+    "je"
+   ],
+   "answers": [
+    "Danas je sunčano."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s39",
+   "id": "ec08.s39.translate",
+   "kind": "translate",
+   "en": "It's sunny today.",
+   "answers": [
+    "Danas je sunčano.",
+    "Sunčano je danas."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s39",
+   "id": "ec08.s39.listen",
+   "kind": "listen",
+   "answers": [
+    "Danas je sunčano."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s39",
+   "id": "ec08.s39.speak",
+   "kind": "speak",
+   "answers": [
+    "Danas je sunčano"
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s53",
+   "id": "ec08.s53.meaning",
+   "kind": "meaning",
+   "prompt": "Vruće je, trebam vodu.",
+   "options": [
+    "It's hot, I need tea.",
+    "It's hot, I need water.",
+    "It's cold, I need water."
+   ],
+   "answer": "It's hot, I need water.",
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s53",
+   "id": "ec08.s53.build",
+   "kind": "build",
+   "en": "It's hot, I need water.",
+   "tiles": [
+    "je",
+    "Vruće",
+    "trebam",
+    "Hladno",
+    "vodu"
+   ],
+   "answers": [
+    "Vruće je, trebam vodu.",
+    "Vruće je, treba mi voda."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s53",
+   "id": "ec08.s53.hear",
+   "kind": "hear",
+   "tiles": [
+    "Hladno",
+    "je",
+    "trebam",
+    "Vruće",
+    "vodu"
+   ],
+   "answers": [
+    "Vruće je, trebam vodu."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s53",
+   "id": "ec08.s53.translate",
+   "kind": "translate",
+   "en": "It's hot, I need water.",
+   "answers": [
+    "Vruće je, trebam vodu.",
+    "Vruće je, treba mi voda."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s53",
+   "id": "ec08.s53.listen",
+   "kind": "listen",
+   "answers": [
+    "Vruće je, trebam vodu."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s53",
+   "id": "ec08.s53.speak",
+   "kind": "speak",
+   "answers": [
+    "Vruće je trebam vodu"
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
   },
   {
    "points": [
@@ -1508,7 +2030,7 @@
     "It's very cold today."
    ],
    "answer": "It's very cold today.",
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1525,7 +2047,7 @@
     "jako"
    ],
    "answer": "jako",
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1547,7 +2069,7 @@
    "answers": [
     "Danas je jako hladno."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1569,7 +2091,7 @@
     "Danas je jako hladno.",
     "Jako je hladno danas."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1589,7 +2111,7 @@
    "answers": [
     "Danas je jako hladno."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1606,7 +2128,7 @@
     "Danas je vrlo hladno.",
     "Vrlo je hladno danas."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1619,7 +2141,7 @@
    "answers": [
     "Danas je jako hladno."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1632,103 +2154,500 @@
    "answers": [
     "Danas je jako hladno"
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
     "ec08.very",
     "ec08.je"
    ],
-   "sentence": "ec08.s13",
-   "id": "ec08.s13.meaning",
+   "sentence": "ec08.s41",
+   "id": "ec08.s41.meaning",
    "kind": "meaning",
-   "prompt": "Malo je hladno.",
+   "prompt": "Danas je malo hladno.",
    "options": [
-    "It's a bit cold.",
-    "It's very cold.",
-    "It's a bit warm."
+    "It's a bit cold today.",
+    "It's very cold today.",
+    "It's a bit warm today."
    ],
-   "answer": "It's a bit cold.",
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "answer": "It's a bit cold today.",
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
     "ec08.very",
     "ec08.je"
    ],
-   "sentence": "ec08.s13",
-   "id": "ec08.s13.build",
-   "kind": "build",
-   "en": "It's a bit cold.",
+   "sentence": "ec08.s41",
+   "id": "ec08.s41.pick",
+   "kind": "pickForm",
+   "prompt": "Danas je ___ hladno.",
+   "en": "It's a bit cold today.",
+   "options": [
+    "jako",
+    "malo"
+   ],
+   "answer": "malo",
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s41",
+   "id": "ec08.s41.spot",
+   "kind": "spot",
+   "prompt": "Danas je jako hladno.",
+   "en": "It's a bit cold today.",
    "tiles": [
-    "Malo",
+    "Danas",
+    "je",
+    "jako",
+    "hladno"
+   ],
+   "answer": "jako",
+   "answers": [
+    "Danas je malo hladno."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s41",
+   "id": "ec08.s41.build",
+   "kind": "build",
+   "en": "It's a bit cold today.",
+   "tiles": [
+    "Danas",
     "hladno",
-    "je"
+    "je",
+    "malo",
+    "jako"
    ],
    "answers": [
-    "Malo je hladno.",
-    "Pomalo je hladno."
+    "Danas je malo hladno.",
+    "Malo je hladno danas.",
+    "Danas je pomalo hladno."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
     "ec08.very",
     "ec08.je"
    ],
-   "sentence": "ec08.s13",
-   "id": "ec08.s13.hear",
+   "sentence": "ec08.s41",
+   "id": "ec08.s41.hear",
    "kind": "hear",
    "tiles": [
+    "Danas",
+    "jako",
+    "malo",
     "je",
-    "Malo",
     "hladno"
    ],
    "answers": [
-    "Malo je hladno."
+    "Danas je malo hladno."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
     "ec08.very",
     "ec08.je"
    ],
-   "sentence": "ec08.s13",
-   "id": "ec08.s13.translate",
+   "sentence": "ec08.s41",
+   "id": "ec08.s41.translate",
    "kind": "translate",
-   "en": "It's a bit cold.",
+   "en": "It's a bit cold today.",
    "answers": [
-    "Malo je hladno.",
-    "Pomalo je hladno."
+    "Danas je malo hladno.",
+    "Malo je hladno danas.",
+    "Danas je pomalo hladno."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
     "ec08.very",
     "ec08.je"
    ],
-   "sentence": "ec08.s13",
-   "id": "ec08.s13.listen",
+   "sentence": "ec08.s41",
+   "id": "ec08.s41.listen",
    "kind": "listen",
    "answers": [
-    "Malo je hladno."
+    "Danas je malo hladno."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
     "ec08.very",
     "ec08.je"
    ],
-   "sentence": "ec08.s13",
-   "id": "ec08.s13.speak",
+   "sentence": "ec08.s41",
+   "id": "ec08.s41.speak",
    "kind": "speak",
    "answers": [
-    "Malo je hladno"
+    "Danas je malo hladno"
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s42",
+   "id": "ec08.s42.meaning",
+   "kind": "meaning",
+   "prompt": "Danas je jako vruće.",
+   "options": [
+    "It's very cold today.",
+    "It's very hot today.",
+    "It's a bit hot today."
+   ],
+   "answer": "It's very hot today.",
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s42",
+   "id": "ec08.s42.pick",
+   "kind": "pickForm",
+   "prompt": "Danas je ___ vruće.",
+   "en": "It's very hot today.",
+   "options": [
+    "jako",
+    "malo"
+   ],
+   "answer": "jako",
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s42",
+   "id": "ec08.s42.spot",
+   "kind": "spot",
+   "prompt": "Danas je malo vruće.",
+   "en": "It's very hot today.",
+   "tiles": [
+    "Danas",
+    "je",
+    "malo",
+    "vruće"
+   ],
+   "answer": "malo",
+   "answers": [
+    "Danas je jako vruće."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s42",
+   "id": "ec08.s42.build",
+   "kind": "build",
+   "en": "It's very hot today.",
+   "tiles": [
+    "vruće",
+    "jako",
+    "Danas",
+    "je",
+    "malo"
+   ],
+   "answers": [
+    "Danas je jako vruće.",
+    "Jako je vruće danas."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s42",
+   "id": "ec08.s42.hear",
+   "kind": "hear",
+   "tiles": [
+    "vruće",
+    "Danas",
+    "jako",
+    "je",
+    "malo"
+   ],
+   "answers": [
+    "Danas je jako vruće."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s42",
+   "id": "ec08.s42.translate",
+   "kind": "translate",
+   "en": "It's very hot today.",
+   "answers": [
+    "Danas je jako vruće.",
+    "Jako je vruće danas.",
+    "Danas je vrlo vruće.",
+    "Vrlo je vruće danas."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s42",
+   "id": "ec08.s42.listen",
+   "kind": "listen",
+   "answers": [
+    "Danas je jako vruće."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s42",
+   "id": "ec08.s42.speak",
+   "kind": "speak",
+   "answers": [
+    "Danas je jako vruće"
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s16",
+   "bite": 2,
+   "id": "ec08.s16.meaning",
+   "kind": "meaning",
+   "prompt": "Stvarno je kasno.",
+   "options": [
+    "It's really early.",
+    "It's a bit late.",
+    "It's really late."
+   ],
+   "answer": "It's really late.",
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s16",
+   "bite": 2,
+   "id": "ec08.s16.build",
+   "kind": "build",
+   "en": "It's really late.",
+   "tiles": [
+    "je",
+    "rano",
+    "Malo",
+    "Stvarno",
+    "kasno"
+   ],
+   "answers": [
+    "Stvarno je kasno."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s16",
+   "bite": 2,
+   "id": "ec08.s16.hear",
+   "kind": "hear",
+   "tiles": [
+    "Stvarno",
+    "rano",
+    "kasno",
+    "je",
+    "Malo"
+   ],
+   "answers": [
+    "Stvarno je kasno."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s16",
+   "bite": 2,
+   "id": "ec08.s16.translate",
+   "kind": "translate",
+   "en": "It's really late.",
+   "answers": [
+    "Stvarno je kasno.",
+    "Zaista je kasno."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s16",
+   "bite": 2,
+   "id": "ec08.s16.listen",
+   "kind": "listen",
+   "answers": [
+    "Stvarno je kasno."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s16",
+   "bite": 2,
+   "id": "ec08.s16.speak",
+   "kind": "speak",
+   "answers": [
+    "Stvarno je kasno"
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s15",
+   "bite": 2,
+   "id": "ec08.s15.meaning",
+   "kind": "meaning",
+   "prompt": "Užasno je dosadno.",
+   "options": [
+    "It's terribly boring.",
+    "It's a bit boring.",
+    "It's boring."
+   ],
+   "answer": "It's terribly boring.",
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s15",
+   "bite": 2,
+   "id": "ec08.s15.build",
+   "kind": "build",
+   "en": "It's terribly boring.",
+   "tiles": [
+    "dosadno",
+    "Malo",
+    "Užasno",
+    "lijepo",
+    "je"
+   ],
+   "answers": [
+    "Užasno je dosadno.",
+    "Strašno je dosadno."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s15",
+   "bite": 2,
+   "id": "ec08.s15.hear",
+   "kind": "hear",
+   "tiles": [
+    "dosadno",
+    "lijepo",
+    "Malo",
+    "je",
+    "Užasno"
+   ],
+   "answers": [
+    "Užasno je dosadno."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s15",
+   "bite": 2,
+   "id": "ec08.s15.translate",
+   "kind": "translate",
+   "en": "It's terribly boring.",
+   "answers": [
+    "Užasno je dosadno.",
+    "Strašno je dosadno."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s15",
+   "bite": 2,
+   "id": "ec08.s15.listen",
+   "kind": "listen",
+   "answers": [
+    "Užasno je dosadno."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s15",
+   "bite": 2,
+   "id": "ec08.s15.speak",
+   "kind": "speak",
+   "answers": [
+    "Užasno je dosadno"
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1736,16 +2655,17 @@
     "ec08.je"
    ],
    "sentence": "ec08.s14",
+   "bite": 2,
    "id": "ec08.s14.meaning",
    "kind": "meaning",
    "prompt": "Prevruće je.",
    "options": [
     "It's too hot.",
-    "It's too cold.",
-    "It's hot."
+    "It's hot.",
+    "It's too cold."
    ],
    "answer": "It's too hot.",
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1753,6 +2673,7 @@
     "ec08.je"
    ],
    "sentence": "ec08.s14",
+   "bite": 2,
    "id": "ec08.s14.pick",
    "kind": "pickForm",
    "prompt": "___ je.",
@@ -1762,7 +2683,7 @@
     "Prevruće"
    ],
    "answer": "Prevruće",
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1770,6 +2691,7 @@
     "ec08.je"
    ],
    "sentence": "ec08.s14",
+   "bite": 2,
    "id": "ec08.s14.spot",
    "kind": "spot",
    "prompt": "Vruće je.",
@@ -1782,7 +2704,7 @@
    "answers": [
     "Prevruće je."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1790,11 +2712,13 @@
     "ec08.je"
    ],
    "sentence": "ec08.s14",
+   "bite": 2,
    "id": "ec08.s14.build",
    "kind": "build",
    "en": "It's too hot.",
    "tiles": [
     "Prevruće",
+    "Hladno",
     "je",
     "Vruće"
    ],
@@ -1802,7 +2726,7 @@
     "Prevruće je.",
     "Previše je vruće."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1810,17 +2734,19 @@
     "ec08.je"
    ],
    "sentence": "ec08.s14",
+   "bite": 2,
    "id": "ec08.s14.hear",
    "kind": "hear",
    "tiles": [
-    "je",
+    "Hladno",
     "Vruće",
-    "Prevruće"
+    "Prevruće",
+    "je"
    ],
    "answers": [
     "Prevruće je."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1828,6 +2754,7 @@
     "ec08.je"
    ],
    "sentence": "ec08.s14",
+   "bite": 2,
    "id": "ec08.s14.translate",
    "kind": "translate",
    "en": "It's too hot.",
@@ -1835,7 +2762,7 @@
     "Prevruće je.",
     "Previše je vruće."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1843,12 +2770,13 @@
     "ec08.je"
    ],
    "sentence": "ec08.s14",
+   "bite": 2,
    "id": "ec08.s14.listen",
    "kind": "listen",
    "answers": [
     "Prevruće je."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -1856,298 +2784,119 @@
     "ec08.je"
    ],
    "sentence": "ec08.s14",
+   "bite": 2,
    "id": "ec08.s14.speak",
    "kind": "speak",
    "answers": [
     "Prevruće je"
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
     "ec08.very",
     "ec08.je"
    ],
-   "sentence": "ec08.s15",
-   "id": "ec08.s15.meaning",
+   "sentence": "ec08.s13",
+   "bite": 2,
+   "id": "ec08.s13.meaning",
    "kind": "meaning",
-   "prompt": "Užasno je dosadno.",
+   "prompt": "Malo je hladno.",
    "options": [
-    "It's terribly boring.",
-    "It's boring.",
-    "It's boring there."
+    "It's a bit cold.",
+    "It's very cold.",
+    "It's a bit warm."
    ],
-   "answer": "It's terribly boring.",
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "answer": "It's a bit cold.",
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
     "ec08.very",
     "ec08.je"
    ],
-   "sentence": "ec08.s15",
-   "id": "ec08.s15.build",
+   "sentence": "ec08.s13",
+   "bite": 2,
+   "id": "ec08.s13.build",
    "kind": "build",
-   "en": "It's terribly boring.",
+   "en": "It's a bit cold.",
    "tiles": [
     "je",
-    "dosadno",
-    "Užasno"
+    "Malo",
+    "toplo",
+    "Jako",
+    "hladno"
    ],
    "answers": [
-    "Užasno je dosadno.",
-    "Strašno je dosadno."
+    "Malo je hladno.",
+    "Pomalo je hladno."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
     "ec08.very",
     "ec08.je"
    ],
-   "sentence": "ec08.s15",
-   "id": "ec08.s15.hear",
+   "sentence": "ec08.s13",
+   "bite": 2,
+   "id": "ec08.s13.hear",
    "kind": "hear",
    "tiles": [
+    "hladno",
+    "Malo",
+    "Jako",
     "je",
-    "dosadno",
-    "Užasno"
-   ],
-   "answers": [
-    "Užasno je dosadno."
-   ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
-  },
-  {
-   "points": [
-    "ec08.very",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s15",
-   "id": "ec08.s15.translate",
-   "kind": "translate",
-   "en": "It's terribly boring.",
-   "answers": [
-    "Užasno je dosadno.",
-    "Strašno je dosadno."
-   ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
-  },
-  {
-   "points": [
-    "ec08.very",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s15",
-   "id": "ec08.s15.listen",
-   "kind": "listen",
-   "answers": [
-    "Užasno je dosadno."
-   ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
-  },
-  {
-   "points": [
-    "ec08.very",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s15",
-   "id": "ec08.s15.speak",
-   "kind": "speak",
-   "answers": [
-    "Užasno je dosadno"
-   ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
-  },
-  {
-   "points": [
-    "ec08.very",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s16",
-   "id": "ec08.s16.meaning",
-   "kind": "meaning",
-   "prompt": "Stvarno je kasno.",
-   "options": [
-    "It's late.",
-    "It's really early.",
-    "It's really late."
-   ],
-   "answer": "It's really late.",
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
-  },
-  {
-   "points": [
-    "ec08.very",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s16",
-   "id": "ec08.s16.build",
-   "kind": "build",
-   "en": "It's really late.",
-   "tiles": [
-    "kasno",
-    "Stvarno",
-    "je"
-   ],
-   "answers": [
-    "Stvarno je kasno."
-   ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
-  },
-  {
-   "points": [
-    "ec08.very",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s16",
-   "id": "ec08.s16.hear",
-   "kind": "hear",
-   "tiles": [
-    "kasno",
-    "Stvarno",
-    "je"
-   ],
-   "answers": [
-    "Stvarno je kasno."
-   ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
-  },
-  {
-   "points": [
-    "ec08.very",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s16",
-   "id": "ec08.s16.translate",
-   "kind": "translate",
-   "en": "It's really late.",
-   "answers": [
-    "Stvarno je kasno.",
-    "Zaista je kasno."
-   ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
-  },
-  {
-   "points": [
-    "ec08.very",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s16",
-   "id": "ec08.s16.listen",
-   "kind": "listen",
-   "answers": [
-    "Stvarno je kasno."
-   ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
-  },
-  {
-   "points": [
-    "ec08.very",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s16",
-   "id": "ec08.s16.speak",
-   "kind": "speak",
-   "answers": [
-    "Stvarno je kasno"
-   ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
-  },
-  {
-   "points": [
-    "ec08.very",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s17",
-   "id": "ec08.s17.meaning",
-   "kind": "meaning",
-   "prompt": "Prilično je toplo.",
-   "options": [
-    "It's quite warm.",
-    "It's quite cold.",
-    "It's warm."
-   ],
-   "answer": "It's quite warm.",
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
-  },
-  {
-   "points": [
-    "ec08.very",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s17",
-   "id": "ec08.s17.build",
-   "kind": "build",
-   "en": "It's quite warm.",
-   "tiles": [
-    "je",
-    "Prilično",
     "toplo"
    ],
    "answers": [
-    "Prilično je toplo."
+    "Malo je hladno."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
     "ec08.very",
     "ec08.je"
    ],
-   "sentence": "ec08.s17",
-   "id": "ec08.s17.hear",
-   "kind": "hear",
-   "tiles": [
-    "je",
-    "toplo",
-    "Prilično"
-   ],
-   "answers": [
-    "Prilično je toplo."
-   ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
-  },
-  {
-   "points": [
-    "ec08.very",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s17",
-   "id": "ec08.s17.translate",
+   "sentence": "ec08.s13",
+   "bite": 2,
+   "id": "ec08.s13.translate",
    "kind": "translate",
-   "en": "It's quite warm.",
+   "en": "It's a bit cold.",
    "answers": [
-    "Prilično je toplo.",
-    "Dosta je toplo."
+    "Malo je hladno.",
+    "Pomalo je hladno."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
     "ec08.very",
     "ec08.je"
    ],
-   "sentence": "ec08.s17",
-   "id": "ec08.s17.listen",
+   "sentence": "ec08.s13",
+   "bite": 2,
+   "id": "ec08.s13.listen",
    "kind": "listen",
    "answers": [
-    "Prilično je toplo."
+    "Malo je hladno."
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
     "ec08.very",
     "ec08.je"
    ],
-   "sentence": "ec08.s17",
-   "id": "ec08.s17.speak",
+   "sentence": "ec08.s13",
+   "bite": 2,
+   "id": "ec08.s13.speak",
    "kind": "speak",
    "answers": [
-    "Prilično je toplo"
+    "Malo je hladno"
    ],
-   "explain": "Intensity words go right before the word they strengthen: jako hladno, malo hladno; pre- = too: prevruće."
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
   },
   {
    "points": [
@@ -2163,7 +2912,7 @@
     "It's cold."
    ],
    "answer": "It isn't cold.",
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2179,7 +2928,7 @@
     "Nije"
    ],
    "answer": "Nije",
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2190,13 +2939,15 @@
    "kind": "build",
    "en": "It isn't cold.",
    "tiles": [
+    "Ne",
+    "je",
     "hladno",
     "Nije"
    ],
    "answers": [
     "Nije hladno."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2207,12 +2958,14 @@
    "kind": "hear",
    "tiles": [
     "Nije",
-    "hladno"
+    "hladno",
+    "Ne",
+    "je"
    ],
    "answers": [
     "Nije hladno."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2225,7 +2978,7 @@
    "answers": [
     "Nije hladno."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2237,7 +2990,7 @@
    "answers": [
     "Nije hladno."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2249,7 +3002,7 @@
    "answers": [
     "Nije hladno"
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2265,7 +3018,7 @@
     "It isn't warm today."
    ],
    "answer": "It isn't cold today.",
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2276,14 +3029,16 @@
    "kind": "build",
    "en": "It isn't cold today.",
    "tiles": [
-    "hladno",
+    "ne",
     "Danas",
-    "nije"
+    "je",
+    "nije",
+    "hladno"
    ],
    "answers": [
     "Danas nije hladno."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2293,14 +3048,16 @@
    "id": "ec08.s19.hear",
    "kind": "hear",
    "tiles": [
-    "nije",
     "hladno",
-    "Danas"
+    "ne",
+    "Danas",
+    "je",
+    "nije"
    ],
    "answers": [
     "Danas nije hladno."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2313,7 +3070,7 @@
    "answers": [
     "Danas nije hladno."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2325,7 +3082,7 @@
    "answers": [
     "Danas nije hladno."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2337,95 +3094,7 @@
    "answers": [
     "Danas nije hladno"
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
-  },
-  {
-   "points": [
-    "ec08.nije"
-   ],
-   "sentence": "ec08.s20",
-   "id": "ec08.s20.meaning",
-   "kind": "meaning",
-   "prompt": "Uopće nije hladno.",
-   "options": [
-    "It isn't cold at all.",
-    "It isn't cold.",
-    "It isn't warm at all."
-   ],
-   "answer": "It isn't cold at all.",
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
-  },
-  {
-   "points": [
-    "ec08.nije"
-   ],
-   "sentence": "ec08.s20",
-   "id": "ec08.s20.build",
-   "kind": "build",
-   "en": "It isn't cold at all.",
-   "tiles": [
-    "hladno",
-    "Uopće",
-    "nije"
-   ],
-   "answers": [
-    "Uopće nije hladno."
-   ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
-  },
-  {
-   "points": [
-    "ec08.nije"
-   ],
-   "sentence": "ec08.s20",
-   "id": "ec08.s20.hear",
-   "kind": "hear",
-   "tiles": [
-    "Uopće",
-    "hladno",
-    "nije"
-   ],
-   "answers": [
-    "Uopće nije hladno."
-   ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
-  },
-  {
-   "points": [
-    "ec08.nije"
-   ],
-   "sentence": "ec08.s20",
-   "id": "ec08.s20.translate",
-   "kind": "translate",
-   "en": "It isn't cold at all.",
-   "answers": [
-    "Uopće nije hladno."
-   ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
-  },
-  {
-   "points": [
-    "ec08.nije"
-   ],
-   "sentence": "ec08.s20",
-   "id": "ec08.s20.listen",
-   "kind": "listen",
-   "answers": [
-    "Uopće nije hladno."
-   ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
-  },
-  {
-   "points": [
-    "ec08.nije"
-   ],
-   "sentence": "ec08.s20",
-   "id": "ec08.s20.speak",
-   "kind": "speak",
-   "answers": [
-    "Uopće nije hladno"
-   ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2437,11 +3106,11 @@
    "prompt": "Nije kasno.",
    "options": [
     "It isn't late.",
-    "It's late.",
-    "It isn't early."
+    "It isn't early.",
+    "It's late."
    ],
    "answer": "It isn't late.",
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2452,13 +3121,15 @@
    "kind": "build",
    "en": "It isn't late.",
    "tiles": [
+    "je",
+    "Ne",
     "kasno",
     "Nije"
    ],
    "answers": [
     "Nije kasno."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2468,13 +3139,15 @@
    "id": "ec08.s21.hear",
    "kind": "hear",
    "tiles": [
+    "Ne",
+    "kasno",
     "Nije",
-    "kasno"
+    "je"
    ],
    "answers": [
     "Nije kasno."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2487,7 +3160,7 @@
    "answers": [
     "Nije kasno."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2499,7 +3172,7 @@
    "answers": [
     "Nije kasno."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2511,7 +3184,7 @@
    "answers": [
     "Nije kasno"
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2522,12 +3195,12 @@
    "kind": "meaning",
    "prompt": "Danas nije toplo.",
    "options": [
+    "It's warm today.",
     "It isn't cold today.",
-    "It's warm.",
     "It isn't warm today."
    ],
    "answer": "It isn't warm today.",
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2538,14 +3211,16 @@
    "kind": "build",
    "en": "It isn't warm today.",
    "tiles": [
-    "nije",
     "Danas",
-    "toplo"
+    "toplo",
+    "ne",
+    "nije",
+    "hladno"
    ],
    "answers": [
     "Danas nije toplo."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2555,14 +3230,16 @@
    "id": "ec08.s22.hear",
    "kind": "hear",
    "tiles": [
+    "Danas",
+    "hladno",
     "toplo",
-    "nije",
-    "Danas"
+    "ne",
+    "nije"
    ],
    "answers": [
     "Danas nije toplo."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2575,7 +3252,7 @@
    "answers": [
     "Danas nije toplo."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2587,7 +3264,7 @@
    "answers": [
     "Danas nije toplo."
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2599,7 +3276,97 @@
    "answers": [
     "Danas nije toplo"
    ],
-   "explain": "The negative of je is nije, and it can go first: Nije hladno. Danas nije hladno."
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s43",
+   "id": "ec08.s43.meaning",
+   "kind": "meaning",
+   "prompt": "Nije dosadno.",
+   "options": [
+    "It isn't late.",
+    "It isn't boring.",
+    "It's boring."
+   ],
+   "answer": "It isn't boring.",
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s43",
+   "id": "ec08.s43.build",
+   "kind": "build",
+   "en": "It isn't boring.",
+   "tiles": [
+    "Ne",
+    "je",
+    "Nije",
+    "dosadno"
+   ],
+   "answers": [
+    "Nije dosadno."
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s43",
+   "id": "ec08.s43.hear",
+   "kind": "hear",
+   "tiles": [
+    "Nije",
+    "Ne",
+    "dosadno",
+    "je"
+   ],
+   "answers": [
+    "Nije dosadno."
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s43",
+   "id": "ec08.s43.translate",
+   "kind": "translate",
+   "en": "It isn't boring.",
+   "answers": [
+    "Nije dosadno."
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s43",
+   "id": "ec08.s43.listen",
+   "kind": "listen",
+   "answers": [
+    "Nije dosadno."
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s43",
+   "id": "ec08.s43.speak",
+   "kind": "speak",
+   "answers": [
+    "Nije dosadno"
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
   },
   {
    "points": [
@@ -2610,12 +3377,12 @@
    "kind": "meaning",
    "prompt": "Pada kiša.",
    "options": [
-    "The wind is blowing.",
+    "It's raining here.",
     "It's raining.",
     "It's snowing."
    ],
    "answer": "It's raining.",
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2626,14 +3393,15 @@
    "kind": "build",
    "en": "It's raining.",
    "tiles": [
-    "Pada",
+    "snijeg",
     "kiša",
-    "Padam"
+    "Pada",
+    "Puše"
    ],
    "answers": [
     "Pada kiša."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2643,14 +3411,15 @@
    "id": "ec08.s23.hear",
    "kind": "hear",
    "tiles": [
-    "Padam",
-    "kiša",
-    "Pada"
+    "Pada",
+    "Puše",
+    "snijeg",
+    "kiša"
    ],
    "answers": [
     "Pada kiša."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2663,7 +3432,7 @@
    "answers": [
     "Pada kiša."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2675,7 +3444,7 @@
    "answers": [
     "Pada kiša."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2687,7 +3456,7 @@
    "answers": [
     "Pada kiša"
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2703,7 +3472,7 @@
     "It's raining."
    ],
    "answer": "It's snowing.",
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2715,13 +3484,14 @@
    "en": "It's snowing.",
    "tiles": [
     "Pada",
-    "Padam",
-    "snijeg"
+    "snijeg",
+    "kiša",
+    "Puše"
    ],
    "answers": [
     "Pada snijeg."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2732,13 +3502,14 @@
    "kind": "hear",
    "tiles": [
     "snijeg",
-    "Pada",
-    "Padam"
+    "kiša",
+    "Puše",
+    "Pada"
    ],
    "answers": [
     "Pada snijeg."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2751,7 +3522,7 @@
    "answers": [
     "Pada snijeg."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2763,7 +3534,7 @@
    "answers": [
     "Pada snijeg."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2775,7 +3546,7 @@
    "answers": [
     "Pada snijeg"
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2788,10 +3559,10 @@
    "options": [
     "It's raining.",
     "The wind is blowing.",
-    "The wind often blows."
+    "The wind is blowing hard."
    ],
    "answer": "The wind is blowing.",
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2803,13 +3574,14 @@
    "en": "The wind is blowing.",
    "tiles": [
     "Puše",
-    "Pušem",
-    "vjetar"
+    "vjetar",
+    "kiša",
+    "Pada"
    ],
    "answers": [
     "Puše vjetar."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2820,13 +3592,14 @@
    "kind": "hear",
    "tiles": [
     "Puše",
-    "Pušem",
-    "vjetar"
+    "kiša",
+    "vjetar",
+    "Pada"
    ],
    "answers": [
     "Puše vjetar."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2839,7 +3612,7 @@
    "answers": [
     "Puše vjetar."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2851,7 +3624,7 @@
    "answers": [
     "Puše vjetar."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2863,7 +3636,101 @@
    "answers": [
     "Puše vjetar"
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s44",
+   "id": "ec08.s44.meaning",
+   "kind": "meaning",
+   "prompt": "Opet pada kiša.",
+   "options": [
+    "It's raining again.",
+    "It's still raining.",
+    "It's raining."
+   ],
+   "answer": "It's raining again.",
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s44",
+   "id": "ec08.s44.build",
+   "kind": "build",
+   "en": "It's raining again.",
+   "tiles": [
+    "pada",
+    "Opet",
+    "kiša",
+    "Još",
+    "vjetar"
+   ],
+   "answers": [
+    "Opet pada kiša."
+   ],
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s44",
+   "id": "ec08.s44.hear",
+   "kind": "hear",
+   "tiles": [
+    "vjetar",
+    "kiša",
+    "pada",
+    "Opet",
+    "Još"
+   ],
+   "answers": [
+    "Opet pada kiša."
+   ],
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s44",
+   "id": "ec08.s44.translate",
+   "kind": "translate",
+   "en": "It's raining again.",
+   "answers": [
+    "Opet pada kiša.",
+    "Ponovno pada kiša.",
+    "Ponovo pada kiša."
+   ],
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s44",
+   "id": "ec08.s44.listen",
+   "kind": "listen",
+   "answers": [
+    "Opet pada kiša."
+   ],
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s44",
+   "id": "ec08.s44.speak",
+   "kind": "speak",
+   "answers": [
+    "Opet pada kiša"
+   ],
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2871,16 +3738,17 @@
     "ec08.very"
    ],
    "sentence": "ec08.s26",
+   "bite": 2,
    "id": "ec08.s26.meaning",
    "kind": "meaning",
    "prompt": "Jako pada.",
    "options": [
-    "It's very cold today.",
-    "It's too hot.",
+    "It's drizzling.",
+    "It's snowing.",
     "It's pouring."
    ],
    "answer": "It's pouring.",
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2888,13 +3756,15 @@
     "ec08.very"
    ],
    "sentence": "ec08.s26",
+   "bite": 2,
    "id": "ec08.s26.build",
    "kind": "build",
    "en": "It's pouring.",
    "tiles": [
+    "je",
     "Jako",
-    "padam",
-    "pada"
+    "pada",
+    "Malo"
    ],
    "answers": [
     "Jako pada.",
@@ -2902,7 +3772,7 @@
     "Pada jaka kiša.",
     "Lije kiša."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2910,17 +3780,19 @@
     "ec08.very"
    ],
    "sentence": "ec08.s26",
+   "bite": 2,
    "id": "ec08.s26.hear",
    "kind": "hear",
    "tiles": [
-    "pada",
-    "padam",
-    "Jako"
+    "je",
+    "Malo",
+    "Jako",
+    "pada"
    ],
    "answers": [
     "Jako pada."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2928,6 +3800,7 @@
     "ec08.very"
    ],
    "sentence": "ec08.s26",
+   "bite": 2,
    "id": "ec08.s26.translate",
    "kind": "translate",
    "en": "It's pouring.",
@@ -2937,7 +3810,7 @@
     "Pada jaka kiša.",
     "Lije kiša."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2945,12 +3818,13 @@
     "ec08.very"
    ],
    "sentence": "ec08.s26",
+   "bite": 2,
    "id": "ec08.s26.listen",
    "kind": "listen",
    "answers": [
     "Jako pada."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -2958,102 +3832,13 @@
     "ec08.very"
    ],
    "sentence": "ec08.s26",
+   "bite": 2,
    "id": "ec08.s26.speak",
    "kind": "speak",
    "answers": [
     "Jako pada"
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
-  },
-  {
-   "points": [
-    "ec08.rain"
-   ],
-   "sentence": "ec08.s27",
-   "id": "ec08.s27.meaning",
-   "kind": "meaning",
-   "prompt": "Često puše vjetar.",
-   "options": [
-    "The wind often blows.",
-    "The wind is blowing.",
-    "It's raining here."
-   ],
-   "answer": "The wind often blows.",
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
-  },
-  {
-   "points": [
-    "ec08.rain"
-   ],
-   "sentence": "ec08.s27",
-   "id": "ec08.s27.build",
-   "kind": "build",
-   "en": "The wind often blows.",
-   "tiles": [
-    "pušem",
-    "puše",
-    "vjetar",
-    "Često"
-   ],
-   "answers": [
-    "Često puše vjetar."
-   ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
-  },
-  {
-   "points": [
-    "ec08.rain"
-   ],
-   "sentence": "ec08.s27",
-   "id": "ec08.s27.hear",
-   "kind": "hear",
-   "tiles": [
-    "Često",
-    "pušem",
-    "puše",
-    "vjetar"
-   ],
-   "answers": [
-    "Često puše vjetar."
-   ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
-  },
-  {
-   "points": [
-    "ec08.rain"
-   ],
-   "sentence": "ec08.s27",
-   "id": "ec08.s27.translate",
-   "kind": "translate",
-   "en": "The wind often blows.",
-   "answers": [
-    "Često puše vjetar."
-   ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
-  },
-  {
-   "points": [
-    "ec08.rain"
-   ],
-   "sentence": "ec08.s27",
-   "id": "ec08.s27.listen",
-   "kind": "listen",
-   "answers": [
-    "Često puše vjetar."
-   ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
-  },
-  {
-   "points": [
-    "ec08.rain"
-   ],
-   "sentence": "ec08.s27",
-   "id": "ec08.s27.speak",
-   "kind": "speak",
-   "answers": [
-    "Često puše vjetar"
-   ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -3061,16 +3846,17 @@
     "ec08.very"
    ],
    "sentence": "ec08.s28",
+   "bite": 2,
    "id": "ec08.s28.meaning",
    "kind": "meaning",
    "prompt": "Malo pada.",
    "options": [
-    "It's warm.",
+    "It's pouring.",
     "It's drizzling.",
-    "It isn't warm today."
+    "It isn't raining today."
    ],
    "answer": "It's drizzling.",
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -3078,20 +3864,22 @@
     "ec08.very"
    ],
    "sentence": "ec08.s28",
+   "bite": 2,
    "id": "ec08.s28.build",
    "kind": "build",
    "en": "It's drizzling.",
    "tiles": [
+    "je",
     "Malo",
     "pada",
-    "padam"
+    "Jako"
    ],
    "answers": [
     "Malo pada.",
     "Malo pada kiša.",
     "Rominja."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -3099,17 +3887,19 @@
     "ec08.very"
    ],
    "sentence": "ec08.s28",
+   "bite": 2,
    "id": "ec08.s28.hear",
    "kind": "hear",
    "tiles": [
-    "padam",
-    "pada",
-    "Malo"
+    "Jako",
+    "Malo",
+    "je",
+    "pada"
    ],
    "answers": [
     "Malo pada."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -3117,6 +3907,7 @@
     "ec08.very"
    ],
    "sentence": "ec08.s28",
+   "bite": 2,
    "id": "ec08.s28.translate",
    "kind": "translate",
    "en": "It's drizzling.",
@@ -3125,7 +3916,7 @@
     "Malo pada kiša.",
     "Rominja."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -3133,12 +3924,13 @@
     "ec08.very"
    ],
    "sentence": "ec08.s28",
+   "bite": 2,
    "id": "ec08.s28.listen",
    "kind": "listen",
    "answers": [
     "Malo pada."
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
@@ -3146,608 +3938,223 @@
     "ec08.very"
    ],
    "sentence": "ec08.s28",
+   "bite": 2,
    "id": "ec08.s28.speak",
    "kind": "speak",
    "answers": [
     "Malo pada"
    ],
-   "explain": "It's raining = Pada kiša (rain falls); Pada snijeg; Puše vjetar."
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
-    "ec08.where",
-    "ec08.rain"
+    "ec08.rain",
+    "ec08.very"
    ],
-   "sentence": "ec08.s29",
-   "id": "ec08.s29.meaning",
+   "sentence": "ec08.s45",
+   "bite": 2,
+   "id": "ec08.s45.meaning",
    "kind": "meaning",
-   "prompt": "Ovdje pada kiša.",
+   "prompt": "Jako puše vjetar.",
    "options": [
-    "It's raining.",
-    "It's raining here.",
-    "It's warm here."
+    "The wind is blowing hard.",
+    "The wind is blowing.",
+    "It's raining hard."
    ],
-   "answer": "It's raining here.",
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "answer": "The wind is blowing hard.",
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
-    "ec08.where",
-    "ec08.rain"
+    "ec08.rain",
+    "ec08.very"
    ],
-   "sentence": "ec08.s29",
-   "id": "ec08.s29.build",
+   "sentence": "ec08.s45",
+   "bite": 2,
+   "id": "ec08.s45.build",
    "kind": "build",
-   "en": "It's raining here.",
+   "en": "The wind is blowing hard.",
    "tiles": [
-    "padam",
+    "vjetar",
+    "Malo",
     "pada",
-    "Ovdje",
-    "kiša"
+    "Jako",
+    "puše"
    ],
    "answers": [
-    "Ovdje pada kiša."
+    "Jako puše vjetar.",
+    "Vjetar jako puše.",
+    "Jako puše.",
+    "Puše jak vjetar."
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
-    "ec08.where",
-    "ec08.rain"
+    "ec08.rain",
+    "ec08.very"
    ],
-   "sentence": "ec08.s29",
-   "id": "ec08.s29.hear",
+   "sentence": "ec08.s45",
+   "bite": 2,
+   "id": "ec08.s45.hear",
    "kind": "hear",
    "tiles": [
-    "Ovdje",
+    "puše",
     "pada",
-    "padam",
-    "kiša"
+    "Jako",
+    "Malo",
+    "vjetar"
    ],
    "answers": [
-    "Ovdje pada kiša."
+    "Jako puše vjetar."
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
-    "ec08.where",
-    "ec08.rain"
+    "ec08.rain",
+    "ec08.very"
    ],
-   "sentence": "ec08.s29",
-   "id": "ec08.s29.translate",
+   "sentence": "ec08.s45",
+   "bite": 2,
+   "id": "ec08.s45.translate",
    "kind": "translate",
-   "en": "It's raining here.",
+   "en": "The wind is blowing hard.",
    "answers": [
-    "Ovdje pada kiša."
+    "Jako puše vjetar.",
+    "Vjetar jako puše.",
+    "Jako puše.",
+    "Puše jak vjetar."
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
-    "ec08.where",
-    "ec08.rain"
+    "ec08.rain",
+    "ec08.very"
    ],
-   "sentence": "ec08.s29",
-   "id": "ec08.s29.listen",
+   "sentence": "ec08.s45",
+   "bite": 2,
+   "id": "ec08.s45.listen",
    "kind": "listen",
    "answers": [
-    "Ovdje pada kiša."
+    "Jako puše vjetar."
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
-    "ec08.where",
-    "ec08.rain"
+    "ec08.rain",
+    "ec08.very"
    ],
-   "sentence": "ec08.s29",
-   "id": "ec08.s29.speak",
+   "sentence": "ec08.s45",
+   "bite": 2,
+   "id": "ec08.s45.speak",
    "kind": "speak",
    "answers": [
-    "Ovdje pada kiša"
+    "Jako puše vjetar"
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
   },
   {
    "points": [
     "ec08.where",
     "ec08.je"
    ],
-   "sentence": "ec08.s30",
-   "id": "ec08.s30.meaning",
+   "sentence": "ec08.s46",
+   "id": "ec08.s46.meaning",
    "kind": "meaning",
-   "prompt": "Ovdje je toplo.",
+   "prompt": "Vani je hladno.",
    "options": [
-    "It's warm here.",
-    "It's cold here.",
-    "It's warm."
+    "It's warm outside.",
+    "It's cold inside.",
+    "It's cold outside."
    ],
-   "answer": "It's warm here.",
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "answer": "It's cold outside.",
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
   },
   {
    "points": [
     "ec08.where",
     "ec08.je"
    ],
-   "sentence": "ec08.s30",
-   "id": "ec08.s30.build",
+   "sentence": "ec08.s46",
+   "id": "ec08.s46.build",
    "kind": "build",
-   "en": "It's warm here.",
+   "en": "It's cold outside.",
    "tiles": [
-    "Ovdje",
+    "Vani",
+    "toplo",
     "je",
+    "hladno",
+    "Unutra"
+   ],
+   "answers": [
+    "Vani je hladno.",
+    "Hladno je vani."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s46",
+   "id": "ec08.s46.hear",
+   "kind": "hear",
+   "tiles": [
+    "je",
+    "Vani",
+    "Unutra",
+    "hladno",
     "toplo"
    ],
    "answers": [
-    "Ovdje je toplo.",
-    "Toplo je ovdje."
+    "Vani je hladno."
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
   },
   {
    "points": [
     "ec08.where",
     "ec08.je"
    ],
-   "sentence": "ec08.s30",
-   "id": "ec08.s30.hear",
-   "kind": "hear",
-   "tiles": [
-    "Ovdje",
-    "toplo",
-    "je"
-   ],
-   "answers": [
-    "Ovdje je toplo."
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s30",
-   "id": "ec08.s30.translate",
+   "sentence": "ec08.s46",
+   "id": "ec08.s46.translate",
    "kind": "translate",
-   "en": "It's warm here.",
+   "en": "It's cold outside.",
    "answers": [
-    "Ovdje je toplo.",
-    "Toplo je ovdje."
+    "Vani je hladno.",
+    "Hladno je vani."
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
   },
   {
    "points": [
     "ec08.where",
     "ec08.je"
    ],
-   "sentence": "ec08.s30",
-   "id": "ec08.s30.listen",
+   "sentence": "ec08.s46",
+   "id": "ec08.s46.listen",
    "kind": "listen",
    "answers": [
-    "Ovdje je toplo."
+    "Vani je hladno."
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
   },
   {
    "points": [
     "ec08.where",
     "ec08.je"
    ],
-   "sentence": "ec08.s30",
-   "id": "ec08.s30.speak",
+   "sentence": "ec08.s46",
+   "id": "ec08.s46.speak",
    "kind": "speak",
    "answers": [
-    "Ovdje je toplo"
+    "Vani je hladno"
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s31",
-   "id": "ec08.s31.meaning",
-   "kind": "meaning",
-   "prompt": "Vani je oblačno.",
-   "options": [
-    "It's cloudy outside.",
-    "It's cloudy today.",
-    "It's sunny outside."
-   ],
-   "answer": "It's cloudy outside.",
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s31",
-   "id": "ec08.s31.build",
-   "kind": "build",
-   "en": "It's cloudy outside.",
-   "tiles": [
-    "Vani",
-    "oblačno",
-    "je"
-   ],
-   "answers": [
-    "Vani je oblačno.",
-    "Oblačno je vani."
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s31",
-   "id": "ec08.s31.hear",
-   "kind": "hear",
-   "tiles": [
-    "je",
-    "Vani",
-    "oblačno"
-   ],
-   "answers": [
-    "Vani je oblačno."
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s31",
-   "id": "ec08.s31.translate",
-   "kind": "translate",
-   "en": "It's cloudy outside.",
-   "answers": [
-    "Vani je oblačno.",
-    "Oblačno je vani."
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s31",
-   "id": "ec08.s31.listen",
-   "kind": "listen",
-   "answers": [
-    "Vani je oblačno."
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s31",
-   "id": "ec08.s31.speak",
-   "kind": "speak",
-   "answers": [
-    "Vani je oblačno"
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s32",
-   "id": "ec08.s32.meaning",
-   "kind": "meaning",
-   "prompt": "Tamo je dosadno.",
-   "options": [
-    "It's boring.",
-    "It's terribly boring.",
-    "It's boring there."
-   ],
-   "answer": "It's boring there.",
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s32",
-   "id": "ec08.s32.build",
-   "kind": "build",
-   "en": "It's boring there.",
-   "tiles": [
-    "je",
-    "Tamo",
-    "dosadno"
-   ],
-   "answers": [
-    "Tamo je dosadno.",
-    "Dosadno je tamo."
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s32",
-   "id": "ec08.s32.hear",
-   "kind": "hear",
-   "tiles": [
-    "Tamo",
-    "je",
-    "dosadno"
-   ],
-   "answers": [
-    "Tamo je dosadno."
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s32",
-   "id": "ec08.s32.translate",
-   "kind": "translate",
-   "en": "It's boring there.",
-   "answers": [
-    "Tamo je dosadno.",
-    "Dosadno je tamo."
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s32",
-   "id": "ec08.s32.listen",
-   "kind": "listen",
-   "answers": [
-    "Tamo je dosadno."
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where",
-    "ec08.je"
-   ],
-   "sentence": "ec08.s32",
-   "id": "ec08.s32.speak",
-   "kind": "speak",
-   "answers": [
-    "Tamo je dosadno"
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s33",
-   "id": "ec08.s33.meaning",
-   "kind": "meaning",
-   "prompt": "Kakvo je vrijeme?",
-   "options": [
-    "It isn't cold.",
-    "It's cold.",
-    "What's the weather like?"
-   ],
-   "answer": "What's the weather like?",
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s33",
-   "id": "ec08.s33.pick",
-   "kind": "pickForm",
-   "prompt": "___ je vrijeme?",
-   "en": "What's the weather like?",
-   "options": [
-    "Kako",
-    "Kakvo"
-   ],
-   "answer": "Kakvo",
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s33",
-   "id": "ec08.s33.spot",
-   "kind": "spot",
-   "prompt": "Kako je vrijeme?",
-   "en": "What's the weather like?",
-   "tiles": [
-    "Kako",
-    "je",
-    "vrijeme"
-   ],
-   "answer": "Kako",
-   "answers": [
-    "Kakvo je vrijeme?"
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s33",
-   "id": "ec08.s33.build",
-   "kind": "build",
-   "en": "What's the weather like?",
-   "tiles": [
-    "je",
-    "Kako",
-    "vrijeme",
-    "Kakvo"
-   ],
-   "answers": [
-    "Kakvo je vrijeme?"
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s33",
-   "id": "ec08.s33.hear",
-   "kind": "hear",
-   "tiles": [
-    "je",
-    "Kakvo",
-    "Kako",
-    "vrijeme"
-   ],
-   "answers": [
-    "Kakvo je vrijeme?"
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s33",
-   "id": "ec08.s33.translate",
-   "kind": "translate",
-   "en": "What's the weather like?",
-   "answers": [
-    "Kakvo je vrijeme?"
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s33",
-   "id": "ec08.s33.listen",
-   "kind": "listen",
-   "answers": [
-    "Kakvo je vrijeme?"
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s33",
-   "id": "ec08.s33.speak",
-   "kind": "speak",
-   "answers": [
-    "Kakvo je vrijeme"
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s34",
-   "id": "ec08.s34.meaning",
-   "kind": "meaning",
-   "prompt": "Kako je?",
-   "options": [
-    "It isn't cold.",
-    "It isn't late.",
-    "How is it?"
-   ],
-   "answer": "How is it?",
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s34",
-   "id": "ec08.s34.build",
-   "kind": "build",
-   "en": "How is it?",
-   "tiles": [
-    "je",
-    "Kako"
-   ],
-   "answers": [
-    "Kako je?"
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s34",
-   "id": "ec08.s34.hear",
-   "kind": "hear",
-   "tiles": [
-    "je",
-    "Kako"
-   ],
-   "answers": [
-    "Kako je?"
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s34",
-   "id": "ec08.s34.translate",
-   "kind": "translate",
-   "en": "How is it?",
-   "answers": [
-    "Kako je?"
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s34",
-   "id": "ec08.s34.listen",
-   "kind": "listen",
-   "answers": [
-    "Kako je?"
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
-  },
-  {
-   "points": [
-    "ec08.where"
-   ],
-   "sentence": "ec08.s34",
-   "id": "ec08.s34.speak",
-   "kind": "speak",
-   "answers": [
-    "Kako je"
-   ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
   },
   {
    "points": [
@@ -3764,7 +4171,7 @@
     "It's warm inside."
    ],
    "answer": "It's warm inside.",
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
   },
   {
    "points": [
@@ -3776,15 +4183,17 @@
    "kind": "build",
    "en": "It's warm inside.",
    "tiles": [
-    "je",
     "toplo",
-    "Unutra"
+    "hladno",
+    "Vani",
+    "Unutra",
+    "je"
    ],
    "answers": [
     "Unutra je toplo.",
     "Toplo je unutra."
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
   },
   {
    "points": [
@@ -3795,14 +4204,16 @@
    "id": "ec08.s35.hear",
    "kind": "hear",
    "tiles": [
-    "je",
+    "Unutra",
     "toplo",
-    "Unutra"
+    "Vani",
+    "hladno",
+    "je"
    ],
    "answers": [
     "Unutra je toplo."
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
   },
   {
    "points": [
@@ -3817,7 +4228,7 @@
     "Unutra je toplo.",
     "Toplo je unutra."
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
   },
   {
    "points": [
@@ -3830,7 +4241,7 @@
    "answers": [
     "Unutra je toplo."
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
   },
   {
    "points": [
@@ -3843,10 +4254,1876 @@
    "answers": [
     "Unutra je toplo"
    ],
-   "explain": "Place words like ovdje, vani, tamo often start the sentence: Vani je oblačno. Ask: Kakvo je vrijeme?"
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s30",
+   "id": "ec08.s30.meaning",
+   "kind": "meaning",
+   "prompt": "Ovdje je toplo.",
+   "options": [
+    "It's warm here.",
+    "It's cold here.",
+    "It's warm."
+   ],
+   "answer": "It's warm here.",
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s30",
+   "id": "ec08.s30.build",
+   "kind": "build",
+   "en": "It's warm here.",
+   "tiles": [
+    "Ovdje",
+    "Tamo",
+    "hladno",
+    "je",
+    "toplo"
+   ],
+   "answers": [
+    "Ovdje je toplo.",
+    "Toplo je ovdje."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s30",
+   "id": "ec08.s30.hear",
+   "kind": "hear",
+   "tiles": [
+    "toplo",
+    "je",
+    "Ovdje",
+    "hladno",
+    "Tamo"
+   ],
+   "answers": [
+    "Ovdje je toplo."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s30",
+   "id": "ec08.s30.translate",
+   "kind": "translate",
+   "en": "It's warm here.",
+   "answers": [
+    "Ovdje je toplo.",
+    "Toplo je ovdje."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s30",
+   "id": "ec08.s30.listen",
+   "kind": "listen",
+   "answers": [
+    "Ovdje je toplo."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s30",
+   "id": "ec08.s30.speak",
+   "kind": "speak",
+   "answers": [
+    "Ovdje je toplo"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s31",
+   "id": "ec08.s31.meaning",
+   "kind": "meaning",
+   "prompt": "Vani je oblačno.",
+   "options": [
+    "It's cloudy outside.",
+    "It's very hot outside.",
+    "It's sunny outside."
+   ],
+   "answer": "It's cloudy outside.",
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s31",
+   "id": "ec08.s31.build",
+   "kind": "build",
+   "en": "It's cloudy outside.",
+   "tiles": [
+    "Vani",
+    "Unutra",
+    "je",
+    "sunčano",
+    "oblačno"
+   ],
+   "answers": [
+    "Vani je oblačno.",
+    "Oblačno je vani."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s31",
+   "id": "ec08.s31.hear",
+   "kind": "hear",
+   "tiles": [
+    "je",
+    "oblačno",
+    "Unutra",
+    "Vani",
+    "sunčano"
+   ],
+   "answers": [
+    "Vani je oblačno."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s31",
+   "id": "ec08.s31.translate",
+   "kind": "translate",
+   "en": "It's cloudy outside.",
+   "answers": [
+    "Vani je oblačno.",
+    "Oblačno je vani."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s31",
+   "id": "ec08.s31.listen",
+   "kind": "listen",
+   "answers": [
+    "Vani je oblačno."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s31",
+   "id": "ec08.s31.speak",
+   "kind": "speak",
+   "answers": [
+    "Vani je oblačno"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s32",
+   "id": "ec08.s32.meaning",
+   "kind": "meaning",
+   "prompt": "Tamo je dosadno.",
+   "options": [
+    "It's boring here.",
+    "It's boring.",
+    "It's boring there."
+   ],
+   "answer": "It's boring there.",
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s32",
+   "id": "ec08.s32.build",
+   "kind": "build",
+   "en": "It's boring there.",
+   "tiles": [
+    "Tamo",
+    "Ovdje",
+    "dosadno",
+    "je",
+    "lijepo"
+   ],
+   "answers": [
+    "Tamo je dosadno.",
+    "Dosadno je tamo."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s32",
+   "id": "ec08.s32.hear",
+   "kind": "hear",
+   "tiles": [
+    "je",
+    "Tamo",
+    "Ovdje",
+    "dosadno",
+    "lijepo"
+   ],
+   "answers": [
+    "Tamo je dosadno."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s32",
+   "id": "ec08.s32.translate",
+   "kind": "translate",
+   "en": "It's boring there.",
+   "answers": [
+    "Tamo je dosadno.",
+    "Dosadno je tamo."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s32",
+   "id": "ec08.s32.listen",
+   "kind": "listen",
+   "answers": [
+    "Tamo je dosadno."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s32",
+   "id": "ec08.s32.speak",
+   "kind": "speak",
+   "answers": [
+    "Tamo je dosadno"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s33",
+   "bite": 2,
+   "id": "ec08.s33.meaning",
+   "kind": "meaning",
+   "prompt": "Kakvo je vrijeme?",
+   "options": [
+    "What time is it?",
+    "Where is it cold?",
+    "What's the weather like?"
+   ],
+   "answer": "What's the weather like?",
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s33",
+   "bite": 2,
+   "id": "ec08.s33.ask1",
+   "kind": "ask",
+   "prompt": "Kakvo je vrijeme?",
+   "en": "Choose the answer.",
+   "options": [
+    "Oblačno je.",
+    "Dobar dan.",
+    "Na posao."
+   ],
+   "answer": "Oblačno je.",
+   "explain": "It's cloudy."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s33",
+   "bite": 2,
+   "id": "ec08.s33.pick",
+   "kind": "pickForm",
+   "prompt": "___ je vrijeme?",
+   "en": "What's the weather like?",
+   "options": [
+    "Kako",
+    "Kakvo"
+   ],
+   "answer": "Kakvo",
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s33",
+   "bite": 2,
+   "id": "ec08.s33.spot",
+   "kind": "spot",
+   "prompt": "Kako je vrijeme?",
+   "en": "What's the weather like?",
+   "tiles": [
+    "Kako",
+    "je",
+    "vrijeme"
+   ],
+   "answer": "Kako",
+   "answers": [
+    "Kakvo je vrijeme?"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s33",
+   "bite": 2,
+   "id": "ec08.s33.build",
+   "kind": "build",
+   "en": "What's the weather like?",
+   "tiles": [
+    "vrijeme",
+    "Kako",
+    "hladno",
+    "je",
+    "Kakvo"
+   ],
+   "answers": [
+    "Kakvo je vrijeme?"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s33",
+   "bite": 2,
+   "id": "ec08.s33.hear",
+   "kind": "hear",
+   "tiles": [
+    "je",
+    "Kako",
+    "hladno",
+    "Kakvo",
+    "vrijeme"
+   ],
+   "answers": [
+    "Kakvo je vrijeme?"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s33",
+   "bite": 2,
+   "id": "ec08.s33.translate",
+   "kind": "translate",
+   "en": "What's the weather like?",
+   "answers": [
+    "Kakvo je vrijeme?"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s33",
+   "bite": 2,
+   "id": "ec08.s33.listen",
+   "kind": "listen",
+   "answers": [
+    "Kakvo je vrijeme?"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s33",
+   "bite": 2,
+   "id": "ec08.s33.speak",
+   "kind": "speak",
+   "answers": [
+    "Kakvo je vrijeme"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s34",
+   "bite": 2,
+   "id": "ec08.s34.meaning",
+   "kind": "meaning",
+   "prompt": "Kako je?",
+   "options": [
+    "Where is it?",
+    "It isn't cold.",
+    "How is it?"
+   ],
+   "answer": "How is it?",
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s34",
+   "bite": 2,
+   "id": "ec08.s34.ask1",
+   "kind": "ask",
+   "prompt": "Kako je?",
+   "en": "Choose the answer.",
+   "options": [
+    "U kino.",
+    "Lijepo je."
+   ],
+   "answer": "Lijepo je.",
+   "explain": "It's nice."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s34",
+   "bite": 2,
+   "id": "ec08.s34.build",
+   "kind": "build",
+   "en": "How is it?",
+   "tiles": [
+    "Kakvo",
+    "je",
+    "se",
+    "Kako"
+   ],
+   "answers": [
+    "Kako je?"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s34",
+   "bite": 2,
+   "id": "ec08.s34.hear",
+   "kind": "hear",
+   "tiles": [
+    "Kakvo",
+    "se",
+    "je",
+    "Kako"
+   ],
+   "answers": [
+    "Kako je?"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s34",
+   "bite": 2,
+   "id": "ec08.s34.translate",
+   "kind": "translate",
+   "en": "How is it?",
+   "answers": [
+    "Kako je?"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s34",
+   "bite": 2,
+   "id": "ec08.s34.listen",
+   "kind": "listen",
+   "answers": [
+    "Kako je?"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where"
+   ],
+   "sentence": "ec08.s34",
+   "bite": 2,
+   "id": "ec08.s34.speak",
+   "kind": "speak",
+   "answers": [
+    "Kako je"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s29",
+   "bite": 2,
+   "id": "ec08.s29.meaning",
+   "kind": "meaning",
+   "prompt": "Ovdje pada kiša.",
+   "options": [
+    "It's snowing here.",
+    "It's raining here.",
+    "It's raining."
+   ],
+   "answer": "It's raining here.",
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s29",
+   "bite": 2,
+   "id": "ec08.s29.build",
+   "kind": "build",
+   "en": "It's raining here.",
+   "tiles": [
+    "Tamo",
+    "pada",
+    "Ovdje",
+    "kiša",
+    "snijeg"
+   ],
+   "answers": [
+    "Ovdje pada kiša.",
+    "Kiša pada ovdje."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s29",
+   "bite": 2,
+   "id": "ec08.s29.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ovdje",
+    "pada",
+    "Tamo",
+    "kiša",
+    "snijeg"
+   ],
+   "answers": [
+    "Ovdje pada kiša."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s29",
+   "bite": 2,
+   "id": "ec08.s29.translate",
+   "kind": "translate",
+   "en": "It's raining here.",
+   "answers": [
+    "Ovdje pada kiša.",
+    "Kiša pada ovdje."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s29",
+   "bite": 2,
+   "id": "ec08.s29.listen",
+   "kind": "listen",
+   "answers": [
+    "Ovdje pada kiša."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s29",
+   "bite": 2,
+   "id": "ec08.s29.speak",
+   "kind": "speak",
+   "answers": [
+    "Ovdje pada kiša"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s8",
+   "extra": true,
+   "id": "ec08.s8.meaning",
+   "kind": "meaning",
+   "prompt": "Rano je.",
+   "options": [
+    "It's early.",
+    "It's still early.",
+    "It's late."
+   ],
+   "answer": "It's early.",
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s8",
+   "extra": true,
+   "id": "ec08.s8.build",
+   "kind": "build",
+   "en": "It's early.",
+   "tiles": [
+    "je",
+    "se",
+    "Rano",
+    "Kasno"
+   ],
+   "answers": [
+    "Rano je."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s8",
+   "extra": true,
+   "id": "ec08.s8.hear",
+   "kind": "hear",
+   "tiles": [
+    "Rano",
+    "Kasno",
+    "je",
+    "se"
+   ],
+   "answers": [
+    "Rano je."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s8",
+   "extra": true,
+   "id": "ec08.s8.translate",
+   "kind": "translate",
+   "en": "It's early.",
+   "answers": [
+    "Rano je."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s8",
+   "extra": true,
+   "id": "ec08.s8.listen",
+   "kind": "listen",
+   "answers": [
+    "Rano je."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s8",
+   "extra": true,
+   "id": "ec08.s8.speak",
+   "kind": "speak",
+   "answers": [
+    "Rano je"
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s9",
+   "extra": true,
+   "id": "ec08.s9.meaning",
+   "kind": "meaning",
+   "prompt": "Dosadno je.",
+   "options": [
+    "It's nice.",
+    "It's terribly boring.",
+    "It's boring."
+   ],
+   "answer": "It's boring.",
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s9",
+   "extra": true,
+   "id": "ec08.s9.build",
+   "kind": "build",
+   "en": "It's boring.",
+   "tiles": [
+    "se",
+    "je",
+    "Lijepo",
+    "Dosadno"
+   ],
+   "answers": [
+    "Dosadno je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s9",
+   "extra": true,
+   "id": "ec08.s9.hear",
+   "kind": "hear",
+   "tiles": [
+    "se",
+    "je",
+    "Dosadno",
+    "Lijepo"
+   ],
+   "answers": [
+    "Dosadno je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s9",
+   "extra": true,
+   "id": "ec08.s9.translate",
+   "kind": "translate",
+   "en": "It's boring.",
+   "answers": [
+    "Dosadno je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s9",
+   "extra": true,
+   "id": "ec08.s9.listen",
+   "kind": "listen",
+   "answers": [
+    "Dosadno je."
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s9",
+   "extra": true,
+   "id": "ec08.s9.speak",
+   "kind": "speak",
+   "answers": [
+    "Dosadno je"
+   ],
+   "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s17",
+   "bite": 2,
+   "extra": true,
+   "id": "ec08.s17.meaning",
+   "kind": "meaning",
+   "prompt": "Prilično je toplo.",
+   "options": [
+    "It's quite warm.",
+    "It's too warm.",
+    "It's quite cold."
+   ],
+   "answer": "It's quite warm.",
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s17",
+   "bite": 2,
+   "extra": true,
+   "id": "ec08.s17.build",
+   "kind": "build",
+   "en": "It's quite warm.",
+   "tiles": [
+    "Prilično",
+    "toplo",
+    "Jako",
+    "je",
+    "hladno"
+   ],
+   "answers": [
+    "Prilično je toplo."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s17",
+   "bite": 2,
+   "extra": true,
+   "id": "ec08.s17.hear",
+   "kind": "hear",
+   "tiles": [
+    "toplo",
+    "Jako",
+    "je",
+    "hladno",
+    "Prilično"
+   ],
+   "answers": [
+    "Prilično je toplo."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s17",
+   "bite": 2,
+   "extra": true,
+   "id": "ec08.s17.translate",
+   "kind": "translate",
+   "en": "It's quite warm.",
+   "answers": [
+    "Prilično je toplo.",
+    "Dosta je toplo."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s17",
+   "bite": 2,
+   "extra": true,
+   "id": "ec08.s17.listen",
+   "kind": "listen",
+   "answers": [
+    "Prilično je toplo."
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s17",
+   "bite": 2,
+   "extra": true,
+   "id": "ec08.s17.speak",
+   "kind": "speak",
+   "answers": [
+    "Prilično je toplo"
+   ],
+   "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s20",
+   "extra": true,
+   "id": "ec08.s20.meaning",
+   "kind": "meaning",
+   "prompt": "Uopće nije hladno.",
+   "options": [
+    "It isn't cold at all.",
+    "It isn't warm at all.",
+    "It isn't cold yet."
+   ],
+   "answer": "It isn't cold at all.",
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s20",
+   "extra": true,
+   "id": "ec08.s20.build",
+   "kind": "build",
+   "en": "It isn't cold at all.",
+   "tiles": [
+    "hladno",
+    "je",
+    "Uopće",
+    "nije",
+    "ne"
+   ],
+   "answers": [
+    "Uopće nije hladno."
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s20",
+   "extra": true,
+   "id": "ec08.s20.hear",
+   "kind": "hear",
+   "tiles": [
+    "Uopće",
+    "je",
+    "nije",
+    "hladno",
+    "ne"
+   ],
+   "answers": [
+    "Uopće nije hladno."
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s20",
+   "extra": true,
+   "id": "ec08.s20.translate",
+   "kind": "translate",
+   "en": "It isn't cold at all.",
+   "answers": [
+    "Uopće nije hladno."
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s20",
+   "extra": true,
+   "id": "ec08.s20.listen",
+   "kind": "listen",
+   "answers": [
+    "Uopće nije hladno."
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s20",
+   "extra": true,
+   "id": "ec08.s20.speak",
+   "kind": "speak",
+   "answers": [
+    "Uopće nije hladno"
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s27",
+   "extra": true,
+   "id": "ec08.s27.meaning",
+   "kind": "meaning",
+   "prompt": "Često puše vjetar.",
+   "options": [
+    "The wind often blows.",
+    "The wind rarely blows.",
+    "The wind is blowing."
+   ],
+   "answer": "The wind often blows.",
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s27",
+   "extra": true,
+   "id": "ec08.s27.build",
+   "kind": "build",
+   "en": "The wind often blows.",
+   "tiles": [
+    "pada",
+    "puše",
+    "vjetar",
+    "Često",
+    "Rijetko"
+   ],
+   "answers": [
+    "Često puše vjetar."
+   ],
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s27",
+   "extra": true,
+   "id": "ec08.s27.hear",
+   "kind": "hear",
+   "tiles": [
+    "pada",
+    "Često",
+    "puše",
+    "Rijetko",
+    "vjetar"
+   ],
+   "answers": [
+    "Često puše vjetar."
+   ],
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s27",
+   "extra": true,
+   "id": "ec08.s27.translate",
+   "kind": "translate",
+   "en": "The wind often blows.",
+   "answers": [
+    "Često puše vjetar."
+   ],
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s27",
+   "extra": true,
+   "id": "ec08.s27.listen",
+   "kind": "listen",
+   "answers": [
+    "Često puše vjetar."
+   ],
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s27",
+   "extra": true,
+   "id": "ec08.s27.speak",
+   "kind": "speak",
+   "answers": [
+    "Često puše vjetar"
+   ],
+   "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s47",
+   "extra": true,
+   "id": "ec08.s47.meaning",
+   "kind": "meaning",
+   "prompt": "Vani puše vjetar.",
+   "options": [
+    "The wind is blowing outside.",
+    "The wind is blowing.",
+    "It's raining outside."
+   ],
+   "answer": "The wind is blowing outside.",
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s47",
+   "extra": true,
+   "id": "ec08.s47.build",
+   "kind": "build",
+   "en": "The wind is blowing outside.",
+   "tiles": [
+    "vjetar",
+    "pada",
+    "puše",
+    "Unutra",
+    "Vani"
+   ],
+   "answers": [
+    "Vani puše vjetar."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s47",
+   "extra": true,
+   "id": "ec08.s47.hear",
+   "kind": "hear",
+   "tiles": [
+    "pada",
+    "Unutra",
+    "Vani",
+    "vjetar",
+    "puše"
+   ],
+   "answers": [
+    "Vani puše vjetar."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s47",
+   "extra": true,
+   "id": "ec08.s47.translate",
+   "kind": "translate",
+   "en": "The wind is blowing outside.",
+   "answers": [
+    "Vani puše vjetar."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s47",
+   "extra": true,
+   "id": "ec08.s47.listen",
+   "kind": "listen",
+   "answers": [
+    "Vani puše vjetar."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s47",
+   "extra": true,
+   "id": "ec08.s47.speak",
+   "kind": "speak",
+   "answers": [
+    "Vani puše vjetar"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s48",
+   "extra": true,
+   "id": "ec08.s48.meaning",
+   "kind": "meaning",
+   "prompt": "Unutra nije hladno.",
+   "options": [
+    "It isn't cold inside.",
+    "It isn't warm inside.",
+    "It isn't cold outside."
+   ],
+   "answer": "It isn't cold inside.",
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s48",
+   "extra": true,
+   "id": "ec08.s48.build",
+   "kind": "build",
+   "en": "It isn't cold inside.",
+   "tiles": [
+    "je",
+    "nije",
+    "hladno",
+    "Vani",
+    "Unutra"
+   ],
+   "answers": [
+    "Unutra nije hladno."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s48",
+   "extra": true,
+   "id": "ec08.s48.hear",
+   "kind": "hear",
+   "tiles": [
+    "Vani",
+    "hladno",
+    "nije",
+    "Unutra",
+    "je"
+   ],
+   "answers": [
+    "Unutra nije hladno."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s48",
+   "extra": true,
+   "id": "ec08.s48.translate",
+   "kind": "translate",
+   "en": "It isn't cold inside.",
+   "answers": [
+    "Unutra nije hladno."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s48",
+   "extra": true,
+   "id": "ec08.s48.listen",
+   "kind": "listen",
+   "answers": [
+    "Unutra nije hladno."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s48",
+   "extra": true,
+   "id": "ec08.s48.speak",
+   "kind": "speak",
+   "answers": [
+    "Unutra nije hladno"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s49",
+   "extra": true,
+   "id": "ec08.s49.meaning",
+   "kind": "meaning",
+   "prompt": "Danas ne pada kiša.",
+   "options": [
+    "It isn't raining tomorrow.",
+    "It's raining today.",
+    "It isn't raining today."
+   ],
+   "answer": "It isn't raining today.",
+   "explain": "With an ordinary verb, not is ne. nije is only for je."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s49",
+   "extra": true,
+   "id": "ec08.s49.build",
+   "kind": "build",
+   "en": "It isn't raining today.",
+   "tiles": [
+    "pada",
+    "kiša",
+    "nije",
+    "ne",
+    "Danas",
+    "snijeg"
+   ],
+   "answers": [
+    "Danas ne pada kiša."
+   ],
+   "explain": "With an ordinary verb, not is ne. nije is only for je."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s49",
+   "extra": true,
+   "id": "ec08.s49.hear",
+   "kind": "hear",
+   "tiles": [
+    "pada",
+    "nije",
+    "snijeg",
+    "kiša",
+    "ne",
+    "Danas"
+   ],
+   "answers": [
+    "Danas ne pada kiša."
+   ],
+   "explain": "With an ordinary verb, not is ne. nije is only for je."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s49",
+   "extra": true,
+   "id": "ec08.s49.translate",
+   "kind": "translate",
+   "en": "It isn't raining today.",
+   "answers": [
+    "Danas ne pada kiša."
+   ],
+   "explain": "With an ordinary verb, not is ne. nije is only for je."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s49",
+   "extra": true,
+   "id": "ec08.s49.listen",
+   "kind": "listen",
+   "answers": [
+    "Danas ne pada kiša."
+   ],
+   "explain": "With an ordinary verb, not is ne. nije is only for je."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s49",
+   "extra": true,
+   "id": "ec08.s49.speak",
+   "kind": "speak",
+   "answers": [
+    "Danas ne pada kiša"
+   ],
+   "explain": "With an ordinary verb, not is ne. nije is only for je."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s50",
+   "extra": true,
+   "id": "ec08.s50.meaning",
+   "kind": "meaning",
+   "prompt": "Vani je jako vruće.",
+   "options": [
+    "It's very cold outside.",
+    "It's hot.",
+    "It's very hot outside."
+   ],
+   "answer": "It's very hot outside.",
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s50",
+   "extra": true,
+   "id": "ec08.s50.build",
+   "kind": "build",
+   "en": "It's very hot outside.",
+   "tiles": [
+    "jako",
+    "malo",
+    "Vani",
+    "vruće",
+    "Unutra",
+    "je"
+   ],
+   "answers": [
+    "Vani je jako vruće."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s50",
+   "extra": true,
+   "id": "ec08.s50.hear",
+   "kind": "hear",
+   "tiles": [
+    "jako",
+    "je",
+    "Unutra",
+    "vruće",
+    "Vani",
+    "malo"
+   ],
+   "answers": [
+    "Vani je jako vruće."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s50",
+   "extra": true,
+   "id": "ec08.s50.translate",
+   "kind": "translate",
+   "en": "It's very hot outside.",
+   "answers": [
+    "Vani je jako vruće.",
+    "Vani je vrlo vruće."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s50",
+   "extra": true,
+   "id": "ec08.s50.listen",
+   "kind": "listen",
+   "answers": [
+    "Vani je jako vruće."
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.very",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s50",
+   "extra": true,
+   "id": "ec08.s50.speak",
+   "kind": "speak",
+   "answers": [
+    "Vani je jako vruće"
+   ],
+   "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s51",
+   "extra": true,
+   "id": "ec08.s51.meaning",
+   "kind": "meaning",
+   "prompt": "Još nije kasno.",
+   "options": [
+    "It's already late.",
+    "It isn't early yet.",
+    "It isn't late yet."
+   ],
+   "answer": "It isn't late yet.",
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s51",
+   "extra": true,
+   "id": "ec08.s51.build",
+   "kind": "build",
+   "en": "It isn't late yet.",
+   "tiles": [
+    "kasno",
+    "nije",
+    "Još",
+    "ne",
+    "je"
+   ],
+   "answers": [
+    "Još nije kasno."
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s51",
+   "extra": true,
+   "id": "ec08.s51.hear",
+   "kind": "hear",
+   "tiles": [
+    "kasno",
+    "ne",
+    "Još",
+    "nije",
+    "je"
+   ],
+   "answers": [
+    "Još nije kasno."
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s51",
+   "extra": true,
+   "id": "ec08.s51.translate",
+   "kind": "translate",
+   "en": "It isn't late yet.",
+   "answers": [
+    "Još nije kasno.",
+    "Još uvijek nije kasno."
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s51",
+   "extra": true,
+   "id": "ec08.s51.listen",
+   "kind": "listen",
+   "answers": [
+    "Još nije kasno."
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.nije"
+   ],
+   "sentence": "ec08.s51",
+   "extra": true,
+   "id": "ec08.s51.speak",
+   "kind": "speak",
+   "answers": [
+    "Još nije kasno"
+   ],
+   "explain": "je turns into nije, and nije may come first: Nije hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s52",
+   "bite": 2,
+   "extra": true,
+   "id": "ec08.s52.meaning",
+   "kind": "meaning",
+   "prompt": "Danas je lijepo, idemo na plažu.",
+   "options": [
+    "It's nice today, I'm going to the beach.",
+    "It's nice today, we're going to the beach.",
+    "It's nice tomorrow, we're going to the beach."
+   ],
+   "answer": "It's nice today, we're going to the beach.",
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s52",
+   "bite": 2,
+   "extra": true,
+   "id": "ec08.s52.build",
+   "kind": "build",
+   "en": "It's nice today, we're going to the beach.",
+   "tiles": [
+    "je",
+    "Danas",
+    "na",
+    "lijepo",
+    "u",
+    "idemo",
+    "plažu"
+   ],
+   "answers": [
+    "Danas je lijepo, idemo na plažu."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s52",
+   "bite": 2,
+   "extra": true,
+   "id": "ec08.s52.hear",
+   "kind": "hear",
+   "tiles": [
+    "u",
+    "na",
+    "idemo",
+    "je",
+    "plažu",
+    "lijepo",
+    "Danas"
+   ],
+   "answers": [
+    "Danas je lijepo, idemo na plažu."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s52",
+   "bite": 2,
+   "extra": true,
+   "id": "ec08.s52.translate",
+   "kind": "translate",
+   "en": "It's nice today, we're going to the beach.",
+   "answers": [
+    "Danas je lijepo, idemo na plažu."
+   ],
+   "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
   }
  ],
  "forms": {
+  "voda": [
+   [
+    "voda",
+    "N sg"
+   ],
+   [
+    "vodu",
+    "A sg"
+   ],
+   [
+    "vode",
+    "G sg"
+   ],
+   [
+    "vodi",
+    "DL sg"
+   ]
+  ],
+  "trebati": [
+   [
+    "trebati",
+    "inf"
+   ],
+   [
+    "treba",
+    "pres-3"
+   ],
+   [
+    "trebam",
+    "pres-1"
+   ],
+   [
+    "trebamo",
+    "pres-1pl"
+   ],
+   [
+    "trebaš",
+    "pres-2"
+   ],
+   [
+    "trebate",
+    "pres-2pl"
+   ]
+  ],
+  "plaža": [
+   [
+    "plaža",
+    "N sg"
+   ],
+   [
+    "plažu",
+    "A sg"
+   ],
+   [
+    "plaže",
+    "G sg"
+   ],
+   [
+    "plaži",
+    "DL sg"
+   ]
+  ],
+  "ići": [
+   [
+    "ići",
+    "inf"
+   ],
+   [
+    "ide",
+    "pres-3"
+   ],
+   [
+    "idem",
+    "pres-1"
+   ],
+   [
+    "idemo",
+    "pres-1pl"
+   ],
+   [
+    "ideš",
+    "pres-2"
+   ],
+   [
+    "idete",
+    "pres-2pl"
+   ]
+  ],
   "kiša": [
    [
     "kiša",
@@ -3891,6 +6168,18 @@
    [
     "padam",
     "pres-1"
+   ],
+   [
+    "padamo",
+    "pres-1pl"
+   ],
+   [
+    "padaš",
+    "pres-2"
+   ],
+   [
+    "padate",
+    "pres-2pl"
    ]
   ],
   "puhati": [
@@ -3905,6 +6194,18 @@
    [
     "pušem",
     "pres-1"
+   ],
+   [
+    "pušemo",
+    "pres-1pl"
+   ],
+   [
+    "pušeš",
+    "pres-2"
+   ],
+   [
+    "pušete",
+    "pres-2pl"
    ]
   ]
  },
@@ -3917,7 +6218,8 @@
   {
    "form": "je",
    "lemma": "biti",
-   "en": "be (sam: I am, si: you are, je: is, smo: we are, ste: you are)"
+   "en": "is",
+   "show": "je"
   },
   {
    "form": "toplo",
@@ -3928,6 +6230,11 @@
    "form": "kasno",
    "lemma": "kasno",
    "en": "late"
+  },
+  {
+   "form": "rano",
+   "lemma": "rano",
+   "en": "early"
   },
   {
    "form": "sunčano",
@@ -3945,16 +6252,6 @@
    "en": "hot"
   },
   {
-   "form": "rano",
-   "lemma": "rano",
-   "en": "early"
-  },
-  {
-   "form": "dosadno",
-   "lemma": "dosadno",
-   "en": "boring"
-  },
-  {
    "form": "mračno",
    "lemma": "mračno",
    "en": "dark"
@@ -3962,22 +6259,12 @@
   {
    "form": "jako",
    "lemma": "jako",
-   "en": "very (also: strong, for neuter words)"
+   "en": "very"
   },
   {
    "form": "malo",
    "lemma": "malo",
-   "en": "a bit (also: small, for neuter words)"
-  },
-  {
-   "form": "prevruće",
-   "lemma": "prevruće",
-   "en": "too hot"
-  },
-  {
-   "form": "užasno",
-   "lemma": "užasno",
-   "en": "terribly"
+   "en": "a bit"
   },
   {
    "form": "stvarno",
@@ -3985,9 +6272,19 @@
    "en": "really"
   },
   {
-   "form": "prilično",
-   "lemma": "prilično",
-   "en": "quite"
+   "form": "užasno",
+   "lemma": "užasno",
+   "en": "terribly"
+  },
+  {
+   "form": "dosadno",
+   "lemma": "dosadno",
+   "en": "boring"
+  },
+  {
+   "form": "prevruće",
+   "lemma": "prevruće",
+   "en": "too hot"
   },
   {
    "form": "nije",
@@ -3997,7 +6294,7 @@
   {
    "form": "pada",
    "lemma": "padati",
-   "en": "fall"
+   "en": "to fall"
   },
   {
    "form": "kiša",
@@ -4014,7 +6311,8 @@
   {
    "form": "puše",
    "lemma": "puhati",
-   "en": "blow"
+   "en": "to blow",
+   "show": "puhati (puše)"
   },
   {
    "form": "vjetar",
@@ -4023,14 +6321,19 @@
    "g": "m"
   },
   {
-   "form": "ovdje",
-   "lemma": "ovdje",
-   "en": "here"
-  },
-  {
    "form": "vani",
    "lemma": "vani",
    "en": "outside"
+  },
+  {
+   "form": "unutra",
+   "lemma": "unutra",
+   "en": "inside"
+  },
+  {
+   "form": "ovdje",
+   "lemma": "ovdje",
+   "en": "here"
   },
   {
    "form": "tamo",
@@ -4038,25 +6341,29 @@
    "en": "there"
   },
   {
-   "form": "kakvo",
-   "lemma": "kakvo",
-   "en": "what kind of (Kakvo je vrijeme?)"
+   "form": "kakvo je vrijeme",
+   "lemma": "kakvo je vrijeme",
+   "en": "what's the weather like"
   },
   {
-   "form": "vrijeme",
-   "lemma": "vrijeme",
-   "en": "weather; time",
-   "g": "n"
+   "form": "prilično",
+   "lemma": "prilično",
+   "en": "quite"
   },
   {
-   "form": "kako",
-   "lemma": "kako",
-   "en": "how"
+   "form": "uopće nije",
+   "lemma": "uopće ne",
+   "en": "not at all"
   },
   {
-   "form": "unutra",
-   "lemma": "unutra",
-   "en": "inside"
+   "form": "još nije",
+   "lemma": "još ne",
+   "en": "not yet"
+  },
+  {
+   "form": "više nije",
+   "lemma": "više ne",
+   "en": "not anymore"
   }
  ],
  "writing": [
@@ -4089,5 +6396,80 @@
     "ec08.where"
    ]
   }
- ]
+ ],
+ "story": {
+  "title": "Kakvo je vrijeme?",
+  "en": "What's the weather like?",
+  "lines": [
+   {
+    "id": "ec08.story1",
+    "hr": "Kakvo je vrijeme?",
+    "en": "What's the weather like?",
+    "who": "ivan"
+   },
+   {
+    "id": "ec08.story2",
+    "hr": "Vani je hladno. Pada kiša i puše vjetar.",
+    "en": "It's cold outside. It's raining and the wind is blowing.",
+    "who": "ana",
+    "ask": {
+     "prompt": "Would you go out?",
+     "options": [
+      "Only with a good jacket.",
+      "Yes, to the beach."
+     ],
+     "answer": "Only with a good jacket.",
+     "explain": "Cold, rain and wind."
+    }
+   },
+   {
+    "id": "ec08.story3",
+    "hr": "Fleka ide van svaki dan.",
+    "en": "Fleka goes out every day.",
+    "who": "ivan"
+   },
+   {
+    "id": "ec08.story4",
+    "hr": "Danas ne. Danas je stvarno hladno.",
+    "en": "Not today. Today it's really cold.",
+    "who": "ana"
+   },
+   {
+    "id": "ec08.story5",
+    "hr": "Fleka otvara prozor.",
+    "en": "Fleka is opening the window."
+   },
+   {
+    "id": "ec08.story6",
+    "hr": "Ne, Fleka! Unutra je toplo!",
+    "en": "No, Fleka! It's warm in here!",
+    "who": "ana",
+    "ask": {
+     "prompt": "Why is Ana upset?",
+     "options": [
+      "It's too hot.",
+      "The warm air is getting out.",
+      "She wants to go out."
+     ],
+     "answer": "The warm air is getting out.",
+     "explain": "Unutra je toplo: it's warm inside. Now the window is open."
+    }
+   },
+   {
+    "id": "ec08.story7",
+    "hr": "Unutra više nije toplo.",
+    "en": "It isn't warm inside anymore.",
+    "ask": {
+     "prompt": "What's it like inside now?",
+     "options": [
+      "cold",
+      "hot",
+      "sunny"
+     ],
+     "answer": "cold",
+     "explain": "više nije toplo: not warm anymore."
+    }
+   }
+  ]
+ }
 }

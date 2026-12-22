@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checks the course's Croatian against two open dictionaries.
 
-1. Spelling: every word in sentences, accepted answers, taught forms and writing examples must be in the
-   Croatian Hunspell dictionary (krunose/hunspell-hr).
+1. Spelling: every word in sentences, stories, accepted answers, taught forms and writing examples must be in the
+   Croatian Hunspell dictionary (krunose/hunspell-hr). So must every word with č, ć, š, ž or đ on a teaching card.
 2. Forms: every taught form ("kavu" = A sg of kava) must match a paradigm in UniMorph, which comes from
    Wiktionary (unimorph/hbs), or in Apertium (apertium/apertium-hbs). What neither knows is listed in
    reviewed.json, with why it is right.
@@ -44,7 +44,13 @@ ADJ = {"masc": r"ADJ;.*MASC.*NOM.*SG|ADJ;.*NOM.*MASC.*SG", "fem": r"ADJ;.*FEM.*N
        "masc before a noun, or plural (men or mixed)": r"ADJ;.*MASC.*NOM|ADJ;.*NOM.*MASC",
        "fem A": r"ADJ;.*FEM.*ACC.*SG|ADJ;.*ACC.*FEM.*SG",
        "A, male person or animal": r"ADJ;.*MASC.*(ACC|GEN).*SG|ADJ;.*(ACC|GEN).*MASC.*SG",
-       "plural (only women)": r"ADJ;.*FEM.*NOM.*PL|ADJ;.*NOM.*FEM.*PL"}
+       "plural (only women)": r"ADJ;.*FEM.*NOM.*PL|ADJ;.*NOM.*FEM.*PL",
+       "fem G": r"ADJ;.*FEM.*GEN.*SG|ADJ;.*GEN.*FEM.*SG",
+       "fem DL": r"ADJ;.*FEM.*(DAT|LOC|ESS).*SG|ADJ;.*(DAT|LOC|ESS).*FEM.*SG",
+       "masc or neut DL": r"ADJ;.*(MASC|NEUT).*(DAT|LOC|ESS).*SG|ADJ;.*(DAT|LOC|ESS).*(MASC|NEUT).*SG"}
+# From EC 20 on, three endings are also the genitive; the dictionaries list the same form either way.
+SAME = {"fem G, or plural (only women)": "plural (only women)", "neut, fem G, or plural (only women)": "neut, or plural (only women)",
+        "A, male person or animal, or G": "A, male person or animal", "neut, or fem G": "neut"}
 
 
 def fetch(name):
@@ -81,7 +87,9 @@ APERTIUM = {"N sg": ["n|np", "sg", "nom"], "A sg": ["n|np", "sg", "acc"], "G sg"
             "neut": ["adj|det|prn|num", "nt", "sg", "nom"], "neut, or plural (only women)": ["adj|det|prn|num", "nt", "sg", "nom"],
             "masc before a noun, or plural (men or mixed)": ["adj|det|prn|num", "m|ma|mi", "nom"],
             "fem A": ["adj|det|prn|num", "f", "sg", "acc"], "A, male person or animal": ["adj|det|prn|num", "m|ma", "sg", "acc|gen"],
-            "plural (only women)": ["adj|det|prn|num", "f", "pl", "nom"], "N": ["prn", "nom"], "A": ["prn", "acc"]}
+            "plural (only women)": ["adj|det|prn|num", "f", "pl", "nom"], "N": ["prn", "nom"], "A": ["prn", "acc"],
+            "fem G": ["adj|det|prn|num", "f", "sg", "gen"],
+            "fem DL": ["adj|det|prn|num", "f", "sg", "dat|loc"], "masc or neut DL": ["adj|det|prn|num", "m|ma|mi|nt", "sg", "dat|loc"]}
 
 
 class Apertium:
@@ -143,15 +151,27 @@ def croatian_words(chapters):
     for ch in chapters:
         for s in ch["sentences"]:
             add(s["hr"], s["id"])
+        for line in ch.get("story", {}).get("lines", []):
+            add(line["hr"], line["id"])
         for e in ch["exercises"]:
             if e["kind"] in ("translate", "build"):
                 for a in e["answers"]:
                     add(a, e["id"])
+            elif e["kind"] == "ask" and e["en"].startswith("Choose"):
+                add(e["answer"], e["id"])
         for lemma, forms in ch["forms"].items():
             for form, tag in forms:
                 add(form, f"{ch['id']} {lemma} ({tag})")
         for w in ch["writing"]:
             add(w["example"], w["id"])
+        for p in ch["grammarPoints"]:
+            for card in p["teach"]:
+                question = card.get("question", {})
+                for text in [p["rule"], *card["text"], *(c for row in card.get("table", []) for c in row),
+                             question.get("prompt", ""), question.get("answer", "")]:
+                    for word in WORD.findall(text.replace("**", "")):
+                        if re.search("[čćšžđ]", word.lower()):
+                            used.setdefault(word, f"{p['id']} card")
     return used
 
 
@@ -184,11 +204,14 @@ def main():
     for lemma, fs in forms.items():
         second = apertium.forms(lemma)
         for (form, tag), where in fs.items():
+            tag = SAME.get(tag, tag)
             if f"{lemma} {form}" in reviewed["forms"] or lemma in reviewed["lemmas"]:
                 continue
             features = paradigms[lemma].get(plain(form), set()) if lemma in paradigms else set()
             if lemma in paradigms and tag == "A, male person or animal":
                 features = features | paradigms[lemma].get(plain(form) + "a", set())  # it lists velikoga for velikog
+            if lemma in paradigms and tag == "masc or neut DL":
+                features = features | paradigms[lemma].get(plain(form) + "u", set()) | paradigms[lemma].get(plain(form) + "e", set())
             if tag in NOUN:
                 ok = all(any(x in features for x in group) for group in NOUN[tag])
             elif tag in VERB:

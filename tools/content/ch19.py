@@ -1,0 +1,228 @@
+"""EC 19: your, our, his, her, their, svoj, and Ana's: Anin, Ivanov."""
+from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, means, names, noun_a, noun_alive, show)
+
+noun_a("adresa", "adresu", "adrese", "adresi")
+noun_alive("susjed", "susjeda", "susjedu")
+
+
+def owner(lemma, stem, e=False):
+    """A possessive with its forms: tvoj, tvoja, tvoje ... (e = after a soft letter)."""
+    o = "e" if e else "o"
+    LEX[lemma] = [[lemma, "masc"], [stem + "a", "fem"], [stem + o, "neut"], [stem + "u", "fem A"],
+                  [stem + o + "g", "A, male person or animal"], [stem + "oj", "fem DL"], [stem + o + "m", "masc or neut DL"]]
+
+
+for lemma in ["tvoj", "svoj", "naš", "vaš"]:
+    owner(lemma, lemma, e=True)
+for lemma in ["njegov", "njezin", "njihov", "Anin", "bakin", "mamin", "Ivanov", "Goranov", "bratov", "Markov"]:
+    owner(lemma, lemma)
+# svog and tvog are the short forms everyone uses, like mog.
+for lemma in ["tvoj", "svoj"]:
+    short = lemma[:-2] + "og", lemma[:-2] + "om"
+    LEX[lemma] += [[short[0], "A, male person or animal"], [short[1], "masc or neut DL"]]
+means("""
+adresa: address
+susjed: neighbour
+tvoj: your (a friend's)
+vaš: your (polite, several)
+naš: our
+njegov: his
+njezin: her
+njihov: their
+svoj: one's own
+bakin: Grandma's
+mamin: Mom's
+bratov: my brother's
+""")
+names("Anin", "Ivanov", "Goranov", "Markov")
+LEX["čiji"] = [["čiji", "masc"], ["čija", "fem"], ["čije", "neut"]]
+means("""
+čiji: whose
+""")
+decoys("""
+tvoj: vaš
+tvoja: vaša
+tvoje > vaše
+naša > vaša
+naš > vaš
+naše > vaše
+njegov: njezin
+njegova: njezina
+njegovo > njezino
+njihov > njegov
+njihova > njegova
+svog > njegovog
+svoju > njegovu
+svoj > njezin
+bakin > mamin
+bakina > mamina
+""")
+
+CH = chapter(19, [
+    P("your-our", "Your dog, our house", "tvoj is your to a friend, vaš politely or to several people, naš is our. They change like moj; naš and vaš take -e: naše more.",
+      T("You know **moj, moja, moje**. *Your* depends on who you're talking to:",
+        table=[["ti", "**tvoj** pas", "a friend's dog"], ["vi", "**vaš** pas", "a stranger's dog"]],
+        de="**dein** Hund, **Ihr** Hund. vaš is also **euer**.",
+        q=Q("You ask your professor: Gdje je ___ auto?", ["vaš", "tvoj"], "vaš", "Whoever you say vi to gets vaš.", en="Where is your car?")),
+      BITE,
+      T("**Our** is naš. Which form does each noun get?",
+        table=[["naš pas", "naš**a** kuća", "naš**e** more"], ["our dog", "our house", "our sea"]],
+        q=Q("___ baka kuha juhu.", ["Naša", "Naš"], "Naša", "baka is feminine: naša. After š, the neuter ends in -e: naše.", en="Our grandma is cooking soup.")),
+      goal="Say your and our."),
+    P("his-her", "His, her, their", "njegov is his, njezin her, njihov their. The ending goes with the thing, not the owner: njegova sestra, njezin brat.",
+      T("Careful, two things are at work here:",
+        table=[["Goran", "**njegov** pas", "**njegova** kuća"], ["Ana", "**njezin** pas", "**njezina** kuća"]],
+        de="**sein** Hund, **seine** Tür; **ihr** Hund, **ihre** Tür. The word tells you the owner, the ending goes with the thing.",
+        q=Q("Ivan has a sister. ___ sestra radi u Splitu.", ["Njegova", "Njezina"], "Njegova", "The owner is a man, so njegov-. sestra is feminine, so -a.",
+            en="His sister works in Split.")),
+      BITE,
+      T("**Their** is **njihov**, whoever they are. For *her*, you'll often hear the short **njen** too:",
+        table=[["Ana i Ivan", "**njihov** stan", "their apartment"]],
+        de="German says **ihr** for both *her* and *their*. Croatian keeps them apart: njezin, njihov.",
+        q=Q("Ana and Ivan have a dog. ___ pas je Fleka.", ["Njihov", "Njezin"], "Njihov", "Two owners: njihov.", en="Their dog is Fleka.")),
+      goal="Say whose dog or house it is."),
+    P("svoj", "Your own: svoj", "If it belongs to whoever is doing something, use svoj: Ana voli svog psa. Njezinog would be another woman's dog.",
+      T("Whose dog does Ana love?",
+        table=[["Ana voli **svog** psa.", "her own dog"], ["Ana voli **njezinog** psa.", "another woman's dog"]],
+        de="Sie liebt **ihren** Hund: German leaves it open. Croatian doesn't: her own is svoj.",
+        q=Q("Goran washes his own car. Goran pere ___ auto.", ["svoj", "njegov"], "svoj", "The owner is the one who does the washing. njegov auto would be some other man's car.",
+            en="Goran is washing his car.")),
+      BITE,
+      T("It works for everyone, even for *my* and *your*:",
+        table=[["Čekam **svoju** sestru.", "I'm waiting for my sister."], ["Tražiš **svoj** ključ.", "You're looking for your key."]],
+        q=Q("Is *Čekam moju sestru* wrong?", ["No, but svoju is better.", "Yes, completely."], "No, but svoju is better.",
+            "You'll hear it all the time, and Fleka accepts it. But when it's your own, svoj is the better choice.")),
+      goal="Say that someone's doing something with their own things."),
+    P("anin", "Ana's dog, Ivan's car", "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov.",
+      T("English glues on *'s*. Croatian glues on **-in** when the owner ends in -a:",
+        table=[["Ana", "An**in** pas", "Ana's dog"], ["baka", "bak**in** kolač", "Grandma's cake"], ["mama", "mam**ina** torba", "Mom's bag"]],
+        de="**Annas** Hund, **Omas** Kuchen. In Croatian, it's an adjective: Anin pas, Anin**a** kuća.",
+        q=Q("*Ana's sister*", ["Anina sestra", "Ana sestra"], "Anina sestra", "Ana + in, and -a because sestra is feminine.")),
+      BITE,
+      T("Everybody else gets **-ov**:",
+        table=[["Ivan", "Ivan**ov** auto", "Ivan's car"], ["Goran", "Goran**ova** kuća", "Goran's house"], ["Marko", "Mark**ov** pas", "Marko's dog"],
+               ["brat", "brat**ov** stan", "my brother's apartment"]],
+        q=Q("*Goran's bag is heavy.* ___ torba je teška.", ["Goranova", "Goranina"], "Goranova", "Goran doesn't end in -a, so it's -ov, and -a for torba.")),
+      goal="Say whose thing it is by name."),
+    P("change", "In our house, for Ana's brother", "Possessives change like adjectives: našu kuću, tvog brata, u našoj kući, u Ivanovom autu.",
+      T("Nothing new here, only new words in old endings:",
+        table=[["object", "Čekam tvoj**u** sestru.", "Poznajem Anin**og** brata."], ["where", "u naš**oj** kući", "u Ivanov**om** autu"]],
+        q=Q("Fleka spava u ___ kući.", ["našoj", "našu"], "našoj", "He's in there already: naš**oj**, like velik**oj**.", en="Fleka is sleeping in our house.")),
+      T("After š and j, the -o- turns into -e-, as you know: **našeg** brata, u **našem** gradu. tvoj has short forms like moj: **tvog**, **tvom**.",
+        q=Q("Poznajem ___ susjeda. (*susjed* is a neighbour.)", ["vašeg", "vašog"], "vašeg", "š wants an e: vašeg.", en="I know your neighbour.")),
+      goal="Use your, our and Ana's in any sentence."),
+], {
+    "title": "Whose is it?",
+    "paragraphs": [
+        "tvoj (to a friend), vaš (polite or several), naš (our), njegov (his), njezin or njen (her), njihov (their). They change like moj.",
+        "The ending goes with the thing that's owned: njegova sestra, njezin brat.",
+        "svoj is one's own: use it when the owner is the subject. Ana voli svog psa.",
+        "For names and family, add -in to words in -a (Anin, bakin) and -ov to the others (Ivanov, bratov). They only work for a single word.",
+        "After š and j, o becomes e: naše more, našeg brata, u našem gradu.",
+    ],
+    "table": {"head": ["", "Masculine", "Feminine", "Neuter"], "rows": [
+        ["your", "tvoj, vaš", "tvoja, vaša", "tvoje, vaše"], ["our", "naš", "naša", "naše"], ["his", "njegov", "njegova", "njegovo"],
+        ["her", "njezin", "njezina", "njezino"], ["their", "njihov", "njihova", "njihovo"], ["Ana's", "Anin", "Anina", "Anino"], ["Ivan's", "Ivanov", "Ivanova", "Ivanovo"]]},
+    "examples": ["Kako se zove tvoj pas?", "Njegova sestra živi u Splitu.", "Ana voli svog psa.", "Ivanov auto je crven."],
+}, [
+    # Your
+    S("Kako se zove tvoj pas?", "What's your dog's name? (to a friend)", "your-our", pick=("tvoj", ["tvoj", "tvoja", "tvog"]), mean=["What's your dog's name? (polite)"]),
+    S("Gdje je vaš auto?", "Where is your car? (polite)", "your-our", pick=("vaš", ["vaš", "vaša", "vašeg"]), mean=["Where is your car? (to a friend)"]),
+    S("Tvoja kava je na stolu.", "Your coffee is on the table. (to a friend)", "your-our", pick=("Tvoja", ["Tvoja", "Tvoj", "Tvoje"]),
+      mean=["My coffee is on the table."], alt=["Tvoja je kava na stolu."]),
+    S("Vaše pivo je hladno.", "Your beer is cold. (polite)", "your-our", pick=("Vaše", ["Vaše", "Vaša", "Vaš"]), mean=["Your beer is cold. (to a friend)"],
+      alt=["Vaše je pivo hladno."]),
+    S("Vaša kuća je lijepa.", "Your house is beautiful. (polite)", "your-our", pick=("Vaša", ["Vaša", "Vaš", "Vaše"]), mean=["Your house is beautiful. (to a friend)"],
+      alt=["Vaša je kuća lijepa."]),
+    S("Tvoj brat je visok.", "Your brother is tall. (to a friend)", "your-our", pick=("Tvoj", ["Tvoj", "Tvoja", "Tvog"]), mean=["My brother is tall."],
+      alt=["Tvoj je brat visok."]),
+    # Our
+    S("Naša kuća je mala.", "Our house is small.", "your-our", bite=2, pick=("Naša", ["Naša", "Naš", "Naše"]), mean=["Your house is small. (polite)"],
+      alt=["Naša je kuća mala."]),
+    S("Naš vlak dolazi.", "Our train is coming.", "your-our", bite=2, pick=("Naš", ["Naš", "Naša", "Naše"]), mean=["Your train is coming. (polite)"]),
+    S("Naše more je toplo.", "Our sea is warm.", "your-our", bite=2, pick=("Naše", ["Naše", "Našo", "Naša"]), alt=["Naše je more toplo."], mean=["Our house is warm."]),
+    S("Naš pas voli ribu.", "Our dog loves fish.", "your-our", bite=2, pick=("Naš", ["Naš", "Naša", "Našeg"]), mean=["Your dog loves fish. (polite)"]),
+    S("Naša baka živi na otoku.", "Our grandma lives on an island.", "your-our", bite=2, pick=("Naša", ["Naša", "Naš"]), mean=["My grandma lives on an island."]),
+    # His, her
+    S("Njegova sestra živi u Splitu.", "His sister lives in Split.", "his-her", pick=("Njegova", ["Njegova", "Njegov", "Njezina"]), mean=["Her sister lives in Split."]),
+    S("Njezin brat je glumac.", "Her brother is an actor.", "his-her", pick=("Njezin", ["Njezin", "Njezina", "Njegov"]), alt=["Njezin je brat glumac."],
+      mean=["His brother is an actor."]),
+    S("Njegov auto je spor.", "His car is slow.", "his-her", pick=("Njegov", ["Njegov", "Njegova", "Njezin"]), alt=["Njegov je auto spor."], mean=["Her car is slow."]),
+    S("Njezina torba je prazna.", "Her bag is empty.", "his-her", pick=("Njezina", ["Njezina", "Njezin", "Njegova"]), alt=["Njezina je torba prazna."],
+      mean=["His bag is empty."]),
+    S("Gdje je njegov telefon?", "Where is his phone?", "his-her", pick=("njegov", ["njegov", "njegova", "njezin"]), mean=["Where is her phone?"]),
+    # Their
+    S("Njihov stan je velik.", "Their apartment is big.", "his-her", bite=2, pick=("Njihov", ["Njihov", "Njihova", "Njezin"]), alt=["Njihov je stan velik."],
+      mean=["Her apartment is big."]),
+    S("Njihova kuća je na moru.", "Their house is at the seaside.", "his-her", bite=2, pick=("Njihova", ["Njihova", "Njihov", "Njezina"]),
+      alt=["Njihova je kuća na moru."], mean=["Her house is at the seaside."]),
+    S("Njihov pas je jako star.", "Their dog is very old.", "his-her", bite=2, pick=("Njihov", ["Njihov", "Njihova", "Njegov"]), alt=["Njihov je pas jako star."],
+      mean=["His dog is very old."]),
+    S("Njihova mama radi u bolnici.", "Their mom works in a hospital.", "his-her", bite=2, pick=("Njihova", ["Njihova", "Njihov", "Njezina"]),
+      mean=["Our mom works in a hospital."]),
+    # svoj: he and she
+    S("Ana voli svog psa.", "Ana loves her dog. (her own)", "svoj", pick=("svog", ["svog", "njezinog", "svoj"]), mean=["Ana loves her dog. (another woman's)"]),
+    S("Goran pere svoj auto.", "Goran is washing his car. (his own)", "svoj", pick=("svoj", ["svoj", "njegov", "svog"]), mean=["Goran is washing his car. (another man's)"]),
+    S("Baka traži svoju torbu.", "Grandma is looking for her bag. (her own)", "svoj", pick=("svoju", ["svoju", "njezinu", "svoja"]),
+      mean=["Grandma is looking for her bag. (another woman's)"]),
+    S("Ivan piše svojoj sestri.", "Ivan is writing to his sister. (his own)", "svoj", pick=("svojoj", ["svojoj", "njegovoj", "svoju"]),
+      mean=["Ivan is writing to his sister. (another man's)"]),
+    S("Goran vozi njegov auto.", "Goran is driving his car. (another man's)", "svoj", pick=("njegov", ["njegov", "svoj"]), mean=["Goran is driving his car. (his own)"],
+      why="The car belongs to someone else, so not svoj: njegov."),
+    # svoj: everyone else
+    S("Čekam svoju sestru.", "I'm waiting for my sister.", "svoj", bite=2, pick=("svoju", ["svoju", "svoja", "svoj"]), alt=["Čekam moju sestru.", "Čekam sestru."],
+      mean=["I'm waiting for your sister. (to a friend)"]),
+    S("Volim svoj posao.", "I love my job.", "svoj", bite=2, pick=("svoj", ["svoj", "svog", "svoju"]), alt=["Volim moj posao."], mean=["I love your job. (to a friend)"]),
+    S("Tražim svoj telefon.", "I'm looking for my phone.", "svoj", bite=2, pick=("svoj", ["svoj", "svog", "svoju"]), alt=["Tražim moj telefon.", "Tražim telefon."],
+      mean=["I'm looking for your phone. (to a friend)"]),
+    S("Volimo svoj grad.", "We love our city.", "svoj", bite=2, pick=("svoj", ["svoj", "svog", "svoju"]), alt=["Volimo naš grad."], mean=["We love your city. (polite)"]),
+    # Ana's
+    S("Anin pas spava.", "Ana's dog is sleeping.", "anin", pick=("Anin", ["Anin", "Anina", "Ana"]), mean=["Ana and the dog are sleeping."]),
+    S("Anina sestra živi u Berlinu.", "Ana's sister lives in Berlin.", "anin", pick=("Anina", ["Anina", "Anin", "Anu"]), mean=["Ana lives in Berlin."]),
+    S("Bakin kolač je odličan.", "Grandma's cake is excellent.", "anin", pick=("Bakin", ["Bakin", "Bakina", "Baka"]), alt=["Bakin je kolač odličan."],
+      mean=["Mom's cake is excellent."]),
+    S("Mamina torba je u autu.", "Mom's bag is in the car.", "anin", pick=("Mamina", ["Mamina", "Mamin", "Mama"]), alt=["Mamina je torba u autu."],
+      mean=["Grandma's bag is in the car."]),
+    S("Čiji je to pas?", "Whose dog is that?", "anin", mean=["Who is that dog?"], wrong=["Tko", "ta"], pick=("Čiji", ["Čiji", "Čija", "Tko"]),
+      ask=[("Choose the answer.", ["Anin.", "Ana."], "Anin.", "Whose? Ana's: Anin.")]),
+    # Ivan's
+    S("Ivanov auto je crven.", "Ivan's car is red.", "anin", bite=2, pick=("Ivanov", ["Ivanov", "Ivanin", "Ivan"]), alt=["Ivanov je auto crven."], mean=["Ana's car is red."]),
+    S("Goranova kuća je nova.", "Goran's house is new.", "anin", bite=2, pick=("Goranova", ["Goranova", "Goranov", "Goranina"]), alt=["Goranova je kuća nova."],
+      mean=["Our house is new."]),
+    S("Markov pas je jako velik.", "Marko's dog is very big.", "anin", bite=2, pick=("Markov", ["Markov", "Markin", "Marko"]), alt=["Markov je pas jako velik."],
+      mean=["Goran's dog is very big."]),
+    S("Bratov stan je mali.", "My brother's apartment is small.", "anin", bite=2, pick=("Bratov", ["Bratov", "Bratova", "Bratin"]), alt=["Bratov je stan mali.", "Stan mog brata je mali."],
+      mean=["My sister's apartment is small."]),
+    S("To je Ivanova jakna.", "That's Ivan's jacket.", "anin", bite=2, pick=("Ivanova", ["Ivanova", "Ivanov", "Ivanina"]), mean=["That's Ana's jacket."]),
+    # In all their forms
+    S("Čekam tvoju sestru.", "I'm waiting for your sister. (to a friend)", "change", pick=("tvoju", ["tvoju", "tvoja", "tvojoj"]), mean=["I'm waiting for my sister."]),
+    S("Poznajem vašeg susjeda.", "I know your neighbour. (polite)", "change", pick=("vašeg", ["vašeg", "vaš", "vašog"]), mean=["Your neighbour knows me. (polite)"]),
+    S("Fleka spava u našoj kući.", "Fleka is sleeping in our house.", "change", pick=("našoj", ["našoj", "našu", "našem"]), mean=["Fleka is sleeping in your house. (polite)"]),
+    S("Novac je u Ivanovom autu.", "The money is in Ivan's car.", "change", pick=("Ivanovom", ["Ivanovom", "Ivanov", "Ivanovoj"]), mean=["The money is in Ana's car."]),
+    S("Poznajem Aninog brata.", "I know Ana's brother.", "change", pick=("Aninog", ["Aninog", "Anin", "Aninom"]), mean=["Ana knows my brother."]),
+    S("Goran radi u tvojoj školi.", "Goran works at your school. (to a friend)", "change", pick=("tvojoj", ["tvojoj", "tvoju", "tvom"]), mean=["Goran works at our school."]),
+    S("U našem gradu je hladno.", "It's cold in our city.", "change", pick=("našem", ["našem", "naš", "našoj"]), alt=["Hladno je u našem gradu."], mean=["It's cold in our house."]),
+    # Practice
+    X("Naš susjed uvijek pjeva.", "Our neighbour is always singing.", "your-our", bite=2, pick=("Naš", ["Naš", "Naša", "Našeg"]), mean=["Your neighbour is always singing. (polite)"]),
+    X("Njezin novi stan je preskup.", "Her new apartment is too expensive.", "his-her", pick=("Njezin", ["Njezin", "Njezina"]), mean=["His new apartment is too expensive."]),
+    X("Goran ne voli svoj posao.", "Goran doesn't like his job. (his own)", "svoj", pick=("svoj", ["svoj", "njegov"]), mean=["Goran doesn't like his job. (another man's)"]),
+    X("Ana daje svom psu vodu.", "Ana is giving her dog some water. (her own)", "svoj", pick=("svom", ["svom", "svog", "njezinom"]), mean=["Ana is giving her dog some water. (another woman's)"]),
+    X("Mamin brat živi u Austriji.", "Mom's brother lives in Austria.", "anin", pick=("Mamin", ["Mamin", "Mamina"]), mean=["Mom lives in Austria."]),
+    X("Bakina kuća je u malom selu.", "Grandma's house is in a small village.", "anin", pick=("Bakina", ["Bakina", "Bakin"]), alt=["Bakina je kuća u malom selu."],
+      mean=["Grandma's house is in a big city."]),
+    X("Idemo u Aninu kuću.", "We're going to Ana's house.", "change", pick=("Aninu", ["Aninu", "Aninoj", "Anina"]), mean=["We're in Ana's house."]),
+    X("Pomažem tvom bratu.", "I'm helping your brother. (to a friend)", "change", pick=("tvom", ["tvom", "tvog", "tvoj"]), mean=["Your brother is helping me. (to a friend)"]),
+    X("Trebam vašu adresu.", "I need your address. (polite)", "change", pick=("vašu", ["vašu", "vaša", "vašoj"]), alt=["Treba mi vaša adresa."], mean=["I need your address. (to a friend)"]),
+    X("Goranov brat je sličan Goranu.", "Goran's brother is like Goran.", "anin", bite=2, pick=("Goranov", ["Goranov", "Goranova"]), mean=["Goran is waiting for his brother."]),
+], Story("Čiji je Fleka?", "Whose dog is Fleka?",
+    L("baka", "Fleka je u mojoj kuhinji!", "Fleka is in my kitchen!"),
+    L("ivan", "To nije moj pas. To je Anin pas.", "That's not my dog. That's Ana's dog.",
+      ask=("Whose dog is he, according to Ivan?", ["Ana's", "Ivan's", "Grandma's"], "Ana's", "Anin pas: Ana's dog.")),
+    L("ana", "Danas nije moj pas. Danas je tvoj.", "He isn't my dog today. Today he's yours."),
+    L("baka", "Vaš pas jede moj kolač!", "Your dog is eating my cake!",
+      ask=("Who is she shouting at?", ["Ana and Ivan", "only Ana", "Fleka"], "Ana and Ivan", "vaš: she means both of them.")),
+    L("ivan", "Naš pas voli bakin kolač!", "Our dog loves Grandma's cake!"),
+    L("baka", "To je i moj pas. Dobar je pas.", "He's my dog too. He's a good dog."),
+    L(None, "Fleka voli svoju baku.", "Fleka loves his grandma.",
+      ask=("Whose grandma is she?", ["his own", "somebody else's"], "his own", "**svoju**: Fleka has decided that she's his.")),
+))

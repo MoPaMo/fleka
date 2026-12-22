@@ -1,0 +1,195 @@
+"""EC 20: the genitive: a glass of wine, kod, zbog, bojati se, and my sister's car."""
+from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, adjectives_get_g, chapter, decoys, means, noun_a, noun_thing, show, verbs)
+
+adjectives_get_g()
+LEX["moj"] = [["moj", "masc"], ["moja", "fem"], ["moje", "neut, or fem G"], ["moju", "fem A"], ["mog", "A, male person or animal, or G"],
+              ["mojeg", "A, male person or animal, or G"], ["mojoj", "fem DL"], ["mom", "masc or neut DL"], ["mojem", "masc or neut DL"]]
+for lemma, g, dl in [("kraj", "kraja", "kraju"), ("broj", "broja", "broju"), ("vrh", "vrha", "vrhu"), ("centar", "centra", "centru")]:
+    noun_thing(lemma, g, dl)
+for lemma, a, g, dl in [("ulica", "ulicu", "ulice", "ulici")]:
+    noun_a(lemma, a, g, dl)
+verbs("bojati boji")
+means("""
+kraj: end, edge
+broj: number
+vrh: top
+centar: centre
+ulica: street
+kod: at someone's place, with
+zbog: because of
+bojati: to be afraid
+""")
+show("""
+bojati: bojati se (boji se)
+centar: centar (centra)
+""")
+decoys("""
+kave: kava
+vina > vode
+vode > vina
+bake > baka
+kiše: snijega
+sestre > brata
+brata > sestre
+zbog > kod
+kod > zbog
+bojim > smijem
+boji > smije
+kraj > vrh
+psa > zubara
+""")
+
+CH = chapter(20, [
+    P("of", "A glass of wine: of is an ending", "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma.",
+      T("You've been saying **čašu vode** for a while. Where is the *of*?",
+        table=[["voda", "čaša vod**e**", "a glass of water"], ["kava", "šalica kav**e**", "a cup of coffee"]],
+        de="das Ende **des** Films, die Farbe **der** Tür: German puts the *of* into the article, Croatian into the noun.",
+        q=Q("*kraj* is the end. Kraj ___ je tužan. (knjiga)", ["knjige", "knjigu"], "knjige", "The end *of* the book: -a becomes -e. This is the genitive, G for short.",
+            en="The end of the book is sad.")),
+      BITE,
+      T("All other nouns get an **-a**. You know that form: it's the one from *Imam psa*.",
+        table=[["vino", "čaša vin**a**", "a glass of wine"], ["film", "kraj film**a**", "the end of the movie"], ["telefon", "broj telefon**a**", "a phone number"]],
+        q=Q("*centar* is the centre, *grad* a city. *The city centre*: centar ___.", ["grada", "grad"], "grada", "The centre *of* the city: grad**a**.")),
+      goal="Order a glass of wine, and talk about the end of a movie."),
+    P("kod", "At Grandma's: kod", "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće.",
+      T("**kod** is where you are when you're at someone's place:",
+        table=[["baka", "Ana je **kod** bak**e**.", "Ana is at Grandma's."], ["brat", "Spavam **kod** brat**a**.", "I'm sleeping at my brother's."]],
+        de="**bei** der Oma, **beim** Zahnarzt: kod is bei.",
+        q=Q("Ivan je kod ___. (zubar)", ["zubara", "zubaru"], "zubara", "At the dentist's: kod, and the of-form.", en="Ivan is at the dentist's.")),
+      BITE,
+      T("**kod kuće** is *at home*, the same as doma. And things can be **kod** someone too: that person has them right now.",
+        table=[["**Kod kuće** sam.", "I'm at home."], ["Ključ je **kod** An**e**.", "Ana has the key."]],
+        q=Q("*Telefon je kod mame.* Where is your phone?", ["Mom has it.", "It belongs to Mom."], "Mom has it.", "kod says who has it on them, not who owns it.")),
+      goal="Say whose place you're at, and that you're at home."),
+    P("because", "Because of the rain, afraid of dogs", "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa.",
+      T("Why are you late? **zbog** gives the reason:",
+        table=[["kiša", "**zbog** kiš**e**", "because of the rain"], ["snijeg", "**zbog** snijeg**a**", "because of the snow"]],
+        de="**wegen** des Regens: wegen takes the genitive too, at least in good German.",
+        q=Q("Ne spavam zbog ___. (kava)", ["kave", "kavu"], "kave", "zbog wants the of-form: kave.", en="I can't sleep because of the coffee.")),
+      BITE,
+      T("**bojati se (boji se)** is to be afraid. What you're afraid *of* takes the same form:",
+        table=[["Bojim se ps**a**.", "I'm afraid of the dog."], ["Ana se boji vod**e**.", "Ana is afraid of water."]],
+        q=Q("*Goran is afraid of the dentist.*", ["Goran se boji zubara.", "Goran se boji zubaru."], "Goran se boji zubara.", "Afraid *of*: the of-form. And se goes second.")),
+      goal="Give a reason, and say what you're afraid of."),
+    P("whose", "My sister's car", "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata.",
+      T("*Ana's car* is Anin auto. But *my sister's car*?",
+        table=[["Ana", "Anin auto"], ["moja sestra", "auto moj**e** sestr**e**"]],
+        de="das Auto mein**er** Schwester: the same order as in German.",
+        q=Q("*my mom's bag*", ["torba moje mame", "torba moja mama"], "torba moje mame", "moja mama becomes moj**e** mam**e**: -e, -e.")),
+      BITE,
+      T("With a man it's **mog** and **-a**. You know both from *Čekam mog brata*:",
+        table=[["moj brat", "kuća mo**g** brat**a**", "my brother's house"], ["moj susjed", "pas mo**g** susjed**a**", "my neighbour's dog"]],
+        q=Q("Telefon ___ brata je ovdje.", ["mog", "moj"], "mog", "*of* my brother: mog brata.", en="My brother's phone is here.")),
+      goal="Say that something belongs to your sister or your brother."),
+    P("adj-g", "A glass of cold water", "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma.",
+      T("The adjective has two endings to offer:",
+        table=[["hladna voda", "čaša hladn**e** vod**e**"], ["dobar film", "kraj dobr**og** film**a**"]],
+        q=Q("Bojim se ___ psa.", ["velikog", "veliki"], "velikog", "Masculine: -og, just as in *Vidim velikog psa*.", en="I'm afraid of the big dog.")),
+      T("After č, ć, š, ž, đ, j it's **-eg** as always. And **ova, ovaj** follow along: kraj **ovog** filma, vrh **ove** planine.",
+        q=Q("*vrh* is the top. Vrh ___ planine je bijel.", ["ove", "ovu"], "ove", "planina is feminine: -e, -e.", en="The top of this mountain is white.")),
+      goal="Order a glass of cold water."),
+], {
+    "title": "The genitive: of, at, because of",
+    "paragraphs": [
+        "of is an ending: nouns in -a take -e (šalica kave), all others -a (čaša vina, kraj filma). Feminine nouns without -a add -i: noći.",
+        "kod (at someone's place, with), zbog (because of) and bojati se (be afraid of) take this form: kod bake, zbog kiše, Bojim se psa.",
+        "kod kuće is at home, like doma. Ključ je kod Ane: Ana has the key.",
+        "When the owner is more than one word, it follows the thing: auto moje sestre, kuća mog brata.",
+        "Adjectives: -e for feminine nouns, -og (or -eg) for the others: čaša hladne vode, kraj dobrog filma.",
+    ],
+    "table": {"head": ["", "of ...", "example"], "rows": [
+        ["voda", "vode", "čaša vode"], ["film", "filma", "kraj filma"], ["vino", "vina", "čaša vina"],
+        ["moja sestra", "moje sestre", "auto moje sestre"], ["moj brat", "mog brata", "kod mog brata"]]},
+    "examples": ["Želim čašu vina.", "Ana je kod bake.", "Zbog kiše smo doma.", "Auto moje sestre je crven."],
+}, [
+    # of: -e
+    S("Želim šalicu kave.", "I'd like a cup of coffee.", "of", pick=("kave", ["kave", "kavu", "kava"]), mean=["I'd like a glass of water."]),
+    S("Trebam čašu vode.", "I need a glass of water.", "of", pick=("čašu", ["čašu", "čaša", "čaše"]), mean=["I need a cup of coffee."], alt=["Treba mi čaša vode."]),
+    S("Kraj knjige je tužan.", "The end of the book is sad.", "of", pick=("knjige", ["knjige", "knjigu", "knjiga"]), mean=["The end of the book is good."]),
+    S("Vrh planine je bijel.", "The top of the mountain is white.", "of", pick=("planine", ["planine", "planinu", "planini"]), mean=["The big mountain is white."]),
+    S("Kuća je na kraju ulice.", "The house is at the end of the street.", "of", pick=("ulice", ["ulice", "ulicu", "ulica"]), mean=["The house is in the street."]),
+    # of: -a
+    S("Želim čašu vina.", "I'd like a glass of wine.", "of", bite=2, pick=("vina", ["vina", "vino", "vinu"]), mean=["I'd like a glass of water."]),
+    S("Kraj filma je dobar.", "The end of the movie is good.", "of", bite=2, pick=("filma", ["filma", "film", "filmu"]), mean=["The end of the book is good."]),
+    S("Trebam broj telefona.", "I need the phone number.", "of", bite=2, pick=("telefona", ["telefona", "telefon", "telefonu"]), mean=["I need the phone."],
+      alt=["Treba mi broj telefona.", "Trebam telefonski broj."]),
+    S("Hotel je u centru grada.", "The hotel is in the city centre.", "of", bite=2, pick=("grada", ["grada", "gradu", "grad"]), mean=["The hotel is in a big city."]),
+    S("Baka pije čašu mlijeka.", "Grandma is drinking a glass of milk.", "of", bite=2, pick=("mlijeka", ["mlijeka", "mlijeko", "mlijeku"]),
+      mean=["Grandma is drinking a glass of wine."]),
+    # kod: people
+    S("Ana je kod bake.", "Ana is at Grandma's.", "kod", pick=("bake", ["bake", "baki", "baku"]), mean=["Ana is going to Grandma's."]),
+    S("Ivan je kod zubara.", "Ivan is at the dentist's.", "kod", pick=("zubara", ["zubara", "zubaru", "zubar"]), mean=["Ivan is going to the dentist.", "Ivan is a dentist."]),
+    S("Spavam kod brata.", "I'm sleeping at my brother's.", "kod", pick=("brata", ["brata", "bratu", "brat"]), mean=["My brother is sleeping at my place."],
+      alt=["Spavam kod svog brata."]),
+    S("Goran je kod sestre.", "Goran is at his sister's.", "kod", pick=("sestre", ["sestre", "sestri", "sestru"]), mean=["Goran is waiting for his sister."],
+      alt=["Goran je kod svoje sestre."]),
+    S("Večeras smo kod Ivana.", "We're at Ivan's tonight.", "kod", pick=("Ivana", ["Ivana", "Ivanu", "Ivan"]), mean=["We're going to Ivan's tonight."]),
+    # kod kuće, kod Ane
+    S("Kod kuće sam.", "I'm at home.", "kod", bite=2, pick=("kuće", ["kuće", "kući", "kuću"]), mean=["I'm going home."], wrong=["kući", "Idem"], alt=["Doma sam.", "Ja sam kod kuće."]),
+    S("Baka je kod kuće.", "Grandma is at home.", "kod", bite=2, pick=("kuće", ["kuće", "kući"]), mean=["Grandma is going home."], alt=["Baka je doma."]),
+    S("Ključ je kod Ane.", "Ana has the key.", "kod", bite=2, pick=("Ane", ["Ane", "Ani", "Anu"]), mean=["The key belongs to Ana."]),
+    S("Telefon je kod mame.", "Mom has the phone.", "kod", bite=2, pick=("mame", ["mame", "mami", "mamu"]), mean=["Mom is on the phone."]),
+    S("Torba je kod Gorana.", "Goran has the bag.", "kod", bite=2, pick=("Gorana", ["Gorana", "Goranu", "Goran"]), mean=["The bag belongs to Goran."]),
+    # zbog
+    S("Zbog kiše smo doma.", "We're at home because of the rain.", "because", pick=("kiše", ["kiše", "kiša", "kišu"]), alt=["Doma smo zbog kiše.", "Zbog kiše smo kod kuće."],
+      mean=["We're at home because of the snow."]),
+    S("Vlak ne vozi zbog snijega.", "The train isn't running because of the snow.", "because", pick=("snijega", ["snijega", "snijeg", "snijegu"]),
+      alt=["Zbog snijega vlak ne vozi."], mean=["The train isn't running because of the rain."]),
+    S("Ne spavam zbog kave.", "I can't sleep because of the coffee.", "because", pick=("kave", ["kave", "kavu", "kavi"]), alt=["Zbog kave ne spavam.", "Ne mogu spavati zbog kave."],
+      mean=["I can't sleep because of the dog."]),
+    S("Ana plače zbog filma.", "Ana is crying because of the movie.", "because", pick=("filma", ["filma", "film", "filmu"]), mean=["Ana is crying because of the book."],
+      alt=["Zbog filma Ana plače."]),
+    S("Goran ne spava zbog psa.", "Goran can't sleep because of the dog.", "because", pick=("psa", ["psa", "psu", "pas"]), mean=["The dog can't sleep because of Goran."],
+      alt=["Zbog psa Goran ne spava.", "Goran ne može spavati zbog psa."]),
+    # bojati se
+    S("Bojim se psa.", "I'm afraid of the dog.", "because", bite=2, pick=("psa", ["psa", "psu", "pas"]), mean=["The dog is afraid of me."], wrong=["psu", "zubara"]),
+    S("Goran se boji zubara.", "Goran is afraid of the dentist.", "because", bite=2, pick=("zubara", ["zubara", "zubaru"]), mean=["The dentist is afraid of Goran."]),
+    S("Fleka se boji vode.", "Fleka is afraid of water.", "because", bite=2, pick=("vode", ["vode", "vodu", "vodi"]), mean=["Fleka loves water."]),
+    S("Ne bojim se vode.", "I'm not afraid of water.", "because", bite=2, pick=("vode", ["vode", "vodu"]), mean=["I'm not afraid of the dog."], alt=["Ja se ne bojim vode."]),
+    S("Baka se ne boji psa.", "Grandma isn't afraid of the dog.", "because", bite=2, pick=("psa", ["psa", "psu"]), mean=["The dog isn't afraid of Grandma."]),
+    # My sister's
+    S("Auto moje sestre je crven.", "My sister's car is red.", "whose", pick=("moje", ["moje", "moja", "moju"]), mean=["My sister has a red car."]),
+    S("Kuća moje bake je stara.", "My grandma's house is old.", "whose", pick=("bake", ["bake", "baka", "baku"]), mean=["My grandma is old."]),
+    S("To je torba moje mame.", "That's my mom's bag.", "whose", pick=("moje", ["moje", "moja", "mojoj"]), mean=["That's my bag."]),
+    S("Pas moje sestre voli ribu.", "My sister's dog loves fish.", "whose", pick=("sestre", ["sestre", "sestra", "sestri"]), mean=["My sister loves fish."]),
+    # My brother's
+    S("Kuća mog brata je nova.", "My brother's house is new.", "whose", bite=2, pick=("mog", ["mog", "moj", "mom"]), mean=["My brother is in the new house."],
+      alt=["Bratova kuća je nova."]),
+    S("Telefon mog brata je ovdje.", "My brother's phone is here.", "whose", bite=2, pick=("brata", ["brata", "brat", "bratu"]), mean=["My brother is here."],
+      alt=["Bratov telefon je ovdje."]),
+    S("Pas mog susjeda uvijek pjeva.", "My neighbour's dog is always singing.", "whose", bite=2, pick=("mog", ["mog", "moj", "mom"]), mean=["My neighbour is always singing to the dog."]),
+    S("To je auto mog prijatelja.", "That's my friend's car.", "whose", bite=2, pick=("mog", ["mog", "moj", "mom"]), mean=["That's my car."]),
+    # Adjectives
+    S("Želim čašu hladne vode.", "I'd like a glass of cold water.", "adj-g", pick=("hladne", ["hladne", "hladnu", "hladna"]), mean=["I'd like a glass of cold milk."]),
+    S("Bojim se velikog psa.", "I'm afraid of the big dog.", "adj-g", pick=("velikog", ["velikog", "veliki", "velikom"]), mean=["I'm afraid of the big horse."]),
+    S("Kraj ovog filma je tužan.", "The end of this movie is sad.", "adj-g", pick=("ovog", ["ovog", "ovaj", "ovom"]), mean=["The end of this book is sad."]),
+    S("Vrh ove planine je bijel.", "The top of this mountain is white.", "adj-g", pick=("ove", ["ove", "ovu", "ova"]), mean=["This mountain is big and white."]),
+    S("Goran se boji moje bake.", "Goran is afraid of my grandma.", "adj-g", pick=("moje", ["moje", "moja", "mojoj"]), mean=["My grandma is afraid of Goran."]),
+    S("Hotel je u centru velikog grada.", "The hotel is in the centre of a big city.", "adj-g", pick=("velikog", ["velikog", "velikom", "veliki"]),
+      mean=["The hotel is at the end of a long street."]),
+    # Practice
+    X("Želim čašu crnog vina.", "I'd like a glass of red wine.", "adj-g", pick=("crnog", ["crnog", "crno", "crnom"]), mean=["I'd like a glass of white wine."]),
+    X("Zbog jake kiše ne idemo na plažu.", "Because of the heavy rain, we're not going to the beach.", "adj-g because", pick=("jake", ["jake", "jaku", "jaka"]),
+      alt=["Ne idemo na plažu zbog jake kiše."], mean=["Because of the strong wind, we're not going to the beach."]),
+    X("Ana je kod svoje bake.", "Ana is at her grandma's. (her own)", "adj-g kod", pick=("svoje", ["svoje", "svoja", "svojoj"]), alt=["Ana je kod bake."],
+      mean=["Ana is at her grandma's. (another woman's)"]),
+    X("Goran živi na kraju grada.", "Goran lives at the edge of town.", "of", bite=2, pick=("grada", ["grada", "gradu"]), mean=["Goran lives in the city centre."]),
+    X("Bojim se noći.", "I'm afraid of the night.", "because", bite=2, mean=["I'm afraid of the dentist."], wrong=["noću", "psa"],
+      why="noć is feminine without -a. It adds -i: noći."),
+    X("Idem kod zubara, bojim se.", "I'm going to the dentist, I'm afraid.", "because kod", bite=2, pick=("zubara", ["zubara", "zubaru"]), mean=["I'm at the dentist's, I'm not afraid."],
+      alt=["Idem zubaru, bojim se."]),
+    X("Auto je kod mog brata.", "My brother has the car.", "whose kod", bite=2, pick=("mog", ["mog", "mom", "moj"]), mean=["The car belongs to my brother."]),
+    X("Šalicu čaja, molim Vas.", "A cup of tea, please. (polite)", "of", bite=2, pick=("čaja", ["čaja", "čaj", "čaju"]), mean=["A cup of coffee, please. (polite)"],
+      alt=["Molim Vas šalicu čaja.", "Šalicu čaja, molim."]),
+], Story("Fleka kod zubara", "Fleka at the dentist's",
+    L("ana", "Fleka danas ide kod zubara.", "Fleka is going to the dentist today."),
+    L("ivan", "Fleka se boji zubara!", "Fleka is afraid of the dentist!",
+      ask=("Who is afraid?", ["Fleka", "the dentist", "Ivan"], "Fleka", "Fleka se boji zubar**a**: afraid *of* the dentist.")),
+    L(None, "Fleka traži pomoć kod bake.", "Fleka is looking for help at Grandma's."),
+    L("baka", "Fleka, zbog kolača ideš kod zubara!", "Fleka, you're going to the dentist because of the cake!",
+      ask=("Why does he have to go?", ["because of the cake", "because of the rain", "because of Ivan"], "because of the cake", "zbog kolača: because of the cake.")),
+    L(None, "Fleka je kod zubara. Zubar se boji Fleke.", "Fleka is at the dentist's. The dentist is afraid of Fleka."),
+    L("ana", "Fleka je dobar pas!", "Fleka is a good dog!"),
+    L(None, "Večeras je Fleka opet kod kuće i traži kolač.", "Tonight Fleka is back home, looking for cake.",
+      ask=("Has he learned anything?", ["No.", "Yes, he only drinks water now."], "No.", "traži kolač: he's looking for cake again.")),
+))

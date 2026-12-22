@@ -8,7 +8,7 @@ public enum PracticeMode: String, Codable, Sendable, CaseIterable {
 public extension Exercise {
     var mode: PracticeMode {
         switch type {
-        case .meaning?, .pickForm?, .chips?, .spot?, .match?: return .choose
+        case .meaning?, .ask?, .pickForm?, .chips?, .spot?, .match?: return .choose
         case .build?: return .build
         case .hear?, .listen?: return .listen
         case .speak?: return .speak
@@ -92,20 +92,23 @@ public struct ErrorAnalyzer: Sendable {
 
     public func tested(_ exercise: Exercise) -> Set<String> {
         guard exercise.mode != .speak else { return [] }  // the sentence is on screen
+        let points = Set(exercise.points ?? [])
         var keys: Set<String> = []
         if let main = exercise.points?.first { keys.insert(SpotKey.point(main).raw) }
         switch exercise.type {
         case .match?:
             return []
-        case .meaning?:
+        case .meaning?, .ask?:
             keys.formUnion(vocabulary.lemmas(of: exercise).map { SpotKey.word($0).raw })
         case .pickForm?, .chips?:
-            if let answer = exercise.answer, let key = skill(of: Blank.fill(exercise.prompt ?? "", with: answer).word) { keys.insert(key) }
+            if let answer = exercise.answer, let key = skill(of: Blank.fill(exercise.prompt ?? "", with: answer).word, points: points) {
+                keys.insert(key)
+            }
         case .spot?:
-            if let right = spotPair(exercise)?.right, let key = skill(of: right) { keys.insert(key) }
+            if let right = spotPair(exercise)?.right, let key = skill(of: right, points: points) { keys.insert(key) }
         default:
             let words = Normalizer.displayTokens(exercise.acceptedAnswers.first ?? "")
-            keys.formUnion(words.compactMap(skill(of:)))
+            keys.formUnion(words.compactMap { skill(of: $0, points: points) })
             if words.count > 2, hasSecondPlaceWord(words) { keys.insert("order") }
             keys.formUnion(vocabulary.lemmas(of: exercise).map { SpotKey.word($0).raw })
         }
@@ -113,9 +116,9 @@ public struct ErrorAnalyzer: Sendable {
     }
 
     /// The one skill a word form shows; nil if it could be several.
-    func skill(of word: String) -> String? {
+    func skill(of word: String, points: Set<String> = []) -> String? {
         if let little = Skill.id(littleWord: Normalizer.folded(word)) { return little }
-        let ids = Set(lexicon.analyses(of: word).map { Skill.id(tags: $0.tags, lemma: $0.lemma) })
+        let ids = Set(lexicon.analyses(of: word).map { Skill.id(tags: $0.tags, lemma: $0.lemma, points: points) })
         return ids.count == 1 ? ids.first ?? nil : nil
     }
 
@@ -145,11 +148,12 @@ public struct ErrorAnalyzer: Sendable {
             return id
         }
         let answer = exercise.acceptedAnswers.first
+        let points = Set(exercise.points ?? [])
 
         if gaveUp {
             var key = point
             if exercise.type == .pickForm || exercise.type == .chips, let option = exercise.answer {
-                key = usable(skill(of: Blank.fill(exercise.prompt ?? "", with: option).word)) ?? point
+                key = usable(skill(of: Blank.fill(exercise.prompt ?? "", with: option).word, points: points)) ?? point
             }
             return [Finding(key: key, cause: .gaveUp, expected: answer)]
         }
@@ -158,9 +162,14 @@ public struct ErrorAnalyzer: Sendable {
             return [Finding(key: nil, cause: .speech, typed: typed, expected: answer)]
         case .meaning?:
             return [Finding(key: point, cause: .meaning, typed: typed, expected: exercise.answer)]
+        case .ask?:
+            // "Who is she waiting for?" Goran. or Gorana.: one word in two forms shows the rule you missed.
+            let found = classify(typed: typed, expected: exercise.answer, points: points)
+            return [Finding(key: usable(found?.key) ?? point, cause: .choice, typed: typed, expected: exercise.answer,
+                            confusedWith: found?.confusedWith)]
         case .spot?:
             guard let pair = spotPair(exercise) else { return [Finding(key: point, cause: .unclear)] }
-            let found = classify(typed: pair.wrong, expected: pair.right)
+            let found = classify(typed: pair.wrong, expected: pair.right, points: points)
             return [Finding(key: usable(found?.key) ?? point, cause: .overlooked, typed: pair.wrong, expected: pair.right,
                             confusedWith: found?.confusedWith)]
         case .pickForm?, .chips?:
@@ -168,13 +177,13 @@ public struct ErrorAnalyzer: Sendable {
             let prompt = exercise.prompt ?? ""
             let wrong = Blank.fill(prompt, with: typed).word, right = Blank.fill(prompt, with: option).word
             // A made-up form (pasa for psa) still shows which form was needed.
-            var key = usable(classify(typed: wrong, expected: right)?.key)
-            if key == nil, let needed = skill(of: right), let main = exercise.points?.first,
+            let found = classify(typed: wrong, expected: right, points: points)
+            var key = usable(found?.key)
+            if key == nil, let needed = skill(of: right, points: points), let main = exercise.points?.first,
                Skill.with(id: needed)?.points.contains(main) == true, lexicon.analyses(of: wrong).isEmpty {
                 key = needed
             }
-            return [Finding(key: key ?? point, cause: .choice, typed: wrong, expected: right,
-                            confusedWith: classify(typed: wrong, expected: right)?.confusedWith)]
+            return [Finding(key: key ?? point, cause: .choice, typed: wrong, expected: right, confusedWith: found?.confusedWith)]
         default:
             guard let result else { return [Finding(key: point, cause: .unclear, typed: typed, expected: answer)] }
             return sentenceFindings(exercise, typed: typed, result: result, point: point, usable: usable)
@@ -196,6 +205,7 @@ public struct ErrorAnalyzer: Sendable {
     private func sentenceFindings(_ exercise: Exercise, typed: String?, result: CheckResult, point: String?,
                                   usable: (String?) -> String?) -> [Finding] {
         let words = Normalizer.displayTokens(result.closestAnswer)
+        let points = Set(exercise.points ?? [])
         if result.wordOrderOnly {
             let key = hasSecondPlaceWord(words) ? usable("order") : nil
             return [Finding(key: key ?? point, cause: .order, typed: typed, expected: result.closestAnswer)]
@@ -213,13 +223,13 @@ public struct ErrorAnalyzer: Sendable {
             if finding.key == nil || !out.contains(where: { $0.key == finding.key }) { out.append(finding) }
         }
         for d in result.diagnoses {
-            add(Finding(key: usable(Skill.id(tags: d.expectedTags, lemma: d.lemma)) ?? point, cause: .form, typed: d.typed,
+            add(Finding(key: usable(Skill.id(tags: d.expectedTags, lemma: d.lemma, points: points)) ?? point, cause: .form, typed: d.typed,
                         expected: d.expected, confusedWith: Skill.id(tags: d.typedTags, lemma: d.lemma)))
         }
         for edit in result.edits {
             if edit.isTypo {
                 add(Finding(key: nil, cause: .spelling, typed: edit.typed, expected: edit.expected))
-            } else if let found = classify(typed: edit.typed, expected: edit.expected), let key = usable(found.key) {
+            } else if let found = classify(typed: edit.typed, expected: edit.expected, points: points), let key = usable(found.key) {
                 add(Finding(key: key, cause: .little, typed: edit.typed, expected: edit.expected))
             } else if let expected = edit.expected {
                 let lemma = vocabulary.entry(expected)?.lemma
@@ -236,10 +246,10 @@ public struct ErrorAnalyzer: Sendable {
     }
 
     /// The skill two words differ in: a form of the same word, or a little word that is wrong, missing or extra.
-    func classify(typed: String?, expected: String?) -> (key: String, confusedWith: String?)? {
+    func classify(typed: String?, expected: String?, points: Set<String> = []) -> (key: String, confusedWith: String?)? {
         if let typed, let expected, let d = AnswerChecker.diagnose(typed: Normalizer.basic(typed), expected: Normalizer.basic(expected),
                                                                   lexicon: lexicon),
-           let key = Skill.id(tags: d.expectedTags, lemma: d.lemma) {
+           let key = Skill.id(tags: d.expectedTags, lemma: d.lemma, points: points) {
             return (key, Skill.id(tags: d.typedTags, lemma: d.lemma))
         }
         let t = typed.flatMap { Skill.id(littleWord: Normalizer.folded($0)) }

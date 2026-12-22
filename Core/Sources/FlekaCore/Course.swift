@@ -17,6 +17,8 @@ public struct Chapter: Codable, Sendable, Identifiable, Equatable {
     public let words: [Word]?
     /// Free-writing tasks, checked by the writing grader.
     public let writing: [WritingPrompt]?
+    /// A short story in the chapter's words and grammar: its last step.
+    public var story: Story?
 
     public func sentence(_ id: String?) -> Sentence? {
         guard let id else { return nil }
@@ -40,6 +42,16 @@ public struct GrammarPoint: Codable, Sendable, Identifiable, Equatable {
     public let teach: [TeachCard]?
     /// The rule in one line, shown after a mistake.
     public let rule: String?
+    /// What you can do afterwards, as "Say what you're reading."
+    public let goal: String?
+
+    /// A point is taught in bites: a card or two, then practice on just that.
+    public var bites: Int { (teach ?? []).map(\.part).max() ?? 1 }
+
+    /// The cards of the bites after `seen`, up to `bite`.
+    public func cards(after seen: Int, upTo bite: Int) -> [TeachCard] {
+        (teach ?? []).filter { $0.part > seen && $0.part <= bite }
+    }
 }
 
 /// One screen of teaching. Text may mark the part that matters with **bold**.
@@ -51,6 +63,12 @@ public struct TeachCard: Codable, Sendable, Equatable {
     public let examples: [String]?
     /// A quick check at the end of the card.
     public let question: TeachQuestion?
+    /// How German does the same thing.
+    public let compare: String?
+    /// The bite this card belongs to; nil is the first.
+    public let bite: Int?
+
+    public var part: Int { bite ?? 1 }
 }
 
 public struct TeachQuestion: Codable, Sendable, Equatable {
@@ -68,6 +86,40 @@ public struct Word: Codable, Sendable, Equatable, Hashable {
     public let en: String
     /// Gender of a noun: "f", "m" or "n"; nil for other words.
     public let g: String?
+    /// The dictionary entry with the form worth learning, as "pisati (piše)", where that differs from the lemma.
+    public let show: String?
+
+    /// What a word card prints.
+    public var entry: String { show ?? lemma }
+    /// Ana, Goran: recognised without a word card.
+    public var isName: Bool { en == "a name" }
+
+    public init(form: String, lemma: String, en: String, g: String? = nil, show: String? = nil) {
+        self.form = form
+        self.lemma = lemma
+        self.en = en
+        self.g = g
+        self.show = show
+    }
+}
+
+/// A few lines with Fleka, Ana, Ivan and Grandma, and a question here and there.
+public struct Story: Codable, Sendable, Equatable {
+    public let title: String
+    public let en: String
+    public let lines: [StoryLine]
+
+    public var questions: Int { lines.filter { $0.ask != nil }.count }
+}
+
+public struct StoryLine: Codable, Sendable, Equatable, Identifiable {
+    public let id: String
+    public let hr: String
+    public let en: String
+    /// ana, ivan, baka or fleka; nil is the narrator.
+    public let who: String?
+    /// A question about what you've just read.
+    public let ask: TeachQuestion?
 }
 
 /// A short writing task: a few sentences of your own, checked by the grader.
@@ -108,7 +160,7 @@ public struct AudioHint: Codable, Sendable, Equatable {
 }
 
 public enum ExerciseKind: String, Codable, Sendable {
-    case pickForm, chips, build, translate, listen, speak, meaning, hear, match, spot, clitic, transform, aspect, grid, dialogue, write
+    case pickForm, chips, build, translate, listen, speak, meaning, ask, hear, match, spot, clitic, transform, aspect, grid, dialogue, write
 }
 
 public struct Exercise: Codable, Sendable, Identifiable, Equatable {
@@ -125,10 +177,19 @@ public struct Exercise: Codable, Sendable, Identifiable, Equatable {
     public let explain: String?
     /// Match exercises: [Croatian, English] pairs.
     public let pairs: [[String]]?
+    /// The bite of its first grammar point this needs; nil is the first.
+    public let bite: Int?
+    /// Left out of the lesson that teaches the point: for practice and reviews.
+    public let extra: Bool?
+    /// One line about the sentence, shown the first time you answer it.
+    public let note: String?
+
+    public var part: Int { bite ?? 1 }
 
     public init(id: String, kind: String, points: [String]? = nil, sentence: String? = nil, prompt: String? = nil,
                 en: String? = nil, options: [String]? = nil, answer: String? = nil, answers: [String]? = nil,
-                tiles: [String]? = nil, explain: String? = nil, pairs: [[String]]? = nil) {
+                tiles: [String]? = nil, explain: String? = nil, pairs: [[String]]? = nil, bite: Int? = nil,
+                extra: Bool? = nil, note: String? = nil) {
         self.id = id
         self.kind = kind
         self.points = points
@@ -141,6 +202,15 @@ public struct Exercise: Codable, Sendable, Identifiable, Equatable {
         self.tiles = tiles
         self.explain = explain
         self.pairs = pairs
+        self.bite = bite
+        self.extra = extra
+        self.note = note
+    }
+
+    /// The same exercise with other tiles to choose from.
+    func with(tiles: [String]) -> Exercise {
+        Exercise(id: id, kind: kind, points: points, sentence: sentence, prompt: prompt, en: en, options: options, answer: answer,
+                 answers: answers, tiles: tiles, explain: explain, pairs: pairs, bite: bite, extra: extra, note: note)
     }
 
     /// nil for kinds this build doesn't know yet, so newer content packs still load.

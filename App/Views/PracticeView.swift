@@ -52,12 +52,12 @@ struct PracticeView: View {
                     PracticeRow(title: "Listen", subtitle: Settings.listeningAllowed ? "Ears only" : "Paused for now",
                                 symbol: "speaker.wave.2.fill", color: Theme.blue, edge: Theme.blueEdge,
                                 enabled: Settings.listeningAllowed) {
-                        open(LessonPlan.practice(.listening, chapters: chapters, progress: progress), otherwise: "Start a chapter first.")
+                        open(LessonPlan.practice(.listening, chapters: chapters, progress: progress, vocabulary: content.vocabulary), otherwise: "Start a chapter first.")
                     }
                     PracticeRow(title: "Speak", subtitle: Settings.speakingAllowed ? "Say it out loud" : "Off or paused",
                                 symbol: "mic.fill", color: Theme.teal, edge: Theme.tealEdge, enabled: Settings.speakingAllowed) {
-                        open(LessonPlan.practice(.speaking, chapters: chapters, progress: progress),
-                             otherwise: "Speaking items come in each chapter's last step.")
+                        open(LessonPlan.practice(.speaking, chapters: chapters, progress: progress, vocabulary: content.vocabulary),
+                             otherwise: "Speaking comes in each chapter's second practice step.")
                     }
                     PracticeRow(title: "Write", subtitle: "Short tasks, checked by Gemini", symbol: "pencil",
                                 color: Theme.purple, edge: Theme.purpleEdge) {

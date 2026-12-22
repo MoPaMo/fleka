@@ -1,0 +1,219 @@
+"""EC 13: me, te, nas, vas, ga, ju; the whole of biti; hungry men and hungry women."""
+from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, forms, means, noun_a, noun_alive, phrases, show)
+
+for lemma, a, g, dl in [
+    ("studentica", "studenticu", "studentice", "studentici"), ("profesorica", "profesoricu", "profesorice", "profesorici"),
+]:
+    noun_a(lemma, a, g, dl)
+for lemma, ag, dl in [("student", "studenta", "studentu"), ("glumac", "glumca", "glumcu"), ("profesor", "profesora", "profesoru")]:
+    noun_alive(lemma, ag, dl)
+LEX["ja"] = [["ja", "N"], ["me", "A"]]
+LEX["ti"] = [["ti", "N"], ["te", "A"]]
+LEX["mi"] = [["mi", "N"], ["nas", "A"]]
+LEX["vi"] = [["vi", "N"], ["vas", "A"]]
+LEX["on"] = [["on", "N"], ["ga", "A"]]
+LEX["ona"] = [["ona", "N"], ["ju", "A"]]
+LEX["nisam"] = [["nisam", "pres-1"], ["nisi", "pres-2"], ["nije", "pres-3"], ["nismo", "pres-1pl"], ["niste", "pres-2pl"]]
+means("""
+me: me
+te: you (a friend)
+nas: us
+vas: you (polite, several)
+ga: him; it (masculine or neuter)
+ju: her; it (feminine)
+mi: we
+vi: you (polite, several)
+biti: to be
+nisam: am not (ni + sam)
+student: student
+studentica: student (a woman)
+profesor: teacher
+profesorica: teacher (a woman)
+glumac: actor
+""")
+phrases("""
+još nisam > još ne
+više nisam > više ne
+uopće nisam > uopće ne
+""")
+forms("""
+sam si smo ste: biti
+me: me
+te: te
+nas: nas
+vas: vas
+ga: ga
+ju: ju
+mi: mi
+vi: vi
+nisi nismo niste: nisam
+""")
+show("""
+biti: biti (sam, si, je, smo, ste)
+glumac: glumac (glumca)
+""")
+decoys("""
+me: te
+nas: vas
+ga: ju
+sam: si
+smo: ste
+nisam: nisi
+nismo: niste
+student: studentica
+profesorica: studentica
+glumac > student
+gladan: umoran
+gladna: umorna
+gladni: umorni
+umorne > gladne
+""")
+
+CH = chapter(13, [
+    P("me-te", "Me, you, us", "me, te, nas, vas are the objects of ja, ti, mi, vi. They go second: Ana me čeka.",
+      T("Who is Ana waiting for?",
+        table=[["Ana **me** čeka.", "Ana is waiting for me."], ["Ana **te** čeka.", "Ana is waiting for you."]],
+        de="me is **mich**, te is **dich**.",
+        q=Q("Where do me and te stand?", ["second, like se", "at the end, like in English"], "second, like se",
+            "All the little words want the second place: Ana **se** budi, Ana **me** čeka.")),
+      T("If the verb comes first, they follow it: **Volim te.** I love you. And **ne** still sticks to its verb: Ne vidim **te**.",
+        q=Q("*I can't see you.*", ["Ne vidim te.", "Ne te vidim."], "Ne vidim te.", "ne vidim counts as one, so te comes right after it.")),
+      BITE,
+      T("Two more:",
+        table=[["Ivan **nas** čeka.", "Ivan is waiting for us."], ["Ivan **vas** čeka.", "… for you (polite, or several)."]],
+        de="nas is **uns**, vas is **euch** and **Sie**.",
+        q=Q("*Dad drives us to school.*", ["Tata nas vozi u školu.", "Tata vas vozi u školu."], "Tata nas vozi u školu.", "nas is us, vas is you.")),
+      goal="Say who loves you, and who's waiting for you."),
+    P("ga-ju", "Him, her, it", "ga is him, ju is her. It follows the noun's gender: knjiga → ju, auto → ga, pivo → ga.",
+      T("Now for him and her:",
+        table=[["Volim **ga**.", "I love him."], ["Volim **ju**.", "I love her."]],
+        de="ga is **ihn**, ju is **sie**.",
+        q=Q("*Goran* … Do you know him? *Ne* ___.", ["poznajem ga", "poznajem ju"], "poznajem ga", "ga is him.", en="I don't know him.")),
+      BITE,
+      T("*It* depends on the noun. Which word do you need for each?",
+        table=[["knjig**a**", "Čitam **ju**."], ["film", "Gledam **ga**."], ["piv**o**", "Pijem **ga**."]],
+        de="Just like German: der Film → ich sehe **ihn**. Only *das* words take ga as well: das Bier → ga.",
+        q=Q("*kava*: Pijem ___.", ["ju", "ga"], "ju", "kava is feminine, so *it* is ju. Masculine and neuter share ga.", en="I'm drinking it.")),
+      T("For *her* you'll also hear **je**: Volim **je**. Both are fine. With another je nearby, ju is safer.",
+        q=Q("Does *Volim je* mean the same as *Volim ju*?", ["yes", "no"], "yes", "Both are *I love her*. Fleka accepts both.")),
+      goal="Say him, her and it."),
+    P("biti", "To be: sam, si, je", "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam.",
+      T("You know si, je and ste. **sam** is *am*:",
+        table=[["Ja **sam** student.", "I'm a student."], ["Ti **si** student.", "You're a student."], ["Ivan **je** student.", "Ivan is a student."]],
+        q=Q("You usually leave out *ja*. Why is it here?", ["sam can't stand first", "to sound polite"], "sam can't stand first",
+            "sam, si and je go second, so something has to come before them: Ja sam student. Student sam works too.")),
+      T("What you *are* isn't an object. It keeps its dictionary form: Ivan je **student**, never *studenta*.",
+        table=[["Vidim student**a**.", "I can see a student."], ["Ivan je student.", "Ivan is a student."]],
+        de="Ich sehe **einen** Studenten, but: Ich bin **ein** Student.",
+        q=Q("Goran je ___.", ["glumac", "glumca"], "glumac", "After *is*, the noun stays in its dictionary form.", en="Goran is an actor.")),
+      BITE,
+      T("And together:",
+        table=[["Mi **smo** Ana i Ivan.", "We're Ana and Ivan."], ["Vi **ste** student.", "You're a student. (polite)"]],
+        q=Q("Mi ___ u Zagreb. *Careful!*", ["idemo", "smo"], "idemo", "*We're going* is just idemo. smo is only for what you *are*.", en="We're going to Zagreb.")),
+      goal="Say who and what you are."),
+    P("nisam", "I'm not: nisam", "Put ni- in front: nisam, nisi, nije, nismo, niste. They can start the sentence.",
+      T("You know **nije**. The others follow the same pattern:",
+        table=[["sam", "**nisam**"], ["si", "**nisi**"], ["je", "**nije**"], ["smo", "**nismo**"], ["ste", "**niste**"]],
+        q=Q("*I'm not a student.*", ["Nisam student.", "Ne sam student."], "Nisam student.", "ni- melts into the verb. And nisam may stand first, so you don't need ja.")),
+      goal="Say what you're not."),
+    P("agree", "A hungry man, a hungry woman", "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e.",
+      T("Two people say *I'm hungry*. Who is who?",
+        table=[["Gladan sam.", "Ivan"], ["Gladn**a** sam.", "Ana"]],
+        de="Ich bin hungrig works for both in German.",
+        q=Q("A woman says she's tired.", ["Umorna sam.", "Umoran sam."], "Umorna sam.", "The adjective copies the speaker: -a for a woman, no ending for a man.")),
+      BITE,
+      T("With **smo** and **ste** you need the plural:",
+        table=[["Gladn**i** smo.", "men, or a mixed group"], ["Gladn**e** smo.", "only women"]],
+        q=Q("Ana and Ivan are tired. They say:", ["Umorni smo.", "Umorne smo."], "Umorni smo.", "One man is enough for -i.")),
+      T("To one person, politely, it's the plural too: **Umorni ste.** You're tired.",
+        q=Q("You tell your professor he looks tired: ___ ste.", ["Umorni", "Umoran"], "Umorni", "Polite ste always takes the plural -i.")),
+      goal="Say that you're hungry or tired."),
+], {
+    "title": "Pronouns, and the verb to be",
+    "paragraphs": [
+        "Objects: me, te, nas, vas (me, you, us, you). Him or it is ga, her or it ju or je. They go second: Ana me čeka.",
+        "It follows the noun's gender: knjiga → ju, auto → ga, pivo → ga.",
+        "To be: sam, si, je, smo, ste. Not: nisam, nisi, nije, nismo, niste. What you are keeps its dictionary form: Ivan je student.",
+        "Adjectives agree with the person: Gladan sam (a man), Gladna sam (a woman), Umorni smo, Umorne smo.",
+    ],
+    "table": {"head": ["Subject", "Object", "be", "not"], "rows": [
+        ["ja", "me", "sam", "nisam"], ["ti", "te", "si", "nisi"], ["on / ona", "ga / ju", "je", "nije"],
+        ["mi", "nas", "smo", "nismo"], ["vi", "vas", "ste", "niste"]]},
+    "examples": ["Ana me čeka.", "Čitam ju.", "Ivan je student.", "Gladna sam."],
+}, [
+    # Me, you, us
+    S("Ana me čeka.", "Ana is waiting for me.", "me-te", mean=["I'm waiting for Ana."], pick=("me", ["me", "te", "se"]), wrong=["čekam"]),
+    S("Volim te.", "I love you. (to a friend)", "me-te", pick=("te", ["te", "me", "se"]), wrong=["me", "Voliš"], mean=["You love me. (to a friend)"]),
+    S("Mama te traži.", "Mom is looking for you. (to a friend)", "me-te", mean=["You're looking for Mom. (to a friend)"], wrong=["me"]),
+    S("Goran me ne poznaje.", "Goran doesn't know me.", "me-te", mean=["I don't know Goran."], wrong=["te"]),
+    S("Ne vidim te.", "I can't see you. (to a friend)", "me-te", mean=["You can't see me. (to a friend)"], wrong=["me"], alt=["Ja te ne vidim."]),
+    S("Ivan nas čeka.", "Ivan is waiting for us.", "me-te", bite=2, pick=("nas", ["nas", "vas", "me"]), mean=["We're waiting for Ivan."]),
+    S("Ana vas čeka.", "Ana is waiting for you. (several people)", "me-te", bite=2, mean=["Ana is waiting for us."], pick=("vas", ["vas", "nas"])),
+    S("Tata nas vozi na posao.", "Dad drives us to work.", "me-te", bite=2, mean=["We drive Dad to work."], wrong=["vas"]),
+    # Him, her, it
+    S("Volim ga.", "I love him.", "ga-ju", mean=["I love her."], pick=("ga", ["ga", "ju"]), wrong=["ju", "Voli"]),
+    S("Volim ju.", "I love her.", "ga-ju", mean=["I love him."], wrong=["ga", "Voli"], alt=["Volim je."], pick=("ju", ["ju", "ga"])),
+    S("Ivan ju čeka.", "Ivan is waiting for her.", "ga-ju", alt=["Ivan je čeka."], mean=["She's waiting for Ivan."], wrong=["ga"]),
+    S("Ona ga ne poznaje.", "She doesn't know him.", "ga-ju", mean=["He doesn't know her."], wrong=["ju"]),
+    S("Čitam ju.", "I'm reading it. (the book)", "ga-ju", bite=2, pick=("ju", ["ju", "ga"]), alt=["Čitam je."], wrong=["ga", "Čita"],
+      why="knjiga is feminine, so *it* is ju."),
+    S("Gledam ga.", "I'm watching it. (the movie)", "ga-ju", bite=2, pick=("ga", ["ga", "ju"]), wrong=["ju", "Gleda"], why="film is masculine, so *it* is ga."),
+    S("Pijem ga.", "I'm drinking it. (the beer)", "ga-ju", bite=2, pick=("ga", ["ga", "ju"]), wrong=["ju", "Pije"], why="pivo is neuter, and neuter shares ga with masculine."),
+    S("Jedem ju.", "I'm eating it. (the pizza)", "ga-ju", bite=2, pick=("ju", ["ju", "ga"]), alt=["Jedem je."], wrong=["ga", "Jede"], why="pizza is feminine, so *it* is ju."),
+    # To be
+    S("Ja sam student.", "I'm a student. (a man)", "biti", pick=("sam", ["sam", "si", "je"]), alt=["Student sam."], wrong=["si"], mean=["You're a student. (to a man)"]),
+    S("Ti si student.", "You're a student. (to a man)", "biti", pick=("si", ["si", "sam", "ste"]), alt=["Student si."], wrong=["sam"], mean=["I'm a student. (a man)"]),
+    S("Ivan je student.", "Ivan is a student.", "biti", pick=("student", ["student", "studenta"])),
+    S("Goran je glumac.", "Goran is an actor.", "biti", pick=("glumac", ["glumac", "glumca"])),
+    S("Ivana je studentica.", "Ivana is a student.", "biti", pick=("studentica", ["studentica", "studenticu"]), note="-ica often makes a woman's version: student, studentica.",
+      mean=["Ivana is a teacher."]),
+    S("Mi smo Ana i Ivan.", "We're Ana and Ivan.", "biti", bite=2, pick=("smo", ["smo", "ste", "sam"]), mean=["You're Ana and Ivan. (several people)"]),
+    S("Vi ste profesorica.", "You're a teacher. (polite, to a woman)", "biti", bite=2, pick=("ste", ["ste", "si", "smo"]),
+      mean=["We're teachers."], wrong=["si"]),
+    S("Dobro smo.", "We're fine.", "biti", bite=2, wrong=["ste", "sam"], mean=["You're fine. (polite)"], alt=["Mi smo dobro."]),
+    # Not
+    S("Nisam student.", "I'm not a student. (a man)", "nisam", mean=["I'm a student. (a man)"], wrong=["Ne", "sam"], alt=["Ja nisam student."]),
+    S("Goran nije glumac.", "Goran isn't an actor.", "nisam", mean=["Goran is an actor."], wrong=["ne"], pick=("nije", ["nije", "nisam", "nisi"])),
+    S("Nisi student.", "You're not a student. (to a man)", "nisam", mean=["I'm not a student. (a man)"], wrong=["Nisam", "ne"], alt=["Ti nisi student."],
+      pick=("Nisi", ["Nisi", "Nisam", "Nije"])),
+    S("Vi niste profesor.", "You're not a teacher. (polite, to a man)", "nisam", mean=["You're a teacher. (polite, to a man)"], wrong=["ste"], alt=["Niste profesor."]),
+    S("Ana nije profesorica.", "Ana isn't a teacher.", "nisam", mean=["Ana is a teacher."], wrong=["ne"]),
+    # Hungry men and women
+    S("Gladan sam.", "I'm hungry. (a man speaking)", "agree", pick=("Gladan", ["Gladan", "Gladna", "Gladni"]), alt=["Ja sam gladan."],
+      mean=["I'm hungry. (a woman speaking)"], wrong=["Gladna", "si"]),
+    S("Gladna sam.", "I'm hungry. (a woman speaking)", "agree", pick=("Gladna", ["Gladna", "Gladan"]), alt=["Ja sam gladna."],
+      mean=["I'm hungry. (a man speaking)"], wrong=["Gladan", "si"]),
+    S("Umorna si.", "You're tired. (to a woman)", "agree", pick=("Umorna", ["Umorna", "Umoran"]), mean=["You're tired. (to a man)"], wrong=["Umoran", "sam"]),
+    S("Danas sam umoran.", "I'm tired today. (a man speaking)", "agree", mean=["I'm tired today. (a woman speaking)"], wrong=["umorna"], alt=["Umoran sam danas."]),
+    S("Nisam gladan.", "I'm not hungry. (a man speaking)", "agree nisam", mean=["I'm hungry. (a man speaking)"], wrong=["sam", "gladna"]),
+    S("Umorni smo.", "We're tired. (men, or a mixed group)", "agree", bite=2, pick=("Umorni", ["Umorni", "Umorne", "Umoran"]),
+      mean=["We're tired. (only women)"], wrong=["Umorne", "sam"]),
+    S("Umorne smo.", "We're tired. (only women)", "agree", bite=2, pick=("Umorne", ["Umorne", "Umorni"]), mean=["We're tired. (men, or a mixed group)"], wrong=["Umorni", "sam"]),
+    S("Gladni ste.", "You're hungry. (polite)", "agree", bite=2, pick=("Gladni", ["Gladni", "Gladan", "Gladna"]), mean=["We're hungry."], wrong=["Gladan", "smo"]),
+    S("Gladni smo.", "We're hungry. (men, or a mixed group)", "agree", bite=2, pick=("Gladni", ["Gladni", "Gladne", "Gladan"]), mean=["We're hungry. (only women)"],
+      wrong=["Gladne", "ste"]),
+    # Practice
+    X("Vozim ga.", "I'm driving it. (the car)", "ga-ju", bite=2, pick=("ga", ["ga", "ju"]), wrong=["ju", "Vozi"], why="auto is masculine, so *it* is ga."),
+    X("Ana je profesorica.", "Ana is a teacher.", "biti", mean=["Ana is a student."], wrong=["profesoricu"]),
+    X("Uopće nisam umorna.", "I'm not tired at all. (a woman speaking)", "agree nisam", mean=["I'm very tired. (a woman speaking)"]),
+    X("Goran je jako gladan.", "Goran is very hungry.", "agree", mean=["Goran isn't hungry."]),
+    X("Dobro sam.", "I'm fine.", "biti", mean=["She's fine."], wrong=["Dobar", "je"], why="Words for *how* never change: Dobro sam works for anyone."),
+    X("Baka nas uvijek čeka.", "Grandma is always waiting for us.", "me-te", bite=2, wrong=["vas"], mean=["We're always waiting for Grandma."]),
+    X("Vidim te svaki dan.", "I see you every day. (to a friend)", "me-te", wrong=["me"], mean=["You see me every day. (to a friend)"]),
+    X("Kuham ju svaki dan.", "I cook it every day. (the soup)", "ga-ju", bite=2, wrong=["ga"], pick=("ju", ["ju", "ga"]), alt=["Kuham je svaki dan."],
+      mean=["I eat it every day. (the soup)"], why="juha is feminine, so *it* is ju."),
+    X("Danas smo gladni i žedni.", "We're hungry and thirsty today. (men, or a mixed group)", "agree", bite=2, wrong=["gladne"],
+      mean=["We're hungry and tired today. (men, or a mixed group)"]),
+    X("Ne poznajem ju dobro.", "I don't know her well.", "ga-ju", wrong=["ga"], mean=["She doesn't know me well."], alt=["Ne poznajem je dobro."]),
+    X("Nismo umorni.", "We're not tired. (men, or a mixed group)", "agree nisam", bite=2, wrong=["Niste", "umorna"], mean=["We're tired. (men, or a mixed group)"]),
+], Story("Gladni smo", "We're hungry",
+    L("ana", "Umorna sam i gladna sam.", "I'm tired and I'm hungry."),
+    L("ivan", "Ja sam gladan i žedan.", "I'm hungry and thirsty."),
+    L("baka", "Ručak je gotov! Čekam vas.", "Lunch is ready! I'm waiting for you.",
+      ask=("Who is Grandma waiting for?", ["Ana and Ivan", "only Ana", "Fleka"], "Ana and Ivan", "vas is *you*, for more than one person.")),
+    L("ivan", "Fleka nije gladan?", "Isn't Fleka hungry?"),
+    L("ana", "Ne znam. Ne vidim ga.", "I don't know. I can't see him."),
+    L("baka", "Ja ga vidim. I vidim ribu.", "I can see him. And I can see the fish."),
+    L(None, "Fleka ju jede.", "Fleka is eating it.",
+      ask=("What is Fleka eating?", ["the fish (riba)", "the bread (kruh)", "the meat (meso)"], "the fish (riba)", "**ju** stands for a feminine word: riba.")),
+))

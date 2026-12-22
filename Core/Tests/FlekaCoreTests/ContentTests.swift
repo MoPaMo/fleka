@@ -42,6 +42,11 @@ final class ContentTests: XCTestCase {
                     XCTAssertTrue(options.contains(sentence.en), label)
                     XCTAssertGreaterThanOrEqual(options.count, 2, label)
                     XCTAssertEqual(Set(options).count, options.count, "\(label): duplicate options")
+                case .ask?:
+                    let options = exercise.options ?? []
+                    XCTAssertTrue(options.contains(try XCTUnwrap(exercise.answer, label)), "\(label): answer not among options")
+                    XCTAssertGreaterThanOrEqual(options.count, 2, label)
+                    XCTAssertFalse((exercise.en ?? "").isEmpty, "\(label): no question")
                 case .spot?:
                     let wrong = try XCTUnwrap(exercise.answer, label)
                     let shown = Normalizer.displayTokens(exercise.prompt ?? "")
@@ -92,14 +97,17 @@ final class ContentTests: XCTestCase {
         let chapters = try loadChapters()
         let vocabulary = Vocabulary(chapters: chapters)
         for chapter in chapters {
-            for sentence in chapter.sentences {
-                for token in Normalizer.displayTokens(sentence.hr) {
-                    XCTAssertNotNil(vocabulary.entry(token), "\(sentence.id): no meaning for \(token)")
+            let texts = chapter.sentences.map { ($0.id, $0.hr) } + (chapter.story?.lines ?? []).map { ($0.id, $0.hr) }
+            for (id, text) in texts {
+                let tokens = Normalizer.displayTokens(text)
+                for (token, word) in zip(tokens, vocabulary.lookup(tokens)) {
+                    XCTAssertNotNil(word, "\(id): no meaning for \(token)")
                 }
             }
             for point in chapter.grammarPoints {
                 let cards = try XCTUnwrap(point.teach, "\(point.id): no teaching cards")
                 XCTAssertTrue((1...4).contains(cards.count), "\(point.id): 1 to 4 teaching cards")
+                XCTAssertFalse((point.goal ?? "").isEmpty, "\(point.id): no goal")
                 XCTAssertNotNil(point.rule, "\(point.id): no one-line rule")
                 XCTAssertTrue(cards.contains { $0.question != nil }, "\(point.id): no check question")
                 for card in cards {
@@ -121,17 +129,21 @@ final class ContentTests: XCTestCase {
         let vocabulary = Vocabulary(chapters: chapters)
         for chapter in chapters {
             let steps = LessonPlanner.steps(for: chapter)
-            XCTAssertEqual(steps.count, chapter.grammarPoints.count + LessonPlanner.practiceRounds)
+            XCTAssertEqual(steps.count, chapter.grammarPoints.count + LessonPlanner.practiceRounds + (chapter.story == nil ? 0 : 1))
             for (index, step) in steps.enumerated() {
-                let lesson = LessonPlanner.lesson(chapter: chapter, step: index, seed: 42, known: [], vocabulary: vocabulary)
+                let lesson = LessonPlanner.lesson(chapter: chapter, step: index, seed: 42, vocabulary: vocabulary)
+                if case .story = step {
+                    XCTAssertTrue(lesson.isEmpty)
+                    continue
+                }
                 XCTAssertGreaterThanOrEqual(lesson.count, 6, "\(chapter.id) step \(index) is too short")
-                XCTAssertEqual(lesson, LessonPlanner.lesson(chapter: chapter, step: index, seed: 42, known: [], vocabulary: vocabulary))
+                XCTAssertEqual(lesson, LessonPlanner.lesson(chapter: chapter, step: index, seed: 42, vocabulary: vocabulary))
                 if case let .learn(point) = step {
                     let allowed = Set(chapter.grammarPoints.prefix(index + 1).map(\.id))
                     XCTAssertTrue(lesson.allSatisfy { Set($0.points ?? []).isSubset(of: allowed) }, "\(point.id): a later point leaked in")
                     XCTAssertTrue(lesson.contains { ($0.points ?? []).contains(point.id) })
                     XCTAssertFalse(lesson.contains { $0.stage == 3 }, "no speaking while learning")
-                    XCTAssertTrue(lesson.contains { $0.type == .meaning }, "\(point.id): no comprehension item")
+                    XCTAssertTrue(lesson.contains { $0.bucket == 0 }, "\(point.id): no comprehension item")
                 }
                 // Starting from zero words, every writing item uses only words met earlier in the lesson.
                 var met: Set<String> = []
@@ -150,7 +162,7 @@ final class ContentTests: XCTestCase {
         let chapters = try loadChapters()
         let vocabulary = Vocabulary(chapters: chapters)
         let chapter = try XCTUnwrap(chapters.first { $0.number == 3 })
-        let lesson = LessonPlanner.lesson(chapter: chapter, step: 0, seed: 3, known: [], vocabulary: vocabulary)
+        let lesson = LessonPlanner.lesson(chapter: chapter, step: 0, seed: 3, vocabulary: vocabulary)
         let match = try XCTUnwrap(lesson.last)
         XCTAssertEqual(match.type, .match)
         let pairs = try XCTUnwrap(match.pairs)
@@ -162,7 +174,8 @@ final class ContentTests: XCTestCase {
     func testReviewDrawsOnlyDuePointsAndMistakesComeBack() throws {
         let chapters = try loadChapters()
         let vocabulary = Vocabulary(chapters: chapters)
-        let everything = Set(chapters.flatMap { $0.words ?? [] }.map(\.lemma))
+        let everything = Learner(words: Set(chapters.flatMap { $0.words ?? [] }.map(\.lemma)),
+                                 points: Set(chapters.flatMap(\.grammarPoints).map(\.id)))
         let now = Date(timeIntervalSince1970: 1_800_000_000)
         let past = now.addingTimeInterval(-86_400), future = now.addingTimeInterval(86_400 * 5)
         let due = chapters[2].grammarPoints[0].id, later = chapters[2].grammarPoints[1].id
@@ -171,10 +184,10 @@ final class ContentTests: XCTestCase {
             later: MemoryState(stability: 5, difficulty: 5, lastReview: past, due: future, reps: 1, lapses: 0),
         ]
         XCTAssertEqual(LessonPlanner.duePoints(chapters: chapters, memory: memory, now: now), [due])
-        let review = LessonPlanner.review(chapters: chapters, memory: memory, now: now, seed: 1, known: everything, vocabulary: vocabulary)
+        let review = LessonPlanner.review(chapters: chapters, memory: memory, now: now, seed: 1, learner: everything, vocabulary: vocabulary)
         XCTAssertFalse(review.isEmpty)
         XCTAssertTrue(review.allSatisfy { ($0.points ?? []).contains(due) })
-        XCTAssertTrue(LessonPlanner.review(chapters: chapters, memory: [:], now: now, seed: 1, known: everything, vocabulary: vocabulary).isEmpty)
+        XCTAssertTrue(LessonPlanner.review(chapters: chapters, memory: [:], now: now, seed: 1, learner: everything, vocabulary: vocabulary).isEmpty)
 
         let ids = Array(chapters[1].exercises.prefix(3).map(\.id))
         let mistakes = Dictionary(uniqueKeysWithValues: ids.enumerated().map { ($0.element, now.addingTimeInterval(Double($0.offset))) })

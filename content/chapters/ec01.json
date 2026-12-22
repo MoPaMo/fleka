@@ -8,127 +8,253 @@
  "grammarPoints": [
   {
    "id": "ec01.cc",
-   "title": "Croatian is spelled as it sounds",
-   "rule": "One letter, one sound. c = ts, č = hard ch, ć = soft ch.",
+   "title": "c, č and ć",
+   "rule": "c is always ts. č and ć are both ch.",
    "teach": [
     {
      "text": [
-      "Croatian spelling is wonderfully honest: **one letter, one sound**, always. Once you know the letters, you can read any word aloud.",
-      "Three letters look alike but differ:"
-     ],
-     "table": [
-      [
-       "c",
-       "ts, as in cats",
-       "zec (rabbit)"
-      ],
-      [
-       "č",
-       "ch, as in church",
-       "čaša (glass)"
-      ],
-      [
-       "ć",
-       "a softer ch",
-       "noć (night)"
-      ]
+      "Croatian is spelled the way it sounds: **one letter, one sound**. Learn a few letters and you can read every word aloud.",
+      "Start with **c**. Tap the word and listen:"
      ],
      "examples": [
-      "ec01.s8",
-      "ec01.s1",
-      "ec01.s5"
-     ]
+      "ec01.s8"
+     ],
+     "question": {
+      "prompt": "How do you say the c in *zec*?",
+      "options": [
+       "ts, as in cats",
+       "k, as in cat"
+      ],
+      "answer": "ts, as in cats",
+      "explain": "c is always ts, never k."
+     },
+     "compare": "It's the German z: **Z**eit."
     },
     {
      "text": [
-      "Many Croatians pronounce č and ć almost the same, so don't stress about the sound. But the spelling is fixed, like English *their* and *there*: learn which one a word uses."
+      "With a mark on top, c turns into *ch*:"
+     ],
+     "table": [
+      [
+       "**č**",
+       "ch in church"
+      ],
+      [
+       "**ć**",
+       "a softer ch"
+      ]
+     ],
+     "examples": [
+      "ec01.s1",
+      "ec01.s5"
      ],
      "question": {
-      "prompt": "Which letter sounds like ts?",
+      "prompt": "Which word has a *ch* sound in it?",
       "options": [
-       "c",
-       "č",
-       "ć"
+       "čaša",
+       "zec"
       ],
-      "answer": "c",
-      "explain": "c is always ts: zec. č and ć are the two ch sounds."
-     }
+      "answer": "čaša",
+      "explain": "č and ć are both *ch*. The c in zec is *ts*."
+     },
+     "compare": "č is tsch in deu**tsch**. ć is close to dch in Mä**dch**en.",
+     "bite": 2
+    },
+    {
+     "text": [
+      "Many Croatians say č and ć the same way, so you can't always hear which one it is. But each word is spelled with one of them: **noć**, never *noč*."
+     ],
+     "question": {
+      "prompt": "How do you spell *night*?",
+      "options": [
+       "noć",
+       "noč"
+      ],
+      "answer": "noć",
+      "explain": "If you mix the two up, Fleka points it out, but your answer still counts."
+     },
+     "bite": 2
     }
-   ]
+   ],
+   "goal": "Read words with c, č and ć."
   },
   {
    "id": "ec01.hooks",
-   "title": "Hooks and letter pairs",
-   "rule": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters.",
+   "title": "š, ž and đ",
+   "rule": "š is sh, ž is the s in pleasure, đ is the j in joke.",
    "teach": [
     {
      "text": [
-      "A little hook changes the sound of a letter:"
+      "A little hook changes the sound of s and z:"
      ],
      "table": [
       [
        "s → **š**",
-       "sh, as in ship",
-       "šalica (cup)"
+       "sh in ship"
       ],
       [
        "z → **ž**",
-       "s in pleasure",
-       "jež (hedgehog)"
-      ],
-      [
-       "d → **đ**",
-       "j in joke",
-       "vođa (leader)"
+       "s in pleasure"
       ]
      ],
      "examples": [
-      "ec01.s12",
-      "ec01.s3",
-      "ec01.s7"
-     ]
-    },
-    {
-     "text": [
-      "Three sounds are written with two letters but count as one: **dž** (a harder đ), **lj** (like lli in million) and **nj** (like ni in onion). And **j** is always the y in *yes*."
-     ],
-     "table": [
-      [
-       "dž",
-       "džep (pocket)"
-      ],
-      [
-       "lj",
-       "ljudi (people)"
-      ],
-      [
-       "nj",
-       "svinja (pig)"
-      ]
-     ],
-     "examples": [
-      "ec01.s2",
-      "ec01.s4"
+      "ec01.s18",
+      "ec01.s19"
      ],
      "question": {
-      "prompt": "How do you spell the sh sound?",
+      "prompt": "How do you write the *sh* sound?",
       "options": [
        "š",
        "s",
        "ž"
       ],
       "answer": "š",
-      "explain": "s with a hook is sh: šalica."
-     }
+      "explain": "s with a hook is sh: škola."
+     },
+     "compare": "š is **sch** in Schule. ž is the **J** in Journalist."
+    },
+    {
+     "text": [
+      "**đ** has a stroke instead of a hook, and sounds like the j in *joke*:"
+     ],
+     "examples": [
+      "ec01.s7",
+      "ec01.s20"
+     ],
+     "question": {
+      "prompt": "Which one is a leader?",
+      "options": [
+       "vođa",
+       "voda"
+      ],
+      "answer": "vođa",
+      "explain": "d and đ are different letters: voda is water, vođa is a leader."
+     },
+     "bite": 2
     }
-   ]
+   ],
+   "goal": "Read words with š, ž and đ."
+  },
+  {
+   "id": "ec01.pairs",
+   "title": "nj, lj and dž: two letters, one sound",
+   "rule": "nj is ny in canyon, lj is lli in million, dž is the j in jungle.",
+   "teach": [
+    {
+     "text": [
+      "Some sounds are written with two letters, but you say them as one:"
+     ],
+     "table": [
+      [
+       "**nj**",
+       "ny in canyon"
+      ],
+      [
+       "**lj**",
+       "lli in million"
+      ]
+     ],
+     "examples": [
+      "ec01.s21",
+      "ec01.s4"
+     ],
+     "question": {
+      "prompt": "*konj* is a horse. How many sounds does its **nj** make?",
+      "options": [
+       "one",
+       "two"
+      ],
+      "answer": "one",
+      "explain": "nj is one sound, like the ny in canyon."
+     },
+     "compare": "nj is the gn in Champa**gn**er."
+    },
+    {
+     "text": [
+      "**dž** is one sound too: the j in *jungle*. And **j** on its own is always the y in *yes*."
+     ],
+     "examples": [
+      "ec01.s2"
+     ],
+     "question": {
+      "prompt": "*jež* is a hedgehog. How does it begin?",
+      "options": [
+       "like yes",
+       "like joke"
+      ],
+      "answer": "like yes",
+      "explain": "j is always the y in yes."
+     },
+     "compare": "dž is the **Dsch** in Dschungel. j is simply the German j.",
+     "bite": 2
+    }
+   ],
+   "goal": "Read words with nj, lj and dž."
+  },
+  {
+   "id": "ec01.r-ije",
+   "title": "r, h and ije",
+   "rule": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko).",
+   "teach": [
+    {
+     "text": [
+      "**r** can stand between consonants, with no vowel next to it. Roll it a little:"
+     ],
+     "examples": [
+      "ec01.s9",
+      "ec01.s24"
+     ],
+     "question": {
+      "prompt": "Which word has no vowel at all?",
+      "options": [
+       "krv",
+       "zec"
+      ],
+      "answer": "krv",
+      "explain": "Here the r does the vowel's job: krv."
+     }
+    },
+    {
+     "text": [
+      "Two more things you'll see all the time:"
+     ],
+     "table": [
+      [
+       "**ije**",
+       "one long sound: *lyeh*-ko",
+       "mlijeko"
+      ],
+      [
+       "**h**",
+       "always heard",
+       "juha"
+      ]
+     ],
+     "examples": [
+      "ec01.s25",
+      "ec01.s26"
+     ],
+     "question": {
+      "prompt": "Is the h in *juha* silent?",
+      "options": [
+       "No, you hear it.",
+       "Yes, it's silent."
+      ],
+      "answer": "No, you hear it.",
+      "explain": "Croatian has no silent letters."
+     },
+     "compare": "h is a soft version of the ch in a**ch**.",
+     "bite": 2
+    }
+   ],
+   "goal": "Read words with r, h and ije."
   }
  ],
  "tip": {
-  "title": "Letters with hooks",
+  "title": "The letters",
   "paragraphs": [
    "Croatian is spelled as it sounds. Most letters sound roughly as in English; g is always hard, as in go.",
-   "The letters with hooks are the ones to learn. Typing them matters: čaša and časa are not the same word to a Croatian reader."
+   "The letters with marks are the ones to learn. Typing them matters: voda is water, but vođa is a leader."
   ],
   "table": {
    "head": [
@@ -146,7 +272,7 @@
     ],
     [
      "ć",
-     "a softer č"
+     "a softer ch"
     ],
     [
      "đ",
@@ -154,7 +280,7 @@
     ],
     [
      "dž",
-     "a harder đ"
+     "j in jungle"
     ],
     [
      "j",
@@ -166,7 +292,7 @@
     ],
     [
      "nj",
-     "ni in onion"
+     "ny in canyon"
     ],
     [
      "š",
@@ -187,24 +313,24 @@
  },
  "sentences": [
   {
+   "id": "ec01.s8",
+   "hr": "zec",
+   "en": "rabbit"
+  },
+  {
+   "id": "ec01.s14",
+   "hr": "cura",
+   "en": "girl"
+  },
+  {
+   "id": "ec01.s15",
+   "hr": "novac",
+   "en": "money"
+  },
+  {
    "id": "ec01.s1",
    "hr": "čaša",
    "en": "glass"
-  },
-  {
-   "id": "ec01.s2",
-   "hr": "džep",
-   "en": "pocket"
-  },
-  {
-   "id": "ec01.s3",
-   "hr": "jež",
-   "en": "hedgehog"
-  },
-  {
-   "id": "ec01.s4",
-   "hr": "ljudi",
-   "en": "people"
   },
   {
    "id": "ec01.s5",
@@ -212,9 +338,34 @@
    "en": "night"
   },
   {
-   "id": "ec01.s6",
-   "hr": "svinja",
-   "en": "pig"
+   "id": "ec01.s16",
+   "hr": "ručak",
+   "en": "lunch"
+  },
+  {
+   "id": "ec01.s17",
+   "hr": "kuća",
+   "en": "house"
+  },
+  {
+   "id": "ec01.s18",
+   "hr": "škola",
+   "en": "school"
+  },
+  {
+   "id": "ec01.s12",
+   "hr": "šalica",
+   "en": "cup"
+  },
+  {
+   "id": "ec01.s19",
+   "hr": "žena",
+   "en": "woman"
+  },
+  {
+   "id": "ec01.s3",
+   "hr": "jež",
+   "en": "hedgehog"
   },
   {
    "id": "ec01.s7",
@@ -222,14 +373,59 @@
    "en": "leader"
   },
   {
-   "id": "ec01.s8",
-   "hr": "zec",
-   "en": "rabbit"
+   "id": "ec01.s20",
+   "hr": "voda",
+   "en": "water"
+  },
+  {
+   "id": "ec01.s21",
+   "hr": "knjiga",
+   "en": "book"
+  },
+  {
+   "id": "ec01.s22",
+   "hr": "konj",
+   "en": "horse"
+  },
+  {
+   "id": "ec01.s4",
+   "hr": "ljudi",
+   "en": "people"
+  },
+  {
+   "id": "ec01.s6",
+   "hr": "svinja",
+   "en": "pig"
+  },
+  {
+   "id": "ec01.s2",
+   "hr": "džep",
+   "en": "pocket"
+  },
+  {
+   "id": "ec01.s23",
+   "hr": "ljubav",
+   "en": "love"
   },
   {
    "id": "ec01.s9",
    "hr": "krv",
    "en": "blood"
+  },
+  {
+   "id": "ec01.s24",
+   "hr": "trg",
+   "en": "square"
+  },
+  {
+   "id": "ec01.s25",
+   "hr": "mlijeko",
+   "en": "milk"
+  },
+  {
+   "id": "ec01.s26",
+   "hr": "juha",
+   "en": "soup"
   },
   {
    "id": "ec01.s10",
@@ -242,524 +438,12 @@
    "en": "before"
   },
   {
-   "id": "ec01.s12",
-   "hr": "šalica",
-   "en": "cup"
-  },
-  {
    "id": "ec01.s13",
    "hr": "Dobar dan!",
    "en": "Good day!"
   }
  ],
  "exercises": [
-  {
-   "points": [
-    "ec01.cc"
-   ],
-   "sentence": "ec01.s1",
-   "id": "ec01.s1.meaning",
-   "kind": "meaning",
-   "prompt": "čaša",
-   "options": [
-    "hedgehog",
-    "glass",
-    "before"
-   ],
-   "answer": "glass",
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
-  },
-  {
-   "points": [
-    "ec01.cc"
-   ],
-   "sentence": "ec01.s1",
-   "id": "ec01.s1.pick",
-   "kind": "pickForm",
-   "prompt": "___",
-   "en": "glass",
-   "options": [
-    "casa",
-    "ćaša",
-    "čaša"
-   ],
-   "answer": "čaša",
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
-  },
-  {
-   "points": [
-    "ec01.cc"
-   ],
-   "sentence": "ec01.s1",
-   "id": "ec01.s1.chip",
-   "kind": "chips",
-   "prompt": "ča___a",
-   "en": "glass",
-   "options": [
-    "ž",
-    "s",
-    "š"
-   ],
-   "answer": "š",
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
-  },
-  {
-   "points": [
-    "ec01.cc"
-   ],
-   "sentence": "ec01.s1",
-   "id": "ec01.s1.translate",
-   "kind": "translate",
-   "en": "glass",
-   "answers": [
-    "čaša"
-   ],
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
-  },
-  {
-   "points": [
-    "ec01.cc"
-   ],
-   "sentence": "ec01.s1",
-   "id": "ec01.s1.listen",
-   "kind": "listen",
-   "answers": [
-    "čaša"
-   ],
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
-  },
-  {
-   "points": [
-    "ec01.cc"
-   ],
-   "sentence": "ec01.s1",
-   "id": "ec01.s1.speak",
-   "kind": "speak",
-   "answers": [
-    "čaša"
-   ],
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s2",
-   "id": "ec01.s2.meaning",
-   "kind": "meaning",
-   "prompt": "džep",
-   "options": [
-    "pocket",
-    "cup",
-    "rabbit"
-   ],
-   "answer": "pocket",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s2",
-   "id": "ec01.s2.pick",
-   "kind": "pickForm",
-   "prompt": "___",
-   "en": "pocket",
-   "options": [
-    "džep",
-    "dzep",
-    "đep"
-   ],
-   "answer": "džep",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s2",
-   "id": "ec01.s2.translate",
-   "kind": "translate",
-   "en": "pocket",
-   "answers": [
-    "džep"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s2",
-   "id": "ec01.s2.listen",
-   "kind": "listen",
-   "answers": [
-    "džep"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s2",
-   "id": "ec01.s2.speak",
-   "kind": "speak",
-   "answers": [
-    "džep"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s3",
-   "id": "ec01.s3.meaning",
-   "kind": "meaning",
-   "prompt": "jež",
-   "options": [
-    "blood",
-    "hedgehog",
-    "people"
-   ],
-   "answer": "hedgehog",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s3",
-   "id": "ec01.s3.pick",
-   "kind": "pickForm",
-   "prompt": "___",
-   "en": "hedgehog",
-   "options": [
-    "jez",
-    "jež",
-    "ješ"
-   ],
-   "answer": "jež",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s3",
-   "id": "ec01.s3.translate",
-   "kind": "translate",
-   "en": "hedgehog",
-   "answers": [
-    "jež"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s3",
-   "id": "ec01.s3.listen",
-   "kind": "listen",
-   "answers": [
-    "jež"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s3",
-   "id": "ec01.s3.speak",
-   "kind": "speak",
-   "answers": [
-    "jež"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s4",
-   "id": "ec01.s4.meaning",
-   "kind": "meaning",
-   "prompt": "ljudi",
-   "options": [
-    "rabbit",
-    "nice",
-    "people"
-   ],
-   "answer": "people",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s4",
-   "id": "ec01.s4.pick",
-   "kind": "pickForm",
-   "prompt": "___",
-   "en": "people",
-   "options": [
-    "ljudi",
-    "jludi",
-    "ludi"
-   ],
-   "answer": "ljudi",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s4",
-   "id": "ec01.s4.translate",
-   "kind": "translate",
-   "en": "people",
-   "answers": [
-    "ljudi"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s4",
-   "id": "ec01.s4.listen",
-   "kind": "listen",
-   "answers": [
-    "ljudi"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s4",
-   "id": "ec01.s4.speak",
-   "kind": "speak",
-   "answers": [
-    "ljudi"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.cc"
-   ],
-   "sentence": "ec01.s5",
-   "id": "ec01.s5.meaning",
-   "kind": "meaning",
-   "prompt": "noć",
-   "options": [
-    "before",
-    "leader",
-    "night"
-   ],
-   "answer": "night",
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
-  },
-  {
-   "points": [
-    "ec01.cc"
-   ],
-   "sentence": "ec01.s5",
-   "id": "ec01.s5.pick",
-   "kind": "pickForm",
-   "prompt": "___",
-   "en": "night",
-   "options": [
-    "noč",
-    "noć",
-    "noc"
-   ],
-   "answer": "noć",
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
-  },
-  {
-   "points": [
-    "ec01.cc"
-   ],
-   "sentence": "ec01.s5",
-   "id": "ec01.s5.translate",
-   "kind": "translate",
-   "en": "night",
-   "answers": [
-    "noć"
-   ],
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
-  },
-  {
-   "points": [
-    "ec01.cc"
-   ],
-   "sentence": "ec01.s5",
-   "id": "ec01.s5.listen",
-   "kind": "listen",
-   "answers": [
-    "noć"
-   ],
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
-  },
-  {
-   "points": [
-    "ec01.cc"
-   ],
-   "sentence": "ec01.s5",
-   "id": "ec01.s5.speak",
-   "kind": "speak",
-   "answers": [
-    "noć"
-   ],
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s6",
-   "id": "ec01.s6.meaning",
-   "kind": "meaning",
-   "prompt": "svinja",
-   "options": [
-    "pig",
-    "people",
-    "night"
-   ],
-   "answer": "pig",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s6",
-   "id": "ec01.s6.pick",
-   "kind": "pickForm",
-   "prompt": "___",
-   "en": "pig",
-   "options": [
-    "svinja",
-    "svinia",
-    "svina"
-   ],
-   "answer": "svinja",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s6",
-   "id": "ec01.s6.translate",
-   "kind": "translate",
-   "en": "pig",
-   "answers": [
-    "svinja"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s6",
-   "id": "ec01.s6.listen",
-   "kind": "listen",
-   "answers": [
-    "svinja"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s6",
-   "id": "ec01.s6.speak",
-   "kind": "speak",
-   "answers": [
-    "svinja"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s7",
-   "id": "ec01.s7.meaning",
-   "kind": "meaning",
-   "prompt": "vođa",
-   "options": [
-    "night",
-    "people",
-    "leader"
-   ],
-   "answer": "leader",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s7",
-   "id": "ec01.s7.pick",
-   "kind": "pickForm",
-   "prompt": "___",
-   "en": "leader",
-   "options": [
-    "voda",
-    "vodža",
-    "vođa"
-   ],
-   "answer": "vođa",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s7",
-   "id": "ec01.s7.translate",
-   "kind": "translate",
-   "en": "leader",
-   "answers": [
-    "vođa"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s7",
-   "id": "ec01.s7.listen",
-   "kind": "listen",
-   "answers": [
-    "vođa"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s7",
-   "id": "ec01.s7.speak",
-   "kind": "speak",
-   "answers": [
-    "vođa"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
   {
    "points": [
     "ec01.cc"
@@ -774,7 +458,24 @@
     "nice"
    ],
    "answer": "rabbit",
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s8",
+   "id": "ec01.s8.ask1",
+   "kind": "ask",
+   "prompt": "zec",
+   "en": "How do you say the c?",
+   "options": [
+    "k",
+    "ts",
+    "ch"
+   ],
+   "answer": "ts",
+   "explain": "c is always ts."
   },
   {
    "points": [
@@ -787,11 +488,11 @@
    "en": "rabbit",
    "options": [
     "zec",
-    "zeč",
-    "zets"
+    "zek",
+    "ček"
    ],
    "answer": "zec",
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
+   "explain": "c is always ts. č and ć are both ch."
   },
   {
    "points": [
@@ -804,7 +505,7 @@
    "answers": [
     "zec"
    ],
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
+   "explain": "c is always ts. č and ć are both ch."
   },
   {
    "points": [
@@ -816,7 +517,7 @@
    "answers": [
     "zec"
    ],
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
+   "explain": "c is always ts. č and ć are both ch."
   },
   {
    "points": [
@@ -828,217 +529,538 @@
    "answers": [
     "zec"
    ],
-   "explain": "One letter, one sound. c = ts, č = hard ch, ć = soft ch."
+   "explain": "c is always ts. č and ć are both ch."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.cc"
    ],
-   "sentence": "ec01.s9",
-   "id": "ec01.s9.meaning",
+   "sentence": "ec01.s14",
+   "id": "ec01.s14.meaning",
    "kind": "meaning",
-   "prompt": "krv",
+   "prompt": "cura",
    "options": [
-    "nice",
-    "blood",
-    "leader"
+    "girl",
+    "people",
+    "milk"
    ],
-   "answer": "blood",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "answer": "girl",
+   "explain": "c is always ts. č and ć are both ch."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.cc"
    ],
-   "sentence": "ec01.s9",
-   "id": "ec01.s9.pick",
+   "sentence": "ec01.s14",
+   "id": "ec01.s14.pick",
    "kind": "pickForm",
    "prompt": "___",
-   "en": "blood",
+   "en": "girl",
    "options": [
-    "kerv",
-    "kriv",
-    "krv"
+    "cura",
+    "čura",
+    "kura"
    ],
-   "answer": "krv",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "answer": "cura",
+   "explain": "c is always ts. č and ć are both ch."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.cc"
    ],
-   "sentence": "ec01.s9",
-   "id": "ec01.s9.translate",
+   "sentence": "ec01.s14",
+   "id": "ec01.s14.translate",
    "kind": "translate",
-   "en": "blood",
+   "en": "girl",
    "answers": [
-    "krv"
+    "cura",
+    "djevojka",
+    "djevojčica"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "c is always ts. č and ć are both ch."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.cc"
    ],
-   "sentence": "ec01.s9",
-   "id": "ec01.s9.listen",
+   "sentence": "ec01.s14",
+   "id": "ec01.s14.listen",
    "kind": "listen",
    "answers": [
-    "krv"
+    "cura"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "c is always ts. č and ć are both ch."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.cc"
    ],
-   "sentence": "ec01.s9",
-   "id": "ec01.s9.speak",
+   "sentence": "ec01.s14",
+   "id": "ec01.s14.speak",
    "kind": "speak",
    "answers": [
-    "krv"
+    "cura"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "c is always ts. č and ć are both ch."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.cc"
    ],
-   "sentence": "ec01.s10",
-   "id": "ec01.s10.meaning",
+   "sentence": "ec01.s15",
+   "id": "ec01.s15.meaning",
    "kind": "meaning",
-   "prompt": "lijepo",
+   "prompt": "novac",
    "options": [
-    "blood",
-    "leader",
-    "nice"
-   ],
-   "answer": "nice",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s10",
-   "id": "ec01.s10.pick",
-   "kind": "pickForm",
-   "prompt": "___",
-   "en": "nice",
-   "options": [
-    "ljepo",
-    "lepo",
-    "lijepo"
-   ],
-   "answer": "lijepo",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s10",
-   "id": "ec01.s10.translate",
-   "kind": "translate",
-   "en": "nice",
-   "answers": [
-    "lijepo"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s10",
-   "id": "ec01.s10.listen",
-   "kind": "listen",
-   "answers": [
-    "lijepo"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s10",
-   "id": "ec01.s10.speak",
-   "kind": "speak",
-   "answers": [
-    "lijepo"
-   ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
-  },
-  {
-   "points": [
-    "ec01.hooks"
-   ],
-   "sentence": "ec01.s11",
-   "id": "ec01.s11.meaning",
-   "kind": "meaning",
-   "prompt": "prije",
-   "options": [
-    "rabbit",
-    "before",
+    "soup",
+    "money",
     "blood"
    ],
-   "answer": "before",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "answer": "money",
+   "explain": "c is always ts. č and ć are both ch."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.cc"
    ],
-   "sentence": "ec01.s11",
-   "id": "ec01.s11.pick",
+   "sentence": "ec01.s15",
+   "id": "ec01.s15.pick",
    "kind": "pickForm",
    "prompt": "___",
-   "en": "before",
+   "en": "money",
    "options": [
-    "prije",
-    "prie",
-    "prje"
+    "novac",
+    "novas",
+    "novak"
    ],
-   "answer": "prije",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "answer": "novac",
+   "explain": "c is always ts. č and ć are both ch."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.cc"
    ],
-   "sentence": "ec01.s11",
-   "id": "ec01.s11.translate",
+   "sentence": "ec01.s15",
+   "id": "ec01.s15.translate",
    "kind": "translate",
-   "en": "before",
+   "en": "money",
    "answers": [
-    "prije"
+    "novac",
+    "novci"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "c is always ts. č and ć are both ch."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.cc"
    ],
-   "sentence": "ec01.s11",
-   "id": "ec01.s11.listen",
+   "sentence": "ec01.s15",
+   "id": "ec01.s15.listen",
    "kind": "listen",
    "answers": [
-    "prije"
+    "novac"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s15",
+   "id": "ec01.s15.speak",
+   "kind": "speak",
+   "answers": [
+    "novac"
+   ],
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s1",
+   "bite": 2,
+   "id": "ec01.s1.meaning",
+   "kind": "meaning",
+   "prompt": "čaša",
+   "options": [
+    "hedgehog",
+    "glass",
+    "before"
+   ],
+   "answer": "glass",
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s1",
+   "bite": 2,
+   "id": "ec01.s1.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "glass",
+   "options": [
+    "šaša",
+    "caša",
+    "čaša"
+   ],
+   "answer": "čaša",
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s1",
+   "bite": 2,
+   "id": "ec01.s1.chip",
+   "kind": "chips",
+   "prompt": "ča___a",
+   "en": "glass",
+   "options": [
+    "ž",
+    "s",
+    "š"
+   ],
+   "answer": "š",
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s1",
+   "bite": 2,
+   "id": "ec01.s1.translate",
+   "kind": "translate",
+   "en": "glass",
+   "answers": [
+    "čaša"
+   ],
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s1",
+   "bite": 2,
+   "id": "ec01.s1.listen",
+   "kind": "listen",
+   "answers": [
+    "čaša"
+   ],
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s1",
+   "bite": 2,
+   "id": "ec01.s1.speak",
+   "kind": "speak",
+   "answers": [
+    "čaša"
+   ],
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s5",
+   "bite": 2,
+   "id": "ec01.s5.meaning",
+   "kind": "meaning",
+   "prompt": "noć",
+   "options": [
+    "before",
+    "water",
+    "night"
+   ],
+   "answer": "night",
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s5",
+   "bite": 2,
+   "id": "ec01.s5.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "night",
+   "options": [
+    "noc",
+    "noć",
+    "nož"
+   ],
+   "answer": "noć",
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s5",
+   "bite": 2,
+   "id": "ec01.s5.translate",
+   "kind": "translate",
+   "en": "night",
+   "answers": [
+    "noć"
+   ],
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s5",
+   "bite": 2,
+   "id": "ec01.s5.listen",
+   "kind": "listen",
+   "answers": [
+    "noć"
+   ],
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s5",
+   "bite": 2,
+   "id": "ec01.s5.speak",
+   "kind": "speak",
+   "answers": [
+    "noć"
+   ],
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s16",
+   "bite": 2,
+   "id": "ec01.s16.meaning",
+   "kind": "meaning",
+   "prompt": "ručak",
+   "options": [
+    "supper",
+    "lunch",
+    "cup"
+   ],
+   "answer": "lunch",
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s16",
+   "bite": 2,
+   "id": "ec01.s16.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "lunch",
+   "options": [
+    "rucak",
+    "rušak",
+    "ručak"
+   ],
+   "answer": "ručak",
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s16",
+   "bite": 2,
+   "id": "ec01.s16.translate",
+   "kind": "translate",
+   "en": "lunch",
+   "answers": [
+    "ručak"
+   ],
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s16",
+   "bite": 2,
+   "id": "ec01.s16.listen",
+   "kind": "listen",
+   "answers": [
+    "ručak"
+   ],
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s16",
+   "bite": 2,
+   "id": "ec01.s16.speak",
+   "kind": "speak",
+   "answers": [
+    "ručak"
+   ],
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s17",
+   "bite": 2,
+   "id": "ec01.s17.meaning",
+   "kind": "meaning",
+   "prompt": "kuća",
+   "options": [
+    "house",
+    "love",
+    "night"
+   ],
+   "answer": "house",
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s17",
+   "bite": 2,
+   "id": "ec01.s17.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "house",
+   "options": [
+    "kuća",
+    "kuca",
+    "kuha"
+   ],
+   "answer": "kuća",
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s17",
+   "bite": 2,
+   "id": "ec01.s17.translate",
+   "kind": "translate",
+   "en": "house",
+   "answers": [
+    "kuća"
+   ],
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s17",
+   "bite": 2,
+   "id": "ec01.s17.listen",
+   "kind": "listen",
+   "answers": [
+    "kuća"
+   ],
+   "explain": "c is always ts. č and ć are both ch."
+  },
+  {
+   "points": [
+    "ec01.cc"
+   ],
+   "sentence": "ec01.s17",
+   "bite": 2,
+   "id": "ec01.s17.speak",
+   "kind": "speak",
+   "answers": [
+    "kuća"
+   ],
+   "explain": "c is always ts. č and ć are both ch."
   },
   {
    "points": [
     "ec01.hooks"
    ],
-   "sentence": "ec01.s11",
-   "id": "ec01.s11.speak",
+   "sentence": "ec01.s18",
+   "id": "ec01.s18.meaning",
+   "kind": "meaning",
+   "prompt": "škola",
+   "options": [
+    "the cinema",
+    "school",
+    "the hospital"
+   ],
+   "answer": "school",
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s18",
+   "id": "ec01.s18.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "school",
+   "options": [
+    "škola",
+    "skola",
+    "čkola"
+   ],
+   "answer": "škola",
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s18",
+   "id": "ec01.s18.translate",
+   "kind": "translate",
+   "en": "school",
+   "answers": [
+    "škola"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s18",
+   "id": "ec01.s18.listen",
+   "kind": "listen",
+   "answers": [
+    "škola"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s18",
+   "id": "ec01.s18.speak",
    "kind": "speak",
    "answers": [
-    "prije"
+    "škola"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
   },
   {
    "points": [
@@ -1050,11 +1072,11 @@
    "prompt": "šalica",
    "options": [
     "cup",
-    "rabbit",
+    "milk",
     "people"
    ],
    "answer": "cup",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
   },
   {
    "points": [
@@ -1071,7 +1093,7 @@
     "salica"
    ],
    "answer": "šalica",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
   },
   {
    "points": [
@@ -1084,7 +1106,7 @@
    "answers": [
     "šalica"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
   },
   {
    "points": [
@@ -1096,7 +1118,7 @@
    "answers": [
     "šalica"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
   },
   {
    "points": [
@@ -1108,114 +1130,1266 @@
    "answers": [
     "šalica"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
   },
   {
    "points": [
     "ec01.hooks"
    ],
+   "sentence": "ec01.s19",
+   "id": "ec01.s19.meaning",
+   "kind": "meaning",
+   "prompt": "žena",
+   "options": [
+    "love",
+    "woman",
+    "water"
+   ],
+   "answer": "woman",
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s19",
+   "id": "ec01.s19.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "woman",
+   "options": [
+    "zena",
+    "šena",
+    "žena"
+   ],
+   "answer": "žena",
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s19",
+   "id": "ec01.s19.translate",
+   "kind": "translate",
+   "en": "woman",
+   "answers": [
+    "žena"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s19",
+   "id": "ec01.s19.listen",
+   "kind": "listen",
+   "answers": [
+    "žena"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s19",
+   "id": "ec01.s19.speak",
+   "kind": "speak",
+   "answers": [
+    "žena"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s3",
+   "id": "ec01.s3.meaning",
+   "kind": "meaning",
+   "prompt": "jež",
+   "options": [
+    "love",
+    "hedgehog",
+    "lunch"
+   ],
+   "answer": "hedgehog",
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s3",
+   "id": "ec01.s3.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "hedgehog",
+   "options": [
+    "jez",
+    "jež",
+    "ješ"
+   ],
+   "answer": "jež",
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s3",
+   "id": "ec01.s3.translate",
+   "kind": "translate",
+   "en": "hedgehog",
+   "answers": [
+    "jež"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s3",
+   "id": "ec01.s3.listen",
+   "kind": "listen",
+   "answers": [
+    "jež"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s3",
+   "id": "ec01.s3.speak",
+   "kind": "speak",
+   "answers": [
+    "jež"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s7",
+   "bite": 2,
+   "id": "ec01.s7.meaning",
+   "kind": "meaning",
+   "prompt": "vođa",
+   "options": [
+    "milk",
+    "water",
+    "leader"
+   ],
+   "answer": "leader",
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s7",
+   "bite": 2,
+   "id": "ec01.s7.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "leader",
+   "options": [
+    "voća",
+    "voda",
+    "vođa"
+   ],
+   "answer": "vođa",
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s7",
+   "bite": 2,
+   "id": "ec01.s7.translate",
+   "kind": "translate",
+   "en": "leader",
+   "answers": [
+    "vođa"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s7",
+   "bite": 2,
+   "id": "ec01.s7.listen",
+   "kind": "listen",
+   "answers": [
+    "vođa"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s7",
+   "bite": 2,
+   "id": "ec01.s7.speak",
+   "kind": "speak",
+   "answers": [
+    "vođa"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s20",
+   "bite": 2,
+   "id": "ec01.s20.meaning",
+   "kind": "meaning",
+   "prompt": "voda",
+   "options": [
+    "leader",
+    "wine",
+    "water"
+   ],
+   "answer": "water",
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s20",
+   "bite": 2,
+   "id": "ec01.s20.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "water",
+   "options": [
+    "voda",
+    "vođa",
+    "vota"
+   ],
+   "answer": "voda",
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s20",
+   "bite": 2,
+   "id": "ec01.s20.translate",
+   "kind": "translate",
+   "en": "water",
+   "answers": [
+    "voda"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s20",
+   "bite": 2,
+   "id": "ec01.s20.listen",
+   "kind": "listen",
+   "answers": [
+    "voda"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.hooks"
+   ],
+   "sentence": "ec01.s20",
+   "bite": 2,
+   "id": "ec01.s20.speak",
+   "kind": "speak",
+   "answers": [
+    "voda"
+   ],
+   "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s21",
+   "id": "ec01.s21.meaning",
+   "kind": "meaning",
+   "prompt": "knjiga",
+   "options": [
+    "book",
+    "milk",
+    "pocket"
+   ],
+   "answer": "book",
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s21",
+   "id": "ec01.s21.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "book",
+   "options": [
+    "kniga",
+    "kljiga",
+    "knjiga"
+   ],
+   "answer": "knjiga",
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s21",
+   "id": "ec01.s21.translate",
+   "kind": "translate",
+   "en": "book",
+   "answers": [
+    "knjiga"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s21",
+   "id": "ec01.s21.listen",
+   "kind": "listen",
+   "answers": [
+    "knjiga"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s21",
+   "id": "ec01.s21.speak",
+   "kind": "speak",
+   "answers": [
+    "knjiga"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s22",
+   "id": "ec01.s22.meaning",
+   "kind": "meaning",
+   "prompt": "konj",
+   "options": [
+    "horse",
+    "glass",
+    "girl"
+   ],
+   "answer": "horse",
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s22",
+   "id": "ec01.s22.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "horse",
+   "options": [
+    "konj",
+    "kon",
+    "kolj"
+   ],
+   "answer": "konj",
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s22",
+   "id": "ec01.s22.translate",
+   "kind": "translate",
+   "en": "horse",
+   "answers": [
+    "konj"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s22",
+   "id": "ec01.s22.listen",
+   "kind": "listen",
+   "answers": [
+    "konj"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s22",
+   "id": "ec01.s22.speak",
+   "kind": "speak",
+   "answers": [
+    "konj"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s4",
+   "id": "ec01.s4.meaning",
+   "kind": "meaning",
+   "prompt": "ljudi",
+   "options": [
+    "nice",
+    "book",
+    "people"
+   ],
+   "answer": "people",
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s4",
+   "id": "ec01.s4.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "people",
+   "options": [
+    "ljudi",
+    "njudi",
+    "ludi"
+   ],
+   "answer": "ljudi",
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s4",
+   "id": "ec01.s4.translate",
+   "kind": "translate",
+   "en": "people",
+   "answers": [
+    "ljudi"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s4",
+   "id": "ec01.s4.listen",
+   "kind": "listen",
+   "answers": [
+    "ljudi"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s4",
+   "id": "ec01.s4.speak",
+   "kind": "speak",
+   "answers": [
+    "ljudi"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s6",
+   "id": "ec01.s6.meaning",
+   "kind": "meaning",
+   "prompt": "svinja",
+   "options": [
+    "pig",
+    "love",
+    "people"
+   ],
+   "answer": "pig",
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s6",
+   "id": "ec01.s6.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "pig",
+   "options": [
+    "svinja",
+    "svilja",
+    "svina"
+   ],
+   "answer": "svinja",
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s6",
+   "id": "ec01.s6.translate",
+   "kind": "translate",
+   "en": "pig",
+   "answers": [
+    "svinja"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s6",
+   "id": "ec01.s6.listen",
+   "kind": "listen",
+   "answers": [
+    "svinja"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s6",
+   "id": "ec01.s6.speak",
+   "kind": "speak",
+   "answers": [
+    "svinja"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s2",
+   "bite": 2,
+   "id": "ec01.s2.meaning",
+   "kind": "meaning",
+   "prompt": "džep",
+   "options": [
+    "pocket",
+    "water",
+    "rabbit"
+   ],
+   "answer": "pocket",
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s2",
+   "bite": 2,
+   "id": "ec01.s2.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "pocket",
+   "options": [
+    "džep",
+    "dep",
+    "žep"
+   ],
+   "answer": "džep",
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s2",
+   "bite": 2,
+   "id": "ec01.s2.translate",
+   "kind": "translate",
+   "en": "pocket",
+   "answers": [
+    "džep"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s2",
+   "bite": 2,
+   "id": "ec01.s2.listen",
+   "kind": "listen",
+   "answers": [
+    "džep"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s2",
+   "bite": 2,
+   "id": "ec01.s2.speak",
+   "kind": "speak",
+   "answers": [
+    "džep"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s23",
+   "extra": true,
+   "id": "ec01.s23.meaning",
+   "kind": "meaning",
+   "prompt": "ljubav",
+   "options": [
+    "house",
+    "love",
+    "cup"
+   ],
+   "answer": "love",
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s23",
+   "extra": true,
+   "id": "ec01.s23.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "love",
+   "options": [
+    "njubav",
+    "ljubav",
+    "lubav"
+   ],
+   "answer": "ljubav",
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s23",
+   "extra": true,
+   "id": "ec01.s23.translate",
+   "kind": "translate",
+   "en": "love",
+   "answers": [
+    "ljubav"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s23",
+   "extra": true,
+   "id": "ec01.s23.listen",
+   "kind": "listen",
+   "answers": [
+    "ljubav"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.pairs"
+   ],
+   "sentence": "ec01.s23",
+   "extra": true,
+   "id": "ec01.s23.speak",
+   "kind": "speak",
+   "answers": [
+    "ljubav"
+   ],
+   "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s9",
+   "id": "ec01.s9.meaning",
+   "kind": "meaning",
+   "prompt": "krv",
+   "options": [
+    "book",
+    "blood",
+    "nice"
+   ],
+   "answer": "blood",
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s9",
+   "id": "ec01.s9.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "blood",
+   "options": [
+    "kerv",
+    "kriv",
+    "krv"
+   ],
+   "answer": "krv",
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s9",
+   "id": "ec01.s9.translate",
+   "kind": "translate",
+   "en": "blood",
+   "answers": [
+    "krv"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s9",
+   "id": "ec01.s9.listen",
+   "kind": "listen",
+   "answers": [
+    "krv"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s9",
+   "id": "ec01.s9.speak",
+   "kind": "speak",
+   "answers": [
+    "krv"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s24",
+   "id": "ec01.s24.meaning",
+   "kind": "meaning",
+   "prompt": "trg",
+   "options": [
+    "before",
+    "square",
+    "nice"
+   ],
+   "answer": "square",
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s24",
+   "id": "ec01.s24.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "square",
+   "options": [
+    "terg",
+    "trg",
+    "trog"
+   ],
+   "answer": "trg",
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s24",
+   "id": "ec01.s24.translate",
+   "kind": "translate",
+   "en": "square",
+   "answers": [
+    "trg"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s24",
+   "id": "ec01.s24.listen",
+   "kind": "listen",
+   "answers": [
+    "trg"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s24",
+   "id": "ec01.s24.speak",
+   "kind": "speak",
+   "answers": [
+    "trg"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s25",
+   "bite": 2,
+   "id": "ec01.s25.meaning",
+   "kind": "meaning",
+   "prompt": "mlijeko",
+   "options": [
+    "milk",
+    "tea",
+    "coffee"
+   ],
+   "answer": "milk",
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s25",
+   "bite": 2,
+   "id": "ec01.s25.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "milk",
+   "options": [
+    "mljeko",
+    "mlijeko",
+    "mleko"
+   ],
+   "answer": "mlijeko",
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s25",
+   "bite": 2,
+   "id": "ec01.s25.translate",
+   "kind": "translate",
+   "en": "milk",
+   "answers": [
+    "mlijeko"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s25",
+   "bite": 2,
+   "id": "ec01.s25.listen",
+   "kind": "listen",
+   "answers": [
+    "mlijeko"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s25",
+   "bite": 2,
+   "id": "ec01.s25.speak",
+   "kind": "speak",
+   "answers": [
+    "mlijeko"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s26",
+   "bite": 2,
+   "id": "ec01.s26.meaning",
+   "kind": "meaning",
+   "prompt": "juha",
+   "options": [
+    "soup",
+    "salad",
+    "meat"
+   ],
+   "answer": "soup",
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s26",
+   "bite": 2,
+   "id": "ec01.s26.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "soup",
+   "options": [
+    "juha",
+    "juka",
+    "jua"
+   ],
+   "answer": "juha",
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s26",
+   "bite": 2,
+   "id": "ec01.s26.translate",
+   "kind": "translate",
+   "en": "soup",
+   "answers": [
+    "juha"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s26",
+   "bite": 2,
+   "id": "ec01.s26.listen",
+   "kind": "listen",
+   "answers": [
+    "juha"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s26",
+   "bite": 2,
+   "id": "ec01.s26.speak",
+   "kind": "speak",
+   "answers": [
+    "juha"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s10",
+   "bite": 2,
+   "id": "ec01.s10.meaning",
+   "kind": "meaning",
+   "prompt": "lijepo",
+   "options": [
+    "school",
+    "lunch",
+    "nice"
+   ],
+   "answer": "nice",
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s10",
+   "bite": 2,
+   "id": "ec01.s10.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "nice",
+   "options": [
+    "ljepo",
+    "lepo",
+    "lijepo"
+   ],
+   "answer": "lijepo",
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s10",
+   "bite": 2,
+   "id": "ec01.s10.translate",
+   "kind": "translate",
+   "en": "nice",
+   "answers": [
+    "lijepo"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s10",
+   "bite": 2,
+   "id": "ec01.s10.listen",
+   "kind": "listen",
+   "answers": [
+    "lijepo"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s10",
+   "bite": 2,
+   "id": "ec01.s10.speak",
+   "kind": "speak",
+   "answers": [
+    "lijepo"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s11",
+   "extra": true,
+   "id": "ec01.s11.meaning",
+   "kind": "meaning",
+   "prompt": "prije",
+   "options": [
+    "money",
+    "before",
+    "lunch"
+   ],
+   "answer": "before",
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s11",
+   "extra": true,
+   "id": "ec01.s11.pick",
+   "kind": "pickForm",
+   "prompt": "___",
+   "en": "before",
+   "options": [
+    "prije",
+    "prje",
+    "pre"
+   ],
+   "answer": "prije",
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s11",
+   "extra": true,
+   "id": "ec01.s11.translate",
+   "kind": "translate",
+   "en": "before",
+   "answers": [
+    "prije"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s11",
+   "extra": true,
+   "id": "ec01.s11.listen",
+   "kind": "listen",
+   "answers": [
+    "prije"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
+   "sentence": "ec01.s11",
+   "extra": true,
+   "id": "ec01.s11.speak",
+   "kind": "speak",
+   "answers": [
+    "prije"
+   ],
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
+  },
+  {
+   "points": [
+    "ec01.r-ije"
+   ],
    "sentence": "ec01.s13",
+   "extra": true,
    "id": "ec01.s13.meaning",
    "kind": "meaning",
    "prompt": "Dobar dan!",
    "options": [
-    "people",
+    "Good night!",
     "Good day!",
-    "hedgehog"
+    "Good lunch!"
    ],
    "answer": "Good day!",
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.r-ije"
    ],
    "sentence": "ec01.s13",
+   "extra": true,
    "id": "ec01.s13.build",
    "kind": "build",
    "en": "Good day!",
    "tiles": [
+    "noć",
+    "Dobro",
     "dan",
     "Dobar"
    ],
    "answers": [
     "Dobar dan!"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.r-ije"
    ],
    "sentence": "ec01.s13",
+   "extra": true,
    "id": "ec01.s13.hear",
    "kind": "hear",
    "tiles": [
+    "dan",
     "Dobar",
-    "dan"
+    "Dobro",
+    "noć"
    ],
    "answers": [
     "Dobar dan!"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.r-ije"
    ],
    "sentence": "ec01.s13",
+   "extra": true,
    "id": "ec01.s13.translate",
    "kind": "translate",
    "en": "Good day!",
    "answers": [
     "Dobar dan!"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.r-ije"
    ],
    "sentence": "ec01.s13",
+   "extra": true,
    "id": "ec01.s13.listen",
    "kind": "listen",
    "answers": [
     "Dobar dan!"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
   },
   {
    "points": [
-    "ec01.hooks"
+    "ec01.r-ije"
    ],
    "sentence": "ec01.s13",
+   "extra": true,
    "id": "ec01.s13.speak",
    "kind": "speak",
    "answers": [
     "Dobar dan"
    ],
-   "explain": "š = sh, ž = s in pleasure, đ = j in joke; dž, lj, nj count as single letters."
+   "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
   }
  ],
  "forms": {
-  "voda": [
-   [
-    "voda",
-    "N sg"
-   ],
-   [
-    "vodu",
-    "A sg"
-   ],
-   [
-    "vode",
-    "G sg"
-   ],
-   [
-    "vodi",
-    "DL sg"
-   ]
-  ],
   "čaša": [
    [
     "čaša",
@@ -1251,13 +2425,302 @@
     "šalici",
     "DL sg"
    ]
+  ],
+  "škola": [
+   [
+    "škola",
+    "N sg"
+   ],
+   [
+    "školu",
+    "A sg"
+   ],
+   [
+    "škole",
+    "G sg"
+   ],
+   [
+    "školi",
+    "DL sg"
+   ]
+  ],
+  "žena": [
+   [
+    "žena",
+    "N sg"
+   ],
+   [
+    "ženu",
+    "A sg"
+   ],
+   [
+    "žene",
+    "G sg"
+   ],
+   [
+    "ženi",
+    "DL sg"
+   ]
+  ],
+  "voda": [
+   [
+    "voda",
+    "N sg"
+   ],
+   [
+    "vodu",
+    "A sg"
+   ],
+   [
+    "vode",
+    "G sg"
+   ],
+   [
+    "vodi",
+    "DL sg"
+   ]
+  ],
+  "knjiga": [
+   [
+    "knjiga",
+    "N sg"
+   ],
+   [
+    "knjigu",
+    "A sg"
+   ],
+   [
+    "knjige",
+    "G sg"
+   ],
+   [
+    "knjizi",
+    "DL sg"
+   ]
+  ],
+  "juha": [
+   [
+    "juha",
+    "N sg"
+   ],
+   [
+    "juhu",
+    "A sg"
+   ],
+   [
+    "juhe",
+    "G sg"
+   ],
+   [
+    "juhi",
+    "DL sg"
+   ]
+  ],
+  "kuća": [
+   [
+    "kuća",
+    "N sg"
+   ],
+   [
+    "kuću",
+    "A sg"
+   ],
+   [
+    "kuće",
+    "G sg"
+   ],
+   [
+    "kući",
+    "DL sg"
+   ]
+  ],
+  "cura": [
+   [
+    "cura",
+    "N sg"
+   ],
+   [
+    "curu",
+    "A sg"
+   ],
+   [
+    "cure",
+    "G sg"
+   ],
+   [
+    "curi",
+    "DL sg"
+   ]
+  ],
+  "ručak": [
+   [
+    "ručak",
+    "N/A sg"
+   ],
+   [
+    "ručka",
+    "G sg"
+   ],
+   [
+    "ručku",
+    "DL sg"
+   ]
+  ],
+  "mlijeko": [
+   [
+    "mlijeko",
+    "N/A sg"
+   ],
+   [
+    "mlijeka",
+    "G sg"
+   ],
+   [
+    "mlijeku",
+    "DL sg"
+   ]
+  ],
+  "trg": [
+   [
+    "trg",
+    "N/A sg"
+   ],
+   [
+    "trga",
+    "G sg"
+   ],
+   [
+    "trgu",
+    "DL sg"
+   ]
+  ],
+  "zec": [
+   [
+    "zec",
+    "N sg"
+   ],
+   [
+    "zeca",
+    "A/G sg"
+   ],
+   [
+    "zecu",
+    "DL sg"
+   ]
+  ],
+  "konj": [
+   [
+    "konj",
+    "N sg"
+   ],
+   [
+    "konja",
+    "A/G sg"
+   ],
+   [
+    "konju",
+    "DL sg"
+   ]
   ]
  },
  "words": [
   {
+   "form": "zec",
+   "lemma": "zec",
+   "en": "rabbit",
+   "g": "m"
+  },
+  {
+   "form": "cura",
+   "lemma": "cura",
+   "en": "girl",
+   "g": "f"
+  },
+  {
+   "form": "novac",
+   "lemma": "novac",
+   "en": "money"
+  },
+  {
    "form": "čaša",
    "lemma": "čaša",
    "en": "glass",
+   "g": "f"
+  },
+  {
+   "form": "noć",
+   "lemma": "noć",
+   "en": "night",
+   "g": "f"
+  },
+  {
+   "form": "ručak",
+   "lemma": "ručak",
+   "en": "lunch",
+   "g": "m"
+  },
+  {
+   "form": "kuća",
+   "lemma": "kuća",
+   "en": "house, home",
+   "g": "f"
+  },
+  {
+   "form": "škola",
+   "lemma": "škola",
+   "en": "school",
+   "g": "f"
+  },
+  {
+   "form": "šalica",
+   "lemma": "šalica",
+   "en": "cup, mug",
+   "g": "f"
+  },
+  {
+   "form": "žena",
+   "lemma": "žena",
+   "en": "woman",
+   "g": "f"
+  },
+  {
+   "form": "jež",
+   "lemma": "jež",
+   "en": "hedgehog",
+   "g": "m"
+  },
+  {
+   "form": "vođa",
+   "lemma": "vođa",
+   "en": "leader"
+  },
+  {
+   "form": "voda",
+   "lemma": "voda",
+   "en": "water",
+   "g": "f"
+  },
+  {
+   "form": "knjiga",
+   "lemma": "knjiga",
+   "en": "book",
+   "g": "f"
+  },
+  {
+   "form": "konj",
+   "lemma": "konj",
+   "en": "horse",
+   "g": "m"
+  },
+  {
+   "form": "ljudi",
+   "lemma": "ljudi",
+   "en": "people"
+  },
+  {
+   "form": "svinja",
+   "lemma": "svinja",
+   "en": "pig",
    "g": "f"
   },
   {
@@ -1267,42 +2730,27 @@
    "g": "m"
   },
   {
-   "form": "jež",
-   "lemma": "jež",
-   "en": "hedgehog",
-   "g": "m"
-  },
-  {
-   "form": "ljudi",
-   "lemma": "ljudi",
-   "en": "people"
-  },
-  {
-   "form": "noć",
-   "lemma": "noć",
-   "en": "night",
-   "g": "f"
-  },
-  {
-   "form": "svinja",
-   "lemma": "svinja",
-   "en": "pig",
-   "g": "f"
-  },
-  {
-   "form": "vođa",
-   "lemma": "vođa",
-   "en": "leader"
-  },
-  {
-   "form": "zec",
-   "lemma": "zec",
-   "en": "rabbit"
-  },
-  {
    "form": "krv",
    "lemma": "krv",
    "en": "blood",
+   "g": "f"
+  },
+  {
+   "form": "trg",
+   "lemma": "trg",
+   "en": "square (in a town)",
+   "g": "m"
+  },
+  {
+   "form": "mlijeko",
+   "lemma": "mlijeko",
+   "en": "milk",
+   "g": "n"
+  },
+  {
+   "form": "juha",
+   "lemma": "juha",
+   "en": "soup",
    "g": "f"
   },
   {
@@ -1311,26 +2759,19 @@
    "en": "nice, beautifully"
   },
   {
+   "form": "ljubav",
+   "lemma": "ljubav",
+   "en": "love"
+  },
+  {
    "form": "prije",
    "lemma": "prije",
    "en": "before"
   },
   {
-   "form": "šalica",
-   "lemma": "šalica",
-   "en": "cup, mug",
-   "g": "f"
-  },
-  {
-   "form": "dobar",
-   "lemma": "dobar",
-   "en": "good"
-  },
-  {
-   "form": "dan",
-   "lemma": "dan",
-   "en": "day",
-   "g": "m"
+   "form": "dobar dan",
+   "lemma": "dobar dan",
+   "en": "good day, hello"
   }
  ],
  "writing": [

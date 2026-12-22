@@ -9,38 +9,11 @@
   {
    "id": "ec07.se-self",
    "title": "Doing it to yourself: se",
-   "rule": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se.",
+   "rule": "Washing, shaving, waking or dressing yourself needs se: Brijem se.",
    "teach": [
     {
      "text": [
-      "Some verbs always need an object in Croatian: you wash **something**, you wake **someone** up."
-     ],
-     "table": [
-      [
-       "prati (pere)",
-       "wash"
-      ],
-      [
-       "brijati (brije)",
-       "shave"
-      ],
-      [
-       "buditi",
-       "wake"
-      ],
-      [
-       "oblačiti",
-       "dress, put on"
-      ]
-     ],
-     "examples": [
-      "ec07.s1",
-      "ec07.s8"
-     ]
-    },
-    {
-     "text": [
-      "If you do it to **yourself**, the object is **se**. English just leaves it out; Croatian can't."
+      "What does **se** do here?"
      ],
      "table": [
       [
@@ -50,134 +23,168 @@
       [
        "Ana **se** pere.",
        "Ana is washing (herself)."
-      ],
-      [
-       "Brijem **se**.",
-       "I'm shaving."
       ]
      ],
-     "examples": [
-      "ec07.s2",
-      "ec07.s3"
-     ]
-    },
-    {
-     "text": [
-      "**se** is the same for everyone: myself, herself, ourselves."
-     ],
      "question": {
-      "prompt": "I'm shaving.",
+      "prompt": "*brijati (brije)* is to shave. *I'm shaving.*",
       "options": [
        "Brijem se.",
        "Brijem."
       ],
       "answer": "Brijem se.",
-      "explain": "Shaving yourself needs se."
-     }
+      "explain": "In Croatian you always shave *someone*. If it's yourself, that someone is **se**."
+     },
+     "compare": "Ich wasche **mich**, ich rasiere **mich**: German needs the extra word too. Croatian uses **se** for everyone."
+    },
+    {
+     "text": [
+      "Take se away and you're doing it to somebody else:"
+     ],
+     "table": [
+      [
+       "Ana **se** budi.",
+       "Ana is waking up."
+      ],
+      [
+       "Ana budi Goran**a**.",
+       "Ana is waking Goran up."
+      ]
+     ],
+     "question": {
+      "prompt": "*Ana oblači Gorana.* Who's getting dressed?",
+      "options": [
+       "Goran",
+       "Ana"
+      ],
+      "answer": "Goran",
+      "explain": "Goran**a** is the object: she dresses him. *Ana se oblači* would be Ana herself."
+     },
+     "bite": 2
     }
-   ]
+   ],
+   "goal": "Talk about your morning: waking up, washing, getting dressed."
   },
   {
    "id": "ec07.second",
    "title": "se goes second",
-   "rule": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem.",
+   "rule": "se takes the second place: Ana se pere. Danas se brijem.",
    "teach": [
     {
      "text": [
-      "**se** is picky: it wants to be the **second** thing in the sentence, whatever comes first."
+      "**se** is picky about its place. Where does it stand each time?"
      ],
      "table": [
       [
        "Ana **se** pere.",
-       "after Ana"
+       "Ana is washing."
       ],
       [
        "Brijem **se**.",
-       "after the verb"
+       "I'm shaving."
       ],
       [
        "Danas **se** brijem.",
-       "after danas"
+       "I'm shaving today."
       ]
      ],
-     "examples": [
-      "ec07.s14",
-      "ec07.s15"
-     ]
+     "question": {
+      "prompt": "*Ivan is waking up.*",
+      "options": [
+       "Ivan se budi.",
+       "Ivan budi se."
+      ],
+      "answer": "Ivan se budi.",
+      "explain": "se always goes second, whatever comes first."
+     },
+     "compare": "mich and sich can come late: Heute rasiere ich **mich**. se can't."
     },
     {
      "text": [
-      "**ne** and its verb count as one block, so se follows both: *Ne brijem se.* But with something else first, ne comes after se: *Goran se ne brije.*"
-     ],
-     "examples": [
-      "ec07.s12",
-      "ec07.s13"
-     ],
-     "question": {
-      "prompt": "Which is right?",
-      "options": [
-       "Ana se budi.",
-       "Ana budi se.",
-       "Se Ana budi."
-      ],
-      "answer": "Ana se budi.",
-      "explain": "se goes second, right after Ana."
-     }
-    }
-   ]
-  },
-  {
-   "id": "ec07.shift",
-   "title": "se changes the meaning",
-   "rule": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back.",
-   "teach": [
-    {
-     "text": [
-      "With some verbs, **se** shifts the meaning:"
+      "**ne** and its verb stick together and count as one:"
      ],
      "table": [
       [
-       "zvati (zove)",
-       "call",
-       "**zvati se**",
-       "be called"
+       "Ne brijem **se**.",
+       "I'm not shaving."
       ],
       [
-       "zabavljati",
-       "entertain",
-       "**zabavljati se**",
-       "have fun"
-      ],
-      [
-       "vraćati",
-       "return",
-       "**vraćati se**",
-       "come back"
+       "Goran **se** ne brije.",
+       "Goran isn't shaving."
       ]
      ],
-     "examples": [
-      "ec07.s21",
-      "ec07.s24"
-     ]
-    },
+     "question": {
+      "prompt": "*Ana isn't washing.*",
+      "options": [
+       "Ana se ne pere.",
+       "Ana ne se pere."
+      ],
+      "answer": "Ana se ne pere.",
+      "explain": "se goes second, right after Ana. Nothing comes between ne and its verb."
+     },
+     "bite": 2
+    }
+   ],
+   "goal": "Put se in the right place."
+  },
+  {
+   "id": "ec07.shift",
+   "title": "My name is ...: zvati se",
+   "rule": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun).",
+   "teach": [
     {
      "text": [
-      "That's how you say your name: **Zovem se Goran.** Literally *I call myself Goran*. The name stays in N."
+      "**zvati (zove)** is to call. Add se and you're calling *yourself*:"
      ],
      "examples": [
       "ec07.s18"
      ],
      "question": {
-      "prompt": "My name is Ivana.",
+      "prompt": "*Zovem se Ana.* What does it mean?",
       "options": [
-       "Zovem se Ivana.",
-       "Zovem Ivanu."
+       "My name is Ana.",
+       "I'm calling Ana."
       ],
-      "answer": "Zovem se Ivana.",
-      "explain": "zvati se + N. Zovem Ivanu means I'm calling Ivana."
-     }
+      "answer": "My name is Ana.",
+      "explain": "I call myself Ana. The name stays as it is. *Zovem Anu* is *I'm calling Ana*."
+     },
+     "compare": "Ich **heiße** Goran."
+    },
+    {
+     "text": [
+      "Two more that change with se:"
+     ],
+     "table": [
+      [
+       "vraćati",
+       "to return something"
+      ],
+      [
+       "vraćati **se**",
+       "to come back"
+      ],
+      [
+       "zabavljati",
+       "to entertain"
+      ],
+      [
+       "zabavljati **se**",
+       "to have fun"
+      ]
+     ],
+     "question": {
+      "prompt": "*Ana se vraća.*",
+      "options": [
+       "Ana is coming back.",
+       "Ana is returning a book."
+      ],
+      "answer": "Ana is coming back.",
+      "explain": "With se, she brings back herself."
+     },
+     "compare": "etwas zurückgeben, but zurückkommen.",
+     "bite": 2
     }
-   ]
+   ],
+   "goal": "Say your name, and that you're coming back."
   },
   {
    "id": "ec07.itself",
@@ -186,17 +193,9 @@
    "teach": [
     {
      "text": [
-      "English uses the same verb for *Goran opens the window* and *the window opens*. Croatian adds **se** when the thing does it **by itself**."
+      "Who does something here, and who doesn't?"
      ],
      "table": [
-      [
-       "Goran otvara prozor.",
-       "Goran opens the window."
-      ],
-      [
-       "Prozor **se** otvara.",
-       "The window opens."
-      ],
       [
        "Ana kuha juhu.",
        "Ana is cooking soup."
@@ -206,35 +205,28 @@
        "The soup is cooking."
       ]
      ],
-     "examples": [
-      "ec07.s28",
-      "ec07.s27"
-     ]
-    },
-    {
-     "text": [
-      "Rule of thumb: if the English verb has no object and the meaning shifts, Croatian needs se."
-     ],
      "question": {
-      "prompt": "The soup is cooking.",
+      "prompt": "*The window is opening.*",
       "options": [
-       "Juha se kuha.",
-       "Juha kuha."
+       "Prozor se otvara.",
+       "Prozor otvara."
       ],
-      "answer": "Juha se kuha.",
-      "explain": "The soup isn't cooking anything: se."
-     }
+      "answer": "Prozor se otvara.",
+      "explain": "The window isn't opening anything. When it happens on its own, add se."
+     },
+     "compare": "Die Tür öffnet **sich**. Croatian does it with soup as well."
     }
-   ]
+   ],
+   "goal": "Say that something is cooking or opening."
   },
   {
    "id": "ec07.igrati",
-   "title": "Play: igrati + game, igrati se",
-   "rule": "igrati + A = play a game or sport; igrati se = play on your own (with toys).",
+   "title": "Play: igrati",
+   "rule": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra.",
    "teach": [
     {
      "text": [
-      "**igrati** needs either a game or se:"
+      "**igrati**, to play, needs either a game or se:"
      ],
      "table": [
       [
@@ -242,22 +234,9 @@
        "Ana plays chess."
       ],
       [
-       "Ivan igra košark**u**.",
-       "Ivan plays basketball."
-      ],
-      [
        "Goran **se** igra.",
-       "Goran is playing."
+       "Goran is playing (with toys, for fun)."
       ]
-     ],
-     "examples": [
-      "ec07.s32",
-      "ec07.s34"
-     ]
-    },
-    {
-     "text": [
-      "Music instruments use another verb, *svirati*. That comes later."
      ],
      "question": {
       "prompt": "Ivan igra ___.",
@@ -267,18 +246,19 @@
        "košarka"
       ],
       "answer": "košarku",
-      "explain": "The game is the object: košarka becomes košarku."
+      "explain": "The game is the object: košarka → košarku."
      }
     }
-   ]
+   ],
+   "goal": "Say what you play."
   }
  ],
  "tip": {
   "title": "Verbs that need an object, and se",
   "paragraphs": [
-   "Some verbs need an object: wash, shave, wake, dress, return. If you do it to yourself, the object is se.",
+   "Some verbs always need an object: to wash, shave, wake, dress, return. If you do it to yourself, the object is se.",
    "se goes second in the sentence: Ana se pere. Ne brijem se.",
-   "With se some verbs change meaning: zvati se (be called), zabavljati se (have fun), vraćati se (come back).",
+   "With se some verbs change their meaning: zvati se (be called), zabavljati se (have fun), vraćati se (come back).",
    "Things that happen by themselves take se too: Juha se kuha."
   ],
   "table": {
@@ -338,9 +318,29 @@
    "en": "Goran is shaving."
   },
   {
-   "id": "ec07.s5",
-   "hr": "Ana oblači majicu.",
-   "en": "Ana is putting on a T-shirt."
+   "id": "ec07.s37",
+   "hr": "Perem se.",
+   "en": "I'm washing."
+  },
+  {
+   "id": "ec07.s11",
+   "hr": "Ivan pere auto.",
+   "en": "Ivan is washing the car."
+  },
+  {
+   "id": "ec07.s9",
+   "hr": "Ana se budi.",
+   "en": "Ana is waking up."
+  },
+  {
+   "id": "ec07.s8",
+   "hr": "Ana budi Gorana.",
+   "en": "Ana is waking Goran up."
+  },
+  {
+   "id": "ec07.s10",
+   "hr": "Budim se.",
+   "en": "I'm waking up."
   },
   {
    "id": "ec07.s6",
@@ -353,24 +353,29 @@
    "en": "Ana is dressing Goran."
   },
   {
-   "id": "ec07.s8",
-   "hr": "Ana budi Gorana.",
-   "en": "Ana is waking Goran up."
+   "id": "ec07.s5",
+   "hr": "Ana oblači majicu.",
+   "en": "Ana is putting on a T-shirt."
   },
   {
-   "id": "ec07.s9",
-   "hr": "Ana se budi.",
-   "en": "Ana is waking up."
+   "id": "ec07.s14",
+   "hr": "Danas se brijem.",
+   "en": "I'm shaving today."
   },
   {
-   "id": "ec07.s10",
-   "hr": "Budim se.",
-   "en": "I'm waking up."
+   "id": "ec07.s38",
+   "hr": "Ivan se budi.",
+   "en": "Ivan is waking up."
   },
   {
-   "id": "ec07.s11",
-   "hr": "Ivan pere auto.",
-   "en": "Ivan is washing the car."
+   "id": "ec07.s15",
+   "hr": "Ana se često pere.",
+   "en": "Ana often washes."
+  },
+  {
+   "id": "ec07.s26",
+   "hr": "Sutra se vraćam.",
+   "en": "I'm coming back tomorrow."
   },
   {
    "id": "ec07.s12",
@@ -383,24 +388,14 @@
    "en": "Goran isn't shaving."
   },
   {
-   "id": "ec07.s14",
-   "hr": "Danas se brijem.",
-   "en": "I'm shaving today."
-  },
-  {
-   "id": "ec07.s15",
-   "hr": "Ana se često pere.",
-   "en": "Ana washes often."
+   "id": "ec07.s17",
+   "hr": "Ivan se ne budi.",
+   "en": "Ivan isn't waking up."
   },
   {
    "id": "ec07.s16",
    "hr": "Skoro nikad se ne brijem.",
    "en": "I almost never shave."
-  },
-  {
-   "id": "ec07.s17",
-   "hr": "Ivan se ne budi.",
-   "en": "Ivan isn't waking up."
   },
   {
    "id": "ec07.s18",
@@ -418,19 +413,9 @@
    "en": "Her name is Ivana."
   },
   {
-   "id": "ec07.s21",
-   "hr": "Ana se zabavlja.",
-   "en": "Ana is having fun."
-  },
-  {
-   "id": "ec07.s22",
-   "hr": "Ana zabavlja Gorana.",
-   "en": "Ana is entertaining Goran."
-  },
-  {
-   "id": "ec07.s23",
-   "hr": "Ne zabavljam se.",
-   "en": "I'm not having fun."
+   "id": "ec07.s39",
+   "hr": "Zovem se Ana.",
+   "en": "My name is Ana."
   },
   {
    "id": "ec07.s24",
@@ -443,9 +428,19 @@
    "en": "Ana is returning a book."
   },
   {
-   "id": "ec07.s26",
-   "hr": "Sutra se vraćam.",
-   "en": "I'm coming back tomorrow."
+   "id": "ec07.s21",
+   "hr": "Ana se zabavlja.",
+   "en": "Ana is having fun."
+  },
+  {
+   "id": "ec07.s40",
+   "hr": "Uskoro se vraćam.",
+   "en": "I'm coming back soon."
+  },
+  {
+   "id": "ec07.s41",
+   "hr": "Zabavljamo se.",
+   "en": "We're having fun."
   },
   {
    "id": "ec07.s27",
@@ -463,14 +458,14 @@
    "en": "Goran is opening the window."
   },
   {
+   "id": "ec07.s42",
+   "hr": "Kava se kuha.",
+   "en": "The coffee is brewing."
+  },
+  {
    "id": "ec07.s30",
    "hr": "Meso se peče.",
    "en": "The meat is roasting."
-  },
-  {
-   "id": "ec07.s31",
-   "hr": "Juha se hladi.",
-   "en": "The soup is cooling."
   },
   {
    "id": "ec07.s32",
@@ -493,9 +488,64 @@
    "en": "I play football."
   },
   {
+   "id": "ec07.s43",
+   "hr": "Igramo šah.",
+   "en": "We're playing chess."
+  },
+  {
+   "id": "ec07.s23",
+   "hr": "Ne zabavljam se.",
+   "en": "I'm not having fun."
+  },
+  {
+   "id": "ec07.s22",
+   "hr": "Ana zabavlja Gorana.",
+   "en": "Ana is entertaining Goran."
+  },
+  {
+   "id": "ec07.s31",
+   "hr": "Juha se hladi.",
+   "en": "The soup is cooling."
+  },
+  {
    "id": "ec07.s36",
    "hr": "Igram se.",
    "en": "I'm playing."
+  },
+  {
+   "id": "ec07.s44",
+   "hr": "Danas se ne brijem.",
+   "en": "I'm not shaving today."
+  },
+  {
+   "id": "ec07.s45",
+   "hr": "Mama budi sestru.",
+   "en": "Mom is waking my sister up."
+  },
+  {
+   "id": "ec07.s46",
+   "hr": "Kada se vraćaš?",
+   "en": "When are you coming back?"
+  },
+  {
+   "id": "ec07.s47",
+   "hr": "Kako se zoveš?",
+   "en": "What's your name?"
+  },
+  {
+   "id": "ec07.s48",
+   "hr": "Tata pere auto svaki dan.",
+   "en": "Dad washes the car every day."
+  },
+  {
+   "id": "ec07.s49",
+   "hr": "Pečemo ribu.",
+   "en": "We're roasting a fish."
+  },
+  {
+   "id": "ec07.s50",
+   "hr": "Ivan se vraća u Zagreb.",
+   "en": "Ivan is going back to Zagreb."
   }
  ],
  "exercises": [
@@ -513,7 +563,7 @@
     "Ana is washing a T-shirt."
    ],
    "answer": "Ana is washing a T-shirt.",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -529,7 +579,7 @@
     "majicu"
    ],
    "answer": "majicu",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -549,7 +599,7 @@
    "answers": [
     "Ana pere majicu."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -563,12 +613,13 @@
     "majicu",
     "majica",
     "Ana",
-    "pere"
+    "pere",
+    "šalicu"
    ],
    "answers": [
     "Ana pere majicu."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -578,15 +629,16 @@
    "id": "ec07.s1.hear",
    "kind": "hear",
    "tiles": [
+    "šalicu",
+    "majicu",
     "pere",
     "Ana",
-    "majicu",
     "majica"
    ],
    "answers": [
     "Ana pere majicu."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -599,7 +651,7 @@
    "answers": [
     "Ana pere majicu."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -611,7 +663,7 @@
    "answers": [
     "Ana pere majicu."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -623,7 +675,7 @@
    "answers": [
     "Ana pere majicu"
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -634,12 +686,12 @@
    "kind": "meaning",
    "prompt": "Ana se pere.",
    "options": [
-    "Ana plays chess.",
+    "Ivana is washing herself.",
     "Ana is washing a T-shirt.",
     "Ana is washing herself."
    ],
    "answer": "Ana is washing herself.",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -651,14 +703,15 @@
    "en": "Ana is washing herself.",
    "tiles": [
     "pere",
-    "perem",
     "se",
+    "majicu",
+    "perem",
     "Ana"
    ],
    "answers": [
     "Ana se pere."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -668,15 +721,16 @@
    "id": "ec07.s2.hear",
    "kind": "hear",
    "tiles": [
-    "Ana",
-    "pere",
     "perem",
+    "Ana",
+    "majicu",
+    "pere",
     "se"
    ],
    "answers": [
     "Ana se pere."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -689,7 +743,7 @@
    "answers": [
     "Ana se pere."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -701,7 +755,7 @@
    "answers": [
     "Ana se pere."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -713,7 +767,7 @@
    "answers": [
     "Ana se pere"
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -725,11 +779,11 @@
    "prompt": "Brijem se.",
    "options": [
     "I'm shaving.",
-    "She's shaving.",
-    "We're shaving."
+    "I'm washing.",
+    "She's shaving."
    ],
    "answer": "I'm shaving.",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -746,7 +800,7 @@
     "Brijem"
    ],
    "answer": "Brijem",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -765,7 +819,7 @@
    "answers": [
     "Brijem se."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -777,13 +831,14 @@
    "en": "I'm shaving.",
    "tiles": [
     "Brijem",
-    "Brije",
-    "se"
+    "se",
+    "Perem",
+    "Brije"
    ],
    "answers": [
     "Brijem se."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -793,14 +848,15 @@
    "id": "ec07.s3.hear",
    "kind": "hear",
    "tiles": [
+    "se",
     "Brije",
     "Brijem",
-    "se"
+    "Perem"
    ],
    "answers": [
     "Brijem se."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -814,7 +870,7 @@
     "Brijem se.",
     "Ja se brijem."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -826,7 +882,7 @@
    "answers": [
     "Brijem se."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -838,7 +894,7 @@
    "answers": [
     "Brijem se"
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -854,7 +910,7 @@
     "Goran isn't shaving."
    ],
    "answer": "Goran is shaving.",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -865,15 +921,16 @@
    "kind": "build",
    "en": "Goran is shaving.",
    "tiles": [
-    "brijem",
+    "pere",
     "Goran",
     "se",
-    "brije"
+    "brije",
+    "brijem"
    ],
    "answers": [
     "Goran se brije."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -885,13 +942,14 @@
    "tiles": [
     "Goran",
     "brije",
-    "brijem",
-    "se"
+    "pere",
+    "se",
+    "brijem"
    ],
    "answers": [
     "Goran se brije."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -904,7 +962,7 @@
    "answers": [
     "Goran se brije."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -916,7 +974,7 @@
    "answers": [
     "Goran se brije."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -928,582 +986,117 @@
    "answers": [
     "Goran se brije"
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
     "ec07.se-self"
    ],
-   "sentence": "ec07.s5",
-   "id": "ec07.s5.meaning",
+   "sentence": "ec07.s37",
+   "id": "ec07.s37.meaning",
    "kind": "meaning",
-   "prompt": "Ana oblači majicu.",
+   "prompt": "Perem se.",
    "options": [
-    "Ana is putting on a T-shirt.",
-    "Ana is washing a T-shirt.",
-    "Ana is getting dressed."
+    "I'm shaving.",
+    "She's washing.",
+    "I'm washing."
    ],
-   "answer": "Ana is putting on a T-shirt.",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "answer": "I'm washing.",
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
     "ec07.se-self"
    ],
-   "sentence": "ec07.s5",
-   "id": "ec07.s5.build",
+   "sentence": "ec07.s37",
+   "id": "ec07.s37.chip",
+   "kind": "chips",
+   "prompt": "Pere___ se.",
+   "en": "I'm washing.",
+   "options": [
+    "mo",
+    "š",
+    "m"
+   ],
+   "answer": "m",
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s37",
+   "id": "ec07.s37.build",
    "kind": "build",
-   "en": "Ana is putting on a T-shirt.",
+   "en": "I'm washing.",
    "tiles": [
-    "Ana",
-    "oblači",
-    "majica",
-    "majicu"
-   ],
-   "answers": [
-    "Ana oblači majicu."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s5",
-   "id": "ec07.s5.hear",
-   "kind": "hear",
-   "tiles": [
-    "oblači",
-    "majicu",
-    "Ana",
-    "majica"
-   ],
-   "answers": [
-    "Ana oblači majicu."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s5",
-   "id": "ec07.s5.translate",
-   "kind": "translate",
-   "en": "Ana is putting on a T-shirt.",
-   "answers": [
-    "Ana oblači majicu."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s5",
-   "id": "ec07.s5.listen",
-   "kind": "listen",
-   "answers": [
-    "Ana oblači majicu."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s5",
-   "id": "ec07.s5.speak",
-   "kind": "speak",
-   "answers": [
-    "Ana oblači majicu"
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s6",
-   "id": "ec07.s6.meaning",
-   "kind": "meaning",
-   "prompt": "Ana se oblači.",
-   "options": [
-    "Ana is dressing Goran.",
-    "Ana is getting dressed.",
-    "Ana plays chess."
-   ],
-   "answer": "Ana is getting dressed.",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s6",
-   "id": "ec07.s6.build",
-   "kind": "build",
-   "en": "Ana is getting dressed.",
-   "tiles": [
-    "oblačim",
-    "se",
-    "Ana",
-    "oblači"
-   ],
-   "answers": [
-    "Ana se oblači."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s6",
-   "id": "ec07.s6.hear",
-   "kind": "hear",
-   "tiles": [
-    "se",
-    "oblačim",
-    "Ana",
-    "oblači"
-   ],
-   "answers": [
-    "Ana se oblači."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s6",
-   "id": "ec07.s6.translate",
-   "kind": "translate",
-   "en": "Ana is getting dressed.",
-   "answers": [
-    "Ana se oblači."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s6",
-   "id": "ec07.s6.listen",
-   "kind": "listen",
-   "answers": [
-    "Ana se oblači."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s6",
-   "id": "ec07.s6.speak",
-   "kind": "speak",
-   "answers": [
-    "Ana se oblači"
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s7",
-   "id": "ec07.s7.meaning",
-   "kind": "meaning",
-   "prompt": "Ana oblači Gorana.",
-   "options": [
-    "Ana is getting dressed.",
-    "Goran is dressing Ana.",
-    "Ana is dressing Goran."
-   ],
-   "answer": "Ana is dressing Goran.",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s7",
-   "id": "ec07.s7.build",
-   "kind": "build",
-   "en": "Ana is dressing Goran.",
-   "tiles": [
-    "Gorana",
-    "oblači",
-    "Ana",
-    "Goran"
-   ],
-   "answers": [
-    "Ana oblači Gorana."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s7",
-   "id": "ec07.s7.hear",
-   "kind": "hear",
-   "tiles": [
-    "Gorana",
-    "Ana",
-    "Goran",
-    "oblači"
-   ],
-   "answers": [
-    "Ana oblači Gorana."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s7",
-   "id": "ec07.s7.translate",
-   "kind": "translate",
-   "en": "Ana is dressing Goran.",
-   "answers": [
-    "Ana oblači Gorana."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s7",
-   "id": "ec07.s7.listen",
-   "kind": "listen",
-   "answers": [
-    "Ana oblači Gorana."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s7",
-   "id": "ec07.s7.speak",
-   "kind": "speak",
-   "answers": [
-    "Ana oblači Gorana"
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s8",
-   "id": "ec07.s8.meaning",
-   "kind": "meaning",
-   "prompt": "Ana budi Gorana.",
-   "options": [
-    "Ana is waking Goran up.",
-    "Ana is waking up.",
-    "Goran is waking Ana up."
-   ],
-   "answer": "Ana is waking Goran up.",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s8",
-   "id": "ec07.s8.build",
-   "kind": "build",
-   "en": "Ana is waking Goran up.",
-   "tiles": [
-    "Gorana",
-    "Ana",
-    "Goran",
-    "budi"
-   ],
-   "answers": [
-    "Ana budi Gorana."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s8",
-   "id": "ec07.s8.hear",
-   "kind": "hear",
-   "tiles": [
-    "Ana",
-    "Gorana",
-    "Goran",
-    "budi"
-   ],
-   "answers": [
-    "Ana budi Gorana."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s8",
-   "id": "ec07.s8.translate",
-   "kind": "translate",
-   "en": "Ana is waking Goran up.",
-   "answers": [
-    "Ana budi Gorana."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s8",
-   "id": "ec07.s8.listen",
-   "kind": "listen",
-   "answers": [
-    "Ana budi Gorana."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s8",
-   "id": "ec07.s8.speak",
-   "kind": "speak",
-   "answers": [
-    "Ana budi Gorana"
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s9",
-   "id": "ec07.s9.meaning",
-   "kind": "meaning",
-   "prompt": "Ana se budi.",
-   "options": [
-    "I'm waking up.",
-    "Ana is waking up.",
-    "Ana is waking Goran up."
-   ],
-   "answer": "Ana is waking up.",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s9",
-   "id": "ec07.s9.build",
-   "kind": "build",
-   "en": "Ana is waking up.",
-   "tiles": [
-    "budim",
-    "budi",
-    "se",
-    "Ana"
-   ],
-   "answers": [
-    "Ana se budi."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s9",
-   "id": "ec07.s9.hear",
-   "kind": "hear",
-   "tiles": [
-    "budim",
-    "budi",
-    "se",
-    "Ana"
-   ],
-   "answers": [
-    "Ana se budi."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s9",
-   "id": "ec07.s9.translate",
-   "kind": "translate",
-   "en": "Ana is waking up.",
-   "answers": [
-    "Ana se budi."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s9",
-   "id": "ec07.s9.listen",
-   "kind": "listen",
-   "answers": [
-    "Ana se budi."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s9",
-   "id": "ec07.s9.speak",
-   "kind": "speak",
-   "answers": [
-    "Ana se budi"
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s10",
-   "id": "ec07.s10.meaning",
-   "kind": "meaning",
-   "prompt": "Budim se.",
-   "options": [
-    "I'm waking up.",
-    "She's waking up.",
-    "We're waking up."
-   ],
-   "answer": "I'm waking up.",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s10",
-   "id": "ec07.s10.pick",
-   "kind": "pickForm",
-   "prompt": "___ se.",
-   "en": "I'm waking up.",
-   "options": [
-    "Budi",
-    "Buditi",
-    "Budim"
-   ],
-   "answer": "Budim",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s10",
-   "id": "ec07.s10.spot",
-   "kind": "spot",
-   "prompt": "Budi se.",
-   "en": "I'm waking up.",
-   "tiles": [
-    "Budi",
+    "Peremo",
+    "Perem",
+    "me",
     "se"
    ],
-   "answer": "Budi",
    "answers": [
-    "Budim se."
+    "Perem se.",
+    "Kupam se."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
     "ec07.se-self"
    ],
-   "sentence": "ec07.s10",
-   "id": "ec07.s10.build",
-   "kind": "build",
-   "en": "I'm waking up.",
-   "tiles": [
-    "se",
-    "Budim",
-    "Budi"
-   ],
-   "answers": [
-    "Budim se."
-   ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
-  },
-  {
-   "points": [
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s10",
-   "id": "ec07.s10.hear",
+   "sentence": "ec07.s37",
+   "id": "ec07.s37.hear",
    "kind": "hear",
    "tiles": [
-    "Budim",
+    "me",
     "se",
-    "Budi"
+    "Peremo",
+    "Perem"
    ],
    "answers": [
-    "Budim se."
+    "Perem se."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
     "ec07.se-self"
    ],
-   "sentence": "ec07.s10",
-   "id": "ec07.s10.translate",
+   "sentence": "ec07.s37",
+   "id": "ec07.s37.translate",
    "kind": "translate",
-   "en": "I'm waking up.",
+   "en": "I'm washing.",
    "answers": [
-    "Budim se.",
-    "Ja se budim."
+    "Perem se.",
+    "Kupam se.",
+    "Ja se perem."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
     "ec07.se-self"
    ],
-   "sentence": "ec07.s10",
-   "id": "ec07.s10.listen",
+   "sentence": "ec07.s37",
+   "id": "ec07.s37.listen",
    "kind": "listen",
    "answers": [
-    "Budim se."
+    "Perem se."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
     "ec07.se-self"
    ],
-   "sentence": "ec07.s10",
-   "id": "ec07.s10.speak",
+   "sentence": "ec07.s37",
+   "id": "ec07.s37.speak",
    "kind": "speak",
    "answers": [
-    "Budim se"
+    "Perem se"
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -1515,11 +1108,11 @@
    "prompt": "Ivan pere auto.",
    "options": [
     "Ivan is washing the car.",
-    "I'm calling Ivan.",
+    "I'm washing.",
     "Ivan is washing himself."
    ],
    "answer": "Ivan is washing the car.",
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -1530,15 +1123,16 @@
    "kind": "build",
    "en": "Ivan is washing the car.",
    "tiles": [
+    "pere",
     "auto",
     "perem",
-    "pere",
+    "se",
     "Ivan"
    ],
    "answers": [
     "Ivan pere auto."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -1551,12 +1145,13 @@
     "Ivan",
     "perem",
     "auto",
+    "se",
     "pere"
    ],
    "answers": [
     "Ivan pere auto."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -1570,7 +1165,7 @@
     "Ivan pere auto.",
     "Ivan pere automobil."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -1582,7 +1177,7 @@
    "answers": [
     "Ivan pere auto."
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -1594,203 +1189,687 @@
    "answers": [
     "Ivan pere auto"
    ],
-   "explain": "Verbs like wash, shave, wake, dress need an object; for yourself it's se: Brijem se."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
-    "ec07.second",
     "ec07.se-self"
    ],
-   "sentence": "ec07.s12",
-   "id": "ec07.s12.meaning",
+   "sentence": "ec07.s9",
+   "bite": 2,
+   "id": "ec07.s9.meaning",
    "kind": "meaning",
-   "prompt": "Ne brijem se.",
+   "prompt": "Ana se budi.",
    "options": [
-    "She's not shaving.",
-    "I'm not shaving.",
-    "We're not shaving."
+    "I'm waking up.",
+    "Ana is waking up.",
+    "Ana is waking Goran up."
    ],
-   "answer": "I'm not shaving.",
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "answer": "Ana is waking up.",
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
-    "ec07.second",
     "ec07.se-self"
    ],
-   "sentence": "ec07.s12",
-   "id": "ec07.s12.build",
+   "sentence": "ec07.s9",
+   "bite": 2,
+   "id": "ec07.s9.build",
    "kind": "build",
-   "en": "I'm not shaving.",
+   "en": "Ana is waking up.",
    "tiles": [
-    "brije",
-    "Ne",
+    "pere",
+    "budim",
     "se",
-    "brijem"
+    "budi",
+    "Ana"
    ],
    "answers": [
-    "Ne brijem se.",
-    "Ja se ne brijem."
+    "Ana se budi."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
-    "ec07.second",
     "ec07.se-self"
    ],
-   "sentence": "ec07.s12",
-   "id": "ec07.s12.hear",
+   "sentence": "ec07.s9",
+   "bite": 2,
+   "id": "ec07.s9.hear",
    "kind": "hear",
    "tiles": [
+    "budi",
+    "pere",
     "se",
-    "brijem",
-    "brije",
-    "Ne"
+    "budim",
+    "Ana"
    ],
    "answers": [
-    "Ne brijem se."
+    "Ana se budi."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
-    "ec07.second",
     "ec07.se-self"
    ],
-   "sentence": "ec07.s12",
-   "id": "ec07.s12.translate",
+   "sentence": "ec07.s9",
+   "bite": 2,
+   "id": "ec07.s9.translate",
    "kind": "translate",
-   "en": "I'm not shaving.",
+   "en": "Ana is waking up.",
    "answers": [
-    "Ne brijem se.",
-    "Ja se ne brijem."
+    "Ana se budi."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
-    "ec07.second",
     "ec07.se-self"
    ],
-   "sentence": "ec07.s12",
-   "id": "ec07.s12.listen",
+   "sentence": "ec07.s9",
+   "bite": 2,
+   "id": "ec07.s9.listen",
    "kind": "listen",
    "answers": [
-    "Ne brijem se."
+    "Ana se budi."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
-    "ec07.second",
     "ec07.se-self"
    ],
-   "sentence": "ec07.s12",
-   "id": "ec07.s12.speak",
+   "sentence": "ec07.s9",
+   "bite": 2,
+   "id": "ec07.s9.speak",
    "kind": "speak",
    "answers": [
-    "Ne brijem se"
+    "Ana se budi"
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
-    "ec07.second",
     "ec07.se-self"
    ],
-   "sentence": "ec07.s13",
-   "id": "ec07.s13.meaning",
+   "sentence": "ec07.s8",
+   "bite": 2,
+   "id": "ec07.s8.meaning",
    "kind": "meaning",
-   "prompt": "Goran se ne brije.",
+   "prompt": "Ana budi Gorana.",
    "options": [
-    "I'm shaving.",
-    "Goran isn't shaving.",
-    "Goran is shaving."
+    "Ana is waking Goran up.",
+    "Ana is waking up.",
+    "Goran is waking Ana up."
    ],
-   "answer": "Goran isn't shaving.",
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "answer": "Ana is waking Goran up.",
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
-    "ec07.second",
     "ec07.se-self"
    ],
-   "sentence": "ec07.s13",
-   "id": "ec07.s13.build",
-   "kind": "build",
-   "en": "Goran isn't shaving.",
-   "tiles": [
-    "brije",
-    "se",
-    "ne",
-    "brijem",
+   "sentence": "ec07.s8",
+   "bite": 2,
+   "id": "ec07.s8.pick",
+   "kind": "pickForm",
+   "prompt": "Ana budi ___.",
+   "en": "Ana is waking Goran up.",
+   "options": [
+    "Gorana",
     "Goran"
    ],
-   "answers": [
-    "Goran se ne brije."
-   ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "answer": "Gorana",
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
-    "ec07.second",
     "ec07.se-self"
    ],
-   "sentence": "ec07.s13",
-   "id": "ec07.s13.hear",
+   "sentence": "ec07.s8",
+   "bite": 2,
+   "id": "ec07.s8.spot",
+   "kind": "spot",
+   "prompt": "Ana budi Goran.",
+   "en": "Ana is waking Goran up.",
+   "tiles": [
+    "Ana",
+    "budi",
+    "Goran"
+   ],
+   "answer": "Goran",
+   "answers": [
+    "Ana budi Gorana."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s8",
+   "bite": 2,
+   "id": "ec07.s8.build",
+   "kind": "build",
+   "en": "Ana is waking Goran up.",
+   "tiles": [
+    "Gorana",
+    "pere",
+    "Ana",
+    "Goran",
+    "budi"
+   ],
+   "answers": [
+    "Ana budi Gorana."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s8",
+   "bite": 2,
+   "id": "ec07.s8.hear",
    "kind": "hear",
    "tiles": [
-    "brijem",
-    "ne",
     "Goran",
-    "brije",
+    "Ana",
+    "pere",
+    "Gorana",
+    "budi"
+   ],
+   "answers": [
+    "Ana budi Gorana."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s8",
+   "bite": 2,
+   "id": "ec07.s8.translate",
+   "kind": "translate",
+   "en": "Ana is waking Goran up.",
+   "answers": [
+    "Ana budi Gorana."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s8",
+   "bite": 2,
+   "id": "ec07.s8.listen",
+   "kind": "listen",
+   "answers": [
+    "Ana budi Gorana."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s8",
+   "bite": 2,
+   "id": "ec07.s8.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana budi Gorana"
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s10",
+   "bite": 2,
+   "id": "ec07.s10.meaning",
+   "kind": "meaning",
+   "prompt": "Budim se.",
+   "options": [
+    "I'm waking up.",
+    "She's waking up.",
+    "We're waking up."
+   ],
+   "answer": "I'm waking up.",
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s10",
+   "bite": 2,
+   "id": "ec07.s10.pick",
+   "kind": "pickForm",
+   "prompt": "___ se.",
+   "en": "I'm waking up.",
+   "options": [
+    "Budi",
+    "Buditi",
+    "Budim"
+   ],
+   "answer": "Budim",
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s10",
+   "bite": 2,
+   "id": "ec07.s10.spot",
+   "kind": "spot",
+   "prompt": "Budi se.",
+   "en": "I'm waking up.",
+   "tiles": [
+    "Budi",
+    "se"
+   ],
+   "answer": "Budi",
+   "answers": [
+    "Budim se."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s10",
+   "bite": 2,
+   "id": "ec07.s10.build",
+   "kind": "build",
+   "en": "I'm waking up.",
+   "tiles": [
+    "Budi",
+    "Budim",
+    "me",
     "se"
    ],
    "answers": [
-    "Goran se ne brije."
+    "Budim se."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
-    "ec07.second",
     "ec07.se-self"
    ],
-   "sentence": "ec07.s13",
-   "id": "ec07.s13.translate",
-   "kind": "translate",
-   "en": "Goran isn't shaving.",
+   "sentence": "ec07.s10",
+   "bite": 2,
+   "id": "ec07.s10.hear",
+   "kind": "hear",
+   "tiles": [
+    "me",
+    "se",
+    "Budim",
+    "Budi"
+   ],
    "answers": [
-    "Goran se ne brije."
+    "Budim se."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
-    "ec07.second",
     "ec07.se-self"
    ],
-   "sentence": "ec07.s13",
-   "id": "ec07.s13.listen",
+   "sentence": "ec07.s10",
+   "bite": 2,
+   "id": "ec07.s10.translate",
+   "kind": "translate",
+   "en": "I'm waking up.",
+   "answers": [
+    "Budim se.",
+    "Ja se budim."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s10",
+   "bite": 2,
+   "id": "ec07.s10.listen",
    "kind": "listen",
    "answers": [
-    "Goran se ne brije."
+    "Budim se."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
-    "ec07.second",
     "ec07.se-self"
    ],
-   "sentence": "ec07.s13",
-   "id": "ec07.s13.speak",
+   "sentence": "ec07.s10",
+   "bite": 2,
+   "id": "ec07.s10.speak",
    "kind": "speak",
    "answers": [
-    "Goran se ne brije"
+    "Budim se"
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s6",
+   "bite": 2,
+   "id": "ec07.s6.meaning",
+   "kind": "meaning",
+   "prompt": "Ana se oblači.",
+   "options": [
+    "Ana is dressing Goran.",
+    "Ana is getting dressed.",
+    "Ivana is getting dressed."
+   ],
+   "answer": "Ana is getting dressed.",
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s6",
+   "bite": 2,
+   "id": "ec07.s6.build",
+   "kind": "build",
+   "en": "Ana is getting dressed.",
+   "tiles": [
+    "Ana",
+    "oblačim",
+    "budi",
+    "se",
+    "oblači"
+   ],
+   "answers": [
+    "Ana se oblači."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s6",
+   "bite": 2,
+   "id": "ec07.s6.hear",
+   "kind": "hear",
+   "tiles": [
+    "oblačim",
+    "budi",
+    "Ana",
+    "se",
+    "oblači"
+   ],
+   "answers": [
+    "Ana se oblači."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s6",
+   "bite": 2,
+   "id": "ec07.s6.translate",
+   "kind": "translate",
+   "en": "Ana is getting dressed.",
+   "answers": [
+    "Ana se oblači."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s6",
+   "bite": 2,
+   "id": "ec07.s6.listen",
+   "kind": "listen",
+   "answers": [
+    "Ana se oblači."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s6",
+   "bite": 2,
+   "id": "ec07.s6.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana se oblači"
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s7",
+   "bite": 2,
+   "id": "ec07.s7.meaning",
+   "kind": "meaning",
+   "prompt": "Ana oblači Gorana.",
+   "options": [
+    "Ana is entertaining Goran.",
+    "Goran is dressing Ana.",
+    "Ana is dressing Goran."
+   ],
+   "answer": "Ana is dressing Goran.",
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s7",
+   "bite": 2,
+   "id": "ec07.s7.ask1",
+   "kind": "ask",
+   "prompt": "Ana oblači Gorana.",
+   "en": "Who's getting dressed?",
+   "options": [
+    "Goran",
+    "Ana"
+   ],
+   "answer": "Goran",
+   "explain": "Goran**a** is the object: she dresses him."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s7",
+   "bite": 2,
+   "id": "ec07.s7.build",
+   "kind": "build",
+   "en": "Ana is dressing Goran.",
+   "tiles": [
+    "Ana",
+    "Gorana",
+    "budi",
+    "oblači",
+    "Goran"
+   ],
+   "answers": [
+    "Ana oblači Gorana."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s7",
+   "bite": 2,
+   "id": "ec07.s7.hear",
+   "kind": "hear",
+   "tiles": [
+    "Gorana",
+    "Ana",
+    "Goran",
+    "oblači",
+    "budi"
+   ],
+   "answers": [
+    "Ana oblači Gorana."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s7",
+   "bite": 2,
+   "id": "ec07.s7.translate",
+   "kind": "translate",
+   "en": "Ana is dressing Goran.",
+   "answers": [
+    "Ana oblači Gorana."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s7",
+   "bite": 2,
+   "id": "ec07.s7.listen",
+   "kind": "listen",
+   "answers": [
+    "Ana oblači Gorana."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s7",
+   "bite": 2,
+   "id": "ec07.s7.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana oblači Gorana"
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s5",
+   "bite": 2,
+   "id": "ec07.s5.meaning",
+   "kind": "meaning",
+   "prompt": "Ana oblači majicu.",
+   "options": [
+    "Ana is putting on a T-shirt.",
+    "Ana is washing a T-shirt.",
+    "Ana is getting dressed."
+   ],
+   "answer": "Ana is putting on a T-shirt.",
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s5",
+   "bite": 2,
+   "id": "ec07.s5.build",
+   "kind": "build",
+   "en": "Ana is putting on a T-shirt.",
+   "tiles": [
+    "oblači",
+    "šalicu",
+    "Ana",
+    "majica",
+    "majicu"
+   ],
+   "answers": [
+    "Ana oblači majicu."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s5",
+   "bite": 2,
+   "id": "ec07.s5.hear",
+   "kind": "hear",
+   "tiles": [
+    "šalicu",
+    "Ana",
+    "majicu",
+    "oblači",
+    "majica"
+   ],
+   "answers": [
+    "Ana oblači majicu."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s5",
+   "bite": 2,
+   "id": "ec07.s5.translate",
+   "kind": "translate",
+   "en": "Ana is putting on a T-shirt.",
+   "answers": [
+    "Ana oblači majicu."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s5",
+   "bite": 2,
+   "id": "ec07.s5.listen",
+   "kind": "listen",
+   "answers": [
+    "Ana oblači majicu."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s5",
+   "bite": 2,
+   "id": "ec07.s5.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana oblači majicu"
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
   },
   {
    "points": [
@@ -1807,7 +1886,45 @@
     "I'm shaving today."
    ],
    "answer": "I'm shaving today.",
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s14",
+   "id": "ec07.s14.pick",
+   "kind": "pickForm",
+   "prompt": "Danas ___ brijem.",
+   "en": "I'm shaving today.",
+   "options": [
+    "se",
+    "me"
+   ],
+   "answer": "se",
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s14",
+   "id": "ec07.s14.spot",
+   "kind": "spot",
+   "prompt": "Danas me brijem.",
+   "en": "I'm shaving today.",
+   "tiles": [
+    "Danas",
+    "me",
+    "brijem"
+   ],
+   "answer": "me",
+   "answers": [
+    "Danas se brijem."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -1820,6 +1937,7 @@
    "en": "I'm shaving today.",
    "tiles": [
     "se",
+    "me",
     "brijem",
     "Danas",
     "brije"
@@ -1830,7 +1948,7 @@
     "Ja se danas brijem.",
     "Ja se brijem danas."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -1842,14 +1960,15 @@
    "kind": "hear",
    "tiles": [
     "brijem",
-    "Danas",
     "se",
+    "Danas",
+    "me",
     "brije"
    ],
    "answers": [
     "Danas se brijem."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -1866,7 +1985,7 @@
     "Ja se danas brijem.",
     "Ja se brijem danas."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -1879,7 +1998,7 @@
    "answers": [
     "Danas se brijem."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -1892,7 +2011,105 @@
    "answers": [
     "Danas se brijem"
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s38",
+   "id": "ec07.s38.meaning",
+   "kind": "meaning",
+   "prompt": "Ivan se budi.",
+   "options": [
+    "Ivan is washing.",
+    "Ivan is waking up.",
+    "Ivan isn't waking up."
+   ],
+   "answer": "Ivan is waking up.",
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s38",
+   "id": "ec07.s38.build",
+   "kind": "build",
+   "en": "Ivan is waking up.",
+   "tiles": [
+    "pere",
+    "budi",
+    "se",
+    "budim",
+    "Ivan"
+   ],
+   "answers": [
+    "Ivan se budi."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s38",
+   "id": "ec07.s38.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ivan",
+    "se",
+    "budim",
+    "pere",
+    "budi"
+   ],
+   "answers": [
+    "Ivan se budi."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s38",
+   "id": "ec07.s38.translate",
+   "kind": "translate",
+   "en": "Ivan is waking up.",
+   "answers": [
+    "Ivan se budi."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s38",
+   "id": "ec07.s38.listen",
+   "kind": "listen",
+   "answers": [
+    "Ivan se budi."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s38",
+   "id": "ec07.s38.speak",
+   "kind": "speak",
+   "answers": [
+    "Ivan se budi"
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -1904,12 +2121,12 @@
    "kind": "meaning",
    "prompt": "Ana se često pere.",
    "options": [
-    "Ana washes often.",
-    "Ana is washing herself.",
-    "Ana is coming back."
+    "Ana often washes.",
+    "Ana rarely washes.",
+    "Ivana often washes."
    ],
-   "answer": "Ana washes often.",
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "answer": "Ana often washes.",
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -1919,7 +2136,7 @@
    "sentence": "ec07.s15",
    "id": "ec07.s15.build",
    "kind": "build",
-   "en": "Ana washes often.",
+   "en": "Ana often washes.",
    "tiles": [
     "pere",
     "se",
@@ -1932,7 +2149,7 @@
     "Ana se pere često.",
     "Često se Ana pere."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -1952,7 +2169,7 @@
    "answers": [
     "Ana se često pere."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -1962,13 +2179,13 @@
    "sentence": "ec07.s15",
    "id": "ec07.s15.translate",
    "kind": "translate",
-   "en": "Ana washes often.",
+   "en": "Ana often washes.",
    "answers": [
     "Ana se često pere.",
     "Ana se pere često.",
     "Često se Ana pere."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -1981,7 +2198,7 @@
    "answers": [
     "Ana se često pere."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -1994,7 +2211,431 @@
    "answers": [
     "Ana se često pere"
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s26",
+   "bite": 2,
+   "id": "ec07.s26.meaning",
+   "kind": "meaning",
+   "prompt": "Sutra se vraćam.",
+   "options": [
+    "I'm coming back today.",
+    "I'm coming back tomorrow.",
+    "She's coming back tomorrow."
+   ],
+   "answer": "I'm coming back tomorrow.",
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s26",
+   "bite": 2,
+   "id": "ec07.s26.build",
+   "kind": "build",
+   "en": "I'm coming back tomorrow.",
+   "tiles": [
+    "Sutra",
+    "dolazim",
+    "se",
+    "vraća",
+    "vraćam"
+   ],
+   "answers": [
+    "Sutra se vraćam.",
+    "Vraćam se sutra.",
+    "Ja se sutra vraćam.",
+    "Ja se vraćam sutra."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s26",
+   "bite": 2,
+   "id": "ec07.s26.hear",
+   "kind": "hear",
+   "tiles": [
+    "Sutra",
+    "vraća",
+    "dolazim",
+    "se",
+    "vraćam"
+   ],
+   "answers": [
+    "Sutra se vraćam."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s26",
+   "bite": 2,
+   "id": "ec07.s26.translate",
+   "kind": "translate",
+   "en": "I'm coming back tomorrow.",
+   "answers": [
+    "Sutra se vraćam.",
+    "Vraćam se sutra.",
+    "Ja se sutra vraćam.",
+    "Ja se vraćam sutra."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s26",
+   "bite": 2,
+   "id": "ec07.s26.listen",
+   "kind": "listen",
+   "answers": [
+    "Sutra se vraćam."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s26",
+   "bite": 2,
+   "id": "ec07.s26.speak",
+   "kind": "speak",
+   "answers": [
+    "Sutra se vraćam"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s12",
+   "bite": 2,
+   "id": "ec07.s12.meaning",
+   "kind": "meaning",
+   "prompt": "Ne brijem se.",
+   "options": [
+    "I'm shaving.",
+    "I'm not shaving.",
+    "She's not shaving."
+   ],
+   "answer": "I'm not shaving.",
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s12",
+   "bite": 2,
+   "id": "ec07.s12.build",
+   "kind": "build",
+   "en": "I'm not shaving.",
+   "tiles": [
+    "Ne",
+    "brije",
+    "se",
+    "me",
+    "brijem"
+   ],
+   "answers": [
+    "Ne brijem se.",
+    "Ja se ne brijem."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s12",
+   "bite": 2,
+   "id": "ec07.s12.hear",
+   "kind": "hear",
+   "tiles": [
+    "brije",
+    "brijem",
+    "se",
+    "me",
+    "Ne"
+   ],
+   "answers": [
+    "Ne brijem se."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s12",
+   "bite": 2,
+   "id": "ec07.s12.translate",
+   "kind": "translate",
+   "en": "I'm not shaving.",
+   "answers": [
+    "Ne brijem se.",
+    "Ja se ne brijem."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s12",
+   "bite": 2,
+   "id": "ec07.s12.listen",
+   "kind": "listen",
+   "answers": [
+    "Ne brijem se."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s12",
+   "bite": 2,
+   "id": "ec07.s12.speak",
+   "kind": "speak",
+   "answers": [
+    "Ne brijem se"
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s13",
+   "bite": 2,
+   "id": "ec07.s13.meaning",
+   "kind": "meaning",
+   "prompt": "Goran se ne brije.",
+   "options": [
+    "I'm shaving.",
+    "Goran isn't shaving.",
+    "Goran is shaving."
+   ],
+   "answer": "Goran isn't shaving.",
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s13",
+   "bite": 2,
+   "id": "ec07.s13.build",
+   "kind": "build",
+   "en": "Goran isn't shaving.",
+   "tiles": [
+    "brije",
+    "se",
+    "ne",
+    "brijem",
+    "Goran"
+   ],
+   "answers": [
+    "Goran se ne brije."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s13",
+   "bite": 2,
+   "id": "ec07.s13.hear",
+   "kind": "hear",
+   "tiles": [
+    "brijem",
+    "ne",
+    "Goran",
+    "brije",
+    "se"
+   ],
+   "answers": [
+    "Goran se ne brije."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s13",
+   "bite": 2,
+   "id": "ec07.s13.translate",
+   "kind": "translate",
+   "en": "Goran isn't shaving.",
+   "answers": [
+    "Goran se ne brije."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s13",
+   "bite": 2,
+   "id": "ec07.s13.listen",
+   "kind": "listen",
+   "answers": [
+    "Goran se ne brije."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s13",
+   "bite": 2,
+   "id": "ec07.s13.speak",
+   "kind": "speak",
+   "answers": [
+    "Goran se ne brije"
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s17",
+   "bite": 2,
+   "id": "ec07.s17.meaning",
+   "kind": "meaning",
+   "prompt": "Ivan se ne budi.",
+   "options": [
+    "Ivan isn't waking up.",
+    "Ivan isn't waking Ana up.",
+    "Ivan is waking up."
+   ],
+   "answer": "Ivan isn't waking up.",
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s17",
+   "bite": 2,
+   "id": "ec07.s17.build",
+   "kind": "build",
+   "en": "Ivan isn't waking up.",
+   "tiles": [
+    "budim",
+    "budi",
+    "ne",
+    "Ivan",
+    "se"
+   ],
+   "answers": [
+    "Ivan se ne budi."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s17",
+   "bite": 2,
+   "id": "ec07.s17.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ivan",
+    "budi",
+    "ne",
+    "se",
+    "budim"
+   ],
+   "answers": [
+    "Ivan se ne budi."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s17",
+   "bite": 2,
+   "id": "ec07.s17.translate",
+   "kind": "translate",
+   "en": "Ivan isn't waking up.",
+   "answers": [
+    "Ivan se ne budi."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s17",
+   "bite": 2,
+   "id": "ec07.s17.listen",
+   "kind": "listen",
+   "answers": [
+    "Ivan se ne budi."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s17",
+   "bite": 2,
+   "id": "ec07.s17.speak",
+   "kind": "speak",
+   "answers": [
+    "Ivan se ne budi"
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -2002,16 +2643,17 @@
     "ec07.se-self"
    ],
    "sentence": "ec07.s16",
+   "bite": 2,
    "id": "ec07.s16.meaning",
    "kind": "meaning",
    "prompt": "Skoro nikad se ne brijem.",
    "options": [
-    "Ivan plays basketball.",
+    "I almost always shave.",
     "I almost never shave.",
-    "Ana is washing herself."
+    "I always shave."
    ],
    "answer": "I almost never shave.",
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -2019,6 +2661,7 @@
     "ec07.se-self"
    ],
    "sentence": "ec07.s16",
+   "bite": 2,
    "id": "ec07.s16.build",
    "kind": "build",
    "en": "I almost never shave.",
@@ -2028,14 +2671,14 @@
     "nikad",
     "Skoro",
     "se",
-    "brije"
+    "uvijek"
    ],
    "answers": [
     "Skoro nikad se ne brijem.",
     "Skoro se nikad ne brijem.",
     "Ja se skoro nikad ne brijem."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -2043,11 +2686,12 @@
     "ec07.se-self"
    ],
    "sentence": "ec07.s16",
+   "bite": 2,
    "id": "ec07.s16.hear",
    "kind": "hear",
    "tiles": [
     "brijem",
-    "brije",
+    "uvijek",
     "se",
     "Skoro",
     "ne",
@@ -2056,7 +2700,7 @@
    "answers": [
     "Skoro nikad se ne brijem."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -2064,6 +2708,7 @@
     "ec07.se-self"
    ],
    "sentence": "ec07.s16",
+   "bite": 2,
    "id": "ec07.s16.translate",
    "kind": "translate",
    "en": "I almost never shave.",
@@ -2081,7 +2726,7 @@
     "Gotovo se nikada ne brijem.",
     "Ja se gotovo nikada ne brijem."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -2089,12 +2734,13 @@
     "ec07.se-self"
    ],
    "sentence": "ec07.s16",
+   "bite": 2,
    "id": "ec07.s16.listen",
    "kind": "listen",
    "answers": [
     "Skoro nikad se ne brijem."
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -2102,110 +2748,13 @@
     "ec07.se-self"
    ],
    "sentence": "ec07.s16",
+   "bite": 2,
    "id": "ec07.s16.speak",
    "kind": "speak",
    "answers": [
     "Skoro nikad se ne brijem"
    ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
-  },
-  {
-   "points": [
-    "ec07.second",
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s17",
-   "id": "ec07.s17.meaning",
-   "kind": "meaning",
-   "prompt": "Ivan se ne budi.",
-   "options": [
-    "Ivan isn't waking up.",
-    "Ivan isn't waking Ana up.",
-    "I'm waking up."
-   ],
-   "answer": "Ivan isn't waking up.",
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
-  },
-  {
-   "points": [
-    "ec07.second",
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s17",
-   "id": "ec07.s17.build",
-   "kind": "build",
-   "en": "Ivan isn't waking up.",
-   "tiles": [
-    "budim",
-    "budi",
-    "ne",
-    "Ivan",
-    "se"
-   ],
-   "answers": [
-    "Ivan se ne budi."
-   ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
-  },
-  {
-   "points": [
-    "ec07.second",
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s17",
-   "id": "ec07.s17.hear",
-   "kind": "hear",
-   "tiles": [
-    "Ivan",
-    "budi",
-    "ne",
-    "se",
-    "budim"
-   ],
-   "answers": [
-    "Ivan se ne budi."
-   ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
-  },
-  {
-   "points": [
-    "ec07.second",
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s17",
-   "id": "ec07.s17.translate",
-   "kind": "translate",
-   "en": "Ivan isn't waking up.",
-   "answers": [
-    "Ivan se ne budi."
-   ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
-  },
-  {
-   "points": [
-    "ec07.second",
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s17",
-   "id": "ec07.s17.listen",
-   "kind": "listen",
-   "answers": [
-    "Ivan se ne budi."
-   ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
-  },
-  {
-   "points": [
-    "ec07.second",
-    "ec07.se-self"
-   ],
-   "sentence": "ec07.s17",
-   "id": "ec07.s17.speak",
-   "kind": "speak",
-   "answers": [
-    "Ivan se ne budi"
-   ],
-   "explain": "se sits in second place: Ana se pere. Ne brijem se. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
   {
    "points": [
@@ -2216,12 +2765,12 @@
    "kind": "meaning",
    "prompt": "Zovem se Goran.",
    "options": [
-    "Goran is playing.",
+    "My name is Luka.",
     "I'm calling Goran.",
     "My name is Goran."
    ],
    "answer": "My name is Goran.",
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2232,9 +2781,10 @@
    "kind": "build",
    "en": "My name is Goran.",
    "tiles": [
-    "se",
     "Goran",
     "Zove",
+    "me",
+    "se",
     "Zovem"
    ],
    "answers": [
@@ -2243,7 +2793,7 @@
     "Moje je ime Goran.",
     "Ime mi je Goran."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2256,12 +2806,13 @@
     "Zovem",
     "se",
     "Zove",
-    "Goran"
+    "Goran",
+    "me"
    ],
    "answers": [
     "Zovem se Goran."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2278,7 +2829,7 @@
     "Ime mi je Goran.",
     "Ja se zovem Goran."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2290,7 +2841,7 @@
    "answers": [
     "Zovem se Goran."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2302,7 +2853,7 @@
    "answers": [
     "Zovem se Goran"
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2318,7 +2869,42 @@
     "I'm calling Ivan."
    ],
    "answer": "I'm calling Ivan.",
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s19",
+   "id": "ec07.s19.pick",
+   "kind": "pickForm",
+   "prompt": "Zovem ___.",
+   "en": "I'm calling Ivan.",
+   "options": [
+    "Ivan",
+    "Ivana"
+   ],
+   "answer": "Ivana",
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s19",
+   "id": "ec07.s19.spot",
+   "kind": "spot",
+   "prompt": "Zovem Ivan.",
+   "en": "I'm calling Ivan.",
+   "tiles": [
+    "Zovem",
+    "Ivan"
+   ],
+   "answer": "Ivan",
+   "answers": [
+    "Zovem Ivana."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2329,14 +2915,15 @@
    "kind": "build",
    "en": "I'm calling Ivan.",
    "tiles": [
-    "Zove",
+    "Ivan",
+    "se",
     "Ivana",
     "Zovem"
    ],
    "answers": [
     "Zovem Ivana."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2347,13 +2934,14 @@
    "kind": "hear",
    "tiles": [
     "Ivana",
-    "Zove",
+    "se",
+    "Ivan",
     "Zovem"
    ],
    "answers": [
     "Zovem Ivana."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2367,7 +2955,7 @@
     "Zovem Ivana.",
     "Ja zovem Ivana."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2379,7 +2967,7 @@
    "answers": [
     "Zovem Ivana."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2391,7 +2979,7 @@
    "answers": [
     "Zovem Ivana"
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2403,12 +2991,12 @@
    "kind": "meaning",
    "prompt": "Ona se zove Ivana.",
    "options": [
-    "My name is Goran.",
+    "Her name is Ana.",
     "She's calling Ivana.",
     "Her name is Ivana."
    ],
    "answer": "Her name is Ivana.",
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2421,7 +3009,7 @@
    "en": "Her name is Ivana.",
    "tiles": [
     "zove",
-    "zovem",
+    "Ivanu",
     "se",
     "Ona",
     "Ivana"
@@ -2433,7 +3021,7 @@
     "Njeno ime je Ivana.",
     "Ime joj je Ivana."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2445,7 +3033,7 @@
    "kind": "hear",
    "tiles": [
     "zove",
-    "zovem",
+    "Ivanu",
     "Ona",
     "se",
     "Ivana"
@@ -2453,7 +3041,7 @@
    "answers": [
     "Ona se zove Ivana."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2471,7 +3059,7 @@
     "Njeno ime je Ivana.",
     "Ime joj je Ivana."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2484,7 +3072,7 @@
    "answers": [
     "Ona se zove Ivana."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -2497,567 +3085,674 @@
    "answers": [
     "Ona se zove Ivana"
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
-   "sentence": "ec07.s21",
-   "id": "ec07.s21.meaning",
+   "sentence": "ec07.s39",
+   "id": "ec07.s39.meaning",
    "kind": "meaning",
-   "prompt": "Ana se zabavlja.",
+   "prompt": "Zovem se Ana.",
    "options": [
-    "Ana is entertaining Goran.",
-    "Ana is having fun.",
-    "I'm not having fun."
+    "My name is Ivana.",
+    "I'm calling Ana.",
+    "My name is Ana."
    ],
-   "answer": "Ana is having fun.",
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "answer": "My name is Ana.",
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
-   "sentence": "ec07.s21",
-   "id": "ec07.s21.build",
-   "kind": "build",
-   "en": "Ana is having fun.",
-   "tiles": [
-    "zabavlja",
-    "se",
-    "zabavljam",
+   "sentence": "ec07.s39",
+   "id": "ec07.s39.pick",
+   "kind": "pickForm",
+   "prompt": "Zovem se ___.",
+   "en": "My name is Ana.",
+   "options": [
+    "Anu",
     "Ana"
    ],
-   "answers": [
-    "Ana se zabavlja."
-   ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "answer": "Ana",
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
-   "sentence": "ec07.s21",
-   "id": "ec07.s21.hear",
-   "kind": "hear",
+   "sentence": "ec07.s39",
+   "id": "ec07.s39.spot",
+   "kind": "spot",
+   "prompt": "Zovem se Anu.",
+   "en": "My name is Ana.",
    "tiles": [
+    "Zovem",
     "se",
+    "Anu"
+   ],
+   "answer": "Anu",
+   "answers": [
+    "Zovem se Ana."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s39",
+   "id": "ec07.s39.build",
+   "kind": "build",
+   "en": "My name is Ana.",
+   "tiles": [
     "Ana",
-    "zabavljam",
-    "zabavlja"
+    "Anu",
+    "Zovem",
+    "se",
+    "me"
    ],
    "answers": [
-    "Ana se zabavlja."
+    "Zovem se Ana.",
+    "Moje ime je Ana.",
+    "Moje je ime Ana."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
-   "sentence": "ec07.s21",
-   "id": "ec07.s21.translate",
-   "kind": "translate",
-   "en": "Ana is having fun.",
-   "answers": [
-    "Ana se zabavlja."
-   ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
-  },
-  {
-   "points": [
-    "ec07.shift"
-   ],
-   "sentence": "ec07.s21",
-   "id": "ec07.s21.listen",
-   "kind": "listen",
-   "answers": [
-    "Ana se zabavlja."
-   ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
-  },
-  {
-   "points": [
-    "ec07.shift"
-   ],
-   "sentence": "ec07.s21",
-   "id": "ec07.s21.speak",
-   "kind": "speak",
-   "answers": [
-    "Ana se zabavlja"
-   ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
-  },
-  {
-   "points": [
-    "ec07.shift"
-   ],
-   "sentence": "ec07.s22",
-   "id": "ec07.s22.meaning",
-   "kind": "meaning",
-   "prompt": "Ana zabavlja Gorana.",
-   "options": [
-    "Ana is having fun.",
-    "Ana is entertaining Goran.",
-    "Ana is dressing Goran."
-   ],
-   "answer": "Ana is entertaining Goran.",
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
-  },
-  {
-   "points": [
-    "ec07.shift"
-   ],
-   "sentence": "ec07.s22",
-   "id": "ec07.s22.build",
-   "kind": "build",
-   "en": "Ana is entertaining Goran.",
-   "tiles": [
-    "zabavlja",
-    "Gorana",
-    "Goran",
-    "Ana"
-   ],
-   "answers": [
-    "Ana zabavlja Gorana."
-   ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
-  },
-  {
-   "points": [
-    "ec07.shift"
-   ],
-   "sentence": "ec07.s22",
-   "id": "ec07.s22.hear",
+   "sentence": "ec07.s39",
+   "id": "ec07.s39.hear",
    "kind": "hear",
    "tiles": [
     "Ana",
-    "Gorana",
-    "Goran",
-    "zabavlja"
+    "Zovem",
+    "Anu",
+    "se",
+    "me"
    ],
    "answers": [
-    "Ana zabavlja Gorana."
+    "Zovem se Ana."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
-   "sentence": "ec07.s22",
-   "id": "ec07.s22.translate",
+   "sentence": "ec07.s39",
+   "id": "ec07.s39.translate",
    "kind": "translate",
-   "en": "Ana is entertaining Goran.",
+   "en": "My name is Ana.",
    "answers": [
-    "Ana zabavlja Gorana."
+    "Zovem se Ana.",
+    "Moje ime je Ana.",
+    "Moje je ime Ana.",
+    "Ja se zovem Ana."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
-   "sentence": "ec07.s22",
-   "id": "ec07.s22.listen",
+   "sentence": "ec07.s39",
+   "id": "ec07.s39.listen",
    "kind": "listen",
    "answers": [
-    "Ana zabavlja Gorana."
+    "Zovem se Ana."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
-   "sentence": "ec07.s22",
-   "id": "ec07.s22.speak",
+   "sentence": "ec07.s39",
+   "id": "ec07.s39.speak",
    "kind": "speak",
    "answers": [
-    "Ana zabavlja Gorana"
+    "Zovem se Ana"
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
-  },
-  {
-   "points": [
-    "ec07.shift",
-    "ec07.second"
-   ],
-   "sentence": "ec07.s23",
-   "id": "ec07.s23.meaning",
-   "kind": "meaning",
-   "prompt": "Ne zabavljam se.",
-   "options": [
-    "She's not having fun.",
-    "I'm not having fun.",
-    "We're not having fun."
-   ],
-   "answer": "I'm not having fun.",
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
-  },
-  {
-   "points": [
-    "ec07.shift",
-    "ec07.second"
-   ],
-   "sentence": "ec07.s23",
-   "id": "ec07.s23.build",
-   "kind": "build",
-   "en": "I'm not having fun.",
-   "tiles": [
-    "se",
-    "zabavlja",
-    "zabavljam",
-    "Ne"
-   ],
-   "answers": [
-    "Ne zabavljam se.",
-    "Ja se ne zabavljam."
-   ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
-  },
-  {
-   "points": [
-    "ec07.shift",
-    "ec07.second"
-   ],
-   "sentence": "ec07.s23",
-   "id": "ec07.s23.hear",
-   "kind": "hear",
-   "tiles": [
-    "Ne",
-    "zabavljam",
-    "se",
-    "zabavlja"
-   ],
-   "answers": [
-    "Ne zabavljam se."
-   ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
-  },
-  {
-   "points": [
-    "ec07.shift",
-    "ec07.second"
-   ],
-   "sentence": "ec07.s23",
-   "id": "ec07.s23.translate",
-   "kind": "translate",
-   "en": "I'm not having fun.",
-   "answers": [
-    "Ne zabavljam se.",
-    "Ja se ne zabavljam."
-   ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
-  },
-  {
-   "points": [
-    "ec07.shift",
-    "ec07.second"
-   ],
-   "sentence": "ec07.s23",
-   "id": "ec07.s23.listen",
-   "kind": "listen",
-   "answers": [
-    "Ne zabavljam se."
-   ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
-  },
-  {
-   "points": [
-    "ec07.shift",
-    "ec07.second"
-   ],
-   "sentence": "ec07.s23",
-   "id": "ec07.s23.speak",
-   "kind": "speak",
-   "answers": [
-    "Ne zabavljam se"
-   ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
    "sentence": "ec07.s24",
+   "bite": 2,
    "id": "ec07.s24.meaning",
    "kind": "meaning",
    "prompt": "Ana se vraća.",
    "options": [
     "Ana is returning a book.",
-    "I'm coming back tomorrow.",
+    "Ana is leaving back.",
     "Ana is coming back."
    ],
    "answer": "Ana is coming back.",
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
    "sentence": "ec07.s24",
+   "bite": 2,
    "id": "ec07.s24.build",
    "kind": "build",
    "en": "Ana is coming back.",
    "tiles": [
-    "se",
     "vraćam",
     "Ana",
+    "knjigu",
+    "se",
     "vraća"
    ],
    "answers": [
     "Ana se vraća."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
    "sentence": "ec07.s24",
+   "bite": 2,
    "id": "ec07.s24.hear",
    "kind": "hear",
    "tiles": [
-    "se",
     "vraća",
     "vraćam",
+    "knjigu",
+    "se",
     "Ana"
    ],
    "answers": [
     "Ana se vraća."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
    "sentence": "ec07.s24",
+   "bite": 2,
    "id": "ec07.s24.translate",
    "kind": "translate",
    "en": "Ana is coming back.",
    "answers": [
     "Ana se vraća."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
    "sentence": "ec07.s24",
+   "bite": 2,
    "id": "ec07.s24.listen",
    "kind": "listen",
    "answers": [
     "Ana se vraća."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
    "sentence": "ec07.s24",
+   "bite": 2,
    "id": "ec07.s24.speak",
    "kind": "speak",
    "answers": [
     "Ana se vraća"
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
    "sentence": "ec07.s25",
+   "bite": 2,
    "id": "ec07.s25.meaning",
    "kind": "meaning",
    "prompt": "Ana vraća knjigu.",
    "options": [
     "Ana is coming back.",
     "Ana is returning a book.",
-    "Ana is waking up."
+    "Ana is returning a letter."
    ],
    "answer": "Ana is returning a book.",
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
    "sentence": "ec07.s25",
+   "bite": 2,
    "id": "ec07.s25.build",
    "kind": "build",
    "en": "Ana is returning a book.",
    "tiles": [
-    "knjigu",
-    "Ana",
+    "se",
     "knjiga",
+    "Ana",
+    "knjigu",
     "vraća"
    ],
    "answers": [
     "Ana vraća knjigu."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
    "sentence": "ec07.s25",
+   "bite": 2,
    "id": "ec07.s25.hear",
    "kind": "hear",
    "tiles": [
     "knjigu",
-    "knjiga",
+    "se",
     "vraća",
-    "Ana"
+    "Ana",
+    "knjiga"
    ],
    "answers": [
     "Ana vraća knjigu."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
    "sentence": "ec07.s25",
+   "bite": 2,
    "id": "ec07.s25.translate",
    "kind": "translate",
    "en": "Ana is returning a book.",
    "answers": [
     "Ana vraća knjigu."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
    "sentence": "ec07.s25",
+   "bite": 2,
    "id": "ec07.s25.listen",
    "kind": "listen",
    "answers": [
     "Ana vraća knjigu."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift"
    ],
    "sentence": "ec07.s25",
+   "bite": 2,
    "id": "ec07.s25.speak",
    "kind": "speak",
    "answers": [
     "Ana vraća knjigu"
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
-    "ec07.shift",
-    "ec07.second"
+    "ec07.shift"
    ],
-   "sentence": "ec07.s26",
-   "id": "ec07.s26.meaning",
+   "sentence": "ec07.s21",
+   "bite": 2,
+   "id": "ec07.s21.meaning",
    "kind": "meaning",
-   "prompt": "Sutra se vraćam.",
+   "prompt": "Ana se zabavlja.",
    "options": [
-    "I'm coming back today.",
-    "I'm coming back tomorrow.",
-    "She's coming back tomorrow."
+    "Ana is entertaining Goran.",
+    "Ana is having fun.",
+    "We're having fun."
    ],
-   "answer": "I'm coming back tomorrow.",
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "answer": "Ana is having fun.",
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
-    "ec07.shift",
-    "ec07.second"
+    "ec07.shift"
    ],
-   "sentence": "ec07.s26",
-   "id": "ec07.s26.build",
+   "sentence": "ec07.s21",
+   "bite": 2,
+   "id": "ec07.s21.build",
    "kind": "build",
-   "en": "I'm coming back tomorrow.",
+   "en": "Ana is having fun.",
    "tiles": [
-    "Sutra",
-    "vraća",
+    "igra",
+    "zabavljam",
+    "zabavlja",
     "se",
-    "vraćam"
+    "Ana"
    ],
    "answers": [
-    "Sutra se vraćam.",
-    "Vraćam se sutra.",
-    "Ja se sutra vraćam.",
-    "Ja se vraćam sutra."
+    "Ana se zabavlja."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
-    "ec07.shift",
-    "ec07.second"
+    "ec07.shift"
    ],
-   "sentence": "ec07.s26",
-   "id": "ec07.s26.hear",
+   "sentence": "ec07.s21",
+   "bite": 2,
+   "id": "ec07.s21.hear",
    "kind": "hear",
    "tiles": [
     "se",
-    "Sutra",
+    "Ana",
+    "zabavljam",
+    "zabavlja",
+    "igra"
+   ],
+   "answers": [
+    "Ana se zabavlja."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s21",
+   "bite": 2,
+   "id": "ec07.s21.translate",
+   "kind": "translate",
+   "en": "Ana is having fun.",
+   "answers": [
+    "Ana se zabavlja."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s21",
+   "bite": 2,
+   "id": "ec07.s21.listen",
+   "kind": "listen",
+   "answers": [
+    "Ana se zabavlja."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s21",
+   "bite": 2,
+   "id": "ec07.s21.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana se zabavlja"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s40",
+   "bite": 2,
+   "id": "ec07.s40.meaning",
+   "kind": "meaning",
+   "prompt": "Uskoro se vraćam.",
+   "options": [
+    "I'm coming back soon.",
+    "I'm leaving soon.",
+    "She's coming back soon."
+   ],
+   "answer": "I'm coming back soon.",
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s40",
+   "bite": 2,
+   "id": "ec07.s40.build",
+   "kind": "build",
+   "en": "I'm coming back soon.",
+   "tiles": [
+    "Uskoro",
+    "se",
     "vraća",
+    "dolazim",
     "vraćam"
    ],
    "answers": [
-    "Sutra se vraćam."
+    "Uskoro se vraćam.",
+    "Vraćam se uskoro."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift",
     "ec07.second"
    ],
-   "sentence": "ec07.s26",
-   "id": "ec07.s26.translate",
-   "kind": "translate",
-   "en": "I'm coming back tomorrow.",
+   "sentence": "ec07.s40",
+   "bite": 2,
+   "id": "ec07.s40.hear",
+   "kind": "hear",
+   "tiles": [
+    "dolazim",
+    "Uskoro",
+    "se",
+    "vraćam",
+    "vraća"
+   ],
    "answers": [
-    "Sutra se vraćam.",
-    "Vraćam se sutra.",
-    "Ja se sutra vraćam.",
-    "Ja se vraćam sutra."
+    "Uskoro se vraćam."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift",
     "ec07.second"
    ],
-   "sentence": "ec07.s26",
-   "id": "ec07.s26.listen",
+   "sentence": "ec07.s40",
+   "bite": 2,
+   "id": "ec07.s40.translate",
+   "kind": "translate",
+   "en": "I'm coming back soon.",
+   "answers": [
+    "Uskoro se vraćam.",
+    "Vraćam se uskoro."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s40",
+   "bite": 2,
+   "id": "ec07.s40.listen",
    "kind": "listen",
    "answers": [
-    "Sutra se vraćam."
+    "Uskoro se vraćam."
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
     "ec07.shift",
     "ec07.second"
    ],
-   "sentence": "ec07.s26",
-   "id": "ec07.s26.speak",
+   "sentence": "ec07.s40",
+   "bite": 2,
+   "id": "ec07.s40.speak",
    "kind": "speak",
    "answers": [
-    "Sutra se vraćam"
+    "Uskoro se vraćam"
    ],
-   "explain": "With se some verbs shift: zvati se + N = be called, zabavljati se = have fun, vraćati se = come back."
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s41",
+   "bite": 2,
+   "id": "ec07.s41.meaning",
+   "kind": "meaning",
+   "prompt": "Zabavljamo se.",
+   "options": [
+    "She's having fun.",
+    "We're having fun.",
+    "I'm having fun."
+   ],
+   "answer": "We're having fun.",
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s41",
+   "bite": 2,
+   "id": "ec07.s41.pick",
+   "kind": "pickForm",
+   "prompt": "___ se.",
+   "en": "We're having fun.",
+   "options": [
+    "Zabavljamo",
+    "Zabavljam"
+   ],
+   "answer": "Zabavljamo",
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s41",
+   "bite": 2,
+   "id": "ec07.s41.spot",
+   "kind": "spot",
+   "prompt": "Zabavljam se.",
+   "en": "We're having fun.",
+   "tiles": [
+    "Zabavljam",
+    "se"
+   ],
+   "answer": "Zabavljam",
+   "answers": [
+    "Zabavljamo se."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s41",
+   "bite": 2,
+   "id": "ec07.s41.build",
+   "kind": "build",
+   "en": "We're having fun.",
+   "tiles": [
+    "Zabavljamo",
+    "se",
+    "Zabavljam",
+    "Igramo"
+   ],
+   "answers": [
+    "Zabavljamo se."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s41",
+   "bite": 2,
+   "id": "ec07.s41.hear",
+   "kind": "hear",
+   "tiles": [
+    "Zabavljam",
+    "Zabavljamo",
+    "se",
+    "Igramo"
+   ],
+   "answers": [
+    "Zabavljamo se."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s41",
+   "bite": 2,
+   "id": "ec07.s41.translate",
+   "kind": "translate",
+   "en": "We're having fun.",
+   "answers": [
+    "Zabavljamo se.",
+    "Mi se zabavljamo."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s41",
+   "bite": 2,
+   "id": "ec07.s41.listen",
+   "kind": "listen",
+   "answers": [
+    "Zabavljamo se."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s41",
+   "bite": 2,
+   "id": "ec07.s41.speak",
+   "kind": "speak",
+   "answers": [
+    "Zabavljamo se"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
   {
    "points": [
@@ -3068,7 +3763,7 @@
    "kind": "meaning",
    "prompt": "Juha se kuha.",
    "options": [
-    "The soup is cooling.",
+    "The soup is eating.",
     "The soup is cooking.",
     "Ana is cooking soup."
    ],
@@ -3085,9 +3780,10 @@
    "en": "The soup is cooking.",
    "tiles": [
     "Juha",
-    "kuha",
     "se",
-    "kuham"
+    "kuham",
+    "kuha",
+    "juhu"
    ],
    "answers": [
     "Juha se kuha."
@@ -3102,10 +3798,11 @@
    "id": "ec07.s27.hear",
    "kind": "hear",
    "tiles": [
-    "se",
     "kuha",
+    "kuham",
     "Juha",
-    "kuham"
+    "se",
+    "juhu"
    ],
    "answers": [
     "Juha se kuha."
@@ -3174,9 +3871,10 @@
    "kind": "build",
    "en": "The window is opening.",
    "tiles": [
-    "se",
     "Prozor",
     "otvara",
+    "Goran",
+    "se",
     "otvaram"
    ],
    "answers": [
@@ -3193,6 +3891,7 @@
    "kind": "hear",
    "tiles": [
     "otvara",
+    "Goran",
     "Prozor",
     "otvaram",
     "se"
@@ -3249,7 +3948,7 @@
    "prompt": "Goran otvara prozor.",
    "options": [
     "Goran is opening the window.",
-    "Goran is shaving.",
+    "Marko is opening the window.",
     "The window is opening."
    ],
    "answer": "Goran is opening the window.",
@@ -3264,9 +3963,10 @@
    "kind": "build",
    "en": "Goran is opening the window.",
    "tiles": [
-    "Goran",
     "otvaram",
+    "Goran",
     "prozor",
+    "se",
     "otvara"
    ],
    "answers": [
@@ -3283,6 +3983,7 @@
    "kind": "hear",
    "tiles": [
     "prozor",
+    "se",
     "otvara",
     "otvaram",
     "Goran"
@@ -3333,14 +4034,106 @@
    "points": [
     "ec07.itself"
    ],
+   "sentence": "ec07.s42",
+   "id": "ec07.s42.meaning",
+   "kind": "meaning",
+   "prompt": "Kava se kuha.",
+   "options": [
+    "The coffee is brewing.",
+    "The beer is brewing.",
+    "I'm making coffee."
+   ],
+   "answer": "The coffee is brewing.",
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s42",
+   "id": "ec07.s42.build",
+   "kind": "build",
+   "en": "The coffee is brewing.",
+   "tiles": [
+    "kavu",
+    "kuham",
+    "se",
+    "Kava",
+    "kuha"
+   ],
+   "answers": [
+    "Kava se kuha."
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s42",
+   "id": "ec07.s42.hear",
+   "kind": "hear",
+   "tiles": [
+    "se",
+    "Kava",
+    "kuham",
+    "kavu",
+    "kuha"
+   ],
+   "answers": [
+    "Kava se kuha."
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s42",
+   "id": "ec07.s42.translate",
+   "kind": "translate",
+   "en": "The coffee is brewing.",
+   "answers": [
+    "Kava se kuha."
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s42",
+   "id": "ec07.s42.listen",
+   "kind": "listen",
+   "answers": [
+    "Kava se kuha."
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s42",
+   "id": "ec07.s42.speak",
+   "kind": "speak",
+   "answers": [
+    "Kava se kuha"
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
    "sentence": "ec07.s30",
    "id": "ec07.s30.meaning",
    "kind": "meaning",
    "prompt": "Meso se peče.",
    "options": [
-    "Goran isn't shaving.",
+    "The pizza is roasting.",
     "The meat is roasting.",
-    "Ana is dressing Goran."
+    "The soup is cooking."
    ],
    "answer": "The meat is roasting.",
    "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
@@ -3354,9 +4147,10 @@
    "kind": "build",
    "en": "The meat is roasting.",
    "tiles": [
+    "kruh",
     "peče",
-    "se",
     "pečem",
+    "se",
     "Meso"
    ],
    "answers": [
@@ -3372,9 +4166,10 @@
    "id": "ec07.s30.hear",
    "kind": "hear",
    "tiles": [
+    "Meso",
+    "kruh",
     "peče",
     "se",
-    "Meso",
     "pečem"
    ],
    "answers": [
@@ -3421,96 +4216,6 @@
   },
   {
    "points": [
-    "ec07.itself"
-   ],
-   "sentence": "ec07.s31",
-   "id": "ec07.s31.meaning",
-   "kind": "meaning",
-   "prompt": "Juha se hladi.",
-   "options": [
-    "Ana is returning a book.",
-    "The soup is cooling.",
-    "The soup is cooking."
-   ],
-   "answer": "The soup is cooling.",
-   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
-  },
-  {
-   "points": [
-    "ec07.itself"
-   ],
-   "sentence": "ec07.s31",
-   "id": "ec07.s31.build",
-   "kind": "build",
-   "en": "The soup is cooling.",
-   "tiles": [
-    "hladim",
-    "se",
-    "hladi",
-    "Juha"
-   ],
-   "answers": [
-    "Juha se hladi."
-   ],
-   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
-  },
-  {
-   "points": [
-    "ec07.itself"
-   ],
-   "sentence": "ec07.s31",
-   "id": "ec07.s31.hear",
-   "kind": "hear",
-   "tiles": [
-    "hladim",
-    "hladi",
-    "se",
-    "Juha"
-   ],
-   "answers": [
-    "Juha se hladi."
-   ],
-   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
-  },
-  {
-   "points": [
-    "ec07.itself"
-   ],
-   "sentence": "ec07.s31",
-   "id": "ec07.s31.translate",
-   "kind": "translate",
-   "en": "The soup is cooling.",
-   "answers": [
-    "Juha se hladi."
-   ],
-   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
-  },
-  {
-   "points": [
-    "ec07.itself"
-   ],
-   "sentence": "ec07.s31",
-   "id": "ec07.s31.listen",
-   "kind": "listen",
-   "answers": [
-    "Juha se hladi."
-   ],
-   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
-  },
-  {
-   "points": [
-    "ec07.itself"
-   ],
-   "sentence": "ec07.s31",
-   "id": "ec07.s31.speak",
-   "kind": "speak",
-   "answers": [
-    "Juha se hladi"
-   ],
-   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
-  },
-  {
-   "points": [
     "ec07.igrati"
    ],
    "sentence": "ec07.s32",
@@ -3518,12 +4223,12 @@
    "kind": "meaning",
    "prompt": "Ana igra šah.",
    "options": [
-    "Ana is washing herself.",
-    "Ana is dressing Goran.",
+    "Ana plays football.",
+    "Ivana plays chess.",
     "Ana plays chess."
    ],
    "answer": "Ana plays chess.",
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3539,7 +4244,7 @@
     "šaha"
    ],
    "answer": "šah",
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3559,7 +4264,7 @@
    "answers": [
     "Ana igra šah."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3570,6 +4275,7 @@
    "kind": "build",
    "en": "Ana plays chess.",
    "tiles": [
+    "nogomet",
     "šaha",
     "šah",
     "Ana",
@@ -3578,7 +4284,7 @@
    "answers": [
     "Ana igra šah."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3588,15 +4294,16 @@
    "id": "ec07.s32.hear",
    "kind": "hear",
    "tiles": [
-    "šah",
-    "Ana",
     "šaha",
+    "nogomet",
+    "Ana",
+    "šah",
     "igra"
    ],
    "answers": [
     "Ana igra šah."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3609,7 +4316,7 @@
    "answers": [
     "Ana igra šah."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3621,7 +4328,7 @@
    "answers": [
     "Ana igra šah."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3633,7 +4340,7 @@
    "answers": [
     "Ana igra šah"
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3645,11 +4352,11 @@
    "prompt": "Ivan igra košarku.",
    "options": [
     "Ivan plays basketball.",
-    "Ana plays chess.",
-    "I'm calling Ivan."
+    "I'm calling Ivan.",
+    "Ivan plays football."
    ],
    "answer": "Ivan plays basketball.",
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3665,7 +4372,7 @@
     "a"
    ],
    "answer": "u",
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3676,15 +4383,16 @@
    "kind": "build",
    "en": "Ivan plays basketball.",
    "tiles": [
-    "igra",
     "košarka",
     "Ivan",
+    "gleda",
+    "igra",
     "košarku"
    ],
    "answers": [
     "Ivan igra košarku."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3694,15 +4402,16 @@
    "id": "ec07.s33.hear",
    "kind": "hear",
    "tiles": [
-    "Ivan",
+    "gleda",
     "košarka",
+    "Ivan",
     "košarku",
     "igra"
    ],
    "answers": [
     "Ivan igra košarku."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3715,7 +4424,7 @@
    "answers": [
     "Ivan igra košarku."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3727,7 +4436,7 @@
    "answers": [
     "Ivan igra košarku."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3739,7 +4448,7 @@
    "answers": [
     "Ivan igra košarku"
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3755,7 +4464,7 @@
     "Goran plays chess."
    ],
    "answer": "Goran is playing.",
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3766,15 +4475,16 @@
    "kind": "build",
    "en": "Goran is playing.",
    "tiles": [
-    "igra",
-    "Goran",
     "igram",
+    "šah",
+    "Goran",
+    "igra",
     "se"
    ],
    "answers": [
     "Goran se igra."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3785,14 +4495,15 @@
    "kind": "hear",
    "tiles": [
     "Goran",
-    "igram",
     "igra",
+    "šah",
+    "igram",
     "se"
    ],
    "answers": [
     "Goran se igra."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3805,7 +4516,7 @@
    "answers": [
     "Goran se igra."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3817,7 +4528,7 @@
    "answers": [
     "Goran se igra."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3829,7 +4540,7 @@
    "answers": [
     "Goran se igra"
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3840,12 +4551,12 @@
    "kind": "meaning",
    "prompt": "Igram nogomet.",
    "options": [
-    "Ana plays chess.",
+    "I play basketball.",
     "I play football.",
-    "Ana is putting on a T-shirt."
+    "I'm watching football."
    ],
    "answer": "I play football.",
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3857,13 +4568,14 @@
    "en": "I play football.",
    "tiles": [
     "se",
-    "nogomet",
-    "Igram"
+    "Igram",
+    "Igra",
+    "nogomet"
    ],
    "answers": [
     "Igram nogomet."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3873,14 +4585,15 @@
    "id": "ec07.s35.hear",
    "kind": "hear",
    "tiles": [
+    "Igram",
     "se",
-    "nogomet",
-    "Igram"
+    "Igra",
+    "nogomet"
    ],
    "answers": [
     "Igram nogomet."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3894,7 +4607,7 @@
     "Igram nogomet.",
     "Ja igram nogomet."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3906,7 +4619,7 @@
    "answers": [
     "Igram nogomet."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
@@ -3918,13 +4631,448 @@
    "answers": [
     "Igram nogomet"
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
+  },
+  {
+   "points": [
+    "ec07.igrati"
+   ],
+   "sentence": "ec07.s43",
+   "id": "ec07.s43.meaning",
+   "kind": "meaning",
+   "prompt": "Igramo šah.",
+   "options": [
+    "She's playing chess.",
+    "I'm playing chess.",
+    "We're playing chess."
+   ],
+   "answer": "We're playing chess.",
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
+  },
+  {
+   "points": [
+    "ec07.igrati"
+   ],
+   "sentence": "ec07.s43",
+   "id": "ec07.s43.pick",
+   "kind": "pickForm",
+   "prompt": "___ šah.",
+   "en": "We're playing chess.",
+   "options": [
+    "Igramo",
+    "Igram"
+   ],
+   "answer": "Igramo",
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
+  },
+  {
+   "points": [
+    "ec07.igrati"
+   ],
+   "sentence": "ec07.s43",
+   "id": "ec07.s43.spot",
+   "kind": "spot",
+   "prompt": "Igram šah.",
+   "en": "We're playing chess.",
+   "tiles": [
+    "Igram",
+    "šah"
+   ],
+   "answer": "Igram",
+   "answers": [
+    "Igramo šah."
+   ],
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
+  },
+  {
+   "points": [
+    "ec07.igrati"
+   ],
+   "sentence": "ec07.s43",
+   "id": "ec07.s43.build",
+   "kind": "build",
+   "en": "We're playing chess.",
+   "tiles": [
+    "šah",
+    "Igram",
+    "Igramo",
+    "se"
+   ],
+   "answers": [
+    "Igramo šah."
+   ],
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
+  },
+  {
+   "points": [
+    "ec07.igrati"
+   ],
+   "sentence": "ec07.s43",
+   "id": "ec07.s43.hear",
+   "kind": "hear",
+   "tiles": [
+    "Igram",
+    "šah",
+    "se",
+    "Igramo"
+   ],
+   "answers": [
+    "Igramo šah."
+   ],
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
+  },
+  {
+   "points": [
+    "ec07.igrati"
+   ],
+   "sentence": "ec07.s43",
+   "id": "ec07.s43.translate",
+   "kind": "translate",
+   "en": "We're playing chess.",
+   "answers": [
+    "Igramo šah.",
+    "Mi igramo šah."
+   ],
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
+  },
+  {
+   "points": [
+    "ec07.igrati"
+   ],
+   "sentence": "ec07.s43",
+   "id": "ec07.s43.listen",
+   "kind": "listen",
+   "answers": [
+    "Igramo šah."
+   ],
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
+  },
+  {
+   "points": [
+    "ec07.igrati"
+   ],
+   "sentence": "ec07.s43",
+   "id": "ec07.s43.speak",
+   "kind": "speak",
+   "answers": [
+    "Igramo šah"
+   ],
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s23",
+   "extra": true,
+   "id": "ec07.s23.meaning",
+   "kind": "meaning",
+   "prompt": "Ne zabavljam se.",
+   "options": [
+    "I'm having fun.",
+    "I'm not having fun.",
+    "She's not having fun."
+   ],
+   "answer": "I'm not having fun.",
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s23",
+   "extra": true,
+   "id": "ec07.s23.build",
+   "kind": "build",
+   "en": "I'm not having fun.",
+   "tiles": [
+    "zabavljam",
+    "se",
+    "Ana",
+    "Zabavlja",
+    "Ne"
+   ],
+   "answers": [
+    "Ne zabavljam se.",
+    "Ja se ne zabavljam."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s23",
+   "extra": true,
+   "id": "ec07.s23.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ne",
+    "zabavljam",
+    "se",
+    "Zabavlja",
+    "Ana"
+   ],
+   "answers": [
+    "Ne zabavljam se."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s23",
+   "extra": true,
+   "id": "ec07.s23.translate",
+   "kind": "translate",
+   "en": "I'm not having fun.",
+   "answers": [
+    "Ne zabavljam se.",
+    "Ja se ne zabavljam."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s23",
+   "extra": true,
+   "id": "ec07.s23.listen",
+   "kind": "listen",
+   "answers": [
+    "Ne zabavljam se."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s23",
+   "extra": true,
+   "id": "ec07.s23.speak",
+   "kind": "speak",
+   "answers": [
+    "Ne zabavljam se"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s22",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s22.meaning",
+   "kind": "meaning",
+   "prompt": "Ana zabavlja Gorana.",
+   "options": [
+    "Ana is having fun.",
+    "Ana is entertaining Goran.",
+    "Ana is dressing Goran."
+   ],
+   "answer": "Ana is entertaining Goran.",
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s22",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s22.build",
+   "kind": "build",
+   "en": "Ana is entertaining Goran.",
+   "tiles": [
+    "Gorana",
+    "zabavlja",
+    "Goran",
+    "igra",
+    "Ana"
+   ],
+   "answers": [
+    "Ana zabavlja Gorana."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s22",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s22.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ana",
+    "Gorana",
+    "Goran",
+    "zabavlja",
+    "igra"
+   ],
+   "answers": [
+    "Ana zabavlja Gorana."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s22",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s22.translate",
+   "kind": "translate",
+   "en": "Ana is entertaining Goran.",
+   "answers": [
+    "Ana zabavlja Gorana."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s22",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s22.listen",
+   "kind": "listen",
+   "answers": [
+    "Ana zabavlja Gorana."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift"
+   ],
+   "sentence": "ec07.s22",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s22.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana zabavlja Gorana"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s31",
+   "extra": true,
+   "id": "ec07.s31.meaning",
+   "kind": "meaning",
+   "prompt": "Juha se hladi.",
+   "options": [
+    "The bread is cooling.",
+    "The soup is cooling.",
+    "The soup is cooking."
+   ],
+   "answer": "The soup is cooling.",
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s31",
+   "extra": true,
+   "id": "ec07.s31.build",
+   "kind": "build",
+   "en": "The soup is cooling.",
+   "tiles": [
+    "hladi",
+    "juhu",
+    "se",
+    "kuha",
+    "Juha"
+   ],
+   "answers": [
+    "Juha se hladi."
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s31",
+   "extra": true,
+   "id": "ec07.s31.hear",
+   "kind": "hear",
+   "tiles": [
+    "hladi",
+    "juhu",
+    "se",
+    "kuha",
+    "Juha"
+   ],
+   "answers": [
+    "Juha se hladi."
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s31",
+   "extra": true,
+   "id": "ec07.s31.translate",
+   "kind": "translate",
+   "en": "The soup is cooling.",
+   "answers": [
+    "Juha se hladi."
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s31",
+   "extra": true,
+   "id": "ec07.s31.listen",
+   "kind": "listen",
+   "answers": [
+    "Juha se hladi."
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s31",
+   "extra": true,
+   "id": "ec07.s31.speak",
+   "kind": "speak",
+   "answers": [
+    "Juha se hladi"
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
   },
   {
    "points": [
     "ec07.igrati"
    ],
    "sentence": "ec07.s36",
+   "extra": true,
    "id": "ec07.s36.meaning",
    "kind": "meaning",
    "prompt": "Igram se.",
@@ -3934,48 +5082,53 @@
     "I'm playing."
    ],
    "answer": "I'm playing.",
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
     "ec07.igrati"
    ],
    "sentence": "ec07.s36",
+   "extra": true,
    "id": "ec07.s36.build",
    "kind": "build",
    "en": "I'm playing.",
    "tiles": [
     "Igram",
-    "Igra",
-    "se"
+    "se",
+    "me",
+    "Igra"
    ],
    "answers": [
     "Igram se."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
     "ec07.igrati"
    ],
    "sentence": "ec07.s36",
+   "extra": true,
    "id": "ec07.s36.hear",
    "kind": "hear",
    "tiles": [
-    "se",
     "Igra",
+    "se",
+    "me",
     "Igram"
    ],
    "answers": [
     "Igram se."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
     "ec07.igrati"
    ],
    "sentence": "ec07.s36",
+   "extra": true,
    "id": "ec07.s36.translate",
    "kind": "translate",
    "en": "I'm playing.",
@@ -3983,31 +5136,893 @@
     "Igram se.",
     "Ja se igram."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
     "ec07.igrati"
    ],
    "sentence": "ec07.s36",
+   "extra": true,
    "id": "ec07.s36.listen",
    "kind": "listen",
    "answers": [
     "Igram se."
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
   },
   {
    "points": [
     "ec07.igrati"
    ],
    "sentence": "ec07.s36",
+   "extra": true,
    "id": "ec07.s36.speak",
    "kind": "speak",
    "answers": [
     "Igram se"
    ],
-   "explain": "igrati + A = play a game or sport; igrati se = play on your own (with toys)."
+   "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s44",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s44.meaning",
+   "kind": "meaning",
+   "prompt": "Danas se ne brijem.",
+   "options": [
+    "I'm shaving today.",
+    "I'm not shaving today.",
+    "She's not shaving today."
+   ],
+   "answer": "I'm not shaving today.",
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s44",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s44.build",
+   "kind": "build",
+   "en": "I'm not shaving today.",
+   "tiles": [
+    "brije",
+    "ne",
+    "brijem",
+    "se",
+    "Danas"
+   ],
+   "answers": [
+    "Danas se ne brijem."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s44",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s44.hear",
+   "kind": "hear",
+   "tiles": [
+    "ne",
+    "brije",
+    "se",
+    "Danas",
+    "brijem"
+   ],
+   "answers": [
+    "Danas se ne brijem."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s44",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s44.translate",
+   "kind": "translate",
+   "en": "I'm not shaving today.",
+   "answers": [
+    "Danas se ne brijem."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s44",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s44.listen",
+   "kind": "listen",
+   "answers": [
+    "Danas se ne brijem."
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.second",
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s44",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s44.speak",
+   "kind": "speak",
+   "answers": [
+    "Danas se ne brijem"
+   ],
+   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s45.meaning",
+   "kind": "meaning",
+   "prompt": "Mama budi sestru.",
+   "options": [
+    "Mom is waking my sister up.",
+    "My sister is waking Mom up.",
+    "Mom is waking my aunt up."
+   ],
+   "answer": "Mom is waking my sister up.",
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s45.pick",
+   "kind": "pickForm",
+   "prompt": "Mama budi ___.",
+   "en": "Mom is waking my sister up.",
+   "options": [
+    "sestra",
+    "sestru"
+   ],
+   "answer": "sestru",
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s45.spot",
+   "kind": "spot",
+   "prompt": "Mama budi sestra.",
+   "en": "Mom is waking my sister up.",
+   "tiles": [
+    "Mama",
+    "budi",
+    "sestra"
+   ],
+   "answer": "sestra",
+   "answers": [
+    "Mama budi sestru."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s45.build",
+   "kind": "build",
+   "en": "Mom is waking my sister up.",
+   "tiles": [
+    "pere",
+    "sestra",
+    "budi",
+    "Mama",
+    "sestru"
+   ],
+   "answers": [
+    "Mama budi sestru.",
+    "Mama budi moju sestru."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s45.hear",
+   "kind": "hear",
+   "tiles": [
+    "budi",
+    "Mama",
+    "pere",
+    "sestra",
+    "sestru"
+   ],
+   "answers": [
+    "Mama budi sestru."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s45.translate",
+   "kind": "translate",
+   "en": "Mom is waking my sister up.",
+   "answers": [
+    "Mama budi sestru.",
+    "Mama budi moju sestru."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s45.listen",
+   "kind": "listen",
+   "answers": [
+    "Mama budi sestru."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s45.speak",
+   "kind": "speak",
+   "answers": [
+    "Mama budi sestru"
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s46.meaning",
+   "kind": "meaning",
+   "prompt": "Kada se vraćaš?",
+   "options": [
+    "When are you coming back?",
+    "When are you leaving?",
+    "When are you leaving back?"
+   ],
+   "answer": "When are you coming back?",
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s46.ask1",
+   "kind": "ask",
+   "prompt": "Kada se vraćaš?",
+   "en": "Choose the answer.",
+   "options": [
+    "Sutra.",
+    "Na posao.",
+    "Marka."
+   ],
+   "answer": "Sutra.",
+   "explain": "kada asks when: tomorrow."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s46.build",
+   "kind": "build",
+   "en": "When are you coming back?",
+   "tiles": [
+    "me",
+    "vraća",
+    "se",
+    "Kada",
+    "vraćaš"
+   ],
+   "answers": [
+    "Kada se vraćaš?"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s46.hear",
+   "kind": "hear",
+   "tiles": [
+    "vraća",
+    "me",
+    "Kada",
+    "vraćaš",
+    "se"
+   ],
+   "answers": [
+    "Kada se vraćaš?"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s46.translate",
+   "kind": "translate",
+   "en": "When are you coming back?",
+   "answers": [
+    "Kada se vraćaš?",
+    "Kad se vraćaš?"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s46.listen",
+   "kind": "listen",
+   "answers": [
+    "Kada se vraćaš?"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s46.speak",
+   "kind": "speak",
+   "answers": [
+    "Kada se vraćaš"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s47",
+   "extra": true,
+   "id": "ec07.s47.meaning",
+   "kind": "meaning",
+   "prompt": "Kako se zoveš?",
+   "options": [
+    "What's your name?",
+    "How are you?",
+    "My name is Goran."
+   ],
+   "answer": "What's your name?",
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s47",
+   "extra": true,
+   "id": "ec07.s47.ask1",
+   "kind": "ask",
+   "prompt": "Kako se zoveš?",
+   "en": "Choose the answer.",
+   "options": [
+    "Zovem se Ana.",
+    "Zovem Anu."
+   ],
+   "answer": "Zovem se Ana.",
+   "explain": "zvati se is to be called. *Zovem Anu* is *I'm calling Ana*."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s47",
+   "extra": true,
+   "id": "ec07.s47.build",
+   "kind": "build",
+   "en": "What's your name?",
+   "tiles": [
+    "zoveš",
+    "se",
+    "me",
+    "Kako",
+    "zove"
+   ],
+   "answers": [
+    "Kako se zoveš?",
+    "Kako ti je ime?",
+    "Kako se ti zoveš?"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s47",
+   "extra": true,
+   "id": "ec07.s47.hear",
+   "kind": "hear",
+   "tiles": [
+    "Kako",
+    "zoveš",
+    "zove",
+    "se",
+    "me"
+   ],
+   "answers": [
+    "Kako se zoveš?"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s47",
+   "extra": true,
+   "id": "ec07.s47.translate",
+   "kind": "translate",
+   "en": "What's your name?",
+   "answers": [
+    "Kako se zoveš?",
+    "Kako ti je ime?",
+    "Kako se ti zoveš?"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s47",
+   "extra": true,
+   "id": "ec07.s47.listen",
+   "kind": "listen",
+   "answers": [
+    "Kako se zoveš?"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s47",
+   "extra": true,
+   "id": "ec07.s47.speak",
+   "kind": "speak",
+   "answers": [
+    "Kako se zoveš"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s48",
+   "extra": true,
+   "id": "ec07.s48.meaning",
+   "kind": "meaning",
+   "prompt": "Tata pere auto svaki dan.",
+   "options": [
+    "Grandma washes the car every day.",
+    "Dad washes every day.",
+    "Dad washes the car every day."
+   ],
+   "answer": "Dad washes the car every day.",
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s48",
+   "extra": true,
+   "id": "ec07.s48.build",
+   "kind": "build",
+   "en": "Dad washes the car every day.",
+   "tiles": [
+    "Tata",
+    "dan",
+    "svaki",
+    "se",
+    "auto",
+    "pere"
+   ],
+   "answers": [
+    "Tata pere auto svaki dan."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s48",
+   "extra": true,
+   "id": "ec07.s48.hear",
+   "kind": "hear",
+   "tiles": [
+    "se",
+    "auto",
+    "svaki",
+    "pere",
+    "Tata",
+    "dan"
+   ],
+   "answers": [
+    "Tata pere auto svaki dan."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s48",
+   "extra": true,
+   "id": "ec07.s48.translate",
+   "kind": "translate",
+   "en": "Dad washes the car every day.",
+   "answers": [
+    "Tata pere auto svaki dan.",
+    "Tata pere automobil svaki dan."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s48",
+   "extra": true,
+   "id": "ec07.s48.listen",
+   "kind": "listen",
+   "answers": [
+    "Tata pere auto svaki dan."
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.se-self"
+   ],
+   "sentence": "ec07.s48",
+   "extra": true,
+   "id": "ec07.s48.speak",
+   "kind": "speak",
+   "answers": [
+    "Tata pere auto svaki dan"
+   ],
+   "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s49",
+   "extra": true,
+   "id": "ec07.s49.meaning",
+   "kind": "meaning",
+   "prompt": "Pečemo ribu.",
+   "options": [
+    "I'm roasting a fish.",
+    "We're roasting a fish.",
+    "The fish is roasting."
+   ],
+   "answer": "We're roasting a fish.",
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s49",
+   "extra": true,
+   "id": "ec07.s49.pick",
+   "kind": "pickForm",
+   "prompt": "Pečemo ___.",
+   "en": "We're roasting a fish.",
+   "options": [
+    "riba",
+    "ribu"
+   ],
+   "answer": "ribu",
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s49",
+   "extra": true,
+   "id": "ec07.s49.spot",
+   "kind": "spot",
+   "prompt": "Pečemo riba.",
+   "en": "We're roasting a fish.",
+   "tiles": [
+    "Pečemo",
+    "riba"
+   ],
+   "answer": "riba",
+   "answers": [
+    "Pečemo ribu."
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s49",
+   "extra": true,
+   "id": "ec07.s49.build",
+   "kind": "build",
+   "en": "We're roasting a fish.",
+   "tiles": [
+    "se",
+    "ribu",
+    "riba",
+    "Pečemo"
+   ],
+   "answers": [
+    "Pečemo ribu."
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s49",
+   "extra": true,
+   "id": "ec07.s49.hear",
+   "kind": "hear",
+   "tiles": [
+    "ribu",
+    "riba",
+    "Pečemo",
+    "se"
+   ],
+   "answers": [
+    "Pečemo ribu."
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s49",
+   "extra": true,
+   "id": "ec07.s49.translate",
+   "kind": "translate",
+   "en": "We're roasting a fish.",
+   "answers": [
+    "Pečemo ribu.",
+    "Mi pečemo ribu."
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s49",
+   "extra": true,
+   "id": "ec07.s49.listen",
+   "kind": "listen",
+   "answers": [
+    "Pečemo ribu."
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.itself"
+   ],
+   "sentence": "ec07.s49",
+   "extra": true,
+   "id": "ec07.s49.speak",
+   "kind": "speak",
+   "answers": [
+    "Pečemo ribu"
+   ],
+   "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s50",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s50.meaning",
+   "kind": "meaning",
+   "prompt": "Ivan se vraća u Zagreb.",
+   "options": [
+    "Ivan is going back to Split.",
+    "Ivan is going back to Zagreb.",
+    "Ivan is leaving for Zagreb."
+   ],
+   "answer": "Ivan is going back to Zagreb.",
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s50",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s50.build",
+   "kind": "build",
+   "en": "Ivan is going back to Zagreb.",
+   "tiles": [
+    "vraća",
+    "Zagreb",
+    "Ivan",
+    "se",
+    "u",
+    "na"
+   ],
+   "answers": [
+    "Ivan se vraća u Zagreb."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s50",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s50.hear",
+   "kind": "hear",
+   "tiles": [
+    "u",
+    "Ivan",
+    "Zagreb",
+    "se",
+    "vraća",
+    "na"
+   ],
+   "answers": [
+    "Ivan se vraća u Zagreb."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s50",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s50.translate",
+   "kind": "translate",
+   "en": "Ivan is going back to Zagreb.",
+   "answers": [
+    "Ivan se vraća u Zagreb."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s50",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s50.listen",
+   "kind": "listen",
+   "answers": [
+    "Ivan se vraća u Zagreb."
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
+  },
+  {
+   "points": [
+    "ec07.shift",
+    "ec07.second"
+   ],
+   "sentence": "ec07.s50",
+   "bite": 2,
+   "extra": true,
+   "id": "ec07.s50.speak",
+   "kind": "speak",
+   "answers": [
+    "Ivan se vraća u Zagreb"
+   ],
+   "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   }
  ],
  "forms": {
@@ -4047,6 +6062,122 @@
     "DL sg"
    ]
   ],
+  "kuhati": [
+   [
+    "kuhati",
+    "inf"
+   ],
+   [
+    "kuha",
+    "pres-3"
+   ],
+   [
+    "kuham",
+    "pres-1"
+   ],
+   [
+    "kuhamo",
+    "pres-1pl"
+   ],
+   [
+    "kuhaš",
+    "pres-2"
+   ],
+   [
+    "kuhate",
+    "pres-2pl"
+   ]
+  ],
+  "kava": [
+   [
+    "kava",
+    "N sg"
+   ],
+   [
+    "kavu",
+    "A sg"
+   ],
+   [
+    "kave",
+    "G sg"
+   ],
+   [
+    "kavi",
+    "DL sg"
+   ]
+  ],
+  "sestra": [
+   [
+    "sestra",
+    "N sg"
+   ],
+   [
+    "sestru",
+    "A sg"
+   ],
+   [
+    "sestre",
+    "G sg"
+   ],
+   [
+    "sestri",
+    "DL sg"
+   ]
+  ],
+  "mama": [
+   [
+    "mama",
+    "N sg"
+   ],
+   [
+    "mamu",
+    "A sg"
+   ],
+   [
+    "mame",
+    "G sg"
+   ],
+   [
+    "mami",
+    "DL sg"
+   ]
+  ],
+  "tata": [
+   [
+    "tata",
+    "N sg"
+   ],
+   [
+    "tatu",
+    "A sg"
+   ],
+   [
+    "tate",
+    "G sg"
+   ],
+   [
+    "tati",
+    "DL sg"
+   ]
+  ],
+  "riba": [
+   [
+    "riba",
+    "N sg"
+   ],
+   [
+    "ribu",
+    "A sg"
+   ],
+   [
+    "ribe",
+    "G sg"
+   ],
+   [
+    "ribi",
+    "DL sg"
+   ]
+  ],
   "Ana": [
    [
     "Ana",
@@ -4062,6 +6193,24 @@
    ],
    [
     "Ani",
+    "DL sg"
+   ]
+  ],
+  "Ivana": [
+   [
+    "Ivana",
+    "N sg"
+   ],
+   [
+    "Ivanu",
+    "A sg"
+   ],
+   [
+    "Ivane",
+    "G sg"
+   ],
+   [
+    "Ivani",
     "DL sg"
    ]
   ],
@@ -4093,18 +6242,46 @@
     "DL sg"
    ]
   ],
-  "kuhati": [
+  "Ivan": [
    [
-    "kuhati",
-    "inf"
+    "Ivan",
+    "N sg"
    ],
    [
-    "kuha",
-    "pres-3"
+    "Ivana",
+    "A/G sg"
    ],
    [
-    "kuham",
-    "pres-1"
+    "Ivanu",
+    "DL sg"
+   ]
+  ],
+  "Zagreb": [
+   [
+    "Zagreb",
+    "N/A sg"
+   ],
+   [
+    "Zagreba",
+    "G sg"
+   ],
+   [
+    "Zagrebu",
+    "DL sg"
+   ]
+  ],
+  "nogomet": [
+   [
+    "nogomet",
+    "N/A sg"
+   ],
+   [
+    "nogometa",
+    "G sg"
+   ],
+   [
+    "nogometu",
+    "DL sg"
    ]
   ],
   "majica": [
@@ -4140,20 +6317,6 @@
    ],
    [
     "košarci",
-    "DL sg"
-   ]
-  ],
-  "nogomet": [
-   [
-    "nogomet",
-    "N/A sg"
-   ],
-   [
-    "nogometa",
-    "G sg"
-   ],
-   [
-    "nogometu",
     "DL sg"
    ]
   ],
@@ -4211,6 +6374,18 @@
    [
     "perem",
     "pres-1"
+   ],
+   [
+    "peremo",
+    "pres-1pl"
+   ],
+   [
+    "pereš",
+    "pres-2"
+   ],
+   [
+    "perete",
+    "pres-2pl"
    ]
   ],
   "brijati": [
@@ -4225,6 +6400,18 @@
    [
     "brijem",
     "pres-1"
+   ],
+   [
+    "brijemo",
+    "pres-1pl"
+   ],
+   [
+    "briješ",
+    "pres-2"
+   ],
+   [
+    "brijete",
+    "pres-2pl"
    ]
   ],
   "oblačiti": [
@@ -4239,6 +6426,18 @@
    [
     "oblačim",
     "pres-1"
+   ],
+   [
+    "oblačimo",
+    "pres-1pl"
+   ],
+   [
+    "oblačiš",
+    "pres-2"
+   ],
+   [
+    "oblačite",
+    "pres-2pl"
    ]
   ],
   "buditi": [
@@ -4253,6 +6452,18 @@
    [
     "budim",
     "pres-1"
+   ],
+   [
+    "budimo",
+    "pres-1pl"
+   ],
+   [
+    "budiš",
+    "pres-2"
+   ],
+   [
+    "budite",
+    "pres-2pl"
    ]
   ],
   "vraćati": [
@@ -4271,6 +6482,14 @@
    [
     "vraćamo",
     "pres-1pl"
+   ],
+   [
+    "vraćaš",
+    "pres-2"
+   ],
+   [
+    "vraćate",
+    "pres-2pl"
    ]
   ],
   "zvati": [
@@ -4285,6 +6504,18 @@
    [
     "zovem",
     "pres-1"
+   ],
+   [
+    "zovemo",
+    "pres-1pl"
+   ],
+   [
+    "zoveš",
+    "pres-2"
+   ],
+   [
+    "zovete",
+    "pres-2pl"
    ]
   ],
   "zabavljati": [
@@ -4299,6 +6530,18 @@
    [
     "zabavljam",
     "pres-1"
+   ],
+   [
+    "zabavljamo",
+    "pres-1pl"
+   ],
+   [
+    "zabavljaš",
+    "pres-2"
+   ],
+   [
+    "zabavljate",
+    "pres-2pl"
    ]
   ],
   "otvarati": [
@@ -4313,6 +6556,18 @@
    [
     "otvaram",
     "pres-1"
+   ],
+   [
+    "otvaramo",
+    "pres-1pl"
+   ],
+   [
+    "otvaraš",
+    "pres-2"
+   ],
+   [
+    "otvarate",
+    "pres-2pl"
    ]
   ],
   "peći": [
@@ -4327,6 +6582,18 @@
    [
     "pečem",
     "pres-1"
+   ],
+   [
+    "pečemo",
+    "pres-1pl"
+   ],
+   [
+    "pečeš",
+    "pres-2"
+   ],
+   [
+    "pečete",
+    "pres-2pl"
    ]
   ],
   "hladiti": [
@@ -4341,6 +6608,18 @@
    [
     "hladim",
     "pres-1"
+   ],
+   [
+    "hladimo",
+    "pres-1pl"
+   ],
+   [
+    "hladiš",
+    "pres-2"
+   ],
+   [
+    "hladite",
+    "pres-2pl"
    ]
   ],
   "igrati": [
@@ -4355,6 +6634,18 @@
    [
     "igram",
     "pres-1"
+   ],
+   [
+    "igramo",
+    "pres-1pl"
+   ],
+   [
+    "igraš",
+    "pres-2"
+   ],
+   [
+    "igrate",
+    "pres-2pl"
    ]
   ]
  },
@@ -4362,7 +6653,8 @@
   {
    "form": "pere",
    "lemma": "prati",
-   "en": "wash"
+   "en": "to wash",
+   "show": "prati (pere)"
   },
   {
    "form": "majicu",
@@ -4373,68 +6665,72 @@
   {
    "form": "se",
    "lemma": "se",
-   "en": "oneself (se goes second)"
+   "en": "oneself"
   },
   {
    "form": "brijem",
    "lemma": "brijati",
-   "en": "shave"
+   "en": "to shave",
+   "show": "brijati (brije)"
   },
   {
    "form": "brije",
    "lemma": "brijati",
-   "en": "shave"
+   "en": "to shave",
+   "show": "brijati (brije)"
   },
   {
-   "form": "oblači",
-   "lemma": "oblačiti",
-   "en": "dress, put on"
+   "form": "perem",
+   "lemma": "prati",
+   "en": "to wash",
+   "show": "prati (pere)"
   },
   {
    "form": "budi",
    "lemma": "buditi",
-   "en": "wake"
+   "en": "to wake"
   },
   {
    "form": "budim",
    "lemma": "buditi",
-   "en": "wake"
+   "en": "to wake"
+  },
+  {
+   "form": "oblači",
+   "lemma": "oblačiti",
+   "en": "to dress, to put on"
   },
   {
    "form": "zovem",
    "lemma": "zvati",
-   "en": "call (zvati se: be called)"
+   "en": "to call",
+   "show": "zvati (zove)"
   },
   {
    "form": "zove",
    "lemma": "zvati",
-   "en": "call (zvati se: be called)"
-  },
-  {
-   "form": "zabavlja",
-   "lemma": "zabavljati",
-   "en": "entertain (zabavljati se: have fun)"
-  },
-  {
-   "form": "zabavljam",
-   "lemma": "zabavljati",
-   "en": "entertain (zabavljati se: have fun)"
-  },
-  {
-   "form": "vraća",
-   "lemma": "vraćati",
-   "en": "return (vraćati se: come back)"
+   "en": "to call",
+   "show": "zvati (zove)"
   },
   {
    "form": "vraćam",
    "lemma": "vraćati",
-   "en": "return (vraćati se: come back)"
+   "en": "to return"
   },
   {
-   "form": "juha",
-   "lemma": "juha",
-   "en": "soup",
-   "g": "f"
+   "form": "vraća",
+   "lemma": "vraćati",
+   "en": "to return"
+  },
+  {
+   "form": "zabavlja",
+   "lemma": "zabavljati",
+   "en": "to entertain"
+  },
+  {
+   "form": "zabavljamo",
+   "lemma": "zabavljati",
+   "en": "to entertain"
   },
   {
    "form": "prozor",
@@ -4445,7 +6741,13 @@
   {
    "form": "otvara",
    "lemma": "otvarati",
-   "en": "open"
+   "en": "to open"
+  },
+  {
+   "form": "kava",
+   "lemma": "kava",
+   "en": "coffee",
+   "g": "f"
   },
   {
    "form": "meso",
@@ -4456,17 +6758,13 @@
   {
    "form": "peče",
    "lemma": "peći",
-   "en": "roast, bake"
-  },
-  {
-   "form": "hladi",
-   "lemma": "hladiti",
-   "en": "cool"
+   "en": "to roast, to bake",
+   "show": "peći (peče)"
   },
   {
    "form": "igra",
    "lemma": "igrati",
-   "en": "play (igrati se: play on your own)"
+   "en": "to play"
   },
   {
    "form": "šah",
@@ -4483,7 +6781,56 @@
   {
    "form": "igram",
    "lemma": "igrati",
-   "en": "play (igrati se: play on your own)"
+   "en": "to play"
+  },
+  {
+   "form": "igramo",
+   "lemma": "igrati",
+   "en": "to play"
+  },
+  {
+   "form": "zabavljam",
+   "lemma": "zabavljati",
+   "en": "to entertain"
+  },
+  {
+   "form": "kako",
+   "lemma": "kako",
+   "en": "how"
+  },
+  {
+   "form": "zoveš",
+   "lemma": "zvati",
+   "en": "to call",
+   "show": "zvati (zove)"
+  },
+  {
+   "form": "kada",
+   "lemma": "kada",
+   "en": "when"
+  },
+  {
+   "form": "vraćaš",
+   "lemma": "vraćati",
+   "en": "to return"
+  },
+  {
+   "form": "hladi",
+   "lemma": "hladiti",
+   "en": "to cool"
+  },
+  {
+   "form": "pečemo",
+   "lemma": "peći",
+   "en": "to roast, to bake",
+   "show": "peći (peče)"
+  },
+  {
+   "form": "pas",
+   "lemma": "pas",
+   "en": "dog",
+   "show": "pas (psa)",
+   "g": "m"
   }
  ],
  "writing": [
@@ -4512,5 +6859,82 @@
     "ec07.igrati"
    ]
   }
- ]
+ ],
+ "story": {
+  "title": "Fleka se pere",
+  "en": "Fleka takes a bath",
+  "lines": [
+   {
+    "id": "ec07.story1",
+    "hr": "Kako se zove pas?",
+    "en": "What's the dog's name?",
+    "who": "baka"
+   },
+   {
+    "id": "ec07.story2",
+    "hr": "Zove se Fleka.",
+    "en": "His name is Fleka.",
+    "who": "ana"
+   },
+   {
+    "id": "ec07.story3",
+    "hr": "Fleka se ne pere?",
+    "en": "Doesn't Fleka wash?",
+    "who": "baka",
+    "ask": {
+     "prompt": "What does Grandma think of Fleka?",
+     "options": [
+      "He needs a wash.",
+      "He sings well.",
+      "He's looking for her."
+     ],
+     "answer": "He needs a wash.",
+     "explain": "Fleka se ne pere? She's asking whether he ever washes."
+    }
+   },
+   {
+    "id": "ec07.story4",
+    "hr": "Skoro nikad. Fleka ne voli vodu.",
+    "en": "Almost never. Fleka doesn't like water.",
+    "who": "ana"
+   },
+   {
+    "id": "ec07.story5",
+    "hr": "Danas se Fleka pere!",
+    "en": "Today Fleka is having a wash!",
+    "who": "baka"
+   },
+   {
+    "id": "ec07.story6",
+    "hr": "Prozor se otvara. Fleka odlazi.",
+    "en": "The window opens. Fleka leaves.",
+    "ask": {
+     "prompt": "Why does he leave?",
+     "options": [
+      "He doesn't want a bath.",
+      "He's going to work.",
+      "He's looking for Ana."
+     ],
+     "answer": "He doesn't want a bath.",
+     "explain": "Fleka ne voli vodu."
+    }
+   },
+   {
+    "id": "ec07.story7",
+    "hr": "Vraća se na ručak.",
+    "en": "He's coming back for lunch.",
+    "who": "ana",
+    "ask": {
+     "prompt": "When will Fleka be back?",
+     "options": [
+      "at lunchtime",
+      "never",
+      "next week"
+     ],
+     "answer": "at lunchtime",
+     "explain": "na ručak: for lunch."
+    }
+   }
+  ]
+ }
 }

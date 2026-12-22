@@ -3,6 +3,13 @@
 A chapter is authored once as grammar points (with teaching cards) and sentences.
 Every exercise is derived from the sentences: understand (meaning), pick the form,
 ending chips, sentence builder, tap what you hear, translate, dictation, speaking.
+
+How a chapter should teach (checked here and in Core's CurriculumTests):
+- A grammar point is taught in bites: a card or two, then practice on just that. BITE starts the next one.
+- Every bite asks a question before or right after the rule, so you work something out instead of only reading.
+- A lesson brings about six new words at most; the first sentences of a new rule use words from before.
+- Fixed phrases (laku noć) are one unit with one meaning; they aren't glossed word by word.
+- Rules and meanings use plain words. Easy Croatian's codes (pres-3, A, DL) appear once, as a pointer.
 """
 import json
 import os
@@ -14,10 +21,15 @@ import alternatives
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "content", "chapters")
+IDS = os.path.join(ROOT, "content", "ids.json")
 WORD = r"[\wčćđšžČĆĐŠŽ]+"
 
 with open(os.path.join(ROOT, "content", "ec-index.json"), encoding="utf-8") as f:
     _index = json.load(f)
+with open(IDS, encoding="utf-8") as f:
+    # Chapter -> sentence -> number. A sentence keeps its number for good, so saved mistakes and flags still fit
+    # after sentences are added, moved or dropped.
+    SENTENCE_IDS = json.load(f)
 EC_INDEX = {c["number"]: c for c in (_index["chapters"] if isinstance(_index, dict) and "chapters" in _index else _index)
             if isinstance(c, dict) and c.get("kind") == "chapter"}
 
@@ -65,6 +77,14 @@ def verb(inf, p3, p1, p1pl=None, p2=None, p2pl=None):
     LEX[inf] = forms
 
 
+def verbs(table):
+    """Whole present tenses from 'infinitive' or 'infinitive he/she-form' lines (pisati piše)."""
+    for line in table.strip().splitlines():
+        parts = line.split()
+        inf, p3 = parts[0], parts[1] if len(parts) > 1 else parts[0][:-2]
+        verb(inf, p3, p3 + "m", p1pl=p3 + "mo", p2=p3 + "š", p2pl=p3 + "te")
+
+
 # Adjective tags, shown to the learner in "You wrote X (tag); this needs Y (tag)".
 MASC, FEM, NEUT = "masc", "fem", "neut"
 LONG = "masc before a noun, or plural (men or mixed)"
@@ -72,7 +92,14 @@ FEM_A = "fem A"
 ALIVE_A = "A, male person or animal"
 PLURAL_F = "plural (only women)"
 NEUT_SOFT = "neut, or plural (only women)"
+FEM_DL = "fem DL"
+MASC_DL = "masc or neut DL"
 SOFT = ("č", "ć", "š", "ž", "đ", "j")
+# What later chapters add to every adjective: EC 17 the -oj and -om forms, EC 20 the genitive, whose endings
+# are the -e and -og that already mean something else.
+ADJ_LATER = set()
+WITH_G = {PLURAL_F: "fem G, or plural (only women)", NEUT_SOFT: "neut, fem G, or plural (only women)",
+          ALIVE_A: "A, male person or animal, or G"}
 
 
 def adj(m, stem=None, skip=()):
@@ -87,9 +114,46 @@ def adj(m, stem=None, skip=()):
     if not soft:
         fs.append([st + "e", PLURAL_F])
     LEX[m] = [f for f in fs if f[0] not in skip]
+    if "DL" in ADJ_LATER:
+        _dl(LEX[m])
+    if "G" in ADJ_LATER:
+        LEX[m] = [[form, WITH_G.get(tag, tag)] for form, tag in LEX[m]]
 
 
-ADJ_SWAP = {FEM: MASC, NEUT: MASC, NEUT_SOFT: MASC, MASC: FEM, FEM_A: FEM, ALIVE_A: LONG, LONG: MASC, PLURAL_F: LONG}
+def _dl(fs):
+    """Adds -oj and -om (or -em) to an adjective's forms."""
+    fem = next((form for form, tag in fs if tag == FEM), None)
+    if fem and not any(tag == FEM_DL for _, tag in fs):
+        st = fem[:-1]
+        fs += [[st + "oj", FEM_DL], [st + ("em" if st.endswith(SOFT) else "om"), MASC_DL]]
+
+
+def adjectives_get_dl():
+    """From here on every adjective has its forms for where and to whom (EC 17)."""
+    ADJ_LATER.add("DL")
+    for lemma, fs in LEX.items():
+        LEX[lemma] = fs = [list(f) for f in fs]
+        _dl(fs)
+
+
+def adjectives_get_g():
+    """From here on the -e and -og forms also mean *of* (EC 20)."""
+    ADJ_LATER.add("G")
+    for lemma, fs in LEX.items():
+        LEX[lemma] = [[form, WITH_G.get(tag, tag)] for form, tag in fs]
+        # Words like ovaj or njegov had no -e form so far; naše was only neuter.
+        fem = next((form for form, tag in fs if tag == FEM), None)
+        if fem:
+            e = fem[:-1] + "e"
+            if not any(form == e for form, _ in fs):
+                LEX[lemma].append([e, "fem G"])
+            LEX[lemma] = [[form, "neut, or fem G" if form == e and tag == NEUT else tag] for form, tag in LEX[lemma]]
+
+
+ADJ_SWAP = {FEM: MASC, NEUT: MASC, NEUT_SOFT: MASC, MASC: FEM, FEM_A: FEM, ALIVE_A: LONG, LONG: MASC, PLURAL_F: LONG,
+            FEM_DL: FEM_A, MASC_DL: LONG}
+ADJ_SWAP.update({WITH_G[tag]: ADJ_SWAP[tag] for tag in WITH_G})
+ADJ_SWAP.update({"fem G": FEM_A, "neut, or fem G": MASC})
 
 
 # MEANING: lemma -> English. FORM_LEMMA: inflected form (lowercase) -> lemma.
@@ -121,6 +185,60 @@ def names(*items):
         MEANING[name] = "a name"
 
 
+# PHRASES: words that are learned as one unit, (word, word ...) -> (phrase, English).
+PHRASES = {}
+# SHOW: what a word card prints instead of the bare dictionary form, e.g. "pas (psa)".
+SHOW = {}
+
+
+def phrases(table):
+    """Add fixed phrases from 'phrase: meaning' lines. They count as one word from here on.
+
+    'više nije > više ne' is another form of a phrase or word you know: same meaning, no new word."""
+    for line in table.strip().splitlines():
+        text, meaning = line.split(":", 1) if ":" in line else (line, None)
+        text, _, base = (part.strip() for part in text.partition(">"))
+        if base:
+            key = tuple(w.lower() for w in words(base))
+            meaning = PHRASES[key][1] if key in PHRASES else MEANING[base]
+        PHRASES[tuple(w.lower() for w in words(text))] = (base or text, meaning.strip())
+
+
+def show(table):
+    """Dictionary entries as the word card prints them, from 'lemma: entry' lines."""
+    for line in table.strip().splitlines():
+        lemma, entry = line.split(":", 1)
+        SHOW[lemma.strip()] = entry.strip()
+
+
+def shown(lemma):
+    """'pisati (piše)' for a verb whose he/she form isn't just the infinitive without -ti."""
+    if lemma in SHOW:
+        return SHOW[lemma]
+    fs = LEX.get(lemma, [])
+    if len(fs) > 1 and fs[0][1] == "inf" and fs[1][0] != lemma[:-2]:
+        return f"{lemma} ({fs[1][0]})"
+    return None
+
+
+def units(text):
+    """The sentence as units to learn: phrases first, then single words."""
+    toks = words(text)
+    out, i = [], 0
+    longest = max((len(k) for k in PHRASES), default=0)
+    while i < len(toks):
+        for n in range(min(longest, len(toks) - i), 1, -1):
+            key = tuple(t.lower() for t in toks[i:i + n])
+            if key in PHRASES:
+                out.append((toks[i:i + n], PHRASES[key]))
+                i += n
+                break
+        else:
+            out.append(([toks[i]], None))
+            i += 1
+    return out
+
+
 def lemma_of(token):
     t = token.lower()
     if t in FORM_LEMMA:
@@ -148,40 +266,80 @@ def match_case(form, like):
     return form[0].upper() + form[1:] if like[0].isupper() and form[0].islower() else form
 
 
-def auto_wrong(s, toks):
-    """A distractor tile that tests the grammar: the other ending, the dictionary form, or the other person."""
-    low = {t.lower() for t in toks}
+# Words that make a fair second decoy tile: the opposite, or a close neighbour.
+DECOYS = {}
+
+
+def decoys(table):
+    """Words that are easy to mix up: 'a: b' works in both directions, 'a > b' only for sentences with a."""
+    for line in table.strip().splitlines():
+        one_way = ">" in line
+        a, b = (x.strip() for x in line.split(">" if one_way else ":"))
+        DECOYS[a] = b
+        if not one_way:
+            DECOYS[b] = a
+
+
+def form_decoys(s, toks):
+    """Tiles that test the grammar: the other ending, the dictionary form, or the other person."""
+    out = []
+    if s["pick"]:
+        out += [o for o in s["pick"][1] if o != s["pick"][0] and " " not in o]
     if s["chip"]:
         stem, ending, options = s["chip"]
         word = next(t for t in toks if t.startswith(stem + ending))
         tail = word[len(stem + ending):]
-        alts = [stem + o + tail for o in options if o != ending and (stem + o + tail).lower() not in low]
+        alts = [stem + o + tail for o in options if o != ending]
         lemma = lemma_of(word)
-        return [lemma] if lemma in alts else alts[:1]
+        out += sorted(alts, key=lambda a: a != lemma)
     for t in reversed(toks):
         hit = lex_entry(t)
-        if hit and hit[1] in ("A sg", "A/G sg") and hit[0].lower() not in low:
-            return [match_case(hit[0], t)]
+        if hit and hit[1] in ("A sg", "A/G sg", "DL sg", "G sg"):
+            out.append(match_case(hit[0], t))
     for t in reversed(toks):
         hit = lex_entry(t)
         if hit and hit[1] in ADJ_SWAP:
-            for form, tag in hit[2]:
-                if tag == ADJ_SWAP[hit[1]] and form.lower() not in low:
-                    return [match_case(form, t)]
+            out += [match_case(form, t) for form, tag in hit[2] if tag == ADJ_SWAP[hit[1]]]
     for t in toks:
         hit = lex_entry(t)
-        if hit and hit[1] in ("pres-1", "pres-3"):
-            other = "pres-3" if hit[1] == "pres-1" else "pres-1"
-            for form, tag in hit[2]:
-                if tag == other and form.lower() not in low:
-                    return [match_case(form, t)]
-    return []
+        if hit and hit[1] in ("pres-1", "pres-2", "pres-3", "pres-1pl", "pres-2pl"):
+            other = "pres-1" if hit[1] == "pres-3" else "pres-3"
+            out += [match_case(form, t) for form, tag in hit[2] if tag == other]
+    return out
 
 
-def word_entry(token):
+def word_decoy(toks, low):
+    """A tile with another word: the opposite of one in the sentence, if there is one."""
+    for t in reversed(toks):
+        other = DECOYS.get(t.lower())
+        if other and other.lower() not in low:
+            return match_case(other, t)
+    return None
+
+
+def tiles_for(s, toks):
+    """Tiles that don't belong: enough of them that a short sentence can't be built by elimination."""
+    out, taken = [], {t.lower() for t in toks}
+    want = 2 if len(toks) <= 3 else 1
+    word = word_decoy(toks, taken)
+    forms_ = form_decoys(s, toks)
+    # One wrong form first, then another word, then more wrong forms.
+    for new in s["wrong"] + forms_[:1] + ([word] if word else []) + forms_[1:]:
+        if new.lower() not in taken and (len(out) < want or new in s["wrong"]):
+            out.append(new)
+            taken.add(new.lower())
+    return out
+
+
+def word_entry(toks, phrase):
+    if phrase:
+        return {"form": " ".join(t.lower() for t in toks), "lemma": phrase[0], "en": phrase[1]}
+    token = toks[0]
     lemma = lemma_of(token)
     assert lemma in MEANING, f"no English meaning for '{token}'"
     entry = {"form": token.lower(), "lemma": lemma, "en": MEANING[lemma]}
+    if shown(lemma):
+        entry["show"] = shown(lemma)
     # Only common nouns get a gender: names and places stay out of the gender game.
     if lemma in GENDER and lemma[0].islower() and MEANING[lemma] != "a name":
         entry["g"] = GENDER[lemma]
@@ -215,11 +373,25 @@ def is_pres1(token):
 
 
 # ------------------------------------------------------------------ authoring helpers
-def S(hr, en, points, pick=None, chip=None, wrong=(), alt=(), why=None, speak=None, mean=None, listen=None):
-    """A sentence. pick=(word, options); chip=(stem, ending, endings); wrong = extra tiles;
-    alt = other accepted translations; mean = wrong English meanings for the comprehension item."""
-    return dict(hr=hr, en=en, points=points, pick=pick, chip=chip, wrong=list(wrong), alt=list(alt),
-                why=why, speak=speak, mean=list(mean or []), listen=listen)
+BITE = object()
+
+
+def S(hr, en, points, pick=None, chip=None, wrong=(), alt=(), why=None, speak=None, mean=None, listen=None,
+      bite=1, extra=False, note=None, ask=()):
+    """A sentence.
+
+    pick=(word, options); chip=(stem, ending, endings); wrong = extra tiles; alt = other accepted translations;
+    mean = wrong English meanings for the comprehension item; ask = [(question, options, answer, explain)].
+    bite = the bite of the first point it needs; extra = only for practice and reviews, not for the first lesson;
+    note = one line about the sentence, shown the first time you answer it."""
+    return dict(hr=hr, en=en, points=points.split() if isinstance(points, str) else list(points), pick=pick, chip=chip,
+                wrong=list(wrong), alt=list(alt), why=why, speak=speak, mean=list(mean or []), listen=listen,
+                bite=bite, extra=extra, note=note, ask=list(ask))
+
+
+def X(*args, **kw):
+    """A sentence for practice and reviews only: known words in a new combination."""
+    return S(*args, extra=True, **kw)
 
 
 def Q(prompt, options, answer, explain, en=None):
@@ -227,13 +399,30 @@ def Q(prompt, options, answer, explain, en=None):
     return {"prompt": prompt, "en": en, "options": list(options), "answer": answer, "explain": explain}
 
 
-def T(*text, table=None, examples=(), q=None, title=None):
-    """One teaching card. examples are sentence numbers of the same chapter."""
-    return {"title": title, "text": list(text), "table": table, "examples": list(examples), "question": q}
+def T(*text, table=None, examples=(), q=None, title=None, de=None):
+    """One teaching card. examples are sentences of the same chapter, by number or by their Croatian text;
+    de = how German does it."""
+    return {"title": title, "text": list(text), "table": table, "examples": list(examples), "question": q, "de": de}
 
 
-def P(pid, title, rule, *cards):
-    return {"id": pid, "title": title, "rule": rule, "teach": list(cards)}
+def P(pid, title, rule, *cards, goal=None):
+    """A grammar point: its rule in one plain line, and cards. BITE between cards starts the next bite."""
+    teach, bite = [], 1
+    for card in cards:
+        if card is BITE:
+            bite += 1
+        else:
+            teach.append({**card, "bite": bite})
+    return {"id": pid, "title": title, "rule": rule, "teach": teach, "goal": goal}
+
+
+def L(who, hr, en, ask=None):
+    """A line of a story. who = ana, ivan, baka, fleka or none (the narrator); ask = a question that follows it."""
+    return {"who": who, "hr": hr, "en": en, "ask": ask}
+
+
+def Story(title, en, *lines):
+    return {"title": title, "en": en, "lines": list(lines)}
 
 
 # ------------------------------------------------------------------ building
@@ -287,13 +476,13 @@ STOP = {"the", "a", "an", "is", "are", "i'm", "she's", "he's", "we're", "you're"
 
 
 SECONDARY = {"me", "us", "him", "her", "morning", "evening", "tomorrow", "today", "north", "south"}
-PHRASES = [("a little", "a lot"), ("a lot", "a little")]
+EN_PHRASES = [("a little", "a lot"), ("a lot", "a little")]
 GREETING = {"morning", "evening", "day", "night", "trip", "luck"}
 
 
 def opposite(en):
     """The sentence with one word flipped to its opposite (describing words first), or None."""
-    for a, b in PHRASES:
+    for a, b in EN_PHRASES:
         m = re.search(r"(?<![\w'-])" + a + r"(?=[.,!?)]|$)", en)
         if m:
             return en[:m.start()] + b + en[m.end():]
@@ -327,21 +516,62 @@ def opposite(en):
 PERSON_SWAPS = [("I'm ", ["She's ", "We're "]), ("She's ", ["I'm ", "We're "]), ("He's ", ["I'm ", "We're "]),
                 ("We're ", ["I'm ", "She's "]), ("I ", ["She "])]
 
+# Words of one kind: a wrong meaning swaps one for a neighbour, so you have to know the word to rule it out.
+KINDS = [
+    ["coffee", "water", "beer", "wine", "milk", "juice", "tea"],
+    ["a pizza", "an apple", "a cake", "a salad"], ["soup", "pizza", "fish", "bread", "meat", "salad", "fruit"],
+    ["lunch", "supper"], ["a book", "a letter"], ["the book", "the letter"], ["a cup", "a glass"], ["a mug", "a glass"],
+    ["Mom", "Dad", "Grandma"], ["My sister", "My brother", "My aunt"], ["my sister", "my brother", "my aunt"],
+    ["a dog", "a cat", "a horse", "a rabbit", "a donkey"], ["The dog", "The cat"],
+    ["the cinema", "the hospital", "the park"], ["school", "the cinema", "the hospital"],
+    ["the beach", "the square"], ["Zagreb", "Split", "Rijeka", "Zadar"], ["Krk", "Hvar", "Brač"],
+    ["a concert", "a meeting", "a birthday party"], ["a coffee", "a beer"],
+    ["Wednesday", "Saturday", "Friday"], ["at three", "at two", "at five", "at seven"],
+    ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+    ["reading", "writing"], ["eating", "cooking"], ["sleeping", "studying"], ["singing", "dancing"],
+    ["running", "swimming"], ["crying", "laughing"], ["driving", "walking"], ["sitting", "standing"], ["yawning", "smiling"],
+    ["waiting for", "looking for", "listening to"], ["coming", "leaving"],
+    ["kitchen", "room", "drawer"], ["the kitchen", "the room"], ["always", "never"], ["often", "rarely"],
+    ["maybe", "probably"], ["yet", "anymore"], ["already", "still"],
+]
+
+
+# Only when nothing else fits: the name is in the sentence for all to see.
+NAME_KINDS = [["Ana", "Ivana"], ["Goran", "Marko", "Luka"]]
+
+
+def kind_swaps(en, kinds=KINDS):
+    """The sentence with one word replaced by a neighbour of its kind, the last such word first."""
+    out = []
+    for kind in kinds:
+        for item in sorted(kind, key=len, reverse=True):
+            m = re.search(r"(?<![\w'])" + re.escape(item) + r"(?![\w'])", en)
+            # "a pizza" and "pizza" are different kinds: "a soup" would be wrong.
+            if not m or (re.search(r"\b(a|an) $", en[:m.start()]) and item in ("pizza", "salad", "cake")):
+                continue
+            others = [o for o in kind if o != item and not re.search(r"(?<![\w'])" + re.escape(o) + r"(?![\w'])", en)]
+            for other in shuffled(others, en + item)[:2]:
+                before = en[:m.start()]
+                after = re.sub(r"\b(a|an) $", lambda x: ("an " if other[0].lower() in "aeiou" else "a "), before)
+                out.append((m.start(), after + other + en[m.end():]))
+            break
+    return [text for _, text in sorted(out, key=lambda x: -x[0])]
+
 
 def auto_meanings(s, others):
-    """Wrong meanings: a person swap if the English allows it, a minimal pair with one word flipped,
-    then other sentences that share content words."""
-    out = []
+    """Wrong meanings, the most telling first: another person, one word flipped or swapped for a neighbour,
+    then other sentences of the chapter that share words with this one."""
+    persons, out = [], []
     hinted = "(" in s["en"]
     for prefix, swaps in PERSON_SWAPS:
         if s["en"].startswith(prefix) and prefix != "I " and not hinted:
             rest = s["en"][len(prefix):]
             singular = rest.startswith(("a ", "an "))
-            out += [swap + rest for swap in swaps if not (singular and swap == "We're ")]
+            persons = [swap + rest for swap in swaps if not (singular and swap == "We're ")]
             break
     flipped = opposite(s["en"])
-    if flipped:
-        out.insert(min(1, len(out)), flipped)
+    swapped = kind_swaps(s["en"])
+    out += persons[:1] + ([flipped] if flipped else []) + swapped[:1] + persons[1:] + swapped[1:]
 
     def content(text):
         return set(re.findall(r"[a-z']+", text.lower())) - STOP
@@ -357,32 +587,59 @@ def auto_meanings(s, others):
 
     alike = [o for o in others if shape(o) == shape(s["en"]) and o != s["en"]]
     pool = alike if len(alike) >= 2 else [o for o in others if o != s["en"]]
-    for other in sorted(pool, key=lambda o: (-closeness(o), zlib.crc32((s["en"] + o).encode("utf-8")))):
-        out.append(other)
+    near = sorted(pool, key=lambda o: (-closeness(o), zlib.crc32((s["en"] + o).encode("utf-8"))))
+    out += [o for o in near if closeness(o) >= 0.34] + kind_swaps(s["en"], NAME_KINDS) + near
     return out
 
 
-def chapter(num, points, tip, sentences):
+def number_of(cid, hr):
+    """The sentence's lasting number within its chapter."""
+    known = SENTENCE_IDS.setdefault(cid, {})
+    if hr not in known:
+        known[hr] = max(known.values(), default=0) + 1
+    return known[hr]
+
+
+def chapter(num, points, tip, sentences, story=None):
     meta = EC_INDEX[num]
     cid = f"ec{num:02d}"
     rules = {f"{cid}.{p['id']}": p["rule"] for p in points}
+    bites = {p["id"]: max(c["bite"] for c in p["teach"]) for p in points}
+    order = {p["id"]: i for i, p in enumerate(points)}
+    doubles = {s["hr"] for s in sentences if sum(x["hr"] == s["hr"] for x in sentences) > 1}
+    assert not doubles, f"{cid}: written twice: {doubles}"
     words_out = []
-    for s in sentences:
-        for t in words(s["hr"]):
-            entry = word_entry(t)
+
+    def gloss(text):
+        for toks, phrase in units(text):
+            entry = word_entry(toks, phrase)
             if entry["form"] not in GLOSSED:
                 GLOSSED.add(entry["form"])
                 words_out.append(entry)
+
+    # In the order you meet them: the first lesson's sentences first, extra sentences last.
+    for s in sorted(sentences, key=lambda s: (s["extra"], max(order[p] for p in s["points"]), s["bite"])):
+        gloss(s["hr"])
     english = [s["en"] for s in sentences]
     out_sentences, exercises = [], []
-    for i, s in enumerate(sentences, 1):
-        sid = f"{cid}.s{i}"
+    ids = {}
+    for s in sentences:
+        sid = f"{cid}.s{number_of(cid, s['hr'])}"
+        ids[s["hr"]] = sid
         out_sentences.append({"id": sid, "hr": s["hr"], "en": s["en"]})
         pts = [f"{cid}.{p}" for p in s["points"]]
         for p in pts:
             assert p in rules, f"{sid}: unknown point {p}"
+        assert max(s["points"], key=order.get) == s["points"][0], f"{sid} {s['hr']}: list the newest point first"
+        assert 1 <= s["bite"] <= bites[s["points"][0]], f"{sid} {s['hr']}: {s['points'][0]} has no bite {s['bite']}"
         why = s["why"] or rules[pts[0]]
         base = {"points": pts, "sentence": sid}
+        if s["bite"] > 1:
+            base["bite"] = s["bite"]
+        if s["extra"]:
+            base["extra"] = True
+        if s["note"]:
+            base["note"] = s["note"]
         toks = words(s["hr"])
 
         wrong_meanings = dedupe([m for m in s["mean"] + auto_meanings(s, english) if m != s["en"]])[:2]
@@ -390,6 +647,10 @@ def chapter(num, points, tip, sentences):
             exercises.append({**base, "id": f"{sid}.meaning", "kind": "meaning", "prompt": s["hr"],
                               "options": shuffled([s["en"]] + wrong_meanings, sid + "m"), "answer": s["en"],
                               "explain": why})
+        for k, (question, options, answer, explain) in enumerate(s["ask"], 1):
+            assert answer in options and len(set(options)) == len(options), (sid, question)
+            exercises.append({**base, "id": f"{sid}.ask{k}", "kind": "ask", "prompt": s["hr"], "en": question,
+                              "options": shuffled(options, sid + f"q{k}"), "answer": answer, "explain": explain})
         if s["pick"]:
             word, options = s["pick"]
             assert word in options and len(set(options)) == len(options), s
@@ -400,9 +661,9 @@ def chapter(num, points, tip, sentences):
             lowered = {t.lower() for t in toks}
             wrongs = [o for o in options if o != word and " " not in o and o.lower() not in lowered]
             if wrongs and toks.count(word) == 1:
-                shown = blank(s["hr"], word).replace("___", wrongs[0], 1)
-                exercises.append({**base, "id": f"{sid}.spot", "kind": "spot", "prompt": shown, "en": s["en"],
-                                  "tiles": words(shown), "answer": wrongs[0], "answers": [s["hr"]], "explain": why})
+                shown_ = blank(s["hr"], word).replace("___", wrongs[0], 1)
+                exercises.append({**base, "id": f"{sid}.spot", "kind": "spot", "prompt": shown_, "en": s["en"],
+                                  "tiles": words(shown_), "answer": wrongs[0], "answers": [s["hr"]], "explain": why})
         if s["chip"]:
             stem, ending, options = s["chip"]
             assert ending in options, s
@@ -412,8 +673,9 @@ def chapter(num, points, tip, sentences):
                               "en": s["en"], "options": shuffled(options, sid + "c"), "answer": ending, "explain": why})
         answers = dedupe([s["hr"]] + s["alt"] + alternatives.ALSO.get(s["hr"], []))
         if len(toks) >= 2:
-            wrong = s["wrong"] or ([o for o in s["pick"][1] if o != s["pick"][0] and " " not in o][:1] if s["pick"] else [])
-            wrong = wrong or auto_wrong(s, toks)
+            wrong = tiles_for(s, toks)
+            assert len(toks) + len(wrong) >= (4 if len(toks) == 2 else len(toks) + 1), \
+                f"{sid} {s['hr']}: too few tiles ({wrong}); add wrong=[...] or a decoy"
             exercises.append({**base, "id": f"{sid}.build", "kind": "build", "en": s["en"],
                               "tiles": shuffled(toks + wrong, sid + "b"), "answers": answers, "explain": why})
             if len(toks) <= 7:
@@ -437,6 +699,12 @@ def chapter(num, points, tip, sentences):
     used |= {o.lower() for s in sentences if s["pick"] for o in s["pick"][1] for o in words(o)}
     lexicon = {lemma: fs for lemma, fs in LEX.items() if any(form.lower() in used for form, _ in fs)}
 
+    def example(x):
+        if isinstance(x, int):
+            x = sentences[x - 1]["hr"]
+        assert x in ids, f"{cid}: no sentence '{x}' for a card"
+        return ids[x]
+
     def card(c):
         out = {"text": c["text"]}
         if c["title"]:
@@ -444,18 +712,23 @@ def chapter(num, points, tip, sentences):
         if c["table"]:
             out["table"] = c["table"]
         if c["examples"]:
-            for n in c["examples"]:
-                assert 1 <= n <= len(sentences), f"{cid}: example {n} out of range"
-            out["examples"] = [f"{cid}.s{n}" for n in c["examples"]]
+            out["examples"] = [example(x) for x in c["examples"]]
         if c["question"]:
             out["question"] = {k: v for k, v in c["question"].items() if v is not None}
+        if c["de"]:
+            out["compare"] = c["de"]
+        if c["bite"] > 1:
+            out["bite"] = c["bite"]
         return out
 
     grammar = []
     for p in points:
-        assert any(q["question"] for q in p["teach"]), f"{cid}.{p['id']}: needs a check question"
-        grammar.append({"id": f"{cid}.{p['id']}", "title": p["title"], "rule": p["rule"],
-                        "teach": [card(c) for c in p["teach"]]})
+        for bite in range(1, bites[p["id"]] + 1):
+            assert any(c["question"] for c in p["teach"] if c["bite"] == bite), f"{cid}.{p['id']} bite {bite}: ask something"
+        entry = {"id": f"{cid}.{p['id']}", "title": p["title"], "rule": p["rule"], "teach": [card(c) for c in p["teach"]]}
+        if p["goal"]:
+            entry["goal"] = p["goal"]
+        grammar.append(entry)
     from writing import TASKS
     writing = []
     for i, task in enumerate(TASKS.get(num, []), 1):
@@ -464,12 +737,27 @@ def chapter(num, points, tip, sentences):
         writing.append({"id": f"{cid}.w{i}", "task": task["task"], "hint": task["hint"], "example": task["example"],
                         "points": [f"{cid}.{p}" for p in task["points"]]})
     tip = dict(tip)
-    tip["examples"] = [f"{cid}.s{n}" for n in tip.pop("example_numbers")]
-    return {
+    tip["examples"] = [example(x) for x in tip.pop("example_numbers", tip.pop("examples", []))]
+    out = {
         "id": cid, "number": num, "title": meta["title"], "unit": meta["unit"], "unitName": meta["unitName"],
         "ecUrl": meta["url"], "grammarPoints": grammar, "tip": tip, "sentences": out_sentences,
         "exercises": exercises, "forms": lexicon, "words": words_out, "writing": writing,
     }
+    if story:
+        lines = []
+        for k, line in enumerate(story["lines"], 1):
+            gloss(line["hr"])
+            entry = {"id": f"{cid}.story{k}", "hr": line["hr"], "en": line["en"]}
+            if line["who"]:
+                entry["who"] = line["who"]
+            if line["ask"]:
+                question, options, answer = line["ask"][:3]
+                assert answer in options and len(set(options)) == len(options), (cid, question)
+                entry["ask"] = {"prompt": question, "options": shuffled(options, f"{cid}.story{k}"), "answer": answer,
+                                "explain": line["ask"][3] if len(line["ask"]) > 3 else ""}
+            lines.append(entry)
+        out["story"] = {"title": story["title"], "en": story["en"], "lines": lines}
+    return out
 
 
 def write(chapters):
@@ -484,3 +772,6 @@ def write(chapters):
             kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
         print(f"{ch['id']}: {len(ch['grammarPoints'])} points, {len(ch['sentences'])} sentences, "
               f"{len(ch['exercises'])} exercises {kinds}")
+    with open(IDS, "w", encoding="utf-8") as f:
+        json.dump(SENTENCE_IDS, f, ensure_ascii=False, indent=1)
+        f.write("\n")
