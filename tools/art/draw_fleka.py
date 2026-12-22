@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw Fleka, the Dalmatian mascot, and the app icon.
+"""Draw Fleka, the Dalmatian mascot, the cast who speak the lessons, the icons and the app icon.
 
 Usage: python3 -I tools/art/draw_fleka.py <assets.xcassets dir>
 Writes Fleka.imageset (neutral), FlekaHappy, FlekaOops and FlekaCheer image sets (transparent),
@@ -264,6 +264,378 @@ def colorset(path, light, dark):
                    "info": {"author": "xcode", "version": 1}}, f, indent=2)
 
 
+# ---------------------------------------------------------------------------------------------
+# The cast: original characters who say the lesson sentences, drawn in Fleka's style (flat
+# colours, ink outlines). Each is an upper-body portrait on a 600 x 720 canvas.
+
+SKIN_LIGHT = hex_rgb(0xF3C9A6)
+SKIN_TAN = hex_rgb(0xDDA27B)
+SKIN_ROSE = hex_rgb(0xF1C6A8)
+NAVY = hex_rgb(0x274472)
+MOUTH = hex_rgb(0x8E2A2A)
+OUTLINE = 13
+
+
+def outline(ctx, width=OUTLINE):
+    ctx.set_source_rgb(*INK)
+    ctx.set_line_width(width)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.stroke()
+
+
+def filled(ctx, rgb, width=OUTLINE):
+    ctx.set_source_rgb(*rgb)
+    ctx.fill_preserve()
+    outline(ctx, width)
+
+
+def torso(ctx, left=110, right=490, shoulder=545, top=515):
+    mid = (left + right) / 2
+    ctx.move_to(left - 15, 740)
+    ctx.line_to(left, 610)
+    ctx.curve_to(left + 8, shoulder, left + 70, top + 8, mid, top)
+    ctx.curve_to(right - 70, top + 8, right - 8, shoulder, right, 610)
+    ctx.line_to(right + 15, 740)
+    ctx.close_path()
+
+
+def open_smile(ctx, cx, cy, rx, ry):
+    ctx.move_to(cx - rx, cy)
+    ctx.curve_to(cx - rx, cy + ry * 1.3, cx + rx, cy + ry * 1.3, cx + rx, cy)
+    ctx.close_path()
+    ctx.save()
+    ctx.clip_preserve()
+    ctx.set_source_rgb(*MOUTH)
+    ctx.fill_preserve()
+    ellipse(ctx, cx, cy + ry * 0.95, rx * 0.55, ry * 0.45); fill(ctx, PINK)
+    ctx.rectangle(cx - rx, cy - 2, rx * 2, ry * 0.32); fill(ctx, WHITE)
+    ctx.restore()
+    ctx.move_to(cx - rx, cy)
+    ctx.curve_to(cx - rx, cy + ry * 1.3, cx + rx, cy + ry * 1.3, cx + rx, cy)
+    ctx.close_path()
+    outline(ctx, 9)
+
+
+def eye(ctx, cx, cy, look=6):
+    ellipse(ctx, cx, cy, 29, 33)
+    filled(ctx, WHITE, 8)
+    ellipse(ctx, cx + look, cy + 6, 14, 16); fill(ctx, INK)
+    ellipse(ctx, cx + look + 5, cy + 1, 4.5, 4.5); fill(ctx, WHITE)
+
+
+def brow(ctx, x0, y0, x1, y1, bend=-10, width=10):
+    ctx.move_to(x0, y0)
+    ctx.curve_to(x0 + (x1 - x0) * 0.3, y0 + bend, x0 + (x1 - x0) * 0.7, y1 + bend, x1, y1)
+    outline(ctx, width)
+
+
+def cheeks(ctx, y=392, spread=78):
+    ellipse(ctx, 300 - spread, y, 26, 15); fill(ctx, PINK, 0.45)
+    ellipse(ctx, 300 + spread, y, 26, 15); fill(ctx, PINK, 0.45)
+
+
+def draw_ana(ctx):
+    hair = hex_rgb(0x4A2C2A)
+    # Bun and hair behind the head.
+    ellipse(ctx, 300, 142, 62, 58); filled(ctx, hair)
+    ctx.move_to(128, 470)
+    ctx.curve_to(110, 300, 160, 170, 300, 165)
+    ctx.curve_to(440, 170, 490, 300, 472, 470)
+    ctx.curve_to(420, 490, 180, 490, 128, 470)
+    ctx.close_path()
+    filled(ctx, hair)
+    # Neck and a Breton top: white with navy stripes.
+    ctx.rectangle(262, 455, 76, 80); filled(ctx, SKIN_LIGHT)
+    torso(ctx)
+    ctx.save()
+    ctx.clip_preserve()
+    ctx.set_source_rgb(*WHITE)
+    ctx.fill()
+    for y in range(560, 740, 44):
+        ctx.rectangle(0, y, 600, 20); fill(ctx, NAVY)
+    ctx.restore()
+    torso(ctx); outline(ctx)
+    ctx.move_to(255, 520); ctx.curve_to(270, 552, 330, 552, 345, 520); outline(ctx, 9)
+    # Face.
+    ellipse(ctx, 300, 330, 132, 146); filled(ctx, SKIN_LIGHT)
+    # Fringe.
+    ctx.move_to(170, 320)
+    ctx.curve_to(160, 205, 230, 178, 300, 178)
+    ctx.curve_to(372, 178, 442, 205, 430, 320)
+    ctx.curve_to(420, 262, 372, 246, 318, 256)
+    ctx.curve_to(270, 236, 205, 250, 170, 320)
+    ctx.close_path()
+    filled(ctx, hair)
+    eye(ctx, 250, 338)
+    eye(ctx, 352, 338)
+    brow(ctx, 222, 290, 272, 286)
+    brow(ctx, 330, 286, 380, 290)
+    ctx.move_to(298, 362); ctx.curve_to(290, 380, 296, 390, 308, 388); outline(ctx, 8)
+    cheeks(ctx)
+    open_smile(ctx, 300, 414, 38, 24)
+    # Small gold earrings.
+    ellipse(ctx, 168, 392, 10, 10); filled(ctx, SUN, 6)
+    ellipse(ctx, 432, 392, 10, 10); filled(ctx, SUN, 6)
+
+
+def draw_ivan(ctx):
+    coat = hex_rgb(0xF6C431)
+    beard = hex_rgb(0x3B2A25)
+    hat = hex_rgb(0x2E4A7A)
+    cuff = hex_rgb(0x3D5E96)
+    # Yellow raincoat with a collar and buttons.
+    torso(ctx, 95, 505, 545, 512)
+    filled(ctx, coat)
+    ctx.move_to(225, 510); ctx.line_to(300, 600); ctx.line_to(375, 510); outline(ctx, 10)
+    for y in (640, 700):
+        ellipse(ctx, 300, y, 11, 11); filled(ctx, hex_rgb(0xC9961B), 6)
+    # Face.
+    ellipse(ctx, 300, 330, 136, 146); filled(ctx, SKIN_TAN)
+    ellipse(ctx, 166, 340, 22, 32); filled(ctx, SKIN_TAN)
+    ellipse(ctx, 434, 340, 22, 32); filled(ctx, SKIN_TAN)
+    # Beard over the lower face.
+    ctx.move_to(166, 340)
+    ctx.curve_to(170, 470, 240, 505, 300, 505)
+    ctx.curve_to(360, 505, 430, 470, 434, 340)
+    ctx.curve_to(410, 380, 380, 392, 300, 390)
+    ctx.curve_to(220, 392, 190, 380, 166, 340)
+    ctx.close_path()
+    filled(ctx, beard)
+    # Fisherman's beanie.
+    ctx.move_to(160, 280)
+    ctx.curve_to(150, 150, 230, 118, 300, 118)
+    ctx.curve_to(370, 118, 450, 150, 440, 280)
+    ctx.close_path()
+    filled(ctx, hat)
+    ctx.move_to(150, 236)
+    ctx.curve_to(240, 222, 360, 222, 450, 236)
+    ctx.line_to(452, 290)
+    ctx.curve_to(360, 276, 240, 276, 148, 290)
+    ctx.close_path()
+    filled(ctx, cuff)
+    for x in range(190, 430, 34):
+        ctx.move_to(x, 240); ctx.line_to(x - 4, 280); outline(ctx, 4)
+    ellipse(ctx, 300, 104, 30, 26); filled(ctx, cuff)
+    eye(ctx, 250, 338, 4)
+    eye(ctx, 350, 338, 4)
+    brow(ctx, 218, 300, 274, 298, -6, 15)
+    brow(ctx, 326, 298, 382, 300, -6, 15)
+    ellipse(ctx, 300, 378, 24, 20); filled(ctx, hex_rgb(0xC98B63), 8)
+    open_smile(ctx, 300, 425, 34, 22)
+
+
+def draw_baka(ctx):
+    hair = hex_rgb(0xCFD4DC)
+    cardigan = hex_rgb(0x7E57C2)
+    # Grey curls and a bun behind the head.
+    ellipse(ctx, 300, 150, 58, 50); filled(ctx, hair)
+    for cx, cy, r in ((170, 300, 58), (430, 300, 58), (190, 220, 60), (410, 220, 60), (300, 190, 80)):
+        ellipse(ctx, cx, cy, r, r); filled(ctx, hair)
+    # Cardigan with a white collar and buttons.
+    ctx.rectangle(264, 455, 72, 80); filled(ctx, SKIN_ROSE)
+    torso(ctx, 105, 495, 550, 520)
+    filled(ctx, cardigan)
+    for side in (-1, 1):
+        ctx.move_to(300, 530)
+        ctx.curve_to(300 + side * 40, 515, 300 + side * 95, 520, 300 + side * 105, 545)
+        ctx.curve_to(300 + side * 90, 590, 300 + side * 30, 590, 300, 560)
+        ctx.close_path()
+        filled(ctx, WHITE, 9)
+    for y in (620, 680):
+        ellipse(ctx, 300, y, 10, 10); filled(ctx, WHITE, 6)
+    # Face.
+    ellipse(ctx, 300, 335, 138, 142); filled(ctx, SKIN_ROSE)
+    # Hair line over the forehead.
+    ctx.move_to(178, 290)
+    ctx.curve_to(190, 215, 250, 200, 300, 205)
+    ctx.curve_to(350, 200, 410, 215, 422, 290)
+    ctx.curve_to(380, 250, 340, 245, 300, 255)
+    ctx.curve_to(260, 245, 220, 250, 178, 290)
+    ctx.close_path()
+    filled(ctx, hair)
+    # Smiling eyes behind round glasses.
+    for cx in (248, 352):
+        ctx.move_to(cx - 22, 345); ctx.curve_to(cx - 10, 325, cx + 10, 325, cx + 22, 345); outline(ctx, 9)
+        ellipse(ctx, cx, 340, 44, 42)
+        ctx.set_source_rgba(1, 1, 1, 0.18)
+        ctx.fill_preserve()
+        outline(ctx, 9)
+    ctx.move_to(292, 336); ctx.curve_to(296, 328, 304, 328, 308, 336); outline(ctx, 8)
+    ctx.move_to(298, 372); ctx.curve_to(290, 390, 296, 398, 308, 396); outline(ctx, 8)
+    cheeks(ctx, 405, 92)
+    open_smile(ctx, 300, 428, 32, 20)
+
+
+CAST = {"CastAna": draw_ana, "CastIvan": draw_ivan, "CastBaka": draw_baka}
+
+
+def render_cast(path, draw, width_pt=100, scale=3):
+    width = width_pt * scale
+    height = int(width * 1.2)
+    surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, width, height)
+    ctx = cairo.Context(surface)
+    ctx.scale(width / 600, height / 720)
+    draw(ctx)
+    surface.write_to_png(path)
+
+
+# ---------------------------------------------------------------------------------------------
+# Icons: the tab bar, the Croatian flag and the quest chest, on a 200 x 200 canvas.
+
+GOLD = hex_rgb(0xFFC800)
+GOLD_DARK = hex_rgb(0xD9A300)
+WOOD = hex_rgb(0xB46A2E)
+WOOD_LIGHT = hex_rgb(0xD48A45)
+BLUE = hex_rgb(0x1CB0F6)
+BLUE_DARK = hex_rgb(0x1480B8)
+HR_RED = hex_rgb(0xD7141A)
+HR_BLUE = hex_rgb(0x1E3A8A)
+
+
+def rounded_rect(ctx, x, y, w, h, r):
+    ctx.new_sub_path()
+    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+    ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+    ctx.arc(x + r, y + r, r, math.pi, 3 * math.pi / 2)
+    ctx.close_path()
+
+
+def icon_lighthouse(ctx):
+    ellipse(ctx, 100, 178, 78, 16); fill(ctx, BLUE, 0.9)
+    # Beams.
+    beam = hex_rgb(0xFFE58A)
+    ctx.move_to(100, 52); ctx.line_to(22, 34); ctx.line_to(22, 66); ctx.close_path(); fill(ctx, beam)
+    ctx.move_to(100, 52); ctx.line_to(178, 34); ctx.line_to(178, 66); ctx.close_path(); fill(ctx, beam)
+    # Tower with red bands.
+    ctx.move_to(66, 176); ctx.line_to(80, 74); ctx.line_to(120, 74); ctx.line_to(134, 176); ctx.close_path()
+    ctx.save()
+    ctx.clip_preserve()
+    ctx.set_source_rgb(*WHITE)
+    ctx.fill()
+    for y in (96, 140):
+        ctx.rectangle(0, y, 200, 20); fill(ctx, HR_RED)
+    ctx.restore()
+    ctx.move_to(66, 176); ctx.line_to(80, 74); ctx.line_to(120, 74); ctx.line_to(134, 176); ctx.close_path()
+    outline(ctx, 7)
+    rounded_rect(ctx, 72, 64, 56, 12, 4); filled(ctx, INK, 7)
+    rounded_rect(ctx, 84, 38, 32, 28, 5); filled(ctx, GOLD, 7)
+    ctx.move_to(78, 40); ctx.line_to(100, 16); ctx.line_to(122, 40); ctx.close_path(); filled(ctx, HR_RED, 7)
+    rounded_rect(ctx, 92, 150, 16, 26, 7); filled(ctx, HR_BLUE, 6)
+
+
+def icon_dumbbell(ctx):
+    rounded_rect(ctx, 44, 90, 112, 20, 8); filled(ctx, hex_rgb(0xA9B4BB), 7)
+    for x in (24, 144):
+        rounded_rect(ctx, x, 52, 32, 96, 12); filled(ctx, BLUE, 7)
+        rounded_rect(ctx, x + 7, 60, 9, 40, 4); fill(ctx, WHITE, 0.45)
+    for x in (56, 130):
+        rounded_rect(ctx, x, 70, 14, 60, 6); filled(ctx, BLUE_DARK, 7)
+
+
+def icon_chest(ctx, opened=False):
+    if opened:
+        # Glow and coins.
+        ellipse(ctx, 100, 70, 84, 58); fill(ctx, hex_rgb(0xFFF1B8))
+        for angle in range(-150, -20, 26):
+            a = math.radians(angle)
+            ctx.move_to(100 + 70 * math.cos(a), 80 + 70 * math.sin(a))
+            ctx.line_to(100 + 96 * math.cos(a), 80 + 96 * math.sin(a))
+            ctx.set_source_rgb(*GOLD); ctx.set_line_width(7); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+        ctx.move_to(32, 96); ctx.line_to(48, 30); ctx.line_to(152, 30); ctx.line_to(168, 96); ctx.close_path()
+        filled(ctx, WOOD_LIGHT, 7)
+        rounded_rect(ctx, 60, 30, 16, 66, 4); filled(ctx, GOLD, 6)
+        rounded_rect(ctx, 124, 30, 16, 66, 4); filled(ctx, GOLD, 6)
+        for cx, cy in ((80, 98), (100, 90), (120, 98), (92, 104), (110, 104)):
+            ellipse(ctx, cx, cy, 14, 9); filled(ctx, GOLD, 5)
+    rounded_rect(ctx, 30, 96, 140, 76, 14); filled(ctx, WOOD, 7)
+    ctx.move_to(36, 134); ctx.line_to(164, 134); outline(ctx, 5)
+    if not opened:
+        ctx.move_to(30, 100); ctx.line_to(30, 82)
+        ctx.curve_to(30, 40, 170, 40, 170, 82)
+        ctx.line_to(170, 100); ctx.close_path()
+        filled(ctx, WOOD_LIGHT, 7)
+    for x in (58, 126):
+        top = 48 if not opened else 96
+        rounded_rect(ctx, x, top, 16, 172 - top, 4); filled(ctx, GOLD, 6)
+    if not opened:
+        rounded_rect(ctx, 86, 84, 28, 34, 7); filled(ctx, GOLD, 6)
+        ellipse(ctx, 100, 98, 5, 5); fill(ctx, INK)
+        ctx.rectangle(98, 98, 4, 10); fill(ctx, INK)
+
+
+def icon_flag(ctx):
+    rounded_rect(ctx, 10, 34, 180, 132, 22)
+    ctx.save()
+    ctx.clip_preserve()
+    ctx.set_source_rgb(*WHITE)
+    ctx.fill()
+    ctx.rectangle(0, 0, 200, 78); fill(ctx, HR_RED)
+    ctx.rectangle(0, 122, 200, 60); fill(ctx, HR_BLUE)
+    # A simplified chequered shield.
+    shield_x, shield_y, cell = 75, 62, 10
+    ctx.move_to(shield_x, shield_y)
+    ctx.line_to(shield_x + 5 * cell, shield_y)
+    ctx.line_to(shield_x + 5 * cell, shield_y + 42)
+    ctx.curve_to(shield_x + 5 * cell, shield_y + 62, shield_x, shield_y + 62, shield_x, shield_y + 42)
+    ctx.close_path()
+    ctx.save()
+    ctx.clip_preserve()
+    ctx.set_source_rgb(*WHITE)
+    ctx.fill()
+    for row in range(7):
+        for col in range(5):
+            if (row + col) % 2 == 0:
+                ctx.rectangle(shield_x + col * cell, shield_y + row * cell, cell, cell); fill(ctx, HR_RED)
+    ctx.restore()
+    ctx.move_to(shield_x, shield_y)
+    ctx.line_to(shield_x + 5 * cell, shield_y)
+    ctx.line_to(shield_x + 5 * cell, shield_y + 42)
+    ctx.curve_to(shield_x + 5 * cell, shield_y + 62, shield_x, shield_y + 62, shield_x, shield_y + 42)
+    ctx.close_path()
+    ctx.set_source_rgb(*HR_RED); ctx.set_line_width(3); ctx.stroke()
+    ctx.restore()
+    rounded_rect(ctx, 10, 34, 180, 132, 22)
+    ctx.set_source_rgba(0, 0, 0, 0.18); ctx.set_line_width(5); ctx.stroke()
+
+
+def icon_fleka(ctx):
+    ctx.save()
+    ctx.translate(100, 112)
+    ctx.scale(0.27, 0.27)
+    ctx.translate(-512, -500)
+    draw_dog(ctx, "happy")
+    ctx.restore()
+
+
+ICONS = {"TabJourney": icon_lighthouse, "TabPractice": icon_dumbbell, "TabQuests": icon_chest,
+         "TabMe": icon_fleka, "FlagHR": icon_flag, "Chest": icon_chest,
+         "ChestOpen": lambda ctx: icon_chest(ctx, opened=True)}
+
+
+def render_icon(path, draw, size_pt=32, scale=3):
+    size = size_pt * scale
+    surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
+    ctx = cairo.Context(surface)
+    ctx.scale(size / 200, size / 200)
+    draw(ctx)
+    surface.write_to_png(path)
+
+
+def imageset(assets, name, draw_file):
+    folder = os.path.join(assets, name + ".imageset")
+    os.makedirs(folder, exist_ok=True)
+    for old in os.listdir(folder):
+        if old.endswith(".png"):
+            os.remove(os.path.join(folder, old))
+    filename = name.lower() + "@3x.png"
+    draw_file(os.path.join(folder, filename))
+    with open(os.path.join(folder, "Contents.json"), "w") as f:
+        json.dump({"images": [{"filename": filename, "idiom": "universal", "scale": "3x"}],
+                   "info": {"author": "xcode", "version": 1}}, f, indent=2)
+
+
 def main():
     assets = sys.argv[1]
     icon_dir = os.path.join(assets, "AppIcon.appiconset")
@@ -293,10 +665,16 @@ def main():
         json.dump({"images": [{"filename": "launch@2x.png", "idiom": "universal", "scale": "2x"},
                               {"filename": "launch@3x.png", "idiom": "universal", "scale": "3x"}],
                    "info": {"author": "xcode", "version": 1}}, f, indent=2)
-    colorset(os.path.join(assets, "LaunchBackground.colorset"), SAND_LIGHT, SAND_DARK)
+    colorset(os.path.join(assets, "LaunchBackground.colorset"), WHITE, hex_rgb(0x131F24))
+    # The cast at 120 pt wide, icons at 40 pt (chests at 64 pt).
+    for name, draw in CAST.items():
+        imageset(assets, name, lambda path, draw=draw: render_cast(path, draw, 120))
+    for name, draw in ICONS.items():
+        size = 64 if name.startswith("Chest") else 40
+        imageset(assets, name, lambda path, draw=draw, size=size: render_icon(path, draw, size))
     with open(os.path.join(assets, "Contents.json"), "w") as f:
         json.dump({"info": {"author": "xcode", "version": 1}}, f, indent=2)
-    print("drew icon, launch screen and mascot moods:", ", ".join(MOODS))
+    print("drew icon, launch screen, mascot moods, cast and icons:", ", ".join(list(MOODS) + list(CAST) + list(ICONS)))
 
 
 if __name__ == "__main__":

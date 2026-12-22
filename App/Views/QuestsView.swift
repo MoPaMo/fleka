@@ -10,26 +10,25 @@ struct QuestsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-        TabHeader(title: "Quests")
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                StreakCard(progress: progress)
-                DailyQuestsCard(quests: progress.quests(now: .now), canOpen: progress.canOpenChest(now: .now),
+            TabHeader(title: "Quests")
+            ScrollView {
+                VStack(alignment: .leading, spacing: 26) {
+                    MonthlyCard(challenge: progress.monthlyChallenge(now: .now), badges: progress.monthlyBadges)
+                    StreakCard(progress: progress)
+                    DailyQuests(quests: progress.quests(now: .now), canOpen: progress.canOpenChest(now: .now),
                                 opened: progress.chestsOpened.contains(CourseProgress.day(.now, .current))) {
-                    if let reward = store.openChest() {
-                        SoundFX.shared.play(.chest)
-                        Haptics.success()
-                        withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { chestReward = reward }
+                        if let reward = store.openChest() {
+                            SoundFX.shared.play(.chest)
+                            Haptics.success()
+                            withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { chestReward = reward }
+                        }
                     }
                 }
-                MonthlyCard(challenge: progress.monthlyChallenge(now: .now), badges: progress.monthlyBadges)
+                .padding(20)
             }
-            .padding(20)
+            .scrollIndicators(.hidden)
         }
-        }
-        .sandBackground()
-        .toolbarBackground(Theme.paper, for: .tabBar)
-        .toolbarBackground(.visible, for: .tabBar)
+        .background(Theme.bg.ignoresSafeArea())
         .overlay {
             if let reward = chestReward {
                 ChestOverlay(reward: reward) {
@@ -41,6 +40,86 @@ struct QuestsView: View {
     }
 }
 
+// MARK: - Monthly challenge
+
+/// This month's challenge: a purple card with the days left, the count and the month's badge.
+struct MonthlyCard: View {
+    let challenge: MonthlyChallenge
+    let badges: Set<String>
+
+    private var daysLeft: Int {
+        let calendar = Calendar.current
+        guard let interval = calendar.dateInterval(of: .month, for: .now) else { return 0 }
+        return max(0, calendar.dateComponents([.day], from: calendar.startOfDay(for: .now), to: interval.end).day ?? 0)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Label("\(daysLeft) days", systemImage: "clock.fill").capsLabel(Theme.purpleText, size: 14)
+                    Text("\(challenge.name) quest").font(Theme.heading(24, relativeTo: .title2)).foregroundStyle(Theme.purpleText)
+                    Text(challenge.done ? "Done! The \(challenge.name) badge is yours." :
+                            "Earn \(challenge.target) XP this month to keep the badge.")
+                        .font(Theme.font(15, .semibold, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                MonthBadge(id: challenge.id, earned: challenge.done, size: 86)
+            }
+            QuestBar(value: challenge.fraction, color: Theme.purple, height: 22,
+                     label: "\(min(challenge.progress, challenge.target)) / \(challenge.target) XP")
+            if badges.count > (challenge.done ? 1 : 0) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 12) {
+                        ForEach(badges.sorted().reversed(), id: \.self) { id in
+                            VStack(spacing: 4) {
+                                MonthBadge(id: id, earned: true, size: 44)
+                                Text(MonthBadge.label(id)).font(Theme.font(12, .bold, relativeTo: .caption2)).foregroundStyle(Theme.inkSoft)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(Theme.purple.opacity(0.12))
+        )
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Theme.purple.opacity(0.35), lineWidth: 2))
+    }
+}
+
+/// A round badge with the month's initial.
+struct MonthBadge: View {
+    let id: String
+    let earned: Bool
+    var size: CGFloat = 56
+
+    static func month(_ id: String) -> Int { Int(id.suffix(2)) ?? 1 }
+
+    static func label(_ id: String) -> String {
+        let name = CourseProgress.monthNames[max(0, min(11, month(id) - 1))]
+        return "\(name.prefix(3)) \(id.prefix(4))"
+    }
+
+    var body: some View {
+        let name = CourseProgress.monthNames[max(0, min(11, Self.month(id) - 1))]
+        ZStack {
+            Circle().fill(earned ? Theme.purpleEdge : Theme.stoneDark).offset(y: size * 0.05)
+            Circle().fill(earned ? Theme.purple : Theme.stone)
+            Circle().strokeBorder(.white.opacity(earned ? 0.6 : 0.25), lineWidth: max(2, size * 0.04)).padding(size * 0.08)
+            Text(String(name.prefix(1)))
+                .font(Theme.heading(size * 0.44, relativeTo: .title))
+                .foregroundStyle(earned ? .white : Theme.muted)
+        }
+        .frame(width: size, height: size)
+        .accessibilityLabel("\(name) badge\(earned ? "" : ", not earned yet")")
+    }
+}
+
 // MARK: - Streak
 
 struct StreakCard: View {
@@ -49,39 +128,38 @@ struct StreakCard: View {
     var body: some View {
         let streak = progress.currentStreak(now: .now)
         let practised = progress.practisedToday(now: .now)
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .center, spacing: 14) {
-                Image(systemName: "flame.fill")
-                    .font(.system(size: 44, weight: .bold))
-                    .foregroundStyle(practised ? Theme.terracotta : Theme.stoneDark)
-                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("\(streak)").font(Theme.display(40, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
-                    Text("day streak").font(Theme.rounded(.subheadline, .bold))
-                        .foregroundStyle(Theme.inkSoft)
+                    Text("\(streak)").font(Theme.heading(44, relativeTo: .largeTitle)).foregroundStyle(practised ? Theme.orangeText : Theme.ink)
+                    Text("day streak").font(Theme.font(17, .heavy, relativeTo: .headline)).foregroundStyle(Theme.inkSoft)
                 }
                 Spacer()
-                VStack(alignment: .trailing, spacing: 6) {
-                    Label("Best \(max(progress.bestStreak, streak))", systemImage: "trophy.fill")
-                        .foregroundStyle(Theme.sunDark)
-                    Label("\(progress.streakFreezes) of \(CourseProgress.maxFreezes)", systemImage: "snowflake")
-                        .foregroundStyle(Theme.ice)
-                        .accessibilityLabel("\(progress.streakFreezes) of \(CourseProgress.maxFreezes) streak freezes")
-                }
-                .font(Theme.rounded(.subheadline, .bold))
+                Image(systemName: "flame.fill")
+                    .font(.system(size: 64, weight: .bold))
+                    .foregroundStyle(practised ? Theme.orange : Theme.stone)
+                    .shadow(color: practised ? Theme.orangeEdge : Theme.stoneDark, radius: 0, y: 3)
+                    .accessibilityHidden(true)
             }
             WeekStrip(progress: progress)
+            HStack(spacing: 18) {
+                Label("Best \(max(progress.bestStreak, streak))", systemImage: "trophy.fill")
+                    .foregroundStyle(Theme.goldText)
+                Label("\(progress.streakFreezes) of \(CourseProgress.maxFreezes) freezes", systemImage: "snowflake")
+                    .foregroundStyle(Theme.ice)
+            }
+            .font(Theme.font(15, .heavy, relativeTo: .subheadline))
             Text(message(streak: streak, practised: practised))
-                .font(Theme.rounded(.footnote, .semibold))
+                .font(Theme.font(15, .medium, relativeTo: .footnote))
                 .foregroundStyle(Theme.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .paperCard()
+        .card(padding: 18)
         .accessibilityElement(children: .contain)
     }
 
     private func message(streak: Int, practised: Bool) -> String {
-        if practised { return "Done for today. Freezes from chests cover a day you miss." }
+        if practised { return "Done for today. A freeze from a chest covers a day you miss." }
         if streak > 0 { return "Do one lesson or game today to keep your \(streak)-day streak." }
         return "Do one lesson or game a day to build a streak."
     }
@@ -105,20 +183,20 @@ struct WeekStrip: View {
                 let isToday = calendar.isDate(date, inSameDayAs: today)
                 VStack(spacing: 6) {
                     Text(date.formatted(.dateTime.weekday(.narrow)))
-                        .font(Theme.rounded(.caption, .bold))
-                        .foregroundStyle(isToday ? Theme.ink : Theme.inkSoft)
+                        .font(Theme.font(14, .heavy, relativeTo: .caption))
+                        .foregroundStyle(isToday ? Theme.ink : Theme.muted)
                     ZStack {
-                        Circle().fill(practised ? Theme.terracotta : frozen ? Theme.ice.opacity(0.25) : Theme.stone)
+                        Circle().fill(practised ? Theme.orange : frozen ? Theme.ice.opacity(0.3) : Theme.stone)
                         if isToday && !practised {
-                            Circle().stroke(Theme.terracotta, lineWidth: 2.5)
+                            Circle().strokeBorder(Theme.orange, lineWidth: 3)
                         }
                         if practised {
-                            Image(systemName: "checkmark").font(.system(size: 13, weight: .heavy)).foregroundStyle(.white)
+                            Image(systemName: "checkmark").font(.system(size: 14, weight: .black)).foregroundStyle(.white)
                         } else if frozen {
-                            Image(systemName: "snowflake").font(.system(size: 13, weight: .heavy)).foregroundStyle(Theme.ice)
+                            Image(systemName: "snowflake").font(.system(size: 14, weight: .heavy)).foregroundStyle(Theme.ice)
                         }
                     }
-                    .frame(width: 30, height: 30)
+                    .frame(width: 32, height: 32)
                 }
                 .frame(maxWidth: .infinity)
                 .accessibilityElement(children: .ignore)
@@ -130,7 +208,7 @@ struct WeekStrip: View {
 
 // MARK: - Daily quests
 
-struct DailyQuestsCard: View {
+struct DailyQuests: View {
     let quests: [Quest]
     let canOpen: Bool
     let opened: Bool
@@ -140,58 +218,42 @@ struct DailyQuestsCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Daily quests").font(Theme.display(22, relativeTo: .title2)).foregroundStyle(Theme.ink)
-                    Text(timeLeft).font(Theme.rounded(.caption, .semibold)).foregroundStyle(Theme.inkSoft)
-                }
-                Spacer()
-                Button(action: open) {
-                    Image(systemName: opened ? "gift" : "gift.fill")
-                        .font(.system(size: 30, weight: .bold))
-                        .foregroundStyle(canOpen ? .white : opened ? Theme.lavender : Theme.stoneDark)
-                        .frame(width: 60, height: 60)
-                        .background(
-                            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                .fill(canOpen ? Theme.lavenderFill : Theme.stone)
-                                .shadow(color: canOpen ? Theme.lavenderFillEdge : .clear, radius: 0, y: 4)
-                        )
-                        .rotationEffect(.degrees(canOpen && wiggle ? 8 : 0))
-                }
-                .disabled(!canOpen)
-                .accessibilityLabel(canOpen ? "Open today's chest" : opened ? "Chest opened" : "Chest, finish the quests to open")
+            HStack(alignment: .firstTextBaseline) {
+                SectionTitle(text: "Daily quests")
+                Label(timeLeft, systemImage: "clock.fill").capsLabel(Theme.goldText, size: 13)
+                    .fixedSize()
             }
-            ForEach(quests) { quest in
-                HStack(spacing: 12) {
-                    Image(systemName: quest.done ? "checkmark.circle.fill" : questIcon(quest.id))
-                        .font(.title3.weight(.bold))
-                        .foregroundStyle(quest.done ? Theme.olive : Theme.sunDark)
-                        .frame(width: 28)
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Text(quest.title).font(Theme.rounded(.subheadline, .bold)).foregroundStyle(Theme.ink)
-                            Spacer()
-                            Text("\(min(quest.progress, quest.target))/\(quest.target)")
-                                .font(Theme.rounded(.caption, .heavy)).foregroundStyle(Theme.inkSoft)
-                        }
-                        QuestBar(value: quest.fraction, color: quest.done ? Theme.olive : Theme.sun)
+            VStack(spacing: 0) {
+                ForEach(Array(quests.enumerated()), id: \.element.id) { index, quest in
+                    QuestRow(quest: quest)
+                    if index < quests.count - 1 { Divider().overlay(Theme.line) }
+                }
+            }
+            .card(padding: 4)
+            Button(action: open) {
+                HStack(spacing: 16) {
+                    ChestImage(open: opened)
+                        .frame(width: 70, height: 70)
+                        .rotationEffect(.degrees(canOpen && wiggle ? 6 : 0))
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(opened ? "Chest opened" : canOpen ? "Open your chest!" : "Daily chest")
+                            .font(Theme.font(19, .heavy, relativeTo: .headline))
+                            .foregroundStyle(canOpen ? Theme.purpleText : Theme.ink)
+                        Text(opened ? "New quests tomorrow." : canOpen ? "XP and a chance of a streak freeze." :
+                                "Finish all three quests to open it.")
+                            .font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
+                    }
+                    Spacer(minLength: 0)
+                    if canOpen {
+                        Image(systemName: "chevron.right").font(.system(size: 16, weight: .heavy)).foregroundStyle(Theme.purpleText)
                     }
                 }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(quest.title): \(min(quest.progress, quest.target)) of \(quest.target)")
+                .card(border: canOpen ? Theme.purple : Theme.line)
             }
-            if canOpen {
-                Label("All done! Open the chest.", systemImage: "sparkles")
-                    .font(Theme.rounded(.footnote, .bold)).foregroundStyle(Theme.lavender)
-            } else if opened {
-                Label("Chest opened. Come back tomorrow for new quests.", systemImage: "checkmark.seal.fill")
-                    .font(Theme.rounded(.footnote, .bold)).foregroundStyle(Theme.olive)
-            } else {
-                Text("Finish all three to open the chest: XP and a chance of a streak freeze.")
-                    .font(Theme.rounded(.footnote, .medium)).foregroundStyle(Theme.inkSoft)
-            }
+            .buttonStyle(PressableStyle())
+            .disabled(!canOpen)
+            .accessibilityLabel(canOpen ? "Open today's chest" : opened ? "Chest opened" : "Daily chest, finish the quests to open it")
         }
-        .paperCard()
         .onAppear {
             guard !reduceMotion else { return }
             withAnimation(.easeInOut(duration: 0.25).repeatForever(autoreverses: true)) { wiggle = true }
@@ -202,89 +264,7 @@ struct DailyQuestsCard: View {
         let calendar = Calendar.current
         guard let midnight = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: .now)) else { return "" }
         let hours = Int(midnight.timeIntervalSinceNow / 3600)
-        return hours >= 1 ? "\(hours) h left" : "Less than an hour left"
-    }
-
-    private func questIcon(_ id: String) -> String {
-        switch id {
-        case "goal": return "target"
-        case "combo8": return "bolt.fill"
-        case "speak": return "mic.fill"
-        case "review": return "arrow.triangle.2.circlepath"
-        case "game": return "gamecontroller.fill"
-        case "good": return "sparkles"
-        case "new": return "text.book.closed.fill"
-        case "lessons2", "lessons3": return "book.fill"
-        default: return "circle.dashed"
-        }
-    }
-}
-
-// MARK: - Monthly challenge
-
-struct MonthlyCard: View {
-    let challenge: MonthlyChallenge
-    let badges: Set<String>
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top, spacing: 14) {
-                MonthBadge(id: challenge.id, earned: challenge.done, size: 64)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("\(challenge.name) challenge").font(Theme.display(22, relativeTo: .title2)).foregroundStyle(Theme.ink)
-                    Text(challenge.done ? "Done! The \(challenge.name) badge is yours."
-                         : "Earn \(challenge.target) XP this month to keep the \(challenge.name) badge.")
-                        .font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            VStack(alignment: .leading, spacing: 6) {
-                QuestBar(value: challenge.fraction, color: Theme.lavender, height: 14)
-                Text("\(min(challenge.progress, challenge.target)) / \(challenge.target) XP")
-                    .font(Theme.rounded(.caption, .heavy)).foregroundStyle(Theme.inkSoft)
-            }
-            if !badges.isEmpty {
-                Text("Your badges").font(Theme.rounded(.subheadline, .bold)).foregroundStyle(Theme.ink)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 12) {
-                        ForEach(badges.sorted().reversed(), id: \.self) { id in
-                            VStack(spacing: 4) {
-                                MonthBadge(id: id, earned: true, size: 46)
-                                Text(MonthBadge.label(id)).font(Theme.rounded(.caption2, .bold)).foregroundStyle(Theme.inkSoft)
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        .paperCard()
-    }
-}
-
-/// A round badge with the month's initial, like a fridge magnet.
-struct MonthBadge: View {
-    let id: String
-    let earned: Bool
-    var size: CGFloat = 56
-
-    static func month(_ id: String) -> Int { Int(id.suffix(2)) ?? 1 }
-
-    static func label(_ id: String) -> String {
-        let name = CourseProgress.monthNames[max(0, min(11, month(id) - 1))]
-        return "\(name.prefix(3)) \(id.prefix(4))"
-    }
-
-    var body: some View {
-        let name = CourseProgress.monthNames[max(0, min(11, Self.month(id) - 1))]
-        ZStack {
-            Circle().fill(earned ? Theme.lavenderFill : Theme.stone)
-            Circle().strokeBorder(.white.opacity(earned ? 0.6 : 0.3), lineWidth: 3).padding(4)
-            Text(String(name.prefix(1)))
-                .font(Theme.display(size * 0.45, relativeTo: .title))
-                .foregroundStyle(earned ? .white : Theme.stoneDark)
-        }
-        .frame(width: size, height: size)
-        .accessibilityLabel("\(name) badge\(earned ? "" : ", not earned yet")")
+        return hours >= 1 ? "\(hours) hours" : "< 1 hour"
     }
 }
 
@@ -297,21 +277,22 @@ struct ChestOverlay: View {
 
     var body: some View {
         ZStack {
-            Color.black.opacity(0.55).ignoresSafeArea()
+            Color.black.opacity(0.6).ignoresSafeArea()
             VStack(spacing: 18) {
-                Mascot(mood: .cheer).frame(height: 150)
-                Image(systemName: "gift.fill").font(.system(size: 64)).foregroundStyle(Theme.lavender)
-                    .scaleEffect(pop ? 1.15 : 0.6)
-                Text("+\(reward.xp) XP").font(Theme.display(40, relativeTo: .largeTitle)).foregroundStyle(Theme.sunDark)
+                ChestImage(open: true).frame(width: 150, height: 150)
+                    .scaleEffect(pop ? 1.08 : 0.6)
+                Text("+\(reward.xp) XP").font(Theme.heading(44, relativeTo: .largeTitle)).foregroundStyle(Theme.goldText)
                 if reward.freeze {
-                    Label("+1 streak freeze", systemImage: "snowflake").font(Theme.rounded(.title3)).foregroundStyle(Theme.ice)
+                    Label("+1 streak freeze", systemImage: "snowflake").font(Theme.font(19, .heavy, relativeTo: .title3))
+                        .foregroundStyle(Theme.ice)
                 }
                 Button("Continue", action: done)
                     .buttonStyle(ChunkyButtonStyle())
-                    .frame(maxWidth: 260)
+                    .frame(maxWidth: 280)
             }
             .padding(28)
-            .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Theme.paper))
+            .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Theme.bg))
+            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.line, lineWidth: 2))
             .padding(30)
             ConfettiView()
         }

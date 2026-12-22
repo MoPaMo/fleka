@@ -18,19 +18,23 @@ struct RootView: View {
     var body: some View {
         TabView(selection: $router.tab) {
             JourneyView()
-                .tabItem { Label("Journey", systemImage: "map.fill") }
                 .tag(AppRouter.Tab.journey)
+                .toolbar(.hidden, for: .tabBar)
             PracticeView()
-                .tabItem { Label("Practice", systemImage: "dumbbell.fill") }
                 .tag(AppRouter.Tab.practice)
-                .badge(dueCount)
+                .toolbar(.hidden, for: .tabBar)
             QuestsView()
-                .tabItem { Label("Quests", systemImage: "gift.fill") }
                 .tag(AppRouter.Tab.quests)
-                .badge(progress.canOpenChest(now: .now) ? Text("!") : nil)
+                .toolbar(.hidden, for: .tabBar)
             ProfileView()
-                .tabItem { Label("Me", systemImage: "person.crop.circle.fill") }
                 .tag(AppRouter.Tab.me)
+                .toolbar(.hidden, for: .tabBar)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            FlekaTabBar(selection: $router.tab, dots: [
+                .practice: dueCount > 0,
+                .quests: progress.canOpenChest(now: .now),
+            ])
         }
         .fullScreenCover(item: $router.lesson) { plan in
             LessonView(plan: plan, vocabulary: content.vocabulary, progress: progress)
@@ -113,5 +117,66 @@ struct RootView: View {
         default: break
         }
         refreshReminders()
+    }
+}
+
+/// Icon-only tabs; the selected one sits in an outlined, tinted box.
+struct FlekaTabBar: View {
+    @Binding var selection: AppRouter.Tab
+    var dots: [AppRouter.Tab: Bool] = [:]
+
+    private let tabs: [(tab: AppRouter.Tab, image: String, name: String)] = [
+        (.journey, "TabJourney", "Journey"),
+        (.practice, "TabPractice", "Practice"),
+        (.quests, "TabQuests", "Quests"),
+        (.me, "TabMe", "Me"),
+    ]
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(tabs, id: \.tab) { item in
+                let selected = selection == item.tab
+                Button {
+                    if selection != item.tab {
+                        selection = item.tab
+                        Haptics.tap()
+                    }
+                } label: {
+                    Image(item.image)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 34, height: 34)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 8)
+                        .background(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .fill(selected ? Theme.blueTint : Color.clear)
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .strokeBorder(selected ? Theme.blue.opacity(0.8) : Color.clear, lineWidth: 2)
+                        )
+                        .overlay(alignment: .topTrailing) {
+                            if dots[item.tab] == true {
+                                Circle().fill(Theme.red)
+                                    .frame(width: 12, height: 12)
+                                    .overlay(Circle().strokeBorder(Theme.bg, lineWidth: 2))
+                                    .offset(x: -10, y: 4)
+                            }
+                        }
+                        .frame(maxWidth: .infinity)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(item.name)
+                .accessibilityAddTraits(selected ? [.isSelected, .isButton] : .isButton)
+                .accessibilityValue(dots[item.tab] == true ? "new" : "")
+            }
+        }
+        .padding(.horizontal, 8)
+        .padding(.top, 8)
+        .padding(.bottom, 4)
+        .background(Theme.bg.ignoresSafeArea(edges: .bottom))
+        .overlay(alignment: .top) { Rectangle().fill(Theme.line).frame(height: 2) }
     }
 }

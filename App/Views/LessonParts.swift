@@ -18,33 +18,40 @@ struct TeachView: View {
         let card = cards[min(page, max(cards.count - 1, 0))]
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    HStack(spacing: 12) {
-                        Mascot().frame(width: 52, height: 52)
-                        Text(isReview ? "GRAMMAR" : "NEW GRAMMAR")
-                            .font(Theme.rounded(.caption, .heavy)).foregroundStyle(.white)
-                            .padding(.horizontal, 10).padding(.vertical, 5)
-                            .background(Capsule().fill(Theme.seaFill))
+                VStack(alignment: .leading, spacing: 18) {
+                    HStack(alignment: .center) {
+                        Tag(text: isReview ? "Grammar" : "New grammar", symbol: "book.fill", color: Theme.blueText)
                         Spacer()
                         HStack(spacing: 6) {
                             ForEach(cards.indices, id: \.self) { i in
-                                Capsule().fill(i <= page ? Theme.sea : Theme.locked)
+                                Capsule().fill(i <= page ? Theme.blue : Theme.stone)
                                     .frame(width: i == page ? 22 : 8, height: 8)
                             }
                         }
+                        .accessibilityElement()
+                        .accessibilityLabel("Card \(page + 1) of \(cards.count)")
                     }
-                    Text(card.title ?? point.title).font(Theme.display(26, relativeTo: .title2)).foregroundStyle(Theme.ink)
+                    Text(card.title ?? point.title)
+                        .font(Theme.heading(26, relativeTo: .title2))
+                        .foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                     ForEach(card.text, id: \.self) { line in
-                        Text(rich(line, style: .title3)).font(Theme.rounded(.title3, .medium)).foregroundStyle(Theme.ink)
+                        Text(rich(line, style: .title3)).font(Theme.font(19, .medium, relativeTo: .title3)).foregroundStyle(Theme.ink)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     if let rows = card.table, !rows.isEmpty {
                         TeachTable(rows: rows, header: false)
                     }
-                    ForEach(card.examples ?? [], id: \.self) { id in
-                        if let example = sentence(id) {
-                            ExampleRow(sentence: example)
+                    if let examples = card.examples, !examples.isEmpty {
+                        VStack(spacing: 0) {
+                            ForEach(Array(examples.enumerated()), id: \.offset) { index, id in
+                                if let example = sentence(id) {
+                                    ExampleRow(sentence: example)
+                                    if index < examples.count - 1 { Divider().overlay(Theme.line) }
+                                }
+                            }
                         }
+                        .card(padding: 4)
                     }
                     if let question = card.question {
                         QuickCheck(question: question, picked: $picked)
@@ -52,12 +59,12 @@ struct TeachView: View {
                 }
                 .padding(20)
             }
-            Button(isLast ? (isReview ? "Close" : "Let's practise") : "Next") { advance() }
+            Button(isLast ? (isReview ? "Close" : "Let's practise") : "Continue") { advance() }
                 .buttonStyle(ChunkyButtonStyle())
                 .disabled(card.question != nil && picked == nil && !isReview)
                 .padding(20)
         }
-        .background(Theme.sand.ignoresSafeArea())
+        .background(Theme.bg.ignoresSafeArea())
         .id(page)
         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
         .animation(.easeInOut(duration: 0.25), value: page)
@@ -93,20 +100,17 @@ struct TeachTable: View {
                 GridRow {
                     ForEach(rows[r].indices, id: \.self) { c in
                         Text(rich(rows[r][c], style: .body))
-                            .font(Theme.rounded(.body, header && r == 0 ? .heavy : (c == 0 ? .semibold : .medium)))
+                            .font(Theme.font(17, header && r == 0 ? .heavy : (c == 0 ? .bold : .medium), relativeTo: .body))
                             .foregroundStyle(header && r == 0 ? Theme.inkSoft : Theme.ink)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 if r < rows.count - 1 {
-                    Divider().gridCellUnsizedAxes(.horizontal)
+                    Rectangle().fill(Theme.line).frame(height: 2).gridCellUnsizedAxes(.horizontal)
                 }
             }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.line, lineWidth: 1.5))
+        .card()
     }
 }
 
@@ -121,13 +125,15 @@ struct ExampleRow: View {
             speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id))
         } label: {
             HStack(spacing: 12) {
-                Image(systemName: "speaker.wave.2.fill").foregroundStyle(Theme.sea)
+                Image(systemName: "speaker.wave.2.fill").font(.title3).foregroundStyle(Theme.blueText)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(sentence.hr).font(Theme.rounded(.title3, .semibold)).foregroundStyle(Theme.ink)
-                    Text(sentence.en).font(Theme.rounded(.subheadline, .regular)).foregroundStyle(Theme.inkSoft)
+                    Text(sentence.hr).font(Theme.font(19, .bold, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                    Text(sentence.en).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
                 }
                 Spacer(minLength: 0)
             }
+            .padding(12)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
@@ -139,11 +145,12 @@ struct QuickCheck: View {
     @Binding var picked: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("QUICK CHECK").font(Theme.rounded(.caption, .heavy)).foregroundStyle(Theme.violet)
-            Text(rich(question.prompt, style: .title3, weight: .semibold)).font(Theme.rounded(.title3, .semibold)).foregroundStyle(Theme.ink)
+        VStack(alignment: .leading, spacing: 14) {
+            Tag(text: "Quick check", symbol: "questionmark", color: Theme.purpleText)
+            Text(rich(question.prompt, style: .title3, weight: .semibold))
+                .font(Theme.font(19, .semibold, relativeTo: .title3)).foregroundStyle(Theme.ink)
             if let en = question.en {
-                Text(en).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
+                Text(en).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
             }
             ForEach(question.options, id: \.self) { option in
                 OptionButton(text: option, look: look(option)) {
@@ -154,18 +161,18 @@ struct QuickCheck: View {
                 }
             }
             if let picked {
-                Label {
-                    Text(rich(question.explain, style: .subheadline)).font(Theme.rounded(.subheadline, .medium))
-                } icon: {
+                HStack(alignment: .top, spacing: 10) {
                     Image(systemName: picked == question.answer ? "checkmark.circle.fill" : "info.circle.fill")
-                        .foregroundStyle(picked == question.answer ? Theme.green : Theme.flame)
+                        .font(.title3)
+                        .foregroundStyle(picked == question.answer ? Theme.greenText : Theme.orangeText)
+                    Text(rich(question.explain, style: .subheadline))
+                        .font(Theme.font(16, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .transition(.opacity)
             }
         }
-        .padding(16)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
-        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Theme.violet.opacity(0.5), lineWidth: 2))
+        .card(border: Theme.purple.opacity(0.6))
         .animation(.easeInOut(duration: 0.2), value: picked)
     }
 
@@ -185,29 +192,29 @@ struct NewWordsCard: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    HStack(spacing: 12) {
-                        Mascot().frame(width: 52, height: 52)
-                        Text(words.count == 1 ? "NEW WORD" : "NEW WORDS").font(Theme.rounded(.caption, .heavy)).foregroundStyle(.white)
-                            .padding(.horizontal, 10).padding(.vertical, 5)
-                            .background(Capsule().fill(Theme.lavenderFill))
+                VStack(alignment: .leading, spacing: 20) {
+                    Tag(text: words.count == 1 ? "New word" : "New words")
+                    SpeakerLine(cast: .fleka, height: 110) {
+                        Text(words.count == 1 ? "Here's a word you'll need." : "Here are \(words.count) words you'll need.")
+                            .font(Theme.font(19, .medium, relativeTo: .title3)).foregroundStyle(Theme.ink)
                     }
-                    ForEach(words, id: \.lemma) { word in
-                        Button {
-                            speaker.say(word.lemma)
-                        } label: {
-                            HStack(spacing: 16) {
-                                Image(systemName: "speaker.wave.2.fill").font(.title2).foregroundStyle(Theme.violet)
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(word.lemma).font(Theme.display(34, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
-                                    Text(word.en).font(Theme.rounded(.title3, .medium)).foregroundStyle(Theme.inkSoft)
+                    VStack(spacing: 14) {
+                        ForEach(words, id: \.lemma) { word in
+                            Button {
+                                speaker.say(word.lemma)
+                            } label: {
+                                HStack(spacing: 16) {
+                                    Image(systemName: "speaker.wave.2.fill").font(.title2).foregroundStyle(Theme.blueText)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(word.lemma).font(Theme.heading(28, relativeTo: .title)).foregroundStyle(Theme.purpleText)
+                                        Text(word.en).font(Theme.font(18, .medium, relativeTo: .title3)).foregroundStyle(Theme.inkSoft)
+                                    }
+                                    Spacer()
                                 }
-                                Spacer()
+                                .card()
                             }
-                            .padding(16)
-                            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.violet.opacity(0.12)))
+                            .buttonStyle(PressableStyle())
                         }
-                        .buttonStyle(.plain)
                     }
                 }
                 .padding(20)
@@ -244,9 +251,13 @@ struct WordHelp: View {
                 Button {
                     showAll = true
                 } label: {
-                    Label("Show word meanings", systemImage: "lightbulb")
-                        .font(Theme.rounded(.subheadline, .semibold))
+                    Label("Word hints", systemImage: "lightbulb.fill")
+                        .capsLabel(Theme.blueText, size: 14)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 9)
+                        .background(Capsule().strokeBorder(Theme.line, lineWidth: 2))
                 }
+                .buttonStyle(.plain)
             }
         }
     }
@@ -257,12 +268,11 @@ struct WordChip: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            Text(word.lemma).font(Theme.rounded(.subheadline, .bold))
-            Text(word.en).font(Theme.rounded(.subheadline, .regular)).foregroundStyle(Theme.inkSoft)
+            Text(word.lemma).font(Theme.font(16, .bold, relativeTo: .subheadline)).foregroundStyle(Theme.ink)
+            Text(word.en).font(Theme.font(16, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
-        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Theme.paper))
-        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.line, lineWidth: 1))
+        .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.surface))
     }
 }

@@ -77,6 +77,8 @@ final class ProgressStore: ObservableObject {
         let todayXP: Int
         let goal: Int
         let quests: [Quest]
+        /// The quests as they stood before this lesson, to show what moved.
+        var questsBefore: [Quest] = []
         let chestReady: Bool
         let levelBefore: PlayerLevel
         let levelAfter: PlayerLevel
@@ -143,6 +145,7 @@ final class ProgressStore: ObservableObject {
         let levelBefore = progress.playerLevel
         let stampsBefore = Set(progress.stamps.keys)
         let practisedBefore = progress.practisedToday(now: .now)
+        let questsBefore = progress.quests(now: .now)
         progress.finish(model.summary, now: .now)
         let unlocks = progress.claimAchievements()
         let monthly = progress.claimMonthlyBadge(now: .now)
@@ -153,7 +156,11 @@ final class ProgressStore: ObservableObject {
         let today = progress.today(now: .now)
         if arguments.contains("-celebrate") {
             return Outcome(stepUnlocked: true, streakExtended: true, streak: progress.streak, todayXP: today.xp,
-                           goal: progress.dailyGoal, quests: progress.quests(now: .now), chestReady: true,
+                           goal: progress.dailyGoal, quests: progress.quests(now: .now),
+                           questsBefore: progress.quests(now: .now).map {
+                               Quest(id: $0.id, title: $0.title, target: $0.target, progress: max(0, $0.progress - 1))
+                           },
+                           chestReady: true,
                            levelBefore: PlayerLevel.of(xp: 1100), levelAfter: PlayerLevel.of(xp: 1130),
                            stampChapter: model.plan.chapters.first?.number ?? 3,
                            unlocks: [AchievementUnlock(achievementID: "perfect", title: "Flawless", icon: "sparkles", tier: 2,
@@ -162,7 +169,7 @@ final class ProgressStore: ObservableObject {
         }
         return Outcome(stepUnlocked: after > before, streakExtended: !practisedBefore, streak: progress.streak,
                        todayXP: today.xp, goal: progress.dailyGoal, quests: progress.quests(now: .now),
-                       chestReady: progress.canOpenChest(now: .now), levelBefore: levelBefore,
+                       questsBefore: questsBefore, chestReady: progress.canOpenChest(now: .now), levelBefore: levelBefore,
                        levelAfter: progress.playerLevel, stampChapter: stampChapter, unlocks: unlocks, monthly: monthly)
     }
 

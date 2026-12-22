@@ -1,8 +1,8 @@
 import SwiftUI
 import FlekaCore
 
-/// The journey: a sea route along the coast. Each chapter is a town; its steps are buoys on the water,
-/// and the last buoy is the town's passport stamp.
+/// The journey: each unit is a leg of the trip with a sticky banner; each chapter is a town whose
+/// steps are raised buttons on a winding path, ending in the town's passport stamp.
 struct JourneyView: View {
     @EnvironmentObject var content: ContentStore
     @EnvironmentObject var store: ProgressStore
@@ -10,7 +10,7 @@ struct JourneyView: View {
     @State private var tipChapter: Chapter?
     @State private var stampChapter: Chapter?
     @State private var showGuidebook = false
-    @State private var currentVisible = true
+    @State private var currentY: CGFloat?
     @State private var viewport: CGFloat = 600
 
     private var progress: CourseProgress { store.progress }
@@ -35,58 +35,64 @@ struct JourneyView: View {
         }
     }
 
-    /// The step to do next: the first open chapter that isn't finished.
-    private var currentNode: String? {
+    /// The chapter and step to do next.
+    private var current: (chapter: Chapter, node: String)? {
         for chapter in chapters where progress.isUnlocked(chapter, in: chapters) && !progress.isDone(chapter) {
-            return "\(chapter.id)-\(progress.level(chapter.id))"
+            return (chapter, "\(chapter.id)-\(progress.level(chapter.id))")
         }
         return nil
     }
 
+    private var currentVisible: Bool {
+        guard let y = currentY else { return true }
+        return y > 60 && y < viewport - 60
+    }
+
     var body: some View {
         VStack(spacing: 0) {
-            JourneyTopBar()
+            JourneyTopBar(chapter: current?.chapter.number ?? chapters.last?.number ?? 1) { showGuidebook = true }
             ScrollViewReader { proxy in
                 ScrollView {
-                    VStack(spacing: 0) {
+                    LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders]) {
                         ForEach(units) { unit in
-                            RegionBanner(unit: unit.id, name: unit.name, chapters: unit.chapters,
-                                         stamped: unit.chapters.filter { progress.stamps[$0.id] != nil }.count) {
-                                showGuidebook = true
-                            }
-                            .padding(.horizontal, 20)
-                            .padding(.top, 22)
-                            ForEach(unit.chapters) { chapter in
-                                chapterBlock(chapter, unit: unit.id)
+                            Section {
+                                ForEach(unit.chapters) { chapter in
+                                    chapterBlock(chapter, unit: unit.id)
+                                        .id(chapter.id)
+                                }
+                            } header: {
+                                UnitBanner(unit: unit.id, name: unit.name, chapters: unit.chapters) { showGuidebook = true }
+                                    .padding(.horizontal, 16)
+                                    .padding(.top, 8)
+                                    .padding(.bottom, 12)
+                                    .background(Theme.bg)
                             }
                         }
                         MoreTownsFooter()
-                            .padding(.top, 30)
+                            .padding(.top, 36)
                         if let error = content.loadError {
-                            Text(error).font(.footnote).foregroundStyle(Theme.coral).padding()
+                            Text(error).font(.footnote).foregroundStyle(Theme.redText).padding()
                         }
                     }
-                    .padding(.bottom, 50)
+                    .padding(.bottom, 40)
                 }
                 .scrollIndicators(.hidden)
                 .coordinateSpace(name: "map")
                 .background(GeometryReader { geo in Color.clear.onAppear { viewport = geo.size.height } })
-                .onPreferenceChange(CurrentNodeY.self) { y in
-                    guard let y else { return }
-                    let visible = y > 40 && y < viewport - 40
-                    if visible != currentVisible { currentVisible = visible }
-                }
+                .onPreferenceChange(CurrentNodeY.self) { y in currentY = y }
                 .overlay(alignment: .bottomTrailing) {
-                    if !currentVisible, let node = currentNode {
+                    if !currentVisible, let current {
                         Button {
-                            withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) { proxy.scrollTo(node, anchor: .center) }
+                            scroll(proxy, to: current)
                         } label: {
-                            Image(systemName: "location.fill")
-                                .font(.title3.weight(.bold))
-                                .foregroundStyle(.white)
-                                .frame(width: 54, height: 54)
-                                .background(Circle().fill(Theme.terracottaFill).shadow(color: Theme.terracottaFillEdge, radius: 0, y: 4))
+                            Image(systemName: (currentY ?? 0) < 0 ? "arrow.up" : "arrow.down")
+                                .font(.system(size: 22, weight: .heavy))
+                                .foregroundStyle(Theme.blueText)
+                                .frame(width: 58, height: 58)
+                                .background(Circle().fill(Theme.bg).shadow(color: Theme.line, radius: 0, y: 4))
+                                .overlay(Circle().strokeBorder(Theme.line, lineWidth: 2))
                         }
+                        .buttonStyle(PressableStyle())
                         .padding(20)
                         .transition(.scale.combined(with: .opacity))
                         .accessibilityLabel("Jump to your next step")
@@ -95,16 +101,12 @@ struct JourneyView: View {
                 .animation(.spring(response: 0.3, dampingFraction: 0.8), value: currentVisible)
                 .onAppear {
                     // -noScroll keeps the top of the map in view for CI screenshots.
-                    guard !ProcessInfo.processInfo.arguments.contains("-noScroll") else { return }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                        if let node = currentNode { proxy.scrollTo(node, anchor: .center) }
-                    }
+                    guard !ProcessInfo.processInfo.arguments.contains("-noScroll"), let current else { return }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { scroll(proxy, to: current, animated: false) }
                 }
             }
         }
-        .sandBackground()
-        .toolbarBackground(Theme.paper, for: .tabBar)
-        .toolbarBackground(.visible, for: .tabBar)
+        .background(Theme.bg.ignoresSafeArea())
         .sheet(item: $tipChapter) { chapter in
             if let tip = chapter.tip { TipView(tip: tip, chapter: chapter) }
         }
@@ -122,267 +124,89 @@ struct JourneyView: View {
         .sheet(isPresented: $showGuidebook) { GuidebookView(chapters: chapters) }
     }
 
-    // MARK: - A chapter: town header, buoys, stamp
+    /// Scrolls to the chapter first (so it's loaded), then centres the step.
+    private func scroll(_ proxy: ScrollViewProxy, to target: (chapter: Chapter, node: String), animated: Bool = true) {
+        proxy.scrollTo(target.chapter.id, anchor: .top)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+            if animated {
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) { proxy.scrollTo(target.node, anchor: .center) }
+            } else {
+                proxy.scrollTo(target.node, anchor: .center)
+            }
+        }
+    }
+
+    // MARK: - A chapter: town divider, steps, stamp
 
     @ViewBuilder private func chapterBlock(_ chapter: Chapter, unit: Int) -> some View {
         let steps = LessonPlanner.steps(for: chapter)
         let level = progress.level(chapter.id)
         let unlocked = progress.isUnlocked(chapter, in: chapters)
         let stop = Journey.stop(chapter: chapter.number)
-        TownHeader(chapter: chapter, stop: stop, unit: unit, unlocked: unlocked, stamped: progress.stamps[chapter.id] != nil) {
-            tipChapter = chapter
-        }
-        .padding(.horizontal, 20)
-        .padding(.top, 26)
-        .padding(.bottom, 14)
-        VStack(spacing: Self.gap) {
-            ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
-                let id = "\(chapter.id)-\(index)"
-                BuoyButton(step: step, chapter: chapter, index: index, count: steps.count,
-                           status: status(index: index, level: level, unlocked: unlocked),
-                           isCurrent: id == currentNode, isFirst: progress.level(chapter.id) == 0) {
-                    router.lesson = .lesson(chapter, step: index, progress: progress, vocabulary: content.vocabulary)
-                }
-                .frame(height: Self.row)
-                .background {
-                    if id == currentNode {
-                        GeometryReader { geo in
-                            Color.clear.preference(key: CurrentNodeY.self, value: geo.frame(in: .named("map")).midY)
+        let currentNode = current?.node
+        VStack(spacing: 0) {
+            TownDivider(chapter: chapter, stop: stop, unlocked: unlocked) { tipChapter = chapter }
+                .padding(.horizontal, 20)
+                .padding(.top, 26)
+                .padding(.bottom, 18)
+            VStack(spacing: Self.gap) {
+                ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+                    let id = "\(chapter.id)-\(index)"
+                    StepButton(step: step, chapter: chapter, index: index, count: steps.count,
+                               status: status(index: index, level: level, unlocked: unlocked),
+                               isCurrent: id == currentNode, isFirst: level == 0) {
+                        router.lesson = .lesson(chapter, step: index, progress: progress, vocabulary: content.vocabulary)
+                    }
+                    .frame(height: Self.row)
+                    .background {
+                        if id == currentNode {
+                            GeometryReader { geo in
+                                Color.clear.preference(key: CurrentNodeY.self, value: geo.frame(in: .named("map")).midY)
+                            }
                         }
                     }
+                    .shifted(Self.zigzag(index))
+                    .frame(maxWidth: .infinity)
+                    .background(alignment: Self.zigzag(index) > 0 ? .leading : .trailing) {
+                        if index == 2 || (index == 6 && steps.count > 7) {
+                            CharacterView(cast: Self.cast(for: chapter, index: index), silhouette: !unlocked)
+                                .frame(width: 118, height: 142)
+                                .padding(.horizontal, 30)
+                        }
+                    }
+                    .id(id)
                 }
-                .shifted(Self.zigzag(index))
-                .id(id)
+                Button {
+                    SoundFX.shared.play(.tap)
+                    stampChapter = chapter
+                } label: {
+                    StampView(stop: stop, chapter: chapter.number, unit: unit, date: progress.stamps[chapter.id],
+                              collected: progress.stamps[chapter.id] != nil, size: 86)
+                }
+                .buttonStyle(PressableStyle())
+                .frame(height: Self.row)
+                .shifted(Self.zigzag(steps.count))
+                .frame(maxWidth: .infinity)
             }
-            Button {
-                SoundFX.shared.play(.tap)
-                stampChapter = chapter
-            } label: {
-                StampView(stop: stop, chapter: chapter.number, unit: unit, date: progress.stamps[chapter.id],
-                          collected: progress.stamps[chapter.id] != nil, size: 82)
-                    .background(Circle().fill(Theme.sand).padding(-4))
-            }
-            .buttonStyle(PressableStyle())
-            .frame(height: Self.row)
-            .shifted(Self.zigzag(steps.count))
-        }
-        .frame(maxWidth: .infinity)
-        .background {
-            let offsets = (0...steps.count).map(Self.zigzag)
-            ZStack {
-                RouteShape(offsets: offsets, row: Self.row, gap: Self.gap)
-                    .stroke(Theme.water, style: StrokeStyle(lineWidth: 94, lineCap: .round, lineJoin: .round))
-                RouteShape(offsets: offsets, row: Self.row, gap: Self.gap)
-                    .stroke(Theme.sea.opacity(0.35), style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [2, 9]))
-            }
-            .accessibilityHidden(true)
         }
     }
 
-    private func status(index: Int, level: Int, unlocked: Bool) -> BuoyButton.Status {
+    private func status(index: Int, level: Int, unlocked: Bool) -> StepButton.Status {
         if index < level { return .done }
         if unlocked && index == level { return .open }
         return .locked
     }
 
-    static let row: CGFloat = 92
-    static let gap: CGFloat = 18
+    static let row: CGFloat = 96
+    static let gap: CGFloat = 14
 
     static func zigzag(_ index: Int) -> CGFloat {
-        [0, 50, 76, 50, 0, -50, -76, -50][index % 8]
+        [0, 44, 70, 44, 0, -44, -70, -44][index % 8]
     }
-}
 
-// MARK: - Top bar
-
-struct JourneyTopBar: View {
-    @EnvironmentObject var store: ProgressStore
-    @EnvironmentObject var router: AppRouter
-
-    var body: some View {
-        let progress = store.progress
-        let today = progress.today(now: .now)
-        let streak = progress.currentStreak(now: .now)
-        let practised = progress.practisedToday(now: .now)
-        let level = progress.playerLevel
-        HStack(spacing: 14) {
-            Button { router.tab = .quests } label: {
-                HStack(spacing: 4) {
-                    Image(systemName: "flame.fill")
-                    Text("\(streak)")
-                }
-                .foregroundStyle(practised ? Theme.terracotta : Theme.inkSoft)
-            }
-            .accessibilityLabel("\(streak) day streak\(practised ? "" : ", not practised today")")
-            Button { router.tab = .quests } label: {
-                HStack(spacing: 6) {
-                    ProgressRing(value: Double(today.xp) / Double(max(1, progress.dailyGoal)), color: Theme.sun, lineWidth: 5)
-                        .frame(width: 24, height: 24)
-                    Text("\(min(today.xp, progress.dailyGoal))/\(progress.dailyGoal)")
-                }
-                .foregroundStyle(Theme.sunDark)
-            }
-            .accessibilityLabel("Daily goal: \(min(today.xp, progress.dailyGoal)) of \(progress.dailyGoal) XP")
-            if progress.streakFreezes > 0 {
-                HStack(spacing: 3) {
-                    Image(systemName: "snowflake")
-                    Text("\(progress.streakFreezes)")
-                }
-                .foregroundStyle(Theme.ice)
-                .accessibilityLabel("\(progress.streakFreezes) streak freezes")
-            }
-            Spacer()
-            Button { router.tab = .me } label: {
-                HStack(spacing: 8) {
-                    LevelBadge(level: level, size: 34)
-                    Text("\(progress.xp)").foregroundStyle(Theme.ink)
-                }
-            }
-            .accessibilityLabel("Level \(level.number), \(progress.xp) XP")
-        }
-        .font(Theme.rounded(.headline))
-        .buttonStyle(.plain)
-        .padding(.horizontal, 20)
-        .padding(.top, 6)
-        .padding(.bottom, 10)
-        .background(Theme.paper.ignoresSafeArea(edges: .top))
-        .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 1) }
-    }
-}
-
-// MARK: - Banners and headers
-
-/// "UNIT 2 · GENDER AND DESCRIPTION — Rijeka → Motovun"
-struct RegionBanner: View {
-    let unit: Int
-    let name: String
-    let chapters: [Chapter]
-    let stamped: Int
-    let guidebook: () -> Void
-
-    var body: some View {
-        let color = Theme.regionFill(unit)
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("UNIT \(unit) · \(name.uppercased())")
-                    .font(Theme.rounded(.caption, .heavy))
-                    .foregroundStyle(.white.opacity(0.85))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                Text(Journey.route(chapters: chapters.map(\.number)))
-                    .font(Theme.display(26))
-                    .foregroundStyle(.white)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                Label("\(stamped) of \(chapters.count) towns stamped", systemImage: "seal.fill")
-                    .font(Theme.rounded(.caption, .bold))
-                    .foregroundStyle(.white.opacity(0.9))
-            }
-            Spacer(minLength: 8)
-            Button(action: guidebook) {
-                Image(systemName: "book.fill")
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(color)
-                    .frame(width: 46, height: 46)
-                    .background(Circle().fill(.white))
-            }
-            .accessibilityLabel("Guidebook")
-        }
-        .padding(18)
-        .background(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(color)
-                .overlay(alignment: .bottom) {
-                    VStack(spacing: 6) {
-                        WaveShape(waves: 4, amplitude: 4).stroke(.white.opacity(0.18), lineWidth: 2).frame(height: 10)
-                        WaveShape(waves: 3, amplitude: 5).stroke(.white.opacity(0.12), lineWidth: 2).frame(height: 10)
-                    }
-                    .padding(.bottom, 8)
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                .shadow(color: color.opacity(0.35), radius: 0, x: 0, y: 4)
-        )
-        .accessibilityElement(children: .contain)
-    }
-}
-
-struct TownHeader: View {
-    let chapter: Chapter
-    let stop: JourneyStop
-    let unit: Int
-    let unlocked: Bool
-    let stamped: Bool
-    let showTip: () -> Void
-
-    var body: some View {
-        let color = unlocked ? Theme.regionColor(unit) : Theme.inkSoft
-        Button(action: showTip) {
-            HStack(spacing: 14) {
-                Image(systemName: stop.icon)
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(color)
-                    .frame(width: 46, height: 46)
-                    .background(Circle().fill(color.opacity(0.14)))
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 6) {
-                        Text(stop.town).font(Theme.display(24)).foregroundStyle(unlocked ? Theme.ink : Theme.inkSoft)
-                        if stamped {
-                            Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.sun)
-                                .accessibilityLabel("stamped")
-                        }
-                    }
-                    Text("EC \(chapter.number) · \(chapter.title)")
-                        .font(Theme.rounded(.subheadline, .semibold))
-                        .foregroundStyle(Theme.inkSoft)
-                        .lineLimit(1)
-                }
-                Spacer(minLength: 0)
-                if chapter.tip != nil {
-                    Image(systemName: "book.closed.fill").foregroundStyle(Theme.inkSoft)
-                }
-            }
-        }
-        .buttonStyle(.plain)
-        .disabled(chapter.tip == nil)
-        .accessibilityHint(chapter.tip == nil ? "" : "Opens the chapter summary")
-    }
-}
-
-struct MoreTownsFooter: View {
-    var body: some View {
-        VStack(spacing: 10) {
-            Image(systemName: "sailboat.fill")
-                .font(.system(size: 34, weight: .bold))
-                .foregroundStyle(Theme.sea.opacity(0.6))
-            Text("More towns are on the way")
-                .font(Theme.display(20, relativeTo: .headline))
-                .foregroundStyle(Theme.inkSoft)
-            Text("New chapters of Easy Croatian arrive in updates.")
-                .font(Theme.rounded(.footnote, .medium))
-                .foregroundStyle(Theme.inkSoft)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.horizontal, 30)
-        .accessibilityElement(children: .combine)
-    }
-}
-
-// MARK: - The water and the buoys
-
-/// The sea route through a town's buoys: a line through the centre of every row, stroked wide in
-/// water colour and again thin and dashed for the route.
-struct RouteShape: Shape {
-    let offsets: [CGFloat]
-    let row: CGFloat
-    let gap: CGFloat
-
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        for (i, offset) in offsets.enumerated() {
-            let point = CGPoint(x: rect.midX + offset, y: rect.minY + row / 2 + CGFloat(i) * (row + gap))
-            if i == 0 { path.move(to: point) } else { path.addLine(to: point) }
-        }
-        return path
+    static func cast(for chapter: Chapter, index: Int) -> Cast {
+        let all: [Cast] = [.ana, .ivan, .baka, .fleka]
+        return all[(chapter.number + index / 4) % all.count]
     }
 }
 
@@ -402,8 +226,160 @@ struct CurrentNodeY: PreferenceKey {
     }
 }
 
-/// One step on the map. Tap for a bubble with the step's name and a start button.
-struct BuoyButton: View {
+// MARK: - Top bar
+
+struct JourneyTopBar: View {
+    let chapter: Int
+    let openGuidebook: () -> Void
+    @EnvironmentObject var store: ProgressStore
+    @EnvironmentObject var router: AppRouter
+
+    var body: some View {
+        let progress = store.progress
+        let today = progress.today(now: .now)
+        let streak = progress.currentStreak(now: .now)
+        let practised = progress.practisedToday(now: .now)
+        HStack(spacing: 0) {
+            Button(action: openGuidebook) {
+                HStack(spacing: 8) {
+                    Image("FlagHR").resizable().scaledToFit().frame(width: 34, height: 34)
+                    Text("EC \(chapter)").foregroundStyle(Theme.inkSoft)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .accessibilityLabel("Croatian, chapter \(chapter). Opens the guidebook")
+            Button { router.tab = .quests } label: {
+                HStack(spacing: 5) {
+                    Image(systemName: "flame.fill").font(.system(size: 24, weight: .bold))
+                        .foregroundStyle(practised ? Theme.orange : Theme.stone)
+                    Text("\(streak)").foregroundStyle(practised ? Theme.orangeText : Theme.muted)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .accessibilityLabel("\(streak) day streak\(practised ? "" : ", not practised today")")
+            Button { router.tab = .quests } label: {
+                HStack(spacing: 5) {
+                    Image(systemName: "snowflake").font(.system(size: 22, weight: .bold))
+                        .foregroundStyle(progress.streakFreezes > 0 ? Theme.ice : Theme.stone)
+                    Text("\(progress.streakFreezes)").foregroundStyle(progress.streakFreezes > 0 ? Theme.ice : Theme.muted)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .accessibilityLabel("\(progress.streakFreezes) streak freezes")
+            Button { router.tab = .quests } label: {
+                HStack(spacing: 6) {
+                    ZStack {
+                        ProgressRing(value: Double(today.xp) / Double(max(1, progress.dailyGoal)), color: Theme.gold, lineWidth: 4)
+                        Image(systemName: "bolt.fill").font(.system(size: 11, weight: .heavy)).foregroundStyle(Theme.gold)
+                    }
+                    .frame(width: 26, height: 26)
+                    Text("\(min(today.xp, progress.dailyGoal))").foregroundStyle(Theme.goldText)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .accessibilityLabel("Daily goal: \(min(today.xp, progress.dailyGoal)) of \(progress.dailyGoal) XP")
+        }
+        .font(Theme.font(18, .heavy, relativeTo: .headline))
+        .buttonStyle(.plain)
+        .padding(.horizontal, 8)
+        .padding(.top, 6)
+        .padding(.bottom, 8)
+        .background(Theme.bg.ignoresSafeArea(edges: .top))
+    }
+}
+
+// MARK: - Banner and dividers
+
+/// "UNIT 2 · EC 10–14 / Opatija → Motovun", in the unit's colour, with the guidebook on the right.
+struct UnitBanner: View {
+    let unit: Int
+    let name: String
+    let chapters: [Chapter]
+    let guidebook: () -> Void
+
+    var body: some View {
+        let numbers = chapters.map(\.number)
+        HStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Unit \(unit) · EC \(numbers.min() ?? 0)–\(numbers.max() ?? 0)")
+                    .capsLabel(.white.opacity(0.82), size: 14)
+                Text(Journey.route(chapters: numbers))
+                    .font(Theme.heading(22, relativeTo: .title2))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .padding(.leading, 18)
+            .padding(.vertical, 14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Rectangle().fill(Color.black.opacity(0.16)).frame(width: 2)
+            Button(action: guidebook) {
+                Image(systemName: "list.bullet.rectangle.portrait.fill")
+                    .font(.system(size: 26, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 70)
+                    .frame(maxHeight: .infinity)
+            }
+            .accessibilityLabel("Guidebook for unit \(unit)")
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Theme.unitFill(unit))
+                .shadow(color: Theme.unitEdge(unit), radius: 0, y: 4)
+        )
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Unit \(unit), \(name), \(Journey.route(chapters: numbers))")
+    }
+}
+
+/// "—— Opatija · Gender ——": where a town begins. Tap it for the chapter summary.
+struct TownDivider: View {
+    let chapter: Chapter
+    let stop: JourneyStop
+    let unlocked: Bool
+    let showTip: () -> Void
+
+    var body: some View {
+        Button(action: showTip) {
+            HStack(spacing: 12) {
+                Rectangle().fill(Theme.line).frame(height: 2)
+                HStack(spacing: 6) {
+                    Image(systemName: stop.icon).font(.system(size: 14, weight: .heavy))
+                    Text("\(stop.town) · \(chapter.title)").lineLimit(1)
+                }
+                .capsLabel(unlocked ? Theme.inkSoft : Theme.muted, size: 15)
+                .layoutPriority(1)
+                Rectangle().fill(Theme.line).frame(height: 2)
+            }
+        }
+        .buttonStyle(.plain)
+        .disabled(chapter.tip == nil)
+        .accessibilityLabel("\(stop.town), EC \(chapter.number), \(chapter.title)")
+        .accessibilityHint(chapter.tip == nil ? "" : "Opens the chapter summary")
+    }
+}
+
+struct MoreTownsFooter: View {
+    var body: some View {
+        VStack(spacing: 12) {
+            Image("TabJourney").resizable().renderingMode(.template).scaledToFit()
+                .frame(width: 70, height: 70)
+                .foregroundStyle(Theme.stone)
+            Text("More towns are on the way").font(Theme.heading(20, relativeTo: .headline)).foregroundStyle(Theme.inkSoft)
+            Text("New chapters of Easy Croatian arrive in updates.")
+                .font(Theme.font(15, .medium, relativeTo: .footnote)).foregroundStyle(Theme.muted)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 30)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// MARK: - Steps
+
+/// One step on the path: a raised oval in the unit's colour. Tap for a bubble with a start button.
+struct StepButton: View {
     enum Status { case done, open, locked }
 
     let step: Step
@@ -415,32 +391,20 @@ struct BuoyButton: View {
     let isFirst: Bool
     let start: () -> Void
     @State private var showCard = false
-    @State private var pulse = false
     @State private var bob = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var icon: String {
+        if status == .locked { return "lock.fill" }
+        if status == .done { return "checkmark" }
         switch step {
-        case .learn: return status == .done ? "checkmark" : "star.fill"
+        case .learn: return "star.fill"
         case let .practice(round): return round == 1 ? "dumbbell.fill" : "trophy.fill"
         }
     }
 
-    private var fill: Color {
-        switch status {
-        case .done: return Theme.sun
-        case .open: return Theme.terracottaFill
-        case .locked: return Theme.stone
-        }
-    }
-
-    private var edge: Color {
-        switch status {
-        case .done: return Theme.sunDark
-        case .open: return Theme.terracottaFillEdge
-        case .locked: return Theme.stoneDark
-        }
-    }
+    private var fill: Color { status == .locked ? Theme.stone : Theme.unitFill(chapter.unit) }
+    private var edge: Color { status == .locked ? Theme.stoneDark : Theme.unitEdge(chapter.unit) }
 
     var body: some View {
         Button {
@@ -451,50 +415,37 @@ struct BuoyButton: View {
             ZStack {
                 if isCurrent {
                     Circle()
-                        .stroke(Theme.terracotta.opacity(pulse ? 0.0 : 0.45), lineWidth: 6)
-                        .frame(width: pulse ? 104 : 82, height: pulse ? 104 : 82)
+                        .stroke(Theme.stone, lineWidth: 8)
+                        .frame(width: 96, height: 96)
+                    Circle()
+                        .trim(from: 0, to: 0.999)
+                        .stroke(Theme.unitFill(chapter.unit).opacity(0.55), style: StrokeStyle(lineWidth: 8, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                        .frame(width: 96, height: 96)
                 }
-                Ellipse().fill(edge).frame(width: 70, height: 64).offset(y: 6)
-                Ellipse().fill(fill).frame(width: 70, height: 64)
-                Ellipse().fill(.white.opacity(0.22)).frame(width: 40, height: 14).offset(y: -18)
+                Ellipse().fill(edge).frame(width: 72, height: 64).offset(y: 7)
+                Ellipse().fill(fill).frame(width: 72, height: 64)
                 Image(systemName: icon)
-                    .font(.system(size: 26, weight: .heavy, design: .rounded))
-                    .foregroundStyle(status == .locked ? Theme.inkSoft : .white)
-                    .shadow(color: .black.opacity(status == .done ? 0.25 : 0), radius: 0, x: 0, y: 1.5)
+                    .font(.system(size: 28, weight: .heavy, design: .rounded))
+                    .foregroundStyle(status == .locked ? Theme.muted : .white)
+                    .shadow(color: status == .locked ? .clear : edge, radius: 0, y: 2)
             }
-            .frame(width: 96, height: 80)
+            .frame(width: 100, height: 100)
         }
         .buttonStyle(PressableStyle())
         .overlay(alignment: .top) {
             if isCurrent {
-                Text(isFirst && index == 0 ? "START" : "NEXT")
-                    .font(Theme.rounded(.caption, .heavy))
-                    .foregroundStyle(Theme.terracotta)
-                    .padding(.horizontal, 12).padding(.vertical, 6)
-                    .background(Capsule().fill(Theme.paper).shadow(color: .black.opacity(0.12), radius: 3, y: 2))
-                    .overlay(Capsule().stroke(Theme.line, lineWidth: 1))
-                    .offset(y: -26)
+                StartBubble(text: isFirst && index == 0 ? "Start" : "Next", color: Theme.unitText(chapter.unit))
+                    .offset(y: bob ? -44 : -38)
                     .allowsHitTesting(false)
-            }
-        }
-        .overlay(alignment: .trailing) {
-            if isCurrent {
-                Image(systemName: "sailboat.fill")
-                    .font(.system(size: 26))
-                    .foregroundStyle(Theme.sea)
-                    .offset(x: 34, y: bob ? -3 : 3)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
             }
         }
         .onAppear {
-            // CI screenshots: -showStep opens the next step's bubble.
             if isCurrent && ProcessInfo.processInfo.arguments.contains("-showStep") {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { showCard = true }
             }
             guard isCurrent, !reduceMotion else { return }
-            withAnimation(.easeOut(duration: 1.6).repeatForever(autoreverses: false)) { pulse = true }
-            withAnimation(.easeInOut(duration: 1.2).repeatForever(autoreverses: true)) { bob = true }
+            withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { bob = true }
         }
         .popover(isPresented: $showCard, arrowEdge: .bottom) {
             StepCard(step: step, chapter: chapter, index: index, count: count, status: status) {
@@ -503,7 +454,7 @@ struct BuoyButton: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { start() }
             }
             .presentationCompactAdaptation(.popover)
-            .presentationBackground(Theme.paper)
+            .presentationBackground(status == .locked ? Theme.surface : Theme.unitFill(chapter.unit))
         }
         .accessibilityLabel("Step \(index + 1) of \(count): \(step.title)")
         .accessibilityValue(status == .done ? "done" : status == .open ? "next" : "locked")
@@ -511,50 +462,79 @@ struct BuoyButton: View {
     }
 }
 
-/// The bubble above a buoy.
+/// The small "START" tag that bobs above the next step.
+struct StartBubble: View {
+    let text: String
+    let color: Color
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Text(text)
+                .font(Theme.font(15, .heavy, relativeTo: .caption))
+                .textCase(.uppercase)
+                .tracking(0.8)
+                .foregroundStyle(color)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.bg))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Theme.line, lineWidth: 2))
+            Triangle()
+                .fill(Theme.line)
+                .frame(width: 16, height: 9)
+                .overlay(Triangle().fill(Theme.bg).frame(width: 11, height: 6).offset(y: -2))
+                .offset(y: -1)
+        }
+    }
+}
+
+struct Triangle: Shape {
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: rect.minX, y: rect.minY))
+        p.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+        p.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
+        p.closeSubpath()
+        return p
+    }
+}
+
+/// The bubble above a step: in the unit's colour, with a white start button.
 struct StepCard: View {
     let step: Step
     let chapter: Chapter
     let index: Int
     let count: Int
-    let status: BuoyButton.Status
+    let status: StepButton.Status
     let start: () -> Void
 
-    private var color: Color {
-        switch status {
-        case .done: return Theme.sunDark
-        case .open: return Theme.terracotta
-        case .locked: return Theme.inkSoft
-        }
-    }
-
     var body: some View {
+        let locked = status == .locked
         VStack(alignment: .leading, spacing: 10) {
-            Text("\(Journey.stop(chapter: chapter.number).town.uppercased()) · STEP \(index + 1) OF \(count)")
-                .font(Theme.rounded(.caption, .heavy))
-                .foregroundStyle(color)
-            Text(step.title).font(Theme.rounded(.title3)).foregroundStyle(Theme.ink)
+            Text(step.title)
+                .font(Theme.heading(20, relativeTo: .title3))
+                .foregroundStyle(locked ? Theme.ink : .white)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(detail).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
+            Text(detail)
+                .font(Theme.font(16, .semibold, relativeTo: .subheadline))
+                .foregroundStyle(locked ? Theme.inkSoft : Color.white.opacity(0.88))
                 .fixedSize(horizontal: false, vertical: true)
             Button(action: start) {
-                Text(status == .done ? "Practise again" : status == .locked ? "Jump here" : "Start")
+                Text(status == .done ? "Practise again" : locked ? "Jump here" : "Start")
             }
-            .buttonStyle(status == .done ? ChunkyButtonStyle(fill: Theme.sun, edge: Theme.sunDark, text: Theme.onSun)
-                         : status == .locked ? ChunkyButtonStyle(fill: Theme.stoneDark, edge: Theme.inkSoft, text: Theme.ink)
-                         : ChunkyButtonStyle(fill: Theme.terracottaFill, edge: Theme.terracottaFillEdge))
-            .padding(.top, 4)
+            .buttonStyle(locked ? ChunkyButtonStyle(.secondary) : ChunkyButtonStyle(.white(Theme.unitFill(chapter.unit))))
+            .padding(.top, 6)
         }
         .padding(18)
-        .frame(width: 290)
+        .frame(width: 300)
     }
 
     private var detail: String {
+        let place = "\(Journey.stop(chapter: chapter.number).town) · Step \(index + 1) of \(count)"
         switch (step, status) {
-        case (_, .locked): return "You haven't reached this step yet. Jump here if you already know it."
-        case (.learn, _): return "New grammar, explained in small steps, then practice."
+        case (_, .locked): return "\(place). Finish the steps above first, or jump here if you know them."
+        case (.learn, _): return "\(place). New grammar in small steps, then practice."
         case let (.practice(round), _):
-            return round == 1 ? "Mix the chapter's grammar together." : "Write and speak whole sentences. Finish it to earn the stamp."
+            return round == 1 ? "\(place). Mix the chapter's grammar together." : "\(place). Write and speak whole sentences to earn the stamp."
         }
     }
 }
@@ -568,25 +548,24 @@ struct TownSheet: View {
 
     var body: some View {
         let stop = Journey.stop(chapter: chapter.number)
-        VStack(spacing: 16) {
+        VStack(spacing: 14) {
             StampView(stop: stop, chapter: chapter.number, unit: chapter.unit, date: date, collected: date != nil, size: 130)
                 .padding(.top, 26)
-            Text(stop.town).font(Theme.display(32)).foregroundStyle(Theme.ink)
+            Text(stop.town).font(Theme.heading(30, relativeTo: .title)).foregroundStyle(Theme.ink)
             Text(stop.fact)
-                .font(Theme.rounded(.body, .medium))
+                .font(Theme.font(17, .medium, relativeTo: .body))
                 .foregroundStyle(Theme.inkSoft)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 30)
             Text(date == nil ? "Finish every step of EC \(chapter.number) to collect this stamp." :
                     "Collected for EC \(chapter.number) · \(chapter.title)")
-                .font(Theme.rounded(.footnote, .semibold))
-                .foregroundStyle(Theme.inkSoft)
+                .capsLabel(Theme.muted, size: 13)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 30)
             Spacer(minLength: 0)
             if date != nil, let replay {
                 Button("Replay the final step", action: replay)
-                    .buttonStyle(OutlineButtonStyle(text: Theme.sea))
+                    .buttonStyle(OutlineButtonStyle(text: Theme.blueText))
                     .padding(.horizontal, 24)
             }
             Button("Close") { dismiss() }
@@ -595,6 +574,6 @@ struct TownSheet: View {
                 .padding(.bottom, 16)
         }
         .frame(maxWidth: .infinity)
-        .background(Theme.sand.ignoresSafeArea())
+        .background(Theme.bg.ignoresSafeArea())
     }
 }

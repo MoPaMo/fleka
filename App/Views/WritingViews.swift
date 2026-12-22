@@ -17,32 +17,34 @@ struct WritingListView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text(GeminiGrader.hasKey
-                         ? "Write a sentence or two. Gemini checks it and explains each mistake."
-                         : "Write a sentence or two, then compare with an example. Add a Gemini key in Settings to get every mistake explained.")
-                        .font(Theme.rounded(.subheadline, .medium))
-                        .foregroundStyle(Theme.inkSoft)
+                    SpeakerLine(cast: .ana, height: 112) {
+                        Text(GeminiGrader.hasKey
+                             ? "Write a sentence or two. Gemini checks it and explains each mistake."
+                             : "Write a sentence or two, then compare with an example. Add a Gemini key in Settings to get every mistake explained.")
+                            .font(Theme.font(16, .medium, relativeTo: .subheadline))
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     ForEach(chapters.reversed()) { chapter in
                         VStack(alignment: .leading, spacing: 10) {
                             Text("\(Journey.stop(chapter: chapter.number).town) · EC \(chapter.number)")
-                                .font(Theme.rounded(.caption, .heavy))
-                                .foregroundStyle(Theme.regionColor(chapter.unit))
+                                .capsLabel(Theme.unitText(chapter.unit), size: 14)
                             ForEach(chapter.writing ?? []) { prompt in
                                 NavigationLink {
                                     WritingView(prompt: prompt, chapter: chapter)
                                 } label: {
-                                    HStack(spacing: 12) {
-                                        Image(systemName: store.isWritingDone(prompt.id) ? "checkmark.circle.fill" : "pencil.circle.fill")
-                                            .font(.title2)
-                                            .foregroundStyle(store.isWritingDone(prompt.id) ? Theme.olive : Theme.terracotta)
+                                    HStack(spacing: 14) {
+                                        IconBadge(symbol: store.isWritingDone(prompt.id) ? "checkmark" : "pencil",
+                                                  color: store.isWritingDone(prompt.id) ? Theme.green : Theme.purple,
+                                                  edge: store.isWritingDone(prompt.id) ? Theme.greenEdge : Theme.purpleEdge, size: 44)
                                         Text(prompt.task)
-                                            .font(Theme.rounded(.body, .semibold))
+                                            .font(Theme.font(17, .bold, relativeTo: .body))
                                             .foregroundStyle(Theme.ink)
                                             .multilineTextAlignment(.leading)
                                         Spacer(minLength: 0)
-                                        Image(systemName: "chevron.right").foregroundStyle(Theme.inkSoft)
+                                        Image(systemName: "chevron.right").font(.system(size: 15, weight: .heavy)).foregroundStyle(Theme.muted)
                                     }
-                                    .paperCard(padding: 14)
+                                    .card(padding: 14)
                                 }
                                 .buttonStyle(PressableStyle())
                             }
@@ -51,7 +53,7 @@ struct WritingListView: View {
                 }
                 .padding(20)
             }
-            .background(Theme.sand.ignoresSafeArea())
+            .background(Theme.bg.ignoresSafeArea())
             .navigationTitle("Writing")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
@@ -81,19 +83,24 @@ struct WritingView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("\(Journey.stop(chapter: chapter.number).town.uppercased()) · EC \(chapter.number)")
-                        .font(Theme.rounded(.caption, .heavy)).foregroundStyle(Theme.terracotta)
-                    Text(prompt.task).font(Theme.display(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
-                        .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("\(Journey.stop(chapter: chapter.number).town) · EC \(chapter.number)")
+                        .capsLabel(Theme.unitText(chapter.unit), size: 14)
+                    ExerciseTitle(title: "Write in Croatian")
+                    SpeakerLine(cast: Cast.pick(prompt.id)) {
+                        Text(prompt.task)
+                            .font(Theme.font(19, .medium, relativeTo: .title3))
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     if let hints = prompt.hint, !hints.isEmpty {
-                        FlowLayout(spacing: 6) {
+                        FlowLayout(spacing: 8) {
                             ForEach(hints, id: \.self) { hint in
                                 Text(hint)
-                                    .font(Theme.rounded(.subheadline, .semibold))
-                                    .padding(.horizontal, 10).padding(.vertical, 5)
-                                    .background(Capsule().fill(Theme.foam))
-                                    .foregroundStyle(Theme.sea)
+                                    .font(Theme.font(15, .bold, relativeTo: .subheadline))
+                                    .padding(.horizontal, 12).padding(.vertical, 7)
+                                    .background(Capsule().fill(Theme.blueTint))
+                                    .foregroundStyle(Theme.blueText)
                             }
                         }
                     }
@@ -102,28 +109,28 @@ struct WritingView: View {
                 if checking {
                     HStack(spacing: 10) {
                         ProgressView()
-                        Text("Fleka is reading your answer…").font(Theme.rounded(.subheadline, .semibold)).foregroundStyle(Theme.inkSoft)
+                        Text("Fleka is reading your answer…").font(Theme.font(16, .semibold, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
                     }
                 }
                 if let failure {
                     Label(failure, systemImage: "exclamationmark.triangle.fill")
-                        .font(Theme.rounded(.subheadline, .semibold))
-                        .foregroundStyle(Theme.coral)
+                        .font(Theme.font(16, .semibold, relativeTo: .subheadline))
+                        .foregroundStyle(Theme.redText)
                 }
                 if let result { GradeCard(result: result, typed: text) }
                 if showExample || result != nil || failure != nil {
                     exampleCard
                 }
                 if let earned {
-                    Label("+\(earned) XP", systemImage: "star.fill")
-                        .font(Theme.rounded(.headline)).foregroundStyle(Theme.sunDark)
+                    Label("+\(earned) XP", systemImage: "bolt.fill")
+                        .font(Theme.font(18, .heavy, relativeTo: .headline)).foregroundStyle(Theme.goldText)
                 }
                 Text("What you write is sent to Google Gemini for checking.")
-                    .font(Theme.rounded(.caption, .medium)).foregroundStyle(Theme.inkSoft)
+                    .font(Theme.font(13, .medium, relativeTo: .caption)).foregroundStyle(Theme.muted)
             }
             .padding(20)
         }
-        .background(Theme.sand.ignoresSafeArea())
+        .background(Theme.bg.ignoresSafeArea())
         .navigationTitle("Write")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
@@ -135,7 +142,7 @@ struct WritingView: View {
                         showExample = false
                         focused = true
                     }
-                    .buttonStyle(OutlineButtonStyle(text: Theme.sea))
+                    .buttonStyle(OutlineButtonStyle(text: Theme.blueText))
                 } else if GeminiGrader.hasKey {
                     Button("Check") { Task { await check() } }
                         .buttonStyle(ChunkyButtonStyle())
@@ -147,7 +154,7 @@ struct WritingView: View {
                 }
             }
             .padding(20)
-            .background(Theme.sand)
+            .background(Theme.bg)
         }
         .onAppear {
             if ProcessInfo.processInfo.arguments.contains("-writingDemo") {
@@ -165,27 +172,19 @@ struct WritingView: View {
     private var editor: some View {
         VStack(alignment: .leading, spacing: 10) {
             TextField("Write in Croatian", text: $text, axis: .vertical)
-                .font(Theme.rounded(.title3, .medium))
+                .font(Theme.font(19, .medium, relativeTo: .title3))
+                .foregroundStyle(Theme.ink)
                 .textInputAutocapitalization(.sentences)
                 .autocorrectionDisabled()
                 .focused($focused)
                 .lineLimit(3...8)
                 .padding(16)
-                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.paper))
-                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(focused ? Theme.sea : Theme.line, lineWidth: 2))
+                .frame(minHeight: 120, alignment: .topLeading)
+                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.surface))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(focused ? Theme.blue : Theme.line, lineWidth: 2))
                 .disabled(result != nil || checking)
-            HStack(spacing: 8) {
-                ForEach(["č", "ć", "š", "ž", "đ"], id: \.self) { letter in
-                    Button(letter) { text.append(letter) }
-                        .font(Theme.rounded(.title3, .semibold))
-                        .foregroundStyle(Theme.ink)
-                        .frame(width: 46, height: 42)
-                        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Theme.paper))
-                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(Theme.line, lineWidth: 1.5))
-                        .buttonStyle(.plain)
-                }
-            }
-            .disabled(result != nil || checking)
+            DiacriticKeys { letter in text.append(letter) }
+                .disabled(result != nil || checking)
         }
     }
 
@@ -195,11 +194,11 @@ struct WritingView: View {
         } label: {
             VStack(alignment: .leading, spacing: 6) {
                 Label("One way to say it", systemImage: "speaker.wave.2.fill")
-                    .font(Theme.rounded(.caption, .heavy)).foregroundStyle(Theme.sea)
-                Text(prompt.example).font(Theme.rounded(.title3, .semibold)).foregroundStyle(Theme.ink)
+                    .capsLabel(Theme.blueText, size: 13)
+                Text(prompt.example).font(Theme.font(19, .bold, relativeTo: .title3)).foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.leading)
             }
-            .paperCard()
+            .card()
         }
         .buttonStyle(.plain)
     }
@@ -247,40 +246,41 @@ struct GradeCard: View {
     let typed: String
 
     var body: some View {
+        let accent = result.isCorrect ? Theme.greenText : Theme.redText
         VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
-                Image(systemName: result.isCorrect ? "checkmark.seal.fill" : "pencil.and.outline")
-                    .font(.title2.weight(.bold))
-                    .foregroundStyle(result.isCorrect ? Theme.olive : Theme.coral)
+            HStack(spacing: 12) {
+                Image(systemName: result.isCorrect ? "checkmark" : "pencil")
+                    .font(.system(size: 18, weight: .black))
+                    .foregroundStyle(result.isCorrect ? Theme.onGreen : Color.white)
+                    .frame(width: 34, height: 34)
+                    .background(Circle().fill(result.isCorrect ? Theme.green : Theme.red))
                 Text(result.isCorrect ? "Točno! Well written." : "Almost there")
-                    .font(Theme.display(22, relativeTo: .title2))
-                    .foregroundStyle(result.isCorrect ? Theme.oliveDark : Theme.coralDark)
+                    .font(Theme.heading(22, relativeTo: .title2))
+                    .foregroundStyle(accent)
             }
             if !result.isCorrect {
-                Text(corrected).font(Theme.rounded(.title3, .semibold))
+                Text(corrected).font(Theme.font(19, .semibold, relativeTo: .title3)).foregroundStyle(Theme.ink)
                 ForEach(result.errors) { fix in
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(spacing: 6) {
-                            Text(fix.wrong).strikethrough().foregroundStyle(Theme.coral)
+                            Text(fix.wrong).strikethrough().foregroundStyle(Theme.redText)
                             Image(systemName: "arrow.right").font(.caption.weight(.bold)).foregroundStyle(Theme.inkSoft)
-                            Text(fix.right).foregroundStyle(Theme.oliveDark)
+                            Text(fix.right).foregroundStyle(Theme.greenText)
                         }
-                        .font(Theme.rounded(.body, .bold))
-                        Text(fix.explanation).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
+                        .font(Theme.font(17, .bold, relativeTo: .body))
+                        Text(fix.explanation).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.ink)
                         Text(fix.category.replacingOccurrences(of: "_", with: " "))
-                            .font(Theme.rounded(.caption2, .heavy))
-                            .textCase(.uppercase)
+                            .capsLabel(Theme.inkSoft, size: 11)
                             .padding(.horizontal, 8).padding(.vertical, 3)
-                            .background(Capsule().fill(Theme.stone))
-                            .foregroundStyle(Theme.inkSoft)
+                            .background(Capsule().fill(Theme.bg.opacity(0.6)))
                     }
                     .accessibilityElement(children: .combine)
                 }
             }
         }
-        .paperCard()
-        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous)
-            .stroke(result.isCorrect ? Theme.olive : Theme.coral, lineWidth: 2))
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(result.isCorrect ? Theme.greenTint : Theme.redTint))
     }
 
     /// The corrected answer, with words that aren't in yours in bold olive.
@@ -292,7 +292,7 @@ struct GradeCard: View {
             var piece = AttributedString(String(part))
             let token = Normalizer.folded(String(part))
             if !token.isEmpty && !have.contains(token) {
-                piece[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] = Theme.oliveDark
+                piece[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] = Theme.greenText
                 piece.inlinePresentationIntent = .stronglyEmphasized
             }
             out += piece

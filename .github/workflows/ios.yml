@@ -92,6 +92,12 @@ jobs:
           shot 17-finish -screenshotLesson -demoProgress -finishNow -celebrate
           shot 26-step-bubble -demoProgress -showStep
           shot 27-me-passport -demoProgress -tab me -scrollMe
+          shot 28-finish-streak -screenshotLesson -demoProgress -finishNow -celebrate -finishPage streak
+          shot 29-finish-stamp -screenshotLesson -demoProgress -finishNow -celebrate -finishPage stamp
+          shot 30-finish-quests -screenshotLesson -demoProgress -finishNow -celebrate -finishPage quests
+          shot 31-onboarding-goal -freshStart -onboarding -onboardingPage 1
+          shot 32-guidebook -demoProgress -tab practice -showGuidebook
+          shot 33-lesson-build -screenshotLesson -noTip -jumpTo build
           xcrun simctl ui "$UDID" appearance dark
           shot 18-journey-dark -demoProgress
           shot 19-practice-dark -demoProgress -tab practice
@@ -101,6 +107,9 @@ jobs:
           shot 23-finish-dark -screenshotLesson -demoProgress -finishNow -celebrate
           shot 24-sort-dark -demoProgress -screenshotGame sort
           shot 25-onboarding-dark -freshStart -onboarding
+          shot 34-feedback-dark -screenshotLesson -noTip -jumpTo pickForm -showFeedback
+          shot 35-quests-finish-dark -screenshotLesson -demoProgress -finishNow -celebrate -finishPage quests
+          shot 36-step-bubble-dark -demoProgress -showStep
 
       - name: Release and AltStore feed
         if: github.ref == 'refs/heads/main'

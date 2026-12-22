@@ -14,7 +14,7 @@ struct FlekaApp: App {
                 .environmentObject(speaker)
                 .environmentObject(store)
                 .environmentObject(router)
-                .tint(Theme.sea)
+                .tint(Theme.blue)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         }
     }

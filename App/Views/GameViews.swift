@@ -36,7 +36,7 @@ struct SpeedRoundView: View {
                 intro
             }
         }
-        .background(Theme.sand.ignoresSafeArea())
+        .background(Theme.bg.ignoresSafeArea())
         .onAppear {
             guard items.isEmpty else { return }
             load()
@@ -99,32 +99,32 @@ struct SpeedRoundView: View {
         VStack(spacing: 20) {
             HStack {
                 Button { dismiss() } label: {
-                    Image(systemName: "xmark").font(.title3.weight(.bold)).foregroundStyle(Theme.inkSoft)
+                    Image(systemName: "xmark").font(.system(size: 22, weight: .bold)).foregroundStyle(Theme.muted)
                 }
                 .accessibilityLabel("Close")
                 Spacer()
             }
             Spacer()
-            Image(systemName: "stopwatch.fill")
-                .font(.system(size: 80, weight: .bold))
-                .foregroundStyle(Theme.sunDark)
-            Text("Speed round").font(Theme.display(38, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
-            Text("60 seconds. Tap the right answer as fast as you can. A wrong tap costs you nothing but time.")
-                .font(Theme.rounded(.title3, .medium))
-                .foregroundStyle(Theme.inkSoft)
-                .multilineTextAlignment(.center)
+            IconBadge(symbol: "stopwatch.fill", color: Theme.gold, edge: Theme.goldEdge, size: 130)
+            Text("Speed round").font(Theme.heading(34, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
+            SpeakerLine(cast: .ivan, height: 120) {
+                Text("60 seconds. Tap the right answer as fast as you can. A wrong tap only costs time.")
+                    .font(Theme.font(17, .medium, relativeTo: .body))
+                    .foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             let best = store.progress.counter("speedBest")
             if best > 0 {
                 Label("Your best: \(best)", systemImage: "trophy.fill")
-                    .font(Theme.rounded(.headline)).foregroundStyle(Theme.sunDark)
+                    .capsLabel(Theme.goldText, size: 15)
             }
             Spacer()
             if items.isEmpty {
                 Text("Start your first chapter to unlock the speed round.")
-                    .font(Theme.rounded(.subheadline, .semibold)).foregroundStyle(Theme.coral)
+                    .font(Theme.font(16, .semibold, relativeTo: .subheadline)).foregroundStyle(Theme.redText)
             }
             Button("Start") { start() }
-                .buttonStyle(ChunkyButtonStyle(fill: Theme.sun, edge: Theme.sunDark, text: Theme.onSun))
+                .buttonStyle(ChunkyButtonStyle(.gold))
                 .disabled(items.isEmpty)
         }
         .padding(24)
@@ -137,16 +137,16 @@ struct SpeedRoundView: View {
         return VStack(spacing: 0) {
             HStack(spacing: 14) {
                 Button { finish() } label: {
-                    Image(systemName: "xmark").font(.title3.weight(.bold)).foregroundStyle(Theme.inkSoft)
+                    Image(systemName: "xmark").font(.system(size: 22, weight: .bold)).foregroundStyle(Theme.muted)
                 }
                 .accessibilityLabel("End the round")
                 TimelineView(.periodic(from: .now, by: 0.1)) { context in
                     let left = max(0, endDate.timeIntervalSince(context.date))
                     HStack(spacing: 10) {
-                        QuestBar(value: left / Self.duration, color: left < 10 ? Theme.coral : Theme.sun, height: 14)
+                        QuestBar(value: left / Self.duration, color: left < 10 ? Theme.red : Theme.gold, height: 16)
                         Text("\(Int(left.rounded(.up)))s")
                             .font(Theme.rounded(.headline).monospacedDigit())
-                            .foregroundStyle(left < 10 ? Theme.coral : Theme.ink)
+                            .foregroundStyle(left < 10 ? Theme.redText : Theme.ink)
                             .frame(width: 44, alignment: .trailing)
                     }
                 }
@@ -155,7 +155,7 @@ struct SpeedRoundView: View {
                     Text("\(score)").monospacedDigit()
                 }
                 .font(Theme.rounded(.headline))
-                .foregroundStyle(Theme.olive)
+                .foregroundStyle(Theme.greenText)
                 .accessibilityLabel("Score \(score)")
             }
             .padding(.horizontal, 20)
@@ -163,7 +163,7 @@ struct SpeedRoundView: View {
             if streak >= 3 {
                 Label("\(streak) in a row", systemImage: "bolt.fill")
                     .font(Theme.rounded(.subheadline, .heavy))
-                    .foregroundStyle(Theme.terracotta)
+                    .foregroundStyle(Theme.orangeText)
                     .padding(.top, 8)
                     .transition(.scale.combined(with: .opacity))
             }
@@ -231,7 +231,7 @@ struct SpeedItemView: View {
         VStack(alignment: .leading, spacing: 18) {
             switch exercise.type {
             case .spot?:
-                Text("Tap the wrong word").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
+                Text("Tap the wrong word").font(Theme.heading(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
                 if let en = exercise.en {
                     Text(en).font(Theme.rounded(.body, .medium)).foregroundStyle(Theme.inkSoft)
                 }
@@ -244,12 +244,12 @@ struct SpeedItemView: View {
                     }
                 }
             case .meaning?:
-                Text("What does it mean?").font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
+                Text("What does it mean?").font(Theme.heading(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
                 Text(exercise.prompt ?? "").font(Theme.rounded(.title, .semibold)).foregroundStyle(Theme.ink)
                 options(columns: 1)
             default:
                 Text(exercise.type == .chips ? "Complete the word" : "Pick the right form")
-                    .font(Theme.rounded(.title2)).foregroundStyle(Theme.ink)
+                    .font(Theme.heading(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
                 if let en = exercise.en {
                     Text(en).font(Theme.rounded(.body, .medium)).foregroundStyle(Theme.inkSoft)
                 }
@@ -265,7 +265,7 @@ struct SpeedItemView: View {
         let parts = prompt.components(separatedBy: Blank.marker)
         guard parts.count == 2 else { return AttributedString(prompt) }
         var gap = AttributedString(picked ?? (exercise.type == .chips ? "__" : "_____"))
-        gap[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] = Theme.sea
+        gap[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] = Theme.blueText
         return AttributedString(parts[0]) + gap + AttributedString(parts[1])
     }
 
@@ -285,8 +285,8 @@ struct SpeedItemView: View {
 
     private func tint(for token: String) -> Color? {
         guard let picked, let answer = exercise.answer else { return nil }
-        if Normalizer.folded(token) == Normalizer.folded(answer) { return Theme.olive }
-        return Normalizer.folded(token) == Normalizer.folded(picked) ? Theme.coral : nil
+        if Normalizer.folded(token) == Normalizer.folded(answer) { return Theme.greenText }
+        return Normalizer.folded(token) == Normalizer.folded(picked) ? Theme.redText : nil
     }
 }
 
@@ -324,7 +324,7 @@ struct GenderSortView: View {
                 .padding(24)
             }
         }
-        .background(Theme.sand.ignoresSafeArea())
+        .background(Theme.bg.ignoresSafeArea())
         .onAppear {
             guard words.isEmpty else { return }
             load()
@@ -363,22 +363,22 @@ struct GenderSortView: View {
         VStack(spacing: 0) {
             HStack(spacing: 14) {
                 Button { dismiss() } label: {
-                    Image(systemName: "xmark").font(.title3.weight(.bold)).foregroundStyle(Theme.inkSoft)
+                    Image(systemName: "xmark").font(.system(size: 22, weight: .bold)).foregroundStyle(Theme.muted)
                 }
                 .accessibilityLabel("Close")
                 LessonProgressBar(value: Double(index) / Double(max(1, words.count)))
-                Text("\(correct)").font(Theme.rounded(.headline).monospacedDigit()).foregroundStyle(Theme.olive)
+                Text("\(correct)").font(Theme.font(18, .heavy, relativeTo: .headline).monospacedDigit()).foregroundStyle(Theme.greenText)
                     .accessibilityLabel("\(correct) correct")
             }
             .padding(.horizontal, 20)
             .padding(.top, 12)
             Spacer()
-            Text("On, ona or ono?").font(Theme.rounded(.title3, .bold)).foregroundStyle(Theme.inkSoft)
+            Text("On, ona or ono?").font(Theme.heading(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
             Button { speaker.say(word.lemma) } label: {
                 VStack(spacing: 8) {
-                    Text(word.lemma).font(Theme.display(48, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
+                    Text(word.lemma).font(Theme.heading(46, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
                     Text(word.en).font(Theme.rounded(.title3, .medium)).foregroundStyle(Theme.inkSoft)
-                    Image(systemName: "speaker.wave.2.fill").foregroundStyle(Theme.sea).padding(.top, 4)
+                    Image(systemName: "speaker.wave.2.fill").foregroundStyle(Theme.blueText).padding(.top, 4)
                 }
                 .padding(.vertical, 30)
                 .frame(maxWidth: .infinity)
@@ -396,7 +396,7 @@ struct GenderSortView: View {
             if let feedback, !feedback.right {
                 VStack(spacing: 6) {
                     Text("\(word.lemma) is \(Self.pronoun(feedback.gender))")
-                        .font(Theme.rounded(.title3, .heavy)).foregroundStyle(Theme.coralDark)
+                        .font(Theme.font(20, .heavy, relativeTo: .title3)).foregroundStyle(Theme.redText)
                     Text(Self.rule(for: word)).font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
                         .multilineTextAlignment(.center)
                 }
@@ -407,13 +407,13 @@ struct GenderSortView: View {
             Spacer()
             if let feedback, !feedback.right {
                 Button("Continue") { advance() }
-                    .buttonStyle(ChunkyButtonStyle(fill: Theme.coralFill, edge: Theme.coralFillEdge))
+                    .buttonStyle(ChunkyButtonStyle(.danger))
                     .padding(20)
             } else {
                 HStack(spacing: 12) {
-                    genderButton("on", "masculine", "m", Theme.seaFill, Theme.seaFillEdge, word)
-                    genderButton("ona", "feminine", "f", Theme.terracottaFill, Theme.terracottaFillEdge, word)
-                    genderButton("ono", "neuter", "n", Theme.oliveFill, Theme.oliveFillEdge, word)
+                    genderButton("on", "masculine", "m", Theme.unitFill(3), Theme.unitEdge(3), word)
+                    genderButton("ona", "feminine", "f", Theme.unitFill(2), Theme.unitEdge(2), word)
+                    genderButton("ono", "neuter", "n", Theme.unitFill(1), Theme.unitEdge(1), word)
                 }
                 .padding(20)
                 .allowsHitTesting(feedback == nil)
@@ -423,13 +423,13 @@ struct GenderSortView: View {
     }
 
     private var cardFill: Color {
-        guard let feedback else { return Theme.paper }
-        return (feedback.right ? Theme.olive : Theme.coral).opacity(0.14)
+        guard let feedback else { return Theme.bg }
+        return feedback.right ? Theme.greenTint : Theme.redTint
     }
 
     private var cardStroke: Color {
         guard let feedback else { return Theme.line }
-        return feedback.right ? Theme.olive : Theme.coral
+        return feedback.right ? Theme.green : Theme.red
     }
 
     private func genderButton(_ title: String, _ subtitle: String, _ gender: String, _ fill: Color, _ edge: Color,
@@ -438,8 +438,8 @@ struct GenderSortView: View {
             pick(gender, word: word)
         } label: {
             VStack(spacing: 2) {
-                Text(title).font(Theme.display(26, relativeTo: .title2))
-                Text(subtitle).font(Theme.rounded(.caption, .bold)).opacity(0.85)
+                Text(title).font(Theme.heading(26, relativeTo: .title2)).textCase(nil).tracking(0)
+                Text(subtitle).font(Theme.font(12, .heavy, relativeTo: .caption)).opacity(0.85)
             }
             .frame(maxWidth: .infinity, minHeight: 72)
         }
@@ -513,24 +513,25 @@ struct GameResultView: View {
         ZStack {
             ScrollView {
                 VStack(spacing: 18) {
-                    Mascot(mood: score > 0 ? .cheer : .oops).frame(height: 150).padding(.top, 24)
-                    Text(title).font(Theme.display(38, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
-                    VStack(spacing: 0) {
-                        Text("\(score)").font(Theme.display(72, relativeTo: .largeTitle)).foregroundStyle(Theme.sea)
-                        Text(caption).font(Theme.rounded(.headline, .semibold)).foregroundStyle(Theme.inkSoft)
-                    }
-                    .accessibilityElement(children: .combine)
-                    if let outcome {
-                        HStack(spacing: 12) {
-                            BigStat(title: "XP", value: "+\(outcome.xp)", color: Theme.sunDark)
+                    Mascot(mood: score > 0 ? .cheer : .oops).frame(height: 170).padding(.top, 24)
+                    Text(title).font(Theme.heading(32, relativeTo: .largeTitle)).foregroundStyle(Theme.goldText)
+                    HStack(spacing: 12) {
+                        BigStat(title: "Score", value: "\(score)", icon: "checkmark.circle.fill", color: Theme.green,
+                                text: Theme.greenText)
+                        if let outcome {
+                            BigStat(title: "Total XP", value: "\(outcome.xp)", icon: "bolt.fill", color: Theme.gold, text: Theme.goldText)
                             if outcome.best > 0 {
-                                BigStat(title: outcome.newBest ? "NEW BEST" : bestLabel.uppercased(), value: "\(outcome.best)",
-                                        color: outcome.newBest ? Theme.terracotta : Theme.sea)
+                                BigStat(title: outcome.newBest ? "New best" : bestLabel, value: "\(outcome.best)", icon: "trophy.fill",
+                                        color: outcome.newBest ? Theme.orange : Theme.blue,
+                                        text: outcome.newBest ? Theme.orangeText : Theme.blueText)
                             }
                         }
+                    }
+                    Text(caption).font(Theme.font(17, .medium, relativeTo: .body)).foregroundStyle(Theme.inkSoft)
+                    if let outcome {
                         if outcome.streakExtended {
                             Label("\(outcome.streak) day streak!", systemImage: "flame.fill")
-                                .font(Theme.rounded(.title3)).foregroundStyle(Theme.terracotta)
+                                .font(Theme.font(20, .heavy, relativeTo: .title3)).foregroundStyle(Theme.orangeText)
                         }
                         if outcome.levelAfter.number > outcome.levelBefore.number {
                             LevelUpCard(level: outcome.levelAfter)
@@ -539,7 +540,7 @@ struct GameResultView: View {
                         if let monthly = outcome.monthly { MonthlyBadgeCard(challenge: monthly) }
                     } else {
                         Text("Answer at least one to count it for your streak.")
-                            .font(Theme.rounded(.subheadline, .semibold)).foregroundStyle(Theme.inkSoft)
+                            .font(Theme.font(16, .semibold, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
                     }
                     if !missed.isEmpty { MissedList(items: missed) }
                 }
@@ -550,12 +551,12 @@ struct GameResultView: View {
         .safeAreaInset(edge: .bottom) {
             HStack(spacing: 12) {
                 Button("Play again", action: again)
-                    .buttonStyle(OutlineButtonStyle(text: Theme.sea))
+                    .buttonStyle(OutlineButtonStyle(text: Theme.blueText))
                 Button("Done", action: done)
                     .buttonStyle(ChunkyButtonStyle())
             }
             .padding(20)
-            .background(Theme.sand)
+            .background(Theme.bg)
         }
     }
 }
