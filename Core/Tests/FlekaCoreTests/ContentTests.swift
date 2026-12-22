@@ -42,6 +42,10 @@ final class ContentTests: XCTestCase {
                     XCTAssertTrue(options.contains(sentence.en), label)
                     XCTAssertGreaterThanOrEqual(options.count, 2, label)
                     XCTAssertEqual(Set(options).count, options.count, "\(label): duplicate options")
+                case .picture?:
+                    let options = exercise.options ?? []
+                    XCTAssertTrue(options.contains(try XCTUnwrap(exercise.answer, label)), "\(label): answer not among the pictures")
+                    XCTAssertEqual(Set(options).count, 4, "\(label): four different pictures")
                 case .ask?:
                     let options = exercise.options ?? []
                     XCTAssertTrue(options.contains(try XCTUnwrap(exercise.answer, label)), "\(label): answer not among options")

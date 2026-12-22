@@ -11,6 +11,7 @@ How a chapter should teach (checked here and in Core's CurriculumTests):
 - Fixed phrases (laku noć) are one unit with one meaning; they aren't glossed word by word.
 - Rules and meanings use plain words. Easy Croatian's codes (pres-3, A, DL) appear once, as a pointer.
 """
+import hashlib
 import json
 import os
 import random
@@ -18,6 +19,7 @@ import re
 import zlib
 
 import alternatives
+import pictures
 import taps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -357,6 +359,10 @@ def word_entry(toks, phrase):
     # Only common nouns get a gender: names and places stay out of the gender game.
     if lemma in GENDER and lemma[0].islower() and MEANING[lemma] != "a name":
         entry["g"] = GENDER[lemma]
+    if lemma in pictures.PICTURE:
+        entry["pic"] = pictures.PICTURE[lemma]
+        if lemma in pictures.GROUP_OF:
+            entry["clear"] = True
     return entry
 
 
@@ -661,6 +667,13 @@ def chapter(num, points, tip, sentences, story=None):
             exercises.append({**base, "id": f"{sid}.meaning", "kind": "meaning", "prompt": s["hr"],
                               "options": shuffled([s["en"]] + wrong_meanings, sid + "m"), "answer": s["en"],
                               "explain": why})
+        # Which picture fits? Only where one word can be meant.
+        shown_nouns = {entry["lemma"]: entry["en"] for entry in (word_entry(*unit) for unit in units(s["hr"])) if entry.get("clear")}
+        if len(shown_nouns) == 1 and len(toks) >= 2:
+            [(noun, meaning)] = shown_nouns.items()
+            exercises.append({**base, "id": f"{sid}.picture", "kind": "picture", "prompt": s["hr"],
+                              "options": pictures.options(noun, lambda items, key: shuffled(items, sid + key)),
+                              "answer": pictures.PICTURE[noun], "explain": f"**{noun}** = {meaning}"})
         for k, (question, options, answer, explain) in enumerate(s["ask"], 1):
             assert answer in options and len(set(options)) == len(options), (sid, question)
             exercises.append({**base, "id": f"{sid}.ask{k}", "kind": "ask", "prompt": s["hr"], "en": question,
@@ -797,6 +810,30 @@ def add_taps(chapters):
                 s["taps"] = "|".join("+".join(forms) for forms in behind)
 
 
+PACK_FORMAT = 1  # as in ContentPack.swift: raise both when old apps can't read the new content
+
+
+def write_pack():
+    """content/pack.json: what the app downloads. The version goes up whenever a file changes."""
+    files = {}
+    for folder, end in (("chapters", ".json"), ("pictures", ".png")):
+        for name in sorted(os.listdir(os.path.join(ROOT, "content", folder))):
+            if name.endswith(end):
+                with open(os.path.join(ROOT, "content", folder, name), "rb") as f:
+                    data = f.read()
+                files[f"{folder}/{name}"] = {"sha256": hashlib.sha256(data).hexdigest(), "size": len(data)}
+    path = os.path.join(ROOT, "content", "pack.json")
+    old = {"version": 0, "files": None}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            old = json.load(f)
+    if old["files"] != files or old.get("format") != PACK_FORMAT:
+        pack = {"format": PACK_FORMAT, "version": old["version"] + 1, "files": files}
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(pack, f, indent=1)
+            f.write("\n")
+
+
 def write(chapters):
     os.makedirs(OUT, exist_ok=True)
     add_taps(chapters)
@@ -813,3 +850,4 @@ def write(chapters):
     with open(IDS, "w", encoding="utf-8") as f:
         json.dump(SENTENCE_IDS, f, ensure_ascii=False, indent=1)
         f.write("\n")
+    write_pack()

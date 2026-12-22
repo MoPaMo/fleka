@@ -23,6 +23,17 @@ struct SettingsView: View {
     @State private var keyText = ""
     @State private var hasKey = GeminiGrader.hasKey
 
+    private var courseState: String {
+        switch content.updateState {
+        case .idle: return ""
+        case .checking: return "Checking…"
+        case .upToDate: return "Up to date"
+        case .ready: return "Ready"
+        case .needsApp: return "Update Fleka first"
+        case .failed: return "Couldn't check"
+        }
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -92,6 +103,15 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    LabeledContent("Chapters", value: "EC 1–\(content.allChapters.last?.number ?? 0)")
+                    Button { Task { await content.checkForUpdate(asked: true) } } label: {
+                        LabeledContent {
+                            Text(courseState)
+                        } label: {
+                            Text("Check for new chapters").foregroundStyle(Theme.blueText)
+                        }
+                    }
+                    .disabled(content.updateState == .checking)
                     Button("Voice and speech check") { showChecks = true }
                     NavigationLink {
                         FlagsView()
@@ -101,7 +121,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Course")
                 } footer: {
-                    Text("To skip ahead, tap a locked step on the path and take its test. Seen a wrong sentence? Tap the flag next to the result in a lesson.")
+                    Text("New chapters download by themselves. To skip ahead, tap a locked step on the path and take its test. Seen a wrong sentence? Tap the flag next to the result in a lesson.")
                 }
 
                 Section {
@@ -117,7 +137,7 @@ struct SettingsView: View {
                 }
 
                 Section("About") {
-                    LabeledContent("Version", value: Self.version)
+                    LabeledContent("Version", value: "\(Self.version), course \(content.version)")
                     Link("Easy Croatian, the course Fleka follows", destination: URL(string: "https://www.easy-croatian.com/")!)
                     Link("Source code on GitHub", destination: URL(string: "https://github.com/MoPaMo/fleka")!)
                     Text("Fleka is an unofficial companion to Easy Croatian. Ana, Ivan, Baka Mara and Fleka are drawn for this app.")

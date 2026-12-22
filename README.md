@@ -19,15 +19,24 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 - Every lesson warms up with two older items; practice rounds mix in three from earlier chapters. A short story closes the chapter.
 - From EC 5 on, every other chapter has a review step on the path: 14 items on the four chapters before it, the shakiest rules first.
 - Every word can be tapped, in Croatian and in English. `tools/content/taps.py` works out which Croatian words stand behind each English one. Words you look up are kept in Practice → Words and can be exported for Anki.
+- Words a picture shows clearly have one (`tools/content/pictures.py`). "Which picture fits?" comes at most once a lesson and counts for the word, not for the rule.
 - A chapter opens once the one before it is practised. Jumping ahead takes a test on everything in between, with a few hearts.
 - `tools/check/cards.py` finds words that no card has explained, `tools/check/dictionary.py` checks every word and form against open Croatian dictionaries, and `CurriculumTests` walks through the whole course as a learner would.
+
+## New chapters without an app update
+
+The app ships with a course and looks for a newer one on the `course` branch. `content/pack.json` lists every chapter and picture with its SHA-256; `build.py` raises its version whenever something changes.
+
+- To publish, merge to `main`. The course goes live once the tests pass, and the app fetches only the changed files.
+- The grammar points of a published chapter must keep their ids and order, since progress is saved as steps. The app refuses a pack that changes them; ship that with an app update.
+- If old apps can't read new content, raise `PACK_FORMAT` in `tools/content/fleka.py` and `ContentPack.supportedFormat` together.
 
 ## CI
 
 | Workflow | Runs | Result |
 | --- | --- | --- |
-| Core tests | every push | Swift tests on Linux, Python tools check |
-| iOS build | pushes to `App/`, `Core/`, `content/` | unsigned `.ipa` as a GitHub release and AltStore feed update; simulator screenshots only when started by hand with a `shots` pattern |
+| Core tests | every push | Swift tests on Linux, Python tools check; on `main`, publishes the course to the `course` branch |
+| iOS build | pushes to `App/`, `Core/` | unsigned `.ipa` as a GitHub release and AltStore feed update; simulator screenshots only when started by hand with a `shots` pattern |
 | Grading bake-off | manual | report on the `ci-bakeoff` branch |
 | Audio | manual (off) | recordings committed to `content/audio/` |
 

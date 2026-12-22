@@ -1990,6 +1990,24 @@
     "ec08.je"
    ],
    "sentence": "ec08.s53",
+   "id": "ec08.s53.picture",
+   "kind": "picture",
+   "prompt": "Vruće je, trebam vodu.",
+   "options": [
+    "beverage-box",
+    "beer-mug",
+    "hot-beverage",
+    "droplet"
+   ],
+   "answer": "droplet",
+   "explain": "**voda** = water"
+  },
+  {
+   "points": [
+    "ec08.weather",
+    "ec08.je"
+   ],
+   "sentence": "ec08.s53",
    "id": "ec08.s53.build",
    "kind": "build",
    "en": "It's hot, I need water.",
@@ -3441,6 +3459,23 @@
     "ec08.rain"
    ],
    "sentence": "ec08.s23",
+   "id": "ec08.s23.picture",
+   "kind": "picture",
+   "prompt": "Pada kiša.",
+   "options": [
+    "sun",
+    "cloud-with-rain",
+    "snowflake",
+    "wind-face"
+   ],
+   "answer": "cloud-with-rain",
+   "explain": "**kiša** = rain"
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s23",
    "id": "ec08.s23.build",
    "kind": "build",
    "en": "It's raining.",
@@ -3525,6 +3560,23 @@
    ],
    "answer": "It's snowing.",
    "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s24",
+   "id": "ec08.s24.picture",
+   "kind": "picture",
+   "prompt": "Pada snijeg.",
+   "options": [
+    "wind-face",
+    "cloud-with-rain",
+    "sun",
+    "snowflake"
+   ],
+   "answer": "snowflake",
+   "explain": "**snijeg** = snow"
   },
   {
    "points": [
@@ -3621,6 +3673,23 @@
     "ec08.rain"
    ],
    "sentence": "ec08.s25",
+   "id": "ec08.s25.picture",
+   "kind": "picture",
+   "prompt": "Puše vjetar.",
+   "options": [
+    "snowflake",
+    "cloud-with-rain",
+    "sun",
+    "wind-face"
+   ],
+   "answer": "wind-face",
+   "explain": "**vjetar** = wind"
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s25",
    "id": "ec08.s25.build",
    "kind": "build",
    "en": "The wind is blowing.",
@@ -3705,6 +3774,23 @@
    ],
    "answer": "It's raining again.",
    "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s44",
+   "id": "ec08.s44.picture",
+   "kind": "picture",
+   "prompt": "Opet pada kiša.",
+   "options": [
+    "wind-face",
+    "sun",
+    "snowflake",
+    "cloud-with-rain"
+   ],
+   "answer": "cloud-with-rain",
+   "explain": "**kiša** = rain"
   },
   {
    "points": [
@@ -4015,6 +4101,25 @@
    ],
    "answer": "The wind is blowing hard.",
    "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
+  },
+  {
+   "points": [
+    "ec08.rain",
+    "ec08.very"
+   ],
+   "sentence": "ec08.s45",
+   "bite": 2,
+   "id": "ec08.s45.picture",
+   "kind": "picture",
+   "prompt": "Jako puše vjetar.",
+   "options": [
+    "wind-face",
+    "cloud-with-rain",
+    "sun",
+    "snowflake"
+   ],
+   "answer": "wind-face",
+   "explain": "**vjetar** = wind"
   },
   {
    "points": [
@@ -4900,6 +5005,25 @@
    ],
    "sentence": "ec08.s29",
    "bite": 2,
+   "id": "ec08.s29.picture",
+   "kind": "picture",
+   "prompt": "Ovdje pada kiša.",
+   "options": [
+    "cloud-with-rain",
+    "sun",
+    "snowflake",
+    "wind-face"
+   ],
+   "answer": "cloud-with-rain",
+   "explain": "**kiša** = rain"
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s29",
+   "bite": 2,
    "id": "ec08.s29.build",
    "kind": "build",
    "en": "It's raining here.",
@@ -5411,6 +5535,24 @@
    ],
    "sentence": "ec08.s27",
    "extra": true,
+   "id": "ec08.s27.picture",
+   "kind": "picture",
+   "prompt": "Često puše vjetar.",
+   "options": [
+    "snowflake",
+    "wind-face",
+    "sun",
+    "cloud-with-rain"
+   ],
+   "answer": "wind-face",
+   "explain": "**vjetar** = wind"
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s27",
+   "extra": true,
    "id": "ec08.s27.build",
    "kind": "build",
    "en": "The wind often blows.",
@@ -5503,6 +5645,25 @@
    ],
    "answer": "The wind is blowing outside.",
    "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
+  },
+  {
+   "points": [
+    "ec08.where",
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s47",
+   "extra": true,
+   "id": "ec08.s47.picture",
+   "kind": "picture",
+   "prompt": "Vani puše vjetar.",
+   "options": [
+    "cloud-with-rain",
+    "wind-face",
+    "snowflake",
+    "sun"
+   ],
+   "answer": "wind-face",
+   "explain": "**vjetar** = wind"
   },
   {
    "points": [
@@ -5710,6 +5871,24 @@
    ],
    "answer": "It isn't raining today.",
    "explain": "With an ordinary verb, not is ne. nije is only for je."
+  },
+  {
+   "points": [
+    "ec08.rain"
+   ],
+   "sentence": "ec08.s49",
+   "extra": true,
+   "id": "ec08.s49.picture",
+   "kind": "picture",
+   "prompt": "Danas ne pada kiša.",
+   "options": [
+    "wind-face",
+    "cloud-with-rain",
+    "sun",
+    "snowflake"
+   ],
+   "answer": "cloud-with-rain",
+   "explain": "**kiša** = rain"
   },
   {
    "points": [
@@ -6031,6 +6210,25 @@
    "sentence": "ec08.s52",
    "bite": 2,
    "extra": true,
+   "id": "ec08.s52.picture",
+   "kind": "picture",
+   "prompt": "Danas je lijepo, idemo na plažu.",
+   "options": [
+    "cityscape",
+    "beach-with-umbrella",
+    "house",
+    "snow-capped-mountain"
+   ],
+   "answer": "beach-with-umbrella",
+   "explain": "**plaža** = beach"
+  },
+  {
+   "points": [
+    "ec08.je"
+   ],
+   "sentence": "ec08.s52",
+   "bite": 2,
+   "extra": true,
    "id": "ec08.s52.build",
    "kind": "build",
    "en": "It's nice today, we're going to the beach.",
@@ -6265,7 +6463,8 @@
   {
    "form": "hladno",
    "lemma": "hladno",
-   "en": "cold"
+   "en": "cold",
+   "pic": "cold-face"
   },
   {
    "form": "je",
@@ -6296,12 +6495,14 @@
   {
    "form": "oblačno",
    "lemma": "oblačno",
-   "en": "cloudy"
+   "en": "cloudy",
+   "pic": "cloud"
   },
   {
    "form": "vruće",
    "lemma": "vruće",
-   "en": "hot"
+   "en": "hot",
+   "pic": "hot-face"
   },
   {
    "form": "mračno",
@@ -6352,13 +6553,17 @@
    "form": "kiša",
    "lemma": "kiša",
    "en": "rain",
-   "g": "f"
+   "g": "f",
+   "pic": "cloud-with-rain",
+   "clear": true
   },
   {
    "form": "snijeg",
    "lemma": "snijeg",
    "en": "snow",
-   "g": "m"
+   "g": "m",
+   "pic": "snowflake",
+   "clear": true
   },
   {
    "form": "puše",
@@ -6370,7 +6575,9 @@
    "form": "vjetar",
    "lemma": "vjetar",
    "en": "wind",
-   "g": "m"
+   "g": "m",
+   "pic": "wind-face",
+   "clear": true
   },
   {
    "form": "vani",

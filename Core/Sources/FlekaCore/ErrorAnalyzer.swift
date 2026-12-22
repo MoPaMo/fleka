@@ -8,7 +8,7 @@ public enum PracticeMode: String, Codable, Sendable, CaseIterable {
 public extension Exercise {
     var mode: PracticeMode {
         switch type {
-        case .meaning?, .ask?, .pickForm?, .chips?, .spot?, .match?: return .choose
+        case .meaning?, .ask?, .picture?, .pickForm?, .chips?, .spot?, .match?: return .choose
         case .build?: return .build
         case .hear?, .listen?: return .listen
         case .speak?: return .speak
@@ -92,6 +92,7 @@ public struct ErrorAnalyzer: Sendable {
 
     public func tested(_ exercise: Exercise) -> Set<String> {
         guard exercise.mode != .speak else { return [] }  // the sentence is on screen
+        if exercise.type == .picture { return Set([vocabulary.pictured(in: exercise).map { SpotKey.word($0.lemma).raw }].compactMap { $0 }) }
         let points = Set(exercise.points ?? [])
         var keys: Set<String> = []
         if let main = exercise.points?.first { keys.insert(SpotKey.point(main).raw) }
@@ -150,6 +151,10 @@ public struct ErrorAnalyzer: Sendable {
         let answer = exercise.acceptedAnswers.first
         let points = Set(exercise.points ?? [])
 
+        if exercise.type == .picture {
+            let lemma = vocabulary.pictured(in: exercise)?.lemma
+            return [Finding(key: lemma.map { SpotKey.word($0).raw }, cause: gaveUp ? .gaveUp : .word, expected: lemma)]
+        }
         if gaveUp {
             var key = point
             if exercise.type == .pickForm || exercise.type == .chips, let option = exercise.answer {
@@ -281,7 +286,7 @@ public enum Blame {
     /// them alone; an error on another rule does too (see `movedResults`).
     public static func results(_ attempts: [Attempt]) -> [String: PointResult] {
         var out: [String: PointResult] = [:]
-        for attempt in attempts where attempt.exercise.mode != .speak {
+        for attempt in attempts where attempt.exercise.mode != .speak && attempt.exercise.type != .picture {
             let points = attempt.exercise.points ?? []
             if attempt.right {
                 for point in points {

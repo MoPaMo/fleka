@@ -411,16 +411,39 @@ struct WordTile: View {
 
 /// A selectable answer: an outlined card that turns blue when picked, then green or red.
 struct OptionButton: View {
-    enum Look { case idle, selected, correct, wrong }
+    enum Look {
+        case idle, selected, correct, wrong
+
+        var border: Color {
+            switch self {
+            case .idle: return Theme.line
+            case .selected: return Theme.blue
+            case .correct: return Theme.green
+            case .wrong: return Theme.red
+            }
+        }
+
+        var fill: Color {
+            switch self {
+            case .idle: return Theme.bg
+            case .selected: return Theme.blueTint
+            case .correct: return Theme.greenTint
+            case .wrong: return Theme.redTint
+            }
+        }
+    }
 
     let text: AttributedString
+    /// Shown instead of the text, which VoiceOver still reads.
+    let picture: String?
     let look: Look
     /// Takes the height of its row, with at most two lines: for the pairs game.
     let fills: Bool
     let action: () -> Void
 
-    init(text: String, look: Look, fills: Bool = false, action: @escaping () -> Void) {
+    init(text: String, picture: String? = nil, look: Look, fills: Bool = false, action: @escaping () -> Void) {
         self.text = AttributedString(text)
+        self.picture = picture
         self.look = look
         self.fills = fills
         self.action = action
@@ -428,27 +451,10 @@ struct OptionButton: View {
 
     init(rich text: AttributedString, look: Look, action: @escaping () -> Void) {
         self.text = text
+        picture = nil
         self.look = look
         self.fills = false
         self.action = action
-    }
-
-    private var border: Color {
-        switch look {
-        case .idle: return Theme.line
-        case .selected: return Theme.blue
-        case .correct: return Theme.green
-        case .wrong: return Theme.red
-        }
-    }
-
-    private var fill: Color {
-        switch look {
-        case .idle: return Theme.bg
-        case .selected: return Theme.blueTint
-        case .correct: return Theme.greenTint
-        case .wrong: return Theme.redTint
-        }
     }
 
     private var ink: Color {
@@ -462,24 +468,31 @@ struct OptionButton: View {
 
     var body: some View {
         Button(action: action) {
-            Text(text)
-                .font(Theme.font(19, .semibold, relativeTo: .title3))
-                .multilineTextAlignment(.center)
-                .lineLimit(fills ? 2 : nil)
-                .minimumScaleFactor(fills ? 0.7 : 1)
-                .padding(.horizontal, fills ? 10 : 16)
-                .padding(.vertical, 14)
+            Group {
+                if let picture {
+                    PictureView(name: picture, size: 48).padding(.vertical, 6)
+                } else {
+                    Text(text)
+                        .font(Theme.font(19, .semibold, relativeTo: .title3))
+                        .multilineTextAlignment(.center)
+                        .lineLimit(fills ? 2 : nil)
+                        .minimumScaleFactor(fills ? 0.7 : 1)
+                        .padding(.horizontal, fills ? 10 : 16)
+                        .padding(.vertical, 14)
+                }
+            }
                 .frame(maxWidth: .infinity, minHeight: fills ? 64 : 58, maxHeight: fills ? .infinity : nil)
                 .foregroundStyle(ink)
                 .background(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(fill)
-                        .shadow(color: border, radius: 0, x: 0, y: 2)
+                        .fill(look.fill)
+                        .shadow(color: look.border, radius: 0, x: 0, y: 2)
                 )
-                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(border, lineWidth: 2))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(look.border, lineWidth: 2))
                 .padding(.bottom, 2)
         }
         .buttonStyle(PressableStyle())
+        .accessibilityLabel(Text(text))
         .accessibilityAddTraits(look == .selected ? .isSelected : [])
         .accessibilityValue(look == .correct ? "correct" : look == .wrong ? "wrong" : "")
     }
