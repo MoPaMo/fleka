@@ -214,9 +214,9 @@ struct JourneyView: View {
         [0, 44, 70, 44, 0, -44, -70, -44][index % 8]
     }
 
+    /// Two of the cast stand by each chapter's path; everyone has had a turn before anyone comes back.
     static func cast(for chapter: Chapter, index: Int) -> Cast {
-        let all: [Cast] = [.ana, .ivan, .baka, .fleka]
-        return all[(chapter.number + index / 4) % all.count]
+        Cast.allCases[(2 * chapter.number + index / 4) % Cast.allCases.count]
     }
 }
 

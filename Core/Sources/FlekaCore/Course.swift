@@ -135,7 +135,7 @@ public struct StoryLine: Codable, Sendable, Equatable, Identifiable {
     public let id: String
     public let hr: String
     public let en: String
-    /// ana, ivan, baka or fleka; nil is the narrator.
+    /// ana, ivan, baka, fleka, goran, ivana or luka; nil is the narrator.
     public let who: String?
     /// A question about what you've just read.
     public let ask: TeachQuestion?

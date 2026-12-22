@@ -6,9 +6,17 @@ enum CastMood: Equatable {
     case neutral, happy, sad
 }
 
-/// The people who say the lesson sentences: Ana, Ivan, baka Mara and Fleka.
+/// Everyone who says the lesson sentences. The raw value is their image; tools/art/draw_fleka.py draws them.
 enum Cast: String, CaseIterable {
     case ana = "CastAna", ivan = "CastIvan", baka = "CastBaka", fleka = "Fleka"
+    case goran = "CastGoran", ivana = "CastIvana", luka = "CastLuka"
+
+    /// Whoever a story line names, which is their image without "Cast": ana, goran, fleka. Nil is the narrator.
+    init?(who: String?) {
+        guard let cast = Self.allCases.first(where: { $0.rawValue.replacingOccurrences(of: "Cast", with: "").lowercased() == who })
+        else { return nil }
+        self = cast
+    }
 
     var name: String {
         switch self {
@@ -16,6 +24,9 @@ enum Cast: String, CaseIterable {
         case .ivan: return "Ivan"
         case .baka: return "Baka Mara"
         case .fleka: return "Fleka"
+        case .goran: return "Goran"
+        case .ivana: return "Ivana"
+        case .luka: return "Luka"
         }
     }
 
@@ -42,7 +53,7 @@ enum Cast: String, CaseIterable {
     static func pick(_ key: String) -> Cast {
         var hash: UInt32 = 2_166_136_261
         for byte in key.utf8 { hash = (hash ^ UInt32(byte)) &* 16_777_619 }
-        return [.ana, .ivan, .baka, .fleka][Int(hash % 4)]
+        return allCases[Int(hash % UInt32(allCases.count))]
     }
 }
 

@@ -529,7 +529,7 @@ def P(pid, title, rule, *cards, goal=None):
 
 
 def L(who, hr, en, ask=None, sense=None):
-    """A line of a story. who = ana, ivan, baka, fleka or none (the narrator); ask = a question that follows it."""
+    """A line of a story. who = ana, ivan, baka, fleka, goran, ivana, luka or none (the narrator); ask = a question that follows it."""
     return {"who": who, "hr": hr, "en": en, "ask": ask, "sense": sense}
 
 
