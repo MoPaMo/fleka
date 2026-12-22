@@ -35,7 +35,7 @@ struct SentenceBubble: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .top, spacing: 6) {
                     SpeakerGlyph(action: play)
-                    HintText(text: text, vocabulary: model.vocabulary, newWords: model.newWords,
+                    HintText(text: text, senses: model.sentence(for: exercise)?.senses, vocabulary: model.vocabulary, newWords: model.newWords,
                              only: model.tappable(in: exercise), hidden: hidden, gap: gap) { spoken, words in
                         model.lookUp(words)
                         speaker.say(spoken)

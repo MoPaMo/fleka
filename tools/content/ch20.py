@@ -87,6 +87,11 @@ CH = chapter(20, [
         q=Q("Bojim se ___ psa.", ["velikog", "veliki"], "velikog", "Masculine: -og, just as in *Vidim velikog psa*.", en="I'm afraid of the big dog.")),
       T("After č, ć, š, ž, đ, j it's **-eg** as always. And **ova, ovaj** follow along: kraj **ovog** filma, vrh **ove** planine.",
         q=Q("*vrh* is the top. Vrh ___ planine je bijel.", ["ove", "ovu"], "ove", "planina is feminine: -e, -e.", en="The top of this mountain is white.")),
+      T("Time to look back. Every noun you know has four forms, and each one has its job:",
+        table=[["**kava**", "**film**", "who does it"], ["kav**u**", "film", "what you see or drink"], ["kav**i**", "film**u**", "where, to whom"],
+               ["kav**e**", "film**a**", "of, at, because of"]],
+        title="All four forms", q=Q("Three forms of *baka*, one place. Ana je kod ___.", ["bake", "baki", "baku"], "bake",
+                                    "kod takes the of-form. bak**u** is who you see, bak**i** is who you give a present to.", en="Ana is at Grandma's.")),
       goal="Order a glass of cold water."),
 ], {
     "title": "The genitive: of, at, because of",
@@ -95,11 +100,12 @@ CH = chapter(20, [
         "kod (at someone's place, with), zbog (because of) and bojati se (be afraid of) take this form: kod bake, zbog kiše, Bojim se psa.",
         "kod kuće is at home, like doma. Ključ je kod Ane: Ana has the key.",
         "When the owner is more than one word, it follows the thing: auto moje sestre, kuća mog brata.",
+        "The table shows all four forms side by side. Come back to it whenever you aren't sure which ending you need.",
         "Adjectives: -e for feminine nouns, -og (or -eg) for the others: čaša hladne vode, kraj dobrog filma.",
     ],
-    "table": {"head": ["", "of ...", "example"], "rows": [
-        ["voda", "vode", "čaša vode"], ["film", "filma", "kraj filma"], ["vino", "vina", "čaša vina"],
-        ["moja sestra", "moje sestre", "auto moje sestre"], ["moj brat", "mog brata", "kod mog brata"]]},
+    "table": {"head": ["Who?", "Whom? What?", "Where? To whom?", "Of what?"], "rows": [
+        ["kava", "kavu", "kavi", "kave"], ["noć", "noć", "noći", "noći"], ["film", "film", "filmu", "filma"],
+        ["brat", "brata", "bratu", "brata"], ["vino", "vino", "vinu", "vina"]]},
     "examples": ["Želim čašu vina.", "Ana je kod bake.", "Zbog kiše smo doma.", "Auto moje sestre je crven."],
 }, [
     # of: -e

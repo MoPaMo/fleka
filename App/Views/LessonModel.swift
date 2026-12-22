@@ -355,7 +355,10 @@ final class LessonModel: ObservableObject {
     /// Shows the next line, or ends the story.
     func nextStoryLine() {
         guard let story = plan.story else { return }
-        if storyLine < story.lines.count { seenNow.formUnion(vocabulary.words(in: story.lines[storyLine].hr).map(\.lemma)) }
+        if storyLine < story.lines.count {
+            let line = story.lines[storyLine]
+            seenNow.formUnion(vocabulary.lemmas(in: line.hr, senses: line.senses))
+        }
         storyLine += 1
         if storyLine >= story.lines.count {
             xp += 5

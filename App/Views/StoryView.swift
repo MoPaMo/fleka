@@ -124,7 +124,7 @@ struct StoryLineView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .top, spacing: 6) {
                 SpeakerGlyph(size: 20) { speaker.say(line.hr) }
-                HintText(text: line.hr, vocabulary: model.vocabulary, newWords: model.newWords) { spoken, words in
+                HintText(text: line.hr, senses: line.senses, vocabulary: model.vocabulary, newWords: model.newWords) { spoken, words in
                     model.lookUp(words)
                     speaker.say(spoken)
                 }

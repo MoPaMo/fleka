@@ -1,0 +1,178 @@
+"""EC 25: they, and several things: pjevaju, jabuke, jezera; hlače, vrata; each other."""
+from fleka import (GENDER, LEX, BITE, L, P, Q, S, Story, T, X, adj, adjectives_get_plural, chapter, decoys, means, noun_a, nouns_get_plural,
+                   senses, verbs_get_they)
+
+noun_a("ptica", "pticu", "ptice", "ptici")
+noun_a("cipela", "cipelu", "cipele", "cipeli")
+adj("otvoren", "otvoren")
+adj("zatvoren", "zatvoren")
+verbs_get_they()
+nouns_get_plural()
+adjectives_get_plural()
+for word in ("hlače", "naočale", "vrata", "novine"):
+    LEX[word] = [[word, "N/A pl"]]
+means("""
+ptica: bird
+cipela: shoe
+hlače: trousers
+naočale: glasses (to see with)
+vrata: door
+novine: newspaper
+otvoren: open
+zatvoren: closed
+""")
+senses("""
+se²: each other
+te²: those
+""")
+decoys("""
+otvorena: zatvorena
+zatvorena: otvorena
+hlače: majice
+naočale: cipele
+vrata > vrat
+novine: knjige
+""")
+
+CH = chapter(25, [
+    P("they", "They sing, they work", "For they, -a becomes -aju, -i becomes -e, and -e becomes -u: pjevaju, rade, piju.",
+      T("Ana sings, Ivan sings. Together, they get a long ending:",
+        table=[["Ana pjev**a**.", "Ana is singing."], ["Ana i Ivan pjev**aju**.", "Ana and Ivan are singing."]],
+        q=Q("Mama i tata ___ televiziju.", ["gledaju", "gleda"], "gledaju", "Two people, and gleda ends in -a: gled**aju**.", en="Mom and Dad are watching TV.")),
+      T("You can leave out who it is, as always: **Čekaju nas.** They're waiting for us.",
+        q=Q("*Imaju novi auto.* Who has a new car?", ["they", "I", "you"], "they", "ima, im**aju**: they have.")),
+      BITE,
+      T("With the other endings, the last letter changes:",
+        table=[["rad**i**", "rad**e**", "they work"], ["pij**e**", "pij**u**", "they drink"], ["id**e**", "id**u**", "they go"]],
+        q=Q("govoriti (govori): They don't speak German. Ne ___ njemački.", ["govore", "govoriju"], "govore", "-i becomes **-e**: govor**e**.")),
+      T("It sounds upside down: **radi** is one person, **rade** is several. **piše** is one, **pišu** is several.",
+        q=Q("Ana i Ivan ___ u Njemačkoj. (živjeti, živi)", ["žive", "živi"], "žive", "živi, žive: -i becomes -e.", en="Ana and Ivan live in Germany.")),
+      goal="Say what several people are doing."),
+    P("pl", "Apples and lakes", "Feminine and neuter nouns look like their of-form when there are several: jabuke, noći, sela, pisma.",
+      T("One apple is **jabuka**. For several, there's nothing new to learn. You already know the form from **sok od jabuke**:",
+        table=[["jabuk**a**", "jabuk**e**", "apples"], ["mačk**a**", "mačk**e**", "cats"], ["knjig**a**", "knjig**e**", "books"]],
+        q=Q("*The women are dancing.* ___ plešu.", ["Žene", "Žena"], "Žene", "One is žena, several are žen**e**. And plešu says *they*, too.")),
+      T("The form stays the same when they are the object: **Volim jabuke.** So jabuk**e** can mean *apples* or *of an apple*.",
+        q=Q("*Čitam knjige.* How many books?", ["several", "one"], "several", "One would be knjig**u**. The rest of the sentence shows which job -e has.")),
+      BITE,
+      T("The same trick works for neuter nouns and for the feminine ones without -a:",
+        table=[["pism**o**", "pism**a**", "letters"], ["jezer**o**", "jezer**a**", "lakes"], ["riječ", "riječ**i**", "words"]],
+        q=Q("*Ana is writing letters.* Ana piše ___.", ["pisma", "pisme"], "pisma", "pismo is neuter: pism**a**.")),
+      T("**To su** ... is *Those are ...*: **To su pisma od bake.** Men and other masculine words are more complicated. They wait until chapter 29.",
+        q=Q("*Those are my books.* ___ moje knjige.", ["To su", "To je"], "To su", "Several books: su. *to* itself never changes.")),
+      goal="Talk about more than one of a thing."),
+    P("adj-pl", "The apples are red", "Adjectives copy the noun: -e for several feminine things (jabuke su crvene), -a for several neuter ones (jezera su duboka).",
+      T("Adjectives rhyme again. For feminine nouns that's **-e**, also for those that end in -i:",
+        table=[["Jabuk**e** su crven**e**.", "The apples are red."], ["Noći su dug**e**.", "The nights are long."]],
+        q=Q("Karte su ___.", ["skupe", "skupa"], "skupe", "karta, karte: skup**e**.", en="The tickets are expensive.")),
+      T("**moj, ovaj, taj** and friends do it too: **moje** knjige, **ove** cipele.",
+        q=Q("*Whose are these shoes?* Čije su ___ cipele?", ["ove", "ova"], "ove", "cipele is feminine: ov**e**, and čij**e** too.")),
+      BITE,
+      T("Several neuter things take **-a** everywhere:",
+        table=[["Jezer**a** su dubok**a**.", "The lakes are deep."], ["Pism**a** su kratk**a**.", "The letters are short."]],
+        q=Q("Sela su ___.", ["mala", "male"], "mala", "sel**o**, sel**a**: mal**a**. It looks like the feminine ending, but the su tells you there are several.", en="The villages are small.")),
+      goal="Describe several things."),
+    P("only-pl", "Trousers, glasses, doors", "hlače, naočale, vrata and novine are always plural: Gdje su moje naočale? Vrata su otvorena.",
+      T("English has *trousers* and *glasses*, which are always several. Croatian has the same, and two more:",
+        table=[["**hlače**", "trousers"], ["**naočale**", "glasses"], ["**vrata**", "a door"], ["**novine**", "a newspaper"]],
+        q=Q("*Where are my glasses?* Gdje ___ moje naočale?", ["su", "je"], "su", "Always plural, even if it's just one pair: su.")),
+      T("**vrata** takes -a like jezera, the other three take -e:",
+        table=[["Vrata su otvoren**a**.", "The door is open."], ["Hlače su skup**e**.", "The trousers are expensive."]],
+        q=Q("*The door is closed.* Vrata su ___.", ["zatvorena", "zatvoreno"], "zatvorena", "One door, but plural in Croatian: vrata su zatvoren**a**.")),
+      goal="Find your glasses and close the door."),
+    P("past-pl", "They were, and each other", "In the past, things copy the noun like adjectives do: Ptice su pjevale. Vrata su bila otvorena. With several people, se can be each other.",
+      T("You know **-li** for people and **-le** for women. **-le** also works for all other feminine nouns, and neuter ones take **-la**:",
+        table=[["Ptic**e** su pjeva**le**.", "The birds were singing."], ["Jezer**a** su bi**la** hladna.", "The lakes were cold."]],
+        q=Q("Cipele su ___ skupe.", ["bile", "bili"], "bile", "cipele are feminine: bi**le** skup**e**.", en="The shoes were expensive.")),
+      BITE,
+      T("When several people are involved, **se** can mean *each other*:",
+        table=[["Ana i Ivan **se** vole.", "Ana and Ivan love each other."], ["Vid**imo se**!", "See you!", "we'll see each other"]],
+        de="**Wir sehen uns**: it's the same idea.",
+        q=Q("*Ne poznaju se.*", ["They don't know each other.", "They don't know him."], "They don't know each other.", "se points back at them: each other. *Him* would be ga.")),
+      goal="Tell a story about several people and things."),
+], {
+    "title": "More than one",
+    "paragraphs": [
+        "Feminine and neuter nouns take the same form as after od or čaša: jabuke, noći, sela. It works as subject and as object.",
+        "Adjectives and the past copy the noun: -e and -le for feminine, -a and -la for neuter.",
+        "For they, verbs change their last letter: pjeva – pjevaju, radi – rade, piše – pišu.",
+        "Masculine nouns have a longer plural (filmovi, gradovi). It comes in chapter 29. Until then, look out for it on signs.",
+        "Two people of any kind take -i, as before: Ana i Ivan su umorni.",
+    ],
+    "table": {"head": ["one", "several", "past"], "rows": [
+        ["Mačka je gladna.", "Mačke su gladne.", "Mačke su bile gladne."], ["Jezero je hladno.", "Jezera su hladna.", "Jezera su bila hladna."],
+        ["Ana pjeva.", "Ana i Ivan pjevaju.", "Ana i Ivan su pjevali."]]},
+    "examples": ["Ana i Ivan pjevaju.", "Volim jabuke.", "Jezera su duboka.", "Ptice su pjevale."],
+}, [
+    S("Ana i Ivan pjevaju.", "Ana and Ivan are singing.", "they", pick=("pjevaju", ["pjevaju", "pjeva", "pjevamo"]), mean=["Ana is singing for Ivan."]),
+    S("Mama i tata gledaju televiziju.", "Mom and Dad are watching TV.", "they", pick=("gledaju", ["gledaju", "gleda", "gledate"]), mean=["Mom is watching TV."]),
+    S("Čekaju nas.", "They're waiting for us.", "they", pick=("Čekaju", ["Čekaju", "Čeka", "Čekamo"]), mean=["We're waiting for them."], wrong=["Čeka", "nam"]),
+    S("Goran i Luka igraju nogomet.", "Goran and Luka are playing football.", "they", pick=("igraju", ["igraju", "igra", "igramo"]), mean=["Goran and Luka are watching football."]),
+    S("Imaju novi auto.", "They have a new car.", "they", pick=("Imaju", ["Imaju", "Ima", "Imamo"]), mean=["He has a new car."], alt=["Oni imaju novi auto."]),
+    S("Ne poznaju Anu.", "They don't know Ana.", "they", bite=2, pick=("poznaju", ["poznaju", "poznaje", "poznajem"]), mean=["Ana doesn't know them."]),
+    S("Mama i tata rade.", "Mom and Dad are working.", "they", bite=2, pick=("rade", ["rade", "radi", "radimo"]), mean=["Mom and Dad are sleeping."]),
+    S("Ana i Ivan uče njemački.", "Ana and Ivan are learning German.", "they", bite=2, pick=("uče", ["uče", "uči", "učimo"]), mean=["Ana and Ivan speak German."]),
+    S("Uvijek piju kavu.", "They always drink coffee.", "they", bite=2, pick=("piju", ["piju", "pije", "pijemo"]), mean=["We always drink coffee."]),
+    S("Danas idu na plažu.", "They're going to the beach today.", "they", bite=2, pick=("idu", ["idu", "ide", "idemo"]), alt=["Idu danas na plažu."], mean=["We're going to the beach today."]),
+    S("Žive u Njemačkoj.", "They live in Germany.", "they", bite=2, pick=("Žive", ["Žive", "Živi", "Živimo"]), mean=["She lives in Germany."], alt=["Oni žive u Njemačkoj."]),
+    # Several
+    S("Volim jabuke.", "I like apples.", "pl", pick=("jabuke", ["jabuke", "jabuka", "jabuku"]), mean=["I like this apple."], wrong=["jabuka", "Vole"]),
+    S("Mačke spavaju.", "The cats are sleeping.", "pl", pick=("Mačke", ["Mačke", "Mačka", "Mačku"]), mean=["The cat is sleeping."], wrong=["Mačka", "spava"]),
+    S("Ana čita knjige.", "Ana reads books.", "pl", pick=("knjige", ["knjige", "knjigu", "knjiga"]), mean=["Ana is reading a book."]),
+    S("Žene plešu.", "The women are dancing.", "pl", pick=("plešu", ["plešu", "pleše", "plešem"]), mean=["The woman is dancing."], wrong=["Žena", "pleše"]),
+    S("Trebam karte za koncert.", "I need tickets for the concert.", "pl", pick=("karte", ["karte", "kartu", "karta"]), alt=["Trebaju mi karte za koncert."], mean=["I need a ticket for the concert."]),
+    S("Ana piše pisma.", "Ana writes letters.", "pl", bite=2, pick=("pisma", ["pisma", "pismo", "pismu"]), mean=["Ana is writing a letter."]),
+    S("To su pisma od bake.", "Those are letters from Grandma.", "pl", bite=2, pick=("su", ["su", "je", "smo"]), alt=["Ovo su pisma od bake."], mean=["That's a letter from Grandma."]),
+    S("Vidim jezera.", "I can see the lakes.", "pl", bite=2, pick=("jezera", ["jezera", "jezero", "jezeru"]), mean=["I can see the lake."], wrong=["jezero", "Vide"]),
+    S("Ne razumijem pitanja.", "I don't understand the questions.", "pl", bite=2, pick=("pitanja", ["pitanja", "pitanje", "pitanju"]), mean=["I don't understand the question."], wrong=["pitanje", "razumiju"]),
+    S("Ne znam te riječi.", "I don't know those words.", "pl", bite=2, pick=("riječi", ["riječi", "riječ"]), mean=["I don't know that word."], sense={"te": "te²"}),
+    # Adjectives
+    S("Jabuke su crvene.", "The apples are red.", "adj-pl", pick=("crvene", ["crvene", "crvena", "crveni"]), mean=["The apple is red."]),
+    S("Noći su duge.", "The nights are long.", "adj-pl", pick=("duge", ["duge", "duga", "dugi"]), mean=["The night is long."], wrong=["duga", "je"]),
+    S("Naše mačke su gladne.", "Our cats are hungry.", "adj-pl", pick=("gladne", ["gladne", "gladna", "gladni"]), alt=["Naše su mačke gladne."], mean=["Our cat is hungry."]),
+    S("Učim nove riječi.", "I'm learning new words.", "adj-pl", pick=("nove", ["nove", "novu", "nova"]), mean=["I'm learning a new word."]),
+    S("Čije su ove cipele?", "Whose are these shoes?", "adj-pl", pick=("ove", ["ove", "ovu", "ova"]), mean=["Where are my shoes?"]),
+    S("Jezera su duboka.", "The lakes are deep.", "adj-pl", bite=2, pick=("duboka", ["duboka", "duboke", "duboko"]), mean=["The lake is deep."]),
+    S("Sela su mala.", "The villages are small.", "adj-pl", bite=2, pick=("mala", ["mala", "male", "malo"]), mean=["The village is small."], wrong=["je", "male"]),
+    S("Ova pitanja su teška.", "These questions are difficult.", "adj-pl", bite=2, pick=("teška", ["teška", "teške", "teško"]), alt=["Ova su pitanja teška."], mean=["This question is difficult."]),
+    S("Tvoja pisma su kratka.", "Your letters are short. (to a friend)", "adj-pl", bite=2, pick=("Tvoja", ["Tvoja", "Tvoje", "Tvoj"]), alt=["Tvoja su pisma kratka."], mean=["Your letter is short. (to a friend)"]),
+    # Only plural
+    S("Gdje su moje naočale?", "Where are my glasses?", "only-pl", pick=("su", ["su", "je", "sam"]), mean=["Whose glasses are these?"]),
+    S("Trebam nove hlače.", "I need new trousers.", "only-pl", pick=("nove", ["nove", "novu", "novi"]), alt=["Trebaju mi nove hlače."], mean=["I need a new T-shirt."]),
+    S("Tata čita novine.", "Dad is reading the newspaper.", "only-pl", pick=("novine", ["novine", "knjige", "naočale"]), mean=["Dad is reading a book."]),
+    S("Vrata su otvorena.", "The door is open.", "only-pl", pick=("otvorena", ["otvorena", "otvorene", "otvoreno"]), mean=["The door is closed."]),
+    S("Ove hlače su preskupe.", "These trousers are too expensive.", "only-pl", pick=("Ove", ["Ove", "Ova", "Ovaj"]), alt=["Ove su hlače preskupe."], mean=["These trousers are too short."]),
+    S("Vrata su zatvorena.", "The door is closed.", "only-pl", pick=("su", ["su", "je", "se"]), mean=["The door is open."]),
+    # Past, each other
+    S("Ptice su pjevale.", "The birds were singing.", "past-pl", pick=("pjevale", ["pjevale", "pjevali", "pjevala"]), mean=["The birds are singing."]),
+    S("Mačke su spavale na stolu.", "The cats were sleeping on the table.", "past-pl", pick=("spavale", ["spavale", "spavali", "spavala"]), mean=["The cat was sleeping on the table."]),
+    S("Cipele su bile skupe.", "The shoes were expensive.", "past-pl", pick=("bile", ["bile", "bila", "bili"]), mean=["The shoes are expensive."]),
+    S("Vrata su bila otvorena.", "The door was open.", "past-pl", pick=("bila", ["bila", "bile", "bilo"]), mean=["The door is open."]),
+    S("Jezera su bila hladna.", "The lakes were cold.", "past-pl", pick=("bila", ["bila", "bile", "bili"]), mean=["The lakes are cold."]),
+    S("Ana i Ivan se vole.", "Ana and Ivan love each other.", "past-pl", bite=2, pick=("vole", ["vole", "voli", "volimo"]), mean=["Ana loves Ivan's sister."], sense={"se": "se²"}),
+    S("Ne poznaju se.", "They don't know each other.", "past-pl", bite=2, pick=("se", ["se", "ga", "im"]), mean=["They don't know him."], wrong=["ga", "poznaje"], sense={"se": "se²"}),
+    S("Vidimo se sutra!", "See you tomorrow!", "past-pl", bite=2, pick=("se", ["se", "ga", "nas"]), mean=["See you tonight!"], sense={"se": "se²"}),
+    S("Kada se vidimo?", "When will we see each other?", "past-pl", bite=2, pick=("vidimo", ["vidimo", "vidim", "vide"]), alt=["Kad se vidimo?"], mean=["When will they see us?"], sense={"se": "se²"}),
+    S("Goran i Luka se dobro poznaju.", "Goran and Luka know each other well.", "past-pl", bite=2, pick=("poznaju", ["poznaju", "poznaje", "poznajemo"]), alt=["Goran i Luka dobro se poznaju."],
+      mean=["Goran and Luka are good friends of ours."], sense={"se": "se²"}),
+    # Practice
+    X("Moje naočale su bile u torbi.", "My glasses were in the bag.", "past-pl", pick=("bile", ["bile", "bila"]), alt=["Moje su naočale bile u torbi."], mean=["My glasses are in the bag."]),
+    X("Ne razumiju me.", "They don't understand me.", "they", bite=2, pick=("razumiju", ["razumiju", "razumije"]), mean=["I don't understand them."], wrong=["mi", "razumije"]),
+    X("Anine cipele su crvene.", "Ana's shoes are red.", "adj-pl", pick=("Anine", ["Anine", "Anina"]), alt=["Anine su cipele crvene."], mean=["Ana's bag is red."]),
+    X("Nedostaju mi Ana i Ivan.", "I miss Ana and Ivan.", "they", pick=("Nedostaju", ["Nedostaju", "Nedostaje"]), alt=["Ana i Ivan mi nedostaju.", "Fale mi Ana i Ivan."], mean=["Ana and Ivan miss me."]),
+    X("Ptice pjevaju od jutra do večeri.", "The birds sing from morning till evening.", "pl", pick=("Ptice", ["Ptice", "Ptica"]), mean=["The bird sings in the evening."]),
+    X("Goran i Luka se vraćaju s posla.", "Goran and Luka are coming back from work.", "they", pick=("vraćaju", ["vraćaju", "vraća"]), mean=["Goran and Luka are going to work."]),
+    X("Sinoć su vrata bila zatvorena.", "The door was closed last night.", "past-pl", pick=("bila", ["bila", "bilo"]), alt=["Vrata su sinoć bila zatvorena."], mean=["The door was open last night."]),
+    X("Naša jezera su lijepa.", "Our lakes are beautiful.", "adj-pl", bite=2, pick=("lijepa", ["lijepa", "lijepe"]), alt=["Naša su jezera lijepa."], mean=["Our lake is beautiful."]),
+], Story("Fleka i mačke", "Fleka and the cats",
+    L("baka", "Gdje su moje naočale?", "Where are my glasses?"),
+    L("ivan", "Jučer su bile na stolu.", "They were on the table yesterday."),
+    L("ana", "Vrata su otvorena! Fleka nije doma!", "The door is open! Fleka isn't at home!",
+      ask=("What has Ana noticed?", ["The door is open.", "The door is closed."], "The door is open.", "Vrata su otvoren**a**: one door, but plural.")),
+    L("ivan", "Evo ga! Čije su te mačke?", "Here he is! Whose are those cats?", sense={"te": "te²"},
+      ask=("Who is with Fleka?", ["cats", "one cat"], "cats", "mačk**e**: more than one.")),
+    L("ana", "Mačke se ne boje psa?", "The cats aren't afraid of the dog?"),
+    L("baka", "Fleka ima moje naočale!", "Fleka has my glasses!",
+      ask=("Where are the glasses?", ["Fleka has them.", "on the table"], "Fleka has them.", "Mystery solved.")),
+    L(None, "Fleka i mačke se vole.", "Fleka and the cats love each other.", sense={"se": "se²"}),
+))

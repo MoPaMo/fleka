@@ -62,7 +62,10 @@ public struct Diagnosis: Sendable, Equatable {
         "fem DL": "the form with -oj", "masc or neut DL": "the form with -om", "fem G": "the form with -e",
         "fem G, or plural (only women)": "the form with -e", "neut, or fem G": "the form with -e",
         "neut, fem G, or plural (only women)": "the form with -e", "A, male person or animal, or G": "the form with -og",
-        "N": "the form for whoever does it", "A": "the object form",
+        "N": "the form for whoever does it", "A": "the object form", "DL": "the form for *to whom*",
+        "N/A pl": "the form for several", "fem G, or fem plural": "the form with -e", "neut, fem G, or fem plural": "the form with -e",
+        "fem, or neut plural": "the form with -a", "past, he": "the past of a man", "past, she": "the past of a woman",
+        "past, it": "the past of *it*", "past, men or mixed": "the past of several people", "past, women": "the past of several women",
     ]
 }
 

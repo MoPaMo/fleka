@@ -178,11 +178,12 @@ struct HintText: View {
 
     /// Croatian. Every word of a fixed phrase like laku noć shows "good night". `only` limits what can be tapped, and
     /// `hidden` is a word that is the answer, so its meaning isn't given away.
-    init(text: String, vocabulary: Vocabulary, newWords: Set<String> = [], only: Set<String>? = nil, hidden: String? = nil,
+    /// `senses` are the words that mean something else in this sentence.
+    init(text: String, senses: [String: String]? = nil, vocabulary: Vocabulary, newWords: Set<String> = [], only: Set<String>? = nil, hidden: String? = nil,
          gap: String? = nil, size: CGFloat = 19, lookUp: @escaping (String, [Word]) -> Void) {
         let tokens = text.split(separator: " ").map(String.init)
         self.tokens = tokens
-        words = zip(tokens, vocabulary.lookup(tokens.map(Self.core))).map { token, word in
+        words = zip(tokens, vocabulary.lookup(tokens.map(Self.core), senses: senses)).map { token, word in
             guard let word, Self.core(token) != hidden, only?.contains(word.lemma) ?? true else { return [] }
             return [word]
         }

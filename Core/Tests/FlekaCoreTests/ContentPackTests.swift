@@ -133,20 +133,36 @@ final class ContentPackTests: XCTestCase {
         let chapters = try ContentTests.loadChapters()
         let vocabulary = Vocabulary(chapters: chapters)
         let analyzer = ErrorAnalyzer(chapters: chapters)
-        let all = chapters.flatMap(\.exercises).filter { $0.type == .picture }
-        XCTAssertGreaterThan(all.count, 200)
-        for exercise in all {
-            let word = try XCTUnwrap(vocabulary.pictured(in: exercise), exercise.id)
-            XCTAssertEqual(vocabulary.words(of: exercise).filter { $0.clear == true }.count, 1, "\(exercise.id): two pictures could fit")
-            XCTAssertEqual(analyzer.tested(exercise), [SpotKey.word(word.lemma).raw])
+        XCTAssertGreaterThan(vocabulary.pictures.count, 60)
+        var generator = SeededGenerator(seed: 3)
+        for word in vocabulary.pictures {
+            for naming in [false, true] {
+                let question = try XCTUnwrap(LessonPlanner.pictureQuestion(word, naming: naming, known: vocabulary.pictures, all: vocabulary.pictures,
+                                                                           using: &generator), word.lemma)
+                XCTAssertEqual(vocabulary.pictured(in: question), word)
+                XCTAssertEqual(question.prompt, question.answer == word.name ? word.pic : word.name)
+                let options = try XCTUnwrap(question.options)
+                XCTAssertEqual(Set(options).count, 4, question.id)
+                XCTAssertTrue(options.contains(try XCTUnwrap(question.answer)), question.id)
+                for other in vocabulary.pictures where other.lemma != word.lemma && other.looksLike(word) {
+                    XCTAssertFalse(options.contains(other.name) || options.contains(other.pic ?? ""), "\(question.id): \(other.lemma) looks the same")
+                }
+                XCTAssertEqual(analyzer.tested(question), [SpotKey.word(word.lemma).raw])
+            }
         }
-        let missed = Attempt(exercise: all[0], right: false, findings: analyzer.findings(for: all[0], typed: nil, result: nil, known: []))
-        XCTAssertTrue(Blame.results([missed, Attempt(exercise: all[1], right: true)]).isEmpty, "the grammar rule isn't rated")
+        // With few words of its kind known, the pictures are the options: words you haven't met would give it away.
+        let dog = try XCTUnwrap(vocabulary.pictures.first { $0.lemma == "pas" })
+        let early = try XCTUnwrap(LessonPlanner.pictureQuestion(dog, naming: true, known: [dog], all: vocabulary.pictures, using: &generator))
+        XCTAssertEqual(early.prompt, "pas")
+
+        let missed = Attempt(exercise: early, right: false, findings: analyzer.findings(for: early, typed: nil, result: nil, known: []))
+        XCTAssertTrue(Blame.results([missed]).isEmpty, "no grammar rule is rated")
         var progress = CourseProgress()
         var summary = LessonSummary(xp: 5)
         summary.attempts = [missed]
         progress.finish(summary, now: Date())
-        XCTAssertEqual(Array(progress.lookups.keys), [vocabulary.pictured(in: all[0])?.lemma].compactMap { $0 }, "it joins your words")
+        XCTAssertEqual(Array(progress.lookups.keys), ["pas"], "it joins your words")
+        XCTAssertNotNil(progress.lookedUpWords(chapters: chapters).first?.sentence, "with an example")
     }
 
     func testAtMostOnePictureALesson() {

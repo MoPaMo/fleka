@@ -101,11 +101,12 @@ final class ContentTests: XCTestCase {
         let chapters = try loadChapters()
         let vocabulary = Vocabulary(chapters: chapters)
         for chapter in chapters {
-            let texts = chapter.sentences.map { ($0.id, $0.hr) } + (chapter.story?.lines ?? []).map { ($0.id, $0.hr) }
-            for (id, text) in texts {
+            let texts = chapter.sentences.map { ($0.id, $0.hr, $0.senses) } + (chapter.story?.lines ?? []).map { ($0.id, $0.hr, $0.senses) }
+            for (id, text, senses) in texts {
                 let tokens = Normalizer.displayTokens(text)
-                for (token, word) in zip(tokens, vocabulary.lookup(tokens)) {
+                for (token, word) in zip(tokens, vocabulary.lookup(tokens, senses: senses)) {
                     XCTAssertNotNil(word, "\(id): no meaning for \(token)")
+                    if let sense = senses?[token.lowercased()] { XCTAssertEqual(word?.form, sense, "\(id): no entry for \(sense)") }
                 }
             }
             for point in chapter.grammarPoints {

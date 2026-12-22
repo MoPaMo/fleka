@@ -39,7 +39,7 @@ extension CourseProgress {
         for (lemma, sentence) in needed where !LessonPlanner.unpaired.contains(lemma) {
             var entry = lookups[lemma] ?? WordLookup()
             if entry.days.last != today { entry.days.append(today) }
-            entry.sentence = sentence
+            if !sentence.isEmpty || entry.sentence == nil { entry.sentence = sentence }
             entry.knownDays = []
             lookups[lemma] = entry
         }
@@ -58,7 +58,13 @@ extension CourseProgress {
         for word in chapters.flatMap({ $0.words ?? [] }) where words[word.lemma] == nil { words[word.lemma] = word }
         let list = lookups.compactMap { lemma, lookup -> LookedUpWord? in
             guard let word = words[lemma] else { return nil }
-            let sentence = lookup.sentence.flatMap { id in chapters.lazy.compactMap { $0.sentence(id) }.first }
+            var sentence = lookup.sentence.flatMap { id in chapters.lazy.compactMap { $0.sentence(id) }.first }
+            if sentence == nil {  // missed in a picture question: the first sentence it came up in
+                let forms = Set(chapters.lazy.flatMap { $0.words ?? [] }.filter { $0.lemma == lemma }.map(\.form))
+                sentence = chapters.lazy.flatMap(\.sentences).first {
+                    Normalizer.displayTokens($0.hr).contains { forms.contains($0.lowercased()) }
+                }
+            }
             return LookedUpWord(word: word, lookup: lookup, sentence: sentence)
         }
         return list.sorted { a, b in

@@ -301,6 +301,45 @@
       "answer": "ove",
       "explain": "planina is feminine: -e, -e."
      }
+    },
+    {
+     "text": [
+      "Time to look back. Every noun you know has four forms, and each one has its job:"
+     ],
+     "title": "All four forms",
+     "table": [
+      [
+       "**kava**",
+       "**film**",
+       "who does it"
+      ],
+      [
+       "kav**u**",
+       "film",
+       "what you see or drink"
+      ],
+      [
+       "kav**i**",
+       "film**u**",
+       "where, to whom"
+      ],
+      [
+       "kav**e**",
+       "film**a**",
+       "of, at, because of"
+      ]
+     ],
+     "question": {
+      "prompt": "Three forms of *baka*, one place. Ana je kod ___.",
+      "en": "Ana is at Grandma's.",
+      "options": [
+       "bake",
+       "baki",
+       "baku"
+      ],
+      "answer": "bake",
+      "explain": "kod takes the of-form. bak**u** is who you see, bak**i** is who you give a present to."
+     }
     }
    ],
    "goal": "Order a glass of cold water."
@@ -313,39 +352,46 @@
    "kod (at someone's place, with), zbog (because of) and bojati se (be afraid of) take this form: kod bake, zbog kiše, Bojim se psa.",
    "kod kuće is at home, like doma. Ključ je kod Ane: Ana has the key.",
    "When the owner is more than one word, it follows the thing: auto moje sestre, kuća mog brata.",
+   "The table shows all four forms side by side. Come back to it whenever you aren't sure which ending you need.",
    "Adjectives: -e for feminine nouns, -og (or -eg) for the others: čaša hladne vode, kraj dobrog filma."
   ],
   "table": {
    "head": [
-    "",
-    "of ...",
-    "example"
+    "Who?",
+    "Whom? What?",
+    "Where? To whom?",
+    "Of what?"
    ],
    "rows": [
     [
-     "voda",
-     "vode",
-     "čaša vode"
+     "kava",
+     "kavu",
+     "kavi",
+     "kave"
+    ],
+    [
+     "noć",
+     "noć",
+     "noći",
+     "noći"
     ],
     [
      "film",
-     "filma",
-     "kraj filma"
+     "film",
+     "filmu",
+     "filma"
+    ],
+    [
+     "brat",
+     "brata",
+     "bratu",
+     "brata"
     ],
     [
      "vino",
-     "vina",
-     "čaša vina"
-    ],
-    [
-     "moja sestra",
-     "moje sestre",
-     "auto moje sestre"
-    ],
-    [
-     "moj brat",
-     "mog brata",
-     "kod mog brata"
+     "vino",
+     "vinu",
+     "vina"
     ]
    ]
   },
@@ -692,23 +738,6 @@
     "ec20.of"
    ],
    "sentence": "ec20.s1",
-   "id": "ec20.s1.picture",
-   "kind": "picture",
-   "prompt": "Želim šalicu kave.",
-   "options": [
-    "wine-glass",
-    "beverage-box",
-    "droplet",
-    "hot-beverage"
-   ],
-   "answer": "hot-beverage",
-   "explain": "**kava** = coffee"
-  },
-  {
-   "points": [
-    "ec20.of"
-   ],
-   "sentence": "ec20.s1",
    "id": "ec20.s1.pick",
    "kind": "pickForm",
    "prompt": "Želim šalicu ___.",
@@ -975,23 +1004,6 @@
     "ec20.of"
    ],
    "sentence": "ec20.s3",
-   "id": "ec20.s3.picture",
-   "kind": "picture",
-   "prompt": "Kraj knjige je tužan.",
-   "options": [
-    "closed-book",
-    "envelope",
-    "key",
-    "mobile-phone"
-   ],
-   "answer": "closed-book",
-   "explain": "**knjiga** = book"
-  },
-  {
-   "points": [
-    "ec20.of"
-   ],
-   "sentence": "ec20.s3",
    "id": "ec20.s3.pick",
    "kind": "pickForm",
    "prompt": "Kraj ___ je tužan.",
@@ -1116,23 +1128,6 @@
    ],
    "answer": "The top of the mountain is white.",
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
-  },
-  {
-   "points": [
-    "ec20.of"
-   ],
-   "sentence": "ec20.s4",
-   "id": "ec20.s4.picture",
-   "kind": "picture",
-   "prompt": "Vrh planine je bijel.",
-   "options": [
-    "cityscape",
-    "snow-capped-mountain",
-    "beach-with-umbrella",
-    "hospital"
-   ],
-   "answer": "snow-capped-mountain",
-   "explain": "**planina** = mountain"
   },
   {
    "points": [
@@ -1269,23 +1264,6 @@
     "ec20.of"
    ],
    "sentence": "ec20.s5",
-   "id": "ec20.s5.picture",
-   "kind": "picture",
-   "prompt": "Kuća je na kraju ulice.",
-   "options": [
-    "house",
-    "desert-island",
-    "hospital",
-    "school"
-   ],
-   "answer": "house",
-   "explain": "**kuća** = house, home"
-  },
-  {
-   "points": [
-    "ec20.of"
-   ],
-   "sentence": "ec20.s5",
    "id": "ec20.s5.pick",
    "kind": "pickForm",
    "prompt": "Kuća je na kraju ___.",
@@ -1414,24 +1392,6 @@
    ],
    "answer": "I'd like a glass of wine.",
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
-  },
-  {
-   "points": [
-    "ec20.of"
-   ],
-   "sentence": "ec20.s6",
-   "bite": 2,
-   "id": "ec20.s6.picture",
-   "kind": "picture",
-   "prompt": "Želim čašu vina.",
-   "options": [
-    "beer-mug",
-    "beverage-box",
-    "wine-glass",
-    "droplet"
-   ],
-   "answer": "wine-glass",
-   "explain": "**vino** = wine"
   },
   {
    "points": [
@@ -1712,24 +1672,6 @@
    ],
    "answer": "I need the phone number.",
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
-  },
-  {
-   "points": [
-    "ec20.of"
-   ],
-   "sentence": "ec20.s8",
-   "bite": 2,
-   "id": "ec20.s8.picture",
-   "kind": "picture",
-   "prompt": "Trebam broj telefona.",
-   "options": [
-    "framed-picture",
-    "mobile-phone",
-    "television",
-    "money-bag"
-   ],
-   "answer": "mobile-phone",
-   "explain": "**telefon** = phone"
   },
   {
    "points": [
@@ -2816,24 +2758,6 @@
    ],
    "sentence": "ec20.s16",
    "bite": 2,
-   "id": "ec20.s16.picture",
-   "kind": "picture",
-   "prompt": "Kod kuće sam.",
-   "options": [
-    "house",
-    "hospital",
-    "desert-island",
-    "cityscape"
-   ],
-   "answer": "house",
-   "explain": "**kuća** = house, home"
-  },
-  {
-   "points": [
-    "ec20.kod"
-   ],
-   "sentence": "ec20.s16",
-   "bite": 2,
    "id": "ec20.s16.pick",
    "kind": "pickForm",
    "prompt": "Kod ___ sam.",
@@ -2975,24 +2899,6 @@
    ],
    "sentence": "ec20.s17",
    "bite": 2,
-   "id": "ec20.s17.picture",
-   "kind": "picture",
-   "prompt": "Baka je kod kuće.",
-   "options": [
-    "hospital",
-    "desert-island",
-    "house",
-    "cityscape"
-   ],
-   "answer": "house",
-   "explain": "**kuća** = house, home"
-  },
-  {
-   "points": [
-    "ec20.kod"
-   ],
-   "sentence": "ec20.s17",
-   "bite": 2,
    "id": "ec20.s17.pick",
    "kind": "pickForm",
    "prompt": "Baka je kod ___.",
@@ -3125,24 +3031,6 @@
    ],
    "answer": "Ana has the key.",
    "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
-  },
-  {
-   "points": [
-    "ec20.kod"
-   ],
-   "sentence": "ec20.s18",
-   "bite": 2,
-   "id": "ec20.s18.picture",
-   "kind": "picture",
-   "prompt": "Ključ je kod Ane.",
-   "options": [
-    "key",
-    "t-shirt",
-    "money-bag",
-    "framed-picture"
-   ],
-   "answer": "key",
-   "explain": "**ključ** = key"
   },
   {
    "points": [
@@ -3290,24 +3178,6 @@
    ],
    "sentence": "ec20.s19",
    "bite": 2,
-   "id": "ec20.s19.picture",
-   "kind": "picture",
-   "prompt": "Telefon je kod mame.",
-   "options": [
-    "handbag",
-    "television",
-    "mobile-phone",
-    "framed-picture"
-   ],
-   "answer": "mobile-phone",
-   "explain": "**telefon** = phone"
-  },
-  {
-   "points": [
-    "ec20.kod"
-   ],
-   "sentence": "ec20.s19",
-   "bite": 2,
    "id": "ec20.s19.pick",
    "kind": "pickForm",
    "prompt": "Telefon je kod ___.",
@@ -3448,24 +3318,6 @@
    ],
    "sentence": "ec20.s20",
    "bite": 2,
-   "id": "ec20.s20.picture",
-   "kind": "picture",
-   "prompt": "Torba je kod Gorana.",
-   "options": [
-    "envelope",
-    "television",
-    "ticket",
-    "handbag"
-   ],
-   "answer": "handbag",
-   "explain": "**torba** = bag"
-  },
-  {
-   "points": [
-    "ec20.kod"
-   ],
-   "sentence": "ec20.s20",
-   "bite": 2,
    "id": "ec20.s20.pick",
    "kind": "pickForm",
    "prompt": "Torba je kod ___.",
@@ -3598,23 +3450,6 @@
    ],
    "answer": "We're at home because of the rain.",
    "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
-  },
-  {
-   "points": [
-    "ec20.because"
-   ],
-   "sentence": "ec20.s21",
-   "id": "ec20.s21.picture",
-   "kind": "picture",
-   "prompt": "Zbog kiše smo doma.",
-   "options": [
-    "snowflake",
-    "sun",
-    "wind-face",
-    "cloud-with-rain"
-   ],
-   "answer": "cloud-with-rain",
-   "explain": "**kiša** = rain"
   },
   {
    "points": [
@@ -3894,23 +3729,6 @@
     "ec20.because"
    ],
    "sentence": "ec20.s23",
-   "id": "ec20.s23.picture",
-   "kind": "picture",
-   "prompt": "Ne spavam zbog kave.",
-   "options": [
-    "beverage-box",
-    "hot-beverage",
-    "wine-glass",
-    "droplet"
-   ],
-   "answer": "hot-beverage",
-   "explain": "**kava** = coffee"
-  },
-  {
-   "points": [
-    "ec20.because"
-   ],
-   "sentence": "ec20.s23",
    "id": "ec20.s23.pick",
    "kind": "pickForm",
    "prompt": "Ne spavam zbog ___.",
@@ -4179,23 +3997,6 @@
     "ec20.because"
    ],
    "sentence": "ec20.s25",
-   "id": "ec20.s25.picture",
-   "kind": "picture",
-   "prompt": "Goran ne spava zbog psa.",
-   "options": [
-    "dog-face",
-    "horse-face",
-    "hedgehog",
-    "pig-face"
-   ],
-   "answer": "dog-face",
-   "explain": "**pas** = dog"
-  },
-  {
-   "points": [
-    "ec20.because"
-   ],
-   "sentence": "ec20.s25",
    "id": "ec20.s25.pick",
    "kind": "pickForm",
    "prompt": "Goran ne spava zbog ___.",
@@ -4328,24 +4129,6 @@
    ],
    "answer": "I'm afraid of the dog.",
    "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
-  },
-  {
-   "points": [
-    "ec20.because"
-   ],
-   "sentence": "ec20.s26",
-   "bite": 2,
-   "id": "ec20.s26.picture",
-   "kind": "picture",
-   "prompt": "Bojim se psa.",
-   "options": [
-    "dog-face",
-    "horse-face",
-    "cat-face",
-    "hedgehog"
-   ],
-   "answer": "dog-face",
-   "explain": "**pas** = dog"
   },
   {
    "points": [
@@ -4628,24 +4411,6 @@
    ],
    "sentence": "ec20.s28",
    "bite": 2,
-   "id": "ec20.s28.picture",
-   "kind": "picture",
-   "prompt": "Fleka se boji vode.",
-   "options": [
-    "hot-beverage",
-    "droplet",
-    "beer-mug",
-    "beverage-box"
-   ],
-   "answer": "droplet",
-   "explain": "**voda** = water"
-  },
-  {
-   "points": [
-    "ec20.because"
-   ],
-   "sentence": "ec20.s28",
-   "bite": 2,
    "id": "ec20.s28.pick",
    "kind": "pickForm",
    "prompt": "Fleka se boji ___.",
@@ -4777,24 +4542,6 @@
    ],
    "answer": "I'm not afraid of water.",
    "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
-  },
-  {
-   "points": [
-    "ec20.because"
-   ],
-   "sentence": "ec20.s29",
-   "bite": 2,
-   "id": "ec20.s29.picture",
-   "kind": "picture",
-   "prompt": "Ne bojim se vode.",
-   "options": [
-    "beverage-box",
-    "beer-mug",
-    "hot-beverage",
-    "droplet"
-   ],
-   "answer": "droplet",
-   "explain": "**voda** = water"
   },
   {
    "points": [
@@ -4941,24 +4688,6 @@
    ],
    "sentence": "ec20.s30",
    "bite": 2,
-   "id": "ec20.s30.picture",
-   "kind": "picture",
-   "prompt": "Baka se ne boji psa.",
-   "options": [
-    "horse-face",
-    "dog-face",
-    "hedgehog",
-    "cat-face"
-   ],
-   "answer": "dog-face",
-   "explain": "**pas** = dog"
-  },
-  {
-   "points": [
-    "ec20.because"
-   ],
-   "sentence": "ec20.s30",
-   "bite": 2,
    "id": "ec20.s30.pick",
    "kind": "pickForm",
    "prompt": "Baka se ne boji ___.",
@@ -5091,23 +4820,6 @@
    ],
    "answer": "My sister's car is red.",
    "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
-  },
-  {
-   "points": [
-    "ec20.whose"
-   ],
-   "sentence": "ec20.s31",
-   "id": "ec20.s31.picture",
-   "kind": "picture",
-   "prompt": "Auto moje sestre je crven.",
-   "options": [
-    "passenger-ship",
-    "automobile",
-    "locomotive",
-    "bus"
-   ],
-   "answer": "automobile",
-   "explain": "**auto** = car"
   },
   {
    "points": [
@@ -5251,23 +4963,6 @@
     "ec20.whose"
    ],
    "sentence": "ec20.s32",
-   "id": "ec20.s32.picture",
-   "kind": "picture",
-   "prompt": "Kuća moje bake je stara.",
-   "options": [
-    "cityscape",
-    "school",
-    "house",
-    "desert-island"
-   ],
-   "answer": "house",
-   "explain": "**kuća** = house, home"
-  },
-  {
-   "points": [
-    "ec20.whose"
-   ],
-   "sentence": "ec20.s32",
    "id": "ec20.s32.pick",
    "kind": "pickForm",
    "prompt": "Kuća moje ___ je stara.",
@@ -5397,23 +5092,6 @@
    ],
    "answer": "That's my mom's bag.",
    "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
-  },
-  {
-   "points": [
-    "ec20.whose"
-   ],
-   "sentence": "ec20.s33",
-   "id": "ec20.s33.picture",
-   "kind": "picture",
-   "prompt": "To je torba moje mame.",
-   "options": [
-    "coat",
-    "window",
-    "ticket",
-    "handbag"
-   ],
-   "answer": "handbag",
-   "explain": "**torba** = bag"
   },
   {
    "points": [
@@ -5692,24 +5370,6 @@
    ],
    "sentence": "ec20.s35",
    "bite": 2,
-   "id": "ec20.s35.picture",
-   "kind": "picture",
-   "prompt": "Kuća mog brata je nova.",
-   "options": [
-    "hospital",
-    "house",
-    "snow-capped-mountain",
-    "desert-island"
-   ],
-   "answer": "house",
-   "explain": "**kuća** = house, home"
-  },
-  {
-   "points": [
-    "ec20.whose"
-   ],
-   "sentence": "ec20.s35",
-   "bite": 2,
    "id": "ec20.s35.pick",
    "kind": "pickForm",
    "prompt": "Kuća ___ brata je nova.",
@@ -5847,24 +5507,6 @@
    ],
    "answer": "My brother's phone is here.",
    "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
-  },
-  {
-   "points": [
-    "ec20.whose"
-   ],
-   "sentence": "ec20.s36",
-   "bite": 2,
-   "id": "ec20.s36.picture",
-   "kind": "picture",
-   "prompt": "Telefon mog brata je ovdje.",
-   "options": [
-    "coat",
-    "framed-picture",
-    "mobile-phone",
-    "television"
-   ],
-   "answer": "mobile-phone",
-   "explain": "**telefon** = phone"
   },
   {
    "points": [
@@ -6016,24 +5658,6 @@
    ],
    "sentence": "ec20.s37",
    "bite": 2,
-   "id": "ec20.s37.picture",
-   "kind": "picture",
-   "prompt": "Pas mog susjeda uvijek pjeva.",
-   "options": [
-    "fish",
-    "hedgehog",
-    "dog-face",
-    "cat-face"
-   ],
-   "answer": "dog-face",
-   "explain": "**pas** = dog"
-  },
-  {
-   "points": [
-    "ec20.whose"
-   ],
-   "sentence": "ec20.s37",
-   "bite": 2,
    "id": "ec20.s37.pick",
    "kind": "pickForm",
    "prompt": "Pas ___ susjeda uvijek pjeva.",
@@ -6171,24 +5795,6 @@
    ],
    "answer": "That's my friend's car.",
    "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
-  },
-  {
-   "points": [
-    "ec20.whose"
-   ],
-   "sentence": "ec20.s38",
-   "bite": 2,
-   "id": "ec20.s38.picture",
-   "kind": "picture",
-   "prompt": "To je auto mog prijatelja.",
-   "options": [
-    "bus",
-    "passenger-ship",
-    "locomotive",
-    "automobile"
-   ],
-   "answer": "automobile",
-   "explain": "**auto** = car"
   },
   {
    "points": [
@@ -6341,23 +5947,6 @@
     "ec20.adj-g"
    ],
    "sentence": "ec20.s39",
-   "id": "ec20.s39.picture",
-   "kind": "picture",
-   "prompt": "Želim čašu hladne vode.",
-   "options": [
-    "hot-beverage",
-    "droplet",
-    "beverage-box",
-    "beer-mug"
-   ],
-   "answer": "droplet",
-   "explain": "**voda** = water"
-  },
-  {
-   "points": [
-    "ec20.adj-g"
-   ],
-   "sentence": "ec20.s39",
    "id": "ec20.s39.pick",
    "kind": "pickForm",
    "prompt": "Želim čašu ___ vode.",
@@ -6487,23 +6076,6 @@
    ],
    "answer": "I'm afraid of the big dog.",
    "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
-  },
-  {
-   "points": [
-    "ec20.adj-g"
-   ],
-   "sentence": "ec20.s40",
-   "id": "ec20.s40.picture",
-   "kind": "picture",
-   "prompt": "Bojim se velikog psa.",
-   "options": [
-    "cat-face",
-    "rabbit-face",
-    "dog-face",
-    "hedgehog"
-   ],
-   "answer": "dog-face",
-   "explain": "**pas** = dog"
   },
   {
    "points": [
@@ -6768,23 +6340,6 @@
    ],
    "answer": "The top of this mountain is white.",
    "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
-  },
-  {
-   "points": [
-    "ec20.adj-g"
-   ],
-   "sentence": "ec20.s42",
-   "id": "ec20.s42.picture",
-   "kind": "picture",
-   "prompt": "Vrh ove planine je bijel.",
-   "options": [
-    "hotel",
-    "school",
-    "snow-capped-mountain",
-    "hospital"
-   ],
-   "answer": "snow-capped-mountain",
-   "explain": "**planina** = mountain"
   },
   {
    "points": [
@@ -7164,24 +6719,6 @@
    ],
    "answer": "I'd like a glass of red wine.",
    "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
-  },
-  {
-   "points": [
-    "ec20.adj-g"
-   ],
-   "sentence": "ec20.s45",
-   "extra": true,
-   "id": "ec20.s45.picture",
-   "kind": "picture",
-   "prompt": "Želim čašu crnog vina.",
-   "options": [
-    "beer-mug",
-    "droplet",
-    "wine-glass",
-    "hot-beverage"
-   ],
-   "answer": "wine-glass",
-   "explain": "**vino** = wine"
   },
   {
    "points": [
@@ -7616,25 +7153,6 @@
    "sentence": "ec20.s48",
    "bite": 2,
    "extra": true,
-   "id": "ec20.s48.picture",
-   "kind": "picture",
-   "prompt": "Goran živi na kraju grada.",
-   "options": [
-    "cityscape",
-    "desert-island",
-    "hotel",
-    "beach-with-umbrella"
-   ],
-   "answer": "cityscape",
-   "explain": "**grad** = city, town"
-  },
-  {
-   "points": [
-    "ec20.of"
-   ],
-   "sentence": "ec20.s48",
-   "bite": 2,
-   "extra": true,
    "id": "ec20.s48.pick",
    "kind": "pickForm",
    "prompt": "Goran živi na kraju ___.",
@@ -8040,26 +7558,6 @@
    ],
    "answer": "My brother has the car.",
    "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
-  },
-  {
-   "points": [
-    "ec20.whose",
-    "ec20.kod"
-   ],
-   "sentence": "ec20.s51",
-   "bite": 2,
-   "extra": true,
-   "id": "ec20.s51.picture",
-   "kind": "picture",
-   "prompt": "Auto je kod mog brata.",
-   "options": [
-    "locomotive",
-    "automobile",
-    "passenger-ship",
-    "bus"
-   ],
-   "answer": "automobile",
-   "explain": "**auto** = car"
   },
   {
    "points": [
@@ -9427,6 +8925,10 @@
    [
     "vas",
     "A"
+   ],
+   [
+    "vam",
+    "DL"
    ]
   ],
   "prijatelj": [
@@ -9853,7 +9355,7 @@
    "en": "coffee",
    "g": "f",
    "pic": "hot-beverage",
-   "clear": true
+   "group": "drink"
   },
   {
    "form": "kraj",
@@ -9867,7 +9369,7 @@
    "en": "book",
    "g": "f",
    "pic": "closed-book",
-   "clear": true
+   "group": "thing"
   },
   {
    "form": "tužan",
@@ -9887,13 +9389,14 @@
    "en": "mountain",
    "g": "f",
    "pic": "snow-capped-mountain",
-   "clear": true
+   "group": "place"
   },
   {
    "form": "bijel",
    "lemma": "bijel",
    "en": "white",
-   "pic": "white-circle"
+   "pic": "white-circle",
+   "group": "color"
   },
   {
    "form": "kraju",
@@ -9913,7 +9416,7 @@
    "en": "wine",
    "g": "n",
    "pic": "wine-glass",
-   "clear": true
+   "group": "drink"
   },
   {
    "form": "filma",
@@ -9934,7 +9437,7 @@
    "en": "phone",
    "g": "m",
    "pic": "mobile-phone",
-   "clear": true
+   "group": "thing"
   },
   {
    "form": "centru",
@@ -9949,7 +9452,7 @@
    "en": "city, town",
    "g": "m",
    "pic": "cityscape",
-   "clear": true
+   "group": "place"
   },
   {
    "form": "mlijeka",
@@ -9989,7 +9492,7 @@
    "en": "house, home",
    "g": "f",
    "pic": "house",
-   "clear": true
+   "group": "place"
   },
   {
    "form": "ane",
@@ -10013,7 +9516,7 @@
    "en": "rain",
    "g": "f",
    "pic": "cloud-with-rain",
-   "clear": true
+   "group": "weather"
   },
   {
    "form": "snijega",
@@ -10021,7 +9524,7 @@
    "en": "snow",
    "g": "m",
    "pic": "snowflake",
-   "clear": true
+   "group": "weather"
   },
   {
    "form": "bojim",
@@ -10041,7 +9544,7 @@
    "en": "water",
    "g": "f",
    "pic": "droplet",
-   "clear": true
+   "group": "drink"
   },
   {
    "form": "hladne",
