@@ -135,7 +135,9 @@ ALSO = {
 # One-word twins. Each pair is tried on every answer that has the first word.
 SWAPS = [("kada", "kad"), ("nikad", "nikada"), ("jako", "vrlo"), ("skoro", "gotovo"), ("stvarno", "zaista"),
          ("dosta", "prilično"), ("prilično", "dosta"), ("strašno", "užasno"), ("auto", "automobil"),
-         ("televiziju", "TV"), ("što", "šta"), ("opet", "ponovno"), ("opet", "ponovo"), ("još", "još uvijek")]
+         ("televiziju", "TV"), ("što", "šta"), ("opet", "ponovno"), ("opet", "ponovo"), ("još", "još uvijek"),
+         ("mom", "mojem"), ("mog", "mojeg"), ("tvom", "tvojem"), ("tvog", "tvojeg"), ("svom", "svojem"), ("svog", "svojeg"),
+         ("njezin", "njen"), ("njezina", "njena"), ("njezino", "njeno"), ("njezinu", "njenu"), ("njezinog", "njenog")]
 # Where a twin would change the meaning or sound wrong.
 KEEP = {("Jako pada.", "jako"), ("Jako pada kiša.", "jako"), ("Jako puše vjetar.", "jako"), ("Vjetar jako puše.", "jako"),
         ("Jako puše.", "jako")}

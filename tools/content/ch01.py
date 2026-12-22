@@ -19,7 +19,7 @@ novac: money
 čaša: glass
 noć: night
 ručak: lunch
-kuća: house
+kuća: house, home
 škola: school
 šalica: cup, mug
 žena: woman

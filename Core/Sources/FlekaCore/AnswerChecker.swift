@@ -52,13 +52,16 @@ public struct Diagnosis: Sendable, Equatable {
     static func name(_ tags: String) -> String { names[tags] ?? tags }
 
     static let names: [String: String] = [
-        "N sg": "the dictionary form", "N/A sg": "the dictionary form", "A sg": "the object form", "A/G sg": "the object form",
+        "N sg": "the dictionary form", "N/A sg": "the dictionary form", "A sg": "the object form", "A/G sg": "the form in -a",
         "DL sg": "the form for *where* and *to whom*", "G sg": "the *of* form",
         "inf": "the dictionary form", "pres-1": "the *I* form", "pres-2": "the *you* form for a friend", "pres-3": "the *he/she* form",
         "pres-1pl": "the *we* form", "pres-2pl": "the polite *you* form", "pres-3pl": "the *they* form",
         "masc": "masculine", "fem": "feminine", "neut": "neuter", "neut, or plural (only women)": "neuter",
         "masc before a noun, or plural (men or mixed)": "the form with -i", "fem A": "the feminine object form",
         "A, male person or animal": "the object form for someone alive", "plural (only women)": "the form for several women",
+        "fem DL": "the form with -oj", "masc or neut DL": "the form with -om", "fem G": "the form with -e",
+        "fem G, or plural (only women)": "the form with -e", "neut, or fem G": "the form with -e",
+        "neut, fem G, or plural (only women)": "the form with -e", "A, male person or animal, or G": "the form with -og",
         "N": "the form for whoever does it", "A": "the object form",
     ]
 }
@@ -182,12 +185,12 @@ public enum AnswerChecker {
     /// Words glued to the word after them: ne and prepositions.
     static let gluedToNext: Set<String> = [
         "ne", "ni", "u", "na", "za", "oko", "s", "sa", "k", "ka", "kod", "iz", "od", "do", "o", "po", "pri",
-        "prema", "bez", "uz", "kroz", "pod", "nad", "pred", "medu", "izmedu", "preko", "osim", "protiv",
+        "prema", "bez", "uz", "kroz", "pod", "nad", "pred", "medu", "izmedu", "preko", "osim", "protiv", "zbog",
     ]
     /// Question words stay first.
     static let questionWords: Set<String> = [
         "sto", "tko", "koga", "kome", "kamo", "kuda", "gdje", "kada", "kad", "kako", "koliko", "kakav", "kakva",
-        "kakvo", "zasto", "ciji", "koji", "koja", "koje", "odakle",
+        "kakvo", "zasto", "ciji", "cija", "cije", "koji", "koja", "koje", "odakle",
     ]
 
     /// Croatian word order is free, except for second-position words, words glued to the next one,

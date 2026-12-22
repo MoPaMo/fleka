@@ -92,7 +92,14 @@ FEM_A = "fem A"
 ALIVE_A = "A, male person or animal"
 PLURAL_F = "plural (only women)"
 NEUT_SOFT = "neut, or plural (only women)"
+FEM_DL = "fem DL"
+MASC_DL = "masc or neut DL"
 SOFT = ("č", "ć", "š", "ž", "đ", "j")
+# What later chapters add to every adjective: EC 17 the -oj and -om forms, EC 20 the genitive, whose endings
+# are the -e and -og that already mean something else.
+ADJ_LATER = set()
+WITH_G = {PLURAL_F: "fem G, or plural (only women)", NEUT_SOFT: "neut, fem G, or plural (only women)",
+          ALIVE_A: "A, male person or animal, or G"}
 
 
 def adj(m, stem=None, skip=()):
@@ -107,9 +114,46 @@ def adj(m, stem=None, skip=()):
     if not soft:
         fs.append([st + "e", PLURAL_F])
     LEX[m] = [f for f in fs if f[0] not in skip]
+    if "DL" in ADJ_LATER:
+        _dl(LEX[m])
+    if "G" in ADJ_LATER:
+        LEX[m] = [[form, WITH_G.get(tag, tag)] for form, tag in LEX[m]]
 
 
-ADJ_SWAP = {FEM: MASC, NEUT: MASC, NEUT_SOFT: MASC, MASC: FEM, FEM_A: FEM, ALIVE_A: LONG, LONG: MASC, PLURAL_F: LONG}
+def _dl(fs):
+    """Adds -oj and -om (or -em) to an adjective's forms."""
+    fem = next((form for form, tag in fs if tag == FEM), None)
+    if fem and not any(tag == FEM_DL for _, tag in fs):
+        st = fem[:-1]
+        fs += [[st + "oj", FEM_DL], [st + ("em" if st.endswith(SOFT) else "om"), MASC_DL]]
+
+
+def adjectives_get_dl():
+    """From here on every adjective has its forms for where and to whom (EC 17)."""
+    ADJ_LATER.add("DL")
+    for lemma, fs in LEX.items():
+        LEX[lemma] = fs = [list(f) for f in fs]
+        _dl(fs)
+
+
+def adjectives_get_g():
+    """From here on the -e and -og forms also mean *of* (EC 20)."""
+    ADJ_LATER.add("G")
+    for lemma, fs in LEX.items():
+        LEX[lemma] = [[form, WITH_G.get(tag, tag)] for form, tag in fs]
+        # Words like ovaj or njegov had no -e form so far; naše was only neuter.
+        fem = next((form for form, tag in fs if tag == FEM), None)
+        if fem:
+            e = fem[:-1] + "e"
+            if not any(form == e for form, _ in fs):
+                LEX[lemma].append([e, "fem G"])
+            LEX[lemma] = [[form, "neut, or fem G" if form == e and tag == NEUT else tag] for form, tag in LEX[lemma]]
+
+
+ADJ_SWAP = {FEM: MASC, NEUT: MASC, NEUT_SOFT: MASC, MASC: FEM, FEM_A: FEM, ALIVE_A: LONG, LONG: MASC, PLURAL_F: LONG,
+            FEM_DL: FEM_A, MASC_DL: LONG}
+ADJ_SWAP.update({WITH_G[tag]: ADJ_SWAP[tag] for tag in WITH_G})
+ADJ_SWAP.update({"fem G": FEM_A, "neut, or fem G": MASC})
 
 
 # MEANING: lemma -> English. FORM_LEMMA: inflected form (lowercase) -> lemma.
