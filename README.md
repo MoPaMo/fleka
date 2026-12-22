@@ -18,6 +18,7 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 - A lesson brings six new words at most, and you only ever write words you've met.
 - Every lesson warms up with two older items; practice rounds mix in three from earlier chapters. A short story closes the chapter.
 - From EC 5 on, every other chapter has a review step on the path: 14 items on the four chapters before it, the shakiest rules first.
+- Every word can be tapped, in Croatian and in English. `tools/content/taps.py` works out which Croatian words stand behind each English one. Words you look up are kept in Practice → Words and can be exported for Anki.
 - A chapter opens once the one before it is practised. Jumping ahead takes a test on everything in between, with a few hearts.
 - `tools/check/cards.py` finds words that no card has explained, `tools/check/dictionary.py` checks every word and form against open Croatian dictionaries, and `CurriculumTests` walks through the whole course as a learner would.
 

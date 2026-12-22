@@ -156,6 +156,7 @@ struct SpeakerLine<Content: View>: View {
                 .characterFrame(cast, height: height)
             SpeechBubble(content: content)
                 .padding(.bottom, height * 0.28)
+                .layoutPriority(1)  // before the spacer, so text only wraps where the screen ends
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
