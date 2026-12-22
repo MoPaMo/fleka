@@ -61,19 +61,23 @@ final class FlagTests: XCTestCase {
         XCTAssertEqual(progress.errorLog.count, 2)
     }
 
+    func accepts(_ answer: String, for sentence: String) throws -> Bool {
+        let chapter = try XCTUnwrap(Self.chapters.first { $0.sentence(sentence) != nil })
+        let item = try XCTUnwrap(chapter.exercises.first { $0.id == sentence + ".translate" })
+        return AnswerChecker.check(answer, accepted: item.acceptedAnswers, lexicon: chapter.lexicon).accepted
+    }
+
     func testOtherCorrectAnswersAreAccepted() throws {
         let cases = [("ec10.s7", "Ona je zdrava"), ("ec07.s26", "Vraćam se sutra"), ("ec07.s18", "Moje ime je Goran"),
                      ("ec12.s34", "Hvala lijepa"), ("ec13.s31", "Mi smo umorni"), ("ec09.s37", "Kad Ana odlazi u Split"),
                      ("ec14.s24", "Moje je pivo hladno"), ("ec09.s21", "Brod dolazi u pola četiri"), ("ec08.s30", "Toplo je ovdje"),
                      ("ec12.s36", "Dobrodošli u Hrvatsku"), ("ec05.s25", "Ja ne poznajem Darija"), ("ec04.s6", "Nikada ne pijem kavu")]
         for (sentence, answer) in cases {
-            let item = try XCTUnwrap(Self.chapters.flatMap(\.exercises).first { $0.id == sentence + ".translate" })
-            XCTAssertTrue(AnswerChecker.check(answer, accepted: item.acceptedAnswers).accepted, "\(sentence): \(answer)")
+            XCTAssertTrue(try accepts(answer, for: sentence), "\(sentence): \(answer)")
         }
         // Still wrong: the little word first, or no agreement.
         for (sentence, answer) in [("ec07.s26", "Se vraćam sutra"), ("ec10.s7", "Ona je zdrav"), ("ec08.s30", "Je toplo ovdje")] {
-            let item = try XCTUnwrap(Self.chapters.flatMap(\.exercises).first { $0.id == sentence + ".translate" })
-            XCTAssertFalse(AnswerChecker.check(answer, accepted: item.acceptedAnswers).accepted, "\(sentence): \(answer)")
+            XCTAssertFalse(try accepts(answer, for: sentence), "\(sentence): \(answer)")
         }
     }
 }
