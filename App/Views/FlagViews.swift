@@ -26,7 +26,7 @@ struct FlagButton: View {
                 asking = false
                 send(reason, note)
             }
-            .presentationDetents([.medium, .large])
+            .presentationDetents([.fraction(0.74), .large])
         }
         .onAppear {
             // CI screenshots: -showFlag opens the sheet, -sendFlag flags the item.
