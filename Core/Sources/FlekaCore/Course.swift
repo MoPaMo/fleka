@@ -158,6 +158,8 @@ public struct Sentence: Codable, Sendable, Identifiable, Equatable {
     public let hr: String
     public let en: String
     public let audio: AudioHint?
+    /// Behind each word of the English, the Croatian forms it stands for: "mama||kuha|juhu" for "Mom is cooking soup."
+    public var taps: String? = nil
 }
 
 public struct AudioHint: Codable, Sendable, Equatable {

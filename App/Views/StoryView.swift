@@ -124,8 +124,10 @@ struct StoryLineView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .top, spacing: 6) {
                 SpeakerGlyph(size: 20) { speaker.say(line.hr) }
-                HintText(text: line.hr, vocabulary: model.vocabulary, newWords: model.newWords, size: 19,
-                         speak: { speaker.say($0) })
+                HintText(text: line.hr, vocabulary: model.vocabulary, newWords: model.newWords) { spoken, words in
+                    model.lookUp(words)
+                    speaker.say(spoken)
+                }
             }
             if showEnglish {
                 Text(line.en).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)

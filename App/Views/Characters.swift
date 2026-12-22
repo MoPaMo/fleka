@@ -156,42 +156,76 @@ struct SpeakerLine<Content: View>: View {
                 .characterFrame(cast, height: height)
             SpeechBubble(content: content)
                 .padding(.bottom, height * 0.28)
+                .layoutPriority(1)  // before the spacer, so text only wraps where the screen ends
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
-/// A sentence whose words you can tap: dotted underlines, a bubble with the meaning, and the word
-/// spoken. New words are purple; a blank shows the chosen word.
+/// A sentence whose words you can tap: dotted underlines, a bubble with the word and its meaning, and the word spoken.
+/// Croatian or English, it works the same. New words are purple; a blank shows the chosen word.
 struct HintText: View {
-    let text: String
-    /// Finds words and fixed phrases: every word of laku noć shows "good night".
-    let vocabulary: Vocabulary
-    var newWords: Set<String> = []
-    /// A word that is the answer, so its meaning isn't given away.
-    var hidden: String? = nil
-    /// What fills the blank in a pick-the-form sentence.
-    var gap: String? = nil
-    var size: CGFloat = 19
-    var speak: ((String) -> Void)? = nil
+    private let tokens: [String]
+    /// What a tap on each token shows: nothing for the and a, two words where English has one (shaving = brijati + se).
+    private let words: [[Word]]
+    private let newWords: Set<String>
+    private let gap: String?
+    private let size: CGFloat
+    private let isEnglish: Bool
+    private let lookUp: (String, [Word]) -> Void
+    private let closed: () -> Void
 
-    private var tokens: [String] { text.split(separator: " ").map(String.init) }
+    /// Croatian. Every word of a fixed phrase like laku noć shows "good night". `only` limits what can be tapped, and
+    /// `hidden` is a word that is the answer, so its meaning isn't given away.
+    init(text: String, vocabulary: Vocabulary, newWords: Set<String> = [], only: Set<String>? = nil, hidden: String? = nil,
+         gap: String? = nil, size: CGFloat = 19, lookUp: @escaping (String, [Word]) -> Void) {
+        let tokens = text.split(separator: " ").map(String.init)
+        self.tokens = tokens
+        words = zip(tokens, vocabulary.lookup(tokens.map(Self.core))).map { token, word in
+            guard let word, Self.core(token) != hidden, only?.contains(word.lemma) ?? true else { return [] }
+            return [word]
+        }
+        self.newWords = newWords
+        self.gap = gap
+        self.size = size
+        isEnglish = false
+        self.lookUp = lookUp
+        closed = {}
+    }
+
+    /// English: a tap shows the Croatian word in its dictionary form. The right form stays yours to find.
+    init(english sentence: Sentence, vocabulary: Vocabulary, newWords: Set<String> = [], only: Set<String>? = nil,
+         size: CGFloat = 19, lookUp: @escaping (String, [Word]) -> Void, closed: @escaping () -> Void = {}) {
+        tokens = sentence.en.split(separator: " ").map(String.init)
+        words = vocabulary.lookup(english: sentence).map { behind in behind.filter { only?.contains($0.lemma) ?? true } }
+        self.newWords = newWords
+        gap = nil
+        self.size = size
+        isEnglish = true
+        self.lookUp = lookUp
+        self.closed = closed
+    }
 
     private static func core(_ token: String) -> String {
         token.contains(Blank.marker) ? "" : token.trimmingCharacters(in: .punctuationCharacters.union(.symbols))
     }
 
+    /// What the voice says: the word as it stands there, or, behind an English one, the dictionary form.
+    private func spoken(_ index: Int) -> String {
+        guard isEnglish else { return tokens[index].trimmingCharacters(in: .punctuationCharacters) }
+        return words[index].map { String($0.entry.prefix { $0 != "(" }).trimmingCharacters(in: .whitespaces) }.joined(separator: " ")
+    }
+
     var body: some View {
-        let words = vocabulary.lookup(tokens.map(Self.core))
         FlowLayout(spacing: 5, lineSpacing: 8) {
-            ForEach(Array(tokens.enumerated()), id: \.offset) { index, token in
-                if token.contains(Blank.marker) {
-                    GapToken(token: token, fill: gap, size: size)
+            ForEach(tokens.indices, id: \.self) { index in
+                if tokens[index].contains(Blank.marker) {
+                    GapToken(token: tokens[index], fill: gap, size: size)
                 } else {
-                    let word = Self.core(token) == hidden ? nil : words[index]
-                    HintWord(token: token, word: word, isNew: word.map { newWords.contains($0.lemma) } ?? false,
-                             size: size, speak: speak)
+                    HintWord(token: tokens[index], words: words[index],
+                             isNew: words[index].contains { newWords.contains($0.lemma) }, size: size,
+                             tapped: { lookUp(spoken(index), words[index]) }, closed: closed)
                 }
             }
         }
@@ -200,18 +234,24 @@ struct HintText: View {
 
 private struct HintWord: View {
     let token: String
-    let word: Word?
+    let words: [Word]
     let isNew: Bool
     let size: CGFloat
-    let speak: ((String) -> Void)?
+    let tapped: () -> Void
+    let closed: () -> Void
     @State private var show = false
 
     var body: some View {
-        if let word {
+        if words.isEmpty {
+            Text(token)
+                .font(Theme.font(size, .medium, relativeTo: .title3))
+                .foregroundStyle(Theme.ink)
+                .padding(.bottom, 4)
+        } else {
             Button {
                 show = true
                 Haptics.tap()
-                speak?(token.trimmingCharacters(in: .punctuationCharacters))
+                tapped()
             } label: {
                 Text(token)
                     .font(Theme.font(size, isNew ? .bold : .medium, relativeTo: .title3))
@@ -226,22 +266,24 @@ private struct HintWord: View {
             }
             .buttonStyle(.plain)
             .popover(isPresented: $show, arrowEdge: .top) {
-                VStack(spacing: 2) {
-                    Text(word.entry).font(Theme.font(17, .heavy, relativeTo: .headline)).foregroundStyle(Theme.ink)
-                    Text(word.en).font(Theme.font(17, .medium)).foregroundStyle(Theme.inkSoft)
+                VStack(spacing: 10) {
+                    ForEach(words, id: \.lemma) { word in
+                        VStack(spacing: 2) {
+                            Text(word.entry).font(Theme.font(17, .heavy, relativeTo: .headline)).foregroundStyle(Theme.ink)
+                            Text(word.en).font(Theme.font(17, .medium)).foregroundStyle(Theme.inkSoft)
+                        }
+                    }
                 }
                 .padding(.horizontal, 18)
                 .padding(.vertical, 12)
                 .presentationCompactAdaptation(.popover)
                 .presentationBackground(Theme.surface)
             }
+            .onChange(of: show) { _, isShown in
+                if !isShown { closed() }
+            }
             .accessibilityLabel(token)
-            .accessibilityHint("Shows what it means: \(word.en)")
-        } else {
-            Text(token)
-                .font(Theme.font(size, .medium, relativeTo: .title3))
-                .foregroundStyle(Theme.ink)
-                .padding(.bottom, 4)
+            .accessibilityHint(words.map { "\($0.entry): \($0.en)" }.joined(separator: "; "))
         }
     }
 }
