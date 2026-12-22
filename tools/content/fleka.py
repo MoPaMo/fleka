@@ -192,10 +192,16 @@ SHOW = {}
 
 
 def phrases(table):
-    """Add fixed phrases from 'phrase: meaning' lines. They count as one word from here on."""
+    """Add fixed phrases from 'phrase: meaning' lines. They count as one word from here on.
+
+    'više nije > više ne' is another form of a phrase or word you know: same meaning, no new word."""
     for line in table.strip().splitlines():
-        text, meaning = line.split(":", 1)
-        PHRASES[tuple(w.lower() for w in words(text))] = (text.strip(), meaning.strip())
+        text, meaning = line.split(":", 1) if ":" in line else (line, None)
+        text, _, base = (part.strip() for part in text.partition(">"))
+        if base:
+            key = tuple(w.lower() for w in words(base))
+            meaning = PHRASES[key][1] if key in PHRASES else MEANING[base]
+        PHRASES[tuple(w.lower() for w in words(text))] = (base or text, meaning.strip())
 
 
 def show(table):

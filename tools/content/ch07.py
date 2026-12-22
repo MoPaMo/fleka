@@ -103,7 +103,7 @@ CH = chapter(7, [
         q=Q("*The window is opening.*", ["Prozor se otvara.", "Prozor otvara."], "Prozor se otvara.",
             "The window isn't opening anything. When it happens on its own, add se.")),
       goal="Say that something is cooking or opening."),
-    P("igrati", "Play", "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra.",
+    P("igrati", "Play: igrati", "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra.",
       T("**igrati**, to play, needs either a game or se:",
         table=[["Ana igra šah.", "Ana plays chess."], ["Goran **se** igra.", "Goran is playing (with toys, for fun)."]],
         q=Q("Ivan igra ___.", ["košarku", "košarka"], "košarku", "The game is the object: košarka → košarku.", en="Ivan plays basketball.")),

@@ -38,7 +38,7 @@
       "answer": "To je moja mama.",
       "explain": "to stays as it is, even for a woman. It's the German das."
      },
-     "compare": "**Das** ist mein Hund, **das** ist meine Schwester: das doesn't change either."
+     "compare": "**Das** ist mein Hund, **das** ist meine Schwester."
     },
     {
      "text": [
@@ -237,12 +237,12 @@
       ]
      ],
      "question": {
-      "prompt": "You liked your beer. What do you order?",
+      "prompt": "You liked your beer. ___ pivo, molim!",
       "options": [
-       "Još jedno pivo, molim.",
-       "Drugo pivo, molim."
+       "Još jedno",
+       "Drugo"
       ],
-      "answer": "Još jedno pivo, molim.",
+      "answer": "Još jedno",
       "explain": "One more of the same: još jedno. drugo pivo would be a different beer."
      },
      "compare": "**noch einen** Kaffee, **einen anderen** Kaffee."
@@ -383,9 +383,9 @@
    "en": "It's us."
   },
   {
-   "id": "ec18.s8",
-   "hr": "Baka, to sam ja!",
-   "en": "Grandma, it's me!"
+   "id": "ec18.s47",
+   "hr": "Mama, to sam ja!",
+   "en": "Mom, it's me!"
   },
   {
    "id": "ec18.s9",
@@ -1282,7 +1282,7 @@
    "options": [
     "It's us.",
     "It's me.",
-    "It's Ana and me."
+    "Mom, it's me!"
    ],
    "answer": "It's me.",
    "explain": "To introduce someone or something, say to je, whatever its gender: To je moja sestra. With sam and smo: To sam ja."
@@ -1551,29 +1551,29 @@
    "points": [
     "ec18.to-je"
    ],
-   "sentence": "ec18.s8",
+   "sentence": "ec18.s47",
    "bite": 2,
-   "id": "ec18.s8.meaning",
+   "id": "ec18.s47.meaning",
    "kind": "meaning",
-   "prompt": "Baka, to sam ja!",
+   "prompt": "Mama, to sam ja!",
    "options": [
-    "Grandma, it's me!",
-    "Grandma, that's Ivan!",
-    "Grandma, it's us!"
+    "Mom, it's us!",
+    "Mom, it's me!",
+    "Mom, that's Ivan!"
    ],
-   "answer": "Grandma, it's me!",
+   "answer": "Mom, it's me!",
    "explain": "To introduce someone or something, say to je, whatever its gender: To je moja sestra. With sam and smo: To sam ja."
   },
   {
    "points": [
     "ec18.to-je"
    ],
-   "sentence": "ec18.s8",
+   "sentence": "ec18.s47",
    "bite": 2,
-   "id": "ec18.s8.pick",
+   "id": "ec18.s47.pick",
    "kind": "pickForm",
-   "prompt": "Baka, to ___ ja!",
-   "en": "Grandma, it's me!",
+   "prompt": "Mama, to ___ ja!",
+   "en": "Mom, it's me!",
    "options": [
     "sam",
     "je"
@@ -1585,21 +1585,21 @@
    "points": [
     "ec18.to-je"
    ],
-   "sentence": "ec18.s8",
+   "sentence": "ec18.s47",
    "bite": 2,
-   "id": "ec18.s8.spot",
+   "id": "ec18.s47.spot",
    "kind": "spot",
-   "prompt": "Baka, to je ja!",
-   "en": "Grandma, it's me!",
+   "prompt": "Mama, to je ja!",
+   "en": "Mom, it's me!",
    "tiles": [
-    "Baka",
+    "Mama",
     "to",
     "je",
     "ja"
    ],
    "answer": "je",
    "answers": [
-    "Baka, to sam ja!"
+    "Mama, to sam ja!"
    ],
    "explain": "To introduce someone or something, say to je, whatever its gender: To je moja sestra. With sam and smo: To sam ja."
   },
@@ -1607,20 +1607,20 @@
    "points": [
     "ec18.to-je"
    ],
-   "sentence": "ec18.s8",
+   "sentence": "ec18.s47",
    "bite": 2,
-   "id": "ec18.s8.build",
+   "id": "ec18.s47.build",
    "kind": "build",
-   "en": "Grandma, it's me!",
+   "en": "Mom, it's me!",
    "tiles": [
-    "je",
-    "ja",
-    "Baka",
     "to",
-    "sam"
+    "je",
+    "Mama",
+    "sam",
+    "ja"
    ],
    "answers": [
-    "Baka, to sam ja!"
+    "Mama, to sam ja!"
    ],
    "explain": "To introduce someone or something, say to je, whatever its gender: To je moja sestra. With sam and smo: To sam ja."
   },
@@ -1628,19 +1628,19 @@
    "points": [
     "ec18.to-je"
    ],
-   "sentence": "ec18.s8",
+   "sentence": "ec18.s47",
    "bite": 2,
-   "id": "ec18.s8.hear",
+   "id": "ec18.s47.hear",
    "kind": "hear",
    "tiles": [
     "sam",
-    "to",
-    "Baka",
+    "Mama",
     "ja",
-    "je"
+    "je",
+    "to"
    ],
    "answers": [
-    "Baka, to sam ja!"
+    "Mama, to sam ja!"
    ],
    "explain": "To introduce someone or something, say to je, whatever its gender: To je moja sestra. With sam and smo: To sam ja."
   },
@@ -1648,13 +1648,13 @@
    "points": [
     "ec18.to-je"
    ],
-   "sentence": "ec18.s8",
+   "sentence": "ec18.s47",
    "bite": 2,
-   "id": "ec18.s8.translate",
+   "id": "ec18.s47.translate",
    "kind": "translate",
-   "en": "Grandma, it's me!",
+   "en": "Mom, it's me!",
    "answers": [
-    "Baka, to sam ja!"
+    "Mama, to sam ja!"
    ],
    "explain": "To introduce someone or something, say to je, whatever its gender: To je moja sestra. With sam and smo: To sam ja."
   },
@@ -1662,12 +1662,12 @@
    "points": [
     "ec18.to-je"
    ],
-   "sentence": "ec18.s8",
+   "sentence": "ec18.s47",
    "bite": 2,
-   "id": "ec18.s8.listen",
+   "id": "ec18.s47.listen",
    "kind": "listen",
    "answers": [
-    "Baka, to sam ja!"
+    "Mama, to sam ja!"
    ],
    "explain": "To introduce someone or something, say to je, whatever its gender: To je moja sestra. With sam and smo: To sam ja."
   },
@@ -1675,12 +1675,12 @@
    "points": [
     "ec18.to-je"
    ],
-   "sentence": "ec18.s8",
+   "sentence": "ec18.s47",
    "bite": 2,
-   "id": "ec18.s8.speak",
+   "id": "ec18.s47.speak",
    "kind": "speak",
    "answers": [
-    "Baka to sam ja"
+    "Mama to sam ja"
    ],
    "explain": "To introduce someone or something, say to je, whatever its gender: To je moja sestra. With sam and smo: To sam ja."
   },
@@ -6862,6 +6862,24 @@
     "DL sg"
    ]
   ],
+  "mama": [
+   [
+    "mama",
+    "N sg"
+   ],
+   [
+    "mamu",
+    "A sg"
+   ],
+   [
+    "mame",
+    "G sg"
+   ],
+   [
+    "mami",
+    "DL sg"
+   ]
+  ],
   "baka": [
    [
     "baka",
@@ -8249,6 +8267,11 @@
    "show": "onaj (ona, ono)"
   },
   {
+   "form": "još jednu",
+   "lemma": "još jedan",
+   "en": "one more"
+  },
+  {
    "form": "molim",
    "lemma": "molim",
    "en": "please"
@@ -8256,24 +8279,24 @@
   {
    "form": "drugu",
    "lemma": "drugi",
-   "en": "other, another",
+   "en": "other, different",
    "show": "drugi (druga, drugo)"
   },
   {
-   "form": "jednog",
-   "lemma": "jedan",
-   "en": "one"
+   "form": "još jednog",
+   "lemma": "još jedan",
+   "en": "one more"
   },
   {
    "form": "drugi",
    "lemma": "drugi",
-   "en": "other, another",
+   "en": "other, different",
    "show": "drugi (druga, drugo)"
   },
   {
-   "form": "jedno",
-   "lemma": "jedan",
-   "en": "one"
+   "form": "još jedno",
+   "lemma": "još jedan",
+   "en": "one more"
   },
   {
    "form": "večeras",

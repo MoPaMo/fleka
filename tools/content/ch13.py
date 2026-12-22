@@ -1,5 +1,5 @@
 """EC 13: me, te, nas, vas, ga, ju; the whole of biti; hungry men and hungry women."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, forms, means, noun_a, noun_alive, show)
+from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, forms, means, noun_a, noun_alive, phrases, show)
 
 for lemma, a, g, dl in [
     ("studentica", "studenticu", "studentice", "studentici"), ("profesorica", "profesoricu", "profesorice", "profesorici"),
@@ -30,6 +30,11 @@ studentica: student (a woman)
 profesor: teacher
 profesorica: teacher (a woman)
 glumac: actor
+""")
+phrases("""
+još nisam > još ne
+više nisam > više ne
+uopće nisam > uopće ne
 """)
 forms("""
 sam si smo ste: biti

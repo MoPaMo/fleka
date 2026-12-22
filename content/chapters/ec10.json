@@ -8,7 +8,7 @@
  "grammarPoints": [
   {
    "id": "ec10.fem",
-   "title": "Feminine: -a and -a",
+   "title": "Feminine: the adjective gets -a",
    "rule": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova.",
    "teach": [
     {
@@ -69,7 +69,7 @@
   },
   {
    "id": "ec10.neut",
-   "title": "Neuter: -o and -o",
+   "title": "Neuter: the adjective gets -o",
    "rule": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe.",
    "teach": [
     {
@@ -102,12 +102,30 @@
     },
     {
      "text": [
-      "After a letter like **ž**, that -o turns into **-e**: svjež → Mlijeko je svjež**e**. The others are č, ć, š, đ and j.",
-      "On signs you'll see lone neuter adjectives: **Otvoreno**, open. **Zatvoreno**, closed."
+      "**svjež** is fresh. After a letter like **ž**, that -o turns into **-e**. The others are č, ć, š, đ and j:"
      ],
      "examples": [
-      "ec10.s16",
-      "ec10.s20"
+      "ec10.s16"
+     ],
+     "question": {
+      "prompt": "*voće* is fruit. Voće je ___.",
+      "en": "The fruit is fresh.",
+      "options": [
+       "svježe",
+       "svježo"
+      ],
+      "answer": "svježe",
+      "explain": "ž is one of those letters: svjež**e**."
+     },
+     "bite": 2
+    },
+    {
+     "text": [
+      "On signs, you'll see neuter adjectives all by themselves:"
+     ],
+     "examples": [
+      "ec10.s20",
+      "ec10.s21"
      ],
      "question": {
       "prompt": "The bakery sign says *Zatvoreno*. Can you buy bread?",
@@ -290,13 +308,9 @@
    "teach": [
     {
      "text": [
-      "**jako** you know. It doesn't care about gender:"
+      "**jako** you know. Here are two more, and none of them care about gender:"
      ],
      "table": [
-      [
-       "Riba je **jako** velika.",
-       "The fish is very big."
-      ],
       [
        "Jezero je **dosta** duboko.",
        "The lake is quite deep."

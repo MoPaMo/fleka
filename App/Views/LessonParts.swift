@@ -26,55 +26,64 @@ struct TeachView: View {
     var body: some View {
         let card = cards[min(page, max(cards.count - 1, 0))]
         VStack(spacing: 0) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    HStack(alignment: .center) {
-                        Tag(text: tag, symbol: "book.fill", color: Theme.blueText)
-                        Spacer()
-                        if cards.count > 1 {
-                            HStack(spacing: 6) {
-                                ForEach(cards.indices, id: \.self) { i in
-                                    Capsule().fill(i <= page ? Theme.blue : Theme.stone)
-                                        .frame(width: i == page ? 22 : 8, height: 8)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        HStack(alignment: .center) {
+                            Tag(text: tag, symbol: "book.fill", color: Theme.blueText)
+                            Spacer()
+                            if cards.count > 1 {
+                                HStack(spacing: 6) {
+                                    ForEach(cards.indices, id: \.self) { i in
+                                        Capsule().fill(i <= page ? Theme.blue : Theme.stone)
+                                            .frame(width: i == page ? 22 : 8, height: 8)
+                                    }
                                 }
+                                .accessibilityElement()
+                                .accessibilityLabel("Card \(page + 1) of \(cards.count)")
                             }
-                            .accessibilityElement()
-                            .accessibilityLabel("Card \(page + 1) of \(cards.count)")
                         }
-                    }
-                    Text(card.title ?? point.title)
-                        .font(Theme.heading(26, relativeTo: .title2))
-                        .foregroundStyle(Theme.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if page == 0, isFirstBite, !isReview, let goal = point.goal {
-                        GoalLine(goal: goal)
-                    }
-                    ForEach(card.text, id: \.self) { line in
-                        Text(rich(line, style: .title3)).font(Theme.font(19, .medium, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                        Text(card.title ?? point.title)
+                            .font(Theme.heading(26, relativeTo: .title2))
+                            .foregroundStyle(Theme.ink)
                             .fixedSize(horizontal: false, vertical: true)
-                    }
-                    if let rows = card.table, !rows.isEmpty {
-                        TeachTable(rows: rows, header: false)
-                    }
-                    if let examples = card.examples, !examples.isEmpty {
-                        VStack(spacing: 0) {
-                            ForEach(Array(examples.enumerated()), id: \.offset) { index, id in
-                                if let example = sentence(id) {
-                                    ExampleRow(sentence: example)
-                                    if index < examples.count - 1 { Divider().overlay(Theme.line) }
+                        if page == 0, isFirstBite, !isReview, let goal = point.goal {
+                            GoalLine(goal: goal)
+                        }
+                        ForEach(card.text, id: \.self) { line in
+                            Text(rich(line, style: .title3)).font(Theme.font(19, .medium, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        if let rows = card.table, !rows.isEmpty {
+                            TeachTable(rows: rows, header: false)
+                        }
+                        if let examples = card.examples, !examples.isEmpty {
+                            VStack(spacing: 0) {
+                                ForEach(Array(examples.enumerated()), id: \.offset) { index, id in
+                                    if let example = sentence(id) {
+                                        ExampleRow(sentence: example)
+                                        if index < examples.count - 1 { Divider().overlay(Theme.line) }
+                                    }
                                 }
                             }
+                            .card(padding: 4)
                         }
-                        .card(padding: 4)
+                        if german, let compare = card.compare {
+                            CompareLine(text: compare)
+                        }
+                        if let question = card.question {
+                            QuickCheck(question: question, picked: $picked).id("check")
+                        }
                     }
-                    if german, let compare = card.compare {
-                        CompareLine(text: compare)
-                    }
-                    if let question = card.question {
-                        QuickCheck(question: question, picked: $picked)
+                    .padding(20)
+                }
+                .onChange(of: picked) { _, now in
+                    guard now != nil else { return }
+                    // The explanation opens below the answers: bring it into view.
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+                        withAnimation(.easeInOut(duration: 0.3)) { proxy.scrollTo("check", anchor: .bottom) }
                     }
                 }
-                .padding(20)
             }
             Button(isLast ? (isReview ? "Close" : "Let's practise") : "Continue") { advance() }
                 .buttonStyle(ChunkyButtonStyle())
@@ -86,11 +95,14 @@ struct TeachView: View {
         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
         .animation(.easeInOut(duration: 0.25), value: page)
         .onAppear {
-            // CI screenshots: -teachPage N opens card N.
+            // CI screenshots: -teachPage N opens card N, -teachAnswer answers its question.
             let arguments = ProcessInfo.processInfo.arguments
             if let flag = arguments.firstIndex(of: "-teachPage"), flag + 1 < arguments.count,
                let number = Int(arguments[flag + 1]) {
                 page = min(max(number, 0), max(cards.count - 1, 0))
+            }
+            if arguments.contains("-teachAnswer") {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { picked = cards[page].question?.answer }
             }
         }
     }
@@ -146,7 +158,7 @@ struct TeachTable: View {
     var header = false
 
     var body: some View {
-        Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 10) {
+        Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 8) {
             ForEach(rows.indices, id: \.self) { r in
                 GridRow {
                     ForEach(rows[r].indices, id: \.self) { c in
@@ -170,6 +182,10 @@ struct ExampleRow: View {
     let sentence: Sentence
     @EnvironmentObject var speaker: Speaker
     @EnvironmentObject var content: ContentStore
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// A single word and its meaning share one line.
+    private var isShort: Bool { sentence.hr.count + sentence.en.count <= 22 && !typeSize.isAccessibilitySize }
 
     var body: some View {
         Button {
@@ -177,13 +193,19 @@ struct ExampleRow: View {
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: "speaker.wave.2.fill").font(.title3).foregroundStyle(Theme.blueText)
-                VStack(alignment: .leading, spacing: 2) {
+                if isShort {
                     Text(sentence.hr).font(Theme.font(19, .bold, relativeTo: .title3)).foregroundStyle(Theme.ink)
-                    Text(sentence.en).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
+                    Spacer(minLength: 8)
+                    Text(sentence.en).font(Theme.font(16, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
+                } else {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(sentence.hr).font(Theme.font(19, .bold, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                        Text(sentence.en).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
+                    }
+                    Spacer(minLength: 0)
                 }
-                Spacer(minLength: 0)
             }
-            .padding(12)
+            .padding(isShort ? 10 : 12)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -194,22 +216,38 @@ struct ExampleRow: View {
 struct QuickCheck: View {
     let question: TeachQuestion
     @Binding var picked: String?
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// Short answers stand side by side, so the pattern above them stays in view.
+    private var isRow: Bool {
+        let limit = [2: 14, 3: 7][question.options.count] ?? 0
+        return question.options.allSatisfy { $0.count <= limit } && !typeSize.isAccessibilitySize
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Tag(text: "Quick check", symbol: "questionmark", color: Theme.purpleText)
-            Text(rich(question.prompt, style: .title3, weight: .semibold))
-                .font(Theme.font(19, .semibold, relativeTo: .title3)).foregroundStyle(Theme.ink)
-            if let en = question.en {
-                Text(en).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
-            }
-            ForEach(question.options, id: \.self) { option in
-                OptionButton(text: option, look: look(option)) {
-                    guard picked == nil else { return }
-                    picked = option
-                    SoundFX.shared.play(option == question.answer ? .correct : .wrong)
-                    if option == question.answer { Haptics.success() } else { Haptics.error() }
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "questionmark")
+                    .font(.system(size: 15, weight: .heavy))
+                    .foregroundStyle(.white)
+                    .frame(width: 30, height: 30)
+                    .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Theme.purpleText))
+                    .accessibilityLabel("Quick check")
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(rich(question.prompt, style: .title3, weight: .semibold))
+                        .font(Theme.font(19, .semibold, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if let en = question.en {
+                        Text(en).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
+                .padding(.top, 3)
+            }
+            if isRow {
+                HStack(spacing: 12) { options }
+            } else {
+                VStack(spacing: 10) { options }
             }
             if let picked {
                 HStack(alignment: .top, spacing: 10) {
@@ -225,6 +263,17 @@ struct QuickCheck: View {
         }
         .card(border: Theme.purple.opacity(0.6))
         .animation(.easeInOut(duration: 0.2), value: picked)
+    }
+
+    private var options: some View {
+        ForEach(question.options, id: \.self) { option in
+            OptionButton(text: option, look: look(option)) {
+                guard picked == nil else { return }
+                picked = option
+                SoundFX.shared.play(option == question.answer ? .correct : .wrong)
+                if option == question.answer { Haptics.success() } else { Haptics.error() }
+            }
+        }
     }
 
     private func look(_ option: String) -> OptionButton.Look {

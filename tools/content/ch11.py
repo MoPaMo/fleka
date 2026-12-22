@@ -37,7 +37,7 @@ dobar: good
 umoran: tired
 gladan: hungry
 žedan: thirsty
-sretan: happy
+sretan: happy, lucky
 tužan: sad
 prazan: empty
 kratak: short
@@ -84,7 +84,7 @@ CH = chapter(11, [
             "Colours are adjectives like any other. nebo is neuter, so: plavo.", en="The sky is blue.")),
       BITE,
       T("And four more:",
-        table=[["**crn**", "black"], ["**bijel**", "white"], ["**siv**", "grey"], ["**smeđ**", "brown"]], examples=["Mačka je crna.", "Pas je smeđ."],
+        table=[["**crn**", "black", "**bijel**", "white"], ["**siv**", "grey", "**smeđ**", "brown"]], examples=["Mačka je crna.", "Pas je smeđ."],
         q=Q("*The milk is white.*", ["Mlijeko je bijelo.", "Mlijeko je bijela."], "Mlijeko je bijelo.", "mlijeko is neuter: bijelo.")),
       goal="Say what colour something is."),
     P("shades", "Dark blue, and red wine", "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa.",

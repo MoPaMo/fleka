@@ -34,7 +34,7 @@ moje > moja
 """)
 
 CH = chapter(14, [
-    P("fem-u", "A red apple: -u and -u", "With a feminine object, the adjective ends in -u too: Jedem crvenu jabuku.",
+    P("fem-u", "A red apple: both get -u", "With a feminine object, the adjective ends in -u too: Jedem crvenu jabuku.",
       T("Now the noun is an object *and* has an adjective:",
         table=[["Jabuka je crvena.", "The apple is red."], ["Jedem crven**u** jabuk**u**.", "I'm eating a red apple."]],
         q=Q("*crna mačka* is a black cat. Imam ___ mačku.", ["crnu", "crna"], "crnu", "The adjective makes the same change as the noun: -a, -a becomes -u, -u.",

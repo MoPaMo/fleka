@@ -53,9 +53,9 @@ pripada > voli
 
 CH = chapter(16, [
     P("whom", "Giving to someone: -u and -i", "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki.",
-      T("Ana has a fish. Who gets it?",
-        table=[["pas", "Ana daje ps**u** ribu.", "She gives **the dog** a fish."], ["Ivan", "Ana daje Ivan**u** ribu.", "She gives **Ivan** a fish."]],
-        de="Sie gibt **dem** Hund einen Fisch. German uses the dative here too.",
+      T("**davati (daje)** is to give. Ana has a fish. Who gets it?",
+        table=[["Ana daje ps**u** ribu.", "**The dog** gets it."], ["Ana daje Ivan**u** ribu.", "**Ivan** gets it."]],
+        de="Sie gibt **dem** Hund einen Fisch: the German dative.",
         q=Q("*brat* is a brother. Ivan piše ___.", ["bratu", "brata"], "bratu", "The letter goes *to* his brother: -u, the same form as in u Zagreb**u**.",
             en="Ivan is writing to his brother.")),
       BITE,
@@ -182,7 +182,7 @@ CH = chapter(16, [
       mean=["Mom is running to the child."]),
     X("Sutra idem zubaru.", "I'm going to the dentist tomorrow.", "to-people", pick=("zubaru", ["zubaru", "zubara"]), alt=["Sutra idem kod zubara."],
       mean=["I'm at the dentist's tomorrow."]),
-    X("Hvala na večeri, baka!", "Thanks for supper, Grandma!", "thanks", pick=("večeri", ["večeri", "večeru"]), mean=["Good evening, Grandma!"], alt=["Hvala za večeru, baka!"]),
+    X("Hvala na večeri, mama!", "Thanks for supper, Mom!", "thanks", pick=("večeri", ["večeri", "večeru"]), mean=["Good evening, Mom!"], alt=["Hvala za večeru, mama!"]),
     X("Više nisam na poslu, doma sam.", "I'm not at work anymore, I'm at home.", "to-people", bite=2, wrong=["kući"], mean=["I'm still at work, I'm not at home."]),
 ], Story("Rođendan", "The birthday",
     L("ana", "Danas idemo baki. Baka ima rođendan!", "We're going to Grandma's today. It's Grandma's birthday!"),

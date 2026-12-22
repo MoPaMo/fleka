@@ -80,11 +80,11 @@ vlak: autobus
 CH = chapter(9, [
     P("numbers", "One to ten", "jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset.",
       T("Tap and listen. The first five:",
-        table=[["1", "jedan"], ["2", "dva"], ["3", "tri"], ["4", "četiri"], ["5", "pet"]], examples=["jedan", "dva", "tri", "četiri", "pet"],
+        examples=["jedan", "dva", "tri", "četiri", "pet"],
         q=Q("dva + dva =", ["četiri", "tri"], "četiri", "Two and two make četiri.")),
       BITE,
       T("And up to ten:",
-        table=[["6", "šest"], ["7", "sedam"], ["8", "osam"], ["9", "devet"], ["10", "deset"]], examples=["šest", "sedam", "osam", "devet", "deset"],
+        examples=["šest", "sedam", "osam", "devet", "deset"],
         q=Q("pet + tri =", ["osam", "sedam"], "osam", "Five and three make osam.")),
       goal="Count to ten."),
     P("teens", "Eleven to nineteen: -naest", "11 to 19 are the number plus -naest: petnaest. Three get squeezed: četrnaest, šesnaest, devetnaest.",

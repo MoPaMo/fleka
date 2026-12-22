@@ -22,7 +22,7 @@ odlaziti
 """)
 means("""
 ići: to go
-u: to, into
+u: to, into; in, at
 kino: cinema
 bolnica: hospital
 Zagreb: Zagreb (the capital)
@@ -34,7 +34,7 @@ odlaziti: to leave
 putovati: to travel
 restoran: restaurant
 park: park
-na: to, onto
+na: to, onto; on, at
 Krk: Krk (an island)
 Korčula: Korčula (an island)
 Hvar: Hvar (an island)
@@ -85,8 +85,8 @@ CH = chapter(6, [
         q=Q("*Goran is going to Zagreb.*", ["Goran ide u Zagreb.", "Goran idem u Zagreb."], "Goran ide u Zagreb.", "ide for he and she, idem for I.")),
       goal="Say where you're going."),
     P("go-verbs", "Come, leave, travel", "dolaziti, odlaziti and putovati (putuje) take u and the object form too.",
-      T("Two verbs that differ by one little piece:",
-        table=[["**do**lazim", "I'm coming, arriving"], ["**od**lazim", "I'm leaving"]], examples=["Ana dolazi u Zagreb.", "Goran odlazi u Split."],
+      T("Two verbs that differ by one little piece: **do**laziti is to come, **od**laziti is to leave.",
+        examples=["Ana dolazi u Zagreb.", "Goran odlazi u Split."],
         de="do is *hin, an*, od is *weg*: **an**kommen, **weg**gehen.",
         q=Q("*Ana odlazi.* Is she coming or going?", ["going", "coming"], "going", "odlaziti is to leave, dolaziti to come.")),
       BITE,
@@ -124,8 +124,8 @@ CH = chapter(6, [
         q=Q("*Kamo ideš?* You answer: ___.", ["Na posao.", "Posao."], "Na posao.", "The answer keeps its u or na.", en="Where are you going? To work.")),
       BITE,
       T("Words for *when* often come first:",
-        table=[["**danas**", "today"], ["**sutra**", "tomorrow"], ["**uskoro**", "soon"]], examples=["Sutra idem na sastanak."],
-        de="German turns the verb around after morgen: Morgen **gehe ich**. Croatian doesn't care: Sutra idem.",
+        table=[["**danas**", "today"], ["**sutra**", "tomorrow"], ["**uskoro**", "soon"]],
+        de="Morgen **gehe ich** ins Kino: German turns the verb around. Croatian doesn't: Sutra idem u kino.",
         q=Q("*We're going to the cinema today.*", ["Danas idemo u kino.", "Sutra idemo u kino."], "Danas idemo u kino.", "danas is today, sutra tomorrow.")),
       goal="Ask where someone is going, and say when."),
 ], {

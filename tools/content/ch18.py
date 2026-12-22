@@ -1,5 +1,5 @@
 """EC 18: that's ..., this and that, another one, I'd like, and tonight."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, show, verbs)
+from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, phrases, show, verbs)
 
 noun_a("jakna", "jaknu", "jakne", "jakni")
 for lemma, stem in [("ovaj", "ov"), ("taj", "t"), ("onaj", "on")]:
@@ -16,7 +16,7 @@ means("""
 ovaj: this
 taj: that
 onaj: that one over there
-drugi: other, another
+drugi: other, different
 željeti: to want, would like
 tko: who
 večeras: tonight, this evening
@@ -25,6 +25,12 @@ noćas: tonight, last night
 jakna: jacket
 neki: some
 molim: please
+""")
+phrases("""
+još jedan: one more
+još jednu > još jedan
+još jedno > još jedan
+još jednog > još jedan
 """)
 show("""
 ovaj: ovaj (ova, ovo)
@@ -49,7 +55,7 @@ CH = chapter(18, [
     P("to-je", "That's my dog: to je", "To introduce someone or something, say to je, whatever its gender: To je moja sestra. With sam and smo: To sam ja.",
       T("Pointing at things is easy. Does **to** change?",
         table=[["**To** je pas.", "That's a dog."], ["**To** je moja sestra.", "That's my sister."], ["**To** je moje pivo.", "That's my beer."]],
-        de="**Das** ist mein Hund, **das** ist meine Schwester: das doesn't change either.",
+        de="**Das** ist mein Hund, **das** ist meine Schwester.",
         q=Q("*That's my mom.*", ["To je moja mama.", "Ta je moja mama."], "To je moja mama.", "to stays as it is, even for a woman. It's the German das.")),
       T("Ask with **Što je to?** (what) or **Tko je to?** (who):", examples=["Što je to?", "Tko je to?"],
         q=Q("*Tko je to?*", ["To je Ivan.", "To je sok."], "To je Ivan.", "tko asks for a person, što for a thing.")),
@@ -84,7 +90,7 @@ CH = chapter(18, [
       T("English says *another coffee* for both. Croatian doesn't:",
         table=[["Želim **još jednu** kavu.", "one more"], ["Želim **drugu** kavu.", "a different one"]],
         de="**noch einen** Kaffee, **einen anderen** Kaffee.",
-        q=Q("You liked your beer. What do you order?", ["Još jedno pivo, molim.", "Drugo pivo, molim."], "Još jedno pivo, molim.",
+        q=Q("You liked your beer. ___ pivo, molim!", ["Još jedno", "Drugo"], "Još jedno",
             "One more of the same: još jedno. drugo pivo would be a different beer.")),
       goal="Order one more, or ask for a different one."),
     P("tonight", "This morning, tonight", "večeras is this evening, jutros this morning, noćas in the night. They need no little word.",
@@ -117,7 +123,7 @@ CH = chapter(18, [
       why="to is neuter, so the adjective ends in -o."),
     S("To sam ja.", "It's me.", "to-je", bite=2, pick=("sam", ["sam", "je"]), mean=["It's us."], wrong=["je", "smo"]),
     S("To smo mi.", "It's us.", "to-je", bite=2, pick=("smo", ["smo", "su", "je"]), mean=["It's me.", "It's Ivan."], wrong=["sam", "je"]),
-    S("Baka, to sam ja!", "Grandma, it's me!", "to-je", bite=2, pick=("sam", ["sam", "je"]), mean=["Grandma, that's Ivan!"]),
+    S("Mama, to sam ja!", "Mom, it's me!", "to-je", bite=2, pick=("sam", ["sam", "je"]), mean=["Mom, that's Ivan!"]),
     S("To smo Ana i ja.", "It's Ana and me.", "to-je", bite=2, pick=("smo", ["smo", "je", "sam"]), mean=["It's Ana and Ivan."]),
     # ovaj, ova, ovo
     S("Ovaj film je dobar.", "This movie is good.", "ovaj", pick=("Ovaj", ["Ovaj", "Ova", "Ovo"]), alt=["Taj film je dobar.", "Ovaj je film dobar."]),

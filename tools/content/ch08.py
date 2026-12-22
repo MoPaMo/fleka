@@ -39,6 +39,9 @@ vrijeme: weather
 """)
 phrases("""
 kakvo je vrijeme: what's the weather like
+još nije > još ne
+više nije > više ne
+uopće nije > uopće ne
 """)
 forms("""
 je: biti
@@ -82,7 +85,7 @@ CH = chapter(8, [
     P("weather", "Sunny, cloudy, hot", "Weather words work like hladno: Sunčano je. Danas je oblačno.",
       T("More words you can put before **je**:",
         table=[["**sunčano**", "sunny"], ["**oblačno**", "cloudy"], ["**vruće**", "hot"], ["**mračno**", "dark"]],
-        examples=["Sunčano je.", "Danas je oblačno."],
+        examples=["Danas je oblačno."],
         q=Q("The sky is grey today: Danas je ___.", ["oblačno", "sunčano"], "oblačno", "cloudy is oblačno, sunny is sunčano.")),
       goal="Describe the weather."),
     P("very", "Very, a bit, too", "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće.",
@@ -90,9 +93,8 @@ CH = chapter(8, [
         table=[["Danas je **malo** hladno.", "It's a bit cold today."], ["Danas je **jako** hladno.", "It's very cold today."]],
         q=Q("*It's very warm today.*", ["Danas je jako toplo.", "Danas je toplo jako."], "Danas je jako toplo.", "jako goes right before the word it strengthens.")),
       BITE,
-      T("When it starts the sentence, **je** comes right after it: **Jako je** hladno. Two stronger ones:",
-        table=[["**stvarno**", "really"], ["**užasno**", "terribly"]], examples=["Stvarno je kasno.", "Užasno je dosadno."],
-        de="Es ist **wirklich** spät: Stvarno je kasno.",
+      T("**stvarno** is *really*, **užasno** is *terribly*. When they come first, where does **je** go?",
+        examples=["Stvarno je kasno.", "Užasno je dosadno."],
         q=Q("*It's terribly hot.*", ["Užasno je vruće.", "Užasno vruće je."], "Užasno je vruće.", "je is second, even if that splits up *terribly hot*.")),
       T("*Too* is just **pre-**, glued on: vruće → **pre**vruće.", examples=["Prevruće je."],
         q=Q("*It's too hot.*", ["Prevruće je.", "Jako je vruće."], "Prevruće je.", "pre- is too. jako is only very.")),

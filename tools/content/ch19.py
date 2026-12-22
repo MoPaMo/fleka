@@ -221,7 +221,7 @@ CH = chapter(19, [
     L("ana", "Danas nije moj pas. Danas je tvoj.", "He isn't my dog today. Today he's yours."),
     L("baka", "Vaš pas jede moj kolač!", "Your dog is eating my cake!",
       ask=("Who is she shouting at?", ["Ana and Ivan", "only Ana", "Fleka"], "Ana and Ivan", "vaš: she means both of them.")),
-    L("ivan", "Naš pas voli tvoj kolač, baka.", "Our dog loves your cake, Grandma."),
+    L("ivan", "Naš pas voli bakin kolač!", "Our dog loves Grandma's cake!"),
     L("baka", "To je i moj pas. Dobar je pas.", "He's my dog too. He's a good dog."),
     L(None, "Fleka voli svoju baku.", "Fleka loves his grandma.",
       ask=("Whose grandma is she?", ["his own", "somebody else's"], "his own", "**svoju**: Fleka has decided that she's his.")),

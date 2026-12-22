@@ -40,7 +40,7 @@ CH = chapter(15, [
     P("where-u", "In Zagreb, at the cinema: -u", "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu.",
       T("You know how to go somewhere. And once you're there?",
         table=[["Idem u Zagreb.", "I'm going **to** Zagreb."], ["Ana je u Zagreb**u**.", "Ana is **in** Zagreb."]],
-        de="Ich gehe **ins** Kino. Ich bin **im** Kino. German switches from accusative to dative, and Croatian does the same.",
+        de="Ich gehe **ins** Kino, ich bin **im** Kino: German switches from accusative to dative, and so does Croatian.",
         q=Q("Baka sjedi u ___. (park)", ["parku", "park"], "parku", "She isn't on her way, she's there already. So park gets an -u. Easy Croatian calls this form DL.",
             en="Grandma is sitting in the park.")),
       BITE,

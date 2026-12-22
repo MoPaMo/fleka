@@ -13,18 +13,16 @@
    "teach": [
     {
      "text": [
-      "Ana has a fish. Who gets it?"
+      "**davati (daje)** is to give. Ana has a fish. Who gets it?"
      ],
      "table": [
       [
-       "pas",
        "Ana daje ps**u** ribu.",
-       "She gives **the dog** a fish."
+       "**The dog** gets it."
       ],
       [
-       "Ivan",
        "Ana daje Ivan**u** ribu.",
-       "She gives **Ivan** a fish."
+       "**Ivan** gets it."
       ]
      ],
      "question": {
@@ -37,7 +35,7 @@
       "answer": "bratu",
       "explain": "The letter goes *to* his brother: -u, the same form as in u Zagreb**u**."
      },
-     "compare": "Sie gibt **dem** Hund einen Fisch. German uses the dative here too."
+     "compare": "Sie gibt **dem** Hund einen Fisch: the German dative."
     },
     {
      "text": [
@@ -560,9 +558,9 @@
    "en": "I'm going to the dentist tomorrow."
   },
   {
-   "id": "ec16.s49",
-   "hr": "Hvala na večeri, baka!",
-   "en": "Thanks for supper, Grandma!"
+   "id": "ec16.s51",
+   "hr": "Hvala na večeri, mama!",
+   "en": "Thanks for supper, Mom!"
   },
   {
    "id": "ec16.s50",
@@ -6871,29 +6869,29 @@
    "points": [
     "ec16.thanks"
    ],
-   "sentence": "ec16.s49",
+   "sentence": "ec16.s51",
    "extra": true,
-   "id": "ec16.s49.meaning",
+   "id": "ec16.s51.meaning",
    "kind": "meaning",
-   "prompt": "Hvala na večeri, baka!",
+   "prompt": "Hvala na večeri, mama!",
    "options": [
-    "Good evening, Grandma!",
+    "Good evening, Mom!",
     "Thanks for supper, Dad!",
-    "Thanks for supper, Grandma!"
+    "Thanks for supper, Mom!"
    ],
-   "answer": "Thanks for supper, Grandma!",
+   "answer": "Thanks for supper, Mom!",
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
   {
    "points": [
     "ec16.thanks"
    ],
-   "sentence": "ec16.s49",
+   "sentence": "ec16.s51",
    "extra": true,
-   "id": "ec16.s49.pick",
+   "id": "ec16.s51.pick",
    "kind": "pickForm",
-   "prompt": "Hvala na ___, baka!",
-   "en": "Thanks for supper, Grandma!",
+   "prompt": "Hvala na ___, mama!",
+   "en": "Thanks for supper, Mom!",
    "options": [
     "večeri",
     "večeru"
@@ -6905,21 +6903,21 @@
    "points": [
     "ec16.thanks"
    ],
-   "sentence": "ec16.s49",
+   "sentence": "ec16.s51",
    "extra": true,
-   "id": "ec16.s49.spot",
+   "id": "ec16.s51.spot",
    "kind": "spot",
-   "prompt": "Hvala na večeru, baka!",
-   "en": "Thanks for supper, Grandma!",
+   "prompt": "Hvala na večeru, mama!",
+   "en": "Thanks for supper, Mom!",
    "tiles": [
     "Hvala",
     "na",
     "večeru",
-    "baka"
+    "mama"
    ],
    "answer": "večeru",
    "answers": [
-    "Hvala na večeri, baka!"
+    "Hvala na večeri, mama!"
    ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
@@ -6927,21 +6925,21 @@
    "points": [
     "ec16.thanks"
    ],
-   "sentence": "ec16.s49",
+   "sentence": "ec16.s51",
    "extra": true,
-   "id": "ec16.s49.build",
+   "id": "ec16.s51.build",
    "kind": "build",
-   "en": "Thanks for supper, Grandma!",
+   "en": "Thanks for supper, Mom!",
    "tiles": [
-    "večeri",
-    "večeru",
     "Hvala",
     "na",
-    "baka"
+    "večeru",
+    "mama",
+    "večeri"
    ],
    "answers": [
-    "Hvala na večeri, baka!",
-    "Hvala za večeru, baka!"
+    "Hvala na večeri, mama!",
+    "Hvala za večeru, mama!"
    ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
@@ -6949,19 +6947,19 @@
    "points": [
     "ec16.thanks"
    ],
-   "sentence": "ec16.s49",
+   "sentence": "ec16.s51",
    "extra": true,
-   "id": "ec16.s49.hear",
+   "id": "ec16.s51.hear",
    "kind": "hear",
    "tiles": [
-    "Hvala",
-    "večeri",
     "na",
-    "večeru",
-    "baka"
+    "večeri",
+    "mama",
+    "Hvala",
+    "večeru"
    ],
    "answers": [
-    "Hvala na večeri, baka!"
+    "Hvala na večeri, mama!"
    ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
@@ -6969,14 +6967,14 @@
    "points": [
     "ec16.thanks"
    ],
-   "sentence": "ec16.s49",
+   "sentence": "ec16.s51",
    "extra": true,
-   "id": "ec16.s49.translate",
+   "id": "ec16.s51.translate",
    "kind": "translate",
-   "en": "Thanks for supper, Grandma!",
+   "en": "Thanks for supper, Mom!",
    "answers": [
-    "Hvala na večeri, baka!",
-    "Hvala za večeru, baka!"
+    "Hvala na večeri, mama!",
+    "Hvala za večeru, mama!"
    ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
@@ -6984,12 +6982,12 @@
    "points": [
     "ec16.thanks"
    ],
-   "sentence": "ec16.s49",
+   "sentence": "ec16.s51",
    "extra": true,
-   "id": "ec16.s49.listen",
+   "id": "ec16.s51.listen",
    "kind": "listen",
    "answers": [
-    "Hvala na večeri, baka!"
+    "Hvala na večeri, mama!"
    ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
@@ -6997,12 +6995,12 @@
    "points": [
     "ec16.thanks"
    ],
-   "sentence": "ec16.s49",
+   "sentence": "ec16.s51",
    "extra": true,
-   "id": "ec16.s49.speak",
+   "id": "ec16.s51.speak",
    "kind": "speak",
    "answers": [
-    "Hvala na večeri baka"
+    "Hvala na večeri mama"
    ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
@@ -8192,6 +8190,11 @@
    "lemma": "dijete",
    "en": "child",
    "show": "dijete (djeteta)"
+  },
+  {
+   "form": "više nisam",
+   "lemma": "više ne",
+   "en": "not anymore"
   },
   {
    "form": "dajem",

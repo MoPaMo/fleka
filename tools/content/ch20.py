@@ -10,7 +10,7 @@ for lemma, a, g, dl in [("ulica", "ulicu", "ulice", "ulici")]:
     noun_a(lemma, a, g, dl)
 verbs("bojati boji")
 means("""
-kraj: end
+kraj: end, edge
 broj: number
 vrh: top
 centar: centre
@@ -43,7 +43,7 @@ CH = chapter(20, [
     P("of", "A glass of wine: of is an ending", "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma.",
       T("You've been saying **čašu vode** for a while. Where is the *of*?",
         table=[["voda", "čaša vod**e**", "a glass of water"], ["kava", "šalica kav**e**", "a cup of coffee"]],
-        de="das Ende **des** Films, die Farbe **der** Tür: the German genitive puts the *of* into the article. Croatian puts it into the noun.",
+        de="das Ende **des** Films, die Farbe **der** Tür: German puts the *of* into the article, Croatian into the noun.",
         q=Q("*kraj* is the end. Kraj ___ je tužan. (knjiga)", ["knjige", "knjigu"], "knjige", "The end *of* the book: -a becomes -e. This is the genitive, G for short.",
             en="The end of the book is sad.")),
       BITE,

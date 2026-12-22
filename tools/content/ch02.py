@@ -1,5 +1,5 @@
 """EC 2: one-word sentences. He or she does it, I do it, verbs that change more, still and already."""
-from fleka import (BITE, L, P, Q, S, Story, T, X, chapter, decoys, means, names, verbs)
+from fleka import (BITE, L, P, Q, S, Story, T, X, chapter, decoys, means, names, phrases, verbs)
 
 verbs("""
 čitati
@@ -41,6 +41,7 @@ sjediti: to sit
 voziti: to drive
 zijevati: to yawn
 """)
+phrases("još uvijek > još")
 names("Ana", "Marko", "Ivana", "Goran", "Ivan", "Fleka")
 decoys("""
 on: ona
