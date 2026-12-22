@@ -160,7 +160,7 @@ CH = chapter(25, [
     X("Ne razumiju me.", "They don't understand me.", "they", bite=2, pick=("razumiju", ["razumiju", "razumije"]), mean=["I don't understand them."], wrong=["mi", "razumije"]),
     X("Anine cipele su crvene.", "Ana's shoes are red.", "adj-pl", pick=("Anine", ["Anine", "Anina"]), alt=["Anine su cipele crvene."], mean=["Ana's bag is red."]),
     X("Nedostaju mi Ana i Ivan.", "I miss Ana and Ivan.", "they", pick=("Nedostaju", ["Nedostaju", "Nedostaje"]), alt=["Ana i Ivan mi nedostaju.", "Fale mi Ana i Ivan."], mean=["Ana and Ivan miss me."]),
-    X("Ptice pjevaju od jutra do večeri.", "The birds sing from morning till evening.", "pl", pick=("Ptice", ["Ptice", "Ptica"]), mean=["The bird sings in the evening."]),
+    X("Ptice pjevaju od jutra do večeri.", "The birds sing from morning till evening.", "pl", pick=("Ptice", ["Ptice", "Ptica"]), mean=["The bird sings in the evening.", "The birds sing until morning."]),
     X("Goran i Luka se vraćaju s posla.", "Goran and Luka are coming back from work.", "they", pick=("vraćaju", ["vraćaju", "vraća"]), mean=["Goran and Luka are going to work."]),
     X("Sinoć su vrata bila zatvorena.", "The door was closed last night.", "past-pl", pick=("bila", ["bila", "bilo"]), alt=["Vrata su sinoć bila zatvorena."], mean=["The door was open last night."]),
     X("Naša jezera su lijepa.", "Our lakes are beautiful.", "adj-pl", bite=2, pick=("lijepa", ["lijepa", "lijepe"]), alt=["Naša su jezera lijepa."], mean=["Our lake is beautiful."]),

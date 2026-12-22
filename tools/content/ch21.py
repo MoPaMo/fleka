@@ -163,7 +163,7 @@ CH = chapter(21, [
     X("Ana ima pismo od svoje sestre.", "Ana has a letter from her sister. (her own)", "od", pick=("svoje", ["svoje", "svoju"]), mean=["Ana has a letter for her sister. (her own)"]),
     X("Trebam kavu prije puta.", "I need a coffee before the trip.", "before-after", pick=("puta", ["puta", "put"]), alt=["Treba mi kava prije puta."], mean=["I need a coffee after the trip."]),
     X("Zbog snijega vlak vozi do Rijeke.", "Because of the snow, the train goes as far as Rijeka.", "od-do", pick=("do", ["do", "od"]), mean=["Because of the snow, the train is coming from Rijeka."]),
-    X("Baka čita od jutra do večeri.", "Grandma reads from morning till evening.", "od-do", pick=("jutra", ["jutra", "jutro"]), mean=["Grandma reads in the evening."]),
+    X("Baka čita od jutra do večeri.", "Grandma reads from morning till evening.", "od-do", pick=("jutra", ["jutra", "jutro"]), mean=["Grandma reads in the evening.", "Grandma reads until morning."]),
     X("Goran je kod zubara do tri.", "Goran is at the dentist's until three.", "od-do", pick=("do", ["do", "od"]), mean=["Goran is at the dentist's at three."]),
 ], Story("Odakle dolazi Fleka?", "Where is Fleka coming from?",
     L("ana", "Fleka! Odakle dolaziš?", "Fleka! Where are you coming from?"),

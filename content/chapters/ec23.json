@@ -661,13 +661,13 @@
    "taps": "baki|nedostaje|"
   },
   {
-   "id": "ec23.s36",
-   "hr": "Dosta je kave.",
-   "en": "There's enough coffee.",
+   "id": "ec23.s49",
+   "hr": "Imamo dosta kave.",
+   "en": "We have enough coffee.",
    "senses": {
     "dosta": "dosta²"
    },
-   "taps": "je|dosta²|kave"
+   "taps": "|imamo|dosta²|kave"
   },
   {
    "id": "ec23.s37",
@@ -2770,7 +2770,7 @@
    "prompt": "Ani je loše.",
    "options": [
     "Ana is bad.",
-    "Ana feels awful.",
+    "Ana is sorry.",
     "Ana feels sick."
    ],
    "answer": "Ana feels sick.",
@@ -3444,7 +3444,7 @@
    "options": [
     "Ana feels great.",
     "Ana feels awful.",
-    "Ana feels sick."
+    "Ana looks awful."
    ],
    "answer": "Ana feels awful.",
    "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
@@ -5442,27 +5442,27 @@
    "points": [
     "ec23.enough"
    ],
-   "sentence": "ec23.s36",
-   "id": "ec23.s36.meaning",
+   "sentence": "ec23.s49",
+   "id": "ec23.s49.meaning",
    "kind": "meaning",
-   "prompt": "Dosta je kave.",
+   "prompt": "Imamo dosta kave.",
    "options": [
-    "There's no coffee.",
-    "There's enough coffee.",
-    "There's enough tea."
+    "We have enough coffee.",
+    "We have enough beer.",
+    "We have no coffee."
    ],
-   "answer": "There's enough coffee.",
+   "answer": "We have enough coffee.",
    "explain": "dosta is enough, previše too much. Both take the of-form: dosta kave, previše šećera. Dosta mi je means I've had enough."
   },
   {
    "points": [
     "ec23.enough"
    ],
-   "sentence": "ec23.s36",
-   "id": "ec23.s36.pick",
+   "sentence": "ec23.s49",
+   "id": "ec23.s49.pick",
    "kind": "pickForm",
-   "prompt": "Dosta je ___.",
-   "en": "There's enough coffee.",
+   "prompt": "Imamo dosta ___.",
+   "en": "We have enough coffee.",
    "options": [
     "kava",
     "kave",
@@ -5475,19 +5475,19 @@
    "points": [
     "ec23.enough"
    ],
-   "sentence": "ec23.s36",
-   "id": "ec23.s36.spot",
+   "sentence": "ec23.s49",
+   "id": "ec23.s49.spot",
    "kind": "spot",
-   "prompt": "Dosta je kava.",
-   "en": "There's enough coffee.",
+   "prompt": "Imamo dosta kava.",
+   "en": "We have enough coffee.",
    "tiles": [
-    "Dosta",
-    "je",
+    "Imamo",
+    "dosta",
     "kava"
    ],
    "answer": "kava",
    "answers": [
-    "Dosta je kave."
+    "Imamo dosta kave."
    ],
    "explain": "dosta is enough, previše too much. Both take the of-form: dosta kave, previše šećera. Dosta mi je means I've had enough."
   },
@@ -5495,20 +5495,20 @@
    "points": [
     "ec23.enough"
    ],
-   "sentence": "ec23.s36",
-   "id": "ec23.s36.build",
+   "sentence": "ec23.s49",
+   "id": "ec23.s49.build",
    "kind": "build",
-   "en": "There's enough coffee.",
+   "en": "We have enough coffee.",
    "tiles": [
+    "Imamo",
+    "dosta",
     "kave",
     "kava",
-    "Dosta",
-    "je",
     "kavu"
    ],
    "answers": [
-    "Dosta je kave.",
-    "Kave je dosta."
+    "Imamo dosta kave.",
+    "Kave imamo dosta."
    ],
    "explain": "dosta is enough, previše too much. Both take the of-form: dosta kave, previše šećera. Dosta mi je means I've had enough."
   },
@@ -5516,18 +5516,18 @@
    "points": [
     "ec23.enough"
    ],
-   "sentence": "ec23.s36",
-   "id": "ec23.s36.hear",
+   "sentence": "ec23.s49",
+   "id": "ec23.s49.hear",
    "kind": "hear",
    "tiles": [
-    "kavu",
-    "je",
+    "dosta",
+    "Imamo",
     "kava",
     "kave",
-    "Dosta"
+    "kavu"
    ],
    "answers": [
-    "Dosta je kave."
+    "Imamo dosta kave."
    ],
    "explain": "dosta is enough, previše too much. Both take the of-form: dosta kave, previše šećera. Dosta mi je means I've had enough."
   },
@@ -5535,15 +5535,19 @@
    "points": [
     "ec23.enough"
    ],
-   "sentence": "ec23.s36",
-   "id": "ec23.s36.translate",
+   "sentence": "ec23.s49",
+   "id": "ec23.s49.translate",
    "kind": "translate",
-   "en": "There's enough coffee.",
+   "en": "We have enough coffee.",
    "answers": [
-    "Dosta je kave.",
-    "Kave je dosta.",
-    "Prilično je kave.",
-    "Kave je prilično."
+    "Imamo dosta kave.",
+    "Kave imamo dosta.",
+    "Mi imamo dosta kave.",
+    "Mi kave imamo dosta.",
+    "Imamo prilično kave.",
+    "Kave imamo prilično.",
+    "Mi imamo prilično kave.",
+    "Mi kave imamo prilično."
    ],
    "explain": "dosta is enough, previše too much. Both take the of-form: dosta kave, previše šećera. Dosta mi je means I've had enough."
   },
@@ -5551,11 +5555,11 @@
    "points": [
     "ec23.enough"
    ],
-   "sentence": "ec23.s36",
-   "id": "ec23.s36.listen",
+   "sentence": "ec23.s49",
+   "id": "ec23.s49.listen",
    "kind": "listen",
    "answers": [
-    "Dosta je kave."
+    "Imamo dosta kave."
    ],
    "explain": "dosta is enough, previše too much. Both take the of-form: dosta kave, previše šećera. Dosta mi je means I've had enough."
   },
@@ -5563,11 +5567,11 @@
    "points": [
     "ec23.enough"
    ],
-   "sentence": "ec23.s36",
-   "id": "ec23.s36.speak",
+   "sentence": "ec23.s49",
+   "id": "ec23.s49.speak",
    "kind": "speak",
    "answers": [
-    "Dosta je kave"
+    "Imamo dosta kave"
    ],
    "explain": "dosta is enough, previše too much. Both take the of-form: dosta kave, previše šećera. Dosta mi je means I've had enough."
   },

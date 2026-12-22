@@ -661,6 +661,8 @@ def kind_swaps(en, kinds=KINDS):
             # "a pizza" and "pizza" are different kinds: "a soup" would be wrong.
             if not m or (re.search(r"\b(a|an) $", en[:m.start()]) and item in ("pizza", "salad", "cake")):
                 continue
+            if item == "coming" and re.match(" (back|from)", en[m.end():]):  # nobody is leaving back from work
+                continue
             others = [o for o in kind if o != item and not re.search(r"(?<![\w'])" + re.escape(o) + r"(?![\w'])", en)]
             for other in shuffled(others, en + item)[:2]:
                 before = en[:m.start()]

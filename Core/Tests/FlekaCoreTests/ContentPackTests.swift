@@ -102,7 +102,7 @@ final class ContentPackTests: XCTestCase {
         let moved = try pack(2, ["chapters/ec01.json": chapter(1, points: ["two", "one"])])
         let outcome = try await installer(Server(moved)).update(from: app)
         XCTAssertEqual(outcome, .needsApp, "steps of a chapter you may have done were moved")
-        let later = Data("{\"format\": 2, \"version\": 3, \"files\": \"something else\"}".utf8)
+        let later = Data("{\"format\": 99, \"version\": 3, \"files\": \"something else\"}".utf8)
         let format = try await installer(Server(["pack.json": later])).update(from: app)
         XCTAssertEqual(format, .needsApp)
         let gap = try pack(2, first.merging(["chapters/ec03.json": chapter(3)]) { $1 })

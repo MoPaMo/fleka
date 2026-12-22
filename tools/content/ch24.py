@@ -18,11 +18,11 @@ nisu: nisam
 form_means("""
 su: they are
 nisu: they're not
-bio: was (a man, or a masculine word)
-bila: was (a woman, or a feminine word)
+bio: was (he)
+bila: was (she)
 bilo: was (it)
 bili: were
-bile: were (only women)
+bile: were (women)
 """)
 senses("""
 sam³ > past³: part of the past
