@@ -183,6 +183,7 @@ struct CheckBar: View {
                         .font(Theme.heading(24, relativeTo: .title2))
                         .foregroundStyle(accent)
                     Spacer()
+                    FlagButton(model: model, color: accent)
                 }
                 if let solution = feedback.solution {
                     VStack(alignment: .leading, spacing: 4) {
@@ -196,6 +197,12 @@ struct CheckBar: View {
                 ForEach(feedback.lines, id: \.self) { line in
                     Text(rich(line, accent: accent, style: .subheadline))
                         .font(Theme.font(16, .medium, relativeTo: .subheadline))
+                        .foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if model.isCurrentFlagged {
+                    Text(FlagButton.thanks)
+                        .font(Theme.font(16, .bold, relativeTo: .subheadline))
                         .foregroundStyle(Theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                 }

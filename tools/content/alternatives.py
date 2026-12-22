@@ -1,0 +1,161 @@
+"""Other correct answers to the translation and sentence-builder items.
+
+A correct answer that Fleka rejects does more harm than a missing exercise: it teaches the wrong thing
+and lands in the error log. The sentence itself, free word order (AnswerChecker) and missing diacritics
+are already accepted; this module adds what they don't cover:
+
+- ALSO: hand-written alternatives, mostly the other places a little word like se or je can go.
+- SWAPS: words with an equally good twin (kad for kada), applied to every accepted answer.
+- subject(): the same sentence with its pronoun said (Sutra idem -> Ja sutra idem).
+"""
+import re
+
+ALSO = {
+    # EC 1-4
+    "Goran uči.": ["Goran studira."],
+    "Učim.": ["Studiram."],
+    "Goran još plače.": ["Goran još uvijek plače."],
+    "Još spavam.": ["Još uvijek spavam.", "Ja još uvijek spavam."],
+    "Ivan čeka baku.": ["Ivan čeka svoju baku."],
+    "Goran čeka tatu.": ["Goran čeka svog tatu.", "Goran čeka svojeg tatu."],
+    "Što radiš?": ["Što ti radiš?"],
+    "Skoro nikad ne pijem kavu.": ["Ja skoro nikad ne pijem kavu."],
+    "Ivan stalno jede.": ["Ivan jede cijelo vrijeme."],
+    # EC 5-6
+    "Ivan čeka brata.": ["Ivan čeka svog brata.", "Ivan čeka svojeg brata."],
+    "Ne poznajem Krunu.": ["Ne poznajem Kruna."],
+    "Goran ide van.": ["Goran izlazi."],
+    "Goran ide na nogomet.": ["Goran ide na utakmicu."],
+    "Sljedeći tjedan putujemo na Brač.": ["Idući tjedan putujemo na Brač.", "Sljedećeg tjedna putujemo na Brač."],
+    # EC 7: the place of se
+    "Ne brijem se.": ["Ja se ne brijem."],
+    "Danas se brijem.": ["Brijem se danas.", "Ja se danas brijem.", "Ja se brijem danas."],
+    "Ana se često pere.": ["Ana se pere često.", "Često se Ana pere."],
+    "Skoro nikad se ne brijem.": ["Skoro se nikad ne brijem.", "Ja se skoro nikad ne brijem."],
+    "Zovem se Goran.": ["Moje ime je Goran.", "Moje je ime Goran.", "Ime mi je Goran."],
+    "Ona se zove Ivana.": ["Zove se Ivana.", "Njezino ime je Ivana.", "Njeno ime je Ivana.", "Ime joj je Ivana."],
+    "Ne zabavljam se.": ["Ja se ne zabavljam."],
+    "Sutra se vraćam.": ["Vraćam se sutra.", "Ja se sutra vraćam.", "Ja se vraćam sutra."],
+    # EC 8: the place of je
+    "Danas je hladno.": ["Hladno je danas."],
+    "Danas je oblačno.": ["Oblačno je danas."],
+    "Danas je jako hladno.": ["Jako je hladno danas."],
+    "Malo je hladno.": ["Pomalo je hladno."],
+    "Prevruće je.": ["Previše je vruće."],
+    "Užasno je dosadno.": ["Strašno je dosadno."],
+    "Ovdje je toplo.": ["Toplo je ovdje."],
+    "Vani je oblačno.": ["Oblačno je vani."],
+    "Tamo je dosadno.": ["Dosadno je tamo."],
+    "Unutra je toplo.": ["Toplo je unutra."],
+    "Jako pada.": ["Jako pada kiša.", "Pada jaka kiša.", "Lije kiša."],
+    "Malo pada.": ["Malo pada kiša.", "Rominja."],
+    # EC 9
+    "Brod dolazi u tri i pol.": ["Brod dolazi u pola četiri.", "Brod dolazi u tri i trideset."],
+    "Vlak dolazi u tri i dvadeset.": ["Vlak dolazi u tri dvadeset."],
+    "Ana se vraća u četiri.": ["Ana se u četiri vraća.", "U četiri se Ana vraća."],
+    "Danas je srijeda.": ["Srijeda je danas."],
+    "U srijedu se vraćamo u Zagreb.": ["Vraćamo se u Zagreb u srijedu.", "Vraćamo se u srijedu u Zagreb.",
+                                       "Mi se u srijedu vraćamo u Zagreb.", "Mi se vraćamo u Zagreb u srijedu."],
+    # EC 10-11
+    "Zdrava je.": ["Ona je zdrava."],
+    "Visoka je.": ["Ona je visoka."],
+    "Visok je.": ["On je visok."],
+    "Nova kuća je velika.": ["Nova je kuća velika."],
+    "Restoran nije preskup.": ["Restoran nije previše skup."],
+    "Vino je preskupo.": ["Vino je previše skupo."],
+    "Pas loše vidi.": ["Pas ne vidi dobro."],
+    "Goran kuha odlično.": ["Goran kuha jako dobro.", "Goran kuha stvarno dobro."],
+    "Ivan vozi sporo.": ["Ivan vozi polako."],
+    "Ivan puno radi.": ["Ivan mnogo radi."],
+    # EC 12
+    "Bok, Ana!": ["Zdravo, Ana!", "Bog, Ana!"],
+    "Do viđenja!": ["Doviđenja!"],
+    "Sretan put!": ["Ugodan put!"],
+    "Kamo ideš?": ["Kamo ti ideš?"],
+    "Kamo idete?": ["Kamo vi idete?"],
+    "Što pijete?": ["Što Vi pijete?"],
+    "Dobro, hvala.": ["Dobro sam, hvala."],
+    "A kako si ti?": ["Kako si ti?", "I kako si ti?", "A ti?"],
+    "Dobro je.": ["Ona je dobro."],
+    "Kako se zoveš?": ["Kako ti je ime?", "Kako se ti zoveš?"],
+    "Kako se zovete?": ["Kako Vam je ime?", "Kako se Vi zovete?"],
+    "Zovem se Ivana.": ["Moje ime je Ivana.", "Moje je ime Ivana.", "Ime mi je Ivana."],
+    "Jednu kavu, molim Vas.": ["Jednu kavu, molim.", "Kavu, molim Vas.", "Kavu, molim.", "Molim Vas jednu kavu.",
+                               "Molim Vas kavu.", "Molim jednu kavu."],
+    "Čašu vode, molim te.": ["Čašu vode, molim.", "Molim te čašu vode.", "Molim čašu vode."],
+    "Kartu za Split, molim Vas.": ["Jednu kartu za Split, molim Vas.", "Kartu za Split, molim.",
+                                   "Jednu kartu za Split, molim.", "Molim Vas kartu za Split.",
+                                   "Molim Vas jednu kartu za Split."],
+    "Hvala lijepo!": ["Hvala lijepa!", "Lijepo hvala!", "Lijepa hvala!", "Puno hvala!", "Hvala puno!"],
+    "Dobro došli u Hrvatsku!": ["Dobrodošli u Hrvatsku!"],
+    # EC 13: the place of me, te, ga and the forms of biti
+    "Ne vidim te.": ["Ja te ne vidim.", "Ne mogu te vidjeti."],
+    "Volim ju.": ["Volim je.", "Ja ju volim.", "Ja je volim."],
+    "Čitam ju.": ["Čitam je.", "Ja ju čitam.", "Ja je čitam."],
+    "Jedem ju.": ["Jedem je.", "Ja ju jedem.", "Ja je jedem."],
+    "Ona ga ne poznaje.": ["Ne poznaje ga."],
+    "Mi smo Ana i Ivan.": ["Mi smo Ivan i Ana."],
+    "Ana je profesorica.": ["Ana je učiteljica.", "Ana je nastavnica."],
+    "Umorna si.": ["Ti si umorna."],
+    "Umorni smo.": ["Mi smo umorni."],
+    "Umorne smo.": ["Mi smo umorne."],
+    "Gladni ste.": ["Vi ste gladni."],
+    "Uopće nisam umorna.": ["Ja uopće nisam umorna."],
+    "Dobro sam.": ["Ja sam dobro."],
+    # EC 14
+    "Moje pivo je hladno.": ["Moje je pivo hladno."],
+    "Ana je moja cura.": ["Ana je moja djevojka."],
+    "Marko je moj dečko.": ["Marko je moj momak."],
+}
+
+# One-word twins. Each pair is tried on every answer that has the first word.
+SWAPS = [("kada", "kad"), ("nikad", "nikada"), ("jako", "vrlo"), ("skoro", "gotovo"), ("stvarno", "zaista"),
+         ("dosta", "prilično"), ("prilično", "dosta"), ("strašno", "užasno"), ("auto", "automobil"),
+         ("televiziju", "TV"), ("što", "šta")]
+# Where a twin would change the meaning or sound wrong.
+KEEP = {("Jako pada.", "jako"), ("Jako pada kiša.", "jako")}
+
+PERSON = {"pres-1": "Ja", "pres-2": "Ti", "pres-1pl": "Mi", "pres-2pl": "Vi"}
+QUESTION = {"što", "šta", "tko", "koga", "kamo", "gdje", "kada", "kad", "kako", "koliko", "kakvo"}
+SECOND = {"se", "me", "te", "ga", "ju", "je", "nas", "vas", "sam", "si", "smo", "ste", "mi", "ti", "ja", "vi", "on", "ona"}
+FUSED = {"nemam": "Ja", "nemamo": "Mi", "nisam": "Ja", "nismo": "Mi", "znam": "Ja"}
+WORD = re.compile(r"[^\W\d_]+")
+
+
+def swap(text, a, b):
+    """The sentence with word a replaced by b, keeping a capital; None if a isn't there."""
+    m = re.search(rf"(?<![^\W\d_]){re.escape(a)}(?![^\W\d_])", text, re.IGNORECASE)
+    if not m:
+        return None
+    new = b[0].upper() + b[1:] if m.group(0)[0].isupper() else b
+    return text[:m.start()] + new + text[m.end():]
+
+
+def subject(text, tag_of):
+    """The sentence with its left-out subject in front. Only where no little word has to move."""
+    words = [w.lower() for w in WORD.findall(text)]
+    # "Kavu, molim" and "Ne mogu te vidjeti" don't take a pronoun in front.
+    if not words or words[0] in QUESTION or "molim" in words or any(w in SECOND for w in words):
+        return None
+    for w in words:
+        who = FUSED.get(w) or PERSON.get(tag_of(w))
+        if who:
+            return f"{who} {text[0].lower()}{text[1:]}"
+    return None
+
+
+def extra(hr, answers, tag_of):
+    """Everything else to accept as a translation of hr, beyond the answers given."""
+    out = list(answers)
+    for text in list(out):
+        said = subject(text, tag_of)
+        if said:
+            out.append(said)
+    for a, b in SWAPS:
+        for text in list(out):
+            if (text, a) in KEEP:
+                continue
+            new = swap(text, a, b)
+            if new and new not in out:
+                out.append(new)
+    return out

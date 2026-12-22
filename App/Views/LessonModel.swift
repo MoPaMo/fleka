@@ -57,6 +57,10 @@ final class LessonModel: ObservableObject {
     /// The rule and your last errors, shown before weak-spot practice.
     @Published private(set) var showsReminder = false
     let total: Int
+    /// Your last answer, for the flag report, and the items flagged in this lesson.
+    private(set) var lastAnswer: String?
+    private var comboBefore = 0
+    @Published private(set) var flagged: Set<String> = []
     let startedAt = Date()
 
     init(plan: LessonPlan, vocabulary: Vocabulary, progress: CourseProgress) {
@@ -132,8 +136,12 @@ final class LessonModel: ObservableObject {
     }
     var isShowingFeedback: Bool { if case .feedback = phase { return true }; return false }
     var progress: Double { queue.isEmpty ? 1 : Double(index) / Double(queue.count) }
-    var accuracy: Double { total == 0 ? 1 : Double(firstTryCorrect) / Double(total) }
-    var isPerfect: Bool { missed.isEmpty && total > 0 }
+    /// Out of the items you answered; skipped and flagged ones don't count.
+    var accuracy: Double {
+        let answered = firstTryCorrect + missed.count
+        return answered == 0 ? 1 : Double(firstTryCorrect) / Double(answered)
+    }
+    var isPerfect: Bool { missed.isEmpty && firstTryCorrect > 0 }
     var perfectBonus: Int { isPerfect ? 5 : 0 }
     /// Words met for the first time in this lesson, shown in purple.
     var newWords: Set<String> { seenNow.subtracting(knownWords) }
@@ -224,6 +232,8 @@ final class LessonModel: ObservableObject {
             }
             attempts.append(attempt)
         }
+        lastAnswer = gaveUp ? nil : picked ?? typed
+        comboBefore = combo
         if correct {
             combo += 1
             bestCombo = max(bestCombo, combo)
@@ -257,6 +267,34 @@ final class LessonModel: ObservableObject {
         let title = correct ? Theme.praise(combo: combo) : "Not quite"
         let shown = solution.map { highlight($0, against: typed) }
         phase = .feedback(Feedback(correct: correct, title: title, solution: shown, lines: lines))
+    }
+
+    // MARK: - Flags
+
+    private var wasRight: Bool { if case let .feedback(feedback) = phase { return feedback.correct }; return true }
+    /// You gave an answer and it was turned down.
+    var canContest: Bool { !wasRight && lastAnswer != nil }
+    var isCurrentFlagged: Bool { current.map { flagged.contains($0.id) } ?? false }
+
+    /// Takes the current item out of this lesson's results: a doubtful item is no evidence against you.
+    func flagCurrent(_ reason: ItemFlag.Reason, note: String) -> ItemFlag? {
+        guard let exercise = current, !flagged.contains(exercise.id) else { return nil }
+        let flag = ItemFlag(exercise: exercise, sentence: sentence(for: exercise), reason: reason, note: note,
+                            typed: lastAnswer, date: .now, version: SettingsView.version)
+        flagged.insert(exercise.id)
+        // A doubtful sentence takes all its items with it, a rejected answer only this one.
+        func doubtful(_ item: Exercise) -> Bool {
+            item.id == exercise.id || (reason != .answer && item.sentence != nil && item.sentence == exercise.sentence)
+        }
+        let out = Set(queue.filter(doubtful).map(\.id))
+        attempts.removeAll { doubtful($0.exercise) }
+        firstTryCorrect -= rightFirstTime.intersection(out).count
+        rightFirstTime.subtract(out)
+        missed.subtract(out)
+        missedItems.removeAll { out.contains($0.id) }
+        queue = Array(queue[...index]) + queue[(index + 1)...].filter { !doubtful($0) }
+        if !wasRight { combo = comboBefore }
+        return flag
     }
 
     /// Counts a sentence said out loud, for the speaking quest.

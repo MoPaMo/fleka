@@ -14,6 +14,7 @@ struct SettingsView: View {
     @State private var reminderTime = Settings.reminderDate
     @State private var showChecks = false
     @State private var showStartPoint = false
+    @State private var showFlags = ProcessInfo.processInfo.arguments.contains("-showFlags")
     @State private var importing = false
     @State private var pendingBackup: CourseProgress?
     @State private var confirmReset = false
@@ -92,8 +93,15 @@ struct SettingsView: View {
                 Section {
                     Button("Change where I start") { showStartPoint = true }
                     Button("Voice and speech check") { showChecks = true }
+                    NavigationLink {
+                        FlagsView()
+                    } label: {
+                        LabeledContent("Flagged items", value: "\(store.progress.flags.count)")
+                    }
                 } header: {
                     Text("Course")
+                } footer: {
+                    Text("Seen a wrong sentence? Tap the flag next to the result in a lesson.")
                 }
 
                 Section {
@@ -122,11 +130,13 @@ struct SettingsView: View {
             .tint(Theme.blue)
             .font(Theme.font(17, .medium, relativeTo: .body))
             .navigationTitle("Settings")
+            .navigationDestination(isPresented: $showFlags) { FlagsView() }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
         }
         .onAppear { exportURL = store.exportFile() }
+        .onChange(of: store.progress.flags) { _, flags in content.hide(flags) }
         .sheet(isPresented: $showChecks) { ChecksView() }
         .sheet(isPresented: $showStartPoint) {
             StartPointView(chapters: content.chapters) { number in
