@@ -12,6 +12,13 @@ import re
 
 ALSO = {
     # EC 1-4
+    "cura": ["djevojka", "djevojčica"],
+    "novac": ["novci"],
+    "Trebam čašu.": ["Treba mi čaša."],
+    "Što trebaš?": ["Što ti treba?"],
+    "Možda trebam vodu.": ["Možda mi treba voda."],
+    "Nemam šalicu, trebam čašu.": ["Nemam šalicu, treba mi čaša."],
+    "Tata opet čeka sestru.": ["Tata opet čeka moju sestru."],
     "Goran uči.": ["Goran studira."],
     "Učim.": ["Studiram."],
     "Goran još plače.": ["Goran još uvijek plače."],
@@ -22,6 +29,8 @@ ALSO = {
     "Skoro nikad ne pijem kavu.": ["Ja skoro nikad ne pijem kavu."],
     "Ivan stalno jede.": ["Ivan jede cijelo vrijeme."],
     # EC 5-6
+    "Goran treba pivo.": ["Goranu treba pivo."],
+    "Trebam kruh i mlijeko.": ["Trebaju mi kruh i mlijeko.", "Trebam mlijeko i kruh."],
     "Ivan čeka brata.": ["Ivan čeka svog brata.", "Ivan čeka svojeg brata."],
     "Ne poznajem Krunu.": ["Ne poznajem Kruna."],
     "Goran ide van.": ["Goran izlazi."],
@@ -37,6 +46,9 @@ ALSO = {
     "Ne zabavljam se.": ["Ja se ne zabavljam."],
     "Sutra se vraćam.": ["Vraćam se sutra.", "Ja se sutra vraćam.", "Ja se vraćam sutra."],
     # EC 8: the place of je
+    "Danas je malo hladno.": ["Danas je pomalo hladno.", "Malo je hladno danas."],
+    "Vruće je, trebam vodu.": ["Vruće je, treba mi voda."],
+    "Jako puše vjetar.": ["Puše jak vjetar."],
     "Danas je hladno.": ["Hladno je danas."],
     "Danas je oblačno.": ["Oblačno je danas."],
     "Danas je jako hladno.": ["Jako je hladno danas."],
@@ -50,6 +62,9 @@ ALSO = {
     "Jako pada.": ["Jako pada kiša.", "Pada jaka kiša.", "Lije kiša."],
     "Malo pada.": ["Malo pada kiša.", "Rominja."],
     # EC 9
+    "Film je u osam.": ["Film počinje u osam."],
+    "Vlak odlazi u šest i deset.": ["Vlak odlazi u šest deset.", "Vlak ide u šest i deset."],
+    "Tata odlazi na posao u sedam.": ["Tata ide na posao u sedam."],
     "Brod dolazi u tri i pol.": ["Brod dolazi u pola četiri.", "Brod dolazi u tri i trideset."],
     "Vlak dolazi u tri i dvadeset.": ["Vlak dolazi u tri dvadeset."],
     "Ana se vraća u četiri.": ["Ana se u četiri vraća.", "U četiri se Ana vraća."],
@@ -57,6 +72,8 @@ ALSO = {
     "U srijedu se vraćamo u Zagreb.": ["Vraćamo se u Zagreb u srijedu.", "Vraćamo se u srijedu u Zagreb.",
                                        "Mi se u srijedu vraćamo u Zagreb.", "Mi se vraćamo u Zagreb u srijedu."],
     # EC 10-11
+    "Trebam novi stol.": ["Treba mi novi stol."],
+    "Auto je preskup.": ["Auto je previše skup."],
     "Zdrava je.": ["Ona je zdrava."],
     "Visoka je.": ["Ona je visoka."],
     "Visok je.": ["On je visok."],
@@ -68,6 +85,10 @@ ALSO = {
     "Ivan vozi sporo.": ["Ivan vozi polako."],
     "Ivan puno radi.": ["Ivan mnogo radi."],
     # EC 12
+    "Pivo, molim Vas.": ["Jedno pivo, molim Vas.", "Pivo, molim.", "Jedno pivo, molim.", "Molim Vas pivo.", "Molim Vas jedno pivo.",
+                         "Molim jedno pivo."],
+    "Čaj i vodu, molim Vas.": ["Čaj i vodu, molim.", "Jedan čaj i jednu vodu, molim Vas.", "Jedan čaj i jednu vodu, molim.",
+                               "Molim Vas čaj i vodu.", "Molim čaj i vodu."],
     "Bok, Ana!": ["Zdravo, Ana!", "Bog, Ana!"],
     "Do viđenja!": ["Doviđenja!"],
     "Sretan put!": ["Ugodan put!"],
@@ -96,6 +117,9 @@ ALSO = {
     "Ona ga ne poznaje.": ["Ne poznaje ga."],
     "Mi smo Ana i Ivan.": ["Mi smo Ivan i Ana."],
     "Ana je profesorica.": ["Ana je učiteljica.", "Ana je nastavnica."],
+    "Ana nije profesorica.": ["Ana nije učiteljica.", "Ana nije nastavnica."],
+    "Vi ste profesorica.": ["Vi ste učiteljica.", "Vi ste nastavnica."],
+    "Vi niste profesor.": ["Niste profesor.", "Vi niste učitelj.", "Niste učitelj.", "Vi niste nastavnik.", "Niste nastavnik."],
     "Umorna si.": ["Ti si umorna."],
     "Umorni smo.": ["Mi smo umorni."],
     "Umorne smo.": ["Mi smo umorne."],
@@ -111,9 +135,10 @@ ALSO = {
 # One-word twins. Each pair is tried on every answer that has the first word.
 SWAPS = [("kada", "kad"), ("nikad", "nikada"), ("jako", "vrlo"), ("skoro", "gotovo"), ("stvarno", "zaista"),
          ("dosta", "prilično"), ("prilično", "dosta"), ("strašno", "užasno"), ("auto", "automobil"),
-         ("televiziju", "TV"), ("što", "šta")]
+         ("televiziju", "TV"), ("što", "šta"), ("opet", "ponovno"), ("opet", "ponovo"), ("još", "još uvijek")]
 # Where a twin would change the meaning or sound wrong.
-KEEP = {("Jako pada.", "jako"), ("Jako pada kiša.", "jako")}
+KEEP = {("Jako pada.", "jako"), ("Jako pada kiša.", "jako"), ("Jako puše vjetar.", "jako"), ("Vjetar jako puše.", "jako"),
+        ("Jako puše.", "jako")}
 
 PERSON = {"pres-1": "Ja", "pres-2": "Ti", "pres-1pl": "Mi", "pres-2pl": "Vi"}
 QUESTION = {"što", "šta", "tko", "koga", "kamo", "gdje", "kada", "kad", "kako", "koliko", "kakvo"}

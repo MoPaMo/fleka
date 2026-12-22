@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Checks the course's Croatian against two open dictionaries.
 
-1. Spelling: every word in sentences, accepted answers, taught forms and writing examples must be in the
-   Croatian Hunspell dictionary (krunose/hunspell-hr).
+1. Spelling: every word in sentences, stories, accepted answers, taught forms and writing examples must be in the
+   Croatian Hunspell dictionary (krunose/hunspell-hr). So must every word with č, ć, š, ž or đ on a teaching card.
 2. Forms: every taught form ("kavu" = A sg of kava) must match a paradigm in UniMorph, which comes from
    Wiktionary (unimorph/hbs), or in Apertium (apertium/apertium-hbs). What neither knows is listed in
    reviewed.json, with why it is right.
@@ -143,15 +143,27 @@ def croatian_words(chapters):
     for ch in chapters:
         for s in ch["sentences"]:
             add(s["hr"], s["id"])
+        for line in ch.get("story", {}).get("lines", []):
+            add(line["hr"], line["id"])
         for e in ch["exercises"]:
             if e["kind"] in ("translate", "build"):
                 for a in e["answers"]:
                     add(a, e["id"])
+            elif e["kind"] == "ask" and e["en"].startswith("Choose"):
+                add(e["answer"], e["id"])
         for lemma, forms in ch["forms"].items():
             for form, tag in forms:
                 add(form, f"{ch['id']} {lemma} ({tag})")
         for w in ch["writing"]:
             add(w["example"], w["id"])
+        for p in ch["grammarPoints"]:
+            for card in p["teach"]:
+                question = card.get("question", {})
+                for text in [p["rule"], *card["text"], *(c for row in card.get("table", []) for c in row),
+                             question.get("prompt", ""), question.get("answer", "")]:
+                    for word in WORD.findall(text.replace("**", "")):
+                        if re.search("[čćšžđ]", word.lower()):
+                            used.setdefault(word, f"{p['id']} card")
     return used
 
 
