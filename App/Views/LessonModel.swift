@@ -105,6 +105,10 @@ final class LessonModel: ObservableObject {
            let found = playable.firstIndex(where: { $0.kind == arguments[flag + 1] }) {
             playable.insert(playable.remove(at: found), at: 0)
         }
+        // CI screenshots: -teachFirst leaves out the warm-up, so the step's own cards come first.
+        if arguments.contains("-teachFirst"), let id = plan.learnedPoint?.id {
+            playable = Array(playable.drop { $0.points?.first != id })
+        }
         // CI screenshots: -secondBite starts with the cards of a point's second bite.
         if arguments.contains("-secondBite"), let found = playable.firstIndex(where: { $0.part == 2 }), let point = playable[found].points?.first {
             playable.insert(playable.remove(at: found), at: 0)
@@ -419,7 +423,7 @@ final class LessonModel: ObservableObject {
     /// Feedback for a typed or built answer.
     func feedback(for result: CheckResult, exercise: Exercise) -> (solution: String?, lines: [String]) {
         if result.accepted {
-            let notes = result.flags.map { flag -> String in
+            var notes = result.flags.map { flag -> String in
                 switch flag {
                 case let .missingDiacritics(_, expected): return "Watch the letters with hooks: \(expected)"
                 case let .cSwap(_, expected): return "č and ć are different letters: \(expected)"
@@ -427,7 +431,12 @@ final class LessonModel: ObservableObject {
                 case let .wordOrder(expected): return "Correct! The usual order is: \(expected)"
                 }
             }
-            return (notes.isEmpty ? nil : result.closestAnswer, notes)
+            let solution = notes.isEmpty ? nil : result.closestAnswer
+            // Right, but not the sentence this item is about: worth seeing too.
+            if let taught = exercise.acceptedAnswers.first, Normalizer.folded(taught) != Normalizer.folded(result.closestAnswer) {
+                notes.append("You can also say: **\(taught)**")
+            }
+            return (solution, notes)
         }
         var lines = result.diagnoses.map(\.message)
         if result.wordOrderOnly {

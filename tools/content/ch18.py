@@ -133,7 +133,7 @@ CH = chapter(18, [
       mean=["This hotel here is too expensive."]),
     # As objects
     S("Želim ovu majicu.", "I'd like this T-shirt.", "ovu", pick=("ovu", ["ovu", "ova", "ovo"]), mean=["I'd like that T-shirt over there."]),
-    S("Želim ovu jaknu.", "I'd like this jacket.", "ovu", pick=("ovu", ["ovu", "ova"]), mean=["I need this T-shirt."], alt=["Željela bih ovu jaknu.", "Želio bih ovu jaknu."]),
+    S("Želim ovu jaknu.", "I'd like this jacket.", "ovu", pick=("ovu", ["ovu", "ova"]), mean=["I need this T-shirt."]),
     S("Poznajem ovog psa.", "I know this dog.", "ovu", pick=("ovog", ["ovog", "ovaj", "ovom"]), mean=["This dog knows me."]),
     S("Ana čita ovu knjigu.", "Ana is reading this book.", "ovu", pick=("ovu", ["ovu", "ova", "ovoj"]), mean=["Ana is reading that book over there."]),
     S("Gledam ovaj film.", "I'm watching this movie.", "ovu", pick=("ovaj", ["ovaj", "ovog"]), mean=["I'm watching that movie."], why="A movie isn't alive, so nothing changes."),

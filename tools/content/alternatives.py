@@ -130,6 +130,28 @@ ALSO = {
     "Moje pivo je hladno.": ["Moje je pivo hladno."],
     "Ana je moja cura.": ["Ana je moja djevojka."],
     "Marko je moj dečko.": ["Marko je moj momak."],
+    # EC 15-16
+    "Goran je na putu.": ["Goran je na putovanju."],
+    "Baka je na odmoru.": ["Baka je na godišnjem.", "Baka je na godišnjem odmoru."],
+    "Nogomet je na televiziji.": ["Nogomet je na TV-u.", "Na TV-u je nogomet."],
+    "Mama je na telefonu.": ["Mama telefonira."],
+    "Vraćam Ani knjigu.": ["Vraćam knjigu Ani."],
+    # EC 18
+    "To sam ja.": ["Ja sam."],
+    "To smo mi.": ["Mi smo."],
+    "Goran želi onu crvenu jaknu.": ["Goran bi želio onu crvenu jaknu.", "Goran bi htio onu crvenu jaknu."],
+    # EC 20: English has more than one way to say these, and so does Croatian.
+    "Ključ je kod Ane.": ["Ana ima ključ."],
+    "Telefon je kod mame.": ["Mama ima telefon."],
+    "Torba je kod Gorana.": ["Goran ima torbu."],
+    "Auto je kod mog brata.": ["Moj brat ima auto."],
+    "Zbog kiše smo doma.": ["Kod kuće smo zbog kiše.", "Mi smo kod kuće zbog kiše."],
+    "Auto moje sestre je crven.": ["Sestrin auto je crven."],
+    "Kuća moje bake je stara.": ["Bakina kuća je stara."],
+    "To je torba moje mame.": ["To je mamina torba."],
+    "Pas moje sestre voli ribu.": ["Sestrin pas voli ribu."],
+    "Pas mog susjeda uvijek pjeva.": ["Susjedov pas uvijek pjeva."],
+    "To je auto mog prijatelja.": ["To je prijateljev auto."],
 }
 
 # One-word twins. Each pair is tried on every answer that has the first word.
@@ -143,7 +165,7 @@ KEEP = {("Jako pada.", "jako"), ("Jako pada kiša.", "jako"), ("Jako puše vjeta
         ("Jako puše.", "jako")}
 
 PERSON = {"pres-1": "Ja", "pres-2": "Ti", "pres-1pl": "Mi", "pres-2pl": "Vi"}
-QUESTION = {"što", "šta", "tko", "koga", "kamo", "gdje", "kada", "kad", "kako", "koliko", "kakvo"}
+QUESTION = {"što", "šta", "tko", "koga", "kome", "kamo", "gdje", "kada", "kad", "kako", "koliko", "kakvo", "čiji", "čija", "čije"}
 SECOND = {"se", "me", "te", "ga", "ju", "je", "nas", "vas", "sam", "si", "smo", "ste", "mi", "ti", "ja", "vi", "on", "ona"}
 FUSED = {"nemam": "Ja", "nemamo": "Mi", "nisam": "Ja", "nismo": "Mi", "znam": "Ja"}
 WORD = re.compile(r"[^\W\d_]+")
@@ -178,9 +200,13 @@ def extra(hr, answers, tag_of):
         said = subject(text, tag_of)
         if said:
             out.append(said)
+    # I'd like: the polite conditional is as good as želim.
+    for text in list(out):
+        if text.startswith("Želim "):
+            out += [f"{polite} bih {text[6:]}" for polite in ("Želio", "Željela", "Htio", "Htjela")]
     for a, b in SWAPS:
         for text in list(out):
-            if (text, a) in KEEP:
+            if (text, a) in KEEP or (a == "još" and re.search(r"\bjoš jed(an|n)", text, re.IGNORECASE)):
                 continue
             new = swap(text, a, b)
             if new and new not in out:

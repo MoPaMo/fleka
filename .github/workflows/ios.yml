@@ -117,6 +117,10 @@ jobs:
           shot 56-words -screenshotLesson -noGrammar
           shot 57-phrase -screenshotLesson -demoProgress -screenshotChapter 12 -screenshotStep 0
           shot 58-diagnosis -screenshotLesson -noTip -jumpTo translate -wrongForm
+          shot 61-teach-ec15 -screenshotLesson -demoProgress -screenshotChapter 15 -screenshotStep 0 -teachFirst -knowEarlier
+          shot 62-teach-ec20 -screenshotLesson -demoProgress -screenshotChapter 20 -screenshotStep 3 -teachFirst -knowEarlier
+          shot 63-story-ec17 -screenshotLesson -demoProgress -screenshotChapter 17 -screenshotStep story -storyLine 5
+          shot 64-finish-ec18 -screenshotLesson -demoProgress -screenshotChapter 18 -screenshotStep 3 -finishNow
           shot 39-spot-wrong -screenshotLesson -screenshotChapter 10 -screenshotStep 6 -noTip -jumpTo spot -showFeedback
           xcrun simctl ui "$UDID" appearance dark
           shot 18-journey-dark -demoProgress
