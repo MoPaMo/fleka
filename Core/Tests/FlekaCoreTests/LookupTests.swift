@@ -32,7 +32,7 @@ final class LookupTests: XCTestCase {
                 .filter { !reached.contains($0) && !Self.silent.contains($0) }.map { "\(sentence.id) \($0)" }
         }
         // trideset i pet = thirty-five: no English word for the i.
-        XCTAssertLessThanOrEqual(missing.count, 12, "\(missing)")
+        XCTAssertLessThan(missing.count, Self.chapters.flatMap(\.sentences).count / 100, "\(missing)")
     }
 
     /// Words English often does without: the helper of the past (Ana worked), od in apple juice.

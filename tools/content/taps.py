@@ -127,7 +127,8 @@ vam: you, your
 im: they, them, their
 je²: she, her, it
 evo: here
-nema²: no
+nema²: no, not
+nije: never
 ima²: is there, there, any
 da²: should
 to²: there

@@ -14,7 +14,7 @@ show("""
 događati: događati se (događa se)
 """)
 senses("""
-to²: there (what you're doing right now)
+to²: there, right now
 da²: should
 """)
 decoys("""
