@@ -88,15 +88,21 @@ public struct Word: Codable, Sendable, Equatable, Hashable {
     public let g: String?
     /// The dictionary entry with the form worth learning, as "pisati (piše)", where that differs from the lemma.
     public let show: String?
-    /// Its picture, by file name, and whether that says it all without the word beside it.
+    /// Its picture, by file name.
     public var pic: String? = nil
-    public var clear: Bool? = nil
+    /// Set if the picture says it all without the word beside it: the kind of thing it shows, as "animal". Pictures of one
+    /// kind stand beside each other in a question, unless they are too alike: those share a second name, as "place/water".
+    public var group: String? = nil
 
     /// The picture, if it can stand for the word.
-    public var clearPicture: String? { clear == true ? pic : nil }
+    public var clearPicture: String? { group == nil ? nil : pic }
+    /// The dictionary form as people write it. A second meaning has its own lemma: mi² is "to me", not "we".
+    public var name: String { lemma.trimmingCharacters(in: ["²", "³"]) }
+    var kind: Substring? { group?.prefix { $0 != "/" } }
+    func looksLike(_ other: Word) -> Bool { group == other.group && group?.contains("/") == true }
 
     /// What a word card prints.
-    public var entry: String { show ?? lemma }
+    public var entry: String { show ?? name }
     /// Ana, Goran: recognised without a word card.
     public var isName: Bool { en == "a name" }
     /// The meaning without remarks, short enough for a button: "here", not "here (to this place)".
@@ -133,6 +139,8 @@ public struct StoryLine: Codable, Sendable, Equatable, Identifiable {
     public let who: String?
     /// A question about what you've just read.
     public let ask: TeachQuestion?
+    /// As in Sentence.
+    public var senses: [String: String]? = nil
 }
 
 /// A short writing task: a few sentences of your own, checked by the grader.
@@ -166,6 +174,8 @@ public struct Sentence: Codable, Sendable, Identifiable, Equatable {
     public let audio: AudioHint?
     /// Behind each word of the English, the Croatian forms it stands for: "mama||kuha|juhu" for "Mom is cooking soup."
     public var taps: String? = nil
+    /// Words that mean something else here than usual, and the entry that says what: "mi": "mi²" in Ana mi piše.
+    public var senses: [String: String]? = nil
 }
 
 public struct AudioHint: Codable, Sendable, Equatable {
@@ -198,13 +208,15 @@ public struct Exercise: Codable, Sendable, Identifiable, Equatable {
     public let extra: Bool?
     /// One line about the sentence, shown the first time you answer it.
     public let note: String?
+    /// The dictionary form a picture question is about.
+    public let word: String?
 
     public var part: Int { bite ?? 1 }
 
     public init(id: String, kind: String, points: [String]? = nil, sentence: String? = nil, prompt: String? = nil,
                 en: String? = nil, options: [String]? = nil, answer: String? = nil, answers: [String]? = nil,
                 tiles: [String]? = nil, explain: String? = nil, pairs: [[String]]? = nil, bite: Int? = nil,
-                extra: Bool? = nil, note: String? = nil) {
+                extra: Bool? = nil, note: String? = nil, word: String? = nil) {
         self.id = id
         self.kind = kind
         self.points = points
@@ -220,12 +232,13 @@ public struct Exercise: Codable, Sendable, Identifiable, Equatable {
         self.bite = bite
         self.extra = extra
         self.note = note
+        self.word = word
     }
 
     /// The same exercise with other tiles to choose from.
     func with(tiles: [String]) -> Exercise {
         Exercise(id: id, kind: kind, points: points, sentence: sentence, prompt: prompt, en: en, options: options, answer: answer,
-                 answers: answers, tiles: tiles, explain: explain, pairs: pairs, bite: bite, extra: extra, note: note)
+                 answers: answers, tiles: tiles, explain: explain, pairs: pairs, bite: bite, extra: extra, note: note, word: word)
     }
 
     /// nil for kinds this build doesn't know yet, so newer content packs still load.

@@ -118,9 +118,15 @@ public struct ErrorAnalyzer: Sendable {
 
     /// The one skill a word form shows; nil if it could be several.
     func skill(of word: String, points: Set<String> = []) -> String? {
-        if let little = Skill.id(littleWord: Normalizer.folded(word)) { return little }
+        let folded = Normalizer.folded(word)
+        // mi and ti are we and you, or to me and to you: the rule at hand tells which.
+        if ["mi", "ti"].contains(folded), Skill.with(id: "pron-dl")?.points.contains(where: points.contains) == true { return "pron-dl" }
+        if let little = Skill.id(littleWord: folded) { return little }
         let ids = Set(lexicon.analyses(of: word).map { Skill.id(tags: $0.tags, lemma: $0.lemma, points: points) })
-        return ids.count == 1 ? ids.first ?? nil : nil
+        if ids.count == 1 { return ids.first ?? nil }
+        // jabuke is apples, or of an apple: again the rule at hand decides.
+        let own = ids.compactMap { $0 }.filter { Skill.with(id: $0)?.points.contains(where: points.contains) == true }
+        return own.count == 1 ? own[0] : nil
     }
 
     /// The wrong word shown in a find-the-mistake item and what it should be.

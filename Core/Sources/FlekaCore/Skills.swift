@@ -76,25 +76,42 @@ public struct Skill: Sendable, Equatable, Identifiable {
         Skill(id: "dl", title: "Where and to whom: -u or -i",
               rule: "For *where* (after u and na) and for *to whom*, -a becomes **-i**: u škol**i**, mam**i**. All others end in **-u**: u Zagreb**u**, ps**u**.",
               points: ["ec15.where-u", "ec15.where-i", "ec15.na-where", "ec15.gdje", "ec15.go-or-be", "ec16.whom", "ec16.verbs-to",
-                       "ec16.thanks", "ec16.to-people", "ec16.body", "ec17.countries", "ec17.languages"], contrast: "acc-fem"),
+                       "ec16.thanks", "ec16.to-people", "ec16.body", "ec17.countries", "ec17.languages", "ec23.cold", "ec23.bored",
+                       "ec23.need", "ec23.miss"], contrast: "acc-fem"),
         Skill(id: "adj-dl", title: "In a big house: -oj and -om",
               rule: "For *where* and *to whom*, the adjective ends in **-oj** with feminine nouns, and in **-om** (or **-em**) with the others: u velik**oj** kući, u star**om** hotelu.",
               points: ["ec17.oj", "ec17.om", "ec17.mom", "ec18.ovu", "ec19.change", "ec19.svoj"], contrast: "adj-u"),
         Skill(id: "gen", title: "Of, at, because of: -e or -a",
               rule: "For *of*, and after kod, zbog and bojati se, -a becomes **-e**: šalica kav**e**, kod bak**e**. All others take **-a**: čaša vin**a**, kod brat**a**.",
-              points: ["ec20.of", "ec20.kod", "ec20.because", "ec20.whose", "ec20.adj-g"], contrast: "dl"),
+              points: ["ec20.of", "ec20.kod", "ec20.because", "ec20.whose", "ec20.adj-g", "ec21.iz", "ec21.s", "ec21.od", "ec21.od-do",
+                       "ec21.before-after", "ec22.evo", "ec22.nema", "ec23.enough"], contrast: "dl"),
+        Skill(id: "from", title: "From: iz, s, od",
+              rule: "u – **iz**, na – **s**, kod – **od**: iz škole, s posla, od bake. **do** is until, or as far as. All take the of-form.",
+              points: ["ec21.iz", "ec21.s", "ec21.od", "ec21.od-do", "ec21.before-after"], contrast: "prep"),
         Skill(id: "pron", title: "Me, you, him, her as objects",
               rule: "**me, te, ga, ju, nas, vas** are the object forms of ja, ti, on, ona, mi, vi.",
-              points: ["ec13.me-te", "ec13.ga-ju"], contrast: nil),
+              points: ["ec13.me-te", "ec13.ga-ju", "ec22.to-him", "ec22.evo", "ec22.nema", "ec22.understand"], contrast: "pron-dl"),
+        Skill(id: "pron-dl", title: "To me, to you, to him",
+              rule: "Giving, writing and helping go *to* someone: **mi, ti, mu, joj, nam, vam, im**. So do feelings: Hladno **mi** je.",
+              points: ["ec22.to-me", "ec22.to-him", "ec22.two", "ec23.cold", "ec23.bored", "ec23.need", "ec23.miss"], contrast: "pron"),
+        Skill(id: "past", title: "The past: -o, -la, -li",
+              rule: "The verb copies whoever did it: Ivan je spava**o**, Ana je spava**la**, Plesa**li** smo. Without anyone, it's **-lo**: Bi**lo** je hladno.",
+              points: ["ec24.she-he", "ec24.i-did", "ec24.irregular", "ec24.not", "ec24.order", "ec24.it-was", "ec25.past-pl"], contrast: nil),
+        Skill(id: "verb-they", title: "They do it: -aju, -e, -u",
+              rule: "For they, -a becomes **-aju**, -i becomes **-e**, and -e becomes **-u**: pjeva**ju**, rad**e**, pij**u**.",
+              points: ["ec25.they", "ec25.past-pl"], contrast: "verb-he"),
+        Skill(id: "plural", title: "Several things: -e or -a",
+              rule: "Several feminine things and their adjectives take **-e**, neuter ones **-a**: crven**e** jabuk**e**, dubok**a** jezer**a**.",
+              points: ["ec25.pl", "ec25.adj-pl", "ec25.only-pl", "ec25.past-pl"], contrast: "agree-fem"),
         Skill(id: "se", title: "When to use se",
               rule: "Doing it to yourself, or happening by itself, needs **se**: Brijem **se**. Juha **se** kuha.",
-              points: ["ec07.se-self", "ec07.second", "ec07.shift", "ec07.itself", "ec07.igrati"], contrast: nil),
+              points: ["ec07.se-self", "ec07.second", "ec07.shift", "ec07.itself", "ec07.igrati", "ec23.feel"], contrast: nil),
         Skill(id: "order", title: "Little words go second",
               rule: "se, je, me, ga and other little words take the second place: Ana **se** pere. Danas **se** brijem.",
-              points: ["ec07.second", "ec13.me-te", "ec13.ga-ju"], contrast: nil),
+              points: ["ec07.second", "ec13.me-te", "ec13.ga-ju", "ec22.two", "ec24.order"], contrast: nil),
         Skill(id: "neg", title: "Not: ne, nije, nemam",
               rule: "**ne** goes right before the verb. Two verbs fuse: ne + imam = **nemam**, ne + je = **nije**.",
-              points: ["ec04.ne", "ec04.nemam", "ec04.nikad", "ec04.jos-vise", "ec08.nije", "ec13.nisam"], contrast: nil),
+              points: ["ec04.ne", "ec04.nemam", "ec04.nikad", "ec04.jos-vise", "ec08.nije", "ec13.nisam", "ec22.nema", "ec24.not"], contrast: nil),
         Skill(id: "prep", title: "Small words: u, na, za",
               rule: "Going into a place or town is **u**. Islands, beaches, squares and events take **na**. A train to a town is **za**.",
               points: ["ec06.u-dest", "ec06.go-verbs", "ec06.na-place", "ec06.na-event", "ec09.at", "ec09.about", "ec09.days", "ec09.za"],
@@ -109,6 +126,7 @@ public struct Skill: Sendable, Equatable, Identifiable {
     }
 
     private static func ids(tags: String, lemma: String) -> [String] {
+        if tags.hasPrefix("past") { return ["past"] }
         if lemma == "biti" { return tags == "inf" ? [] : ["biti"] }
         switch tags {
         case "A sg": return ["acc-fem"]
@@ -120,6 +138,9 @@ public struct Skill: Sendable, Equatable, Identifiable {
         case "pres-1": return ["verb-i"]
         case "pres-3": return ["verb-he"]
         case "pres-1pl": return ["verb-we"]
+        case "pres-3pl": return ["verb-they"]
+        case "N/A pl": return ["plural"]
+        case "DL": return ["pron-dl"]
         case "pres-2", "pres-2pl": return ["verb-you"]
         case "fem": return ["agree-fem"]
         case "neut", "neut, or plural (only women)": return ["agree-neut"]
@@ -129,6 +150,9 @@ public struct Skill: Sendable, Equatable, Identifiable {
         case "fem A": return ["adj-u"]
         case "fem DL", "masc or neut DL": return ["adj-dl"]
         case "fem G", "fem G, or plural (only women)": return ["gen"]
+        case "fem G, or fem plural": return ["gen", "plural"]
+        case "neut, fem G, or fem plural": return ["agree-neut", "gen", "plural"]
+        case "fem, or neut plural": return ["agree-fem", "plural"]
         case "A, male person or animal": return ["adj-og"]
         case "A, male person or animal, or G": return ["adj-og", "gen"]
         case "A": return ["pron"]
@@ -146,6 +170,8 @@ public struct Skill: Sendable, Equatable, Identifiable {
         case "ne", "nije", "nisam", "nisi", "nismo", "niste", "nisu", "nema", "nemam", "nemas", "nemamo", "nemate": return "neg"
         case "sam", "si", "je", "smo", "ste", "su": return "biti"
         case "me", "te", "ga", "ju", "nas", "vas", "ih": return "pron"
+        case "mu", "joj", "nam", "vam", "im": return "pron-dl"
+        case "iz", "s", "sa", "od", "do", "prije", "poslije": return "from"
         case "u", "na", "za": return "prep"
         default: return nil
         }

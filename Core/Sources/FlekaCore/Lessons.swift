@@ -31,27 +31,34 @@ public struct Vocabulary: Sendable {
     private var longest = 1
     private var sentenceWords: [String: [Word]] = [:]
     private var sentenceTokens: [String: [String]] = [:]
+    private var byLemma: [String: Word] = [:]
+    /// The words a picture can stand for, in the order you meet them.
+    private(set) var pictures: [Word] = []
 
     public init(chapters: [Chapter]) {
         for chapter in chapters {
             for word in chapter.words ?? [] where entries[word.form] == nil {
                 entries[word.form] = word
+                if byLemma[word.lemma] == nil {
+                    byLemma[word.lemma] = word
+                    if word.clearPicture != nil { pictures.append(word) }
+                }
                 longest = max(longest, word.form.split(separator: " ").count)
             }
         }
         for chapter in chapters {
             for sentence in chapter.sentences {
                 sentenceTokens[sentence.id] = Normalizer.displayTokens(sentence.hr)
-                sentenceWords[sentence.id] = words(in: sentence.hr)
+                sentenceWords[sentence.id] = words(in: sentence.hr, senses: sentence.senses)
             }
         }
     }
 
     public func entry(_ token: String) -> Word? { entries[token.lowercased()] }
 
-    /// The word or fixed phrase each token belongs to; nil for unknown ones.
-    public func lookup(_ tokens: [String]) -> [Word?] {
-        let low = tokens.map { $0.lowercased() }
+    /// The word or fixed phrase each token belongs to; nil for unknown ones. `senses` are the ones that mean something else here.
+    public func lookup(_ tokens: [String], senses: [String: String]? = nil) -> [Word?] {
+        let low = tokens.map { senses?[$0.lowercased()] ?? $0.lowercased() }
         var out = [Word?](repeating: nil, count: tokens.count)
         var start = 0
         while start < low.count {
@@ -77,13 +84,15 @@ public struct Vocabulary: Sendable {
     }
 
     /// The words of a text in order, each once, with their meanings (unknown words left out).
-    public func words(in text: String) -> [Word] {
+    public func words(in text: String, senses: [String: String]? = nil) -> [Word] {
         var seen: Set<String> = []
-        return lookup(Normalizer.displayTokens(text)).compactMap { $0 }.filter { seen.insert($0.lemma).inserted }
+        return lookup(Normalizer.displayTokens(text), senses: senses).compactMap { $0 }.filter { seen.insert($0.lemma).inserted }
     }
 
     /// The dictionary forms in a text, names left out: those need no learning.
-    public func lemmas(in text: String) -> [String] { words(in: text).filter { !$0.isName }.map(\.lemma) }
+    public func lemmas(in text: String, senses: [String: String]? = nil) -> [String] {
+        words(in: text, senses: senses).filter { !$0.isName }.map(\.lemma)
+    }
 
     public func words(of exercise: Exercise) -> [Word] {
         exercise.sentence.flatMap { sentenceWords[$0] } ?? []
@@ -92,7 +101,7 @@ public struct Vocabulary: Sendable {
     public func lemmas(of exercise: Exercise) -> [String] { words(of: exercise).filter { !$0.isName }.map(\.lemma) }
 
     /// The word a picture question is about.
-    public func pictured(in exercise: Exercise) -> Word? { words(of: exercise).first { $0.clear == true && $0.pic == exercise.answer } }
+    public func pictured(in exercise: Exercise) -> Word? { exercise.word.flatMap { byLemma[$0] } }
 
     /// The words of a sentence as they are written there.
     func tokens(of sentence: String) -> [String] { sentenceTokens[sentence] ?? [] }
@@ -231,9 +240,7 @@ public enum LessonPlanner {
             }
             let closing = picker.closing(from: pool, length: 3)
             let fresh = Set(picker.new)
-            let taught = before.union([point.id]).union(learner.points)
-            let picture = picker.picture(from: [chapter] + earlier, taught: taught, first: fresh, teaching: point.id,
-                                         vocabulary: vocabulary, seed: seed)
+            let picture = picker.picture(first: fresh, seed: seed)
             lesson = warmup + main + (picture.map { [$0] } ?? []) + closing
             lesson = familiar(lesson, known: learner.words, vocabulary: vocabulary)
             if let match = matchRound(for: main, first: fresh, vocabulary: vocabulary, seed: seed, id: "\(point.id).match") {
@@ -273,8 +280,7 @@ public enum LessonPlanner {
                     }
                 }
             }
-            if round == 1, let picture = picker.picture(from: [chapter], taught: Set(chapter.grammarPoints.map(\.id)).union(learner.points),
-                                                        first: Set(picker.new), vocabulary: vocabulary, seed: seed) { main.append(picture) }
+            if round == 1, let picture = picker.picture(first: Set(picker.new), seed: seed) { main.append(picture) }
             lesson = (main + mixedIn).enumerated().sorted { ($0.element.bucket, $0.offset) < ($1.element.bucket, $1.offset) }.map(\.element)
             return familiar(lesson, known: learner.words, vocabulary: vocabulary)
         case .story:
@@ -398,7 +404,10 @@ public enum LessonPlanner {
     }
 
     /// Little words with too many meanings to pair up with one: they are learned in sentences.
-    public static let unpaired: Set<String> = ["biti", "se", "u", "na", "za", "i", "a", "ne", "nije", "nisam", "me", "te", "ga", "ju", "nas", "vas"]
+    public static let unpaired: Set<String> = [
+        "biti", "se", "u", "na", "za", "i", "a", "ne", "nije", "nisam", "me", "te", "ga", "ju", "nas", "vas", "ih", "mu", "joj", "nam", "vam",
+        "im", "iz", "s", "sa", "od", "do", "mi²", "ti²", "je²", "te²", "se²", "past³", "notpast³",
+    ]
 
     /// "Match the pairs": up to five words from these exercises with their meanings, this lesson's new words first.
     static func matchRound(for exercises: [Exercise], first: Set<String> = [], vocabulary: Vocabulary, seed: UInt64, id: String) -> Exercise? {
@@ -418,7 +427,30 @@ public enum LessonPlanner {
         var generator = SeededGenerator(seed: seed &+ 17)
         let shuffled = words.shuffled(using: &generator)
         let chosen = (shuffled.filter { first.contains($0.lemma) } + shuffled.filter { !first.contains($0.lemma) }).prefix(5)
-        return Exercise(id: id, kind: ExerciseKind.match.rawValue, pairs: chosen.map { [$0.lemma, $0.brief] })
+        return Exercise(id: id, kind: ExerciseKind.match.rawValue, pairs: chosen.map { [$0.name, $0.brief] })
+    }
+
+    /// A question about one word with a picture. `naming` shows the picture and asks for the word; that needs three other words
+    /// of its kind that you know, or it's asked the other way round.
+    static func pictureQuestion(_ word: Word, naming: Bool, known: [Word], all: [Word], using generator: inout SeededGenerator) -> Exercise? {
+        guard let picture = word.clearPicture else { return nil }
+        let explain = "**\(word.name)** = \(word.brief)"
+        let others = known.filter { $0.lemma != word.lemma && $0.kind == word.kind && !$0.looksLike(word) }.shuffled(using: &generator)
+        if naming, others.count >= 3 {
+            return Exercise(id: "word.\(word.lemma).name", kind: ExerciseKind.picture.rawValue, prompt: picture,
+                            options: ([word] + others.prefix(3)).map(\.name).shuffled(using: &generator), answer: word.name,
+                            explain: explain, word: word.lemma)
+        }
+        // Pictures speak for themselves, so words you haven't met may stand there too; better ones of the same kind.
+        var choice = others
+        let rest = all.filter { $0.lemma != word.lemma && !$0.looksLike(word) }.shuffled(using: &generator)
+        for candidate in rest.filter({ $0.kind == word.kind }) + rest where choice.count < 3 {
+            if !choice.contains(where: { $0.lemma == candidate.lemma }) { choice.append(candidate) }
+        }
+        guard choice.count >= 3 else { return nil }
+        let pictures = [picture] + choice.prefix(3).compactMap(\.clearPicture)
+        return Exercise(id: "word.\(word.lemma).picture", kind: ExerciseKind.picture.rawValue, prompt: word.name,
+                        options: pictures.shuffled(using: &generator), answer: picture, explain: explain, word: word.lemma)
     }
 
     /// Grammar points whose review is due, most overdue first.
@@ -595,16 +627,16 @@ struct Picker {
         picked.append(exercise)
     }
 
-    /// "Which picture fits?": a sentence made of words you know, not used in this lesson, best about one of its new words.
-    func picture(from chapters: [Chapter], taught: Set<String>, first: Set<String>, teaching point: String? = nil, vocabulary: Vocabulary,
-                 seed: UInt64) -> Exercise? {
+    /// One word and its picture. A word that is new in this lesson: "Which of these is pas?", with four pictures. One from
+    /// earlier: its picture, and four words to choose from, which is harder.
+    func picture(first: Set<String>, seed: UInt64) -> Exercise? {
         var generator = SeededGenerator(seed: seed &+ 29)
-        let pool = chapters.flatMap(\.exercises).filter {
-            $0.type == .picture && taught.isSuperset(of: $0.points ?? []) && newWords($0).isEmpty && fresh($0)
-                && !($0.extra == true && $0.points?.first == point)  // kept for later practice
-        }.shuffled(using: &generator)
-        let own = pool.first { exercise in vocabulary.pictured(in: exercise).map { first.contains($0.lemma) } ?? false }
-        return own ?? pool.first { !practised.contains($0.sentence ?? $0.id) } ?? pool.first
+        let met = vocabulary.pictures.filter { known.contains($0.lemma) }
+        if let word = met.filter({ first.contains($0.lemma) }).randomElement(using: &generator) {
+            return LessonPlanner.pictureQuestion(word, naming: false, known: met, all: vocabulary.pictures, using: &generator)
+        }
+        guard let word = met.randomElement(using: &generator) else { return nil }
+        return LessonPlanner.pictureQuestion(word, naming: true, known: met, all: vocabulary.pictures, using: &generator)
     }
 
     /// The most useful item: a sentence that hasn't come up in this lesson, another kind of task than the last ones,

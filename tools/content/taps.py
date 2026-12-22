@@ -36,6 +36,19 @@ mum mom mummy: mom
 dad daddy: dad
 knives: knife
 wolves: wolf
+ate eaten: eat
+drank: drink
+went: go
+slept: sleep
+wrote written: write
+sang: sing
+came: come
+drove: drive
+fell: fall
+felt: feel
+knew: know
+understood: understand
+swam: swim
 """
 BE = {"am", "is", "are", "was", "were", "be", "been", "being", "'re", "'m"}
 IRREGULAR = {}
@@ -53,14 +66,14 @@ IS = {"it", "he", "she", "that", "what", "who", "where", "there", "here", "how",
 ALSO = {}
 for line in """
 biti: are, am, is, has
-nisam: not
+nisam: not, never
 željeti: like
 u: for, on, at, until
 na: for, in, north, south
 kod: at, to, has
 sjever: north
 jug: south
-kiša: raining
+kiša: raining, rained
 snijeg: snowing
 tri: 3:20
 dvadeset: 3:20
@@ -74,7 +87,7 @@ svoj: my, your, his, her, its, our, their
 zvati: name
 dobar: well, fine
 lijepo: beautiful
-padati: raining, snowing, drizzling, pouring
+padati: raining, snowing, drizzling, pouring, rained
 ne: never
 kamo: where
 kako: what
@@ -95,9 +108,38 @@ loš: well
 cura: girlfriend
 kome: who
 bratov: brother's
-voziti: running
+voziti: running, goes
 jak: heavy
+večer: evening
+težak: difficult, hard
 jedan: a
+me: i
+nas: we
+ga: he, him, it
+ih: they, them
+mi²: i, me, my
+ti²: you, your
+mu: he, him, his
+joj: she, her
+nam: we, us, our
+vam: you, your
+im: they, them, their
+je²: she, her, it
+evo: here
+nema²: no
+past³: was, were, did, have
+notpast³: no, never
+do: to, until, till, as far as
+od: from, of
+iz: from
+odakle: where
+nedostajati: miss
+dosadno: bored, boring
+zabavno: fun
+drvo: wood
+se²: each other, you
+hvala vam: thank you
+hvala ti: thank you
 """.strip().splitlines():
     left, right = line.split(":", 1)
     ALSO[left] = [x.strip() for x in right.split(",")]

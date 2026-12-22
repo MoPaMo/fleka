@@ -30,7 +30,7 @@ final class CurriculumTests: XCTestCase {
                 if case let .learn(point) = step { learner.points.insert(point.id) }
                 learner.words.formUnion(items.flatMap { vocabulary.lemmas(of: $0) })
                 learner.sentences.formUnion(items.compactMap(\.sentence))
-                if case let .story(story) = step { learner.words.formUnion(story.lines.flatMap { vocabulary.lemmas(in: $0.hr) }) }
+                if case let .story(story) = step { learner.words.formUnion(story.lines.flatMap { vocabulary.lemmas(in: $0.hr, senses: $0.senses) }) }
             }
         }
         return lessons
@@ -146,7 +146,7 @@ final class CurriculumTests: XCTestCase {
     func testStoriesUseTheCoursesWords() {
         var known: Set<String> = []
         for chapter in Self.chapters {
-            known.formUnion(chapter.sentences.flatMap { Self.vocabulary.lemmas(in: $0.hr) })
+            known.formUnion(chapter.sentences.flatMap { Self.vocabulary.lemmas(in: $0.hr, senses: $0.senses) })
             guard let story = chapter.story else {
                 XCTAssertEqual(chapter.number, 1, "\(chapter.id) has no story")
                 continue
@@ -158,7 +158,7 @@ final class CurriculumTests: XCTestCase {
                 if let who = line.who { XCTAssertTrue(["ana", "ivan", "baka", "fleka"].contains(who), "\(line.id): who is \(who)?") }
                 if let ask = line.ask { XCTAssertTrue(ask.options.contains(ask.answer), line.id) }
             }
-            let new = Set(story.lines.flatMap { Self.vocabulary.lemmas(in: $0.hr) }).subtracting(known)
+            let new = Set(story.lines.flatMap { Self.vocabulary.lemmas(in: $0.hr, senses: $0.senses) }).subtracting(known)
             XCTAssertLessThanOrEqual(new.count, 2, "\(chapter.id): the story needs words nobody has taught: \(new)")
             known.formUnion(new)
         }

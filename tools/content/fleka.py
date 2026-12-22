@@ -158,6 +158,60 @@ ADJ_SWAP = {FEM: MASC, NEUT: MASC, NEUT_SOFT: MASC, MASC: FEM, FEM_A: FEM, ALIVE
 ADJ_SWAP.update({WITH_G[tag]: ADJ_SWAP[tag] for tag in WITH_G})
 ADJ_SWAP.update({"fem G": FEM_A, "neut, or fem G": MASC})
 
+# Past forms that aren't the infinitive without -ti plus -o and -la.
+PAST = {"jesti": ("jeo", "jela"), "ići": ("išao", "išla"), "peći": ("pekao", "pekla"), "rasti": ("rastao", "rasla"),
+        "vidjeti": ("vidio", "vidjela"), "željeti": ("želio", "željela"), "voljeti": ("volio", "voljela"),
+        "živjeti": ("živio", "živjela"), "razumjeti": ("razumio", "razumjela")}
+HE, SHE, IT, MEN, WOMEN = "past, he", "past, she", "past, it", "past, men or mixed", "past, women"
+ADJ_SWAP.update({HE: SHE, SHE: HE, IT: SHE, MEN: HE, WOMEN: MEN, "pres-3pl": "pres-3"})
+
+
+def add_past(lemma):
+    he, she = PAST.get(lemma, (lemma[:-2] + "o", lemma[:-2] + "la"))
+    st = she[:-1]
+    LEX[lemma] = LEX[lemma] + [[he, HE], [she, SHE], [st + "o", IT], [st + "i", MEN], [st + "e", WOMEN]]
+
+
+def verbs_get_past():
+    """Every verb so far gets its past forms (EC 24)."""
+    for lemma, fs in list(LEX.items()):
+        if fs[0][1] == "inf" and lemma != "nemati":
+            add_past(lemma)
+
+
+THEY = {"peći": "peku"}
+
+
+def verbs_get_they():
+    """And its they-form (EC 25): -a becomes -aju, -i becomes -e, -e becomes -u."""
+    for lemma, fs in list(LEX.items()):
+        he = next((form for form, tag in fs if tag == "pres-3"), None)
+        if fs[0][1] == "inf" and he and lemma != "biti":
+            they = THEY.get(lemma) or he[:-1] + {"a": "aju", "i": "e", "e": "u"}[he[-1]]
+            LEX[lemma] = fs + [[they, "pres-3pl"]]
+
+
+ONE_ONLY = {"dijete", "mlijeko", "meso", "voće", "sunce", "nebo", "podne", "ponoć", "ljubav", "trava", "košarka", "drvo"}
+
+
+def nouns_get_plural():
+    """Feminine and neuter nouns get their plural (EC 25). Masculine ones follow in EC 29."""
+    for lemma, fs in list(LEX.items()):
+        if "sg" not in fs[0][1] or lemma[0].isupper() or GENDER.get(lemma) == "m":
+            continue
+        of = next((form for form, tag in fs if tag == "G sg"), None)
+        if of and GENDER.get(lemma) in ("f", "n") and lemma not in ONE_ONLY:
+            LEX[lemma] = fs + [[of, "N/A pl"]]  # the same form as of: jabuke, sela, noći
+
+
+def adjectives_get_plural():
+    """The -e form now also stands for several feminine things, the -a form for several neuter ones (EC 25)."""
+    new = {WITH_G[PLURAL_F]: "fem G, or fem plural", WITH_G[NEUT_SOFT]: "neut, fem G, or fem plural",
+           "neut, or fem G": "neut, fem G, or fem plural", "fem G": "fem G, or fem plural", FEM: "fem, or neut plural"}
+    ADJ_SWAP.update({"fem G, or fem plural": FEM_A, "neut, fem G, or fem plural": MASC, "fem, or neut plural": MASC})
+    for lemma, fs in LEX.items():
+        LEX[lemma] = [[form, new.get(tag, tag)] for form, tag in fs]
+
 
 # MEANING: lemma -> English. FORM_LEMMA: inflected form (lowercase) -> lemma.
 MEANING = {}
@@ -192,6 +246,29 @@ def form_means(table):
     for line in table.strip().splitlines():
         form, meaning = line.split(":", 1)
         FORM_MEANING[form.strip()] = meaning.strip()
+
+
+# SENSES: a word that means something else in some sentences: mi² is "to me", not "we".
+SENSES = {}
+
+
+def senses(table):
+    """Second meanings from 'mi²: to me' lines; 'sam³ > past³: ...' files several forms under one word."""
+    for line in table.strip().splitlines():
+        left, meaning = line.split(":", 1)
+        key, _, lemma = (x.strip() for x in left.partition(">"))
+        SENSES[key] = (lemma or key, meaning.strip())
+
+
+def senses_in(num, hr, given=None):
+    """Which words of a sentence have their second meaning there: {word: key}."""
+    toks = [t.lower() for t in words(hr)]
+    out = dict(given or {})
+    if num >= 22:  # To me, to you: never the first word, unlike we and you.
+        out.update({t: t + "²" for t in ("mi", "ti") if t in toks[1:]})
+    if num >= 24 and any(tag.startswith("past") for t in toks for fs in LEX.values() for form, tag in fs if form == t):
+        out.update({t: t + "³" for t in toks if t + "³" in SENSES})
+    return {t: key for t, key in out.items() if key}
 
 
 def names(*items):
@@ -362,13 +439,13 @@ def word_entry(toks, phrase):
     if lemma in pictures.PICTURE:
         entry["pic"] = pictures.PICTURE[lemma]
         if lemma in pictures.GROUP_OF:
-            entry["clear"] = True
+            entry["group"] = pictures.GROUP_OF[lemma]
     return entry
 
 
 # Words that must stay second in the sentence (as in the app's answer checker).
 CLITICS = {"se", "me", "te", "ga", "ju", "je", "nas", "vas", "sam", "si", "smo", "ste", "su", "li", "mi", "ti",
-           "mu", "joj", "nam", "vam", "im", "bi"}
+           "mu", "joj", "nam", "vam", "im", "ih", "bi"}
 PRONOUN = {"pres-1": "Ja", "pres-2": "Ti", "pres-1pl": "Mi", "pres-2pl": "Vi"}
 
 
@@ -387,6 +464,21 @@ def with_pronoun(hr, toks):
     return f"{pronoun} {verb_word}{rest}"
 
 
+AUX = {"sam": "Ja", "si": "Ti", "smo": "Mi", "ste": "Vi"}
+
+
+def with_past_pronoun(toks, hr):
+    """Spavala sam. -> Ja sam spavala. And Spavala je. -> Ona je spavala. Or None."""
+    first = lex_entry(toks[0])
+    if not first or not first[1].startswith("past") or len(toks) < 2:
+        return None
+    who = AUX.get(toks[1]) or ({SHE: "Ona", HE: "On"}.get(first[1]) if toks[1] == "je" else None)
+    if not who:
+        return None
+    rest = hr[len(toks[0]):].lstrip()[len(toks[1]):]
+    return f"{who} {toks[1]} {toks[0][0].lower() + toks[0][1:]}{rest}"
+
+
 def is_pres1(token):
     t = token.lower()
     return any(form == t and tag.endswith("pres-1") for fs in LEX.values() for form, tag in fs)
@@ -397,7 +489,7 @@ BITE = object()
 
 
 def S(hr, en, points, pick=None, chip=None, wrong=(), alt=(), why=None, speak=None, mean=None, listen=None,
-      bite=1, extra=False, note=None, ask=()):
+      bite=1, extra=False, note=None, ask=(), sense=None):
     """A sentence.
 
     pick=(word, options); chip=(stem, ending, endings); wrong = extra tiles; alt = other accepted translations;
@@ -406,7 +498,7 @@ def S(hr, en, points, pick=None, chip=None, wrong=(), alt=(), why=None, speak=No
     note = one line about the sentence, shown the first time you answer it."""
     return dict(hr=hr, en=en, points=points.split() if isinstance(points, str) else list(points), pick=pick, chip=chip,
                 wrong=list(wrong), alt=list(alt), why=why, speak=speak, mean=list(mean or []), listen=listen,
-                bite=bite, extra=extra, note=note, ask=list(ask))
+                bite=bite, extra=extra, note=note, ask=list(ask), sense=sense)
 
 
 def X(*args, **kw):
@@ -436,9 +528,9 @@ def P(pid, title, rule, *cards, goal=None):
     return {"id": pid, "title": title, "rule": rule, "teach": teach, "goal": goal}
 
 
-def L(who, hr, en, ask=None):
+def L(who, hr, en, ask=None, sense=None):
     """A line of a story. who = ana, ivan, baka, fleka or none (the narrator); ask = a question that follows it."""
-    return {"who": who, "hr": hr, "en": en, "ask": ask}
+    return {"who": who, "hr": hr, "en": en, "ask": ask, "sense": sense}
 
 
 def Story(title, en, *lines):
@@ -569,6 +661,8 @@ def kind_swaps(en, kinds=KINDS):
             # "a pizza" and "pizza" are different kinds: "a soup" would be wrong.
             if not m or (re.search(r"\b(a|an) $", en[:m.start()]) and item in ("pizza", "salad", "cake")):
                 continue
+            if item == "coming" and re.match(" (back|from)", en[m.end():]):  # nobody is leaving back from work
+                continue
             others = [o for o in kind if o != item and not re.search(r"(?<![\w'])" + re.escape(o) + r"(?![\w'])", en)]
             for other in shuffled(others, en + item)[:2]:
                 before = en[:m.start()]
@@ -630,16 +724,21 @@ def chapter(num, points, tip, sentences, story=None):
     assert not doubles, f"{cid}: written twice: {doubles}"
     words_out = []
 
-    def gloss(text):
+    def gloss(text, sense):
         for toks, phrase in units(text):
-            entry = word_entry(toks, phrase)
+            key = sense.get(toks[0].lower()) if len(toks) == 1 else None
+            if key:
+                lemma, meaning = SENSES[key]
+                entry = {"form": key, "lemma": lemma, "en": meaning, "show": toks[0].lower()}
+            else:
+                entry = word_entry(toks, phrase)
             if entry["form"] not in GLOSSED:
                 GLOSSED.add(entry["form"])
                 words_out.append(entry)
 
     # In the order you meet them: the first lesson's sentences first, extra sentences last.
     for s in sorted(sentences, key=lambda s: (s["extra"], max(order[p] for p in s["points"]), s["bite"])):
-        gloss(s["hr"])
+        gloss(s["hr"], senses_in(num, s["hr"], s["sense"]))
     english = [s["en"] for s in sentences]
     out_sentences, exercises = [], []
     ids = {}
@@ -647,6 +746,9 @@ def chapter(num, points, tip, sentences, story=None):
         sid = f"{cid}.s{number_of(cid, s['hr'])}"
         ids[s["hr"]] = sid
         out_sentences.append({"id": sid, "hr": s["hr"], "en": s["en"]})
+        sense = senses_in(num, s["hr"], s["sense"])
+        if sense:
+            out_sentences[-1]["senses"] = sense
         pts = [f"{cid}.{p}" for p in s["points"]]
         for p in pts:
             assert p in rules, f"{sid}: unknown point {p}"
@@ -667,13 +769,6 @@ def chapter(num, points, tip, sentences, story=None):
             exercises.append({**base, "id": f"{sid}.meaning", "kind": "meaning", "prompt": s["hr"],
                               "options": shuffled([s["en"]] + wrong_meanings, sid + "m"), "answer": s["en"],
                               "explain": why})
-        # Which picture fits? Only where one word can be meant.
-        shown_nouns = {entry["lemma"]: entry["en"] for entry in (word_entry(*unit) for unit in units(s["hr"])) if entry.get("clear")}
-        if len(shown_nouns) == 1 and len(toks) >= 2:
-            [(noun, meaning)] = shown_nouns.items()
-            exercises.append({**base, "id": f"{sid}.picture", "kind": "picture", "prompt": s["hr"],
-                              "options": pictures.options(noun, lambda items, key: shuffled(items, sid + key)),
-                              "answer": pictures.PICTURE[noun], "explain": f"**{noun}** = {meaning}"})
         for k, (question, options, answer, explain) in enumerate(s["ask"], 1):
             assert answer in options and len(set(options)) == len(options), (sid, question)
             exercises.append({**base, "id": f"{sid}.ask{k}", "kind": "ask", "prompt": s["hr"], "en": question,
@@ -709,9 +804,7 @@ def chapter(num, points, tip, sentences, story=None):
                 exercises.append({**base, "id": f"{sid}.hear", "kind": "hear",
                                   "tiles": shuffled(toks + wrong, sid + "h"), "answers": [s["hr"]], "explain": why})
         translations = list(answers)
-        variant = with_pronoun(s["hr"], toks)
-        if variant:
-            translations.append(variant)
+        translations += [v for v in (with_pronoun(s["hr"], toks), with_past_pronoun(toks, s["hr"])) if v]
         translations = alternatives.extra(s["hr"], translations, lambda w: (lex_entry(w) or (None, None, None))[1])
         exercises.append({**base, "id": f"{sid}.translate", "kind": "translate", "en": s["en"],
                           "answers": dedupe(translations), "explain": why})
@@ -773,8 +866,11 @@ def chapter(num, points, tip, sentences, story=None):
     if story:
         lines = []
         for k, line in enumerate(story["lines"], 1):
-            gloss(line["hr"])
+            sense = senses_in(num, line["hr"], line["sense"])
+            gloss(line["hr"], sense)
             entry = {"id": f"{cid}.story{k}", "hr": line["hr"], "en": line["en"]}
+            if sense:
+                entry["senses"] = sense
             if line["who"]:
                 entry["who"] = line["who"]
             if line["ask"]:
@@ -787,6 +883,9 @@ def chapter(num, points, tip, sentences, story=None):
     return out
 
 
+UNLINKED = {}  # Croatian words no English one stands for, by chapter, to look through
+
+
 def add_taps(chapters):
     """Notes behind each English word the Croatian forms it stands for: "mama||kuha|juhu" for "Mom is cooking soup."."""
     entries, longest = {}, 1
@@ -796,7 +895,7 @@ def add_taps(chapters):
             longest = max(longest, len(w["form"].split()))
     for ch in chapters:
         for s in ch["sentences"]:
-            tokens = [t.lower() for t in words(s["hr"])]
+            tokens = [s.get("senses", {}).get(t.lower(), t.lower()) for t in words(s["hr"])]
             found, i = {}, 0
             while i < len(tokens):
                 size = next((n for n in range(min(longest, len(tokens) - i), 0, -1) if " ".join(tokens[i:i + n]) in entries), None)
@@ -805,12 +904,14 @@ def add_taps(chapters):
                     if w["en"] != "a name":
                         found.setdefault(w["lemma"], (w["form"], w["lemma"], w["en"]))
                 i += size or 1
-            behind, _ = taps.link(s["en"], list(found.values()))
+            # The helper last, so that "was" goes to bila first: Ana je bila.
+            behind, left = taps.link(s["en"], sorted(found.values(), key=lambda w: w[1] == "past³"))
+            UNLINKED.setdefault(ch["id"], []).extend((s["hr"], s["en"], w[0]) for w in left)
             if any(behind):
                 s["taps"] = "|".join("+".join(forms) for forms in behind)
 
 
-PACK_FORMAT = 1  # as in ContentPack.swift: raise both when old apps can't read the new content
+PACK_FORMAT = 2  # as in ContentPack.swift: raise both when old apps can't read the new content
 
 
 def write_pack():

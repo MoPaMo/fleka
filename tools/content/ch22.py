@@ -1,0 +1,208 @@
+"""EC 22: to me, to him, to her; them; evo, nema; two little words in a row."""
+from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, forms, means, noun_thing, phrases, senses, show, verbs)
+
+LEX["ja"] += [["mi", "DL"]]
+LEX["ti"] += [["ti", "DL"]]
+LEX["on"] += [["mu", "DL"]]
+LEX["ona"] += [["joj", "DL"]]
+LEX["mi"] += [["nam", "DL"]]
+LEX["vi"] += [["vam", "DL"]]
+LEX["oni"] = [["oni", "N"], ["ih", "A"], ["im", "DL"]]
+verbs("razumjeti razumije")
+noun_thing("problem", "problema", "problemu")
+noun_thing("pitanje", "pitanja", "pitanju")
+means("""
+mu: to him
+joj: to her
+nam: to us
+vam: to you (polite, several)
+ih: them
+im: to them
+evo: here is, here are
+razumjeti: to understand
+problem: problem
+pitanje: question
+oni: they
+""")
+forms("""
+mu: mu
+joj: joj
+nam: nam
+vam: vam
+ih: ih
+im: im
+""")
+senses("""
+mi²: to me
+ti²: to you (a friend)
+je²: her; it (feminine)
+nema²: there's no, isn't here
+""")
+phrases("""
+hvala ti: thank you (to a friend)
+hvala vam: thank you (polite)
+""")
+decoys("""
+mi > me
+ti > te
+mu: ga
+joj: ju
+nam: nas
+vam: vas
+im: ih
+evo > ovo
+nema > nije
+""")
+NEMA = {"nema": "nema²"}
+HER = {"je": "je²"}
+
+CH = chapter(22, [
+    P("to-me", "To me, to you, to us", "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše.",
+      T("Ana is writing. Is she writing *you a letter*, or writing *to you*? You know the first kind already:",
+        table=[["Ana **me** čeka.", "is waiting for **me**"], ["Ana **mi** piše.", "is writing **to me**"]],
+        de="Sie wartet auf **mich**, sie schreibt **mir**: me is mich, mi is mir.",
+        q=Q("*davati* is to give. Ana ___ daje knjigu.", ["mi", "me"], "mi", "She gives it *to* me: mi. It's the same *to someone* as in Pišem mam**i**.", en="Ana is giving me a book.")),
+      T("**mi** also means *we*. The place in the sentence tells you which: *we* comes first, *to me* never does. **ti** works the same way.",
+        table=[["me", "**mi**", "to me"], ["te", "**ti**", "to you (a friend)"]],
+        q=Q("*Ti mi pišeš.* Who is writing?", ["you", "I", "we"], "you", "ti stands first and the verb ends in -š: *you* are writing, *to me*.")),
+      BITE,
+      T("For us, and for the polite *you*, only the last letter changes:",
+        table=[["na**s**", "na**m**", "to us"], ["va**s**", "va**m**", "to you (polite, several)"]],
+        q=Q("Baka ___ peče kolač. (us)", ["nam", "nas"], "nam", "She's baking it *for* us, so to speak *to* us: nam.", en="Grandma is baking us a cake.")),
+      T("Now you know who gets the thanks: **Hvala ti** to a friend, **Hvala Vam** to everyone else.",
+        q=Q("A stranger helps you. You say:", ["Hvala Vam!", "Hvala ti!"], "Hvala Vam!", "Polite: Vam. In letters, the capital V shows respect.")),
+      goal="Say who's writing to you, helping you or giving you things."),
+    P("to-him", "To him, to her, to them", "To him is mu, to her joj, to them im. They go second too: Ivan joj piše.",
+      T("And to other people?",
+        table=[["ga", "**mu**", "to him"], ["ju", "**joj**", "to her"]],
+        de="**ihm** and **ihr**: mu and joj.",
+        q=Q("Ivan is in love with Ana. Ivan ___ piše.", ["joj", "mu"], "joj", "He writes *to her*: joj.", en="Ivan is writing to her.")),
+      BITE,
+      T("Several people: **ih** is *them*, and **im** is *to them*. It doesn't matter if they're men, women or cats:",
+        table=[["Čekam **ih**.", "I'm waiting for them."], ["Pišem **im**.", "I'm writing to them."]],
+        q=Q("*I'm helping them.* Pomažem ___.", ["im", "ih"], "im", "You remember: pomagati is helping *to* someone. So im, like ihnen.")),
+      goal="Say him, her and them in both forms."),
+    P("two", "I'm sending it to you", "With two little words, the person comes first, then the thing: Šaljem ti ga.",
+      T("Both words want the second place. Who wins?",
+        table=[["Šaljem **ti** poklon.", "I'm sending you a present."], ["Šaljem **ti ga**.", "I'm sending it to you."]],
+        q=Q("*Ana is giving it to me.* (the present) Ana ___ daje.", ["mi ga", "ga mi"], "mi ga", "First the person who gets it, then the thing: mi ga.")),
+      T("The thing copies its noun, as always: **poklon** is ga, **knjiga** is ju, several things are ih.",
+        q=Q("*knjiga*: Dajem ti ___.", ["ju", "ga"], "ju", "knjiga is feminine: ju. Some people say je instead.", en="I'm giving it to you.")),
+      goal="Say I'm giving it to you, without naming it."),
+    P("evo", "Here it is! evo", "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!",
+      T("The waiter brings your coffee. He says:",
+        table=[["kava", "**Evo** kav**e**!", "Here's the coffee!"], ["ključ", "**Evo** ključ**a**!", "Here's the key!"]],
+        q=Q("The bus is coming around the corner. Evo ___!", ["autobusa", "autobus"], "autobusa", "evo takes the of-form: autobus**a**.", en="Here's the bus!")),
+      BITE,
+      T("You can turn up yourself. For people, use the short words you know:",
+        table=[["Evo **me**!", "Here I am!"], ["Evo **ga**!", "Here he is!"], ["Evo **ih**!", "Here they are!"]],
+        q=Q("You and Ana arrive at last. You call:", ["Evo nas!", "Evo nam!"], "Evo nas!", "Here we are: nas.")),
+      T("Only *her* is special: after evo it's always **je**, never ju. Evo je! Here she is!",
+        q=Q("*Gdje je Ana?* She's at the door.", ["Evo je!", "Evo ga!"], "Evo je!", "The je here is *her*, not *is*.")),
+      goal="Say here it is and here I am."),
+    P("nema", "There's no bread: nema", "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga.",
+      T("**nemam** is *I don't have*. Without a person, **nema** says that there isn't any:",
+        table=[["kruh", "**Nema** kruh**a**.", "There's no bread."], ["mlijeko", "**Nema** mlijek**a**.", "There's no milk."]],
+        q=Q("The shop is out of coffee: Nema ___.", ["kave", "kavu"], "kave", "Nothing *of* it is left, so to speak: kav**e**.", en="There's no coffee.")),
+      T("The most useful one: **Nema problema!** No problem!",
+        q=Q("*Danas nema škole.* What do the children do?", ["They stay at home.", "They go to school."], "They stay at home.", "There's no school today.")),
+      BITE,
+      T("With people it means that they aren't here:",
+        table=[["**Nema** Ivan**a**.", "Ivan isn't here."], ["**Nema** ga.", "He isn't here."], ["**Nema** ih.", "They aren't here."]],
+        q=Q("*Gdje je Ana?* You look around. ___", ["Nema je.", "Nije je."], "Nema je.", "She isn't here: nema, and *her* is je, as after evo.")),
+      goal="Say what there isn't, and who isn't here."),
+    P("understand", "I don't understand", "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te.",
+      T("The sentence you'll need most. **razumjeti (razumije)** is to understand:",
+        table=[["**Ne razumijem.**", "I don't understand."], ["Ne razumijem **te**.", "I don't understand you."]],
+        q=Q("A polite *you*: Ne razumijem ___.", ["vas", "vam"], "vas", "You understand *someone*, not *to* someone: vas, like te.", en="I don't understand you.")),
+      T("It works for questions, films and languages too: **Ne razumijem pitanje.**",
+        q=Q("*Do you understand me?* (to a friend)", ["Razumiješ me?", "Razumijem te?"], "Razumiješ me?", "-š is you, me is me.")),
+      goal="Say that you don't understand, and what."),
+], {
+    "title": "All the little words",
+    "paragraphs": [
+        "There are three jobs: the one who does it (ja), the one it happens to (me), and the one who gets it (mi).",
+        "me, te, ga and mi, ti, mu always stand second. With two of them, the getter comes first: Šaljem ti ga.",
+        "mi and ti each have two meanings. First in the sentence they're we and you, later on they're to me and to you.",
+        "evo (here is) and nema (there's no) take the of-form: Evo kave! Nema kruha. With them, her is je.",
+        "After words like kod, od or za, Croatian uses longer forms (kod mene). They come later.",
+    ],
+    "table": {"head": ["", "who does it", "whom", "to whom"], "rows": [
+        ["I", "ja", "me", "mi"], ["you", "ti", "te", "ti"], ["he, it", "on", "ga", "mu"], ["she", "ona", "ju", "joj"],
+        ["we", "mi", "nas", "nam"], ["you", "vi", "vas", "vam"], ["they", "oni", "ih", "im"]]},
+    "examples": ["Ana mi piše.", "Šaljem ti ga.", "Evo me!", "Nema kruha."],
+}, [
+    S("Ana mi piše.", "Ana is writing to me.", "to-me", pick=("mi", ["mi", "me", "ti"]), mean=["Ana is waiting for me."]),
+    S("Pišem ti.", "I'm writing to you. (to a friend)", "to-me", pick=("ti", ["ti", "te", "mi"]), mean=["You're writing to me. (to a friend)"], wrong=["te", "Pišeš"]),
+    S("Ivan mi pomaže.", "Ivan is helping me.", "to-me", pick=("mi", ["mi", "me", "ti"]), mean=["I'm helping Ivan."]),
+    S("Ana ti daje ključ.", "Ana is giving you the key. (to a friend)", "to-me", pick=("ti", ["ti", "te", "mi"]), mean=["Ana is giving me the key."]),
+    S("Ti mi uvijek pomažeš.", "You always help me. (to a friend)", "to-me", pick=("mi", ["mi", "me", "te"]), alt=["Uvijek mi pomažeš."], mean=["I always help you. (to a friend)"]),
+    S("Baka nam peče kolač.", "Grandma is baking us a cake.", "to-me", bite=2, pick=("nam", ["nam", "nas", "vam"]), mean=["Grandma is baking me a cake."]),
+    S("Pomažem vam.", "I'm helping you. (polite)", "to-me", bite=2, pick=("vam", ["vam", "vas", "nam"]), mean=["You're helping me. (polite)"], wrong=["vas", "Pomaže"]),
+    S("Tata nam pjeva pjesmu.", "Dad is singing us a song.", "to-me", bite=2, pick=("nam", ["nam", "nas", "vam"]), mean=["Dad is singing you a song. (polite)"]),
+    S("Hvala Vam na pomoći!", "Thank you for your help! (polite)", "to-me", bite=2, pick=("pomoći", ["pomoći", "pomoć"]), wrong=["ti"], mean=["Thank you for your help! (to a friend)"]),
+    S("Hvala ti na kavi!", "Thank you for the coffee! (to a friend)", "to-me", bite=2, pick=("kavi", ["kavi", "kavu", "kave"]), wrong=["Vam"], mean=["Thank you for the coffee! (polite)"]),
+    # Him, her
+    S("Ivan joj piše.", "Ivan is writing to her.", "to-him", pick=("joj", ["joj", "ju", "mu"]), mean=["Ivan is writing to him."]),
+    S("Ana mu pomaže.", "Ana is helping him.", "to-him", pick=("mu", ["mu", "ga", "joj"]), mean=["Ana is helping her."]),
+    S("Dajem joj knjigu.", "I'm giving her a book.", "to-him", pick=("joj", ["joj", "ju", "mu"]), mean=["She's giving me a book."]),
+    S("Pas mu pripada.", "The dog belongs to him.", "to-him", pick=("mu", ["mu", "ga", "joj"]), mean=["The dog belongs to her."]),
+    S("Goran joj šalje poruku.", "Goran is sending her a message.", "to-him", pick=("joj", ["joj", "ju", "mu"]), mean=["Goran is sending him a message."]),
+    # Them
+    S("Vidim ih.", "I can see them.", "to-him", bite=2, pick=("ih", ["ih", "im", "ga"]), mean=["I can see him."], wrong=["im", "Vidi"]),
+    S("Ana ih čeka.", "Ana is waiting for them.", "to-him", bite=2, pick=("ih", ["ih", "im", "ju"]), mean=["Ana is waiting for him."]),
+    S("Pomažemo im.", "We're helping them.", "to-him", bite=2, pick=("im", ["im", "ih", "joj"]), mean=["We're helping her."], wrong=["ih", "Pomaže"]),
+    S("Ne poznajem ih.", "I don't know them.", "to-him", bite=2, pick=("ih", ["ih", "im", "ju"]), mean=["I don't know her."]),
+    S("Baka im daje kolač.", "Grandma is giving them some cake.", "to-him", bite=2, pick=("im", ["im", "ih", "mu"]), mean=["Grandma is giving him some cake."]),
+    # Two in a row
+    S("Šaljem ti ga.", "I'm sending it to you. (the present, to a friend)", "two", pick=("ga", ["ga", "ju", "ih"]), mean=["You're sending it to me. (the present, to a friend)"]),
+    S("Ana mi ga daje.", "Ana is giving it to me. (the present)", "two", pick=("mi", ["mi", "me", "ti"]), mean=["I'm giving it to Ana. (the present)"]),
+    S("Dajem ti ju.", "I'm giving it to you. (the book, to a friend)", "two", pick=("ju", ["ju", "ga", "ih"]), alt=["Dajem ti je."], mean=["You're giving it to me. (the book, to a friend)"]),
+    S("Ivan joj ga čita.", "Ivan is reading it to her. (the letter)", "two", pick=("joj", ["joj", "ju", "mu"]), mean=["Ivan is reading it to him. (the letter)"]),
+    S("Baka nam ih daje.", "Grandma is giving them to us.", "two", pick=("nam", ["nam", "nas", "vam"]), mean=["Grandma is giving them to you. (polite)"]),
+    # evo
+    S("Evo kave!", "Here's the coffee!", "evo", pick=("kave", ["kave", "kavu", "kava"]), mean=["There's no coffee!"], wrong=["kava", "Ovo"]),
+    S("Evo ključa!", "Here's the key!", "evo", pick=("ključa", ["ključa", "ključ", "ključu"]), mean=["Where's the key?"], wrong=["ključ", "Ovo"]),
+    S("Evo našeg autobusa!", "Here's our bus!", "evo", pick=("našeg", ["našeg", "naš", "našem"]), mean=["That's our bus!"]),
+    S("Evo tvoje torbe!", "Here's your bag! (to a friend)", "evo", pick=("tvoje", ["tvoje", "tvoju", "tvoja"]), mean=["That's my bag!"]),
+    S("Evo me!", "Here I am!", "evo", bite=2, pick=("me", ["me", "mi", "ja"]), mean=["Here you are! (to a friend)"], wrong=["mi", "te"]),
+    S("Evo ga!", "Here he is!", "evo", bite=2, pick=("ga", ["ga", "mu", "ju"]), mean=["Here she is!"], wrong=["mu", "ih"]),
+    S("Evo nas!", "Here we are!", "evo", bite=2, pick=("nas", ["nas", "nam", "mi"]), mean=["Here they are!"], wrong=["nam", "ih"]),
+    S("Evo je!", "Here she is!", "evo", bite=2, pick=("je", ["je", "ga", "joj"]), mean=["Here he is!"], wrong=["ga", "joj"], sense=HER),
+    # nema
+    S("Nema kruha.", "There's no bread.", "nema", pick=("kruha", ["kruha", "kruh", "kruhu"]), mean=["The bread isn't fresh."], wrong=["kruh", "Nije"], sense=NEMA),
+    S("Nema mlijeka.", "There's no milk.", "nema", pick=("mlijeka", ["mlijeka", "mlijeko", "mlijeku"]), mean=["Here's the milk."], wrong=["mlijeko", "Nije"], sense=NEMA),
+    S("Nema problema!", "No problem!", "nema", pick=("problema", ["problema", "problem", "problemu"]), mean=["I have a problem!"], wrong=["problem", "Nije"], sense=NEMA),
+    S("Danas nema škole.", "There's no school today.", "nema", pick=("škole", ["škole", "školu", "škola"]), alt=["Nema danas škole."], mean=["The school is new."], sense=NEMA),
+    S("U gradu nema snijega.", "There's no snow in the city.", "nema", pick=("snijega", ["snijega", "snijeg", "snijegu"]), alt=["Nema snijega u gradu."], mean=["It's snowing in the city."], sense=NEMA),
+    S("Nema Ivana.", "Ivan isn't here.", "nema", bite=2, pick=("Ivana", ["Ivana", "Ivan", "Ivanu"]), mean=["Ivan is here."], wrong=["Ivan", "Nije"], alt=["Ivan nije ovdje."], sense=NEMA),
+    S("Nema ga.", "He isn't here.", "nema", bite=2, pick=("ga", ["ga", "mu", "ih"]), mean=["They aren't here."], wrong=["mu", "ih"], alt=["Nije ovdje.", "On nije ovdje."], sense=NEMA),
+    S("Nema ih.", "They aren't here.", "nema", bite=2, pick=("ih", ["ih", "im", "ga"]), mean=["She isn't here."], wrong=["im", "Nije"], sense=NEMA),
+    S("Danas je nema.", "She isn't here today.", "nema", bite=2, pick=("je", ["je", "ga", "joj"]), mean=["He isn't here today."], alt=["Nema je danas.", "Ona danas nije ovdje."], sense={**NEMA, **HER}),
+    # razumjeti
+    S("Ne razumijem.", "I don't understand.", "understand", pick=("razumijem", ["razumijem", "razumiješ", "razumije"]), mean=["I don't know."], wrong=["Nije", "razumije"]),
+    S("Ne razumijem te.", "I don't understand you. (to a friend)", "understand", pick=("te", ["te", "ti", "me"]), mean=["You don't understand me. (to a friend)"]),
+    S("Ne razumijem pitanje.", "I don't understand the question.", "understand", pick=("razumijem", ["razumijem", "razumije"]), mean=["She doesn't understand the question."]),
+    S("Razumiješ me?", "Do you understand me? (to a friend)", "understand", pick=("me", ["me", "mi", "te"]), alt=["Razumiješ li me?"], mean=["Do you see me? (to a friend)"], wrong=["mi", "Razumijem"]),
+    S("Ana razumije njemački.", "Ana understands German.", "understand", pick=("razumije", ["razumije", "razumijem", "razumiješ"]), mean=["Ana speaks German."]),
+    # Practice
+    X("Ana mi reže kosu.", "Ana is cutting my hair.", "to-me", pick=("mi", ["mi", "me"]), mean=["I'm cutting Ana's hair."]),
+    X("Mama im kuha ručak.", "Mom is cooking them lunch.", "to-him", bite=2, pick=("im", ["im", "ih"]), mean=["Mom is cooking us lunch."]),
+    X("Danas ti ga ne dajem.", "Today I'm not giving it to you. (the key, to a friend)", "two", pick=("ti", ["ti", "te"]), mean=["Today you're not giving it to me. (the key, to a friend)"]),
+    X("Evo pisma od moje sestre!", "Here's a letter from my sister!", "evo", pick=("pisma", ["pisma", "pismo"]), mean=["Here's a letter for my sister!"]),
+    X("Nema mog brata.", "My brother isn't here.", "nema", bite=2, pick=("mog", ["mog", "moj"]), mean=["I don't have a brother."], alt=["Moj brat nije ovdje."], sense=NEMA),
+    X("Nema ga doma.", "He isn't at home.", "nema", bite=2, pick=("ga", ["ga", "mu"]), mean=["She isn't at home."], alt=["Nije doma.", "On nije doma.", "Nema ga kod kuće."], sense=NEMA),
+    X("Ne razumijemo ovaj film.", "We don't understand this movie.", "understand", pick=("razumijemo", ["razumijemo", "razumijem"]), mean=["We don't like this movie."]),
+    X("Šaljem vam našu novu adresu.", "I'm sending you our new address. (polite)", "to-me", bite=2, pick=("vam", ["vam", "vas"]), mean=["I'm sending you their new address. (polite)"]),
+], Story("Nema kolača", "There's no cake",
+    L("ivan", "Baka, imaš kolač?", "Grandma, do you have any cake?"),
+    L("baka", "Nema kolača.", "There's no cake.", sense=NEMA,
+      ask=("What's the problem?", ["The cake is gone.", "The cake is bad."], "The cake is gone.", "**Nema** kolač**a**: there isn't any.")),
+    L("ana", "Ne razumijem. Tvoj kolač je uvijek na stolu!", "I don't understand. Your cake is always on the table!"),
+    L("ivan", "A gdje je Fleka? Nema ga!", "And where's Fleka? He isn't here!", sense=NEMA),
+    L("ana", "Evo ga! Spava u kuhinji.", "Here he is! He's sleeping in the kitchen.",
+      ask=("Who has turned up?", ["Fleka", "the cake"], "Fleka", "Evo **ga**: here he is.")),
+    L("baka", "Fleka, ja ti dajem ribu, a ti mi jedeš kolač!", "Fleka, I give you fish, and you eat my cake!",
+      ask=("Who gets fish?", ["Fleka", "Grandma"], "Fleka", "ja **ti** dajem: I give *to you*.")),
+    L(None, "Fleka ne razumije pitanje.", "Fleka doesn't understand the question."),
+))

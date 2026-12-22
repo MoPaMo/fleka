@@ -35,9 +35,11 @@ WORD = re.compile(r"[^\W\d_]+")
 # Our tag -> the UniMorph features that prove it. Every group needs one match.
 NOUN = {"N sg": [["N;NOM;SG"]], "A sg": [["N;ACC;SG"]], "G sg": [["N;GEN;SG"]],
         "DL sg": [["N;DAT;SG", "N;ESS;SG", "N;LOC;SG"]],
-        "N/A sg": [["N;NOM;SG"], ["N;ACC;SG"]], "A/G sg": [["N;ACC;SG", "N;GEN;SG"]]}
+        "N/A sg": [["N;NOM;SG"], ["N;ACC;SG"]], "N/A pl": [["N;NOM;PL"], ["N;ACC;PL"]], "A/G sg": [["N;ACC;SG", "N;GEN;SG"]]}
 VERB = {"inf": None, "pres-1": [["V;PRS;1;SG"]], "pres-2": [["V;PRS;2;SG"]], "pres-3": [["V;PRS;3;SG"]],
-        "pres-1pl": [["V;PRS;1;PL"]], "pres-2pl": [["V;PRS;2;PL"]]}
+        "pres-1pl": [["V;PRS;1;PL"]], "pres-2pl": [["V;PRS;2;PL"]], "pres-3pl": [["V;PRS;3;PL"]],
+        "past, he": [["V.PTCP;ACT;PST;SG;MASC"]], "past, she": [["V.PTCP;ACT;PST;SG;FEM"]], "past, it": [["V.PTCP;ACT;PST;SG;NEUT"]],
+        "past, men or mixed": [["V.PTCP;ACT;PST;PL;MASC"]], "past, women": [["V.PTCP;ACT;PST;PL;FEM"]]}
 ADJ = {"masc": r"ADJ;.*MASC.*NOM.*SG|ADJ;.*NOM.*MASC.*SG", "fem": r"ADJ;.*FEM.*NOM.*SG|ADJ;.*NOM.*FEM.*SG",
        "neut": r"ADJ;.*NEUT.*NOM.*SG|ADJ;.*NOM.*NEUT.*SG",
        "neut, or plural (only women)": r"ADJ;.*NEUT.*NOM.*SG|ADJ;.*NOM.*NEUT.*SG",
@@ -50,7 +52,9 @@ ADJ = {"masc": r"ADJ;.*MASC.*NOM.*SG|ADJ;.*NOM.*MASC.*SG", "fem": r"ADJ;.*FEM.*N
        "masc or neut DL": r"ADJ;.*(MASC|NEUT).*(DAT|LOC|ESS).*SG|ADJ;.*(DAT|LOC|ESS).*(MASC|NEUT).*SG"}
 # From EC 20 on, three endings are also the genitive; the dictionaries list the same form either way.
 SAME = {"fem G, or plural (only women)": "plural (only women)", "neut, fem G, or plural (only women)": "neut, or plural (only women)",
-        "A, male person or animal, or G": "A, male person or animal", "neut, or fem G": "neut"}
+        "A, male person or animal, or G": "A, male person or animal", "neut, or fem G": "neut",
+        # From EC 25 on, two of them also stand for several things.
+        "fem G, or fem plural": "plural (only women)", "neut, fem G, or fem plural": "neut, or plural (only women)", "fem, or neut plural": "fem"}
 
 
 def fetch(name):
@@ -82,12 +86,14 @@ def plain(text):
 APERTIUM = {"N sg": ["n|np", "sg", "nom"], "A sg": ["n|np", "sg", "acc"], "G sg": ["n|np", "sg", "gen"],
             "DL sg": ["n|np", "sg", "dat|loc"], "A/G sg": ["n|np", "sg", "acc|gen"],
             "pres-1": ["pres", "p1", "sg"], "pres-2": ["pres", "p2", "sg"], "pres-3": ["pres", "p3", "sg"],
-            "pres-1pl": ["pres", "p1", "pl"], "pres-2pl": ["pres", "p2", "pl"], "inf": ["inf"],
+            "pres-1pl": ["pres", "p1", "pl"], "pres-2pl": ["pres", "p2", "pl"], "pres-3pl": ["pres", "p3", "pl"], "inf": ["inf"],
+            "past, he": ["lp", "m|ma|mi", "sg"], "past, she": ["lp", "f", "sg"], "past, it": ["lp", "nt", "sg"],
+            "past, men or mixed": ["lp", "m|ma|mi", "pl"], "past, women": ["lp", "f", "pl"],
             "masc": ["adj|det|prn|num", "m|ma|mi", "sg", "nom"], "fem": ["adj|det|prn|num", "f", "sg", "nom"],
             "neut": ["adj|det|prn|num", "nt", "sg", "nom"], "neut, or plural (only women)": ["adj|det|prn|num", "nt", "sg", "nom"],
             "masc before a noun, or plural (men or mixed)": ["adj|det|prn|num", "m|ma|mi", "nom"],
             "fem A": ["adj|det|prn|num", "f", "sg", "acc"], "A, male person or animal": ["adj|det|prn|num", "m|ma", "sg", "acc|gen"],
-            "plural (only women)": ["adj|det|prn|num", "f", "pl", "nom"], "N": ["prn", "nom"], "A": ["prn", "acc"],
+            "plural (only women)": ["adj|det|prn|num", "f", "pl", "nom"], "N": ["prn", "nom"], "A": ["prn", "acc"], "DL": ["prn", "dat"],
             "fem G": ["adj|det|prn|num", "f", "sg", "gen"],
             "fem DL": ["adj|det|prn|num", "f", "sg", "dat|loc"], "masc or neut DL": ["adj|det|prn|num", "m|ma|mi|nt", "sg", "dat|loc"]}
 
@@ -133,7 +139,8 @@ class Apertium:
 
 
 def in_apertium(forms, form, tag):
-    needs = [["n|np", "sg", "nom"], ["n|np", "sg", "acc"]] if tag == "N/A sg" else [APERTIUM[tag]]
+    number = {"N/A sg": "sg", "N/A pl": "pl"}.get(tag)
+    needs = [["n|np", number, "nom"], ["n|np", number, "acc"]] if number else [APERTIUM[tag]]
     return all(any(s == form.lower() and all(set(n.split("|")) & t for n in need) for s, t in forms) for need in needs)
 
 

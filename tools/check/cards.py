@@ -40,6 +40,10 @@ def words_of(text):
     return [w.lower() for w in WORD.findall(text.replace("**", "").replace("*", ""))]
 
 
+# Letters and pieces of words that only look like a later word.
+PIECES = {*((f"ec{n:02d}", "s") for n in range(1, 21)), ("ec06", "od"), ("ec06", "do")}
+
+
 def main():
     chapters = []
     for path in sorted(glob.glob(os.path.join(ROOT, "content", "chapters", "ec*.json"))):
@@ -81,6 +85,8 @@ def main():
                     lem = lemma.get(token)
                     if token in units and lem:
                         known.add(lem)
+                    if (ch["id"], token) in PIECES:
+                        continue
                     if not lem or token in ENGLISH or lem in known or meaning.get(lem) == "a name":
                         continue
                     if lem in meaning and not explained(meaning[lem], english):

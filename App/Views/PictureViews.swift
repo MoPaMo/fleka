@@ -21,7 +21,7 @@ struct PictureView: View {
     }
 }
 
-/// "Which picture fits?": hear and read a sentence, tap the picture. No English on screen.
+/// One word and its picture: "Which of these is pas?" with four pictures, or a picture with four words.
 struct PictureExercise: View {
     let exercise: Exercise
     @ObservedObject var model: LessonModel
@@ -30,43 +30,65 @@ struct PictureExercise: View {
     @State private var selected: String?
 
     private var target: Word? { model.vocabulary.pictured(in: exercise) }
+    /// The picture is given, the word is the answer.
+    private var isNaming: Bool { exercise.answer == target?.name }
 
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    ExerciseTitle(title: "Which picture fits?")
-                    SentenceBubble(exercise: exercise, text: exercise.prompt ?? "", model: model, hidden: hiddenForm, play: play)
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible())], spacing: 14) {
-                        ForEach(exercise.options ?? [], id: \.self) { option in
-                            PictureTile(name: option, label: meaning(of: option), look: look(option)) { answer(option) }
-                        }
-                    }
-                    .allowsHitTesting(!model.isShowingFeedback)
+                    if isNaming { naming } else { finding }
                 }
                 .padding(20)
             }
             CheckBar(model: model, canCheck: selected != nil, autoCheck: true, giveUp: {
-                model.giveUp(solution: target?.lemma)
+                model.giveUp(solution: target?.name)
             }, check: check)
         }
-        .onAppear(perform: play)
+        .onAppear { if !isNaming { play() } }
     }
 
-    /// The word as it stands in the sentence: a tap on it would give the answer away.
-    private var hiddenForm: String? {
-        (exercise.prompt ?? "").split(separator: " ").map { $0.trimmingCharacters(in: .punctuationCharacters) }
-            .first { model.vocabulary.entry($0)?.lemma == target?.lemma }
+    @ViewBuilder private var finding: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ExerciseTitle(title: "Which of these is")
+            HStack(spacing: 10) {
+                SpeakerGlyph(size: 28, action: play)
+                Text("\(target?.name ?? exercise.prompt ?? "")?")
+                    .font(Theme.heading(34, relativeTo: .largeTitle))
+                    .foregroundStyle(Theme.purpleText)
+            }
+        }
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible())], spacing: 14) {
+            ForEach(exercise.options ?? [], id: \.self) { option in
+                PictureTile(name: option, label: word(for: option)?.brief ?? option, look: look(option)) { answer(option) }
+            }
+        }
+        .allowsHitTesting(!model.isShowingFeedback)
     }
 
-    /// For VoiceOver.
-    private func meaning(of picture: String) -> String {
-        content.allChapters.lazy.flatMap { $0.words ?? [] }.first { $0.clearPicture == picture }?.brief ?? picture
+    @ViewBuilder private var naming: some View {
+        ExerciseTitle(title: "Which word fits the picture?")
+        PictureView(name: exercise.prompt ?? "", size: 132)
+            .frame(maxWidth: .infinity)
+            .accessibilityElement()
+            .accessibilityLabel(target?.brief ?? "")
+        VStack(spacing: 12) {
+            ForEach(exercise.options ?? [], id: \.self) { option in
+                OptionButton(text: option, look: look(option)) { answer(option) }
+            }
+        }
+        .allowsHitTesting(!model.isShowingFeedback)
+    }
+
+    /// The word an option stands for, whether it's a picture or the word itself.
+    private func word(for option: String) -> Word? {
+        content.allChapters.lazy.flatMap { $0.words ?? [] }.first { $0.clearPicture != nil && (isNaming ? $0.name : $0.pic) == option }
     }
 
     private func answer(_ option: String) {
         guard selected == nil, !model.isShowingFeedback else { return }
         withAnimation(.easeOut(duration: 0.15)) { selected = option }
+        if isNaming { speaker.say(option) }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { check() }
     }
 
@@ -80,13 +102,14 @@ struct PictureExercise: View {
 
     private func check() {
         guard let selected else { return }
-        model.submit(correct: selected == exercise.answer, lines: exercise.explain.map { [$0] } ?? [],
-                     picked: selected == exercise.answer ? nil : meaning(of: selected))
+        var lines = exercise.explain.map { [$0] } ?? []
+        let other = selected == exercise.answer ? nil : word(for: selected)
+        if let other { lines.append("You picked **\(other.name)** = \(other.brief)") }
+        model.submit(correct: selected == exercise.answer, lines: lines, picked: other?.name)
     }
 
     private func play() {
-        guard let sentence = model.sentence(for: exercise) else { return }
-        speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id))
+        if let word = target?.name { speaker.say(word) }
     }
 }
 

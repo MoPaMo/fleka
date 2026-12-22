@@ -512,13 +512,13 @@ struct RecapCard: View {
             if !words.isEmpty {
                 FlowLayout(spacing: 8) {
                     ForEach(words, id: \.lemma) { word in
-                        Text(word.lemma).font(Theme.font(15, .bold, relativeTo: .subheadline)).foregroundStyle(Theme.purpleText)
+                        Text(word.name).font(Theme.font(15, .bold, relativeTo: .subheadline)).foregroundStyle(Theme.purpleText)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 5)
                             .background(Capsule().strokeBorder(Theme.purple.opacity(0.5), lineWidth: 2))
                     }
                 }
-                .accessibilityLabel("New words: " + words.map(\.lemma).joined(separator: ", "))
+                .accessibilityLabel("New words: " + words.map(\.name).joined(separator: ", "))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

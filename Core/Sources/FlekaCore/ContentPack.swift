@@ -8,7 +8,7 @@ public struct ContentPack: Codable, Sendable, Equatable {
     }
 
     /// Packs with a higher format need a newer app.
-    public static let supportedFormat = 1
+    public static let supportedFormat = 2
 
     public let format: Int
     /// Goes up with every change.

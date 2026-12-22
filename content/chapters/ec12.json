@@ -1535,23 +1535,6 @@
     "ec12.ti-vi"
    ],
    "sentence": "ec12.s10",
-   "id": "ec12.s10.picture",
-   "kind": "picture",
-   "prompt": "Čekaš vlak.",
-   "options": [
-    "automobile",
-    "locomotive",
-    "bus",
-    "passenger-ship"
-   ],
-   "answer": "locomotive",
-   "explain": "**vlak** = train"
-  },
-  {
-   "points": [
-    "ec12.ti-vi"
-   ],
-   "sentence": "ec12.s10",
    "id": "ec12.s10.pick",
    "kind": "pickForm",
    "prompt": "___ vlak.",
@@ -1673,23 +1656,6 @@
    ],
    "answer": "You're waiting for the train. (polite)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
-  },
-  {
-   "points": [
-    "ec12.ti-vi"
-   ],
-   "sentence": "ec12.s11",
-   "id": "ec12.s11.picture",
-   "kind": "picture",
-   "prompt": "Čekate vlak.",
-   "options": [
-    "automobile",
-    "passenger-ship",
-    "locomotive",
-    "bus"
-   ],
-   "answer": "locomotive",
-   "explain": "**vlak** = train"
   },
   {
    "points": [
@@ -3591,23 +3557,6 @@
     "ec12.please"
    ],
    "sentence": "ec12.s29",
-   "id": "ec12.s29.picture",
-   "kind": "picture",
-   "prompt": "Jednu kavu, molim Vas.",
-   "options": [
-    "beer-mug",
-    "beverage-box",
-    "hot-beverage",
-    "droplet"
-   ],
-   "answer": "hot-beverage",
-   "explain": "**kava** = coffee"
-  },
-  {
-   "points": [
-    "ec12.please"
-   ],
-   "sentence": "ec12.s29",
    "id": "ec12.s29.pick",
    "kind": "pickForm",
    "prompt": "___ kavu, molim Vas.",
@@ -3893,23 +3842,6 @@
     "ec12.please"
    ],
    "sentence": "ec12.s31",
-   "id": "ec12.s31.picture",
-   "kind": "picture",
-   "prompt": "Kartu za Split, molim Vas.",
-   "options": [
-    "ticket",
-    "mobile-phone",
-    "closed-book",
-    "handbag"
-   ],
-   "answer": "ticket",
-   "explain": "**karta** = ticket"
-  },
-  {
-   "points": [
-    "ec12.please"
-   ],
-   "sentence": "ec12.s31",
    "id": "ec12.s31.chip",
    "kind": "chips",
    "prompt": "Kart___ za Split, molim Vas.",
@@ -4024,23 +3956,6 @@
    ],
    "answer": "A beer, please. (polite)",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
-  },
-  {
-   "points": [
-    "ec12.please"
-   ],
-   "sentence": "ec12.s39",
-   "id": "ec12.s39.picture",
-   "kind": "picture",
-   "prompt": "Pivo, molim Vas.",
-   "options": [
-    "beverage-box",
-    "beer-mug",
-    "wine-glass",
-    "hot-beverage"
-   ],
-   "answer": "beer-mug",
-   "explain": "**pivo** = beer"
   },
   {
    "points": [
@@ -5014,24 +4929,6 @@
    ],
    "sentence": "ec12.s16",
    "extra": true,
-   "id": "ec12.s16.picture",
-   "kind": "picture",
-   "prompt": "Voliš kavu.",
-   "options": [
-    "beer-mug",
-    "droplet",
-    "hot-beverage",
-    "beverage-box"
-   ],
-   "answer": "hot-beverage",
-   "explain": "**kava** = coffee"
-  },
-  {
-   "points": [
-    "ec12.ti-vi"
-   ],
-   "sentence": "ec12.s16",
-   "extra": true,
    "id": "ec12.s16.build",
    "kind": "build",
    "en": "You like coffee. (to a friend)",
@@ -5436,24 +5333,6 @@
    ],
    "sentence": "ec12.s43",
    "extra": true,
-   "id": "ec12.s43.picture",
-   "kind": "picture",
-   "prompt": "Kako se zove pas?",
-   "options": [
-    "cat-face",
-    "dog-face",
-    "pig-face",
-    "hedgehog"
-   ],
-   "answer": "dog-face",
-   "explain": "**pas** = dog"
-  },
-  {
-   "points": [
-    "ec12.name"
-   ],
-   "sentence": "ec12.s43",
-   "extra": true,
    "id": "ec12.s43.ask1",
    "kind": "ask",
    "prompt": "Kako se zove pas?",
@@ -5562,24 +5441,6 @@
    ],
    "answer": "A tea and a water, please. (polite)",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
-  },
-  {
-   "points": [
-    "ec12.please"
-   ],
-   "sentence": "ec12.s44",
-   "extra": true,
-   "id": "ec12.s44.picture",
-   "kind": "picture",
-   "prompt": "Čaj i vodu, molim Vas.",
-   "options": [
-    "beer-mug",
-    "droplet",
-    "wine-glass",
-    "beverage-box"
-   ],
-   "answer": "droplet",
-   "explain": "**voda** = water"
   },
   {
    "points": [
@@ -6504,7 +6365,7 @@
    "en": "ticket",
    "g": "f",
    "pic": "ticket",
-   "clear": true
+   "group": "thing"
   },
   {
    "form": "izvolite",

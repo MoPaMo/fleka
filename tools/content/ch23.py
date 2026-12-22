@@ -1,0 +1,178 @@
+"""EC 23: I'm cold, I'm bored, how do you feel; I need, I miss you, I've had enough."""
+from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_thing, senses, show, verbs)
+
+verbs("""
+osjećati
+nedostajati nedostaje
+""")
+adj("dosadan", "dosadn", skip=("dosadno",))
+adj("bolestan", "bolesn")
+noun_thing("šećer", "šećera", "šećeru")
+means("""
+osjećati: to feel
+nedostajati: to be missing
+dosadan: boring
+bolestan: ill
+zabavno: fun
+grozno: awful
+žao: sorry
+šećer: sugar
+previše: too much
+""")
+show("""
+osjećati: osjećati se (osjeća se)
+dosadan: dosadan (dosadna)
+bolestan: bolestan (bolesna)
+""")
+senses("""
+dosta²: enough
+loše²: sick, unwell
+""")
+decoys("""
+zabavno: dosadno
+žao > drago
+grozno: odlično
+previše: dosta
+""")
+ENOUGH = {"dosta": "dosta²"}
+SICK = {"loše": "loše²"}
+
+CH = chapter(23, [
+    P("cold", "Ana is cold: Ani je hladno", "Who feels cold stands in the to-whom form: Ani je hladno. Hladno mi je. je never changes.",
+      T("**Hladno je.** It's cold. But who feels it? Add that person, in the form for *to whom*:",
+        table=[["Hladno je.", "It's cold."], ["**Ani** je hladno.", "**Ana** is cold."], ["**Goranu** je vruće.", "**Goran** is hot."]],
+        de="**Mir** ist kalt: Croatian and German agree here, and English is the odd one out.",
+        q=Q("The dog is shivering. ___ je hladno.", ["Psu", "Pas"], "Psu", "It's cold *to the dog*: ps**u**. *Pas je hladan* would mean that he's cold to the touch.", en="The dog is cold.")),
+      BITE,
+      T("For me and you, take the little words from the last chapter:",
+        table=[["Hladno **mi** je.", "I'm cold."], ["Hladno **joj** je.", "She's cold."], ["Hladno **nam** je.", "We're cold."]],
+        q=Q("*He's hot.* Vruće ___ je.", ["mu", "ga"], "mu", "It's hot *to him*: mu.")),
+      T("Two little words again, and **je** always comes last: Hladno **mi je**. Često **mi je** hladno.",
+        q=Q("*Today we're cold.* Danas ___ hladno.", ["nam je", "je nam"], "nam je", "je lets the others go first.")),
+      goal="Say that you're cold or hot, and who else is."),
+    P("bored", "I'm bored, I'm sorry", "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry).",
+      T("It also works for other impressions:",
+        table=[["Dosadno **mi** je.", "I'm bored."], ["Zabavno **nam** je.", "We're having fun."]],
+        q=Q("Careful: *dosadan* is boring. A man says *Dosadan sam.* What has he just said?", ["I'm boring.", "I'm bored."], "I'm boring.",
+            "Poor man. *Bored* is Dosadno mi je: it's boring *to me*.")),
+      T("Not everything works like this. Being hungry, thirsty or tired is still about you: **Gladan sam. Umorna sam.**",
+        q=Q("*I'm thirsty and hot.* (a man)", ["Žedan sam i vruće mi je.", "Žedno mi je i vruć sam."], "Žedan sam i vruće mi je.",
+            "The weather can be hot, so vruće mi je. But nobody says *it's thirsty today*: Žedan sam.")),
+      BITE,
+      T("Two that you'll need:",
+        table=[["**Loše** mi je.", "I feel sick."], ["**Žao** mi je.", "I'm sorry."]],
+        q=Q("Your friend's cat has run away. You say:", ["Žao mi je.", "Drago mi je."], "Žao mi je.", "I'm sorry. Drago mi je is *I'm glad*, and what you say when you meet someone.")),
+      goal="Say that you're bored, sick or sorry."),
+    P("feel", "How do you feel?", "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro.",
+      T("**osjećati se (osjeća se)** is to feel, and it never goes without **se**:",
+        table=[["Kako **se** osjećaš?", "How do you feel?"], ["Osjećam **se** dobro.", "I feel fine."]],
+        de="Wie fühlst du **dich**? German needs its little word too.",
+        q=Q("*Ana feels awful.*", ["Ana se osjeća grozno.", "Ana osjeća grozna."], "Ana se osjeća grozno.", "*How* she feels: the -o form, as in Ana pjeva dobro.")),
+      BITE,
+      T("Ask how things are somewhere, or how they are for *someone*:",
+        table=[["Kako je na poslu?", "How are things at work?"], ["Kako **ti** je na poslu?", "How are things *for you* at work?"], ["Kako **ide**?", "How's it going?"]],
+        q=Q("*How is your Croatian going?* (to a friend) Kako ___ ide hrvatski?", ["ti", "te"], "ti", "How does it go *for you*: ti.")),
+      goal="Ask how someone feels, and answer."),
+    P("need", "I need a glass: Treba mi", "Treba mi čaša is the usual way to say I need a glass. The glass keeps its dictionary form.",
+      T("You know **Trebam čašu**. Croatians mostly turn it around, as if the glass were *needed to me*:",
+        table=[["Trebam čaš**u**.", "I need a glass."], ["Treba **mi** čaš**a**.", "I need a glass."]],
+        de="It's built like **Mir fehlt** ein Glas.",
+        q=Q("Treba mi ___.", ["kava", "kavu"], "kava", "The coffee does the job of the subject now, so it stays kava.", en="I need a coffee.")),
+      T("With names, use the to-whom form: **Ani** treba odmor.",
+        q=Q("*What do you need?* (to a friend) Što ___ treba?", ["ti", "te"], "ti", "What is needed *to you*?")),
+      goal="Say what you and others need, the way Croatians do."),
+    P("miss", "I miss you: Nedostaješ mi", "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje.",
+      T("In Croatian, *you* do the work when I miss you. **Nedostaješ mi**: you are missing *to me*.",
+        table=[["Nedostaj**eš** mi.", "I miss you."], ["Nedostaje mi **Ana**.", "I miss Ana."]],
+        de="Du fehlst mir.",
+        q=Q("*Nedostajem ti?* Who might be missing whom?", ["You might miss me.", "I might miss you."], "You might miss me.", "-m is I, so I'm the one who's missing, and *ti* is the one who feels it.")),
+      T("Friends often say **Fališ mi** instead. It means the same.",
+        q=Q("*Grandma misses Fleka.*", ["Baki nedostaje Fleka.", "Baka nedostaje Fleki."], "Baki nedostaje Fleka.", "Fleka is the one who's missing, and *to Grandma*: baki.")),
+      goal="Tell someone that you miss them."),
+    P("enough", "Enough coffee, too much sugar", "dosta is enough, previše too much. Both take the of-form: dosta kave, previše šećera. Dosta mi je means I've had enough.",
+      T("*Enough of what?* You need the of-form:",
+        table=[["**dosta** kav**e**", "enough coffee"], ["**previše** šećer**a**", "too much sugar"]],
+        q=Q("U juhi je previše ___.", ["vode", "voda"], "vode", "Too much *of* the water: vod**e**.", en="There's too much water in the soup.")),
+      T("Add a person, and it turns into a complaint: **Dosta mi je snijega!** I've had enough of the snow!",
+        q=Q("*Ani je dosta nogometa.* What does Ana want?", ["something else on TV", "more football"], "something else on TV", "Ana has had enough of football.")),
+      goal="Complain in Croatian."),
+], {
+    "title": "It's cold to me",
+    "paragraphs": [
+        "Feelings that come from outside have no I in Croatian: Hladno mi je. The person stands in the to-whom form.",
+        "It only works if you can say it about a place too. Hladno je is fine, so Hladno mi je is fine. Hunger isn't in the air: Gladan sam.",
+        "je always comes after the other little words: Danas mi je hladno.",
+        "Treba mi and Nedostaje mi work the same way: the thing or person you need or miss is the subject.",
+        "dosta (enough) and previše (too much) take the of-form: dosta kave.",
+    ],
+    "table": {"head": ["", "about it", "about me"], "rows": [
+        ["cold", "Hladno je.", "Hladno mi je."], ["boring", "Dosadno je.", "Dosadno mi je."], ["bad", "Loše je.", "Loše mi je."],
+        ["tired", "–", "Umoran sam."]]},
+    "examples": ["Hladno mi je.", "Dosadno mi je.", "Treba mi čaša.", "Nedostaješ mi."],
+}, [
+    S("Ani je hladno.", "Ana is cold.", "cold", pick=("Ani", ["Ani", "Ana", "Anu"]), mean=["Ana is hot."]),
+    S("Goranu je vruće.", "Goran is hot.", "cold", pick=("Goranu", ["Goranu", "Goran", "Gorana"]), mean=["Goran is cold."]),
+    S("Baki je toplo.", "Grandma is warm.", "cold", pick=("Baki", ["Baki", "Baka", "Baku"]), mean=["Grandma is cold."]),
+    S("Mom bratu je hladno.", "My brother is cold.", "cold", pick=("Mom", ["Mom", "Moj", "Mog"]), alt=["Mom je bratu hladno."], mean=["My brother is hot."]),
+    S("Hladno mi je.", "I'm cold.", "cold", bite=2, pick=("mi", ["mi", "me", "ti"]), mean=["It's cold."], wrong=["me"]),
+    S("Vruće nam je.", "We're hot.", "cold", bite=2, pick=("nam", ["nam", "nas", "vam"]), mean=["It's hot."], wrong=["nas"]),
+    S("Toplo mu je.", "He's warm.", "cold", bite=2, pick=("mu", ["mu", "ga", "joj"]), mean=["She's warm."], wrong=["ga"]),
+    S("Danas joj je hladno.", "She's cold today.", "cold", bite=2, pick=("joj", ["joj", "ju", "mu"]), alt=["Hladno joj je danas."], mean=["He's cold today."]),
+    S("Često mi je hladno.", "I'm often cold.", "cold", bite=2, pick=("mi", ["mi", "me", "ti"]), mean=["It's often cold."]),
+    # Bored
+    S("Dosadno mi je.", "I'm bored.", "bored", pick=("Dosadno", ["Dosadno", "Dosadan", "Dosadna"]), mean=["I'm boring."], wrong=["Dosadan"]),
+    S("Zabavno nam je.", "We're having fun.", "bored", pick=("nam", ["nam", "nas", "vam"]), mean=["We're bored."], wrong=["nas"]),
+    S("Ovaj film je dosadan.", "This movie is boring.", "bored", pick=("dosadan", ["dosadan", "dosadno", "dosadna"]), alt=["Ovaj je film dosadan."], mean=["I'm bored."]),
+    S("Na sastanku mi je dosadno.", "I'm bored in the meeting.", "bored", pick=("mi", ["mi", "me"]), alt=["Dosadno mi je na sastanku."], mean=["The meeting is boring."]),
+    S("Psu je dosadno.", "The dog is bored.", "bored", pick=("Psu", ["Psu", "Pas", "Psa"]), mean=["The dog is boring."]),
+    S("Loše mi je.", "I feel sick.", "bored", bite=2, pick=("Loše", ["Loše", "Loš", "Loša"]), mean=["I'm bad."], wrong=["Loš"], sense=SICK),
+    S("Ani je loše.", "Ana feels sick.", "bored", bite=2, pick=("Ani", ["Ani", "Ana", "Anu"]), mean=["Ana is bad.", "Ana is sorry."], sense=SICK),
+    S("Žao mi je.", "I'm sorry.", "bored", bite=2, pick=("Žao", ["Žao", "Drago", "Dosadno"]), mean=["I'm glad."], wrong=["me"]),
+    S("Ivanu je žao.", "Ivan is sorry.", "bored", bite=2, pick=("Ivanu", ["Ivanu", "Ivan", "Ivana"]), alt=["Žao je Ivanu."], mean=["Ivan is glad."]),
+    # Feel
+    S("Kako se osjećaš?", "How do you feel? (to a friend)", "feel", pick=("osjećaš", ["osjećaš", "osjećam", "osjeća"]), mean=["What's your name? (to a friend)"]),
+    S("Osjećam se dobro.", "I feel good.", "feel", pick=("dobro", ["dobro", "dobar", "dobra"]), alt=["Dobro se osjećam."], mean=["I'm good at it."]),
+    S("Ana se osjeća grozno.", "Ana feels awful.", "feel", pick=("grozno", ["grozno", "odlično", "dosadno"]), alt=["Ana se grozno osjeća."], mean=["Ana feels great.", "Ana looks awful."]),
+    S("Baka se osjeća odlično.", "Grandma feels great.", "feel", pick=("se", ["se", "je", "ju"]), alt=["Baka se odlično osjeća."], mean=["Grandma feels awful."]),
+    S("Kako je na poslu?", "How are things at work?", "feel", bite=2, pick=("poslu", ["poslu", "posao", "posla"]), mean=["How do you get to work?"]),
+    S("Kako ti je u Zagrebu?", "How are things for you in Zagreb? (to a friend)", "feel", bite=2, pick=("ti", ["ti", "te", "si"]), mean=["How do you get to Zagreb? (to a friend)"]),
+    S("Kako ide?", "How's it going?", "feel", bite=2, pick=("ide", ["ide", "idem", "ideš"]), mean=["How is he going there?"], wrong=["Kamo", "idem"]),
+    S("Kako vam ide hrvatski?", "How is your Croatian going? (polite)", "feel", bite=2, pick=("vam", ["vam", "vas", "ste"]), mean=["Do you speak Croatian? (polite)"]),
+    # Need
+    S("Treba mi čaša.", "I need a glass.", "need", pick=("čaša", ["čaša", "čašu", "čaše"]), alt=["Trebam čašu."], mean=["I have a glass."]),
+    S("Treba mi novi telefon.", "I need a new phone.", "need", pick=("mi", ["mi", "me", "ja"]), alt=["Trebam novi telefon."], mean=["I have a new phone."]),
+    S("Ani treba odmor.", "Ana needs a holiday.", "need", pick=("Ani", ["Ani", "Anu", "Ane"]), alt=["Ana treba odmor."], mean=["Ana is on holiday."]),
+    S("Treba nam auto.", "We need a car.", "need", pick=("nam", ["nam", "nas", "vam"]), alt=["Trebamo auto."], mean=["We have a car."]),
+    S("Što ti treba?", "What do you need? (to a friend)", "need", pick=("ti", ["ti", "te", "si"]), alt=["Što trebaš?"], mean=["What are you doing? (to a friend)"]),
+    # Miss
+    S("Nedostaješ mi.", "I miss you. (to a friend)", "miss", pick=("Nedostaješ", ["Nedostaješ", "Nedostajem", "Nedostaje"]), alt=["Fališ mi."], mean=["You miss me. (to a friend)"], wrong=["Nedostajem", "me"]),
+    S("Nedostaje mi Ana.", "I miss Ana.", "miss", pick=("Ana", ["Ana", "Ani", "Anu"]), alt=["Ana mi nedostaje.", "Fali mi Ana."], mean=["Ana misses me."]),
+    S("Nedostaje nam more.", "We miss the sea.", "miss", pick=("nam", ["nam", "nas", "vam"]), alt=["More nam nedostaje.", "Fali nam more."], mean=["We're at the seaside."]),
+    S("Baki nedostaje Fleka.", "Grandma misses Fleka.", "miss", pick=("Baki", ["Baki", "Baka", "Baku"]), alt=["Fleka nedostaje baki."], mean=["Fleka misses Grandma."]),
+    # Enough
+    S("Imamo dosta kave.", "We have enough coffee.", "enough", pick=("kave", ["kave", "kava", "kavu"]), alt=["Kave imamo dosta."], mean=["We have no coffee."], sense=ENOUGH),
+    S("Previše je šećera u kavi.", "There's too much sugar in the coffee.", "enough", pick=("šećera", ["šećera", "šećer", "šećeru"]), alt=["U kavi je previše šećera."], mean=["There's enough sugar in the coffee."]),
+    S("Dosta mi je snijega!", "I've had enough of the snow!", "enough", pick=("snijega", ["snijega", "snijeg", "snijegu"]), mean=["There's enough snow!"], sense=ENOUGH),
+    S("Ani je dosta nogometa.", "Ana has had enough of football.", "enough", pick=("Ani", ["Ani", "Ana", "Anu"]), mean=["Ana often watches football."], sense=ENOUGH),
+    S("Imam previše posla.", "I have too much work.", "enough", pick=("posla", ["posla", "posao", "poslu"]), mean=["I have enough work."]),
+    # Practice
+    X("Prevruće mi je.", "I'm too hot.", "cold", bite=2, pick=("mi", ["mi", "me"]), mean=["It's too hot."], wrong=["me"]),
+    X("Na plaži im nikad nije dosadno.", "They're never bored at the beach.", "bored", pick=("im", ["im", "ih"]), mean=["They're often bored at the beach."]),
+    X("Mami je žao.", "Mom is sorry.", "bored", bite=2, pick=("Mami", ["Mami", "Mama"]), mean=["Mom is glad."]),
+    X("Danas se osjećam loše.", "I feel bad today.", "feel", pick=("se", ["se", "mi"]), alt=["Osjećam se loše danas.", "Loše se danas osjećam."], mean=["Today it's bad."]),
+    X("Treba joj tvoja pomoć.", "She needs your help. (to a friend)", "need", pick=("tvoja", ["tvoja", "tvoju"]), alt=["Treba tvoju pomoć."], mean=["You need her help. (to a friend)"]),
+    X("Nedostaje mu njegov pas.", "He misses his dog.", "miss", pick=("mu", ["mu", "ga"]), alt=["Nedostaje mu pas.", "Nedostaje mu njegov pas."], mean=["His dog misses him."]),
+    X("Baka je bolesna i loše joj je.", "Grandma is ill and feels sick.", "bored", bite=2, pick=("joj", ["joj", "ju"]), mean=["Grandma is old and feels cold."], sense=SICK),
+    X("Dosta nam je kiše.", "We've had enough of the rain.", "enough", pick=("kiše", ["kiše", "kiša"]), mean=["There's enough rain."], sense=ENOUGH),
+], Story("Kako se osjeća Fleka?", "How does Fleka feel?",
+    L("ana", "Fleka ne jede. Loše mu je?", "Fleka isn't eating. Does he feel sick?", sense=SICK),
+    L("ivan", "Možda mu je hladno.", "Maybe he's cold.",
+      ask=("What does Ivan think?", ["Fleka is cold.", "It's cold outside."], "Fleka is cold.", "hladno **mu** je: cold *to him*.")),
+    L("baka", "Ne! Previše je kolača u psu!", "No! There's too much cake in that dog!"),
+    L("ana", "Možda mu nedostaje Luka.", "Maybe he misses Luka.",
+      ask=("Who might be missing whom?", ["Fleka misses Luka.", "Luka misses Fleka."], "Fleka misses Luka.", "**mu** nedostaje: *to him*, so Fleka is the sad one.")),
+    L("ivan", "Fleka, kako se osjećaš?", "Fleka, how do you feel?"),
+    L("baka", "Evo ribe, Fleka!", "Here's some fish, Fleka!"),
+    L(None, "Fleka se opet osjeća odlično.", "Fleka feels great again.",
+      ask=("What did he need?", ["fish", "a doctor"], "fish", "As always.")),
+))
