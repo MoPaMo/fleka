@@ -232,7 +232,8 @@ struct MonthlyCard: View {
                 MonthBadge(id: challenge.id, earned: challenge.done, size: 64)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("\(challenge.name) challenge").font(Theme.display(22, relativeTo: .title2)).foregroundStyle(Theme.ink)
-                    Text("Earn \(challenge.target) XP this month to keep the \(challenge.name) badge.")
+                    Text(challenge.done ? "Done! The \(challenge.name) badge is yours."
+                         : "Earn \(challenge.target) XP this month to keep the \(challenge.name) badge.")
                         .font(Theme.rounded(.subheadline, .medium)).foregroundStyle(Theme.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
