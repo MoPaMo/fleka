@@ -103,6 +103,18 @@ public struct Skill: Sendable, Equatable, Identifiable {
         Skill(id: "plural", title: "Several things: -e or -a",
               rule: "Several feminine things and their adjectives take **-e**, neuter ones **-a**: crven**e** jabuk**e**, dubok**a** jezer**a**.",
               points: ["ec25.pl", "ec25.adj-pl", "ec25.only-pl", "ec25.past-pl"], contrast: "agree-fem"),
+        Skill(id: "li", title: "Yes or no: li",
+              rule: "The verb goes first, **li** second: Voliš **li** kavu? The short forms grow in front: **jesi li, jeste li, jesu li**.",
+              points: ["ec26.li", "ec26.jesi-li", "ec26.past-li"], contrast: nil),
+        Skill(id: "ask", title: "Who, whom, to whom",
+              rule: "The question has the form of the answer: **Koga** čekaš? Anu. **Kome** pišeš? Ani. **Čega** se bojiš? Psa.",
+              points: ["ec28.whom", "ec28.of-what", "ec28.should", "ec05.koga-sto"], contrast: nil),
+        Skill(id: "plural-m", title: "Several masculine things: -i and -e",
+              rule: "They do it: **-i**, prijatelj**i** čekaju. As the object: **-e**, čekam prijatelj**e**. Short words add -ov-: grad**ovi**.",
+              points: ["ec29.i-e", "ec29.ovi", "ec29.change", "ec29.adj-m", "ec29.people"], contrast: "plural"),
+        Skill(id: "count", title: "Two: dva or dvije",
+              rule: "**dvije** goes with feminine nouns, **dva** with the others: dvije kav**e**, dva piv**a**.",
+              points: ["ec30.two-f", "ec30.two-m", "ec30.adj-num", "ec30.they-num", "ec30.more"], contrast: nil),
         Skill(id: "se", title: "When to use se",
               rule: "Doing it to yourself, or happening by itself, needs **se**: Brijem **se**. Juha **se** kuha.",
               points: ["ec07.se-self", "ec07.second", "ec07.shift", "ec07.itself", "ec07.igrati", "ec23.feel"], contrast: nil),
@@ -140,6 +152,8 @@ public struct Skill: Sendable, Equatable, Identifiable {
         case "pres-1pl": return ["verb-we"]
         case "pres-3pl": return ["verb-they"]
         case "N/A pl": return ["plural"]
+        case "the form for several", "the form for several, as the object": return ["plural-m"]
+        case "the form for feminine nouns": return ["count"]
         case "DL": return ["pron-dl"]
         case "pres-2", "pres-2pl": return ["verb-you"]
         case "fem": return ["agree-fem"]
@@ -161,7 +175,7 @@ public struct Skill: Sendable, Equatable, Identifiable {
     }
 
     /// Tags no skill covers: dictionary forms, subject pronouns, and the only-women plural, which has few sentences.
-    static let uncoveredTags: Set<String> = ["inf", "N", "plural (only women)"]
+    static let uncoveredTags: Set<String> = ["inf", "N", "plural (only women)", "the form for masculine and neuter nouns"]
 
     /// The skill of a little word, by its folded spelling.
     static func id(littleWord folded: String) -> String? {
@@ -172,6 +186,8 @@ public struct Skill: Sendable, Equatable, Identifiable {
         case "me", "te", "ga", "ju", "nas", "vas", "ih": return "pron"
         case "mu", "joj", "nam", "vam", "im": return "pron-dl"
         case "iz", "s", "sa", "od", "do", "prije", "poslije": return "from"
+        case "li", "jesam", "jesi", "jesmo", "jeste", "jesu": return "li"
+        case "koga", "kome", "cega": return "ask"
         case "u", "na", "za": return "prep"
         default: return nil
         }

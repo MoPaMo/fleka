@@ -407,6 +407,7 @@ public enum LessonPlanner {
     public static let unpaired: Set<String> = [
         "biti", "se", "u", "na", "za", "i", "a", "ne", "nije", "nisam", "me", "te", "ga", "ju", "nas", "vas", "ih", "mu", "joj", "nam", "vam",
         "im", "iz", "s", "sa", "od", "do", "mi²", "ti²", "je²", "te²", "se²", "past³", "notpast³",
+        "li", "to²", "da²",
     ]
 
     /// "Match the pairs": up to five words from these exercises with their meanings, this lesson's new words first.

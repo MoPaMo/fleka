@@ -95,13 +95,12 @@ taj: it, this
 onaj: that, over there
 zabavljati: have fun
 malo: a little, small, drizzling
-jako: hard, pouring
+jako: hard, pouring, a lot
 tek: until
 crn: red
 odličan: great, really well
 bojati: afraid
 možda: might
-kuhati: brewing
 već: early
 plav: blond
 loš: well
@@ -113,9 +112,11 @@ jak: heavy
 večer: evening
 težak: difficult, hard
 jedan: a
-me: i
-nas: we
-ga: he, him, it
+me: i, me, my
+nas: we, us, our
+ga: he, him, his, it
+ju: she, her
+te: you, your
 ih: they, them
 mi²: i, me, my
 ti²: you, your
@@ -126,7 +127,20 @@ vam: you, your
 im: they, them, their
 je²: she, her, it
 evo: here
-nema²: no
+nema²: no, not
+nije: never
+ima²: is there, there, any
+da²: should
+to²: there
+još²: more, another
+ljudi: people, man
+čega: what
+koga: who, whose
+čovjek: man
+susjed: neighbor
+kuhati: brewing, make, making
+čekati: wait
+zbog: about
 past³: was, were, did, have
 notpast³: no, never
 do: to, until, till, as far as
