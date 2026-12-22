@@ -464,6 +464,7 @@ struct Picker {
             let left = budget - new.count
             // If you jumped here, many words are new: then recognising comes first, however many it takes.
             let next = best(pool, budget: left, avoiding: kinds, bucket: bucket) ?? best(pool, budget: left, avoiding: kinds)
+                ?? best(pool, budget: .max, perItem: .max, avoiding: kinds, bucket: bucket)
                 ?? best(pool, budget: .max, perItem: .max, avoiding: kinds)
             if let next { take(next, into: &picked) }
         }

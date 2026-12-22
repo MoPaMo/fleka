@@ -177,7 +177,7 @@ CH = chapter(5, [
       mean=["What are you waiting for?"], ask=[("Choose the answer.", ["Ivanu.", "Ivana."], "Ivanu.", "The answer keeps the object form.")]),
     S("Ne znam.", "I don't know.", "koga-sto", bite=2, wrong=["zna", "imam"], speak=True, mean=["I know."]),
     S("Što Ivan pije?", "What is Ivan drinking?", "koga-sto", bite=2, wrong=["Koga"],
-      ask=[("Choose the answer.", ["Sok.", "Soka."], "Sok.", "A thing doesn't change.")]),
+      ask=[("Choose the answer.", ["Sok.", "Soka."], "Sok.", "A thing doesn't change.")], mean=["What is Ivan eating?", "Who is Ivan waiting for?"]),
     # Practice
     X("Goran pije vino.", "Goran is drinking wine.", "no-change", wrong=["vinu"]),
     X("Trebam kruh i mlijeko.", "I need bread and milk.", "no-change", wrong=["kruha"], mean=["I have bread and milk."]),

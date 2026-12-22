@@ -164,7 +164,7 @@ CH = chapter(7, [
     S("Ana igra šah.", "Ana plays chess.", "igrati", pick=("šah", ["šah", "šaha"]), mean=["Ana plays football."]),
     S("Ivan igra košarku.", "Ivan plays basketball.", "igrati", chip=("košark", "u", ["a", "u"]), mean=["Ivan plays football."]),
     S("Goran se igra.", "Goran is playing.", "igrati", mean=["Goran plays chess."], wrong=["igram", "šah"]),
-    S("Igram nogomet.", "I play football.", "igrati", wrong=["se", "Igra"], mean=["I play chess."]),
+    S("Igram nogomet.", "I play football.", "igrati", wrong=["se", "Igra"], mean=["I'm watching football.", "I play basketball."]),
     S("Igramo šah.", "We're playing chess.", "igrati", pick=("Igramo", ["Igramo", "Igram"]), wrong=["Igram", "se"], mean=["I'm playing chess."]),
     # Practice
     X("Ne zabavljam se.", "I'm not having fun.", "shift second", wrong=["Zabavlja", "Ana"], mean=["I'm having fun."]),

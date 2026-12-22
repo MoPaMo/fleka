@@ -173,7 +173,7 @@ CH = chapter(8, [
     S("Pada snijeg.", "It's snowing.", "rain", mean=["It's raining."], wrong=["Puše", "kiša"]),
     S("Puše vjetar.", "The wind is blowing.", "rain", mean=["It's raining."], wrong=["Pada", "kiša"]),
     S("Opet pada kiša.", "It's raining again.", "rain", wrong=["Još", "vjetar"], mean=["It's still raining."]),
-    S("Jako pada.", "It's pouring.", "rain very", bite=2, wrong=["Malo", "je"], mean=["It's drizzling."]),
+    S("Jako pada.", "It's pouring.", "rain very", bite=2, wrong=["Malo", "je"], mean=["It's drizzling.", "It's snowing."]),
     S("Malo pada.", "It's drizzling.", "rain very", bite=2, wrong=["Jako", "je"], mean=["It's pouring."]),
     S("Jako puše vjetar.", "The wind is blowing hard.", "rain very", bite=2, wrong=["pada", "Malo"], mean=["It's raining hard."], alt=["Vjetar jako puše.", "Jako puše."]),
     # Here, outside, inside
@@ -183,7 +183,7 @@ CH = chapter(8, [
     S("Vani je oblačno.", "It's cloudy outside.", "where je", mean=["It's sunny outside."], wrong=["Unutra", "sunčano"]),
     S("Tamo je dosadno.", "It's boring there.", "where je", mean=["It's boring here."], wrong=["Ovdje", "lijepo"]),
     S("Kakvo je vrijeme?", "What's the weather like?", "where", bite=2, pick=("Kakvo", ["Kakvo", "Kako"]), wrong=["Kako", "hladno"],
-      mean=["It's cold today."], ask=[("Choose the answer.", ["Oblačno je.", "Na posao.", "Dobar dan."], "Oblačno je.", "It's cloudy.")]),
+      mean=["What time is it?", "Where is it cold?"], ask=[("Choose the answer.", ["Oblačno je.", "Na posao.", "Dobar dan."], "Oblačno je.", "It's cloudy.")]),
     S("Kako je?", "How is it?", "where", bite=2, wrong=["Kakvo", "se"], mean=["Where is it?"],
       ask=[("Choose the answer.", ["Lijepo je.", "U kino."], "Lijepo je.", "It's nice.")]),
     S("Ovdje pada kiša.", "It's raining here.", "where rain", bite=2, wrong=["Tamo", "snijeg"], mean=["It's snowing here."], alt=["Kiša pada ovdje."]),

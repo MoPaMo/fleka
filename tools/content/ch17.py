@@ -174,7 +174,7 @@ CH = chapter(17, [
     X("Baka živi na malom otoku.", "Grandma lives on a small island.", "om", pick=("malom", ["malom", "mali"])),
     X("Goran daje crnom psu ribu.", "Goran is giving the black dog a fish.", "om", pick=("crnom", ["crnom", "crnog"]), mean=["Goran is giving the white dog a fish."]),
     X("Goran radi na autobusnom kolodvoru.", "Goran works at the bus station.", "om", mean=["Goran is waiting at the bus station."], wrong=["kolodvor"]),
-    X("U Crnoj Gori je lijepo.", "It's beautiful in Montenegro.", "countries", alt=["Lijepo je u Crnoj Gori."], mean=["It's cold in Montenegro."],
+    X("U Crnoj Gori je lijepo.", "It's beautiful in Montenegro.", "countries", alt=["Lijepo je u Crnoj Gori."], mean=["It's cold in Montenegro.", "It's beautiful in Croatia."],
       note="**Crna Gora** means *black mountain*, and both words change.", wrong=["Crnu"]),
     X("Ivan uči njemački u školi.", "Ivan is learning German at school.", "languages", pick=("njemački", ["njemački", "njemačkom"]), mean=["Ivan speaks German at school."]),
     X("Ne govorim dobro hrvatski.", "I don't speak Croatian well.", "languages", alt=["Ne govorim hrvatski dobro."], mean=["I speak Croatian well."], wrong=["dobar"]),

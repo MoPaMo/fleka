@@ -150,7 +150,7 @@ CH = chapter(15, [
     S("Mačka spava na stolu.", "The cat is sleeping on the table.", "na-where", bite=3, pick=("na", ["na", "u"]), mean=["The cat is sleeping in the car."]),
     S("Pas je na slici.", "The dog is in the picture.", "na-where", bite=3, pick=("slici", ["slici", "sliki", "sliku"]), mean=["The dog is in the kitchen."]),
     S("Nogomet je na televiziji.", "Football is on TV.", "na-where", bite=3, pick=("televiziji", ["televiziji", "televiziju"]), alt=["Na televiziji je nogomet."],
-      mean=["The movie is on TV."]),
+      mean=["The movie is on TV.", "Football is on the beach."]),
     S("Mama je na telefonu.", "Mom is on the phone.", "na-where", bite=3, pick=("telefonu", ["telefonu", "telefon"]), mean=["Mom is on TV."]),
     # gdje
     S("Gdje je Ivan?", "Where is Ivan?", "gdje", pick=("Gdje", ["Gdje", "Kamo"]), mean=["Where is Ivan going?"],
@@ -193,7 +193,7 @@ CH = chapter(15, [
     X("Goran sjedi na suncu.", "Goran is sitting in the sun.", "na-where", bite=3, pick=("na", ["na", "u"]), mean=["Goran is sitting on the table."],
       why="Croatians sit *on* the sun: na suncu. In the same way: na kiši, in the rain."),
     X("Koncert je na trgu.", "The concert is in the square.", "na-where", pick=("trgu", ["trgu", "trg"]), mean=["The concert is at the beach."]),
-    X("Kakvo je vrijeme na moru?", "What's the weather like at the seaside?", "na-where", pick=("moru", ["moru", "more"]), mean=["What's the sea like?"]),
+    X("Kakvo je vrijeme na moru?", "What's the weather like at the seaside?", "na-where", pick=("moru", ["moru", "more"]), mean=["What's the sea like?", "What's the weather like in the mountains?"]),
     X("Gdje živi Ana?", "Where does Ana live?", "gdje", bite=2, mean=["Where is Ana going?"], wrong=["Kamo"], alt=["Gdje Ana živi?"],
       ask=[("Choose the answer.", ["U Zagrebu.", "U Zagreb."], "U Zagrebu.", "She lives there: -u.")]),
     X("Moja sestra živi u Italiji.", "My sister lives in Italy.", "gdje where-i", bite=2, pick=("Italiji", ["Italiji", "Italiju"]), mean=["My sister is travelling to Italy."],

@@ -129,7 +129,7 @@ CH = chapter(14, [
     X("Ana gleda dobar film.", "Ana is watching a good movie.", "same", alt=["Ana gleda dobri film."], wrong=["dobrog"],
       note="With dobar, you'll mostly hear the short form for *a good movie*: dobar film."),
     X("Čekamo moju sestru.", "We're waiting for my sister.", "moj", bite=2, pick=("moju", ["moju", "moja", "mog"])),
-    X("Poznaješ moju ženu.", "You know my wife. (to a friend)", "moj", bite=2, mean=["You know my sister. (to a friend)"]),
+    X("Poznaješ moju ženu.", "You know my wife. (to a friend)", "moj", bite=2, mean=["You know my sister. (to a friend)", "My wife knows you."]),
     X("Marko je moj dečko.", "Marko is my boyfriend.", "moj", bite=2, mean=["Marko is my brother."]),
     X("Idemo u moj stan.", "We're going to my apartment.", "moj", bite=2, wrong=["mog"]),
     X("Moj stari auto je spor.", "My old car is slow.", "moj", pick=("Moj", ["Moj", "Moje", "Moja"]), mean=["My new car is slow."]),

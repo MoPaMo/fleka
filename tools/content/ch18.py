@@ -116,7 +116,7 @@ CH = chapter(18, [
     S("To je jako skupo.", "That's very expensive.", "to-je", pick=("skupo", ["skupo", "skup", "skupa"]), mean=["That's very cheap."], alt=["To je vrlo skupo.", "Ovo je jako skupo."],
       why="to is neuter, so the adjective ends in -o."),
     S("To sam ja.", "It's me.", "to-je", bite=2, pick=("sam", ["sam", "je"]), mean=["It's us."], wrong=["je", "smo"]),
-    S("To smo mi.", "It's us.", "to-je", bite=2, pick=("smo", ["smo", "su", "je"]), mean=["It's me."], wrong=["sam", "je"]),
+    S("To smo mi.", "It's us.", "to-je", bite=2, pick=("smo", ["smo", "su", "je"]), mean=["It's me.", "It's Ivan."], wrong=["sam", "je"]),
     S("Baka, to sam ja!", "Grandma, it's me!", "to-je", bite=2, pick=("sam", ["sam", "je"]), mean=["Grandma, that's Ivan!"]),
     S("To smo Ana i ja.", "It's Ana and me.", "to-je", bite=2, pick=("smo", ["smo", "je", "sam"]), mean=["It's Ana and Ivan."]),
     # ovaj, ova, ovo
@@ -146,7 +146,7 @@ CH = chapter(18, [
     S("Još jednu kavu, molim.", "One more coffee, please.", "another", pick=("jednu", ["jednu", "jedna", "jedan"]), mean=["A different coffee, please."],
       alt=["Još jednu kavu, molim Vas.", "Molim još jednu kavu."]),
     S("Želim drugu kavu.", "I'd like a different coffee.", "another", pick=("drugu", ["drugu", "druga", "drugi"]), mean=["I'd like one more coffee."]),
-    S("Imam još jednog brata.", "I have one more brother.", "another", pick=("jednog", ["jednog", "jedan", "jednu"]), mean=["I have a different brother."]),
+    S("Imam još jednog brata.", "I have one more brother.", "another", pick=("jednog", ["jednog", "jedan", "jednu"]), mean=["I have a different brother.", "I have one more sister."]),
     S("Trebam drugi ključ.", "I need a different key.", "another", pick=("drugi", ["drugi", "drugog", "drugu"]), mean=["I need one more key."], alt=["Treba mi drugi ključ."]),
     S("Još jedno pivo, molim.", "One more beer, please.", "another", pick=("jedno", ["jedno", "jedan", "jednu"]), mean=["A different beer, please."],
       alt=["Još jedno pivo, molim Vas.", "Molim još jedno pivo."]),
@@ -156,7 +156,7 @@ CH = chapter(18, [
     S("Jutros pada kiša.", "It's raining this morning.", "tonight", pick=("Jutros", ["Jutros", "Večeras"]), mean=["It's raining this evening."], alt=["Pada kiša jutros."]),
     S("Večeras kuham juhu.", "I'm cooking soup tonight.", "tonight", mean=["I'm cooking soup this morning."], wrong=["Jutros"], alt=["Kuham juhu večeras."]),
     S("Večeras je hladno.", "It's cold tonight.", "tonight", mean=["It's cold this morning."], wrong=["Jutros"], alt=["Hladno je večeras."]),
-    S("Jutros je Ana umorna.", "Ana is tired this morning.", "tonight", pick=("Jutros", ["Jutros", "Večeras"]), alt=["Ana je jutros umorna."], mean=["Ana is tired tonight."]),
+    S("Jutros je Ana umorna.", "Ana is tired this morning.", "tonight", pick=("Jutros", ["Jutros", "Večeras"]), alt=["Ana je jutros umorna."], mean=["Ana is tired tonight.", "Goran is tired this morning."]),
     # Practice
     X("Ova večer je lijepa.", "This evening is nice.", "ovaj", pick=("Ova", ["Ova", "Ovaj"]), alt=["Ova je večer lijepa."], why="večer is feminine without -a: ova večer.",
       mean=["This morning is nice."]),

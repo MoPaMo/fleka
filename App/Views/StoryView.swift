@@ -75,9 +75,12 @@ struct StoryView: View {
         speaker.say(line.hr, delay: 0.25)
     }
 
+    /// Keeps the newest line in view: once as it slides in, and again when the layout has settled.
     private func scroll(_ proxy: ScrollViewProxy) {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
-            withAnimation(.easeInOut(duration: 0.35)) { proxy.scrollTo("end", anchor: .bottom) }
+        for delay in [0.1, 0.5] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                withAnimation(.easeInOut(duration: 0.3)) { proxy.scrollTo("end", anchor: .bottom) }
+            }
         }
     }
 }

@@ -240,7 +240,7 @@ CH = chapter(9, [
     X("Kada dolazi vlak za Osijek?", "When does the train to Osijek arrive?", "za at", wrong=["Kamo"],
       ask=[("Choose the answer.", ["U dva.", "Dva.", "U Osijek."], "U dva.", "kada asks when: *at* two needs u.")]),
     X("U nedjelju se ne brijem.", "I don't shave on Sunday.", "days", bite=2, pick=("nedjelju", ["nedjelju", "nedjelja"]), wrong=["nedjelja"],
-      mean=["I don't shave on Monday."]),
+      mean=["I shave on Sunday.", "I don't shave on Monday."]),
     X("Sutra je ponedjeljak.", "Tomorrow is Monday.", "days", wrong=["Danas", "utorak"], mean=["Tomorrow is Tuesday."]),
     X("U četvrtak putujemo na Krk.", "We're travelling to the island of Krk on Thursday.", "days", bite=2, wrong=["u"],
       mean=["We're travelling to the island of Krk on Tuesday."]),

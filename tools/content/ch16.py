@@ -176,7 +176,7 @@ CH = chapter(16, [
     X("Vraćam Ani knjigu.", "I'm giving the book back to Ana.", "whom", bite=2, pick=("Ani", ["Ani", "Anu"]), mean=["Ana is giving me the book back."]),
     X("Ne pomažem Goranu.", "I'm not helping Goran.", "verbs-to", pick=("Goranu", ["Goranu", "Gorana"]), mean=["Goran isn't helping me."]),
     X("Ivan je sličan bratu.", "Ivan is like his brother.", "verbs-to", pick=("bratu", ["bratu", "brata"]), alt=["Ivan je sličan svom bratu."],
-      why="sličan takes this form too, like German dem Bruder ähnlich.", mean=["Ivan is waiting for his brother."]),
+      why="sličan takes this form too, like German dem Bruder ähnlich.", mean=["Ivan is waiting for his brother.", "Ivan is taller than his brother."]),
     X("Mama daje djetetu jabuku.", "Mom is giving the child an apple.", "whom", pick=("djetetu", ["djetetu", "dijete"]), mean=["The child is giving Mom an apple."]),
     X("Dijete trči mami.", "The child is running to its mom.", "to-people", pick=("mami", ["mami", "mamu"]), alt=["Dijete trči svojoj mami."],
       mean=["Mom is running to the child."]),

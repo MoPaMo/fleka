@@ -178,7 +178,7 @@ CH = chapter(3, [
     # What are you doing?
     S("Što Ana radi?", "What is Ana doing?", "sto", pick=("radi", ["radi", "radiš", "radim"]), alt=["Što radi Ana?"],
       ask=[("Choose the answer.", ["Čita knjigu.", "Knjigu.", "Čitam."], "Čita knjigu.", "She's reading: he/she form, čita.")]),
-    S("Što Ivan pije?", "What is Ivan drinking?", "sto", alt=["Što pije Ivan?"], wrong=["piješ"], mean=["What is Ivan eating?"],
+    S("Što Ivan pije?", "What is Ivan drinking?", "sto", alt=["Što pije Ivan?"], wrong=["piješ"], mean=["What is Ivan eating?", "Who is Ivan waiting for?"],
       ask=[("Choose the answer.", ["Vodu.", "Voda."], "Vodu.", "The answer is still the object: vod**u**.")]),
     S("Što Goran jede?", "What is Goran eating?", "sto", alt=["Što jede Goran?"], wrong=["jedeš"], mean=["What is Goran drinking?"]),
     S("Što radiš?", "What are you doing?", "sto", bite=2, pick=("radiš", ["radiš", "radi", "radim"]), mean=["What is she doing?"],

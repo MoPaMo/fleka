@@ -118,7 +118,7 @@ CH = chapter(20, [
       mean=["Grandma is drinking a glass of wine."]),
     # kod: people
     S("Ana je kod bake.", "Ana is at Grandma's.", "kod", pick=("bake", ["bake", "baki", "baku"]), mean=["Ana is going to Grandma's."]),
-    S("Ivan je kod zubara.", "Ivan is at the dentist's.", "kod", pick=("zubara", ["zubara", "zubaru", "zubar"]), mean=["Ivan is going to the dentist."]),
+    S("Ivan je kod zubara.", "Ivan is at the dentist's.", "kod", pick=("zubara", ["zubara", "zubaru", "zubar"]), mean=["Ivan is going to the dentist.", "Ivan is a dentist."]),
     S("Spavam kod brata.", "I'm sleeping at my brother's.", "kod", pick=("brata", ["brata", "bratu", "brat"]), mean=["My brother is sleeping at my place."],
       alt=["Spavam kod svog brata."]),
     S("Goran je kod sestre.", "Goran is at his sister's.", "kod", pick=("sestre", ["sestre", "sestri", "sestru"]), mean=["Goran is waiting for his sister."],
