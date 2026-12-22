@@ -31,7 +31,7 @@ struct SentenceBubble: View {
     @EnvironmentObject var speaker: Speaker
 
     var body: some View {
-        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id)) {
+        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id), mood: model.castMood) {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .top, spacing: 6) {
                     SpeakerGlyph(action: play)
@@ -50,9 +50,10 @@ struct SentenceBubble: View {
 struct PlainBubble: View {
     let exercise: Exercise
     let text: String
+    var mood: CastMood = .neutral
 
     var body: some View {
-        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id)) {
+        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id), mood: mood) {
             Text(text)
                 .font(Theme.font(19, .medium, relativeTo: .title3))
                 .foregroundStyle(Theme.ink)
@@ -64,10 +65,11 @@ struct PlainBubble: View {
 /// A bubble with a big speaker and a slow one, for listening.
 struct ListenBubble: View {
     let exercise: Exercise
+    var mood: CastMood = .neutral
     let play: (_ slow: Bool) -> Void
 
     var body: some View {
-        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id), height: 140) {
+        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id), mood: mood, height: 160) {
             HStack(spacing: 18) {
                 Button { play(false) } label: {
                     Image(systemName: "speaker.wave.3.fill")
@@ -114,13 +116,12 @@ struct ChoiceExercise: View {
                     FlowLayout(spacing: 12, lineSpacing: 12, centered: true) {
                         ForEach(exercise.options ?? [], id: \.self) { option in
                             Button {
-                                selected = option
-                                SoundFX.shared.play(.tap)
-                                Haptics.tap()
+                                answer(option)
                             } label: {
                                 WordTile(text: isEnding ? "-\(option)" : option, hidden: option == selected && !model.isShowingFeedback,
                                          tint: tint(option))
                             }
+                            .accessibilityHint("Answers right away")
                             .buttonStyle(PressableStyle())
                             .accessibilityAddTraits(option == selected ? .isSelected : [])
                         }
@@ -130,10 +131,17 @@ struct ChoiceExercise: View {
                 }
                 .padding(20)
             }
-            CheckBar(model: model, canCheck: selected != nil, giveUp: {
+            CheckBar(model: model, canCheck: selected != nil, autoCheck: true, giveUp: {
                 model.giveUp(solution: exercise.answer.map { Blank.fill(exercise.prompt ?? "", with: $0).sentence })
             }, check: check)
         }
+    }
+
+    /// One tap answers: the word drops into the gap, then it's checked.
+    private func answer(_ option: String) {
+        guard selected == nil, !model.isShowingFeedback else { return }
+        withAnimation(.spring(response: 0.25, dampingFraction: 0.8)) { selected = option }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { check() }
     }
 
     private var hasNewWord: Bool {
@@ -197,21 +205,27 @@ struct MeaningExercise: View {
                     VStack(spacing: 12) {
                         ForEach(exercise.options ?? [], id: \.self) { option in
                             OptionButton(text: option, look: look(option)) {
-                                selected = option
-                                SoundFX.shared.play(.tap)
-                                Haptics.tap()
+                                answer(option)
                             }
+                            .accessibilityHint("Answers right away")
                         }
                     }
                     .allowsHitTesting(!model.isShowingFeedback)
                 }
                 .padding(20)
             }
-            CheckBar(model: model, canCheck: selected != nil, giveUp: {
+            CheckBar(model: model, canCheck: selected != nil, autoCheck: true, giveUp: {
                 model.giveUp(solution: exercise.answer)
             }, check: check)
         }
         .onAppear(perform: play)
+    }
+
+    /// One tap answers.
+    private func answer(_ option: String) {
+        guard selected == nil, !model.isShowingFeedback else { return }
+        withAnimation(.easeOut(duration: 0.15)) { selected = option }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { check() }
     }
 
     private var hasNewWord: Bool {
@@ -260,9 +274,9 @@ struct BuildExercise: View {
                 VStack(alignment: .leading, spacing: 22) {
                     ExerciseTitle(title: listening ? "Tap what you hear" : "Write this in Croatian")
                     if listening {
-                        ListenBubble(exercise: exercise) { slow in play(slow: slow) }
+                        ListenBubble(exercise: exercise, mood: model.castMood) { slow in play(slow: slow) }
                     } else if let en = exercise.en {
-                        PlainBubble(exercise: exercise, text: en)
+                        PlainBubble(exercise: exercise, text: en, mood: model.castMood)
                         WordHelp(exercise: exercise, model: model)
                     }
                     answerLines
@@ -356,9 +370,9 @@ struct TypeExercise: View {
                 VStack(alignment: .leading, spacing: 20) {
                     ExerciseTitle(title: isListening ? "Type what you hear" : "Write this in Croatian")
                     if isListening {
-                        ListenBubble(exercise: exercise) { slow in play(slow: slow) }
+                        ListenBubble(exercise: exercise, mood: model.castMood) { slow in play(slow: slow) }
                     } else if let en = exercise.en {
-                        PlainBubble(exercise: exercise, text: en)
+                        PlainBubble(exercise: exercise, text: en, mood: model.castMood)
                         WordHelp(exercise: exercise, model: model)
                     }
                     TextField("Type in Croatian", text: $text, axis: .vertical)
@@ -418,7 +432,10 @@ struct DiacriticKeys: View {
     var body: some View {
         HStack(spacing: 8) {
             ForEach(["č", "ć", "š", "ž", "đ"], id: \.self) { letter in
-                Button(letter) { type(letter) }
+                Button(letter) {
+                    Haptics.tap()
+                    type(letter)
+                }
                     .font(Theme.font(19, .bold, relativeTo: .title3))
                     .foregroundStyle(Theme.ink)
                     .frame(width: 48, height: 44)
@@ -593,12 +610,14 @@ struct MatchExercise: View {
 
     private func tapLeft(_ word: String) {
         pickedLeft = word
+        Haptics.tap()
         speaker.say(word)
         tryMatch()
     }
 
     private func tapRight(_ meaning: String) {
         pickedRight = meaning
+        Haptics.tap()
         SoundFX.shared.play(.tap)
         tryMatch()
     }
@@ -613,7 +632,7 @@ struct MatchExercise: View {
                 matched.insert(meaning)
             }
             SoundFX.shared.play(.match)
-            Haptics.tap()
+            Haptics.success()
             if matched.count == pairs.count * 2 {
                 let title = mistakes == 0 ? "All pairs matched!" : "\(mistakes) mix-up\(mistakes == 1 ? "" : "s"), all matched"
                 model.submit(correct: true, lines: [title])
@@ -659,18 +678,17 @@ struct SpotExercise: View {
                 VStack(alignment: .leading, spacing: 22) {
                     ExerciseTitle(title: "Find the mistake")
                     if let en = exercise.en {
-                        PlainBubble(exercise: exercise, text: en)
+                        PlainBubble(exercise: exercise, text: en, mood: model.castMood)
                     }
                     Text("One word is wrong. Tap it.").capsLabel(Theme.inkSoft, size: 14)
                     FlowLayout(spacing: 10, lineSpacing: 12, centered: true) {
                         ForEach(tokens.indices, id: \.self) { index in
                             Button {
-                                selected = index
-                                SoundFX.shared.play(.tap)
-                                Haptics.tap()
+                                answer(index)
                             } label: {
                                 WordTile(text: tokens[index], tint: tint(index))
                             }
+                            .accessibilityHint("Answers right away")
                             .buttonStyle(PressableStyle())
                             .accessibilityAddTraits(selected == index ? .isSelected : [])
                         }
@@ -682,10 +700,17 @@ struct SpotExercise: View {
                 .padding(20)
                 .allowsHitTesting(!model.isShowingFeedback)
             }
-            CheckBar(model: model, canCheck: selected != nil, giveUp: {
+            CheckBar(model: model, canCheck: selected != nil, autoCheck: true, giveUp: {
                 model.giveUp(solution: correctSentence)
             }, check: check)
         }
+    }
+
+    /// One tap answers.
+    private func answer(_ index: Int) {
+        guard selected == nil, !model.isShowingFeedback else { return }
+        withAnimation(.easeOut(duration: 0.15)) { selected = index }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { check() }
     }
 
     private func tint(_ index: Int) -> Color? {

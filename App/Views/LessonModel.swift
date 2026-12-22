@@ -117,6 +117,12 @@ final class LessonModel: ObservableObject {
     }
 
     var current: Exercise? { index < queue.count ? queue[index] : nil }
+
+    /// The speaker's face: pleased after a right answer, sorry after a wrong one.
+    var castMood: CastMood {
+        if case let .feedback(feedback) = phase { return feedback.correct ? .happy : .sad }
+        return .neutral
+    }
     var isShowingFeedback: Bool { if case .feedback = phase { return true }; return false }
     var progress: Double { queue.isEmpty ? 1 : Double(index) / Double(queue.count) }
     var accuracy: Double { total == 0 ? 1 : Double(firstTryCorrect) / Double(total) }
@@ -205,10 +211,12 @@ final class LessonModel: ObservableObject {
             if [3, 5, 10, 15, 20, 30].contains(combo) {
                 comboBanner = combo
                 SoundFX.shared.play(.combo)
+                Haptics.success()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { Haptics.heavy() }
             } else {
                 SoundFX.shared.play(.correct)
+                Haptics.success()
             }
-            Haptics.success()
         } else {
             combo = 0
             if firstTry {

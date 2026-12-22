@@ -33,6 +33,7 @@ struct LessonView: View {
         .animation(.easeInOut(duration: 0.25), value: model.seenNow)
         .animation(.spring(response: 0.4, dampingFraction: 0.6), value: model.comboBanner)
         .background(Theme.bg.ignoresSafeArea())
+        .onAppear { Haptics.prepare() }
         .sheet(isPresented: $showTip) {
             if let point = model.currentPoint {
                 TeachView(point: point, sentence: { model.sentence(id: $0) }, isReview: true) { showTip = false }
@@ -156,6 +157,8 @@ struct ExerciseHost: View {
 struct CheckBar: View {
     @ObservedObject var model: LessonModel
     let canCheck: Bool
+    /// Tapping an answer checks it, so there's no Check button.
+    var autoCheck = false
     var giveUp: (() -> Void)? = nil
     let check: () -> Void
 
@@ -197,10 +200,13 @@ struct CheckBar: View {
                     if let giveUp {
                         Button("I don't know", action: giveUp)
                             .buttonStyle(OutlineButtonStyle(text: Theme.inkSoft))
+                            .disabled(autoCheck && canCheck)
                     }
-                    Button("Check", action: check)
-                        .buttonStyle(ChunkyButtonStyle())
-                        .disabled(!canCheck)
+                    if !autoCheck {
+                        Button("Check", action: check)
+                            .buttonStyle(ChunkyButtonStyle())
+                            .disabled(!canCheck)
+                    }
                 }
             }
         }
@@ -303,6 +309,7 @@ struct FinishView: View {
             }
         }
         SoundFX.shared.play(.finish)
+        Haptics.celebrate()
         AccessibilityNotification.Announcement("Lesson complete. \(model.xp + model.perfectBonus) XP").post()
     }
 
@@ -329,7 +336,7 @@ struct FinishView: View {
     private var lessonPage: some View {
         VStack(spacing: 22) {
             Spacer(minLength: 10)
-            Mascot(mood: .cheer).frame(height: 210)
+            Mascot(mood: model.isPerfect ? .love : .cheer).frame(height: 210)
             VStack(spacing: 10) {
                 Text(model.isPerfect ? "Savršeno!" : "Lekcija gotova!")
                     .font(Theme.heading(32, relativeTo: .largeTitle))

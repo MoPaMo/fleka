@@ -44,11 +44,12 @@ struct StreakPage: View {
     var body: some View {
         VStack(spacing: 18) {
             Spacer(minLength: 20)
-            Image(systemName: "flame.fill")
-                .font(.system(size: 150, weight: .bold))
-                .foregroundStyle(Theme.orange)
-                .shadow(color: Theme.orangeEdge, radius: 0, y: 6)
+            Image("Flame")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 160, height: 160)
                 .scaleEffect(pop ? 1 : 0.6)
+                .accessibilityHidden(true)
             Text("\(streak)").font(Theme.heading(72, relativeTo: .largeTitle)).foregroundStyle(Theme.orangeText)
             Text("day streak!").font(Theme.heading(28, relativeTo: .title)).foregroundStyle(Theme.ink)
             WeekStrip(progress: progress)
@@ -120,7 +121,7 @@ struct LevelUpPage: View {
             Text(level.titleEn).font(Theme.font(19, .medium, relativeTo: .title3)).foregroundStyle(Theme.inkSoft)
             Spacer(minLength: 10)
         }
-        .onAppear { Haptics.success() }
+        .onAppear { Haptics.celebrate() }
         .accessibilityElement(children: .combine)
     }
 }
@@ -138,6 +139,7 @@ struct UnlocksPage: View {
             UnlockList(unlocks: unlocks)
             Spacer(minLength: 10)
         }
+        .onAppear { Haptics.success() }
     }
 }
 

@@ -1,9 +1,14 @@
 import SwiftUI
 import FlekaCore
 
+/// How a cast member looks right now: talking, pleased with your answer, or sorry it was wrong.
+enum CastMood: Equatable {
+    case neutral, happy, sad
+}
+
 /// The people who say the lesson sentences: Ana, Ivan, baka Mara and Fleka.
 enum Cast: String, CaseIterable {
-    case ana = "CastAna", ivan = "CastIvan", baka = "CastBaka", fleka = "FlekaHappy"
+    case ana = "CastAna", ivan = "CastIvan", baka = "CastBaka", fleka = "Fleka"
 
     var name: String {
         switch self {
@@ -11,6 +16,25 @@ enum Cast: String, CaseIterable {
         case .ivan: return "Ivan"
         case .baka: return "Baka Mara"
         case .fleka: return "Fleka"
+        }
+    }
+
+    /// The mouth-open frame shown every other beat while the voice reads.
+    var talkImage: String { self == .fleka ? "Fleka" : rawValue + "Talk" }
+
+    /// The image for a mood: CastAna, CastAnaHappy, CastAnaSad; Fleka uses its own moods.
+    func image(_ mood: CastMood) -> String {
+        if self == .fleka {
+            switch mood {
+            case .neutral: return "FlekaHappy"
+            case .happy: return "FlekaCheer"
+            case .sad: return "FlekaOops"
+            }
+        }
+        switch mood {
+        case .neutral: return rawValue
+        case .happy: return rawValue + "Happy"
+        case .sad: return rawValue + "Sad"
         }
     }
 
@@ -22,20 +46,49 @@ enum Cast: String, CaseIterable {
     }
 }
 
-/// A cast member, or their shadow where the journey hasn't reached yet.
+/// A cast member, or their shadow where the journey hasn't reached yet. A change of mood pops.
 struct CharacterView: View {
     let cast: Cast
+    var mood: CastMood = .neutral
     var silhouette = false
+    /// Face left instead of right.
+    var mirrored = false
+    /// Breathe gently while idle.
+    var idle = false
+    /// Move the mouth, while the voice reads their line.
+    var talking = false
+    @State private var pop = false
+    @State private var breathe = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Group {
             if silhouette {
-                Image(cast.rawValue).resizable().renderingMode(.template).scaledToFit().foregroundStyle(Theme.stone)
+                Image(cast.image(.neutral)).resizable().renderingMode(.template).scaledToFit().foregroundStyle(Theme.stone)
+            } else if talking && mood == .neutral {
+                TimelineView(.periodic(from: .now, by: 0.13)) { context in
+                    let open = Int(context.date.timeIntervalSinceReferenceDate / 0.13) % 2 == 0
+                    Image(open ? cast.talkImage : cast.image(.neutral)).resizable().scaledToFit()
+                }
             } else {
-                Image(cast.rawValue).resizable().scaledToFit()
+                Image(cast.image(mood)).resizable().scaledToFit()
             }
         }
+        .scaleEffect(x: mirrored ? -1 : 1, y: 1)
+        .scaleEffect(x: 1, y: breathe ? 1.025 : 1, anchor: .bottom)
+        .scaleEffect(pop ? 1.08 : 1, anchor: .bottom)
         .accessibilityHidden(true)
+        .onChange(of: mood) { _, _ in
+            guard !reduceMotion else { return }
+            withAnimation(.spring(response: 0.18, dampingFraction: 0.5)) { pop = true }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) {
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { pop = false }
+            }
+        }
+        .onAppear {
+            guard idle, !reduceMotion, !silhouette else { return }
+            withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { breathe = true }
+        }
     }
 }
 
@@ -87,13 +140,15 @@ struct SpeechBubble<Content: View>: View {
 /// A cast member saying something: the figure on the left, the bubble on the right.
 struct SpeakerLine<Content: View>: View {
     let cast: Cast
-    var height: CGFloat = 128
+    var mood: CastMood = .neutral
+    var height: CGFloat = 150
     @ViewBuilder var content: () -> Content
+    @EnvironmentObject private var speaker: Speaker
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 4) {
-            CharacterView(cast: cast)
-                .frame(width: height * 0.8, height: height)
+            CharacterView(cast: cast, mood: mood, talking: speaker.isSpeaking)
+                .characterFrame(cast, height: height)
             SpeechBubble(content: content)
                 .padding(.bottom, height * 0.28)
             Spacer(minLength: 0)
@@ -145,6 +200,7 @@ private struct HintWord: View {
         if let word {
             Button {
                 show = true
+                Haptics.tap()
                 speak?(token.trimmingCharacters(in: .punctuationCharacters))
             } label: {
                 Text(token)
@@ -225,5 +281,15 @@ struct SpeakerGlyph: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Play the sentence")
+    }
+}
+
+extension View {
+    /// Sizes a cast member by height and trims the empty canvas at their sides, so they stand close
+    /// to whatever is next to them. Fleka's canvas is square and he is wide, so he keeps more.
+    func characterFrame(_ cast: Cast, height: CGFloat) -> some View {
+        let wide = cast == .fleka
+        return frame(width: height * (wide ? 0.96 : 0.833), height: height, alignment: .bottom)
+            .padding(.horizontal, -height * (wide ? 0.05 : 0.15))
     }
 }
