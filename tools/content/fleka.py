@@ -18,11 +18,13 @@ import re
 import zlib
 
 import alternatives
+import entries
 import taps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "content", "chapters")
 IDS = os.path.join(ROOT, "content", "ids.json")
+DICTIONARY = os.path.join(ROOT, "content", "dictionary", "entries.json")
 WORD = r"[\wčćđšžČĆĐŠŽ]+"
 
 with open(os.path.join(ROOT, "content", "ec-index.json"), encoding="utf-8") as f:
@@ -810,6 +812,11 @@ def write(chapters):
             kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
         print(f"{ch['id']}: {len(ch['grammarPoints'])} points, {len(ch['sentences'])} sentences, "
               f"{len(ch['exercises'])} exercises {kinds}")
+    # One line per word, so a change shows which entry it touches.
+    os.makedirs(os.path.dirname(DICTIONARY), exist_ok=True)
+    with open(DICTIONARY, "w", encoding="utf-8") as f:
+        lines = [json.dumps(k, ensure_ascii=False) + ": " + json.dumps(v, ensure_ascii=False) for k, v in entries.build(chapters).items()]
+        f.write("{\n" + ",\n".join(lines) + "\n}\n")
     with open(IDS, "w", encoding="utf-8") as f:
         json.dump(SENTENCE_IDS, f, ensure_ascii=False, indent=1)
         f.write("\n")

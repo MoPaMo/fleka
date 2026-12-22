@@ -8,6 +8,8 @@
    reviewed.json, with why it is right.
 
 3. Wrong options: none of them may turn the sentence into one that is accepted as a translation.
+4. Dictionary entries (tools/content/entries.py): every form must be in UniMorph or Apertium, or the entry be listed as
+   read by hand.
 
 Run: python3 tools/check/dictionary.py    (needs: pip install spylls, and git; dictionaries are cached)
 Fails on anything new, so a new chapter can't ship a misspelled word or a wrong case form unnoticed.
@@ -175,6 +177,74 @@ def croatian_words(chapters):
     return used
 
 
+def entry_problems(chapters, apertium, reviewed):
+    """Forms in the dictionary entries that neither UniMorph nor Apertium knows, except in entries read by hand."""
+    sys.path.insert(0, os.path.join(ROOT, "tools", "content"))
+    import entries
+    unimorph = collections.defaultdict(lambda: collections.defaultdict(set))
+    for name in ("hbs", "hbs.4"):
+        with open(os.path.join(fetch("hbs"), name), encoding="utf-8") as f:
+            for line in f:
+                parts = line.rstrip("\n").split("\t")
+                if len(parts) >= 3:
+                    unimorph[plain(parts[0])][parts[2]].add(plain(parts[1]))
+    cases = {"N": ("NOM", "nom"), "A": ("ACC", "acc"), "G": ("GEN", "gen"), "DL": ("DAT|ESS|LOC", "dat|loc"), "I": ("INS", "ins"),
+             "DLI": ("DAT|ESS|LOC", "dat|loc")}
+    genders = {"masculine": ("MASC", "m|ma|mi"), "feminine": ("FEM", "f"), "neuter": ("NEUT", "nt")}
+
+    def known(lemma, uni, ape):
+        """Every form with these features, in either dictionary."""
+        out = set()
+        for features, found in unimorph.get(lemma.lower(), {}).items():
+            parts = set(features.replace(".", ";").split(";"))
+            if all(any(x in parts for x in want.split("|")) for want in uni):
+                out |= set(found)
+        for form, tags in apertium.forms(lemma):
+            if all(any(x in tags for x in want.split("|")) for want in ape):
+                out.add(form)
+        return out
+
+    for lemma, x in entries.build(chapters).items():
+        if lemma in reviewed:
+            continue
+        kind = x["kind"]
+        looks = []
+        for t in x.get("tables", []):
+            if kind.startswith("noun") and "columns" in t:
+                for row in t["rows"]:
+                    for column, cell in zip(t["columns"], row[1:]):
+                        number = "PL" if column == "plural" else "SG"
+                        looks.append((f"{row[0]} {column}", cell, ["N|PROPN", cases[row[0]][0], number], ["n|np", cases[row[0]][1], number.lower()]))
+            elif kind.startswith("verb") and lemma != "nisam":
+                if t["title"] == "Present":
+                    looks.append(("they", t["rows"][2][3], ["V", "PRS", "3", "PL"], ["pres", "p3", "pl"]))
+                else:
+                    for row, uni, ape in zip(t["rows"], ("MASC", "FEM"), ("m|ma|mi", "f")):
+                        looks.append((f"past {row[0]}", row[1].split()[0] if lemma != "nemati" else row[1].split()[1],
+                                      ["PTCP", "ACT", "SG", uni], ["lp", "sg", ape]))
+            elif "columns" in t and t["columns"][0] == "masculine":
+                number = "PL" if t["title"] == "Plural" else "SG"
+                for row in t["rows"]:
+                    for column, cell in zip(t["columns"], row[1:]):
+                        uni, ape = genders[column]
+                        looks.append((f"{row[0]} {column} {number}", cell, ["ADJ|PRO|DET", cases[row[0]][0], number, uni],
+                                      ["adj|det|prn|num", cases[row[0]][1], number.lower(), ape]))
+        for note in x.get("notes", []):
+            if note.startswith("comparative: "):
+                looks.append(("comparative", note.split(": ")[1], ["ADJ", "CMPR", "NOM", "SG", "MASC"], ["adj", "comp", "nom", "sg", "m|ma|mi"]))
+            if note.startswith("perfective: "):
+                partner = note.split(": ")[1]
+                tags = set().union(*[t for _, t in apertium.forms(partner)] or [set()])
+                if not tags & {"perf", "dual"}:
+                    yield f"entry: {lemma}: {partner} isn't known as a perfective verb"
+        for what, cell, uni, ape in looks:
+            say = {y.lower() for y in known(lemma, uni, ape)}
+            for form in cell.lower().split(", "):
+                # They list some long forms only: slijepoga, slijepome, slijepima.
+                if not say & {form, form + "a", form + "e", form + "u"}:
+                    yield f"entry: {lemma}, {what}: {form} (they say {sorted(say)[:4] or 'nothing'})"
+
+
 def main():
     from spylls.hunspell import Dictionary
     chapters = load_chapters()
@@ -225,6 +295,7 @@ def main():
             if not ok:
                 known = "not that form" if lemma in paradigms or second else "no paradigm"
                 problems.append(f"form: {lemma} {form} = {tag} ({known}, {where}; found: {sorted(features)[:4] or [sorted(t) for s, t in second if s == form.lower()][:3]})")
+    problems += entry_problems(chapters, apertium, reviewed["entries"])
     options = 0
     for ch in chapters:
         accepted = {e["sentence"]: {a.lower() for a in e["answers"]} for e in ch["exercises"] if e["kind"] == "translate"}
