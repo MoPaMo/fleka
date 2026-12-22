@@ -333,9 +333,14 @@ public enum LessonPlanner {
         for index in 0..<lookBackLength where !points.isEmpty {
             let own = pool.filter { $0.points?.first == points[index % points.count] }
             let recent = picked.suffix(2).map(\.kind)
-            let left = maxNewWords - picker.new.count
-            let next = picker.best(own, budget: left, avoiding: recent, bucket: buckets[index]) ?? picker.best(own, budget: left, avoiding: recent)
-                ?? picker.best(pool, budget: left, avoiding: recent, bucket: buckets[index]) ?? picker.best(pool, budget: .max, perItem: .max)
+            // Words you know come first, since this is about the rules; if you jumped here, a few new ones may come along.
+            var next: Exercise?
+            for budget in [0, maxNewWords - picker.new.count] where next == nil {
+                next = picker.best(own, budget: budget, avoiding: recent, bucket: buckets[index]) ?? picker.best(own, budget: budget, avoiding: recent)
+            }
+            if next == nil {
+                next = picker.best(pool, budget: 0, avoiding: recent, bucket: buckets[index]) ?? picker.best(pool, budget: .max, perItem: .max)
+            }
             if let next { picker.take(next, into: &picked) }
         }
         let lesson = picked.enumerated().sorted { ($0.element.bucket, $0.offset) < ($1.element.bucket, $1.offset) }.map(\.element)

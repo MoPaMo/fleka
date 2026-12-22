@@ -264,6 +264,9 @@ final class LessonModel: ObservableObject {
     /// You looked up the words of this sentence.
     func countHint() { usedHint = true }
 
+    /// Words of this exercise you had never met when the session began. A test tells you what they mean: it's about the rules.
+    func unmet(in exercise: Exercise) -> [Word] { words(for: exercise).filter { !$0.isName && !knownWords.contains($0.lemma) } }
+
     func words(for exercise: Exercise) -> [Word] {
         if let pairs = exercise.pairs {
             return pairs.compactMap { pair in pair.first.flatMap { vocabulary.entry($0) } }

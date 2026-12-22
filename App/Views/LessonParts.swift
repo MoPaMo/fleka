@@ -350,15 +350,16 @@ struct WordHelp: View {
 
     var body: some View {
         let hiddenLemma = hidden.flatMap { model.vocabulary.entry($0)?.lemma }
-        let all = model.words(for: exercise).filter { $0.lemma != hiddenLemma }
+        // A test has no hints, but it does explain the words you've never met.
+        let all = (model.isTest ? model.unmet(in: exercise) : model.words(for: exercise)).filter { $0.lemma != hiddenLemma }
         VStack(alignment: .leading, spacing: 10) {
-            if showAll {
+            if (showAll || model.isTest) && !all.isEmpty {
                 FlowLayout(spacing: 8) {
                     ForEach(all, id: \.lemma) { word in
                         WordChip(word: word)
                     }
                 }
-            } else if !all.isEmpty && !model.isShowingFeedback && !model.isTest {
+            } else if !all.isEmpty && !model.isShowingFeedback {
                 Button {
                     showAll = true
                     model.countHint()
