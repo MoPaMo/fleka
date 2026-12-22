@@ -10,6 +10,7 @@ struct PracticeView: View {
     @State private var showGuidebook = ProcessInfo.processInfo.arguments.contains("-showGuidebook")
     @State private var showAllGrammar = false
     @State private var notice: String?
+    @State private var shownSpot: WeakSpot?
 
     private var progress: CourseProgress { store.progress }
     private var chapters: [Chapter] { content.chapters }
@@ -39,7 +40,9 @@ struct PracticeView: View {
             VStack(alignment: .leading, spacing: 0) {
                 hero
                 VStack(alignment: .leading, spacing: 18) {
-                    SectionTitle(text: "Skill practice")
+                    WeakSpotsSection(spots: progress.weakSpots(), chapters: chapters) { shownSpot = $0 }
+
+                    SectionTitle(text: "Skill practice").padding(.top, 14)
                     let mistakes = progress.mistakes.count
                     PracticeRow(title: "Mistakes", subtitle: mistakes == 0 ? "Nothing to fix right now" : "Fix what tripped you up",
                                 symbol: "arrow.triangle.2.circlepath", color: Theme.orange, edge: Theme.orangeEdge,
@@ -96,6 +99,23 @@ struct PracticeView: View {
         }
         .background(Theme.bg.ignoresSafeArea())
         .sheet(isPresented: $showWriting) { WritingListView() }
+        .sheet(item: $shownSpot) { spot in
+            if let info = SpotInfo(key: spot.key, chapters: chapters) {
+                WeakSpotSheet(spot: spot, info: info, errors: progress.errors(for: spot.key), sentence: { id in
+                    chapters.lazy.compactMap { $0.sentence(id) }.first
+                }) {
+                    shownSpot = nil
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                        open(LessonPlan.weakSpot(spot, chapters: chapters, progress: progress, vocabulary: content.vocabulary,
+                                                 analyzer: content.analyzer), otherwise: "No practice items for this yet.")
+                    }
+                }
+            }
+        }
+        .onAppear {
+            // CI screenshots: -showSpot opens the worst weak spot.
+            if ProcessInfo.processInfo.arguments.contains("-showSpot") { shownSpot = progress.weakSpots().first }
+        }
         .sheet(isPresented: $showGuidebook) { GuidebookView(chapters: chapters) }
         .sheet(isPresented: $showAllGrammar) {
             GrammarListView(rows: grammarRows) { point in

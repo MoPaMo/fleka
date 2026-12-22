@@ -14,6 +14,8 @@ struct LessonPlan: Identifiable {
     let step: Int?
     /// Steps in the lesson's chapter, so finishing the last one stamps the town.
     var chapterSteps: Int? = nil
+    /// The weak spot this session practises.
+    var spotKey: String? = nil
 
     static var speaking: Bool { Settings.speakingAllowed }
 
@@ -57,6 +59,27 @@ struct LessonPlan: Identifiable {
                           exercises: exercises, chapters: chapters, chapterID: nil, step: nil)
     }
 
+    /// Practice for a weak spot; falls back to its grammar point when there are too few new sentences.
+    static func weakSpot(_ spot: WeakSpot, chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary,
+                         analyzer: ErrorAnalyzer) -> LessonPlan? {
+        var exercises = LessonPlanner.weakSpot(spot, chapters: chapters, progress: progress, analyzer: analyzer,
+                                               seed: .random(in: 0...UInt64.max), speaking: speaking,
+                                               listening: Settings.listeningAllowed)
+        if exercises.isEmpty {
+            let id: String? = switch SpotKey(spot.key) {
+            case let .point(id): id
+            case let .skill(id): Skill.with(id: id)?.points.first
+            case .word: nil
+            }
+            guard let id else { return nil }
+            exercises = playable(LessonPlanner.point(id, chapters: chapters, seed: .random(in: 0...UInt64.max),
+                                                     known: progress.seenWords, vocabulary: vocabulary, speaking: speaking))
+        }
+        guard !exercises.isEmpty else { return nil }
+        return LessonPlan(kind: .practice, title: SpotInfo(key: spot.key, chapters: chapters)?.title ?? "Weak spot",
+                          exercises: exercises, chapters: chapters, chapterID: nil, step: nil, spotKey: spot.key)
+    }
+
     static func point(_ point: GrammarPoint, chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary) -> LessonPlan? {
         let exercises = LessonPlanner.point(point.id, chapters: chapters, seed: .random(in: 0...UInt64.max),
                                             known: progress.seenWords, vocabulary: vocabulary, speaking: speaking)
@@ -86,6 +109,9 @@ final class ProgressStore: ObservableObject {
         let stampChapter: Int?
         let unlocks: [AchievementUnlock]
         let monthly: MonthlyChallenge?
+        /// Weak spots this lesson fixed, and ones it brought to light.
+        var fixedSpots: [String] = []
+        var foundSpots: [String] = []
 
         var leveledUp: Bool { levelAfter.number > levelBefore.number }
     }
@@ -146,7 +172,9 @@ final class ProgressStore: ObservableObject {
         let stampsBefore = Set(progress.stamps.keys)
         let practisedBefore = progress.practisedToday(now: .now)
         let questsBefore = progress.quests(now: .now)
+        let weakBefore = progress.weakSpots().map(\.key)
         progress.finish(model.summary, now: .now)
+        let weakAfter = progress.weakSpots().map(\.key)
         let unlocks = progress.claimAchievements()
         let monthly = progress.claimMonthlyBadge(now: .now)
         save()
@@ -170,7 +198,18 @@ final class ProgressStore: ObservableObject {
         return Outcome(stepUnlocked: after > before, streakExtended: !practisedBefore, streak: progress.streak,
                        todayXP: today.xp, goal: progress.dailyGoal, quests: progress.quests(now: .now),
                        questsBefore: questsBefore, chestReady: progress.canOpenChest(now: .now), levelBefore: levelBefore,
-                       levelAfter: progress.playerLevel, stampChapter: stampChapter, unlocks: unlocks, monthly: monthly)
+                       levelAfter: progress.playerLevel, stampChapter: stampChapter, unlocks: unlocks, monthly: monthly,
+                       fixedSpots: weakBefore.filter { !weakAfter.contains($0) },
+                       foundSpots: weakAfter.filter { !weakBefore.contains($0) })
+    }
+
+    /// Files what Gemini found in a writing task, so it counts towards weak spots.
+    func fileWriting(_ errors: [GradeResult.Fix], prompt: String, analyzer: ErrorAnalyzer) {
+        let findings = errors.map {
+            analyzer.writingFinding(wrong: $0.wrong, right: $0.right, category: $0.category, known: progress.introducedPoints)
+        }
+        progress.bookWriting(findings, prompt: prompt, now: .now)
+        save()
     }
 
     /// Books a mini-game or writing task: XP, streak, daily goal, bests and badges.
@@ -317,8 +356,41 @@ final class ProgressStore: ObservableObject {
         demo.counters = ["perfect": 6, "spoken": 48, "bestCombo": 14, "reviews": 9, "fixed": 23,
                          "speedBest": 17, "speedRounds": 4, "sorted": 64, "sortBest": 18, "written": 3, "early": 1]
         demo.monthlyBadges = ["2026-11"]
+        demoErrors(into: &demo, chapters: chapters)
         demo.mistakes = ["ec02.s15.pick": .now, "ec03.s3.pick": .now, "ec03.s7.translate": .now]
         _ = demo.claimAchievements()
         return demo
+    }
+    /// For CI screenshots: a few typical errors, booked the way real lessons book them.
+    private static func demoErrors(into demo: inout CourseProgress, chapters: [Chapter]) {
+        let analyzer = ErrorAnalyzer(chapters: chapters)
+        let typing = chapters.filter { $0.number <= 9 }.flatMap(\.exercises).filter { $0.type == .translate }
+        func make(_ key: String, _ swap: (String) -> String?, wrong: Int, right: Int, daysAgo: Double) {
+            let pool = typing.filter { analyzer.tested($0).contains(key) }
+            let missed = pool.compactMap { exercise -> Attempt? in
+                guard let answer = exercise.acceptedAnswers.first, let typed = swap(answer), typed != answer else { return nil }
+                let result = AnswerChecker.check(typed, accepted: exercise.acceptedAnswers, lexicon: analyzer.lexicon)
+                let findings = analyzer.findings(for: exercise, typed: typed, result: result, known: demo.introducedPoints)
+                guard !result.accepted, findings.contains(where: { $0.key == key }) else { return nil }
+                return Attempt(exercise: exercise, right: false, seconds: 14, findings: findings)
+            }.prefix(wrong)
+            let used = Set(missed.map(\.exercise.id))
+            let good = pool.filter { !used.contains($0.id) }.prefix(right)
+                .map { Attempt(exercise: $0, right: true, seconds: 9, tested: [key]) }
+            demo.bookAttempts(Array(missed) + good, now: .now.addingTimeInterval(-daysAgo * 86_400))
+        }
+        func replace(_ pairs: [String: String]) -> (String) -> String? {
+            { answer in
+                var words = answer.split(separator: " ").map(String.init)
+                guard let i = words.firstIndex(where: { pairs[$0.trimmingCharacters(in: .punctuationCharacters)] != nil }) else { return nil }
+                let core = words[i].trimmingCharacters(in: .punctuationCharacters)
+                words[i] = words[i].replacingOccurrences(of: core, with: pairs[core] ?? core)
+                return words.joined(separator: " ")
+            }
+        }
+        make("acc-live", replace(["brata": "brat", "psa": "pas", "Ivana": "Ivan", "konobara": "konobar", "Marka": "Marko",
+                                  "Gorana": "Goran", "magarca": "magarac", "konja": "konj"]), wrong: 4, right: 2, daysAgo: 2)
+        make("se", { $0.contains(" se ") ? $0.replacingOccurrences(of: " se ", with: " ") : nil }, wrong: 3, right: 1, daysAgo: 1)
+        make("prep", { $0.contains(" na ") ? $0.replacingOccurrences(of: " na ", with: " u ") : nil }, wrong: 3, right: 0, daysAgo: 1)
     }
 }

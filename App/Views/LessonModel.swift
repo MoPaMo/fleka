@@ -46,11 +46,16 @@ final class LessonModel: ObservableObject {
     @Published var comboBanner: Int?
     @Published private(set) var seenNow: Set<String> = []
     @Published private(set) var introducedNow: Set<String> = []
-    private(set) var results: [String: PointResult] = [:]
     private(set) var spoken = 0
     @Published private(set) var missedItems: [MissedItem] = []
     private var missed: Set<String> = []
     private var rightFirstTime: Set<String> = []
+    private var attempts: [Attempt] = []
+    private let analyzer: ErrorAnalyzer
+    private var shownAt = Date()
+    private var usedHint = false
+    /// The rule and your last errors, shown before weak-spot practice.
+    @Published private(set) var showsReminder = false
     let total: Int
     let startedAt = Date()
 
@@ -80,6 +85,7 @@ final class LessonModel: ObservableObject {
             for (lemma, list) in chapter.forms ?? [:] { forms[lemma] = list }
         }
         lexicon = FormLexicon(forms)
+        analyzer = ErrorAnalyzer(lexicon: lexicon, vocabulary: vocabulary)
         var lookup: [String: Sentence] = [:]
         for sentence in plan.chapters.flatMap(\.sentences) { lookup[sentence.id] = sentence }
         sentences = lookup
@@ -92,6 +98,7 @@ final class LessonModel: ObservableObject {
         queue = playable
         total = playable.count
         if playable.isEmpty { phase = .finished }
+        showsReminder = plan.spotKey != nil && !playable.isEmpty && !arguments.contains("-noTip")
         if arguments.contains("-finishNow"), total > 0 {
             xp = 14
             bestCombo = 7
@@ -154,6 +161,7 @@ final class LessonModel: ObservableObject {
 
     func finishTeaching() {
         if let point = pendingTeach { introducedNow.insert(point.id) }
+        shownAt = Date()
     }
 
     /// The grammar point behind the current exercise, for the light-bulb button.
@@ -170,7 +178,16 @@ final class LessonModel: ObservableObject {
 
     func dismissWords() {
         seenNow.formUnion(pendingWords.map(\.lemma))
+        shownAt = Date()
     }
+
+    func finishReminder() {
+        showsReminder = false
+        shownAt = Date()
+    }
+
+    /// You looked up the words of this sentence.
+    func countHint() { usedHint = true }
 
     func words(for exercise: Exercise) -> [Word] {
         if let pairs = exercise.pairs {
@@ -184,21 +201,28 @@ final class LessonModel: ObservableObject {
     /// Shows the answer and counts the item as missed, so it comes back at the end.
     func giveUp(solution: String?) {
         guard let exercise = current else { return }
-        submit(correct: false, solution: solution, typed: nil, lines: exercise.explain.map { [$0] } ?? [])
+        submit(correct: false, solution: solution, typed: nil, lines: exercise.explain.map { [$0] } ?? [], gaveUp: true)
     }
 
     /// Records an answer and shows feedback. Missed items come back once at the end.
-    func submit(correct: Bool, solution: String? = nil, typed: String? = nil, lines: [String] = []) {
+    /// `picked` is the option you chose and `result` the check of a whole sentence, for the error log.
+    func submit(correct: Bool, solution: String? = nil, typed: String? = nil, lines: [String] = [],
+                picked: String? = nil, result: CheckResult? = nil, gaveUp: Bool = false) {
         guard let exercise = current, !isShowingFeedback else { return }
         seenNow.formUnion(words(for: exercise).map(\.lemma))
         let firstTry = !missed.contains(exercise.id)
-        if firstTry {
-            for point in exercise.points ?? [] {
-                var result = results[point] ?? PointResult()
-                result.total += 1
-                if correct { result.correct += 1 }
-                results[point] = result
+        if firstTry && !rightFirstTime.contains(exercise.id) {
+            // Cap the time, so a phone left on the table doesn't count as thinking.
+            var attempt = Attempt(exercise: exercise, right: correct, seconds: min(300, Int(Date().timeIntervalSince(shownAt))),
+                                  hint: usedHint)
+            if correct {
+                attempt.findings = analyzer.slips(in: result)
+                attempt.tested = analyzer.tested(exercise)
+            } else {
+                attempt.findings = analyzer.findings(for: exercise, typed: picked ?? typed, result: result, gaveUp: gaveUp,
+                                                     known: knownPoints.union(introducedNow))
             }
+            attempts.append(attempt)
         }
         if correct {
             combo += 1
@@ -242,6 +266,8 @@ final class LessonModel: ObservableObject {
     func skip() {
         if let exercise = current { seenNow.formUnion(words(for: exercise).map(\.lemma)) }
         index += 1
+        shownAt = Date()
+        usedHint = false
         phase = index >= queue.count ? .finished : .answering
     }
 
@@ -255,14 +281,19 @@ final class LessonModel: ObservableObject {
 
     func next() {
         index += 1
+        shownAt = Date()
+        usedHint = false
         phase = index >= queue.count ? .finished : .answering
     }
 
     var summary: LessonSummary {
-        LessonSummary(chapterID: plan.chapterID, step: plan.step, xp: xp + perfectBonus, results: results,
+        var summary = LessonSummary(chapterID: plan.chapterID, step: plan.step, xp: xp + perfectBonus,
+                      results: Blame.results(attempts),
                       seen: seenNow, introduced: introducedNow, bestCombo: bestCombo, accuracy: accuracy,
                       isReview: plan.kind != .lesson, spoken: spoken, missed: missed, correct: rightFirstTime,
                       perfect: isPerfect, chapterSteps: plan.chapterSteps)
+        summary.attempts = attempts
+        return summary
     }
 
     /// Feedback for a typed or built answer.

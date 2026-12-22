@@ -250,6 +250,7 @@ struct WordHelp: View {
             } else if !all.isEmpty && !model.isShowingFeedback {
                 Button {
                     showAll = true
+                    model.countHint()
                 } label: {
                     Label("Word hints", systemImage: "lightbulb.fill")
                         .capsLabel(Theme.blueText, size: 14)

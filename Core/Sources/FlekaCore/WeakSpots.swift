@@ -146,6 +146,11 @@ extension CourseProgress {
         }
     }
 
+    /// Books tries outside a lesson, e.g. for the demo.
+    public mutating func bookAttempts(_ attempts: [Attempt], now: Date, calendar: Calendar = .current) {
+        book(attempts: attempts, now: now, calendar: calendar)
+    }
+
     /// Files the errors found in a writing task.
     public mutating func bookWriting(_ findings: [Finding], prompt: String, now: Date) {
         for finding in findings {

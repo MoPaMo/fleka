@@ -112,6 +112,10 @@ struct RootView: View {
                                         progress: progress, vocabulary: content.vocabulary, seed: 1)
             }
         }
+        if arguments.contains("-screenshotSpot"), let spot = progress.weakSpots().first {
+            router.lesson = .weakSpot(spot, chapters: content.chapters, progress: progress, vocabulary: content.vocabulary,
+                                      analyzer: content.analyzer)
+        }
         switch value(after: "-screenshotGame") {
         case "speed": router.game = .speed
         case "sort": router.game = .sort

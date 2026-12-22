@@ -4,11 +4,7 @@ import XCTest
 
 final class WeakSpotTests: XCTestCase {
     static let chapters = (try? ContentTests.loadChapters()) ?? []
-    static let analyzer: ErrorAnalyzer = {
-        var forms: [String: [[String]]] = [:]
-        for chapter in chapters { forms.merge(chapter.forms ?? [:]) { $1 } }
-        return ErrorAnalyzer(lexicon: FormLexicon(forms), vocabulary: Vocabulary(chapters: chapters))
-    }()
+    static let analyzer = ErrorAnalyzer(chapters: chapters)
     static let allPoints = Set(chapters.flatMap { $0.grammarPoints.map(\.id) })
 
     var analyzer: ErrorAnalyzer { Self.analyzer }

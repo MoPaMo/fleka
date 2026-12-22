@@ -64,9 +64,6 @@ public struct Skill: Sendable, Equatable, Identifiable {
         Skill(id: "agree-i", title: "Adjectives in -i",
               rule: "Before a masculine noun, add **-i**: velik**i** stol. A group of men, or a mixed one, takes -i too: Umorn**i** smo.",
               points: ["ec10.before", "ec14.same", "ec13.agree"], contrast: "agree-masc"),
-        Skill(id: "agree-women", title: "Only women: -e",
-              rule: "When a group is only women, the adjective ends in **-e**: Umorn**e** smo.",
-              points: ["ec13.agree"], contrast: "agree-i"),
         Skill(id: "adj-u", title: "Feminine objects: -u on the adjective",
               rule: "Before a feminine object, the adjective ends in **-u** too: Jedem crven**u** jabuku.",
               points: ["ec14.fem-u", "ec14.moj", "ec12.please"], contrast: "agree-fem"),
@@ -106,7 +103,6 @@ public struct Skill: Sendable, Equatable, Identifiable {
         case "neut", "neut, or plural (only women)": return "agree-neut"
         case "masc": return "agree-masc"
         case "masc before a noun, or plural (men or mixed)": return "agree-i"
-        case "plural (only women)": return "agree-women"
         case "fem A": return "adj-u"
         case "A, male person or animal": return "adj-og"
         case "A": return "pron"
@@ -114,8 +110,9 @@ public struct Skill: Sendable, Equatable, Identifiable {
         }
     }
 
-    /// Tags no skill covers: cases that later chapters teach, dictionary forms and subject pronouns.
-    static let uncoveredTags: Set<String> = ["G sg", "DL sg", "inf", "N"]
+    /// Tags no skill covers: cases that later chapters teach, dictionary forms, subject pronouns, and the
+    /// only-women plural, which has a single sentence so far.
+    static let uncoveredTags: Set<String> = ["G sg", "DL sg", "inf", "N", "plural (only women)"]
 
     /// The skill of a little word, by its folded spelling.
     static func id(littleWord folded: String) -> String? {

@@ -73,8 +73,15 @@ public struct Attempt: Sendable, Equatable {
 
 /// Works out why an answer was wrong, and what a right one proves.
 public struct ErrorAnalyzer: Sendable {
-    let lexicon: FormLexicon
+    public let lexicon: FormLexicon
     let vocabulary: Vocabulary
+
+    /// One analyzer for the whole course.
+    public init(chapters: [Chapter]) {
+        var forms: [String: [[String]]] = [:]
+        for chapter in chapters { forms.merge(chapter.forms ?? [:]) { $1 } }
+        self.init(lexicon: FormLexicon(forms), vocabulary: Vocabulary(chapters: chapters))
+    }
 
     public init(lexicon: FormLexicon, vocabulary: Vocabulary) {
         self.lexicon = lexicon

@@ -36,7 +36,10 @@ struct SentenceBubble: View {
                 HStack(alignment: .top, spacing: 6) {
                     SpeakerGlyph(action: play)
                     HintText(text: text, lookup: { model.vocabulary.entry($0) }, newWords: model.newWords,
-                             hidden: hidden, gap: gap, speak: { speaker.say($0) })
+                             hidden: hidden, gap: gap, speak: { word in
+                                 model.countHint()
+                                 speaker.say(word)
+                             })
                 }
                 if let english {
                     Text(english).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
@@ -180,7 +183,7 @@ struct ChoiceExercise: View {
             let result = AnswerChecker.check(typed.sentence, accepted: [expected.sentence], lexicon: model.lexicon)
             var lines = result.diagnoses.map(\.message)
             if let explain = exercise.explain { lines.append(explain) }
-            model.submit(correct: false, solution: expected.sentence, typed: typed.sentence, lines: lines)
+            model.submit(correct: false, solution: expected.sentence, typed: typed.sentence, lines: lines, picked: selected)
         }
     }
 }
@@ -250,7 +253,7 @@ struct MeaningExercise: View {
         if selected == exercise.answer {
             model.submit(correct: true)
         } else {
-            model.submit(correct: false, solution: exercise.answer, lines: exercise.explain.map { [$0] } ?? [])
+            model.submit(correct: false, solution: exercise.answer, lines: exercise.explain.map { [$0] } ?? [], picked: selected)
         }
     }
 }
@@ -344,7 +347,8 @@ struct BuildExercise: View {
         let built = picked.map { tiles[$0] }.joined(separator: " ")
         let result = AnswerChecker.check(built, accepted: exercise.acceptedAnswers, lexicon: model.lexicon)
         let feedback = model.feedback(for: result, exercise: exercise)
-        model.submit(correct: result.accepted, solution: feedback.solution, typed: built, lines: feedback.lines)
+        model.submit(correct: result.accepted, solution: feedback.solution, typed: built, lines: feedback.lines,
+                     result: result)
         if result.accepted {
             speaker.say(result.closestAnswer, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
         }
@@ -418,7 +422,7 @@ struct TypeExercise: View {
         let result = AnswerChecker.check(text, accepted: exercise.acceptedAnswers, lexicon: model.lexicon)
         let feedback = model.feedback(for: result, exercise: exercise)
         model.submit(correct: result.accepted, solution: feedback.solution ?? (result.accepted ? nil : result.closestAnswer),
-                     typed: text, lines: feedback.lines)
+                     typed: text, lines: feedback.lines, result: result)
         if result.accepted && !isListening {
             speaker.say(result.closestAnswer, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
         }
@@ -533,7 +537,8 @@ struct SpeakExercise: View {
             model.countSpoken()
             model.submit(correct: true, solution: score.answer, lines: [heard, "Almost: listen for \(score.missing.joined(separator: ", "))"])
         case .retry:
-            model.submit(correct: false, solution: score.answer, lines: [heard, "Missing: \(score.missing.joined(separator: ", "))"])
+            model.submit(correct: false, solution: score.answer, lines: [heard, "Missing: \(score.missing.joined(separator: ", "))"],
+                         picked: recognizer.transcript)
         }
     }
 }
