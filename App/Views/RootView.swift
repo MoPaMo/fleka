@@ -72,6 +72,7 @@ struct RootView: View {
     private func launch() {
         guard !didLaunchHooks else { return }
         didLaunchHooks = true
+        store.backfillStamps(chapters: content.chapters)
         let arguments = ProcessInfo.processInfo.arguments
         func value(after flag: String) -> String? {
             guard let i = arguments.firstIndex(of: flag), i + 1 < arguments.count else { return nil }

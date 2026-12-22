@@ -200,6 +200,19 @@ final class ProgressStore: ObservableObject {
         save()
     }
 
+    /// Stamps for towns finished in builds that had no stamps yet, recorded quietly.
+    func backfillStamps(chapters: [Chapter]) {
+        let day = progress.lastPracticeDay ?? CourseProgress.day(.now, .current)
+        var changed = false
+        for chapter in chapters where progress.isDone(chapter) && progress.stamps[chapter.id] == nil {
+            progress.stamps[chapter.id] = day
+            changed = true
+        }
+        guard changed else { return }
+        _ = progress.claimAchievements()
+        save()
+    }
+
     /// Starts the journey at a later chapter: everything before it counts as done.
     func start(atChapter number: Int, chapters: [Chapter]) {
         progress.markDone(before: number, in: chapters, now: .now)
@@ -236,8 +249,10 @@ final class ProgressStore: ObservableObject {
         save()
     }
 
+    /// Deletes all progress; the welcome screens come back on the next launch.
     func reset() {
         progress = CourseProgress()
+        UserDefaults.standard.set(false, forKey: Settings.onboarded)
         save()
     }
 

@@ -91,6 +91,13 @@ extension View {
 
     /// The sand page behind every tab.
     func sandBackground() -> some View { background(Theme.sand.ignoresSafeArea()) }
+
+    /// Paints the status bar area sand, so scrolled content doesn't run under the clock.
+    func sandStatusBar() -> some View {
+        overlay(alignment: .top) {
+            Theme.sand.frame(height: 0).ignoresSafeArea(edges: .top)
+        }
+    }
 }
 
 /// A screen or section title in the display face, with an optional line under it.
