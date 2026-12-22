@@ -1,0 +1,319 @@
+import Foundation
+
+/// How an exercise asks for the answer. A form you can pick but not type needs typing, not more picking.
+public enum PracticeMode: String, Codable, Sendable, CaseIterable {
+    case choose, build, listen, type, speak
+}
+
+public extension Exercise {
+    var mode: PracticeMode {
+        switch type {
+        case .meaning?, .pickForm?, .chips?, .spot?, .match?: return .choose
+        case .build?: return .build
+        case .hear?, .listen?: return .listen
+        case .speak?: return .speak
+        default: return .type
+        }
+    }
+}
+
+/// One cause found in a wrong answer.
+public struct Finding: Codable, Sendable, Equatable {
+    public enum Cause: String, Codable, Sendable {
+        /// The right word in the wrong form, a little word, or the word order.
+        case form, little, order
+        /// A different or missing word; a wrong option; a wrong form you didn't notice; the meaning.
+        case word, choice, overlooked, meaning
+        /// Slips that say nothing about grammar.
+        case spelling, speech
+        /// "I don't know", and answers too far off to tell.
+        case gaveUp, unclear
+    }
+
+    /// The `SpotKey` this counts against; nil for slips.
+    public var key: String?
+    public var cause: Cause
+    public var typed: String?
+    public var expected: String?
+    /// The skill whose form you used instead.
+    public var confusedWith: String?
+
+    public init(key: String?, cause: Cause, typed: String? = nil, expected: String? = nil, confusedWith: String? = nil) {
+        self.key = key
+        self.cause = cause
+        self.typed = typed
+        self.expected = expected
+        self.confusedWith = confusedWith
+    }
+}
+
+/// A first try at one exercise.
+public struct Attempt: Sendable, Equatable {
+    public let exercise: Exercise
+    public let right: Bool
+    public var seconds: Int
+    public var hint: Bool
+    public var findings: [Finding]
+    /// Everything a right answer here shows you can do.
+    public var tested: Set<String>
+
+    public init(exercise: Exercise, right: Bool, seconds: Int = 0, hint: Bool = false, findings: [Finding] = [],
+                tested: Set<String> = []) {
+        self.exercise = exercise
+        self.right = right
+        self.seconds = seconds
+        self.hint = hint
+        self.findings = findings
+        self.tested = tested
+    }
+
+    /// Sentences count once each, so repeating one doesn't look like progress.
+    var sentence: String { exercise.sentence ?? exercise.id }
+}
+
+/// Works out why an answer was wrong, and what a right one proves.
+public struct ErrorAnalyzer: Sendable {
+    public let lexicon: FormLexicon
+    let vocabulary: Vocabulary
+
+    /// One analyzer for the whole course.
+    public init(chapters: [Chapter]) {
+        var forms: [String: [[String]]] = [:]
+        for chapter in chapters { forms.merge(chapter.forms ?? [:]) { $1 } }
+        self.init(lexicon: FormLexicon(forms), vocabulary: Vocabulary(chapters: chapters))
+    }
+
+    public init(lexicon: FormLexicon, vocabulary: Vocabulary) {
+        self.lexicon = lexicon
+        self.vocabulary = vocabulary
+    }
+
+    // MARK: - What a right answer proves
+
+    public func tested(_ exercise: Exercise) -> Set<String> {
+        guard exercise.mode != .speak else { return [] }  // the sentence is on screen
+        var keys: Set<String> = []
+        if let main = exercise.points?.first { keys.insert(SpotKey.point(main).raw) }
+        switch exercise.type {
+        case .match?:
+            return []
+        case .meaning?:
+            keys.formUnion(vocabulary.lemmas(of: exercise).map { SpotKey.word($0).raw })
+        case .pickForm?, .chips?:
+            if let answer = exercise.answer, let key = skill(of: Blank.fill(exercise.prompt ?? "", with: answer).word) { keys.insert(key) }
+        case .spot?:
+            if let right = spotPair(exercise)?.right, let key = skill(of: right) { keys.insert(key) }
+        default:
+            let words = Normalizer.displayTokens(exercise.acceptedAnswers.first ?? "")
+            keys.formUnion(words.compactMap(skill(of:)))
+            if words.count > 2, hasSecondPlaceWord(words) { keys.insert("order") }
+            keys.formUnion(vocabulary.lemmas(of: exercise).map { SpotKey.word($0).raw })
+        }
+        return keys
+    }
+
+    /// The one skill a word form shows; nil if it could be several.
+    func skill(of word: String) -> String? {
+        if let little = Skill.id(littleWord: Normalizer.folded(word)) { return little }
+        let ids = Set(lexicon.analyses(of: word).map { Skill.id(tags: $0.tags, lemma: $0.lemma) })
+        return ids.count == 1 ? ids.first ?? nil : nil
+    }
+
+    /// The wrong word shown in a find-the-mistake item and what it should be.
+    func spotPair(_ exercise: Exercise) -> (wrong: String, right: String)? {
+        let shown = exercise.tiles ?? []
+        let right = Normalizer.displayTokens(exercise.acceptedAnswers.first ?? "")
+        guard let answer = exercise.answer, shown.count == right.count,
+              let index = shown.firstIndex(where: { Normalizer.folded($0) == Normalizer.folded(answer) }) else { return nil }
+        return (shown[index], right[index])
+    }
+
+    private func hasSecondPlaceWord(_ words: [String]) -> Bool {
+        words.contains { AnswerChecker.secondPosition.contains(Normalizer.folded($0)) }
+    }
+
+    // MARK: - Why a wrong answer was wrong
+
+    /// `known` are the grammar points taught so far: an error on a rule you haven't had yet counts
+    /// for the exercise's own point instead.
+    public func findings(for exercise: Exercise, typed: String?, result: CheckResult?, gaveUp: Bool = false,
+                         known: Set<String>) -> [Finding] {
+        let taught = known.union(exercise.points ?? [])
+        let point = exercise.points?.first.map { SpotKey.point($0).raw }
+        func usable(_ id: String?) -> String? {
+            guard let id, Skill.with(id: id)?.isTaught(taught) == true else { return nil }
+            return id
+        }
+        let answer = exercise.acceptedAnswers.first
+
+        if gaveUp {
+            var key = point
+            if exercise.type == .pickForm || exercise.type == .chips, let option = exercise.answer {
+                key = usable(skill(of: Blank.fill(exercise.prompt ?? "", with: option).word)) ?? point
+            }
+            return [Finding(key: key, cause: .gaveUp, expected: answer)]
+        }
+        switch exercise.type {
+        case .speak?:
+            return [Finding(key: nil, cause: .speech, typed: typed, expected: answer)]
+        case .meaning?:
+            return [Finding(key: point, cause: .meaning, typed: typed, expected: exercise.answer)]
+        case .spot?:
+            guard let pair = spotPair(exercise) else { return [Finding(key: point, cause: .unclear)] }
+            let found = classify(typed: pair.wrong, expected: pair.right)
+            return [Finding(key: usable(found?.key) ?? point, cause: .overlooked, typed: pair.wrong, expected: pair.right,
+                            confusedWith: found?.confusedWith)]
+        case .pickForm?, .chips?:
+            guard let typed, let option = exercise.answer else { return [Finding(key: point, cause: .unclear)] }
+            let prompt = exercise.prompt ?? ""
+            let wrong = Blank.fill(prompt, with: typed).word, right = Blank.fill(prompt, with: option).word
+            // A made-up form (pasa for psa) still shows which form was needed.
+            var key = usable(classify(typed: wrong, expected: right)?.key)
+            if key == nil, let needed = skill(of: right), let main = exercise.points?.first,
+               Skill.with(id: needed)?.points.contains(main) == true, lexicon.analyses(of: wrong).isEmpty {
+                key = needed
+            }
+            return [Finding(key: key ?? point, cause: .choice, typed: wrong, expected: right,
+                            confusedWith: classify(typed: wrong, expected: right)?.confusedWith)]
+        default:
+            guard let result else { return [Finding(key: point, cause: .unclear, typed: typed, expected: answer)] }
+            return sentenceFindings(exercise, typed: typed, result: result, point: point, usable: usable)
+        }
+    }
+
+    /// Slips in an answer that still counted: they go in the log and nowhere else.
+    public func slips(in result: CheckResult?) -> [Finding] {
+        (result?.flags ?? []).compactMap { flag in
+            switch flag {
+            case let .missingDiacritics(typed, expected), let .cSwap(typed, expected), let .typo(typed, expected):
+                return Finding(key: nil, cause: .spelling, typed: typed, expected: expected)
+            case .wordOrder:
+                return nil
+            }
+        }
+    }
+
+    private func sentenceFindings(_ exercise: Exercise, typed: String?, result: CheckResult, point: String?,
+                                  usable: (String?) -> String?) -> [Finding] {
+        let words = Normalizer.displayTokens(result.closestAnswer)
+        if result.wordOrderOnly {
+            let key = hasSecondPlaceWord(words) ? usable("order") : nil
+            return [Finding(key: key ?? point, cause: .order, typed: typed, expected: result.closestAnswer)]
+        }
+        let real = result.edits.filter { !$0.isTypo }
+        // Mostly something else: no single cause to name.
+        if result.diagnoses.count + real.count > max(2, words.count / 2) {
+            return [Finding(key: point, cause: .unclear, typed: typed, expected: result.closestAnswer)]
+        }
+        // Points like greetings or numbers are about the words themselves.
+        let mainPoint = exercise.points?.first
+        let isLexical = mainPoint.map { id in !Skill.all.contains { $0.points.contains(id) } } ?? false
+        var out: [Finding] = []
+        func add(_ finding: Finding) {
+            if finding.key == nil || !out.contains(where: { $0.key == finding.key }) { out.append(finding) }
+        }
+        for d in result.diagnoses {
+            add(Finding(key: usable(Skill.id(tags: d.expectedTags, lemma: d.lemma)) ?? point, cause: .form, typed: d.typed,
+                        expected: d.expected, confusedWith: Skill.id(tags: d.typedTags, lemma: d.lemma)))
+        }
+        for edit in result.edits {
+            if edit.isTypo {
+                add(Finding(key: nil, cause: .spelling, typed: edit.typed, expected: edit.expected))
+            } else if let found = classify(typed: edit.typed, expected: edit.expected), let key = usable(found.key) {
+                add(Finding(key: key, cause: .little, typed: edit.typed, expected: edit.expected))
+            } else if let expected = edit.expected {
+                let lemma = vocabulary.entry(expected)?.lemma
+                let key = isLexical ? point : lemma.map { SpotKey.word($0).raw } ?? point
+                add(Finding(key: key, cause: .word, typed: edit.typed, expected: expected))
+            } else {
+                add(Finding(key: nil, cause: .word, typed: edit.typed))
+            }
+        }
+        if out.isEmpty || out.allSatisfy({ $0.key == nil && $0.cause == .word }) {
+            return [Finding(key: point, cause: .unclear, typed: typed, expected: result.closestAnswer)]
+        }
+        return out
+    }
+
+    /// The skill two words differ in: a form of the same word, or a little word that is wrong, missing or extra.
+    func classify(typed: String?, expected: String?) -> (key: String, confusedWith: String?)? {
+        if let typed, let expected, let d = AnswerChecker.diagnose(typed: Normalizer.basic(typed), expected: Normalizer.basic(expected),
+                                                                  lexicon: lexicon),
+           let key = Skill.id(tags: d.expectedTags, lemma: d.lemma) {
+            return (key, Skill.id(tags: d.typedTags, lemma: d.lemma))
+        }
+        let t = typed.flatMap { Skill.id(littleWord: Normalizer.folded($0)) }
+        let e = expected.flatMap { Skill.id(littleWord: Normalizer.folded($0)) }
+        if e == "neg" || t == "neg" { return ("neg", nil) }
+        if let e { return (e, nil) }
+        if expected == nil, let t { return (t, nil) }
+        return nil
+    }
+
+    /// Errors Gemini found in a writing task, filed like typed answers.
+    public func writingFinding(wrong: String, right: String, category: String, known: Set<String>) -> Finding {
+        if category == "spelling" { return Finding(key: nil, cause: .spelling, typed: wrong, expected: right) }
+        let task = Exercise(id: "writing", kind: ExerciseKind.write.rawValue, answers: [right])
+        let result = AnswerChecker.check(wrong, accepted: [right], lexicon: lexicon)
+        let found = result.accepted ? [] : findings(for: task, typed: wrong, result: result, known: known)
+        if let hit = found.first(where: { $0.key != nil }) {
+            return Finding(key: hit.key, cause: hit.cause, typed: wrong, expected: right, confusedWith: hit.confusedWith)
+        }
+        let guess = ["clitic_order": "order", "preposition": "prep", "negation": "neg"][category]
+        let key = guess.flatMap { Skill.with(id: $0)?.isTaught(known) == true ? $0 : nil }
+        return Finding(key: key, cause: key == nil ? .unclear : .little, typed: wrong, expected: right)
+    }
+}
+
+/// Decides which grammar point a wrong answer counts against.
+public enum Blame {
+    /// First-try results for the points of these exercises. Slips, vocabulary and reading aloud leave
+    /// them alone; an error on another rule does too (see `movedResults`).
+    public static func results(_ attempts: [Attempt]) -> [String: PointResult] {
+        var out: [String: PointResult] = [:]
+        for attempt in attempts where attempt.exercise.mode != .speak {
+            let points = attempt.exercise.points ?? []
+            if attempt.right {
+                for point in points {
+                    out[point, default: PointResult()].correct += 1
+                    out[point, default: PointResult()].total += 1
+                }
+            } else {
+                for point in blamed(attempt) { out[point, default: PointResult()].total += 1 }
+            }
+        }
+        return out
+    }
+
+    static func blamed(_ attempt: Attempt) -> Set<String> {
+        let points = Set(attempt.exercise.points ?? [])
+        var out: Set<String> = []
+        for key in attempt.findings.compactMap(\.key) {
+            switch SpotKey(key) {
+            case let .point(id): out.insert(id)
+            case let .skill(id): out.formUnion(points.intersection(Skill.with(id: id)?.points ?? []))
+            case .word: break
+            }
+        }
+        return out
+    }
+
+    /// Results for skills missed in exercises about something else, with the times you got them right here.
+    static func movedResults(_ attempts: [Attempt]) -> [String: PointResult] {
+        var out: [String: PointResult] = [:]
+        for attempt in attempts where !attempt.right {
+            let points = Set(attempt.exercise.points ?? [])
+            for key in attempt.findings.compactMap(\.key) {
+                guard case let .skill(id) = SpotKey(key), let skill = Skill.with(id: id),
+                      points.isDisjoint(with: skill.points) else { continue }
+                out[id, default: PointResult()].total += 1
+            }
+        }
+        for id in out.keys {
+            let right = attempts.filter { $0.right && $0.tested.contains(id) }.count
+            out[id]?.correct += right
+            out[id]?.total += right
+        }
+        return out
+    }
+}

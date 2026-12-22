@@ -3,6 +3,7 @@ import FlekaCore
 
 struct LessonView: View {
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var store: ProgressStore
     @StateObject private var model: LessonModel
     @State private var showTip = false
     @State private var confirmQuit = false
@@ -31,6 +32,7 @@ struct LessonView: View {
         .animation(.spring(response: 0.35, dampingFraction: 0.85), value: model.index)
         .animation(.easeInOut(duration: 0.25), value: model.introducedNow)
         .animation(.easeInOut(duration: 0.25), value: model.seenNow)
+        .animation(.easeInOut(duration: 0.25), value: model.showsReminder)
         .animation(.spring(response: 0.4, dampingFraction: 0.6), value: model.comboBanner)
         .background(Theme.bg.ignoresSafeArea())
         .onAppear { Haptics.prepare() }
@@ -58,6 +60,11 @@ struct LessonView: View {
     @ViewBuilder private var content: some View {
         if model.phase == .finished {
             FinishView(model: model) { dismiss() }
+        } else if model.showsReminder, let key = model.plan.spotKey, let info = SpotInfo(key: key, chapters: model.plan.chapters) {
+            SpotReminder(info: info, errors: store.progress.errors(for: key, limit: 2), sentence: { model.sentence(id: $0) }) {
+                model.finishReminder()
+            }
+            .transition(.opacity)
         } else if let point = model.pendingTeach {
             TeachView(point: point, sentence: { model.sentence(id: $0) }) { model.finishTeaching() }
                 .id("teach-\(point.id)")
@@ -245,17 +252,19 @@ struct FinishView: View {
     let done: () -> Void
     @EnvironmentObject var store: ProgressStore
     @EnvironmentObject var router: AppRouter
+    @EnvironmentObject var content: ContentStore
     @State private var outcome: ProgressStore.Outcome?
     @State private var pages: [Page] = [.lesson]
     @State private var index = 0
     @State private var showMistakes = false
 
     enum Page: Hashable {
-        case lesson, streak, stamp(Int), level, unlocks, quests
+        case lesson, spots, streak, stamp(Int), level, unlocks, quests
 
         var name: String {
             switch self {
             case .lesson: "lesson"
+            case .spots: "spots"
             case .streak: "streak"
             case .stamp: "stamp"
             case .level: "level"
@@ -263,6 +272,11 @@ struct FinishView: View {
             case .quests: "quests"
             }
         }
+    }
+
+    /// The weak spot this lesson practised, if it isn't fixed yet.
+    private var practisedSpot: WeakSpot? {
+        model.plan.spotKey.flatMap { key in store.progress.weakSpots().first { $0.key == key } }
     }
 
     private var page: Page { pages[min(index, pages.count - 1)] }
@@ -291,6 +305,7 @@ struct FinishView: View {
         let booked = store.finish(model)
         outcome = booked
         var list: [Page] = [.lesson]
+        if practisedSpot != nil || !booked.fixedSpots.isEmpty || !booked.foundSpots.isEmpty { list.append(.spots) }
         if booked.streakExtended { list.append(.streak) }
         if let chapter = booked.stampChapter { list.append(.stamp(chapter)) }
         if booked.leveledUp { list.append(.level) }
@@ -316,6 +331,9 @@ struct FinishView: View {
     @ViewBuilder private var pageContent: some View {
         switch page {
         case .lesson: lessonPage
+        case .spots:
+            SpotsPage(fixed: outcome?.fixedSpots ?? [], found: outcome?.foundSpots ?? [], practised: practisedSpot,
+                      chapters: content.chapters)
         case .streak: StreakPage(streak: outcome?.streak ?? 0, progress: store.progress)
         case let .stamp(number):
             if let chapter = model.plan.chapters.first(where: { $0.number == number }) {

@@ -71,6 +71,7 @@ struct WritingView: View {
     let prompt: WritingPrompt
     let chapter: Chapter
     @EnvironmentObject var store: ProgressStore
+    @EnvironmentObject var content: ContentStore
     @EnvironmentObject var speaker: Speaker
     @State private var text = ""
     @State private var checking = false
@@ -212,6 +213,7 @@ struct WritingView: View {
             let graded = try await GeminiGrader.grade(trimmed, task: prompt.task, chapter: chapter.number)
             result = graded
             book(xp: graded.isCorrect ? 5 : 3)
+            store.fileWriting(graded.errors, prompt: prompt.id, analyzer: content.analyzer)
             if graded.isCorrect {
                 SoundFX.shared.play(.correct)
                 Haptics.success()

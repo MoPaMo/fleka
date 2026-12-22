@@ -99,6 +99,11 @@ jobs:
           shot 32-guidebook -demoProgress -tab practice -showGuidebook
           shot 33-lesson-build -screenshotLesson -noTip -jumpTo build
           shot 37-correct -screenshotLesson -noTip -jumpTo build -showCorrect
+          shot 40-spot-sheet -demoProgress -tab practice -showSpot
+          shot 41-spot-reminder -demoProgress -screenshotSpot
+          shot 42-spot-finish -demoProgress -screenshotSpot -finishNow
+          shot 43-spot-finish-page -demoProgress -screenshotSpot -finishNow -finishPage spots
+          shot 44-practice-empty -demoProgress -noSpots -tab practice
           shot 38-meaning -screenshotLesson -noTip -jumpTo meaning
           shot 39-spot-wrong -screenshotLesson -screenshotChapter 10 -screenshotStep 6 -noTip -jumpTo spot -showFeedback
           xcrun simctl ui "$UDID" appearance dark
@@ -112,6 +117,7 @@ jobs:
           shot 25-onboarding-dark -freshStart -onboarding
           shot 34-feedback-dark -screenshotLesson -noTip -jumpTo pickForm -showFeedback
           shot 35-quests-finish-dark -screenshotLesson -demoProgress -finishNow -celebrate -finishPage quests
+          shot 45-spot-sheet-dark -demoProgress -tab practice -showSpot
           shot 36-step-bubble-dark -demoProgress -showStep
 
       - name: Release and AltStore feed
