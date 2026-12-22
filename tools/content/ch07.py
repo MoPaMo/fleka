@@ -23,9 +23,9 @@ se: oneself
 prati: to wash
 brijati: to shave
 oblačiti: to dress, to put on
-buditi: to wake
+buditi: to wake up
 majica: T-shirt
-vraćati: to return
+vraćati: to come back, to return
 zvati: to call
 zabavljati: to entertain
 otvarati: to open

@@ -26,7 +26,7 @@ sok: juice
 kruh: bread
 vlak: train
 pivo: beer
-more: sea
+more: sea, seaside
 vino: wine
 voće: fruit
 pismo: letter

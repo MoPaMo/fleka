@@ -128,6 +128,16 @@ struct LessonPlan: Identifiable {
                           exercises: exercises, chapters: chapters, chapterID: nil, step: nil, spotKey: spot.key)
     }
 
+    /// Practice for the words you keep looking up or, before there are any, for the ones you looked up once.
+    static func words(_ list: [LookedUpWord], chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary) -> LessonPlan? {
+        let weak = list.filter(\.lookup.isWeak)
+        let exercises = LessonPlanner.words((weak.isEmpty ? list : weak).map(\.id), chapters: chapters, progress: progress,
+                                            vocabulary: vocabulary, seed: .random(in: 0...UInt64.max), speaking: speaking,
+                                            listening: Settings.listeningAllowed)
+        guard !exercises.isEmpty else { return nil }
+        return LessonPlan(kind: .practice, title: "Your words", exercises: exercises, chapters: chapters, chapterID: nil, step: nil)
+    }
+
     static func point(_ point: GrammarPoint, chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary) -> LessonPlan? {
         let exercises = LessonPlanner.point(point.id, chapters: chapters, seed: .random(in: 0...UInt64.max),
                                             learner: Learner(progress), vocabulary: vocabulary, speaking: speaking)

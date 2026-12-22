@@ -57,6 +57,8 @@ final class LessonModel: ObservableObject {
     private let analyzer: ErrorAnalyzer
     private var shownAt = Date()
     private var usedHint = false
+    /// Words you tapped, and the sentence each was in.
+    private var lookups: [String: String] = [:]
     /// Sentences practised here, and those whose note you've read.
     private var practised: Set<String> = []
     private var noted: Set<String> = []
@@ -261,11 +263,16 @@ final class LessonModel: ObservableObject {
         shownAt = Date()
     }
 
-    /// You looked up the words of this sentence.
-    func countHint() { usedHint = true }
+    /// You tapped a word to see what it means: noted for the word list, and as help with this question.
+    func lookUp(_ words: [Word]) {
+        if !isShowingFeedback { usedHint = true }
+        for word in words where !word.isName { lookups[word.lemma] = current?.sentence ?? "" }
+    }
 
-    /// Words of this exercise you had never met when the session began. A test tells you what they mean: it's about the rules.
-    func unmet(in exercise: Exercise) -> [Word] { words(for: exercise).filter { !$0.isName && !knownWords.contains($0.lemma) } }
+    /// The words you may tap, or nil for all of them. A test is about the rules, so it only explains words you had never met.
+    func tappable(in exercise: Exercise) -> Set<String>? {
+        isTest ? Set(words(for: exercise).map(\.lemma).filter { !knownWords.contains($0) }) : nil
+    }
 
     func words(for exercise: Exercise) -> [Word] {
         if let pairs = exercise.pairs {
@@ -444,6 +451,7 @@ final class LessonModel: ObservableObject {
                       perfect: isPerfect, chapterSteps: plan.chapterSteps)
         summary.attempts = counted
         summary.sentences = practised
+        summary.lookups = lookups
         return summary
     }
 

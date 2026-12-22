@@ -18,6 +18,7 @@ import re
 import zlib
 
 import alternatives
+import taps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "content", "chapters")
@@ -773,8 +774,32 @@ def chapter(num, points, tip, sentences, story=None):
     return out
 
 
+def add_taps(chapters):
+    """Notes behind each English word the Croatian forms it stands for: "mama||kuha|juhu" for "Mom is cooking soup."."""
+    entries, longest = {}, 1
+    for ch in chapters:
+        for w in ch["words"]:
+            entries.setdefault(w["form"], w)
+            longest = max(longest, len(w["form"].split()))
+    for ch in chapters:
+        for s in ch["sentences"]:
+            tokens = [t.lower() for t in words(s["hr"])]
+            found, i = {}, 0
+            while i < len(tokens):
+                size = next((n for n in range(min(longest, len(tokens) - i), 0, -1) if " ".join(tokens[i:i + n]) in entries), None)
+                if size:
+                    w = entries[" ".join(tokens[i:i + size])]
+                    if w["en"] != "a name":
+                        found.setdefault(w["lemma"], (w["form"], w["lemma"], w["en"]))
+                i += size or 1
+            behind, _ = taps.link(s["en"], list(found.values()))
+            if any(behind):
+                s["taps"] = "|".join("+".join(forms) for forms in behind)
+
+
 def write(chapters):
     os.makedirs(OUT, exist_ok=True)
+    add_taps(chapters)
     for ch in chapters:
         path = os.path.join(OUT, ch["id"] + ".json")
         with open(path, "w", encoding="utf-8") as f:

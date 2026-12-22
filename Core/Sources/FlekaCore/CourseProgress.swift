@@ -36,6 +36,8 @@ public struct LessonSummary: Sendable, Equatable {
     public var attempts: [Attempt] = []
     /// Sentences practised, so the next lesson can choose others.
     public var sentences: Set<String> = []
+    /// Words you tapped to see what they mean, and the sentence each was in.
+    public var lookups: [String: String] = [:]
 
     public init(chapterID: String? = nil, step: Int? = nil, xp: Int = 0, results: [String: PointResult] = [:],
                 seen: Set<String> = [], introduced: Set<String> = [], bestCombo: Int = 0, accuracy: Double = 1,
@@ -152,6 +154,8 @@ public struct CourseProgress: Codable, Sendable, Equatable {
     public var errorLog: [ErrorEntry] = []
     /// Recent results per skill, grammar point or word (see `SpotKey`), for finding weak spots.
     public var spots: [String: SpotRecord] = [:]
+    /// Words you looked up, by lemma, until you know them.
+    public var lookups: [String: WordLookup] = [:]
     /// Items you flagged as wrong; they stay out of practice until an update fixes them.
     public var flags: [ItemFlag] = []
 
@@ -183,6 +187,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         errorLog = (try? c.decodeIfPresent([ErrorEntry].self, forKey: .errorLog)) ?? []
         flags = (try? c.decodeIfPresent([ItemFlag].self, forKey: .flags)) ?? []
         spots = (try? c.decodeIfPresent([String: SpotRecord].self, forKey: .spots)) ?? [:]
+        lookups = (try? c.decodeIfPresent([String: WordLookup].self, forKey: .lookups)) ?? [:]
         if version < 2 {
             // Old levels counted three rounds per chapter; steps now go per grammar point.
             levels = [:]
@@ -356,6 +361,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
             }
             book(attempts: summary.attempts, now: now, calendar: calendar)
         }
+        bookWords(summary, today: today)
         for (point, result) in results where result.total > 0 {
             let rating = Rating(accuracy: result.accuracy)
             if let state = memory[point] {

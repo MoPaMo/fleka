@@ -171,9 +171,6 @@ jobs:
           shot 75-review-done -screenshotLesson -demoProgress -demoChapter 11 -demoStep 3 -screenshotChapter 11 -screenshotStep 3 -finishNow
           shot 79-review-step -demoProgress -demoChapter 11 -demoStep 3 -showStep
           shot 76-match -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -noTip -jumpTo match
-          shot 77-hints -screenshotLesson -demoProgress -screenshotChapter 13 -screenshotStep 5 -noTip -jumpTo build -showHints
-          shot 78-hints-ec18 -screenshotLesson -demoProgress -screenshotChapter 18 -screenshotStep 2 -noTip -jumpTo build -showHints
-          shot 80-hints-long -demoProgress -demoChapter 18 -screenshotItem ec17.s44.build -showHints
           shot 81-test-build -demoProgress -screenshotTest -screenshotChapter 12 -jumpTo build
           clip clip-finish -screenshotLesson -demoProgress -finishNow
           clip clip-talk -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -noTip -jumpTo pickForm -talk

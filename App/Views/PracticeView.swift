@@ -9,6 +9,7 @@ struct PracticeView: View {
     @State private var showWriting = ProcessInfo.processInfo.arguments.contains("-screenshotWriting")
     @State private var showGuidebook = ProcessInfo.processInfo.arguments.contains("-showGuidebook")
     @State private var showAllGrammar = false
+    @State private var showWords = false
     @State private var notice: String?
     @State private var shownSpot: WeakSpot?
 
@@ -48,6 +49,13 @@ struct PracticeView: View {
                                 symbol: "arrow.triangle.2.circlepath", color: Theme.orange, edge: Theme.orangeEdge,
                                 badge: mistakes > 0 ? (mistakes > 30 ? "30+" : "\(mistakes)") : nil, enabled: mistakes > 0) {
                         open(LessonPlan.mistakes(chapters, progress: progress), otherwise: "Nothing to fix right now.")
+                    }
+                    let words = progress.lookedUpWords(chapters: chapters)
+                    let weakWords = words.filter(\.lookup.isWeak).count
+                    PracticeRow(title: "Words", subtitle: wordsSubtitle(words.count, weak: weakWords),
+                                symbol: "character.book.closed.fill", color: Theme.green, edge: Theme.greenEdge,
+                                badge: weakWords > 0 ? "\(weakWords)" : nil, enabled: !words.isEmpty) {
+                        showWords = true
                     }
                     PracticeRow(title: "Listen", subtitle: Settings.listeningAllowed ? "Ears only" : "Paused for now",
                                 symbol: "speaker.wave.2.fill", color: Theme.blue, edge: Theme.blueEdge,
@@ -116,6 +124,16 @@ struct PracticeView: View {
             // CI screenshots: -showSpot opens the worst weak spot.
             if ProcessInfo.processInfo.arguments.contains("-showSpot") { shownSpot = progress.weakSpots().first }
         }
+        .sheet(isPresented: $showWords) {
+            let words = progress.lookedUpWords(chapters: chapters)
+            WordsView(words: words) {
+                showWords = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    open(LessonPlan.words(words, chapters: chapters, progress: progress, vocabulary: content.vocabulary),
+                         otherwise: "No practice items for these yet.")
+                }
+            }
+        }
         .sheet(isPresented: $showGuidebook) { GuidebookView(chapters: chapters) }
         .sheet(isPresented: $showAllGrammar) {
             GrammarListView(rows: grammarRows) { point in
@@ -131,6 +149,11 @@ struct PracticeView: View {
     private var speedSubtitle: String {
         let best = progress.counter("speedBest")
         return best > 0 ? "60 seconds · best \(best)" : "60 seconds, as many as you can"
+    }
+
+    private func wordsSubtitle(_ count: Int, weak: Int) -> String {
+        if weak > 0 { return weak == 1 ? "1 you keep looking up" : "\(weak) you keep looking up" }
+        return count == 0 ? "Tap a word in a lesson to look it up" : count == 1 ? "1 word looked up" : "\(count) words looked up"
     }
 
     private func open(_ plan: LessonPlan?, otherwise message: String) {

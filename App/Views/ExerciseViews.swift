@@ -36,10 +36,10 @@ struct SentenceBubble: View {
                 HStack(alignment: .top, spacing: 6) {
                     SpeakerGlyph(action: play)
                     HintText(text: text, vocabulary: model.vocabulary, newWords: model.newWords,
-                             hidden: hidden, gap: gap, speak: { word in
-                                 model.countHint()
-                                 speaker.say(word)
-                             })
+                             only: model.tappable(in: exercise), hidden: hidden, gap: gap) { spoken, words in
+                        model.lookUp(words)
+                        speaker.say(spoken)
+                    }
                 }
                 if let english {
                     Text(english).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
@@ -49,18 +49,28 @@ struct SentenceBubble: View {
     }
 }
 
-/// English (or another plain line) in a bubble.
-struct PlainBubble: View {
+/// The English sentence in a bubble; tap a word for the Croatian one.
+struct EnglishBubble: View {
     let exercise: Exercise
     let text: String
-    var mood: CastMood = .neutral
+    @ObservedObject var model: LessonModel
+    var closed: () -> Void = {}
+    @EnvironmentObject var speaker: Speaker
 
     var body: some View {
-        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id), mood: mood) {
-            Text(text)
-                .font(Theme.font(19, .medium, relativeTo: .title3))
-                .foregroundStyle(Theme.ink)
-                .fixedSize(horizontal: false, vertical: true)
+        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id), mood: model.castMood) {
+            if let sentence = model.sentence(for: exercise), sentence.en == text {
+                HintText(english: sentence, vocabulary: model.vocabulary, newWords: model.newWords,
+                         only: model.tappable(in: exercise), lookUp: { spoken, words in
+                             model.lookUp(words)
+                             speaker.say(spoken)
+                         }, closed: closed)
+            } else {
+                Text(text)
+                    .font(Theme.font(19, .medium, relativeTo: .title3))
+                    .foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 }
@@ -294,8 +304,7 @@ struct BuildExercise: View {
                     if listening {
                         ListenBubble(exercise: exercise, mood: model.castMood) { slow in play(slow: slow) }
                     } else if let en = exercise.en {
-                        PlainBubble(exercise: exercise, text: en, mood: model.castMood)
-                        WordHelp(exercise: exercise, model: model)
+                        EnglishBubble(exercise: exercise, text: en, model: model)
                     }
                     answerLines
                     FlowLayout(spacing: 10, lineSpacing: 12, centered: true) {
@@ -391,8 +400,10 @@ struct TypeExercise: View {
                     if isListening {
                         ListenBubble(exercise: exercise, mood: model.castMood) { slow in play(slow: slow) }
                     } else if let en = exercise.en {
-                        PlainBubble(exercise: exercise, text: en, mood: model.castMood)
-                        WordHelp(exercise: exercise, model: model)
+                        // The bubble may take the keyboard away; closing it brings it back.
+                        EnglishBubble(exercise: exercise, text: en, model: model) {
+                            if !model.isShowingFeedback { focused = true }
+                        }
                     }
                     TextField("Type in Croatian", text: $text, axis: .vertical)
                         .font(Theme.font(19, .medium, relativeTo: .title3))
@@ -696,7 +707,7 @@ struct SpotExercise: View {
                 VStack(alignment: .leading, spacing: 22) {
                     ExerciseTitle(title: "Find the mistake")
                     if let en = exercise.en {
-                        PlainBubble(exercise: exercise, text: en, mood: model.castMood)
+                        EnglishBubble(exercise: exercise, text: en, model: model)
                     }
                     Text("One word is wrong. Tap it.").capsLabel(Theme.inkSoft, size: 14)
                     FlowLayout(spacing: 10, lineSpacing: 12, centered: true) {
@@ -712,7 +723,6 @@ struct SpotExercise: View {
                         }
                     }
                     .padding(.vertical, 6)
-                    WordHelp(exercise: exercise, model: model, hidden: exercise.answer)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)

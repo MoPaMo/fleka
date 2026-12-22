@@ -68,6 +68,14 @@ public struct Vocabulary: Sendable {
         return out
     }
 
+    /// The Croatian words behind each word of a sentence's English: shaving = brijati + se. Empty for the and a.
+    public func lookup(english sentence: Sentence) -> [[Word]] {
+        let count = sentence.en.split(separator: " ").count
+        let behind = (sentence.taps ?? "").split(separator: "|", omittingEmptySubsequences: false)
+        guard behind.count == count else { return Array(repeating: [], count: count) }
+        return behind.map { forms in forms.split(separator: "+").compactMap { entries[String($0)] } }
+    }
+
     /// The words of a text in order, each once, with their meanings (unknown words left out).
     public func words(in text: String) -> [Word] {
         var seen: Set<String> = []
@@ -380,7 +388,7 @@ public enum LessonPlanner {
     }
 
     /// Little words with too many meanings to pair up with one: they are learned in sentences.
-    static let unpaired: Set<String> = ["biti", "se", "u", "na", "za", "i", "a", "ne", "nije", "nisam", "me", "te", "ga", "ju", "nas", "vas"]
+    public static let unpaired: Set<String> = ["biti", "se", "u", "na", "za", "i", "a", "ne", "nije", "nisam", "me", "te", "ga", "ju", "nas", "vas"]
 
     /// "Match the pairs": up to five words from these exercises with their meanings, this lesson's new words first.
     static func matchRound(for exercises: [Exercise], first: Set<String> = [], vocabulary: Vocabulary, seed: UInt64, id: String) -> Exercise? {
@@ -436,6 +444,33 @@ public enum LessonPlanner {
         let recent = mistakes.sorted { $0.value > $1.value }.compactMap { byID[$0.key] }.prefix(length)
         var generator = SeededGenerator(seed: seed)
         return recent.shuffled(using: &generator).sorted { $0.bucket < $1.bucket }
+    }
+}
+
+extension LessonPlanner {
+    /// Practice for words you keep looking up: sentences with each of them, first to understand, then to build, then
+    /// to write.
+    public static func words(_ lemmas: [String], chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary, seed: UInt64,
+                             speaking: Bool = true, listening: Bool = true) -> [Exercise] {
+        var generator = SeededGenerator(seed: seed)
+        let wanted = Set(lemmas)
+        var pools: [String: [Exercise]] = [:]
+        for exercise in taught(started(chapters, progress).flatMap(\.exercises), progress).shuffled(using: &generator) {
+            guard exercise.type != nil, exercise.type != .match, speaking || exercise.mode != .speak,
+                  listening || exercise.mode != .listen else { continue }
+            for lemma in vocabulary.lemmas(of: exercise) where wanted.contains(lemma) { pools[lemma, default: []].append(exercise) }
+        }
+        var picker = Picker(learner: Learner(progress), vocabulary: vocabulary)
+        var lesson: [Exercise] = []
+        for bucket in [0, 2, 3] {
+            for lemma in lemmas where lesson.count < practiceLength {
+                let pool = pools[lemma] ?? []
+                if let next = picker.best(pool, budget: 0, bucket: bucket) ?? picker.best(pool, budget: maxNewWords) {
+                    picker.take(next, into: &lesson)
+                }
+            }
+        }
+        return (0...4).flatMap { bucket in lesson.filter { $0.bucket == bucket } }
     }
 }
 
