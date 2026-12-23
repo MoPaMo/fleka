@@ -5,6 +5,8 @@ import FlekaCore
 struct PictureView: View {
     let name: String
     let size: CGFloat
+    /// On a coloured plate: snow and the white circle would vanish on a white screen. In the dark, all pictures have a light one.
+    var plate = false
     @EnvironmentObject private var content: ContentStore
     @Environment(\.colorScheme) private var scheme
 
@@ -13,9 +15,9 @@ struct PictureView: View {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFit()
-                .padding(scheme == .dark ? size * 0.1 : 0)
+                .padding(plate || scheme == .dark ? size * 0.1 : 0)
                 .frame(width: size, height: size)
-                .background(RoundedRectangle(cornerRadius: size * 0.2, style: .continuous).fill(scheme == .dark ? Color(white: 0.94) : .clear))
+                .background(RoundedRectangle(cornerRadius: size * 0.2, style: .continuous).fill(scheme == .dark ? Color(white: 0.94) : plate ? Theme.blueTint : .clear))
                 .accessibilityHidden(true)
         }
     }
@@ -68,7 +70,7 @@ struct PictureExercise: View {
 
     @ViewBuilder private var naming: some View {
         ExerciseTitle(title: "Which word fits the picture?")
-        PictureView(name: exercise.prompt ?? "", size: 132)
+        PictureView(name: exercise.prompt ?? "", size: 140, plate: true)
             .frame(maxWidth: .infinity)
             .accessibilityElement()
             .accessibilityLabel(target?.brief ?? "")
@@ -122,7 +124,7 @@ struct PictureTile: View {
 
     var body: some View {
         Button(action: action) {
-            PictureView(name: name, size: 88)
+            PictureView(name: name, size: 96, plate: true)
                 .frame(maxWidth: .infinity, minHeight: 122)
                 .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(look.fill)
                     .shadow(color: look.border, radius: 0, x: 0, y: 2))

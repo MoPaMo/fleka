@@ -317,9 +317,11 @@ struct UnitBanner: View {
 
     var body: some View {
         let numbers = chapters.map(\.number)
+        let first = numbers.min() ?? 0, last = numbers.max() ?? 0
+        let range = first == last ? "\(first)" : "\(first)–\(last)"
         HStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Unit \(unit) · EC \(numbers.min() ?? 0)–\(numbers.max() ?? 0)")
+                Text("Unit \(unit) · EC \(range)")
                     .capsLabel(.white.opacity(0.82), size: 14)
                 Text(Journey.route(chapters: numbers))
                     .font(Theme.heading(22, relativeTo: .title2))
