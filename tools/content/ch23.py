@@ -171,7 +171,7 @@ CH = chapter(23, [
     L("baka", "Ne! Previše je kolača u psu!", "No! There's too much cake in that dog!"),
     L("ana", "Možda mu nedostaje Luka.", "Maybe he misses Luka.",
       ask=("Who might be missing whom?", ["Fleka misses Luka.", "Luka misses Fleka."], "Fleka misses Luka.", "**mu** nedostaje: *to him*, so Fleka is the sad one.")),
-    L("ivan", "Fleka, kako se osjećaš?", "Fleka, how do you feel?"),
+    L("luka", "Evo me, Fleka! Kako se osjećaš?", "Here I am, Fleka! How do you feel?"),
     L("baka", "Evo ribe, Fleka!", "Here's some fish, Fleka!"),
     L(None, "Fleka se opet osjeća odlično.", "Fleka feels great again.",
       ask=("What did he need?", ["fish", "a doctor"], "fish", "As always.")),

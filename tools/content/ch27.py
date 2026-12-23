@@ -167,7 +167,7 @@ CH = chapter(27, [
     L("ivan", "To je dobro! Pas uvijek ima mokar nos.", "That's good! A dog always has a wet nose.",
       ask=("Is a wet nose a problem?", ["No, dogs always have one.", "Yes, he's ill."], "No, dogs always have one.", "Pas **uvijek** ima mokar nos.")),
     L("baka", "Noge su mu prljave. Fleka, jesi li bio vani?", "His feet are dirty. Fleka, were you outside?"),
-    L("ana", "Usta su mu crvena! To je moja pizza!", "His mouth is red! That's my pizza!",
-      ask=("Why isn't Fleka eating?", ["He has already eaten.", "He's in pain."], "He has already eaten.", "Ana's pizza is gone.")),
+    L("luka", "Usta su mu crvena! To je moja pizza!", "His mouth is red! That's my pizza!",
+      ask=("Why isn't Fleka eating?", ["He has already eaten.", "He's in pain."], "He has already eaten.", "Luka's pizza is gone.")),
     L(None, "Sada Fleku stvarno boli trbuh.", "Now Fleka's stomach really hurts."),
 ))

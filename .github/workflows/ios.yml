@@ -171,6 +171,13 @@ jobs:
           shot 79-review-step -demoProgress -demoChapter 11 -demoStep 3 -showStep
           shot 76-match -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -noTip -jumpTo match
           shot 81-test-build -demoProgress -screenshotTest -screenshotChapter 12 -jumpTo build
+          shot 82-fill -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -noTip -jumpTo fill
+          shot 83-heard -screenshotLesson -demoProgress -demoChapter 26 -screenshotChapter 26 -screenshotStep 4 -noTip -jumpTo heard
+          shot 84-say -screenshotLesson -demoProgress -demoChapter 26 -screenshotChapter 26 -screenshotStep 5 -noTip -jumpTo say
+          shot 85-picture-word -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -noTip -jumpTo picture
+          shot 86-picture-new -screenshotLesson -demoProgress -demoChapter 25 -screenshotChapter 25 -screenshotStep 4 -noTip -jumpTo picture
+          shot 87-story-ec30 -screenshotLesson -demoProgress -screenshotChapter 30 -screenshotStep story -storyLine 4
+          shot 88-journey-ec30 -demoProgress -demoChapter 30 -demoStep 2
           clip clip-finish -screenshotLesson -demoProgress -finishNow
           clip clip-talk -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -noTip -jumpTo pickForm -talk
           shot 68-teach-ec16 -screenshotLesson -demoProgress -screenshotChapter 16 -screenshotStep 0 -teachFirst -knowEarlier

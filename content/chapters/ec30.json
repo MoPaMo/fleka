@@ -4871,6 +4871,21 @@
     "ec30.more"
    ],
    "sentence": "ec30.s29",
+   "id": "ec30.s29.fill",
+   "kind": "fill",
+   "prompt": "___ dvije kave, molim.",
+   "en": "Two more coffees, please.",
+   "answer": "Još",
+   "answers": [
+    "Još dvije kave, molim."
+   ],
+   "explain": "još before a number means more: još dvije kave. bar is at least, čak is as many as."
+  },
+  {
+   "points": [
+    "ec30.more"
+   ],
+   "sentence": "ec30.s29",
    "id": "ec30.s29.spot",
    "kind": "spot",
    "prompt": "Već dvije kave, molim.",
@@ -8904,33 +8919,39 @@
   "lines": [
    {
     "id": "ec30.story1",
+    "hr": "Dobar dan! Želite li kavu?",
+    "en": "Hello! Do you want coffee?",
+    "who": "goran"
+   },
+   {
+    "id": "ec30.story2",
     "hr": "Dobar dan! Dvije kave, molim.",
     "en": "Hello! Two coffees, please.",
     "who": "ana"
    },
    {
-    "id": "ec30.story2",
+    "id": "ec30.story3",
     "hr": "I tri kolača, molim.",
     "en": "And three cakes, please.",
     "who": "ivan",
     "ask": {
      "prompt": "How many cakes does Ivan order?",
      "options": [
-      "three",
-      "two"
+      "two",
+      "three"
      ],
      "answer": "three",
      "explain": "**tri** kolač**a**."
     }
    },
    {
-    "id": "ec30.story3",
+    "id": "ec30.story4",
     "hr": "Tri? A za koga je jedan kolač?",
     "en": "Three? And who is one cake for?",
-    "who": "ana"
+    "who": "goran"
    },
    {
-    "id": "ec30.story4",
+    "id": "ec30.story5",
     "hr": "Fleka je gladan. On jede bar dva.",
     "en": "Fleka is hungry. He eats at least two.",
     "who": "ivan",
@@ -8945,19 +8966,19 @@
     }
    },
    {
-    "id": "ec30.story5",
+    "id": "ec30.story6",
     "hr": "Gdje je Fleka?",
     "en": "Where's Fleka?",
-    "who": "ana"
+    "who": "goran"
    },
    {
-    "id": "ec30.story6",
+    "id": "ec30.story7",
     "hr": "Tamo! Dvije žene mu daju tortu.",
     "en": "There! Two women are giving him cake.",
     "who": "ivan"
    },
    {
-    "id": "ec30.story7",
+    "id": "ec30.story8",
     "hr": "Fleka danas ima tri nova prijatelja: dvije žene i tortu.",
     "en": "Today Fleka has three new friends: two women and a cake."
    }

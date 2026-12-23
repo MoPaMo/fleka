@@ -30,10 +30,34 @@ public enum Cast: String, CaseIterable, Sendable {
     }
 
     /// The same speaker for the same sentence, every time.
-    public static func pick(_ key: String) -> Cast {
+    public static func pick(_ key: String) -> Cast { pick(key, from: allCases) }
+
+    private static func pick(_ key: String, from cast: [Cast]) -> Cast {
         var hash: UInt32 = 2_166_136_261
         for byte in key.utf8 { hash = (hash ^ UInt32(byte)) &* 16_777_619 }
-        return allCases[Int(hash % UInt32(allCases.count))]
+        return cast[Int(hash % UInt32(cast.count))]
+    }
+
+    private static let women: Set<Cast> = [.ana, .baka, .ivana]
+    private static let men: Set<Cast> = [.ivan, .goran, .luka]
+
+    /// Who says a sentence: someone it suits. A woman says "Spavala sam", Goran says "Zovem se Goran", and nobody talks about
+    /// themselves by name. The English tells, because it says which of them is meant.
+    public static func speaker(of sentence: Sentence) -> Cast {
+        let english = sentence.en
+        func words(_ text: Substring) -> [String] { text.split { !$0.isLetter }.map(String.init) }
+        func cast(named name: String) -> Cast? { name == "Grandma" ? .baka : name == "Baka" ? nil : allCases.first { $0.name == name } }
+
+        for opening in ["My name is ", "I'm ", "We're "] where english.hasPrefix(opening) {
+            guard let name = words(english.dropFirst(opening.count)).first, name.first?.isUppercase == true else { continue }
+            // Marko has no drawing of his own.
+            return cast(named: name) ?? pick(sentence.id, from: allCases.filter { (name.hasSuffix("a") ? women : men).contains($0) })
+        }
+        let mentioned = Set(words(english[...]).compactMap(cast))
+        var suited = allCases.filter { !mentioned.contains($0) }
+        if english.contains("(a man") { suited.removeAll { !men.contains($0) } }
+        if english.contains("(a woman") || english.contains("(only women") { suited.removeAll { !women.contains($0) } }
+        return pick(sentence.id, from: suited.isEmpty ? allCases : suited)
     }
 
     /// The image for a frame: CastAna, CastAnaBlink, CastAnaHappy2.
