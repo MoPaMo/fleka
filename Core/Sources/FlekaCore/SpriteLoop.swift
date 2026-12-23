@@ -48,7 +48,9 @@ public struct SpriteLoop: Equatable, Sendable {
     }
 
     /// When the drawing changes next, in seconds after the start; nil once it never will.
-    public func change(after time: Double) -> Double? {
+    /// A change less than a millisecond away counts as made: sums of seconds are never quite exact.
+    public func change(after moment: Double) -> Double? {
+        let time = moment + 0.001
         if let end = onceEnds.first(where: { $0 > time }) { return end }
         guard cycle.count > 1, let length = cycleEnds.last, length > 0 else { return nil }
         let start = onceEnds.last ?? 0
