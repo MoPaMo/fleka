@@ -69,7 +69,7 @@ CH = chapter(24, [
       T("The helper for *they* is **su**: Ana i Ivan **su** plesali.",
         q=Q("Goran i Luka ___ čekali.", ["su", "je"], "su", "Two people: su.", en="Goran and Luka were waiting.")),
       goal="Tell someone what you did."),
-    P("irregular", "Was, ate, went", "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla.",
+    P("irregular", "Was, ate, went", "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila.",
       T("**biti** is perfectly regular: **bio, bila**. Verbs in **-jeti** only surprise you with him:",
         table=[["biti", "bio, bila", "was"], ["vidjeti", "vid**io**, vidje**la**", "saw"], ["živjeti", "živ**io**, živje**la**", "lived"], ["jesti", "**jeo, jela**", "ate"]],
         q=Q("A man says he was tired: ___ sam umoran.", ["Bio", "Bila"], "Bio", "bio for a man, and umoran fits too. Ana would say: Bila sam umorna.")),

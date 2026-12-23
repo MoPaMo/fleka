@@ -94,7 +94,7 @@ CH = chapter(13, [
       T("Now for him and her:",
         table=[["Volim **ga**.", "I love him."], ["Volim **ju**.", "I love her."]],
         de="ga is **ihn**, ju is **sie**.",
-        q=Q("*Goran* … Do you know him? *Ne* ___.", ["poznajem ga", "poznajem ju"], "poznajem ga", "ga is him.", en="I don't know him.")),
+        q=Q("Someone asks if you know Goran. You say: *Ne* ___.", ["poznajem ga", "poznajem ju"], "poznajem ga", "ga is him.", en="I don't know him.")),
       BITE,
       T("*It* depends on the noun. Which word do you need for each?",
         table=[["knjig**a**", "Čitam **ju**."], ["film", "Gledam **ga**."], ["piv**o**", "Pijem **ga**."]],

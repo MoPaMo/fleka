@@ -95,7 +95,7 @@ CH = chapter(8, [
       BITE,
       T("**stvarno** is *really*, **užasno** is *terribly*. When they come first, where does **je** go?",
         examples=["Stvarno je kasno.", "Užasno je dosadno."],
-        q=Q("*It's terribly hot.*", ["Užasno je vruće.", "Užasno vruće je."], "Užasno je vruće.", "je is second, even if that splits up *terribly hot*.")),
+        q=Q("*It's terribly hot.*", ["Užasno je vruće.", "Je užasno vruće."], "Užasno je vruće.", "je never starts a sentence. It goes second, even if that splits up *terribly hot*.")),
       T("*Too* is just **pre-**, glued on: vruće → **pre**vruće.", examples=["Prevruće je."],
         q=Q("*It's too hot.*", ["Prevruće je.", "Jako je vruće."], "Prevruće je.", "pre- is too. jako is only very.")),
       goal="Say how cold or how hot it is."),

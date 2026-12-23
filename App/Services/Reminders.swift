@@ -18,15 +18,16 @@ enum Reminders {
         let now = Date()
         let minutes = Settings.reminderTime
         let streak = progress.currentStreak(now: now)
+        let practised = progress.practisedToday(now: now)
         for offset in 0..<7 {
-            if offset == 0 && progress.practisedToday(now: now) { continue }
+            if offset == 0 && practised { continue }
             guard let day = calendar.date(byAdding: .day, value: offset, to: now) else { continue }
             var parts = calendar.dateComponents([.year, .month, .day], from: day)
             parts.hour = minutes / 60
             parts.minute = minutes % 60
             guard let fire = calendar.date(from: parts), fire > now else { continue }
             let content = UNMutableNotificationContent()
-            let message = text(variant: offset, streak: offset == 0 ? streak : 0, town: nextTown)
+            let message = text(variant: offset, streak: offset == (practised ? 1 : 0) ? streak : 0, town: nextTown)
             content.title = message.title
             content.body = message.body
             content.sound = .default

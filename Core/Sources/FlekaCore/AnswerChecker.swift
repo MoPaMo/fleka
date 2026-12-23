@@ -129,6 +129,8 @@ public struct CheckResult: Sendable, Equatable {
     public let wordOrderOnly: Bool
     /// Differences no form diagnosis explains: other words, missing words, extra words, typos.
     public var edits: [WordEdit] = []
+    /// What to say when only the order was wrong.
+    public var orderHint: String? = nil
 
     /// What was wrong with the forms, one line each.
     public var remarks: [String] {
@@ -180,14 +182,15 @@ public enum AnswerChecker {
         // 3. The same words in another order. Every accepted answer counts here: the closest one may need another word.
         let sameWords = accepted.map { (answer: $0, words: Normalizer.foldedTokens($0)) }
             .filter { $0.words.sorted() == typedFoldedWords.sorted() }
-        if let hit = sameWords.first(where: { freeOrderAllowed(typed: typedFoldedWords, expected: $0.words) }) {
+        if let hit = sameWords.first(where: { freeOrderAllowed(typed: typedFoldedWords, expected: $0.words, answer: $0.answer, lexicon: lexicon) }) {
             return CheckResult(accepted: true, closestAnswer: hit.answer, flags: [.wordOrder(expected: hit.answer)],
                                diagnoses: [], wrongWordIndices: [], wordOrderOnly: true)
         }
         func misplaced(_ words: [String]) -> [Int] { words.indices.filter { typedFoldedWords[$0] != words[$0] } }
         if let nearest = sameWords.min(by: { misplaced($0.words).count < misplaced($1.words).count }) {
             return CheckResult(accepted: false, closestAnswer: nearest.answer, flags: [], diagnoses: [],
-                               wrongWordIndices: misplaced(nearest.words), wordOrderOnly: true)
+                               wrongWordIndices: misplaced(nearest.words), wordOrderOnly: true,
+                               orderHint: orderHint(typed: typedFoldedWords, answer: nearest.answer))
         }
 
         // 4. Word-level comparison with the closest answer. If two are as close, a word in the wrong form or with a typo
@@ -218,6 +221,7 @@ public enum AnswerChecker {
                 continue
             case let .substitute(i, j):
                 let t = typedWords[i], e = expectedWords[j]
+                if t == "sa" && e == "s" { continue }  // sa plaže is fine; s sastanka isn't
                 if let d = diagnose(typed: t, expected: e, lexicon: lexicon) {
                     diagnoses.append(Diagnosis(typed: typedShown[i], typedTags: d.typedTags,
                                                expected: expectedShown[j], expectedTags: d.expectedTags, lemma: d.lemma))
@@ -257,10 +261,10 @@ public enum AnswerChecker {
         "je", "sam", "si", "smo", "ste", "su", "se", "mi", "ti", "mu", "joj", "nam", "vam", "im", "me", "te",
         "ga", "ju", "nas", "vas", "ih", "li", "bi", "bih", "bismo", "biste", "cu", "ces", "ce", "cemo", "cete",
     ]
-    /// Words glued to the word after them: ne and prepositions.
+    /// Words glued to the word after them: ne, prepositions, and kao: Pas pjeva kao vlak isn't Vlak pjeva kao pas.
     static let gluedToNext: Set<String> = [
         "ne", "ni", "u", "na", "za", "oko", "s", "sa", "k", "ka", "kod", "iz", "od", "do", "o", "po", "pri",
-        "prema", "bez", "uz", "kroz", "pod", "nad", "pred", "medu", "izmedu", "preko", "osim", "protiv", "zbog",
+        "prema", "bez", "uz", "kroz", "pod", "nad", "pred", "medu", "izmedu", "preko", "osim", "protiv", "zbog", "kao",
     ]
     /// Question words stay first.
     static let questionWords: Set<String> = [
@@ -268,10 +272,23 @@ public enum AnswerChecker {
         "kakvo", "zasto", "ciji", "cija", "cije", "koji", "koja", "koje", "odakle",
     ]
 
-    /// Croatian word order is free, except for second-position words, words glued to the next one,
-    /// and question words, which stay first.
-    static func freeOrderAllowed(typed: [String], expected: [String]) -> Bool {
+    /// Number words, for 35 and the like: trideset i pet.
+    static let numbers: Set<String> = [
+        "jedan", "dva", "tri", "cetiri", "pet", "sest", "sedam", "osam", "devet", "deset", "sto",
+        "dvadeset", "trideset", "cetrdeset", "pedeset", "sezdeset", "sedamdeset", "osamdeset", "devedeset",
+    ]
+
+    /// Croatian word order is free, except for second-position words, words glued to the next one, and question words,
+    /// which stay first. Numbers keep their order too, and so do two clauses: Ja čitam, Ana spava isn't Ja spava, Ana čitam.
+    /// The clauses as a whole may change places.
+    static func freeOrderAllowed(typed: [String], expected: [String], answer: String = "", lexicon: FormLexicon = FormLexicon()) -> Bool {
         if expected.contains(where: { secondPosition.contains($0) }) { return false }
+        if expected.contains("i"), expected.allSatisfy({ $0 == "i" || numbers.contains($0) }) { return false }
+        let verbs = expected.filter { word in lexicon.analyses(typed: word).contains { $0.tags.hasPrefix("pres") } }
+        if verbs.count > 1 {
+            let clauses = answer.split(separator: ",").map { Normalizer.foldedTokens(String($0)) }
+            return clauses.count == 2 && typed == clauses[1] + clauses[0]
+        }
         if let first = expected.first, questionWords.contains(first), typed.first != first { return false }
         for (index, word) in expected.enumerated() where gluedToNext.contains(word) && index + 1 < expected.count {
             let next = expected[index + 1]
@@ -279,6 +296,18 @@ public enum AnswerChecker {
             if !kept { return false }
         }
         return true
+    }
+
+    /// Why the order matters here, naming the little word in question, unless it already stands second: then ne is in the way.
+    static func orderHint(typed yours: [String], answer: String) -> String {
+        let words = Normalizer.displayTokens(answer)
+        let isLittle = { (word: String) in secondPosition.contains(Normalizer.folded(word)) }
+        guard let little = words.dropFirst().first(where: isLittle) else { return "Right words, wrong order." }
+        let place = yours.firstIndex(of: Normalizer.folded(little))
+        if place == 1, yours.first == "ne" {
+            return "Right words, wrong order. **ne** and its verb count as one word, so **\(little)** comes after both."
+        }
+        return place == 1 ? "Right words, wrong order." : "Right words, wrong order. **\(little)** goes second."
     }
 
     // MARK: - Diacritics

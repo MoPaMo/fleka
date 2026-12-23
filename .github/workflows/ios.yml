@@ -21,7 +21,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # No release without passing tests.
+  test:
+    runs-on: ubuntu-latest
+    container: swift:6.1
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path Core
+
   build:
+    needs: test
     runs-on: macos-15
     env:
       BUILD_NUMBER: ${{ github.run_number }}

@@ -175,6 +175,28 @@ final class ProgressTests: XCTestCase {
         XCTAssertEqual(again, progress)
     }
 
+    func testOneUnreadableEntryDoesNotTakeTheRestWithIt() throws {
+        let json = #"{"version":4,"xp":120,"streak":9,"memory":{"ec01.hooks":{"stability":3,"difficulty":5,"lastReview":0,"due":100,"reps":2,"lapses":0},"ec01.pairs":{"stability":3}}}"#
+        let progress = try JSONDecoder().decode(CourseProgress.self, from: Data(json.utf8))
+        XCTAssertEqual(progress.xp, 120)
+        XCTAssertEqual(progress.streak, 9)
+        XCTAssertEqual(Array(progress.memory.keys), ["ec01.hooks"])
+    }
+
+    func testFlyingWestKeepsTheStreak() {
+        var zagreb = Calendar(identifier: .gregorian), newYork = zagreb
+        zagreb.timeZone = TimeZone(identifier: "Europe/Zagreb")!
+        newYork.timeZone = TimeZone(identifier: "America/New_York")!
+        let night = zagreb.date(from: DateComponents(year: 2026, month: 12, day: 23, hour: 0, minute: 30))!
+        var progress = CourseProgress()
+        for back in [3, 2, 1, 0] { progress.bookDay(now: zagreb.date(byAdding: .day, value: -back, to: night)!, calendar: zagreb) }
+        XCTAssertEqual(progress.streak, 4)
+        progress.bookDay(now: night.addingTimeInterval(5400), calendar: newYork)
+        XCTAssertEqual(progress.streak, 4)
+        progress.bookDay(now: night.addingTimeInterval(86400 * 1.5), calendar: newYork)
+        XCTAssertEqual(progress.streak, 5)
+    }
+
     func testFreeWordOrderIsAcceptedUnlessALittleWordMustStaySecond() {
         let free = AnswerChecker.check("Kavu pije Ivan.", accepted: ["Ivan pije kavu."])
         XCTAssertTrue(free.accepted)

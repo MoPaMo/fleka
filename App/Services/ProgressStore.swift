@@ -207,6 +207,8 @@ final class ProgressStore: ObservableObject {
         } else if let data = try? Data(contentsOf: url), let saved = try? JSONDecoder().decode(CourseProgress.self, from: data) {
             progress = saved
         } else {
+            // A file this build can't read is set aside, never overwritten. Without a file this does nothing.
+            try? FileManager.default.moveItem(at: url, to: directory.appendingPathComponent("progress-unreadable-\(Int(Date().timeIntervalSince1970)).json"))
             // Carry over XP and streak from the first builds.
             var migrated = CourseProgress()
             let defaults = UserDefaults.standard

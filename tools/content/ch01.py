@@ -80,7 +80,7 @@ CH = chapter(1, [
         q=Q("Which word has no vowel at all?", ["krv", "zec"], "krv", "Here the r does the vowel's job: krv.")),
       BITE,
       T("Two more things you'll see all the time:",
-        table=[["**ije**", "one long sound: *lyeh*-ko", "mlijeko"], ["**h**", "always heard", "juha"]],
+        table=[["**ije**", "one long sound: m*lyeh*-ko", "mlijeko"], ["**h**", "always heard", "juha"]],
         examples=["mlijeko", "juha"], de="h is a soft version of the ch in a**ch**.",
         q=Q("Is the h in *juha* silent?", ["No, you hear it.", "Yes, it's silent."], "No, you hear it.",
             "Croatian has no silent letters.")),

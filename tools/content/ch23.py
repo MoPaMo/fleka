@@ -100,7 +100,7 @@ CH = chapter(23, [
     "title": "It's cold to me",
     "paragraphs": [
         "Feelings that come from outside have no I in Croatian: Hladno mi je. The person stands in the to-whom form.",
-        "It only works if you can say it about a place too. Hladno je is fine, so Hladno mi je is fine. Hunger isn't in the air: Gladan sam.",
+        "It works with words like hladno, dosadno, loše, drago and žao. Hungry and tired are adjectives about you, so: Gladan sam.",
         "je always comes after the other little words: Danas mi je hladno.",
         "Treba mi and Nedostaje mi work the same way: the thing or person you need or miss is the subject.",
         "dosta (enough) and previše (too much) take the of-form: dosta kave.",

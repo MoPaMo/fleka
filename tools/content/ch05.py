@@ -100,7 +100,7 @@ CH = chapter(5, [
             "As an object, Ivan becomes Ivan**a**. The woman would be Ivan**u**.")),
       goal="Say who you see or know."),
     P("case-base", "Some nouns shorten first", "Some nouns lose their last a before the ending: pas → psa. Men's names in -o swap it for -a: Marko → Marka.",
-      T("Two short a's in a row are a mouthful, so the noun drops its own:",
+      T("Some nouns have an **a** that's only there while nothing follows. Add an ending, and it drops out:",
         table=[["pas", "dog", "Vidim **psa**."], ["magarac", "donkey", "Vidim **magarca**."]],
         de="As in German dunk**e**l → dunkle: the weak vowel drops out.",
         q=Q("Imam ___. (pas)", ["psa", "pasa"], "psa", "pas loses its a, then adds the ending: psa. Word cards show it in brackets: pas (psa).",

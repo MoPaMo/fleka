@@ -87,7 +87,7 @@ CH = chapter(9, [
         examples=["šest", "sedam", "osam", "devet", "deset"],
         q=Q("pet + tri =", ["osam", "sedam"], "osam", "Five and three make osam.")),
       goal="Count to ten."),
-    P("teens", "Eleven to nineteen: -naest", "11 to 19 are the number plus -naest: petnaest. Three get squeezed: četrnaest, šesnaest, devetnaest.",
+    P("teens", "Eleven to nineteen: -naest", "11 to 19 are the number plus -naest: petnaest. Three get squeezed: jedanaest, četrnaest, šesnaest.",
       T("Spot the pattern:",
         table=[["dva", "12", "dva**naest**"], ["pet", "15", "pet**naest**"]],
         de="-naest is **-zehn**: fünfzehn, petnaest.",

@@ -608,7 +608,9 @@ def other_orders(hr, en, toks, sense):
         who = []
     said = [text(w, *cluster, *front, *rest) for w in who if len(who) == 1 or w in ("Oni", "One")]
     if not rest or not (front[0] in PREPOSITIONS or front[0] in WHEN_WHERE and len(front) == 1):
-        return [], said
+        # A when or where from the middle may go first: Ana je jučer radila. -> Jučer je Ana radila.
+        when = next((t for t in rest if t in WHEN_WHERE), None) if cluster else None
+        return [text(when, *cluster, *front, *(t for t in rest if t != when))] if when else [], said
     said += [text(w, *cluster, *rest, *front) for w in who if len(who) == 1 or w in ("Oni", "One")]
     # Another word takes the first place, with whatever it can't leave: ne brijem, kod Ivana, tri dana.
     size = len(rest) if rest[0] in PREPOSITIONS else 2 if rest[0] in ("ne", "dva", "dvije", "tri", "četiri") else 1

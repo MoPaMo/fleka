@@ -27,7 +27,7 @@ NOW = {"to": "to²"}
 SHOULD = {"da": "da²"}
 
 CH = chapter(28, [
-    P("who-did", "Who was here? Tko je bio ovdje?", "tko and što always go with the he-form in the past, što in Što je to bilo with -o: Tko je čekao? Što je bilo na stolu?",
+    P("who-did", "Who was here? Tko je bio ovdje?", "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?",
       T("When you ask **tko**, you don't know if it was a man or a woman. Croatian plays it simple and always takes the *he* form:",
         table=[["**Ana** je pjeva**la**.", "Ana was singing."], ["**Tko** je pjeva**o**?", "Who was singing?"]],
         q=Q("You hear that a woman was here. You ask: Tko je ___ ovdje?", ["bio", "bila"], "bio", "tko takes bio, whoever it was.", en="Who was here?")),
@@ -75,7 +75,7 @@ CH = chapter(28, [
         "Prepositions go in front: Od koga je pismo? Od čega je stol?",
         "to after the question word means right now: Što to radiš?",
         "da asks for advice: Što da radim? Da čekamo?",
-        "što also has a to-whom form, čemu. You'll mostly see it after o, u and na, later in the course.",
+        "što has a form like kome too, čemu. You'll mostly see it after o, u and na, later in the course.",
     ],
     "table": {"head": ["", "person", "thing"], "rows": [
         ["who does it", "tko", "što"], ["whom, what", "koga", "što"], ["to whom", "kome", "čemu"], ["of, from", "koga", "čega"]]},

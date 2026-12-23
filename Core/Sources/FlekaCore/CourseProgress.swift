@@ -168,7 +168,8 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         streak = try c.decodeIfPresent(Int.self, forKey: .streak) ?? 0
         lastPracticeDay = try c.decodeIfPresent(String.self, forKey: .lastPracticeDay)
         levels = try c.decodeIfPresent([String: Int].self, forKey: .levels) ?? [:]
-        memory = try c.decodeIfPresent([String: MemoryState].self, forKey: .memory) ?? [:]
+        // One entry this build can't read costs that entry, not everything.
+        memory = (try c.decodeIfPresent([String: Attempted<MemoryState>].self, forKey: .memory) ?? [:]).compactMapValues(\.value)
         lessonsDone = try c.decodeIfPresent(Int.self, forKey: .lessonsDone) ?? 0
         seenWords = try c.decodeIfPresent(Set<String>.self, forKey: .seenWords) ?? []
         seenSentences = try c.decodeIfPresent(Set<String>.self, forKey: .seenSentences) ?? []
@@ -400,7 +401,9 @@ public struct CourseProgress: Codable, Sendable, Equatable {
     mutating func bookDay(now: Date, calendar: Calendar) {
         let today = CourseProgress.day(now, calendar)
         guard lastPracticeDay != today else { return }
-        if let gap = CourseProgress.daysSince(lastPracticeDay, now: now, calendar: calendar), gap >= 1 {
+        let gap = CourseProgress.daysSince(lastPracticeDay, now: now, calendar: calendar)
+        if gap == -1 { return }  // flown west: this day is already booked as tomorrow
+        if let gap, gap >= 1 {
             let missed = gap - 1
             if missed == 0 {
                 streak += 1
@@ -512,4 +515,10 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         }
         return Int(hash % 1_000_003)
     }
+}
+
+/// Decodes to nil instead of failing, so one bad entry doesn't take the whole file with it.
+struct Attempted<Value: Decodable>: Decodable {
+    let value: Value?
+    init(from decoder: Decoder) throws { value = try? Value(from: decoder) }
 }

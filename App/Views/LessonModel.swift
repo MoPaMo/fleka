@@ -491,23 +491,11 @@ final class LessonModel: ObservableObject {
             return (solution, notes)
         }
         var lines = result.remarks
-        if result.wordOrderOnly {
-            lines.append(Self.orderHint(result.closestAnswer))
-        }
+        if let hint = result.orderHint { lines.append(hint) }
         // A made-up form from another lesson, Pisam for Pišem: that lesson's rule says why.
         let other = result.edits.compactMap { $0.typed.flatMap(lexicon.point(warningOf:)) }.first { !(exercise.points ?? []).contains($0) }
         if let why = other.flatMap({ points[$0]?.rule }) ?? exercise.explain { lines.append(why) }
         return (result.closestAnswer, lines)
-    }
-
-    /// Why the order matters here, naming the little word in question.
-    private static func orderHint(_ answer: String) -> String {
-        let tokens = Normalizer.displayTokens(answer)
-        let second: Set<String> = ["se", "je", "sam", "si", "smo", "ste", "me", "te", "ga", "ju", "nas", "vas", "mi", "ti", "li"]
-        if let little = tokens.dropFirst().first(where: { second.contains($0.lowercased()) }) {
-            return "Right words, wrong order. **\(little)** goes second."
-        }
-        return "Right words, wrong order."
     }
 
     /// The solution with the words you didn't have in bold, underlined.

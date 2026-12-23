@@ -87,7 +87,7 @@ CH = chapter(29, [
         q=Q("*I like big cities.* Volim velike ___.", ["gradove", "gradovi"], "gradove", "Object: gradov**e**.")),
       goal="Look for your keys and watch movies."),
     P("change", "Islands, meetings and dogs", "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti.",
-      T("You know this trick from *baka – baki – Rijeci*. Before **-i**, k becomes **c**. Before -e, nothing happens:",
+      T("You know this trick from *Rijeka – u Rijeci*. Before **-i**, k becomes **c**. Before -e, nothing happens:",
         table=[["otok", "oto**ci**", "oto**ke**"], ["sastanak", "sastan**ci**", "sastan**ke**"]],
         q=Q("*The islands are beautiful.* ___ su lijepi.", ["Otoci", "Otoki"], "Otoci", "k before -i becomes c: oto**c**i. But: Volim otoke.")),
       BITE,
@@ -170,7 +170,7 @@ CH = chapter(29, [
     S("Ljudi čekaju autobus.", "People are waiting for the bus.", "people", pick=("čekaju", ["čekaju", "čeka", "čekam"]), mean=["The man is waiting for the bus."]),
     S("Taj čovjek je moj susjed.", "That man is my neighbor.", "people", pick=("čovjek", ["čovjek", "čovjeka", "ljudi"]), alt=["Taj je čovjek moj susjed."], mean=["Those people are my neighbors."]),
     S("Vidim ljude na trgu.", "I can see people in the square.", "people", pick=("ljude", ["ljude", "ljudi", "čovjek"]), mean=["I can see a man in the square.", "I can see people on the beach."]),
-    S("Ne poznajem te ljude.", "I don't know those people.", "people", pick=("ljude", ["ljude", "ljudi", "čovjek"]), mean=["Those people don't know me."], sense={"te": "te²"}),
+    S("Ne poznajem te ljude.", "I don't know those people.", "people", pick=("ljude", ["ljude", "ljudi", "čovjek"]), alt=["Te ljude ne poznajem."], mean=["Those people don't know me."], sense={"te": "te²"}),
     S("Ti ljudi su umorni.", "Those people are tired.", "people", pick=("umorni", ["umorni", "umorne", "umoran"]), alt=["Ti su ljudi umorni."], mean=["That man is tired."], sense={"ti": "ti³"}),
     # Practice
     X("Psi su spavali na plaži.", "The dogs were sleeping on the beach.", "change", bite=2, pick=("spavali", ["spavali", "spavale"]), mean=["The dogs are sleeping on the beach.", "The cats were sleeping on the beach."]),

@@ -109,7 +109,7 @@ CH = chapter(6, [
         table=[["na kav**u**", "for a coffee"], ["na posao", "to work"], ["na koncert", "to a concert"]],
         q=Q("*lunch* is ručak. Idem ___ ručak.", ["na", "u"], "na", "They're things you do. Whatever you go to do or see takes na.", en="I'm going to lunch.")),
       BITE,
-      T("Not sure? Ask: is it a building I walk into? Then it's **u**. Is it something going on? Then it's **na**.",
+      T("Not sure? Something going on takes **na**. A building usually takes **u**, but a few want **na**, like *na kolodvor* (to the station).",
         table=[["u restoran", "a building"], ["na ručak", "a meal"], ["u kino", "a building"], ["na sastanak", "a meeting"]],
         q=Q("Ivana ide ___ restoran.", ["u", "na"], "u", "A restaurant is a building you walk into.", en="Ivana is going to a restaurant.")),
       goal="Say you're going for a coffee, to work or to a concert."),

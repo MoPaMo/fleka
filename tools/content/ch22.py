@@ -62,7 +62,7 @@ CH = chapter(22, [
         table=[["Ana **me** čeka.", "is waiting for **me**"], ["Ana **mi** piše.", "is writing **to me**"]],
         de="Sie wartet auf **mich**, sie schreibt **mir**: me is mich, mi is mir.",
         q=Q("*davati* is to give. Ana ___ daje knjigu.", ["mi", "me"], "mi", "She gives it *to* me: mi. It's the same *to someone* as in Pišem mam**i**.", en="Ana is giving me a book.")),
-      T("**mi** also means *we*. The place in the sentence tells you which: *we* comes first, *to me* never does. **ti** works the same way.",
+      T("**mi** also means *we*. If it stands first, it's *we*: the little *to me* never starts a sentence. **ti** works the same way.",
         table=[["me", "**mi**", "to me"], ["te", "**ti**", "to you (a friend)"]],
         q=Q("*Ti mi pišeš.* Who is writing?", ["you", "I", "we"], "you", "ti stands first and the verb ends in -š: *you* are writing, *to me*.")),
       BITE,

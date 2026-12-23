@@ -1,5 +1,5 @@
 """EC 10: gender. Adjectives after je and before the noun, feminine nouns without -a, very and too."""
-from fleka import (BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, noun_alive, noun_thing, verbs)
+from fleka import (BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, noun_alive, noun_thing, senses, verbs)
 
 for lemma, a, g, dl in [("soba", "sobu", "sobe", "sobi"), ("salata", "salatu", "salate", "salati")]:
     noun_a(lemma, a, g, dl)
@@ -58,6 +58,9 @@ rasti: to grow
 dosta: quite
 strašno: terribly
 preskup: too expensive
+""")
+senses("""
+malo² > mali: small, little
 """)
 decoys("""
 velika > nova
@@ -174,7 +177,7 @@ CH = chapter(10, [
     S("More je toplo.", "The sea is warm.", "neut", mean=["The sea is cold."], pick=("toplo", ["toplo", "topla", "topao"])),
     S("Selo je staro.", "The village is old.", "neut", pick=("staro", ["staro", "star", "stara"])),
     S("Jezero je veliko.", "The lake is big.", "neut", pick=("veliko", ["veliko", "velika", "velik"])),
-    S("Selo je malo.", "The village is small.", "neut", mean=["The village is big."], pick=("malo", ["malo", "mala", "mali"])),
+    S("Selo je malo.", "The village is small.", "neut", mean=["The village is big."], pick=("malo", ["malo", "mala", "mali"]), sense={"malo": "malo²"}),
     S("Mlijeko je svježe.", "The milk is fresh.", "neut", bite=2, pick=("svježe", ["svježe", "svježo", "svjež"])),
     S("Voće je svježe.", "The fruit is fresh.", "neut", bite=2, chip=("svjež", "e", ["e", "o", "a"])),
     S("Otvoreno.", "Open (on a sign).", "neut", bite=2, mean=["Closed (on a sign).", "Sold out (on a sign)."]),

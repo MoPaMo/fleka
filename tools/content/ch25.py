@@ -97,7 +97,7 @@ CH = chapter(25, [
         "Adjectives and the past copy the noun: -e and -le for feminine, -a and -la for neuter.",
         "For they, verbs change their last letter: pjeva – pjevaju, radi – rade, piše – pišu.",
         "Masculine nouns have a longer plural (filmovi, gradovi). It comes in chapter 29. Until then, look out for it on signs.",
-        "Two people of any kind take -i, as before: Ana i Ivan su umorni.",
+        "People take -i as soon as there's a man among them: Ana i Ivan su umorni. Two women take -e: Ana i Ivana su umorne.",
     ],
     "table": {"head": ["one", "several", "past"], "rows": [
         ["Mačka je gladna.", "Mačke su gladne.", "Mačke su bile gladne."], ["Jezero je hladno.", "Jezera su hladna.", "Jezera su bila hladna."],

@@ -131,6 +131,27 @@ final class AnswerCheckerTests: XCTestCase {
         XCTAssertEqual(r.diagnoses.first?.message, "**Zagrebu** is the form for *where* and *to whom*. You need the dictionary form: **Zagreb**.")
     }
 
+    func testClausesComparisonsAndNumbersKeepTheirOrder() {
+        let lexicon = FormLexicon(["čitati": [["čitam", "pres-1"]], "spavati": [["spava", "pres-3"]], "pjevati": [["pjeva", "pres-3"]]])
+        func accepts(_ typed: String, _ answer: String) -> Bool { AnswerChecker.check(typed, accepted: [answer], lexicon: lexicon).accepted }
+        XCTAssertFalse(accepts("Ja spava, Ana čitam.", "Ja čitam, Ana spava."))
+        XCTAssertTrue(accepts("Ana spava, ja čitam.", "Ja čitam, Ana spava."), "whole clauses may change places")
+        XCTAssertFalse(accepts("Vlak pjeva kao pas.", "Pas pjeva kao vlak."))
+        XCTAssertFalse(accepts("pet i trideset", "trideset i pet"), "fünfunddreißig")
+        XCTAssertTrue(accepts("Ivan i Ana pjevaju", "Ana i Ivan pjevaju"))
+    }
+
+    func testSaCountsAsSButNotTheOtherWayRound() {
+        XCTAssertTrue(AnswerChecker.check("Vraćam se sa plaže.", accepted: ["Vraćam se s plaže."]).accepted)
+        XCTAssertFalse(AnswerChecker.check("Dolazim s sastanka.", accepted: ["Dolazim sa sastanka."]).accepted)
+    }
+
+    func testOrderHintFitsWhatWasTyped() {
+        func hint(_ typed: String, _ answer: String) -> String? { AnswerChecker.check(typed, accepted: [answer]).orderHint }
+        XCTAssertEqual(hint("Ne te vidim.", "Ne vidim te."), "Right words, wrong order. **ne** and its verb count as one word, so **te** comes after both.")
+        XCTAssertEqual(hint("Ana čeka me.", "Ana me čeka."), "Right words, wrong order. **me** goes second.")
+    }
+
     func testWordOrderOnly() {
         let r = AnswerChecker.check("Ja vidio sam Anu", accepted: ["Ja sam vidio Anu."])
         XCTAssertFalse(r.accepted)
