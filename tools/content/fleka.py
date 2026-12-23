@@ -460,7 +460,7 @@ def lemmas_with(form):
     return [lemma for lemma, fs in LEX.items() if any(f.lower() == form.lower() for f, _ in fs)]
 
 
-def typed_gap(s, toks):
+def typed_gap(s, toks, sense):
     """The word to type in "Type the missing word", and the dictionary form to start from (None for little words).
 
     Only where the options differ in form: whether Ana already or still sleeps is vocabulary, and that lives in Anki."""
@@ -476,6 +476,8 @@ def typed_gap(s, toks):
     low = word.lower()
     if len(toks) < 2 or " " in word or [t.lower() for t in toks].count(low) != 1:
         return None
+    if low in sense and len(low) <= 3:
+        return word, None  # Što to radiš? isn't about a form of taj
     # Ivana is Ivana, or a form of Ivan: the English tells. And next to mala, malo is a form of mali.
     homes = lemmas_with(word) or [x for x in lemmas_with(others[0]) if x[:3].lower() == low[:3]]
     named = [x for x in homes if re.search(rf"(?<!\w){re.escape(x)}(?!\w)", s["en"])]
@@ -930,7 +932,7 @@ def chapter(num, points, tip, sentences, story=None):
                      and re.fullmatch(WORD, t[len(before):len(t) - len(after)])]
             return dedupe([s["hr"]] + twins)
 
-        gap = typed_gap(s, toks)
+        gap = typed_gap(s, toks, sense)
         if gap:
             word, hint = gap
             exercises.append({**base, "id": f"{sid}.fill", "kind": "fill", "prompt": blank(s["hr"], word), "en": s["en"],

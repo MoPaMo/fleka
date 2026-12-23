@@ -159,6 +159,9 @@ final class LessonModel: ObservableObject {
 
     var current: Exercise? { index < queue.count ? queue[index] : nil }
 
+    /// Who says the sentence of an exercise.
+    func speaker(for exercise: Exercise) -> Cast { sentence(for: exercise).map(Cast.speaker) ?? Cast.pick(exercise.id) }
+
     /// The speaker's face: waiting for your answer, pleased when it's right, sorry when it's wrong.
     var castMood: CastMood {
         if case let .feedback(feedback) = phase { return feedback.correct ? .happy : .sad }

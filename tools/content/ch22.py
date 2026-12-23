@@ -200,7 +200,7 @@ CH = chapter(22, [
       ask=("What's the problem?", ["The cake is gone.", "The cake is bad."], "The cake is gone.", "**Nema** kolač**a**: there isn't any.")),
     L("ana", "Ne razumijem. Tvoj kolač je uvijek na stolu!", "I don't understand. Your cake is always on the table!"),
     L("ivan", "A gdje je Fleka? Nema ga!", "And where's Fleka? He isn't here!", sense=NEMA),
-    L("ana", "Evo ga! Spava u kuhinji.", "Here he is! He's sleeping in the kitchen.",
+    L("ivana", "Evo ga! Spava u kuhinji.", "Here he is! He's sleeping in the kitchen.",
       ask=("Who has turned up?", ["Fleka", "the cake"], "Fleka", "Evo **ga**: here he is.")),
     L("baka", "Fleka, ja ti dajem ribu, a ti mi jedeš kolač!", "Fleka, I give you fish, and you eat my cake!",
       ask=("Who gets fish?", ["Fleka", "Grandma"], "Fleka", "ja **ti** dajem: I give *to you*.")),

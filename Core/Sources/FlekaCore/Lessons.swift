@@ -250,7 +250,7 @@ public enum LessonPlanner {
             if let match = matchRound(for: main, first: fresh, vocabulary: vocabulary, seed: seed, id: "\(point.id).match") {
                 lesson.append(match)
             }
-            return lesson
+            return apart(lesson)
         case let .practice(round):
             // Round 1 covers every rule once and may bring a few new words; round 2 is about writing and speaking: one sentence to
             // read aloud, then some to say with only the English to go by.
@@ -408,6 +408,26 @@ public enum LessonPlanner {
             }
             return tiles == exercise.tiles ? exercise : exercise.with(tiles: tiles)
         }
+    }
+
+    /// No sentence right after itself, when you've just seen the answer: one of the two changes places with a neighbour.
+    static func apart(_ lesson: [Exercise]) -> [Exercise] {
+        var items = lesson
+        func same(_ a: Int, _ b: Int) -> Bool { items[a].sentence != nil && items[a].sentence == items[b].sentence }
+        // Within a bite, or past the picture, so nothing gets ahead of its card.
+        func exchangeable(_ a: Int, _ b: Int) -> Bool {
+            [items[a], items[b]].allSatisfy { $0.type != .match } && (items[a].points == nil || items[b].points == nil
+                || (items[a].points == items[b].points && items[a].part == items[b].part))
+        }
+        for index in items.indices.dropLast() where same(index, index + 1) {
+            if index + 2 < items.count, !same(index, index + 2), exchangeable(index + 1, index + 2) {
+                items.swapAt(index + 1, index + 2)
+            } else if index > 1, !same(index - 2, index), !same(index - 1, index), exchangeable(index - 1, index),
+                      items[index].stage == 2, items[index - 1].stage == 2 {  // no new words in either
+                items.swapAt(index - 1, index)
+            }
+        }
+        return items
     }
 
     /// Little words with too many meanings to pair up with one: they are learned in sentences.

@@ -135,7 +135,7 @@ CH = chapter(28, [
     L("ivan", "Koga pitaš, baka?", "Who are you asking, Grandma?",
       ask=("What does Ivan ask?", ["whom Grandma means", "who the fish is for"], "whom Grandma means", "**Koga** pitaš: whom are you asking?")),
     L("baka", "Tko je bio u kuhinji?", "Who was in the kitchen?"),
-    L("ana", "Što se to događa vani?", "What's happening outside there?", sense=NOW),
+    L("ivana", "Što se to događa vani?", "What's happening outside there?", sense=NOW),
     L("ivan", "Mačka! Čija je ta mačka?", "A cat! Whose cat is that?",
       ask=("Who might have eaten the fish?", ["a cat", "Ivan"], "a cat", "There's a cat outside.")),
     L("baka", "Mačka? A čega se Fleka boji?", "A cat? And what is Fleka afraid of?"),

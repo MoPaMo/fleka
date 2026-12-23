@@ -33,7 +33,7 @@ struct SentenceBubble: View {
     @EnvironmentObject var speaker: Speaker
 
     var body: some View {
-        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id), mood: model.castMood) {
+        SpeakerLine(cast: model.speaker(for: exercise), mood: model.castMood) {
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .top, spacing: 6) {
                     SpeakerGlyph(action: play)
@@ -60,7 +60,7 @@ struct EnglishBubble: View {
     @EnvironmentObject var speaker: Speaker
 
     var body: some View {
-        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id), mood: model.castMood) {
+        SpeakerLine(cast: model.speaker(for: exercise), mood: model.castMood) {
             if let sentence = model.sentence(for: exercise), sentence.en == text {
                 HintText(english: sentence, vocabulary: model.vocabulary, newWords: model.newWords,
                          only: model.tappable(in: exercise), lookUp: { spoken, words in
@@ -79,12 +79,12 @@ struct EnglishBubble: View {
 
 /// A bubble with a big speaker and a slow one, for listening.
 struct ListenBubble: View {
-    let exercise: Exercise
+    let cast: Cast
     var mood: CastMood = .neutral
     let play: (_ slow: Bool) -> Void
 
     var body: some View {
-        SpeakerLine(cast: Cast.pick(exercise.sentence ?? exercise.id), mood: mood, height: 160) {
+        SpeakerLine(cast: cast, mood: mood, height: 160) {
             HStack(spacing: 18) {
                 Button { play(false) } label: {
                     Image(systemName: "speaker.wave.3.fill")
@@ -240,7 +240,7 @@ struct MeaningExercise: View {
                 VStack(alignment: .leading, spacing: 22) {
                     ExerciseTitle(title: title, isNew: hasNewWord)
                     if isListening && !model.isShowingFeedback {
-                        ListenBubble(exercise: exercise, mood: model.castMood) { slow in play(slow: slow) }
+                        ListenBubble(cast: model.speaker(for: exercise), mood: model.castMood) { slow in play(slow: slow) }
                     } else {
                         SentenceBubble(exercise: exercise, text: exercise.prompt ?? sentence?.hr ?? "", model: model) { play() }
                     }
@@ -319,7 +319,7 @@ struct BuildExercise: View {
                 VStack(alignment: .leading, spacing: 22) {
                     ExerciseTitle(title: listening ? "Tap what you hear" : "Write this in Croatian")
                     if listening {
-                        ListenBubble(exercise: exercise, mood: model.castMood) { slow in play(slow: slow) }
+                        ListenBubble(cast: model.speaker(for: exercise), mood: model.castMood) { slow in play(slow: slow) }
                     } else if let en = exercise.en {
                         EnglishBubble(exercise: exercise, text: en, model: model)
                     }
@@ -415,7 +415,7 @@ struct TypeExercise: View {
                 VStack(alignment: .leading, spacing: 20) {
                     ExerciseTitle(title: isListening ? "Type what you hear" : "Write this in Croatian")
                     if isListening {
-                        ListenBubble(exercise: exercise, mood: model.castMood) { slow in play(slow: slow) }
+                        ListenBubble(cast: model.speaker(for: exercise), mood: model.castMood) { slow in play(slow: slow) }
                     } else if let en = exercise.en {
                         // The bubble may take the keyboard away; closing it brings it back.
                         EnglishBubble(exercise: exercise, text: en, model: model) {

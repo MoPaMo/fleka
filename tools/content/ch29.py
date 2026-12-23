@@ -183,7 +183,7 @@ CH = chapter(29, [
     X("Ljudi vole mog psa.", "People love my dog.", "people", pick=("Ljudi", ["Ljudi", "Ljude"]), mean=["My dog loves people."]),
 ], Story("Gosti dolaze", "Guests are coming",
     L("baka", "Danas dolaze gosti! Kolači su već na stolu.", "Guests are coming today! The cakes are already on the table."),
-    L("ana", "Tko dolazi, baka?", "Who's coming, Grandma?"),
+    L("luka", "Tko dolazi, baka?", "Who's coming, Grandma?"),
     L("baka", "Moji susjedi. Imaju velike pse!", "My neighbors. They have big dogs!",
       ask=("Who is coming to visit?", ["the neighbors and their dogs", "one neighbor with a cat"], "the neighbors and their dogs", "**Moji susjedi**, with velik**e** ps**e**.")),
     L("ivan", "Fleka ne voli velike pse.", "Fleka doesn't like big dogs."),

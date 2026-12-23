@@ -171,7 +171,7 @@ CH = chapter(25, [
       ask=("What has Ana noticed?", ["The door is open.", "The door is closed."], "The door is open.", "Vrata su otvoren**a**: one door, but plural.")),
     L("ivan", "Evo ga! Čije su te mačke?", "Here he is! Whose are those cats?", sense={"te": "te²"},
       ask=("Who is with Fleka?", ["cats", "one cat"], "cats", "mačk**e**: more than one.")),
-    L("ana", "Mačke se ne boje psa?", "The cats aren't afraid of the dog?"),
+    L("ivana", "Mačke se ne boje psa?", "The cats aren't afraid of the dog?"),
     L("baka", "Fleka ima moje naočale!", "Fleka has my glasses!",
       ask=("Where are the glasses?", ["Fleka has them.", "on the table"], "Fleka has them.", "Mystery solved.")),
     L(None, "Fleka i mačke se vole.", "Fleka and the cats love each other.", sense={"se": "se²"}),

@@ -8,7 +8,7 @@ A personal, Duolingo-style iPhone course for Croatian that follows [Easy Croatia
 - **Core logic:** `Core/` is a Swift package (answer checking, diacritics, form diagnosis, speech scoring, FSRS-6). Its tests run on Linux in CI.
 - **Content:** `content/chapters/*.json`, one file per EC chapter (1 to 30 so far). `content/ec-index.json` lists all EC chapters.
 - **Audio:** the iOS Croatian voice, offline, at the best quality installed on the phone. `tools/tts/generate_audio.py` can still record sentences with ElevenLabs (`content/audio/config.json`, off), should recordings ever come back.
-- **Art:** `python3 -I tools/art/draw_fleka.py App/Resources/Assets.xcassets` draws Fleka, the cast and the icons, one image per frame (`CAST_FRAMES`, `FLEKA_FRAMES`). `Cast.swift` in FlekaCore says when each frame shows.
+- **Art:** `python3 -I tools/art/draw_fleka.py App/Resources/Assets.xcassets` draws Fleka, the cast and the icons, one image per frame (`CAST_FRAMES`, `FLEKA_FRAMES`). `Cast.swift` in FlekaCore says when each frame shows, and who says which sentence: someone it suits.
 - **Grading model:** `tools/bakeoff/` compares Gemini models on 40 Croatian learner sentences.
 
 ## How a chapter teaches

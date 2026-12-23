@@ -55,6 +55,27 @@ final class CastTests: XCTestCase {
         XCTAssertEqual(MascotMood.allCases.map(\.loop.still), MascotMood.allCases.map(\.rawValue))
     }
 
+    func testEverySentenceSuitsItsSpeaker() throws {
+        let chapters = try ContentTests.loadChapters()
+        var seen: Set<Cast> = []
+        func speaker(_ hr: String) throws -> Cast {
+            Cast.speaker(of: try XCTUnwrap(chapters.flatMap(\.sentences).first { $0.hr == hr }, hr))
+        }
+        for sentence in chapters.flatMap(\.sentences) {
+            let cast = Cast.speaker(of: sentence)
+            seen.insert(cast)
+            if sentence.en.contains("(a woman") { XCTAssertTrue([.ana, .baka, .ivana].contains(cast), "\(cast.name): \(sentence.en)") }
+            if sentence.en.contains("(a man") { XCTAssertTrue([.ivan, .goran, .luka].contains(cast), "\(cast.name): \(sentence.en)") }
+            if !sentence.en.hasPrefix("My name is"), !sentence.en.hasPrefix("I'm"), !sentence.en.hasPrefix("We're") {
+                XCTAssertFalse(sentence.en.hasPrefix(cast.name + " "), "\(cast.name) says \(sentence.en)")
+            }
+        }
+        XCTAssertEqual(seen.count, Cast.allCases.count)
+        XCTAssertEqual(try speaker("Zovem se Ana."), .ana)
+        XCTAssertEqual(try speaker("Zovem se Ivana."), .ivana)
+        XCTAssertNotEqual(try speaker("Baku boli koljeno."), .baka)
+    }
+
     func testStoriesFindTheirSpeakers() {
         XCTAssertEqual(Cast(who: "baka"), .baka)
         XCTAssertEqual(Cast(who: "fleka"), .fleka)
