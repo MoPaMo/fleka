@@ -1,135 +1,119 @@
-import UIKit
+import CoreHaptics
 
-/// Haptic feedback, unless switched off in Settings.
+/// Haptic feedback, unless switched off in Fleka's Settings.
 ///
-/// The generators are kept, prepared ahead of time and attached to the app's window, as UIKit asks
-/// since iOS 17.5, so a tap is felt at once instead of after the Taptic Engine wakes up.
+/// Played with Core Haptics rather than UIKit's feedback generators: those go silent when System
+/// Haptics is off in iOS Settings, and Fleka's own switch should decide. Turning off Vibration under
+/// Accessibility still silences everything.
 @MainActor
 enum Haptics {
     private static var on: Bool { Settings.flag(Settings.haptics) }
 
-    @MainActor
-    private final class Engine {
-        let view: UIView?
-        let light: UIImpactFeedbackGenerator
-        let medium: UIImpactFeedbackGenerator
-        let heavy: UIImpactFeedbackGenerator
-        let notify: UINotificationFeedbackGenerator
-        let selection: UISelectionFeedbackGenerator
-
-        init(view: UIView?) {
-            self.view = view
-            if #available(iOS 17.5, *), let view {
-                light = UIImpactFeedbackGenerator(style: .light, view: view)
-                medium = UIImpactFeedbackGenerator(style: .medium, view: view)
-                heavy = UIImpactFeedbackGenerator(style: .heavy, view: view)
-                notify = UINotificationFeedbackGenerator(view: view)
-                selection = UISelectionFeedbackGenerator(view: view)
-            } else {
-                light = UIImpactFeedbackGenerator(style: .light)
-                medium = UIImpactFeedbackGenerator(style: .medium)
-                heavy = UIImpactFeedbackGenerator(style: .heavy)
-                notify = UINotificationFeedbackGenerator()
-                selection = UISelectionFeedbackGenerator()
-            }
-        }
-
-        private var point: CGPoint {
-            guard let view else { return .zero }
-            return CGPoint(x: view.bounds.midX, y: view.bounds.midY)
-        }
-
-        func prepare() {
-            light.prepare()
-            medium.prepare()
-            notify.prepare()
-            selection.prepare()
-        }
-
-        func impact(_ generator: UIImpactFeedbackGenerator, intensity: CGFloat) {
-            if #available(iOS 17.5, *), view != nil {
-                generator.impactOccurred(intensity: intensity, at: point)
-            } else {
-                generator.impactOccurred(intensity: intensity)
-            }
-            generator.prepare()
-        }
-
-        func notification(_ type: UINotificationFeedbackGenerator.FeedbackType) {
-            if #available(iOS 17.5, *), view != nil {
-                notify.notificationOccurred(type, at: point)
-            } else {
-                notify.notificationOccurred(type)
-            }
-            notify.prepare()
-        }
-
-        func selectionChanged() {
-            if #available(iOS 17.5, *), view != nil {
-                selection.selectionChanged(at: point)
-            } else {
-                selection.selectionChanged()
-            }
-            selection.prepare()
-        }
+    /// One knock: when it comes, how strong it is, and how crisp (1) or dull (0).
+    private struct Knock {
+        var at: TimeInterval = 0
+        let intensity: Float
+        let sharpness: Float
     }
 
-    private static var engine: Engine?
+    private static let supported = CHHapticEngine.capabilitiesForHardware().supportsHaptics
+    private static var engine: CHHapticEngine?
+    private static var running = false
+    /// Goes up with every new engine, so a late message from an old one is ignored.
+    private static var generation = 0
 
-    /// The generators for the key window, made again if the window changed.
-    private static var current: Engine {
-        let window = UIApplication.shared.connectedScenes
-            .compactMap { ($0 as? UIWindowScene)?.keyWindow }
-            .first
-        if let engine, engine.view === window { return engine }
-        let made = Engine(view: window)
+    /// The engine, started. iOS stops it in the background, after a call or when idle; then it starts again here.
+    private static func startedEngine() throws -> CHHapticEngine {
+        if let engine {
+            if !running {
+                try engine.start()
+                running = true
+            }
+            return engine
+        }
+        let made = try CHHapticEngine()
+        made.playsHapticsOnly = true  // stays out of the way of the voice and the microphone
+        made.isAutoShutdownEnabled = true
+        generation += 1
+        let current = generation
+        // Both handlers are called on a thread of Core Haptics' own.
+        made.stoppedHandler = { @Sendable _ in
+            Task { @MainActor in if generation == current { running = false } }
+        }
+        made.resetHandler = { @Sendable in
+            Task { @MainActor in if generation == current { running = false } }
+        }
+        try made.start()
         engine = made
+        running = true
         return made
     }
 
-    /// Wakes the Taptic Engine, e.g. when a lesson starts.
+    private static func play(_ knocks: [Knock]) {
+        guard on, supported else { return }
+        do {
+            try start(knocks)
+        } catch {
+            // The engine may have stopped without a word yet: once more with a new one.
+            engine = nil
+            running = false
+            try? start(knocks)
+        }
+    }
+
+    private static func start(_ knocks: [Knock]) throws {
+        let events = knocks.map { knock in
+            CHHapticEvent(
+                eventType: .hapticTransient,
+                parameters: [
+                    CHHapticEventParameter(parameterID: .hapticIntensity, value: knock.intensity),
+                    CHHapticEventParameter(parameterID: .hapticSharpness, value: knock.sharpness),
+                ],
+                relativeTime: knock.at
+            )
+        }
+        let pattern = try CHHapticPattern(events: events, parameters: [])
+        try startedEngine().makePlayer(with: pattern).start(atTime: CHHapticTimeImmediate)
+    }
+
+    /// Starts the engine ahead of time, e.g. when a lesson opens, so the first tap is felt at once.
     static func prepare() {
-        guard on else { return }
-        current.prepare()
+        guard on, supported else { return }
+        _ = try? startedEngine()
     }
 
     /// A tile, an option or a card.
-    static func tap() {
-        guard on else { return }
-        current.impact(current.light, intensity: 1)
-    }
+    static func tap() { play([Knock(intensity: 0.6, sharpness: 0.6)]) }
 
     /// A big button going down.
-    static func press() {
-        guard on else { return }
-        current.impact(current.medium, intensity: 0.75)
-    }
+    static func press() { play([Knock(intensity: 0.7, sharpness: 0.45)]) }
 
     /// Switching tabs, pages or a toggle.
-    static func select() {
-        guard on else { return }
-        current.selectionChanged()
-    }
+    static func select() { play([Knock(intensity: 0.45, sharpness: 0.8)]) }
 
+    /// Two knocks, the second stronger.
     static func success() {
-        guard on else { return }
-        current.notification(.success)
+        play([Knock(intensity: 0.65, sharpness: 0.5), Knock(at: 0.13, intensity: 1, sharpness: 0.6)])
     }
 
+    /// A quick stutter that ends on a softer knock.
     static func error() {
-        guard on else { return }
-        current.notification(.error)
+        play([
+            Knock(intensity: 0.8, sharpness: 0.4),
+            Knock(at: 0.09, intensity: 0.8, sharpness: 0.4),
+            Knock(at: 0.18, intensity: 1, sharpness: 0.3),
+            Knock(at: 0.3, intensity: 0.55, sharpness: 0.3),
+        ])
     }
 
-    static func heavy() {
-        guard on else { return }
-        current.impact(current.heavy, intensity: 1)
-    }
+    static func heavy() { play([Knock(intensity: 1, sharpness: 0.3)]) }
 
     /// A finished lesson, a new stamp, a level: a knock, then a success buzz.
     static func celebrate() {
-        guard on else { return }
-        current.impact(current.heavy, intensity: 1)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { success() }
+        play([
+            Knock(intensity: 1, sharpness: 0.3),
+            Knock(at: 0.2, intensity: 0.65, sharpness: 0.5),
+            Knock(at: 0.33, intensity: 1, sharpness: 0.6),
+        ])
     }
 }

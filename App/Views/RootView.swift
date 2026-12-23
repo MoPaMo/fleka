@@ -54,6 +54,7 @@ struct RootView: View {
         .onAppear(perform: launch)
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
+                Haptics.prepare()
                 refreshReminders()
                 checkCourse()
             }
