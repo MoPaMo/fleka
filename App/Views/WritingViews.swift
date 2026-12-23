@@ -88,7 +88,7 @@ struct WritingView: View {
                     Text("\(Journey.stop(chapter: chapter.number).town) · EC \(chapter.number)")
                         .capsLabel(Theme.unitText(chapter.unit), size: 14)
                     ExerciseTitle(title: "Write in Croatian")
-                    SpeakerLine(cast: Cast.pick(prompt.id)) {
+                    SpeakerLine(cast: Cast.pick(prompt.id), mood: checking ? .thinking : result?.isCorrect == true ? .happy : .neutral) {
                         Text(prompt.task)
                             .font(Theme.font(19, .medium, relativeTo: .title3))
                             .foregroundStyle(Theme.ink)

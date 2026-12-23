@@ -1,0 +1,104 @@
+import Foundation
+
+/// What a cast member is doing: nothing much, waiting for your answer, working something out, or reacting to it.
+public enum CastMood: Equatable, Sendable {
+    case neutral, waiting, thinking, happy, sad
+}
+
+/// Everyone who says the lesson sentences. The raw value is their image; tools/art/draw_fleka.py draws them.
+public enum Cast: String, CaseIterable, Sendable {
+    case ana = "CastAna", ivan = "CastIvan", baka = "CastBaka", fleka = "Fleka"
+    case goran = "CastGoran", ivana = "CastIvana", luka = "CastLuka"
+
+    /// Whoever a story line names, which is their image without "Cast": ana, goran, fleka. Nil is the narrator.
+    public init?(who: String?) {
+        guard let cast = Self.allCases.first(where: { $0.rawValue.replacingOccurrences(of: "Cast", with: "").lowercased() == who })
+        else { return nil }
+        self = cast
+    }
+
+    public var name: String {
+        switch self {
+        case .ana: return "Ana"
+        case .ivan: return "Ivan"
+        case .baka: return "Baka Mara"
+        case .fleka: return "Fleka"
+        case .goran: return "Goran"
+        case .ivana: return "Ivana"
+        case .luka: return "Luka"
+        }
+    }
+
+    /// The same speaker for the same sentence, every time.
+    public static func pick(_ key: String) -> Cast {
+        var hash: UInt32 = 2_166_136_261
+        for byte in key.utf8 { hash = (hash ^ UInt32(byte)) &* 16_777_619 }
+        return allCases[Int(hash % UInt32(allCases.count))]
+    }
+
+    /// The image for a frame: CastAna, CastAnaBlink, CastAnaHappy2.
+    public func image(_ frame: String) -> String {
+        rawValue + (self == .fleka && frame == "Sad" ? "Oops" : frame)
+    }
+
+    // MARK: - How they move
+
+    private typealias Frame = SpriteLoop.Frame
+
+    private static let blinks = [Frame("", 3.4), Frame("Blink", 0.13), Frame("", 4.3), Frame("Blink", 0.11), Frame("", 0.16), Frame("Blink", 0.11)]
+
+    /// Still, apart from a blink now and then.
+    public static let rest = SpriteLoop(cycle: blinks)
+    /// The mouth while the voice reads: uneven, like syllables.
+    public static let talk = SpriteLoop(cycle: [Frame("Talk", 0.18), Frame("", 0.13), Frame("Oh", 0.18), Frame("Talk", 0.2), Frame("", 0.16),
+                                                Frame("Talk", 0.17), Frame("Oh", 0.2), Frame("", 0.22)])
+
+    /// Their own small habit: Ana waves, Ivan's fish wriggles, Goran nods off.
+    private var habit: [Frame] {
+        func again(_ count: Int, _ idle: Double, _ rest: Double) -> [Frame] {
+            SpriteLoop.times(count, [Frame("Idle", idle), Frame("", rest)])
+        }
+        switch self {
+        case .ana: return again(3, 0.3, 0.24)
+        case .ivan: return again(4, 0.12, 0.12)
+        case .baka: return again(3, 0.22, 0.2)
+        case .fleka: return again(1, 1.6, 0.4)
+        case .goran: return again(1, 2.6, 0.4)
+        case .ivana: return again(4, 0.45, 0.45)
+        case .luka: return again(4, 0.34, 0.34)
+        }
+    }
+
+    /// `fidgets` adds the habit every ten seconds or so, for the path, where nothing else is going on.
+    public func loop(_ mood: CastMood, talking: Bool = false, fidgets: Bool = false) -> SpriteLoop {
+        switch mood {
+        case .happy: return SpriteLoop(once: SpriteLoop.times(3, [Frame("Happy", 0.28), Frame("Happy2", 0.22)]), cycle: [Frame("Happy", 1)])
+        case .sad: return SpriteLoop(cycle: [Frame("Sad", 1)])
+        case .thinking: return SpriteLoop(cycle: [Frame("Think", 1)])
+        case .neutral, .waiting:
+            if talking { return Self.talk }
+            // If you take your time over a question, they think along.
+            if mood == .waiting { return SpriteLoop(once: Self.blinks + Self.blinks, cycle: [Frame("Think", 4)] + Self.blinks) }
+            return fidgets ? SpriteLoop(cycle: Self.blinks + [Frame("", 1.4)] + habit) : Self.rest
+        }
+    }
+}
+
+/// Big Fleka, after a lesson and on the home screens: he hops for joy a few times, then sits and wags his tail.
+public enum MascotMood: String, CaseIterable, Sendable {
+    case neutral = "", happy = "Happy", oops = "Oops", cheer = "Cheer", love = "Love"
+
+    public func image(_ frame: String) -> String { "Fleka" + frame }
+
+    public var loop: SpriteLoop {
+        typealias Frame = SpriteLoop.Frame
+        let wag = SpriteLoop.times(3, [Frame("Happy", 0.26), Frame("Happy2", 0.22)]) + [Frame("Happy", 3.2)]
+        switch self {
+        case .neutral: return Cast.rest
+        case .happy: return SpriteLoop(cycle: wag)
+        case .oops: return SpriteLoop(cycle: [Frame("Oops", 1)])
+        case .cheer: return SpriteLoop(once: SpriteLoop.times(5, [Frame("Cheer", 0.36), Frame("Cheer2", 0.3)]), cycle: wag)
+        case .love: return SpriteLoop(cycle: [Frame("Love", 0.7), Frame("Love2", 0.6)])
+        }
+    }
+}

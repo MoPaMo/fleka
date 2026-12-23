@@ -159,10 +159,10 @@ final class LessonModel: ObservableObject {
 
     var current: Exercise? { index < queue.count ? queue[index] : nil }
 
-    /// The speaker's face: pleased after a right answer, sorry after a wrong one.
+    /// The speaker's face: waiting for your answer, pleased when it's right, sorry when it's wrong.
     var castMood: CastMood {
         if case let .feedback(feedback) = phase { return feedback.correct ? .happy : .sad }
-        return .neutral
+        return .waiting
     }
     var isShowingFeedback: Bool { if case .feedback = phase { return true }; return false }
     var progress: Double {

@@ -273,8 +273,12 @@ struct JourneyTopBar: View {
             .accessibilityLabel("\(streak) day streak\(practised ? "" : ", not practised today")")
             Button { router.tab = .quests } label: {
                 HStack(spacing: 5) {
-                    Image(systemName: "snowflake").font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(progress.streakFreezes > 0 ? Theme.ice : Theme.stone)
+                    Image("Freeze")
+                        .resizable()
+                        .renderingMode(progress.streakFreezes > 0 ? .original : .template)
+                        .scaledToFit()
+                        .foregroundStyle(Theme.stone)
+                        .frame(width: 26, height: 26)
                     Text("\(progress.streakFreezes)").foregroundStyle(progress.streakFreezes > 0 ? Theme.ice : Theme.muted)
                 }
             }

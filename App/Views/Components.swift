@@ -262,12 +262,32 @@ struct Tag: View {
     }
 }
 
-/// A treasure chest, closed or open.
+/// A treasure chest: closed, with the lid just lifting, or open.
 struct ChestImage: View {
     var open = false
+    var ajar = false
 
     var body: some View {
-        Image(open ? "ChestOpen" : "Chest").resizable().scaledToFit().accessibilityHidden(true)
+        Image(open ? "ChestOpen" : ajar ? "ChestAjar" : "Chest").resizable().scaledToFit().accessibilityHidden(true)
+    }
+}
+
+/// The streak flame with its face, flickering; its grey outline until you've practised today.
+struct FlameView: View {
+    var lit = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private static let flicker = SpriteLoop(cycle: [.init("", 0.55), .init("2", 0.45)])
+
+    var body: some View {
+        Group {
+            if lit && !reduceMotion {
+                SpriteView(loop: Self.flicker) { "FlameFace" + $0 }
+            } else {
+                Image("FlameFace").resizable().renderingMode(lit ? .original : .template).scaledToFit().foregroundStyle(Theme.stone)
+            }
+        }
+        .accessibilityHidden(true)
     }
 }
 
@@ -300,29 +320,29 @@ struct LessonProgressBar: View {
     }
 }
 
-/// Fleka the Dalmatian in his captain's cap, in five moods: a small hop when he turns up, then he just breathes.
+/// Fleka the Dalmatian in his captain's cap, in five moods: a small hop when he turns up, then he breathes and wags his tail.
 struct Mascot: View {
-    enum Mood: String {
-        case neutral = "Fleka", happy = "FlekaHappy", oops = "FlekaOops", cheer = "FlekaCheer", love = "FlekaLove"
-    }
-
-    var mood: Mood = .neutral
+    var mood: MascotMood = .neutral
     @State private var landed = false
     @State private var breathe = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        Image(mood.rawValue)
-            .resizable()
-            .scaledToFit()
-            .scaleEffect(x: 1, y: breathe ? 1.012 : 1, anchor: .bottom)
-            .scaleEffect(landed || reduceMotion ? 1 : 0.92, anchor: .bottom)
-            .onAppear {
-                guard !reduceMotion else { return }
-                withAnimation(.spring(response: 0.5, dampingFraction: 0.55)) { landed = true }
-                withAnimation(.easeInOut(duration: 2.6).repeatForever(autoreverses: true)) { breathe = true }
+        Group {
+            if reduceMotion {
+                Image(mood.image(mood.loop.still)).resizable().scaledToFit()
+            } else {
+                SpriteView(loop: mood.loop, image: mood.image)
             }
-            .accessibilityHidden(true)
+        }
+        .scaleEffect(x: 1, y: breathe ? 1.012 : 1, anchor: .bottom)
+        .scaleEffect(landed || reduceMotion ? 1 : 0.92, anchor: .bottom)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.55)) { landed = true }
+            withAnimation(.easeInOut(duration: 2.6).repeatForever(autoreverses: true)) { breathe = true }
+        }
+        .accessibilityHidden(true)
     }
 }
 

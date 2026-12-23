@@ -1,59 +1,40 @@
 import SwiftUI
 import FlekaCore
 
-/// How a cast member looks right now: talking, pleased with your answer, or sorry it was wrong.
-enum CastMood: Equatable {
-    case neutral, happy, sad
+/// Wakes a TimelineView only when the drawing changes, so a resting character costs nothing between blinks.
+struct SpriteSchedule: TimelineSchedule {
+    let loop: SpriteLoop
+    let start: Date
+
+    func entries(from startDate: Date, mode: TimelineScheduleMode) -> AnyIterator<Date> {
+        var time: Double?
+        return AnyIterator {
+            guard let last = time else {
+                time = startDate.timeIntervalSince(start)
+                return startDate
+            }
+            guard let next = loop.change(after: last) else { return nil }
+            time = next
+            return start.addingTimeInterval(next)
+        }
+    }
 }
 
-/// Everyone who says the lesson sentences. The raw value is their image; tools/art/draw_fleka.py draws them.
-enum Cast: String, CaseIterable {
-    case ana = "CastAna", ivan = "CastIvan", baka = "CastBaka", fleka = "Fleka"
-    case goran = "CastGoran", ivana = "CastIvana", luka = "CastLuka"
+/// Plays a loop of drawings from its beginning; a new loop starts over.
+struct SpriteView: View {
+    let loop: SpriteLoop
+    /// Seconds to skip, so that two characters side by side don't blink together.
+    var ahead: Double = 0
+    let image: (String) -> String
+    @State private var start = Date.now
 
-    /// Whoever a story line names, which is their image without "Cast": ana, goran, fleka. Nil is the narrator.
-    init?(who: String?) {
-        guard let cast = Self.allCases.first(where: { $0.rawValue.replacingOccurrences(of: "Cast", with: "").lowercased() == who })
-        else { return nil }
-        self = cast
-    }
-
-    var name: String {
-        switch self {
-        case .ana: return "Ana"
-        case .ivan: return "Ivan"
-        case .baka: return "Baka Mara"
-        case .fleka: return "Fleka"
-        case .goran: return "Goran"
-        case .ivana: return "Ivana"
-        case .luka: return "Luka"
+    var body: some View {
+        let begun = start.addingTimeInterval(-ahead)
+        TimelineView(SpriteSchedule(loop: loop, start: begun)) { context in
+            // A hair later than the change itself, in case the date was rounded down.
+            Image(image(loop.name(at: context.date.timeIntervalSince(begun) + 0.005))).resizable().scaledToFit()
         }
-    }
-
-    /// The mouth-open frame shown every other beat while the voice reads: the same pose, so nothing else moves.
-    var talkImage: String { rawValue + "Talk" }
-
-    /// The image for a mood: CastAna, CastAnaHappy, CastAnaSad; Fleka has moods of his own.
-    func image(_ mood: CastMood) -> String {
-        if self == .fleka {
-            switch mood {
-            case .neutral: return "Fleka"
-            case .happy: return "FlekaHappy"
-            case .sad: return "FlekaOops"
-            }
-        }
-        switch mood {
-        case .neutral: return rawValue
-        case .happy: return rawValue + "Happy"
-        case .sad: return rawValue + "Sad"
-        }
-    }
-
-    /// The same speaker for the same sentence, every time.
-    static func pick(_ key: String) -> Cast {
-        var hash: UInt32 = 2_166_136_261
-        for byte in key.utf8 { hash = (hash ^ UInt32(byte)) &* 16_777_619 }
-        return allCases[Int(hash % UInt32(allCases.count))]
+        .onChange(of: loop) { _, _ in start = .now }
     }
 }
 
@@ -64,7 +45,7 @@ struct CharacterView: View {
     var silhouette = false
     /// Face left instead of right.
     var mirrored = false
-    /// Breathe gently while idle.
+    /// With nothing else going on: breathe, and now and then do something typical.
     var idle = false
     /// Move the mouth, while the voice reads their line.
     var talking = false
@@ -72,30 +53,26 @@ struct CharacterView: View {
     @State private var breathe = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    /// Mouth open or closed, beat by beat: uneven, like syllables.
-    private static let syllables = [true, false, true, true, false, true, false, false]
     /// CI recordings: -talk moves the mouth without a voice.
     private static let alwaysTalks = ProcessInfo.processInfo.arguments.contains("-talk")
 
     var body: some View {
         Group {
             if silhouette {
-                Image(cast.image(.neutral)).resizable().renderingMode(.template).scaledToFit().foregroundStyle(Theme.stone)
-            } else if (talking || Self.alwaysTalks) && mood == .neutral && !reduceMotion {
-                TimelineView(.periodic(from: .now, by: 0.18)) { context in
-                    let beat = Int(context.date.timeIntervalSinceReferenceDate / 0.18) % Self.syllables.count
-                    Image(Self.syllables[beat] ? cast.talkImage : cast.image(.neutral)).resizable().scaledToFit()
-                }
+                Image(cast.image("")).resizable().renderingMode(.template).scaledToFit().foregroundStyle(Theme.stone)
+            } else if reduceMotion {
+                Image(cast.image(cast.loop(mood).still)).resizable().scaledToFit()
             } else {
-                Image(cast.image(mood)).resizable().scaledToFit()
+                SpriteView(loop: cast.loop(mood, talking: talking || Self.alwaysTalks, fidgets: idle),
+                           ahead: idle ? Double(Cast.allCases.firstIndex(of: cast) ?? 0) * 1.3 : 0, image: cast.image)
             }
         }
         .scaleEffect(x: mirrored ? -1 : 1, y: 1)
         .scaleEffect(x: 1, y: breathe ? 1.015 : 1, anchor: .bottom)
         .scaleEffect(pop ? 1.04 : 1, anchor: .bottom)
         .accessibilityHidden(true)
-        .onChange(of: mood) { _, _ in
-            guard !reduceMotion else { return }
+        .onChange(of: mood) { _, new in
+            guard !reduceMotion, new == .happy || new == .sad else { return }
             withAnimation(.easeOut(duration: 0.15)) { pop = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
                 withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) { pop = false }
