@@ -1438,9 +1438,9 @@ def icon_flag(ctx, mood=None):
 def icon_fleka(ctx, mood=None):
     ctx.save()
     ctx.translate(100, 102)
-    ctx.scale(0.218, 0.218)
+    ctx.scale(0.226, 0.226)
     ctx.translate(-512, -338)
-    fleka_head(ctx, "happy")
+    fleka_head(ctx, "talk")  # ears down, so the face can be bigger
     ctx.restore()
 
 
