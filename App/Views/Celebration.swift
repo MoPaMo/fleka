@@ -44,12 +44,9 @@ struct StreakPage: View {
     var body: some View {
         VStack(spacing: 18) {
             Spacer(minLength: 20)
-            Image("Flame")
-                .resizable()
-                .scaledToFit()
+            FlameView()
                 .frame(width: 160, height: 160)
-                .scaleEffect(pop ? 1 : 0.6)
-                .accessibilityHidden(true)
+                .scaleEffect(pop ? 1 : 0.6, anchor: .bottom)
             Text("\(streak)").font(Theme.heading(72, relativeTo: .largeTitle)).foregroundStyle(Theme.orangeText)
             Text("day streak!").font(Theme.heading(28, relativeTo: .title)).foregroundStyle(Theme.ink)
             WeekStrip(progress: progress)

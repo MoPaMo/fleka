@@ -18,8 +18,6 @@ struct QuestsView: View {
                     DailyQuests(quests: progress.quests(now: .now), canOpen: progress.canOpenChest(now: .now),
                                 opened: progress.chestsOpened.contains(CourseProgress.day(.now, .current))) {
                         if let reward = store.openChest() {
-                            SoundFX.shared.play(.chest)
-                            Haptics.success()
                             withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { chestReward = reward }
                         }
                     }
@@ -135,13 +133,7 @@ struct StreakCard: View {
                     Text("day streak").font(Theme.font(17, .heavy, relativeTo: .headline)).foregroundStyle(Theme.inkSoft)
                 }
                 Spacer()
-                Image("Flame")
-                    .resizable()
-                    .renderingMode(practised ? .original : .template)
-                    .scaledToFit()
-                    .foregroundStyle(Theme.stone)
-                    .frame(width: 72, height: 72)
-                    .accessibilityHidden(true)
+                FlameView(lit: practised).frame(width: 72, height: 72)
             }
             WeekStrip(progress: progress)
             HStack(spacing: 18) {
@@ -272,35 +264,60 @@ struct DailyQuests: View {
 
 // MARK: - Chest
 
+/// The chest rattles, the lid lifts, and it bursts open.
 struct ChestOverlay: View {
     let reward: ChestReward
     let done: () -> Void
-    @State private var pop = false
+    @State private var rattle = false
+    @State private var ajar = false
+    @State private var open = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
             Color.black.opacity(0.6).ignoresSafeArea()
             VStack(spacing: 18) {
-                ChestImage(open: true).frame(width: 150, height: 150)
-                    .scaleEffect(pop ? 1.08 : 0.6)
-                Text("+\(reward.xp) XP").font(Theme.heading(44, relativeTo: .largeTitle)).foregroundStyle(Theme.goldText)
-                if reward.freeze {
-                    Label("+1 streak freeze", systemImage: "snowflake").font(Theme.font(19, .heavy, relativeTo: .title3))
-                        .foregroundStyle(Theme.ice)
+                ChestImage(open: open, ajar: ajar).frame(width: 150, height: 150)
+                    .rotationEffect(.degrees(rattle ? 4 : 0), anchor: .bottom)
+                    .scaleEffect(open ? 1.08 : 0.92, anchor: .bottom)
+                Group {
+                    Text("+\(reward.xp) XP").font(Theme.heading(44, relativeTo: .largeTitle)).foregroundStyle(Theme.goldText)
+                    if reward.freeze {
+                        HStack(spacing: 8) {
+                            Image("Freeze").resizable().scaledToFit().frame(width: 26, height: 26)
+                            Text("+1 streak freeze").font(Theme.font(19, .heavy, relativeTo: .title3)).foregroundStyle(Theme.ice)
+                        }
+                    }
                 }
+                .opacity(open ? 1 : 0)
                 Button("Continue", action: done)
                     .buttonStyle(ChunkyButtonStyle())
                     .frame(maxWidth: 280)
+                    .opacity(open ? 1 : 0)
             }
             .padding(28)
             .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Theme.bg))
             .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.line, lineWidth: 2))
             .padding(30)
-            ConfettiView()
+            if open { ConfettiView() }
         }
         .onAppear {
-            withAnimation(.spring(response: 0.45, dampingFraction: 0.5)) { pop = true }
+            if reduceMotion { burst() } else {
+                withAnimation(.easeInOut(duration: 0.08).repeatCount(5, autoreverses: true)) { rattle = true }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                    rattle = false
+                    ajar = true
+                    Haptics.tap()
+                }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.75) { burst() }
+            }
             AccessibilityNotification.Announcement("Chest opened: \(reward.xp) XP\(reward.freeze ? " and a streak freeze" : "")").post()
         }
+    }
+
+    private func burst() {
+        SoundFX.shared.play(.chest)
+        Haptics.success()
+        withAnimation(.spring(response: 0.45, dampingFraction: 0.5)) { open = true }
     }
 }

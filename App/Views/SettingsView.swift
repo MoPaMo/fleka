@@ -140,7 +140,7 @@ struct SettingsView: View {
                     LabeledContent("Version", value: "\(Self.version), course \(content.version)")
                     Link("Easy Croatian, the course Fleka follows", destination: URL(string: "https://www.easy-croatian.com/")!)
                     Link("Source code on GitHub", destination: URL(string: "https://github.com/MoPaMo/fleka")!)
-                    Text("Fleka is an unofficial companion to Easy Croatian. Ana, Ivan, Baka Mara and Fleka are drawn for this app.")
+                    Text("Fleka is an unofficial companion to Easy Croatian. Fleka and the rest of the cast are drawn for this app.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

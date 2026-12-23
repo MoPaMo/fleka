@@ -93,15 +93,7 @@ struct StoryLineView: View {
     @EnvironmentObject var speaker: Speaker
     @State private var showEnglish = false
 
-    private var cast: Cast? {
-        switch line.who {
-        case "ana": return .ana
-        case "ivan": return .ivan
-        case "baka": return .baka
-        case "fleka": return .fleka
-        default: return nil
-        }
-    }
+    private var cast: Cast? { Cast(who: line.who) }
 
     var body: some View {
         if let cast {

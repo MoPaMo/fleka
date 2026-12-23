@@ -155,7 +155,7 @@ final class CurriculumTests: XCTestCase {
             XCTAssertGreaterThanOrEqual(story.questions, 2, "\(chapter.id): ask something")
             XCTAssertEqual(Set(story.lines.map(\.id)).count, story.lines.count)
             for line in story.lines {
-                if let who = line.who { XCTAssertTrue(["ana", "ivan", "baka", "fleka"].contains(who), "\(line.id): who is \(who)?") }
+                if let who = line.who { XCTAssertNotNil(Cast(who: who), "\(line.id): who is \(who)?") }
                 if let ask = line.ask { XCTAssertTrue(ask.options.contains(ask.answer), line.id) }
             }
             let new = Set(story.lines.flatMap { Self.vocabulary.lemmas(in: $0.hr, senses: $0.senses) }).subtracting(known)

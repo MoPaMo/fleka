@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Draw Fleka the Dalmatian, the cast who speak the lessons, the icons and the app icon, in a flat style:
-no outlines, simple rounded shapes, one darker tone for shading, big heads and a soft ground shadow.
+"""Draw Fleka the Dalmatian, the cast who speak the lessons, the icons and the app icon.
+
+The characters are flat and geometric: no outlines, gradients or shading; a big head on a small body; each one built
+from a few blocks with a silhouette and a colour of their own; and a pose with some attitude. One darker tone of a
+colour is allowed where two parts of the same colour would run together. The icons follow the same rules.
 
 Usage: python3 -I tools/art/draw_fleka.py <assets.xcassets dir>
-Writes Fleka, FlekaTalk, FlekaHappy, FlekaCheer, FlekaOops and FlekaLove; CastAna, CastIvan and CastBaka, each with
-Happy, Sad and Talk (mouth open) variants; the tab icons, the flag and the chests; LaunchMascot, the LaunchBackground colour,
-and AppIcon.appiconset/AppIcon-1024.png.
+Writes one image per frame: CastAna, CastAnaBlink, CastAnaTalk and so on for each of CAST_DRAW and CAST_FRAMES, Fleka's
+FLEKA_IMAGES, and the ICONS; also LaunchMascot, the LaunchBackground colour, and AppIcon.appiconset/AppIcon-1024.png.
+Core/Sources/FlekaCore/Cast.swift plays the frames; its tests check that every frame it asks for is drawn.
 Needs: pip install cairocffi pillow
 """
 import io
@@ -13,6 +16,7 @@ import json
 import math
 import os
 import sys
+from contextlib import contextmanager
 
 import cairocffi as cairo
 
@@ -22,11 +26,11 @@ def hex_rgb(value):
 
 
 WHITE = (1, 1, 1)
-PUPIL = hex_rgb(0x3C3C3C)
-MOUTH = hex_rgb(0x6E2730)
-TONGUE = hex_rgb(0xFF8696)
-BLUSH = hex_rgb(0xFF8A8A)
-DROP = hex_rgb(0x8AD8FF)
+INK = hex_rgb(0x454852)  # black hair, spots and trousers: light enough to show on the dark background
+PUPIL = hex_rgb(0x36373F)
+MOUTH = hex_rgb(0x8E2436)
+TONGUE = hex_rgb(0xFF7F8A)
+DROP = hex_rgb(0x7FD3FF)
 GOLD = hex_rgb(0xFFC800)
 GOLD_SH = hex_rgb(0xE6A700)
 
@@ -61,6 +65,39 @@ def poly(ctx, points):
     ctx.close_path()
 
 
+def corners(ctx, points):
+    """A closed shape from (x, y, radius) corners. Radii that don't fit an edge shrink to share it; inward corners work too."""
+    n = len(points)
+    spec = []
+    for i, (x, y, r) in enumerate(points):
+        (x0, y0, _), (x2, y2, _) = points[i - 1], points[(i + 1) % n]
+        la, lb = math.hypot(x0 - x, y0 - y), math.hypot(x2 - x, y2 - y)
+        a, b = ((x0 - x) / la, (y0 - y) / la), ((x2 - x) / lb, (y2 - y) / lb)
+        angle = math.acos(max(-1.0, min(1.0, a[0] * b[0] + a[1] * b[1])))
+        spec.append([x, y, a, b, angle, r / max(1e-6, math.tan(angle / 2)), lb])
+    shrink = [1.0] * n
+    for i in range(n):
+        j, total = (i + 1) % n, spec[i][5] + spec[(i + 1) % n][5]
+        if total > spec[i][6]:
+            shrink[i] = min(shrink[i], spec[i][6] / total)
+            shrink[j] = min(shrink[j], spec[i][6] / total)
+    ctx.new_sub_path()
+    for (x, y, a, b, angle, d, _), s in zip(spec, shrink):
+        d *= s
+        r = d * math.tan(angle / 2)
+        if r < 0.5 or math.pi - angle < 1e-3:
+            ctx.line_to(x, y)
+            continue
+        mx, my = a[0] + b[0], a[1] + b[1]
+        k = r / math.sin(angle / 2) / math.hypot(mx, my)
+        cx, cy = x + mx * k, y + my * k
+        start = math.atan2(y + a[1] * d - cy, x + a[0] * d - cx)
+        end = math.atan2(y + b[1] * d - cy, x + b[0] * d - cx)
+        clockwise = a[1] * b[0] - a[0] * b[1] > 0
+        (ctx.arc if clockwise else ctx.arc_negative)(cx, cy, r, start, end)
+    ctx.close_path()
+
+
 def fill(ctx, rgb, alpha=1.0):
     ctx.set_source_rgba(rgb[0], rgb[1], rgb[2], alpha)
     ctx.fill()
@@ -74,8 +111,53 @@ def stroke(ctx, rgb, width, alpha=1.0):
     ctx.stroke()
 
 
+def block(ctx, rgb, *points):
+    corners(ctx, points)
+    fill(ctx, rgb)
+
+
+def disc(ctx, rgb, x, y, rx, ry=None, degrees=0.0):
+    ellipse(ctx, x, y, rx, ry or rx, math.radians(degrees))
+    fill(ctx, rgb)
+
+
+def pill(ctx, rgb, x0, y0, x1, y1, width):
+    ctx.move_to(x0, y0)
+    ctx.line_to(x1, y1)
+    stroke(ctx, rgb, width)
+
+
+def curve(ctx, rgb, width, start, *segments):
+    """A line of cubic segments, each six numbers, with round ends."""
+    ctx.move_to(*start)
+    for s in segments:
+        ctx.curve_to(*s)
+    stroke(ctx, rgb, width)
+
+
+@contextmanager
+def turned(ctx, x=0.0, y=0.0, degrees=0.0, dx=0.0, dy=0.0):
+    """What is drawn inside is turned around (x, y) and moved by (dx, dy)."""
+    ctx.save()
+    ctx.translate(x + dx, y + dy)
+    ctx.rotate(math.radians(degrees))
+    ctx.translate(-x, -y)
+    yield
+    ctx.restore()
+
+
+@contextmanager
+def inside(ctx, *points):
+    """What is drawn inside stays within a shape."""
+    ctx.save()
+    corners(ctx, points)
+    ctx.clip()
+    yield
+    ctx.restore()
+
+
 def shaded(ctx, path, base, shade, dx=-18, dy=-10):
-    """Fill a shape in its base colour with a crescent of shade on the lower right."""
+    """Icons only: a shape in its base colour with a crescent of shade on the lower right."""
     ctx.save()
     path(ctx)
     ctx.clip()
@@ -87,16 +169,10 @@ def shaded(ctx, path, base, shade, dx=-18, dy=-10):
     ctx.restore()
 
 
-def limb(ctx, a, b, c, width, rgb):
-    """A bent limb: from a through a bend near b to c, with round ends."""
-    ctx.move_to(*a)
-    ctx.curve_to(b[0], b[1], b[0], b[1], c[0], c[1])
-    stroke(ctx, rgb, width)
-
-
-def ground(ctx, cx, cy, w, h=22):
-    rrect(ctx, cx - w / 2, cy - h / 2, w, h, h / 2)
-    fill(ctx, (0, 0, 0), 0.09)
+def ground(ctx, cx, w, y=698, h=22):
+    """The flat shadow. Grey rather than black, so it shows in dark mode too."""
+    rrect(ctx, cx - w / 2, y - h / 2, w, h, h / 2)
+    fill(ctx, hex_rgb(0x8597A3), 0.26)
 
 
 def sparkle(ctx, cx, cy, r, rgb=GOLD):
@@ -109,7 +185,7 @@ def sparkle(ctx, cx, cy, r, rgb=GOLD):
     fill(ctx, rgb)
 
 
-def heart(ctx, cx, cy, s, rgb, angle=0.0):
+def heart_path(ctx, cx, cy, s, angle=0.0):
     ctx.save()
     ctx.translate(cx, cy)
     ctx.rotate(angle)
@@ -119,669 +195,1073 @@ def heart(ctx, cx, cy, s, rgb, angle=0.0):
     ctx.curve_to(1.05, -1.05, 1.25, 0.05, 0, 0.9)
     ctx.close_path()
     ctx.restore()
+
+
+def heart(ctx, cx, cy, s, rgb, angle=0.0):
+    heart_path(ctx, cx, cy, s, angle)
     fill(ctx, rgb)
 
 
-def drop(ctx, cx, cy, s):
+def drop(ctx, cx, cy, s, rgb=DROP):
     ctx.move_to(cx, cy - s)
     ctx.curve_to(cx + s * 0.9, cy + s * 0.1, cx + s * 0.7, cy + s, cx, cy + s)
     ctx.curve_to(cx - s * 0.7, cy + s, cx - s * 0.9, cy + s * 0.1, cx, cy - s)
     ctx.close_path()
-    fill(ctx, DROP)
-
-
-# ---------------------------------------------------------------- faces
-
-def eye(ctx, cx, cy, rx=25, ry=31, look=(4, 3), lid=0.0, lid_rgb=None, pupil=15, tilt=0.0):
-    """A white eye with a big pupil; lid cuts the top flat (relaxed), tilt slants the cut."""
-    ctx.save()
-    ellipse(ctx, cx, cy, rx, ry)
-    ctx.clip_preserve()
-    fill(ctx, WHITE)
-    ellipse(ctx, cx + look[0], cy + look[1], pupil, pupil * 1.08)
-    fill(ctx, PUPIL)
-    ellipse(ctx, cx + look[0] - pupil * 0.38, cy + look[1] - pupil * 0.42, pupil * 0.32, pupil * 0.32)
-    fill(ctx, WHITE)
-    if lid > 0 and lid_rgb:
-        top = cy - ry - 2
-        cut = cy - ry + 2 * ry * lid
-        poly(ctx, [(cx - rx - 4, top), (cx + rx + 4, top), (cx + rx + 4, cut + tilt), (cx - rx - 4, cut - tilt)])
-        fill(ctx, lid_rgb)
-    ctx.restore()
-
-
-def happy_eye(ctx, cx, cy, w=24, rgb=PUPIL, width=9):
-    """A closed, smiling eye: ^."""
-    ctx.move_to(cx - w, cy + w * 0.35)
-    ctx.curve_to(cx - w * 0.5, cy - w * 0.55, cx + w * 0.5, cy - w * 0.55, cx + w, cy + w * 0.35)
-    stroke(ctx, rgb, width)
-
-
-def brow(ctx, x0, y0, x1, y1, bend=-6, rgb=PUPIL, width=12):
-    ctx.move_to(x0, y0)
-    ctx.curve_to((x0 + x1) / 2, (y0 + y1) / 2 + bend, (x0 + x1) / 2, (y0 + y1) / 2 + bend, x1, y1)
-    stroke(ctx, rgb, width)
-
-
-def smile(ctx, cx, cy, w, depth, rgb=MOUTH, width=9):
-    ctx.move_to(cx - w, cy)
-    ctx.curve_to(cx - w * 0.4, cy + depth, cx + w * 0.4, cy + depth, cx + w, cy)
-    stroke(ctx, rgb, width)
-
-
-def open_mouth(ctx, cx, cy, w, h, teeth=True):
-    """A D-shaped open smile with tongue."""
-    def path(c):
-        c.move_to(cx - w, cy)
-        c.curve_to(cx - w, cy + h * 1.25, cx + w, cy + h * 1.25, cx + w, cy)
-        c.close_path()
-    ctx.save()
-    path(ctx)
-    ctx.clip_preserve()
-    fill(ctx, MOUTH)
-    ellipse(ctx, cx, cy + h * 1.05, w * 0.62, h * 0.5)
-    fill(ctx, TONGUE)
-    if teeth:
-        ctx.rectangle(cx - w, cy - 2, 2 * w, h * 0.22)
-        fill(ctx, WHITE)
-    ctx.restore()
-
-
-def o_mouth(ctx, cx, cy, rx, ry):
-    ellipse(ctx, cx, cy, rx, ry)
-    fill(ctx, MOUTH)
-    ellipse(ctx, cx, cy + ry * 0.45, rx * 0.6, ry * 0.4)
-    fill(ctx, TONGUE)
-
-
-def blush(ctx, cx, cy, rx=22, ry=12, alpha=0.32):
-    ellipse(ctx, cx, cy, rx, ry)
-    fill(ctx, BLUSH, alpha)
-
-
-# ---------------------------------------------------------------- Ana
-
-A_SKIN, A_SKIN_SH = hex_rgb(0xF8C9A8), hex_rgb(0xEAAE8A)
-A_HAIR, A_HAIR_SH = hex_rgb(0x6B3A26), hex_rgb(0x522B1B)
-A_RED, A_RED_SH = hex_rgb(0xEF4B3C), hex_rgb(0xCB3A2D)
-A_TOP, A_TOP_SH = hex_rgb(0xF3F7FC), hex_rgb(0xD8E1EC)
-A_NAVY, A_NAVY_SH = hex_rgb(0x2F5597), hex_rgb(0x25467C)
-A_PANTS, A_PANTS_SH = hex_rgb(0x1FAE9B), hex_rgb(0x178D7E)
-
-
-def arm(ctx, shoulder, elbow, hand, skin, sleeve=None, stripe=None, width=44, hand_r=23, sleeve_len=58):
-    """An arm from the shoulder, bending at the elbow, with a round hand and an optional short sleeve."""
-    limb(ctx, shoulder, elbow, hand, width, skin)
-    ellipse(ctx, hand[0], hand[1], hand_r, hand_r); fill(ctx, skin)
-    if sleeve:
-        angle = math.atan2(elbow[1] - shoulder[1], elbow[0] - shoulder[0])
-        w = width + 14
-        ctx.save()
-        ctx.translate(*shoulder)
-        ctx.rotate(angle)
-        rrect(ctx, -w * 0.45, -w / 2, sleeve_len + w * 0.45, w, w * 0.42)
-        ctx.clip_preserve()
-        fill(ctx, sleeve)
-        if stripe:
-            ctx.rectangle(sleeve_len - 26, -w, 13, 2 * w); fill(ctx, stripe)
-        ctx.restore()
-
-
-def face_parts(ctx, mood, x, y, skin, skin_sh, brow_rgb, spacing=82, look=6, lid=0.0):
-    """Eyes, brows, nose and mouth for a head turned three-quarters to the right.
-    x, y: the near (left) eye's centre."""
-    far = x + spacing
-    if mood == "happy":
-        happy_eye(ctx, x, y + 4, 24)
-        happy_eye(ctx, far, y + 4, 22)
-        brow(ctx, x - 24, y - 44, x + 20, y - 50, -6, brow_rgb)
-        brow(ctx, far - 18, y - 50, far + 22, y - 44, -6, brow_rgb)
-    elif mood == "sad":
-        eye(ctx, x, y + 2, look=(look - 2, 8), lid=0.22, lid_rgb=skin, tilt=-6)
-        eye(ctx, far, y + 2, rx=23, look=(look - 2, 8), lid=0.22, lid_rgb=skin, tilt=6)
-        brow(ctx, x - 26, y - 38, x + 22, y - 52, 4, brow_rgb)
-        brow(ctx, far - 20, y - 52, far + 24, y - 38, 4, brow_rgb)
-    else:
-        eye(ctx, x, y, look=(look, 2), lid=lid, lid_rgb=skin)
-        eye(ctx, far, y, rx=23, look=(look, 2), lid=lid, lid_rgb=skin)
-        brow(ctx, x - 24, y - 46, x + 22, y - 50, -6, brow_rgb)
-        brow(ctx, far - 20, y - 50, far + 22, y - 46, -6, brow_rgb)
-
-
-def nose(ctx, x, y, rgb, size=1.0):
-    """A rounded nose that pokes out past the right edge of the face; (x, y) is its root."""
-    s = size
-    ctx.move_to(x, y - 30 * s)
-    ctx.curve_to(x + 20 * s, y - 12 * s, x + 46 * s, y + 4 * s, x + 40 * s, y + 20 * s)
-    ctx.curve_to(x + 34 * s, y + 34 * s, x + 6 * s, y + 32 * s, x - 6 * s, y + 22 * s)
-    ctx.close_path()
     fill(ctx, rgb)
 
 
-def draw_ana(ctx, mood="neutral"):
-    ground(ctx, 300, 698, 250)
-    # Ponytail at the back of the head (the left), tied with a red scrunchie.
-    def tail(c):
-        c.move_to(214, 96)
-        c.curve_to(120, 70, 86, 150, 104, 236)
-        c.curve_to(116, 296, 150, 330, 176, 344)
-        c.curve_to(150, 286, 150, 214, 196, 150)
-        c.close_path()
-    ctx.save()
-    if mood == "happy":
-        ctx.translate(214, 110); ctx.rotate(math.radians(10)); ctx.translate(-214, -110)
-    shaded(ctx, tail, A_HAIR, A_HAIR_SH, 10, -8)
-    ctx.restore()
-    # Legs: teal culottes, ankles, red shoes pointing right.
-    for x in (262, 340):
-        rrect(ctx, x - 13, 612, 26, 60, 12); fill(ctx, A_SKIN_SH if x == 262 else A_SKIN)
-        shaded(ctx, lambda c, x=x: rrect(c, x - 28, 662, 74, 30, 15), A_RED, A_RED_SH, -8, -6)
-    def pants(c):
-        c.move_to(222, 508); c.line_to(380, 508)
-        c.line_to(398, 628); c.line_to(312, 628); c.line_to(301, 590); c.line_to(290, 628)
-        c.line_to(204, 628); c.close_path()
-    shaded(ctx, pants, A_PANTS, A_PANTS_SH)
-    # Neck.
-    rrect(ctx, 280, 300, 48, 80, 20); fill(ctx, A_SKIN_SH)
-    # Breton top with navy stripes.
-    def top(c):
-        c.move_to(226, 364)
-        c.curve_to(254, 352, 350, 352, 378, 364)
-        c.curve_to(398, 374, 402, 392, 400, 410)
-        c.line_to(390, 522); c.line_to(214, 522); c.line_to(204, 410)
-        c.curve_to(202, 392, 206, 374, 226, 364)
-        c.close_path()
-    shaded(ctx, top, A_TOP, A_TOP_SH)
-    ctx.save()
-    top(ctx); ctx.clip()
-    for y in (392, 428, 464, 500):
-        ctx.rectangle(150, y, 300, 15); fill(ctx, A_NAVY)
-    ctx.restore()
-    # Arms.
-    if mood == "happy":
-        arm(ctx, (222, 384), (176, 440), (196, 506), A_SKIN, A_TOP, A_NAVY)
-        arm(ctx, (382, 384), (452, 336), (446, 250), A_SKIN, A_TOP, A_NAVY)
-    elif mood == "sad":
-        arm(ctx, (222, 384), (212, 458), (276, 486), A_SKIN, A_TOP, A_NAVY)
-        arm(ctx, (382, 384), (392, 458), (318, 488), A_SKIN, A_TOP, A_NAVY)
-    else:
-        arm(ctx, (222, 384), (196, 450), (196, 516), A_SKIN, A_TOP, A_NAVY)
-        arm(ctx, (382, 384), (408, 450), (412, 516), A_SKIN, A_TOP, A_NAVY)
-    # Head, turned three-quarters to the right.
-    shaded(ctx, lambda c: rrect(c, 172, 80, 262, 246, 92), A_SKIN, A_SKIN_SH, 12, -10)
-    nose(ctx, 414, 254, A_SKIN, 0.9)
-    # Ear and earring on the near side.
-    ellipse(ctx, 222, 232, 22, 30); fill(ctx, A_SKIN_SH)
-    ellipse(ctx, 226, 234, 10, 16); fill(ctx, A_SKIN)
-    ellipse(ctx, 224, 274, 10, 10); fill(ctx, GOLD)
-    # Hair: covers the back and top, with a fringe swept to the right.
-    def hair(c):
-        c.move_to(176, 262)
-        c.curve_to(150, 140, 214, 62, 304, 62)
-        c.curve_to(390, 62, 444, 108, 440, 178)
-        c.curve_to(404, 152, 356, 150, 318, 168)
-        c.curve_to(290, 150, 266, 150, 250, 160)
-        c.curve_to(244, 200, 246, 228, 252, 262)
-        c.curve_to(236, 236, 214, 228, 196, 236)
-        c.curve_to(190, 248, 182, 258, 176, 262)
-        c.close_path()
-    shaded(ctx, hair, A_HAIR, A_HAIR_SH, 10, -8)
-    shaded(ctx, lambda c: ellipse(c, 206, 92, 30, 22, math.radians(30)), A_RED, A_RED_SH, 5, -4)
-    # Face.
-    face_parts(ctx, mood, 318, 222, A_SKIN, A_SKIN_SH, A_HAIR)
-    if mood == "happy":
-        open_mouth(ctx, 372, 282, 34, 24)
-        blush(ctx, 290, 276)
-    elif mood == "sad":
-        ctx.move_to(352, 300); ctx.curve_to(366, 288, 382, 288, 394, 298); stroke(ctx, MOUTH, 9)
-        drop(ctx, 456, 150, 16)
-    elif mood == "talk":
-        open_mouth(ctx, 376, 282, 20, 16, teeth=False)
-        blush(ctx, 290, 276)
-    else:
-        smile(ctx, 376, 288, 24, 16)
-        blush(ctx, 290, 276)
+def note(ctx, cx, cy, s, rgb):
+    """A music note."""
+    disc(ctx, rgb, cx, cy, 11 * s, 8.5 * s, -18)
+    ctx.move_to(cx + 9 * s, cy - 2 * s)
+    ctx.line_to(cx + 9 * s, cy - 38 * s)
+    ctx.line_to(cx + 24 * s, cy - 30 * s)
+    stroke(ctx, rgb, 6.5 * s)
 
 
-CAST = {"CastAna": draw_ana}
+# ---------------------------------------------------------------- arms, hands and faces
 
-
-
-# ---------------------------------------------------------------- Ivan, the fisherman
-
-I_SKIN, I_SKIN_SH = hex_rgb(0xE9A47E), hex_rgb(0xD48C66)
-I_BEARD, I_BEARD_SH = hex_rgb(0xD8692B), hex_rgb(0xB8541F)
-I_CAP, I_CAP_SH, I_CUFF = hex_rgb(0x2B4A7A), hex_rgb(0x213A61), hex_rgb(0x3B5E96)
-I_COAT, I_COAT_SH = hex_rgb(0xFFC21A), hex_rgb(0xE3A400)
-I_PANTS = hex_rgb(0x2B4A7A)
-I_BOOT, I_BOOT_SH = hex_rgb(0x34424A), hex_rgb(0x27323A)
-I_TOGGLE = hex_rgb(0x8A5A32)
-
-
-def draw_ivan(ctx, mood="neutral"):
-    ground(ctx, 300, 698, 290)
-    # Boots and trousers.
-    for x in (262, 344):
-        rrect(ctx, x - 22, 590, 44, 70, 14); fill(ctx, I_PANTS)
-        shaded(ctx, lambda c, x=x: rrect(c, x - 34, 636, 80, 56, 18), I_BOOT, I_BOOT_SH, -8, -6)
-    # Arms behind the coat when they hang, in front when raised.
-    def arms():
-        if mood == "happy":
-            arm(ctx, (204, 392), (168, 470), (194, 540), I_SKIN, width=54, hand_r=27)
-            arm(ctx, (396, 392), (474, 340), (466, 248), I_SKIN, width=54, hand_r=27)
-            # Thumb up.
-            rrect(ctx, 458, 206, 20, 40, 10); fill(ctx, I_SKIN)
-        elif mood == "sad":
-            arm(ctx, (204, 392), (168, 470), (194, 548), I_SKIN, width=54, hand_r=27)
-            arm(ctx, (396, 392), (462, 310), (412, 176), I_SKIN, width=54, hand_r=27)
+def upto(points, part):
+    """The first part (0 to 1) of a bent line."""
+    lengths = [math.dist(a, b) for a, b in zip(points, points[1:])]
+    left, out = part * sum(lengths), [points[0]]
+    for a, b, length in zip(points, points[1:], lengths):
+        if left >= length:
+            out.append(b)
+            left -= length
         else:
-            arm(ctx, (204, 392), (176, 470), (184, 550), I_SKIN, width=54, hand_r=27)
-            arm(ctx, (396, 392), (424, 470), (416, 550), I_SKIN, width=54, hand_r=27)
-    def sleeves():
-        pts = {"happy": [((204, 392), (168, 470)), ((396, 392), (474, 340))],
-               "sad": [((204, 392), (168, 470)), ((396, 392), (462, 310))]}.get(
-            mood, [((204, 392), (176, 470)), ((396, 392), (424, 470))])
-        for (s, e) in pts:
-            end = (s[0] + (e[0] - s[0]) * 1.25, s[1] + (e[1] - s[1]) * 1.25)
-            mid = ((s[0] + e[0]) / 2, (s[1] + e[1]) / 2)
-            limb(ctx, s, mid, end, 70, I_COAT_SH)
-            limb(ctx, s, mid, end, 58, I_COAT)
-    arms()
-    # The yellow oilskin coat.
-    def coat(c):
-        c.move_to(214, 360)
-        c.curve_to(250, 346, 350, 346, 386, 360)
-        c.curve_to(414, 372, 424, 396, 424, 420)
-        c.line_to(438, 618); c.line_to(162, 618); c.line_to(176, 420)
-        c.curve_to(176, 396, 186, 372, 214, 360)
-        c.close_path()
-    shaded(ctx, coat, I_COAT, I_COAT_SH, -20, -8)
-    ctx.move_to(300, 380); ctx.line_to(300, 612); stroke(ctx, I_COAT_SH, 6)
-    for y in (430, 490, 550):
-        rrect(ctx, 286, y, 28, 14, 7); fill(ctx, I_TOGGLE)
-    # Collar.
-    poly(ctx, [(238, 352), (300, 368), (362, 352), (346, 392), (300, 380), (254, 392)]); fill(ctx, I_COAT_SH)
-    sleeves()
-    # Redraw the hands over the sleeves.
-    hands = {"happy": [(194, 540), (466, 248)], "sad": [(194, 548), (412, 176)]}.get(mood, [(184, 550), (416, 550)])
-    for h in hands:
-        ellipse(ctx, h[0], h[1], 27, 27); fill(ctx, I_SKIN)
-    if mood == "happy":
-        rrect(ctx, 458, 206, 20, 40, 10); fill(ctx, I_SKIN)
-    # Head.
-    shaded(ctx, lambda c: rrect(c, 184, 96, 246, 232, 84), I_SKIN, I_SKIN_SH, 12, -10)
-    ellipse(ctx, 214, 238, 22, 30); fill(ctx, I_SKIN_SH)
-    ellipse(ctx, 218, 240, 10, 15); fill(ctx, I_SKIN)
-    # Beard around the jaw and chin, with a moustache.
-    def beard(c):
-        c.move_to(196, 236)
-        c.curve_to(196, 330, 238, 390, 318, 392)
-        c.curve_to(390, 392, 432, 344, 436, 262)
-        c.curve_to(420, 282, 400, 286, 384, 278)
-        c.curve_to(360, 266, 334, 268, 318, 282)
-        c.curve_to(290, 280, 262, 262, 248, 236)
-        c.close_path()
-    shaded(ctx, beard, I_BEARD, I_BEARD_SH, 10, -10)
-    # Mouth in the beard.
-    if mood == "happy":
-        open_mouth(ctx, 372, 300, 32, 24)
-    elif mood == "sad":
-        ctx.move_to(350, 316); ctx.curve_to(364, 304, 382, 304, 394, 316); stroke(ctx, MOUTH, 9)
-    elif mood == "talk":
-        open_mouth(ctx, 374, 298, 20, 18, teeth=False)
-    else:
-        smile(ctx, 374, 304, 22, 14)
-    # Moustache over the mouth.
-    def tache(c):
-        c.move_to(318, 290)
-        c.curve_to(340, 266, 376, 264, 394, 280)
-        c.curve_to(412, 266, 436, 270, 440, 290)
-        c.curve_to(420, 300, 404, 298, 394, 292)
-        c.curve_to(368, 304, 338, 304, 318, 290)
-        c.close_path()
-    fill_tache = I_BEARD_SH
-    tache(ctx); fill(ctx, fill_tache)
-    # Nose: big and round, poking out.
-    ellipse(ctx, 424, 252, 28, 24); fill(ctx, I_SKIN_SH)
-    ellipse(ctx, 418, 246, 24, 20); fill(ctx, I_SKIN)
-    blush(ctx, 300, 266, 24, 13, 0.4)
-    # Knitted watch cap with a folded cuff.
-    def cap(c):
-        c.move_to(178, 178)
-        c.curve_to(172, 92, 232, 52, 306, 52)
-        c.curve_to(384, 52, 440, 96, 436, 178)
-        c.close_path()
-    shaded(ctx, cap, I_CAP, I_CAP_SH, 10, -6)
-    for x in range(200, 430, 26):
-        ctx.move_to(x, 80 if 240 < x < 380 else 100); ctx.line_to(x, 160); stroke(ctx, I_CAP_SH, 6)
-    shaded(ctx, lambda c: rrect(c, 172, 150, 270, 52, 24), I_CUFF, I_CAP, -8, -6)
-    # Eyes and brows.
-    face_parts(ctx, mood, 320, 236, I_SKIN, I_SKIN_SH, I_BEARD_SH, spacing=78)
-    if mood == "sad":
-        drop(ctx, 168, 170, 16)
+            k = left / length
+            out.append((a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
+            break
+    return out
 
 
-# ---------------------------------------------------------------- Baka Mara, the grandmother
-
-B_SKIN, B_SKIN_SH = hex_rgb(0xF6CDB2), hex_rgb(0xE8B394)
-B_HAIR, B_HAIR_SH = hex_rgb(0xE9ECF1), hex_rgb(0xC7CFD9)
-B_KNIT, B_KNIT_SH = hex_rgb(0x3F9160), hex_rgb(0x32764D)
-B_APRON, B_APRON_SH = hex_rgb(0xFFFFFF), hex_rgb(0xE4E8EE)
-B_HEART, B_HEART_SH = hex_rgb(0xE4322B), hex_rgb(0xC02520)
-B_FRAME = hex_rgb(0x8A4B2F)
-B_SHOE = hex_rgb(0x5B3A29)
-B_STOCK = hex_rgb(0xD9B79F)
+def limb(ctx, rgb, width, *points):
+    """An arm, leg or tail of one width, with round joints."""
+    ctx.move_to(*points[0])
+    for p in points[1:]:
+        ctx.line_to(*p)
+    stroke(ctx, rgb, width)
 
 
-def draw_baka(ctx, mood="neutral"):
-    ground(ctx, 300, 698, 300)
-    # Short legs and shoes.
-    for x in (262, 340):
-        rrect(ctx, x - 16, 600, 32, 70, 14); fill(ctx, B_STOCK)
-        rrect(ctx, x - 30, 664, 72, 30, 15); fill(ctx, B_SHOE)
-    # Arms.
-    if mood == "happy":
-        poses = [((196, 420), (130, 380), (140, 290)), ((404, 420), (470, 380), (460, 290))]
-    elif mood == "sad":
-        poses = [((196, 420), (190, 520), (262, 540)), ((404, 420), (452, 360), (412, 300))]
-    else:
-        poses = [((196, 420), (196, 520), (270, 548)), ((404, 420), (404, 520), (330, 548))]
-    raised = mood == "happy"
-    # A round cardigan body.
-    def body(c):
-        c.move_to(222, 372)
-        c.curve_to(150, 380, 136, 470, 146, 540)
-        c.curve_to(152, 600, 196, 624, 300, 624)
-        c.curve_to(404, 624, 448, 600, 454, 540)
-        c.curve_to(464, 470, 450, 380, 378, 372)
-        c.close_path()
-    if raised:
-        for s, e, h in poses:
-            arm(ctx, s, e, h, B_SKIN, width=48, hand_r=26)
-    shaded(ctx, body, B_KNIT, B_KNIT_SH, -22, -10)
-    # Apron with a red licitar heart.
-    shaded(ctx, lambda c: rrect(c, 226, 446, 148, 178, 30), B_APRON, B_APRON_SH, -10, -6)
-    heart(ctx, 300, 530, 44, B_HEART)
-    for a in range(0, 360, 36):
-        r = math.radians(a)
-        ellipse(ctx, 300 + 30 * math.cos(r), 526 + 26 * math.sin(r), 4, 4); fill(ctx, WHITE)
-    if not raised:
-        for s, e, h in poses:
-            limb(ctx, s, e, h, 50, B_KNIT_SH)
-            limb(ctx, s, e, (s[0] + (h[0] - s[0]) * 0.92, s[1] + (h[1] - s[1]) * 0.92), 50, B_KNIT)
-            ellipse(ctx, h[0], h[1], 26, 26); fill(ctx, B_SKIN)
-    else:
-        for s, e, h in poses:
-            limb(ctx, s, ((s[0] + e[0]) / 2, (s[1] + e[1]) / 2), e, 52, B_KNIT)
-    # Head.
-    shaded(ctx, lambda c: rrect(c, 182, 112, 244, 236, 100), B_SKIN, B_SKIN_SH, 12, -10)
-    ellipse(ctx, 214, 252, 20, 28); fill(ctx, B_SKIN_SH)
-    nose(ctx, 410, 270, B_SKIN, 0.8)
-    # A cloud of white curls over the top and back.
-    def curls(c):
-        for cx, cy, r in ((196, 196, 46), (212, 140, 50), (262, 104, 52), (322, 96, 52), (378, 112, 48),
-                          (414, 152, 40), (176, 250, 34), (190, 288, 28)):
-            c.new_sub_path(); c.arc(cx, cy, r, 0, 2 * math.pi); c.close_path()
-    ctx.save()
-    curls(ctx); ctx.set_source_rgb(*B_HAIR_SH); ctx.fill()
-    ctx.translate(8, -6); curls(ctx); ctx.set_source_rgb(*B_HAIR); ctx.fill()
-    ctx.restore()
-    # Eyes behind round glasses.
-    if mood == "happy":
-        happy_eye(ctx, 318, 242, 22)
-        happy_eye(ctx, 394, 242, 20)
-    elif mood == "sad":
-        eye(ctx, 318, 242, rx=22, ry=26, look=(2, 7), lid=0.25, lid_rgb=B_SKIN, tilt=-5, pupil=13)
-        eye(ctx, 394, 242, rx=20, ry=26, look=(2, 7), lid=0.25, lid_rgb=B_SKIN, tilt=5, pupil=13)
-        brow(ctx, 296, 196, 334, 186, 3, B_HAIR_SH, 10)
-        brow(ctx, 374, 186, 412, 196, 3, B_HAIR_SH, 10)
-    else:
-        eye(ctx, 318, 242, rx=22, ry=26, look=(5, 3), lid=0.2, lid_rgb=B_SKIN, pupil=13)
-        eye(ctx, 394, 242, rx=20, ry=26, look=(5, 3), lid=0.2, lid_rgb=B_SKIN, pupil=13)
-    for cx, r in ((318, 36), (394, 33)):
-        ellipse(ctx, cx, 244, r, r); stroke(ctx, B_FRAME, 8)
-    ctx.move_to(354, 240); ctx.curve_to(358, 234, 358, 234, 361, 240); stroke(ctx, B_FRAME, 7)
-    ctx.move_to(282, 238); ctx.line_to(232, 230); stroke(ctx, B_FRAME, 7)
-    blush(ctx, 296, 296, 24, 13, 0.42)
-    blush(ctx, 410, 300, 16, 11, 0.42)
-    if mood == "happy":
-        open_mouth(ctx, 368, 312, 30, 22)
-    elif mood == "sad":
-        o_mouth(ctx, 370, 318, 13, 15)
-    elif mood == "talk":
-        open_mouth(ctx, 370, 306, 18, 15, teeth=False)
-    else:
-        smile(ctx, 370, 312, 22, 15)
+def hand(ctx, rgb, x, y, degrees=0.0, kind="fist", thumb=1, s=1.0):
+    """A hand at (x, y). degrees is where the fingers point (0 right, -90 up); thumb = 1 or -1 is its side."""
+    def finger(a, length, width=16):
+        a = math.radians(a)
+        pill(ctx, rgb, x, y, x + length * s * math.cos(a), y + length * s * math.sin(a), width * s)
+    with turned(ctx, x, y, degrees):
+        if kind == "flat":  # palm up, offering something
+            pill(ctx, rgb, x - 4 * s, y, x + 40 * s, y, 27 * s)
+            finger(-62 * thumb, 34)
+        else:
+            disc(ctx, rgb, x, y, 25 * s)
+            if kind == "open":
+                for a in (-30, 0, 30):
+                    finger(a, 48)
+                finger(-92 * thumb, 38)
+            elif kind == "point":
+                finger(0, 58, 17)
+                finger(-80 * thumb, 33)
 
 
-CAST.update({"CastIvan": draw_ivan, "CastBaka": draw_baka})
+def arm(ctx, points, width, sleeve, skin, part=0.8, degrees=0.0, kind="fist", thumb=1, s=1.0):
+    """A bent arm with a hand. The sleeve covers the first part of it: round at the shoulder, cut straight at the end."""
+    limb(ctx, skin, width * 0.86, *points)
+    hand(ctx, skin, *points[-1], degrees, kind, thumb, s)
+    disc(ctx, sleeve, *points[0], width / 2)
+    ctx.move_to(*points[0])
+    for p in upto(points, part)[1:]:
+        ctx.line_to(*p)
+    ctx.set_source_rgb(*sleeve)
+    ctx.set_line_width(width)
+    ctx.set_line_cap(cairo.LINE_CAP_BUTT)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.stroke()
 
 
-
-# ---------------------------------------------------------------- Fleka, the Dalmatian mascot (1024 x 1024)
-
-F_WHITE, F_SHADE = hex_rgb(0xFFFFFF), hex_rgb(0xDDE3E8)
-F_SPOT, F_SPOT_SH = hex_rgb(0x343A40), hex_rgb(0x23282C)
-F_MUZZLE = hex_rgb(0xF0F3F6)
-F_NOSE = hex_rgb(0x23282C)
-F_CROWN, F_CROWN_SH = hex_rgb(0xF4F7FA), hex_rgb(0xD5DDE6)
-F_BAND, F_BAND_SH = hex_rgb(0x24406B), hex_rgb(0x1B3255)
-F_VISOR = hex_rgb(0x2A2E33)
-F_RED = hex_rgb(0xE4322B)
-F_PAW_LINE = hex_rgb(0xC9D1D8)
-F_PINK = hex_rgb(0xFF7A8C)
-
-
-def fleka_ears(ctx, mood):
-    lift = {"cheer": 38, "happy": 10, "love": 6, "oops": -10}.get(mood, 0)
-    for side in (-1, 1):
+def eye(ctx, x, y, r, look=(0.2, 0.06), lid=0.0, lid_rgb=None, slant=0.0, pupil=1.0):
+    """A big round eye. lid closes it from above with a straight cut, which slant tilts; without a colour the skin shows."""
+    cut = y - r + 2 * r * lid
+    left, right = (x - 2 * r, cut - 2 * slant * r), (x + 2 * r, cut + 2 * slant * r)
+    if lid and lid_rgb:
         ctx.save()
-        ctx.translate(512 + side * 232, 218)
-        ctx.scale(side, 1)
-        ctx.rotate(math.radians(-(8 + lift)))
-        def ear(c):
-            c.move_to(-34, -6)
-            c.curve_to(-30, 120, -10, 240, 44, 286)
-            c.curve_to(96, 322, 132, 260, 118, 160)
-            c.curve_to(106, 74, 70, 6, -34, -6)
-            c.close_path()
-        shaded(ctx, ear, F_SPOT, F_SPOT_SH, -12, -10)
+        poly(ctx, [(left[0], y - 2 * r), (right[0], y - 2 * r), (right[0], right[1] + 1), (left[0], left[1] + 1)])
+        ctx.clip()
+        disc(ctx, lid_rgb, x, y, r)
+        ctx.restore()
+    ctx.save()
+    if lid:
+        poly(ctx, [left, right, (right[0], y + 2 * r), (left[0], y + 2 * r)])
+        ctx.clip()
+    disc(ctx, WHITE, x, y, r)
+    ellipse(ctx, x, y, r, r)
+    ctx.clip()
+    px, py = x + look[0] * r, y + look[1] * r
+    disc(ctx, PUPIL, px, py, r * 0.47 * pupil, r * 0.58 * pupil)
+    disc(ctx, WHITE, px + r * 0.15 * pupil, py - r * 0.24 * pupil, r * 0.16 * pupil)
+    ctx.restore()
+
+
+def shut_eye(ctx, x, y, r, rgb=PUPIL, width=10):
+    """An eye closed in a smile."""
+    curve(ctx, rgb, width, (x - r * 0.72, y + r * 0.22), (x - r * 0.4, y - r * 0.5, x + r * 0.4, y - r * 0.5, x + r * 0.72, y + r * 0.22))
+
+
+def blink_eye(ctx, x, y, r, lid_rgb=None, rgb=PUPIL, width=9):
+    """The lid all the way down."""
+    if lid_rgb:
+        disc(ctx, lid_rgb, x, y, r)
+    curve(ctx, rgb, width, (x - r * 0.74, y + r * 0.14), (x - r * 0.36, y + r * 0.54, x + r * 0.36, y + r * 0.54, x + r * 0.74, y + r * 0.14))
+
+
+def eyes(ctx, near, far, pose, face, rest=(0.2, 0.06), lid=0.0, lid_rgb=None, happy=None, sad=(0.18, 0.34), sad_lid=0.21):
+    """Both eyes in any frame, each (x, y, r). rest, happy and sad are where they look; happy=None closes them in a smile.
+    lid and lid_rgb are heavy eyelids."""
+    for (x, y, r), side in ((near, -1), (far, 1)):
+        if face == "blink":
+            blink_eye(ctx, x, y, r, lid_rgb)
+        elif pose in ("happy", "happy2") and happy is None:
+            shut_eye(ctx, x, y + 4, r)
+        elif pose in ("happy", "happy2"):
+            eye(ctx, x, y, r, happy)
+        elif pose == "sad":
+            eye(ctx, x, y, r, sad, sad_lid, slant=0.1 * side)
+        elif pose == "think":
+            eye(ctx, x, y, r, (0.3, -0.36), lid * 0.3, lid_rgb)
+        else:
+            eye(ctx, x, y, r, rest, lid, lid_rgb)
+
+
+def brow(ctx, rgb, x0, y0, x1, y1, width=12, arch=0):
+    """A short bar, or a raised arch."""
+    curve(ctx, rgb, width, (x0, y0), ((2 * x0 + x1) / 3, y0 - arch, (x0 + 2 * x1) / 3, y1 - arch, x1, y1))
+
+
+def smile(ctx, x, y, w, rgb=MOUTH, width=9, lift=0.35):
+    """A closed smile, higher on one side."""
+    curve(ctx, rgb, width, (x - w, y - w * 0.12), (x - w * 0.45, y + w * 0.62, x + w * 0.55, y + w * 0.5, x + w, y - w * lift))
+
+
+def frown(ctx, x, y, w, rgb=MOUTH, width=9):
+    curve(ctx, rgb, width, (x - w, y + w * 0.4), (x - w * 0.5, y - w * 0.45, x + w * 0.5, y - w * 0.5, x + w, y + w * 0.3))
+
+
+def grin(ctx, x, y, w, h, degrees=-6.0, teeth=True, gap=False):
+    """An open mouth: straight on top, round below, with teeth and tongue."""
+    with turned(ctx, x, y, degrees):
+        ctx.save()
+        corners(ctx, [(x - w, y, w * 0.28), (x + w, y, w * 0.28), (x + w * 0.82, y + h, h * 0.86), (x - w * 0.82, y + h, h * 0.86)])
+        ctx.clip()
+        ctx.set_source_rgb(*MOUTH)
+        ctx.paint()
+        disc(ctx, TONGUE, x + w * 0.1, y + h * 1.02, w * 0.62, h * 0.42)
+        if teeth:
+            rrect(ctx, x - w * 0.72, y - h * 0.3, w * 1.44, h * 0.6, h * 0.14)
+            fill(ctx, WHITE)
+        if gap:
+            ctx.rectangle(x - 3, y - 2, 6, h * 0.34)
+            fill(ctx, MOUTH)
         ctx.restore()
 
 
-def fleka_head(ctx, mood, cap=True):
-    """Fleka's head, centred at (512, 380)."""
-    fleka_ears(ctx, mood)
-    shaded(ctx, lambda c: rrect(c, 242, 152, 540, 458, 206), F_WHITE, F_SHADE, -26, -18)
-    # Spots: a patch round the left eye and a few freckles.
+def oh(ctx, x, y, r):
+    """The mouth rounded, as in o and u."""
     ctx.save()
-    rrect(ctx, 242, 152, 540, 458, 206); ctx.clip()
-    ellipse(ctx, 412, 396, 96, 102, math.radians(-14)); fill(ctx, F_SPOT)
-    ellipse(ctx, 700, 262, 40, 34); fill(ctx, F_SPOT)
-    ellipse(ctx, 736, 334, 20, 20); fill(ctx, F_SPOT)
-    ellipse(ctx, 300, 532, 24, 22); fill(ctx, F_SPOT)
-    ellipse(ctx, 712, 546, 17, 17); fill(ctx, F_SPOT)
+    ellipse(ctx, x, y, r * 0.8, r)
+    ctx.clip()
+    ctx.set_source_rgb(*MOUTH)
+    ctx.paint()
+    disc(ctx, TONGUE, x, y + r * 1.05, r * 0.7, r * 0.6)
     ctx.restore()
-    # Muzzle.
-    ellipse(ctx, 512, 506, 118, 80); fill(ctx, F_MUZZLE)
-    # Eyes.
-    if mood in ("cheer", "love"):
-        happy_eye(ctx, 412, 404, 44, WHITE, 18)
-        happy_eye(ctx, 612, 404, 44, F_SPOT, 18)
-    elif mood == "oops":
-        eye(ctx, 412, 404, rx=50, ry=58, look=(-14, 4), pupil=28, lid=0.12, lid_rgb=F_SPOT, tilt=-8)
-        eye(ctx, 612, 404, rx=50, ry=58, look=(-14, 4), pupil=28, lid=0.12, lid_rgb=F_WHITE, tilt=8)
-        brow(ctx, 372, 318, 440, 300, 6, F_SPOT, 18)
-        brow(ctx, 584, 300, 652, 318, 6, F_SPOT, 18)
+
+
+def hmm(ctx, x, y, w, rgb=MOUTH, width=9):
+    """A mouth pulled to one side while thinking."""
+    curve(ctx, rgb, width, (x - w, y + w * 0.1), (x - w * 0.2, y + w * 0.16, x + w * 0.4, y - w * 0.02, x + w, y - w * 0.34))
+
+
+def snore(ctx, x, y, s, rgb):
+    """One letter z."""
+    ctx.move_to(x, y)
+    ctx.line_to(x + s, y)
+    ctx.line_to(x, y + s)
+    ctx.line_to(x + s, y + s)
+    stroke(ctx, rgb, s * 0.3)
+
+
+def read(frame):
+    """A frame is a pose (rest, idle, think, happy, happy2, sad), or the resting pose with another face: blink, talk or oh.
+    Those three are shown in turn with rest, so nothing but the face may move."""
+    return ("rest", frame) if frame in ("blink", "talk", "oh") else (frame, "")
+
+
+# ---------------------------------------------------------------- the cast (600 x 720, feet at 690)
+#
+# Everyone looks right, towards their speech bubble, and stays between x = 60 and x = 520 at rest. Each draw function
+# knows every frame in CAST_FRAMES; an arm is its joints, where the fingers point, the kind of hand and the thumb's side.
+
+# Ana: friendly and quick. Ponytail, sailor stripes, wide red trousers.
+
+A_SKIN, A_SKIN_SH = hex_rgb(0xFFCBA6), hex_rgb(0xE99B78)
+A_HAIR = hex_rgb(0x7E4128)
+A_BLUE, A_NAVY = hex_rgb(0x2F7DE8), hex_rgb(0x2459A8)
+A_RED = hex_rgb(0xF5493F)
+
+
+def draw_ana(ctx, frame="rest"):
+    pose, face = read(frame)
+    happy, sad = pose in ("happy", "happy2"), pose == "sad"
+    ground(ctx, 300, 170 if pose == "happy" else 250)
+    head = dict(x=300, y=340, degrees={"happy": 5, "happy2": 1, "sad": 7, "idle": -7, "think": -6}.get(pose, -3), dy=8 if sad else 0)
+    far = {"happy": ([(358, 384), (430, 338), (462, 236)], -76, "open", 1),
+           "happy2": ([(358, 384), (446, 386), (486, 302)], -62, "open", 1),
+           "sad": ([(358, 384), (392, 454), (374, 528)], 100, "fist", 1),
+           "idle": ([(358, 384), (436, 414), (474, 312)], -78, "open", 1),
+           "think": ([(358, 384), (446, 462), (380, 352)], -120, "fist", 1)}.get(pose, ([(358, 384), (422, 452), (470, 396)], -28, "flat", 1))
+    near = {"happy": ([(248, 384), (176, 338), (142, 238)], -106, "open", -1),
+            "happy2": ([(248, 384), (160, 386), (112, 304)], -120, "open", -1),
+            "sad": ([(248, 384), (210, 454), (222, 528)], 80, "fist", 1)}.get(pose, ([(246, 384), (168, 446), (228, 500)], 40, "fist", 1))
+    with turned(ctx, dy={"happy": -34, "happy2": -4}.get(pose, 0)):
+        with turned(ctx, **head), turned(ctx, 226, 116, {"happy": 13, "happy2": -9, "sad": -10, "idle": 6}.get(pose, 0)):
+            ctx.move_to(246, 96)
+            ctx.curve_to(176, 34, 82, 84, 84, 196)
+            ctx.curve_to(85, 268, 108, 312, 62, 356)
+            ctx.curve_to(150, 372, 222, 306, 222, 214)
+            ctx.curve_to(222, 180, 226, 150, 250, 132)
+            ctx.close_path()
+            fill(ctx, A_HAIR)
+        # Legs.
+        if pose == "happy":
+            pill(ctx, A_NAVY, 158, 672, 208, 690, 27)
+            pill(ctx, A_NAVY, 404, 690, 454, 666, 27)
+            block(ctx, A_RED, (240, 474, 8), (370, 474, 8), (446, 640, 12), (362, 672, 12), (306, 570, 6), (254, 676, 12), (166, 648, 12))
+        elif pose == "happy2":
+            pill(ctx, A_NAVY, 188, 680, 248, 680, 27)
+            pill(ctx, A_NAVY, 360, 680, 422, 680, 27)
+            block(ctx, A_RED, (240, 474, 8), (370, 474, 8), (424, 660, 10), (338, 662, 10), (305, 568, 5), (270, 662, 10), (176, 660, 10))
+        else:
+            pill(ctx, A_NAVY, 212, 676, 272, 676, 27)
+            pill(ctx, A_NAVY, 342, 676, 404, 676, 27)
+            block(ctx, A_RED, (238, 474, 8), (370, 474, 8), (406, 656, 10), (318, 656, 10), (304, 560, 4), (292, 656, 10), (196, 656, 10))
+        # The far arm, the striped top, then the near arm.
+        if pose != "think":
+            arm(ctx, far[0], 42, A_BLUE, A_SKIN, 0.78, *far[1:])
+        block(ctx, A_SKIN_SH, (284, 316, 0), (330, 316, 0), (330, 380, 12), (284, 380, 12))
+        with turned(ctx, 300, 480, 0 if happy else (3 if sad else -3)):
+            shirt = [(228, 354, 40), (380, 354, 40), (368, 486, 10), (242, 486, 10)]
+            block(ctx, A_BLUE, *shirt)
+            with inside(ctx, *shirt):
+                for y in (394, 436):
+                    ctx.rectangle(200, y, 200, 19)
+                    fill(ctx, WHITE)
+        arm(ctx, near[0], 42, A_BLUE, A_SKIN, 0.78, *near[1:])
+        with turned(ctx, **head):
+            block(ctx, A_HAIR, (180, 290, 20), (180, 60, 122), (430, 60, 122), (430, 188, 12), (300, 188, 0), (300, 290, 0))
+            block(ctx, A_SKIN, (206, 120, 40), (422, 120, 40), (422, 338, 108), (206, 338, 116))
+            # Hair in front: a side parting swept down to the ear.
+            ctx.move_to(180, 262)
+            ctx.line_to(180, 182)
+            ctx.arc(302, 182, 122, math.pi, 1.5 * math.pi)
+            ctx.line_to(308, 60)
+            ctx.arc(308, 182, 122, 1.5 * math.pi, 2 * math.pi)
+            ctx.curve_to(430, 150, 408, 132, 372, 132)
+            ctx.curve_to(300, 134, 250, 164, 244, 262)
+            ctx.close_path()
+            fill(ctx, A_HAIR)
+            disc(ctx, A_RED, 218, 108, 31, 21, 38)
+            disc(ctx, A_SKIN, 220, 258, 24)
+            disc(ctx, A_RED, 218, 296, 10)
+            eyes(ctx, (312, 220, 37), (382, 220, 33), pose, face, happy=(0.2, 0.06))
+            if sad:
+                brow(ctx, A_HAIR, 288, 180, 326, 164)
+                brow(ctx, A_HAIR, 372, 164, 404, 180)
+            elif happy:
+                brow(ctx, A_HAIR, 294, 169, 330, 165, arch=9)
+                brow(ctx, A_HAIR, 368, 165, 398, 169, arch=9)
+            else:
+                brow(ctx, A_HAIR, 292, 166, 328, 160)
+                brow(ctx, A_HAIR, 370, 160, 400, 166)
+            block(ctx, A_SKIN_SH, (344, 236, 6), (356, 236, 6), (366, 268, 11), (334, 268, 11))
+            if happy or pose == "idle":
+                grin(ctx, 352, 282, 36, 36)
+            elif face == "talk":
+                grin(ctx, 354, 284, 25, 25)
+            elif face == "oh":
+                oh(ctx, 356, 297, 14)
+            elif sad:
+                frown(ctx, 356, 300, 20, A_SKIN_SH)
+            elif pose == "think":
+                hmm(ctx, 352, 296, 20, A_SKIN_SH)
+            else:
+                smile(ctx, 356, 294, 24, A_SKIN_SH)
+        if pose == "think":
+            arm(ctx, far[0], 42, A_BLUE, A_SKIN, 0.78, *far[1:])
+
+
+# Ivan: a big fisherman of few words. Orange beard, yellow oilskin, and the catch of the day.
+
+I_SKIN, I_SKIN_SH = hex_rgb(0xF6AE88), hex_rgb(0xD77F5C)
+I_BEARD, I_TACHE = hex_rgb(0xF07A2B), hex_rgb(0xCF5A17)
+I_BLUE, I_CUFF = hex_rgb(0x2E5DA8), hex_rgb(0x4F86D6)
+I_COAT, I_COAT_SH = hex_rgb(0xFFC526), hex_rgb(0xF2A60C)
+FISH, FISH_SH, FISH_BONE = hex_rgb(0x58C4EE), hex_rgb(0x2B93C9), hex_rgb(0xB4C4D0)
+
+
+def fish(ctx, x, y, degrees, bones=False):
+    """A fish hanging by its tail from (x, y); turned by 180 degrees, it stands on it."""
+    with turned(ctx, x, y, degrees):
+        ctx.translate(x, y)
+        ctx.scale(1.12, 1.12)
+        ctx.translate(-x, -y)
+        if bones:
+            pill(ctx, FISH_BONE, x, y + 8, x, y + 104, 9)
+            for i, w in enumerate((14, 21, 21, 15)):
+                pill(ctx, FISH_BONE, x - w, y + 36 + 19 * i, x + w, y + 36 + 19 * i, 8)
+            block(ctx, FISH_BONE, (x, y + 14, 4), (x + 25, y - 20, 6), (x, y - 10, 2), (x - 25, y - 20, 6))
+            block(ctx, FISH_BONE, (x - 26, y + 108, 12), (x + 26, y + 108, 12), (x + 6, y + 152, 12), (x - 6, y + 152, 12))
+            disc(ctx, WHITE, x + 5, y + 122, 9)
+            disc(ctx, PUPIL, x + 6, y + 123, 4)
+            return
+        block(ctx, FISH_SH, (x, y + 16, 6), (x + 31, y - 26, 8), (x, y - 12, 2), (x - 31, y - 26, 8))
+        ctx.move_to(x, y)
+        ctx.curve_to(x + 46, y + 40, x + 46, y + 116, x, y + 152)
+        ctx.curve_to(x - 46, y + 116, x - 46, y + 40, x, y)
+        ctx.close_path()
+        ctx.save()
+        ctx.clip()
+        ctx.set_source_rgb(*FISH)
+        ctx.paint()
+        ctx.rectangle(x - 60, y, 46, 160)
+        fill(ctx, FISH_SH)
+        ctx.restore()
+        disc(ctx, WHITE, x + 8, y + 114, 12)
+        disc(ctx, PUPIL, x + 9, y + 116, 6)
+        block(ctx, FISH_SH, (x + 2, y + 48, 5), (x + 26, y + 70, 7), (x + 2, y + 84, 5))
+
+
+def draw_ivan(ctx, frame="rest"):
+    pose, face = read(frame)
+    happy, sad = pose in ("happy", "happy2"), pose == "sad"
+    ground(ctx, 292, 330)
+    for x in (190, 304):
+        block(ctx, I_BLUE, (x, 600, 8), (x + 72, 600, 8), (x + 72, 646, 6), (x + 92, 656, 18), (x + 92, 690, 14), (x, 690, 14))
+    # The coat, one big block, with a pocket for the near hand.
+    coat = [(190, 330, 82), (386, 330, 82), (434, 632, 24), (136, 632, 24)]
+    block(ctx, I_COAT, *coat)
+    near = {"happy": ([(198, 398), (116, 350), (112, 252)], -90), "happy2": ([(198, 398), (104, 376), (82, 284)], -100),
+            "sad": ([(198, 398), (100, 320), (172, 160)], -30), "think": ([(198, 398), (138, 486), (246, 424)], -30)}.get(pose)
+    if near and pose != "think":
+        arm(ctx, near[0], 66, I_COAT_SH, I_SKIN, 0.8, near[1], s=1.1)
+    elif not near:
+        limb(ctx, I_COAT_SH, 66, (194, 400), (134, 484), (206, 552))
+        with inside(ctx, *coat):
+            ctx.rectangle(100, 540, 180, 100)
+            fill(ctx, I_COAT)
+        pill(ctx, I_COAT_SH, 168, 540, 256, 540, 10)
+    for y in (482, 540):
+        pill(ctx, I_BLUE, 292, y, 314, y, 15)
+    # The far arm, with the fish by its tail. It still wriggles.
+    far = [(376, 398), (478, 376), (470, 262)] if happy else [(376, 398), (462, 452), (460, 512)]
+    fish(ctx, far[-1][0], far[-1][1] - (2 if happy else 6), {"happy": 186, "happy2": 162, "idle": -19}.get(pose, 0), bones=sad)
+    arm(ctx, far, 66, I_COAT_SH, I_SKIN, 0.8, s=1.1)
+    # Head: cap, eyes, and a beard as big as a bib.
+    with turned(ctx, 290, 330, {"happy": 3, "happy2": -2, "sad": 6, "idle": 4, "think": -5}.get(pose, -2)):
+        block(ctx, I_SKIN, (184, 130, 40), (404, 130, 40), (404, 330, 60), (184, 330, 60))
+        block(ctx, I_BEARD, (172, 212, 14), (226, 212, 14), (240, 294, 34), (418, 294, 26), (418, 448, 118), (172, 448, 126))
+        idle = pose == "idle"
+        eyes(ctx, (288, 238, 39), (361, 238, 34), pose, face, rest=(0.34, 0.42) if idle else (0.24, 0.24), lid=0.3 if idle else 0.46,
+             lid_rgb=I_SKIN_SH, happy=(0.24, 0.1), sad=(0.3, 0.36))
+        if happy:
+            grin(ctx, 346, 336, 40, 40, -4)
+        elif face == "talk":
+            grin(ctx, 346, 334, 28, 30, -2)
+        elif face == "oh":
+            oh(ctx, 346, 350, 16)
+        elif sad:
+            frown(ctx, 346, 356, 22, MOUTH, 10)
+        # Moustache and a proper nose.
+        ctx.move_to(342, 292)
+        ctx.curve_to(296, 276, 254, 300, 236, 346)
+        ctx.curve_to(280, 352, 326, 346, 344, 326)
+        ctx.curve_to(362, 344, 396, 348, 428, 338)
+        ctx.curve_to(416, 298, 382, 278, 342, 292)
+        ctx.close_path()
+        fill(ctx, I_TACHE)
+        disc(ctx, I_SKIN_SH, 344, 288, 36, 29)
+        with turned(ctx, 290, 170, -3):
+            block(ctx, I_BLUE, (178, 176, 8), (178, 44, 116), (410, 44, 104), (410, 176, 8))
+            block(ctx, I_CUFF, (164, 146, 26), (424, 146, 26), (424, 202, 26), (164, 202, 26))
+    if pose == "think":  # a stroke of the beard
+        arm(ctx, near[0], 66, I_COAT_SH, I_SKIN, 0.74, near[1], s=1.1)
+
+
+# Baka Mara: small, round and in charge. White curls, big glasses, licitar heart, wooden spoon.
+
+B_SKIN, B_SKIN_SH = hex_rgb(0xFFD6BC), hex_rgb(0xEBA68A)
+B_HAIR = hex_rgb(0xD5DCEB)
+B_GREEN, B_GREEN_SH = hex_rgb(0x35B26E), hex_rgb(0x25925A)
+B_APRON = hex_rgb(0xFFF2DC)
+B_RED = hex_rgb(0xEF3E3A)
+B_FRAME = hex_rgb(0xB5472F)
+SPOON, SPOON_SH = hex_rgb(0xD9995A), hex_rgb(0xB97838)
+
+
+def draw_baka(ctx, frame="rest"):
+    pose, face = read(frame)
+    happy, sad = pose in ("happy", "happy2"), pose == "sad"
+    ground(ctx, 296, 320)
+    for x in (236, 322):
+        pill(ctx, B_SKIN_SH, x + 8, 620, x + 8, 662, 30)
+        pill(ctx, B_RED, x - 8, 676, x + 42, 676, 27)
+    # The spoon: up like a sceptre, wagging, cheering, or tapping her chin.
+    far, turn = {"happy": ([(384, 462), (456, 420), (462, 322)], 10), "happy2": ([(384, 462), (462, 446), (478, 356)], 0),
+                 "sad": ([(384, 462), (450, 498), (458, 532)], 172), "idle": ([(384, 462), (446, 538), (450, 456)], 26),
+                 "think": ([(384, 462), (462, 500), (438, 540)], -32)}.get(pose, ([(384, 462), (450, 536), (458, 456)], 4))
+
+    def spoon():
+        hx, hy = far[-1]
+        with turned(ctx, hx, hy, turn):
+            pill(ctx, SPOON, hx, hy + 40, hx, hy - 100, 13)
+            disc(ctx, SPOON, hx, hy - 126, 25, 34)
+            disc(ctx, SPOON_SH, hx, hy - 128, 14, 21)
+
+    if pose != "think":
+        spoon()
+    if happy:
+        arm(ctx, far, 50, B_GREEN_SH, B_SKIN, 0.78)
+    body = [(206, 402, 96), (386, 402, 96), (462, 640, 78), (130, 640, 78)]
+    block(ctx, B_GREEN, *body)
+    with inside(ctx, *body):
+        block(ctx, B_APRON, (226, 484, 22), (366, 484, 22), (392, 660, 0), (200, 660, 0))
+    heart(ctx, 296, 566, 50, B_RED)
+    heart_path(ctx, 296, 565, 35)
+    stroke(ctx, WHITE, 6)
+    if not happy and pose != "think":
+        arm(ctx, far, 50, B_GREEN_SH, B_SKIN, 0.78)
+    near = {"happy": ([(208, 462), (108, 446), (84, 352)], -104, "open", -1),
+            "happy2": ([(208, 462), (112, 482), (66, 400)], -118, "open", -1),
+            "sad": ([(208, 462), (166, 540), (268, 470)], -40, "fist", 1)}.get(pose, ([(206, 462), (130, 536), (206, 596)], 30, "fist", 1))
+    if not sad:
+        arm(ctx, near[0], 50, B_GREEN_SH, B_SKIN, 0.8, *near[1:])
+    with turned(ctx, 296, 430, {"happy": -3, "happy2": 3, "sad": 5, "idle": 4, "think": -5}.get(pose, 0), dy=4 if sad else 0):
+        for x, y, r in ((190, 368, 38), (172, 308, 44), (196, 246, 50), (250, 208, 52), (316, 200, 52), (376, 224, 48), (412, 272, 36)):
+            disc(ctx, B_HAIR, x, y, r)
+        block(ctx, B_SKIN, (188, 256, 74), (420, 256, 74), (416, 444, 96), (192, 444, 96))
+        for x, y, r in ((206, 262, 38), (258, 238, 40), (318, 230, 38), (374, 246, 32)):
+            disc(ctx, B_HAIR, x, y, r)
+        disc(ctx, B_SKIN_SH, 206, 354, 20)
+        disc(ctx, GOLD, 206, 386, 8)
+        # Glasses, with the eyes filling the lenses.
+        pill(ctx, B_FRAME, 262, 332, 206, 338, 9)
+        lenses = (304, 334, 41), (386, 334, 36)
+        if happy:
+            for x, y, r in lenses:
+                disc(ctx, WHITE, x, y, r)
+                shut_eye(ctx, x, y + 4, r * 0.8)
+        else:
+            eyes(ctx, *lenses, pose, face, rest=(0.22, 0.12), lid=0.4 if pose == "idle" else 0.32, lid_rgb=B_SKIN_SH, sad_lid=0.24)
+        for x, y, r in lenses:
+            ellipse(ctx, x, y, r, r)
+            stroke(ctx, B_FRAME, 9)
+        disc(ctx, B_SKIN_SH, 350, 372, 15, 13)
+        if happy:
+            grin(ctx, 350, 396, 34, 30, -4)
+        elif face == "talk":
+            grin(ctx, 350, 396, 24, 22, -3)
+        elif face == "oh":
+            oh(ctx, 352, 408, 12)
+        elif sad:
+            frown(ctx, 358, 414, 18, B_SKIN_SH)
+        elif pose == "think":
+            hmm(ctx, 338, 408, 18, B_SKIN_SH)
+        else:
+            smile(ctx, 350, 404, 24, B_SKIN_SH)
+    if sad:
+        arm(ctx, near[0], 50, B_GREEN_SH, B_SKIN, 0.8, *near[1:])
+    elif pose == "think":
+        spoon()
+        arm(ctx, far, 50, B_GREEN_SH, B_SKIN, 0.72)
+
+
+# Goran: very tall, very tired, works in a restaurant. Quiff, long nose, long apron, coffee on a tray.
+
+G_SKIN, G_SKIN_SH, G_STUBBLE = hex_rgb(0xF7C29B), hex_rgb(0xD98F68), hex_rgb(0xDDA684)
+G_SHIRT = hex_rgb(0xD3E4F4)
+G_WINE, G_WINE_SH = hex_rgb(0xC03A63), hex_rgb(0x97264A)
+G_TRAY, G_STEAM = hex_rgb(0xA5B6C4), hex_rgb(0xB9C7D2)
+COFFEE = hex_rgb(0x99643A)
+
+
+def coffee(ctx, x, y, degrees=0, steam=True):
+    """A cup standing on (x, y)."""
+    with turned(ctx, x, y, degrees):
+        ellipse(ctx, x + 26, y - 26, 13, 12)
+        stroke(ctx, GOLD, 8)
+        block(ctx, GOLD, (x - 30, y - 48, 5), (x + 26, y - 48, 5), (x + 18, y, 14), (x - 22, y, 14))
+        if steam:
+            for dx in (-14, 8):
+                curve(ctx, G_STEAM, 7, (x + dx, y - 64), (x + dx - 12, y - 78, x + dx + 12, y - 88, x + dx, y - 104))
+
+
+def draw_goran(ctx, frame="rest"):
+    pose, face = read(frame)
+    happy, sad, doze = pose in ("happy", "happy2"), pose == "sad", pose == "idle"
+    ground(ctx, 244, 240)
+    for x in (184, 254):
+        pill(ctx, INK, x + 4, 676, x + 60, 676, 27)
+        block(ctx, INK, (x - 4, 560, 0), (x + 40, 560, 0), (x + 40, 664, 4), (x - 4, 664, 4))
+    # The tray arm. The coffee flies when he's glad, spills when he isn't, and slides when he nods off.
+    far = {"happy": [(284, 344), (394, 336), (424, 222)], "happy2": [(284, 344), (394, 356), (422, 250)],
+           "sad": [(284, 344), (356, 428), (408, 372)]}.get(pose, [(284, 344), (358, 424), (406, 346)])
+    tx, ty = far[-1]
+    arm(ctx, far, 36, G_SHIRT, G_SKIN, 0.8, -90, "fist", s=0.95)
+    if sad:
+        with turned(ctx, tx, ty - 24, 30):
+            pill(ctx, G_TRAY, tx - 66, ty - 30, tx + 66, ty - 30, 13)
+        coffee(ctx, tx + 56, ty + 56, 163, steam=False)
+        for dx, dy, s in ((34, 128, 9), (48, 152, 13), (60, 124, 8)):
+            drop(ctx, tx + dx, ty + dy, s, COFFEE)
     else:
-        eye(ctx, 412, 404, rx=50, ry=58, look=(6, 4), pupil=29)
-        eye(ctx, 612, 404, rx=50, ry=58, look=(6, 4), pupil=29)
-    # Nose.
-    ctx.move_to(466, 462)
-    ctx.curve_to(486, 448, 538, 448, 558, 462)
-    ctx.curve_to(572, 474, 560, 500, 512, 512)
-    ctx.curve_to(464, 500, 452, 474, 466, 462)
-    ctx.close_path()
-    fill(ctx, F_NOSE)
-    ellipse(ctx, 494, 466, 16, 8, math.radians(-10)); fill(ctx, WHITE, 0.7)
-    # Mouth.
-    if mood in ("happy", "cheer", "talk"):
-        width, height = {"cheer": (62, 50), "talk": (40, 34)}.get(mood, (52, 38))
-        open_mouth(ctx, 512, 534, width, height, teeth=False)
-    elif mood == "oops":
-        ctx.move_to(474, 552); ctx.curve_to(494, 536, 506, 566, 524, 548); ctx.curve_to(536, 538, 546, 548, 552, 556)
-        stroke(ctx, F_NOSE, 11)
+        with turned(ctx, tx, ty - 24, 11 if doze else 0):
+            pill(ctx, G_TRAY, tx - 66, ty - 30, tx + 66, ty - 30, 13)
+            coffee(ctx, tx + (30 if doze else 2), ty - 38 - (26 if pose == "happy" else 0), 10 if pose == "happy" else 0, steam=not happy)
+    # Waistcoat, shirt front, apron to the shins.
+    block(ctx, G_SKIN_SH, (216, 250, 0), (262, 250, 0), (262, 330, 0), (216, 330, 0))
+    block(ctx, G_WINE, (176, 312, 40), (302, 312, 40), (298, 450, 4), (182, 450, 4))
+    poly(ctx, [(210, 311), (270, 311), (241, 388)])
+    fill(ctx, G_SHIRT)
+    poly(ctx, [(241, 326), (212, 310), (212, 344)])
+    fill(ctx, INK)
+    poly(ctx, [(241, 326), (270, 310), (270, 344)])
+    fill(ctx, INK)
+    disc(ctx, INK, 241, 327, 8)
+    block(ctx, G_WINE_SH, (180, 438, 8), (300, 438, 8), (314, 634, 14), (168, 634, 14))
+    pill(ctx, G_WINE, 262, 500, 290, 500, 8)
+    near = {"happy": ([(196, 344), (118, 330), (88, 244)], -110, "open", -1),
+            "happy2": ([(196, 344), (110, 352), (66, 276)], -120, "open", -1),
+            "sad": ([(196, 344), (106, 262), (168, 136)], -40, "fist", 1),
+            "think": ([(194, 344), (146, 440), (238, 304)], -50, "fist", 1)}.get(pose, ([(194, 344), (124, 424), (194, 472)], 30, "fist", 1))
+    in_front = pose in ("sad", "think")
+    if not in_front:
+        arm(ctx, near[0], 36, G_SHIRT, G_SKIN, 0.8, *near[1:], 0.95)
+    with turned(ctx, 240, 280, {"happy": 4, "happy2": -2, "sad": 5, "idle": 12, "think": -7}.get(pose, -4), dy=8 if doze else 0):
+        jaw = [(160, 78, 24), (334, 78, 24), (330, 292, 78), (166, 292, 66)]
+        block(ctx, G_SKIN, *jaw)
+        with inside(ctx, *jaw):
+            ctx.move_to(150, 200)
+            ctx.curve_to(190, 240, 232, 230, 258, 222)
+            ctx.curve_to(290, 214, 312, 214, 350, 200)
+            ctx.line_to(350, 310)
+            ctx.line_to(150, 310)
+            ctx.close_path()
+            fill(ctx, G_STUBBLE)
+        # A quiff like a breaking wave.
+        ctx.move_to(152, 186)
+        ctx.line_to(152, 88)
+        ctx.curve_to(152, 36, 200, 12, 268, 12)
+        ctx.curve_to(340, 10, 396, 30, 386, 74)
+        ctx.curve_to(380, 104, 346, 110, 318, 100)
+        ctx.curve_to(272, 84, 222, 90, 194, 118)
+        ctx.curve_to(190, 144, 190, 164, 188, 186)
+        ctx.close_path()
+        fill(ctx, INK)
+        disc(ctx, G_SKIN, 170, 200, 23)
+        eyes(ctx, (232, 160, 36), (298, 160, 31), pose, "blink" if doze else face, rest=(0.24, 0.26), lid=0.48, lid_rgb=G_SKIN_SH,
+             happy=(0.24, -0.1), sad=(0.36, 0.3), sad_lid=0)
+        lift = -8 if happy or sad else 0
+        brow(ctx, INK, 210, 114 + lift, 250, 110 + lift - (8 if pose == "think" else 0))
+        brow(ctx, INK, 284, 114 + lift, 318, 120 + lift)
+        block(ctx, G_SKIN_SH, (260, 166, 8), (276, 166, 8), (304, 234, 17), (250, 234, 17))
+        if happy:
+            grin(ctx, 272, 246, 32, 28, -4)
+        elif face == "talk":
+            grin(ctx, 270, 248, 23, 20, -3)
+        elif face == "oh":
+            oh(ctx, 274, 260, 12)
+        elif doze:
+            oh(ctx, 276, 262, 15)
+        elif sad:
+            curve(ctx, MOUTH, 9, (244, 262), (254, 248, 264, 272, 274, 258), (282, 248, 288, 260, 296, 262))
+        elif pose == "think":
+            hmm(ctx, 276, 260, 18, MOUTH)
+        else:
+            smile(ctx, 272, 254, 22, MOUTH, 9, 0.1)
+    if in_front:
+        arm(ctx, near[0], 36, G_SHIRT, G_SKIN, 0.8, *near[1:], 0.95)
+    if doze:
+        snore(ctx, 414, 128, 24, G_STEAM)
+        snore(ctx, 456, 76, 34, G_STEAM)
+
+
+# Ivana: a student who never stops dancing. Flipped bob, big headphones, lavender dress, yellow trainers.
+
+V_SKIN, V_SKIN_SH = hex_rgb(0xEDB48C), hex_rgb(0xCB8560)
+V_DRESS, V_HEM = hex_rgb(0x9268EC), hex_rgb(0xBDA2FA)
+V_PHONE, V_PHONE_SH = hex_rgb(0xFFC531), hex_rgb(0xF09A1A)
+
+
+def draw_ivana(ctx, frame="rest"):
+    pose, face = read(frame)
+    happy, sad = pose in ("happy", "happy2"), pose == "sad"
+    ground(ctx, 306, 160 if pose == "happy" else 220)
+    sway, tilt = {"happy": (-6, -8), "happy2": (5, 6), "sad": (0, 6), "idle": (-7, -8), "think": (0, -5)}.get(pose, (7, 9))
+    # Legs as (joints, shoe): one down, one kicked back; the other way round on the next beat.
+    legs = {"happy": (([(276, 540), (206, 590), (232, 664)], (222, 682, 268, 672)), ([(330, 540), (404, 586), (450, 636)], (446, 664, 482, 632))),
+            "happy2": (([(280, 540), (240, 606), (214, 660)], (196, 682, 240, 684)), ([(330, 540), (362, 606), (392, 660)], (386, 684, 432, 682))),
+            "sad": (([(272, 540), (272, 660)], (266, 676, 314, 676)), ([(336, 540), (336, 660)], (330, 676, 378, 676))),
+            "idle": (([(326, 540), (390, 606), (456, 582)], (470, 600, 486, 556)), ([(284, 540), (290, 660)], (284, 676, 334, 676)))}
+    legs["think"] = legs["sad"]
+    far = {"happy": ([(338, 402), (438, 380), (486, 290)], -66, "open", 1),
+           "happy2": ([(338, 402), (440, 412), (494, 340)], -56, "open", 1),
+           "sad": ([(338, 402), (372, 470), (366, 540)], 90, "fist", 1),
+           "idle": ([(338, 402), (416, 440), (468, 400)], 8, "flat", -1),
+           "think": ([(338, 402), (430, 478), (382, 376)], -120, "fist", 1)}.get(pose, ([(344, 404), (430, 436), (474, 360)], -80, "point", -1))
+    near = {"happy": ([(262, 402), (162, 384), (106, 300)], -118, "open", -1),
+            "happy2": ([(262, 402), (156, 412), (92, 348)], -128, "open", -1),
+            "sad": ([(262, 402), (230, 470), (238, 540)], 90, "fist", 1),
+            "idle": ([(256, 404), (172, 436), (128, 360)], -100, "point", 1),
+            "think": ([(260, 404), (186, 452), (238, 510)], 30, "fist", 1)}.get(pose, ([(260, 404), (188, 440), (128, 404)], 168, "flat", 1))
+    with turned(ctx, dy={"happy": -34, "happy2": -8}.get(pose, 0)):
+        for joints, shoe in legs.get(pose, (([(276, 540), (216, 606), (150, 582)], (138, 600, 122, 556)), ([(322, 540), (318, 660)], (312, 676, 362, 676)))):
+            limb(ctx, V_SKIN, 30, *joints)
+            pill(ctx, V_PHONE, *shoe, 30)
+        if pose != "think":
+            arm(ctx, far[0], 36, V_DRESS, V_SKIN, 0.3, *far[1:])
+        block(ctx, V_SKIN_SH, (282, 336, 0), (322, 336, 0), (322, 392, 0), (282, 392, 0))
+        with turned(ctx, 300, 380, sway):
+            dress = [(236, 372, 44), (364, 372, 44), (418, 578, 30), (186, 578, 30)]
+            block(ctx, V_DRESS, *dress)
+            with inside(ctx, *dress):
+                ctx.rectangle(150, 536, 300, 60)
+                fill(ctx, V_HEM)
+        arm(ctx, near[0], 36, V_DRESS, V_SKIN, 0.3, *near[1:])
+        with turned(ctx, 302, 350, tilt):
+            # Hair behind, flicking out at both ends.
+            ctx.move_to(302, 78)
+            ctx.curve_to(218, 76, 172, 132, 172, 214)
+            ctx.curve_to(172, 286, 166, 316, 128, 326)
+            ctx.curve_to(150, 356, 206, 356, 236, 322)
+            ctx.line_to(380, 318)
+            ctx.curve_to(404, 344, 446, 340, 466, 310)
+            ctx.curve_to(436, 300, 432, 272, 432, 214)
+            ctx.curve_to(432, 132, 386, 80, 302, 78)
+            ctx.close_path()
+            fill(ctx, INK)
+            block(ctx, V_SKIN, (206, 140, 60), (414, 140, 60), (408, 356, 108), (212, 356, 108))
+            # Fringe, parted on the far side.
+            ctx.move_to(196, 236)
+            ctx.curve_to(176, 120, 226, 90, 306, 90)
+            ctx.curve_to(392, 90, 430, 126, 424, 224)
+            ctx.curve_to(410, 196, 392, 172, 366, 152)
+            ctx.curve_to(330, 178, 262, 186, 228, 188)
+            ctx.curve_to(222, 208, 216, 224, 212, 246)
+            ctx.close_path()
+            fill(ctx, INK)
+            eyes(ctx, (308, 236, 37), (378, 236, 33), pose, face)
+            block(ctx, V_SKIN_SH, (342, 256, 6), (354, 256, 6), (362, 284, 10), (334, 284, 10))
+            if happy or pose == "idle":
+                grin(ctx, 346, 298, 36, 36)
+            elif face == "talk":
+                grin(ctx, 348, 300, 24, 26)
+            elif face == "oh":
+                oh(ctx, 350, 314, 14)
+            elif sad:
+                frown(ctx, 352, 316, 18, V_SKIN_SH)
+            elif pose == "think":
+                hmm(ctx, 340, 312, 19, V_SKIN_SH)
+            else:
+                smile(ctx, 348, 308, 26, V_SKIN_SH)
+            # Headphones: on the ears, or round the neck when the music stops.
+            if not sad:
+                ctx.new_sub_path()
+                ctx.arc(302, 210, 130, math.radians(184), math.radians(-4))
+                stroke(ctx, V_PHONE, 22)
+                block(ctx, V_PHONE_SH, (152, 190, 24), (208, 190, 24), (208, 284, 24), (152, 284, 24))
+                block(ctx, V_PHONE, (144, 200, 14), (174, 200, 14), (174, 274, 14), (144, 274, 14))
+                block(ctx, V_PHONE_SH, (416, 194, 18), (454, 194, 18), (454, 276, 18), (416, 276, 18))
+        if sad:
+            ctx.new_sub_path()
+            ctx.arc(306, 366, 66, math.radians(10), math.radians(170))
+            stroke(ctx, V_PHONE, 17)
+            for x in (226, 350):
+                block(ctx, V_PHONE_SH, (x, 366, 18), (x + 44, 366, 18), (x + 44, 432, 18), (x, 432, 18))
+        if pose == "think":
+            arm(ctx, far[0], 36, V_DRESS, V_SKIN, 0.3, *far[1:])
+        if happy:
+            up = 0 if pose == "happy" else 26
+            note(ctx, 92, 176 + up, 1.25, V_PHONE)
+            note(ctx, 484, 194 - up, 1.0, V_DRESS)
+
+
+# Luka: football before anything else. Curls with a fade, chequered shirt, one foot on the ball.
+
+L_SKIN, L_SKIN_SH = hex_rgb(0xB9774C), hex_rgb(0x8A5130)
+L_HAIR, L_FADE = hex_rgb(0x473C40), hex_rgb(0x7C5340)
+L_RED, L_SHORTS = hex_rgb(0xF1413B), hex_rgb(0x2F7DE8)
+L_BOOT = hex_rgb(0xFFC531)
+BALL = hex_rgb(0xE6EDF4)
+
+
+def football(ctx, x, y, r, spin=0):
+    ellipse(ctx, x, y, r, r)
+    ctx.save()
+    ctx.clip()
+    ctx.set_source_rgb(*BALL)
+    ctx.paint()
+
+    def pentagon(cx, cy, s, turn):
+        poly(ctx, [(cx + s * math.sin(math.radians(72 * i + turn)), cy - s * math.cos(math.radians(72 * i + turn))) for i in range(5)])
+        fill(ctx, INK)
+
+    pentagon(x, y, r * 0.42, spin)
+    for i in range(5):
+        a = math.radians(72 * i + spin)
+        pentagon(x + r * 1.02 * math.sin(a), y - r * 1.02 * math.cos(a), r * 0.36, 180 + 72 * i + spin)
+    ctx.restore()
+
+
+def draw_luka(ctx, frame="rest"):
+    pose, face = read(frame)
+    happy, sad, kick = pose in ("happy", "happy2"), pose == "sad", pose == "idle"
+    low = 14 if pose == "happy2" else 0  # knees bent before the next header
+    ground(ctx, 292 if happy else 316, 200 if happy else 330)
+    # Legs and ball: under his boot, on it, over his head, or flat.
+    if happy:
+        limb(ctx, L_SKIN, 36, (258, 560 + low), (212 - low, 634 + low / 2))
+        pill(ctx, L_BOOT, 190 - low, 648 + low, 226 - low, 668 + low / 2, 28)
+        limb(ctx, L_SKIN, 36, (326, 560 + low), (378 + low, 630 + low / 2))
+        pill(ctx, L_BOOT, 364 + low, 662 + low / 2, 402 + low, 640 + low, 28)
+        football(ctx, 306, 54 - low / 2, 46, spin=40 if low else 0)
     else:
-        ctx.move_to(512, 512); ctx.line_to(512, 530); stroke(ctx, F_NOSE, 10)
-        ctx.move_to(468, 532); ctx.curve_to(486, 556, 506, 552, 512, 530)
-        ctx.curve_to(518, 552, 538, 556, 556, 532); stroke(ctx, F_NOSE, 10)
-    blush(ctx, 338, 500, 34, 18, 0.38 if mood != "love" else 0.6)
-    blush(ctx, 686, 500, 34, 18, 0.38 if mood != "love" else 0.6)
+        if sad:
+            ctx.move_to(372, 688)
+            ctx.curve_to(366, 650, 400, 640, 428, 656)
+            ctx.curve_to(452, 636, 490, 652, 484, 688)
+            ctx.close_path()
+            ctx.save()
+            ctx.clip()
+            ctx.set_source_rgb(*BALL)
+            ctx.paint()
+            poly(ctx, [(404, 664), (430, 658), (450, 672), (436, 692), (408, 690)])
+            fill(ctx, INK)
+            poly(ctx, [(472, 646), (496, 650), (492, 692), (474, 676)])
+            fill(ctx, INK)
+            ctx.restore()
+            limb(ctx, L_SKIN, 36, (322, 566), (322, 660))
+            pill(ctx, L_BOOT, 316, 676, 356, 676, 28)
+        elif kick:
+            football(ctx, 450, 560, 47, spin=36)
+            limb(ctx, L_SKIN, 36, (320, 566), (396, 570), (420, 624))
+            pill(ctx, L_BOOT, 410, 630, 458, 624, 30)
+        else:
+            football(ctx, 428, 640, 47)
+            limb(ctx, L_SKIN, 36, (320, 566), (396, 552), (412, 590))
+            pill(ctx, L_BOOT, 400, 586, 446, 580, 30)
+        limb(ctx, L_SKIN, 36, (246, 566), (244, 660))
+        pill(ctx, WHITE, 232, 624, 256, 618, 13)
+        pill(ctx, L_BOOT, 234, 676, 284, 676, 28)
+    with turned(ctx, dy=low):
+        block(ctx, L_SHORTS, (210, 500, 6), (366, 500, 6), (382, 590, 14), (298, 590, 10), (290, 560, 4), (282, 590, 10), (196, 590, 14))
+        # Shirt: red, with the chequers kept inside so they never eat into the outline.
+        far = {"happy": ([(348, 412), (430, 384), (456, 290)], -72, "open", 1),
+               "happy2": ([(348, 412), (436, 402), (476, 318)], -60, "open", 1),
+               "sad": ([(348, 412), (386, 476), (376, 540)], 96, "fist", 1)}.get(pose, ([(350, 412), (436, 462), (374, 516)], 150, "fist", 1))
+        near = {"happy": ([(218, 412), (140, 384), (112, 290)], -108, "open", -1),
+                "happy2": ([(218, 412), (132, 402), (92, 318)], -120, "open", -1),
+                "sad": ([(218, 412), (186, 476), (198, 540)], 84, "fist", 1),
+                "think": ([(218, 412), (112, 350), (166, 214)], -50, "fist", 1)}.get(pose, ([(218, 412), (136, 462), (202, 516)], 30, "fist", 1))
+        hips = not (happy or sad)
+        if not hips:
+            arm(ctx, far[0], 42, L_RED, L_SKIN, 0.36, *far[1:])
+        block(ctx, L_RED, (200, 380, 46), (376, 380, 46), (368, 516, 8), (208, 516, 8))
+        for row in range(4):
+            for col in range(5):
+                if (row + col) % 2:
+                    ctx.rectangle(220.5 + 27 * col, 402 + 27 * row, 27, 27)
+                    fill(ctx, WHITE)
+        if hips:
+            arm(ctx, far[0], 42, L_RED, L_SKIN, 0.36, *far[1:])
+        if pose != "think":
+            arm(ctx, near[0], 42, L_RED, L_SKIN, 0.36, *near[1:])
+        with turned(ctx, 288, 380, {"happy": -4, "happy2": 2, "sad": 7, "idle": 7, "think": -5}.get(pose, 3), dy=6 if sad else (8 if happy else 0)):
+            disc(ctx, L_SKIN, 398, 290, 20)
+            block(ctx, L_SKIN, (180, 170, 40), (398, 170, 40), (398, 392, 92), (180, 392, 92))
+            block(ctx, L_FADE, (180, 176, 0), (212, 176, 0), (208, 270, 12), (180, 270, 6))
+            block(ctx, L_HAIR, (178, 150, 20), (402, 150, 20), (402, 222, 14), (178, 222, 14))
+            for x, y, r in ((206, 168, 40), (250, 142, 42), (302, 132, 44), (352, 144, 40), (386, 176, 32)):
+                disc(ctx, L_HAIR, x, y, r)
+            disc(ctx, L_SKIN, 182, 292, 28)
+            disc(ctx, L_SKIN_SH, 182, 292, 13)
+            eyes(ctx, (290, 278, 40), (361, 278, 35), pose, face, rest=(0.32, 0.36) if kick else (0.2, 0.06), happy=(0.1, -0.3))
+            if sad:
+                brow(ctx, L_HAIR, 262, 244, 304, 232)
+                brow(ctx, L_HAIR, 348, 232, 382, 244)
+            block(ctx, L_SKIN_SH, (318, 304, 8), (342, 304, 8), (350, 330, 12), (310, 330, 12))
+            if happy:
+                grin(ctx, 332, 342, 38, 34, -4, gap=True)
+            elif face == "talk":
+                grin(ctx, 332, 342, 27, 25, -4, gap=True)
+            elif face == "oh":
+                oh(ctx, 336, 356, 14)
+            elif sad:
+                frown(ctx, 336, 358, 20, L_SKIN_SH, 10)
+            elif pose == "think":
+                hmm(ctx, 334, 356, 20, L_SKIN_SH, 10)
+            else:
+                smile(ctx, 334, 352, 27, L_SKIN_SH, 10)
+        if pose == "think":
+            arm(ctx, near[0], 42, L_RED, L_SKIN, 0.36, *near[1:])
+
+
+CAST_DRAW = {"CastAna": draw_ana, "CastIvan": draw_ivan, "CastBaka": draw_baka, "CastGoran": draw_goran,
+             "CastIvana": draw_ivana, "CastLuka": draw_luka}
+CAST_FRAMES = {"": "rest", "Blink": "blink", "Talk": "talk", "Oh": "oh", "Idle": "idle", "Think": "think",
+               "Happy": "happy", "Happy2": "happy2", "Sad": "sad"}
+
+
+# ---------------------------------------------------------------- Fleka, the Dalmatian mascot (1024 x 1024)
+#
+# A white puppy in a white captain's cap: round cheeks, button eyes, pink blush. He is as flat as the cast, but white on a
+# white screen gets lost, so he alone keeps a thin light edge (render_square's rim) round his outline.
+
+F_WHITE, F_SHADE, F_MUZZLE = WHITE, hex_rgb(0xDCE5EE), hex_rgb(0xEAF0F6)
+F_BLACK = hex_rgb(0x3B3F48)
+F_CROWN, F_BAND = hex_rgb(0xF4F8FB), hex_rgb(0x24508F)
+F_RED = hex_rgb(0xF1413B)
+F_BLUSH, F_PINK = hex_rgb(0xFFC6CE), hex_rgb(0xFF9AA6)
+
+# How each frame differs from sitting still. lift raises the ears; tail 0 lies, 1 and 2 wag; paw is a raised front paw;
+# jump is off the ground with both paws up.
+FLEKA_FRAMES = {
+    "rest": {},
+    "blink": dict(eyes="blink"),
+    "talk": dict(mouth="talk"),
+    "oh": dict(mouth="oh"),
+    "idle": dict(paw=True, tail=1, lift=10, tilt=-6, mouth="grin"),
+    "think": dict(tilt=13, eyes="up", mouth="hmm", lift=4),
+    "happy": dict(tail=1, lift=12, mouth="grin"),
+    "happy2": dict(tail=2, lift=4, tilt=1, mouth="grin"),
+    "oops": dict(tilt=4, lift=-9, eyes="away", mouth="oops"),
+    "cheer": dict(jump=30, lift=33, tilt=0, tail=1, eyes="shut", mouth="tongue", arms=0),
+    "cheer2": dict(jump=4, lift=12, tilt=0, tail=2, eyes="shut", mouth="tongue", arms=1),
+    "love": dict(tail=1, lift=8, tilt=-6, eyes="shut", blush=1.35),
+    "love2": dict(tail=2, lift=3, tilt=1, eyes="shut", blush=1.35),
+}
+
+
+def bent(ctx, rgb, tip, width, p0, p1, p2, p3, part=0.3):
+    """A tail: one curve, with the last part in another colour."""
+    curve(ctx, rgb, width, p0, (*p1, *p2, *p3))
+    t = 1 - part
+    mix = lambda a, b: (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+    a, b, c = mix(p0, p1), mix(p1, p2), mix(p2, p3)
+    d, e = mix(a, b), mix(b, c)
+    curve(ctx, tip, width, mix(d, e), (*e, *c, *p3))
+
+
+def fleka_head(ctx, frame, cap=True):
+    """Fleka's head, centred at (512, 380)."""
+    f = FLEKA_FRAMES[frame]
+    look, mouth, lift = f.get("eyes"), f.get("mouth"), f.get("lift", 0)
+    for side in (-1, 1):
+        ctx.save()
+        ctx.translate(512 + side * 236, 222)
+        ctx.scale(side, 1)
+        ctx.rotate(math.radians(-(8 + lift)))
+        ctx.move_to(-44, -10)
+        ctx.curve_to(-36, 120, -14, 236, 40, 284)
+        ctx.curve_to(94, 326, 138, 262, 124, 158)
+        ctx.curve_to(110, 68, 70, 0, -44, -10)
+        ctx.close_path()
+        fill(ctx, F_BLACK)
+        ctx.restore()
+    head = [(248, 150, 196), (776, 150, 196), (800, 612, 220), (224, 612, 220)]
+    block(ctx, F_WHITE, *head)
+    with inside(ctx, *head):
+        disc(ctx, F_BLACK, 408, 392, 112, 122, -14)
+        disc(ctx, F_BLACK, 712, 264, 48, 42)
+        disc(ctx, F_BLACK, 762, 350, 24)
+        disc(ctx, F_BLACK, 272, 540, 28)
+    disc(ctx, F_MUZZLE, 512, 514, 128, 84)
+    near, far = (418, 400, 60), (606, 400, 60)
+    if look == "shut":
+        shut_eye(ctx, *near, WHITE, 19)
+        shut_eye(ctx, *far, F_BLACK, 19)
+    elif look == "blink":
+        blink_eye(ctx, *near, rgb=WHITE, width=17)
+        blink_eye(ctx, *far, rgb=F_BLACK, width=17)
+    else:
+        where = {"up": (0.3, -0.3), "away": (-0.32, 0.04)}.get(look, (0.12, 0.06))
+        for x, y, r in (near, far):
+            eye(ctx, x, y, r, where, pupil=1.16)
+        if look == "away":
+            brow(ctx, WHITE, 372, 316, 440, 296, 19)
+            brow(ctx, F_BLACK, 584, 296, 652, 316, 19)
+        elif look == "up":
+            brow(ctx, F_BLACK, 576, 300, 640, 296, 19, arch=12)
+    if f.get("mouth") == "tongue":
+        grin(ctx, 512, 536, 72, 64, 0, teeth=False)
+        block(ctx, TONGUE, (486, 574, 10), (540, 574, 10), (542, 640, 28), (484, 640, 28))
+        pill(ctx, MOUTH, 513, 580, 513, 606, 6)
+    elif mouth == "grin":
+        grin(ctx, 512, 538, 60, 50, 0, teeth=False)
+    elif mouth == "talk":
+        grin(ctx, 512, 540, 44, 40, 0, teeth=False)
+    elif mouth == "oh":
+        oh(ctx, 512, 564, 26)
+    elif mouth == "oops":
+        curve(ctx, F_BLACK, 12, (468, 562), (484, 542, 500, 580, 518, 560), (532, 544, 546, 566, 558, 560))
+    elif mouth == "hmm":
+        hmm(ctx, 516, 556, 34, F_BLACK, 12)
+    else:  # the puppy's w
+        pill(ctx, F_BLACK, 512, 506, 512, 532, 11)
+        curve(ctx, F_BLACK, 11, (464, 534), (480, 562, 506, 558, 512, 534), (518, 558, 544, 562, 560, 534))
+    block(ctx, F_BLACK, (454, 450, 32), (570, 450, 32), (536, 516, 28), (488, 516, 28))
+    pill(ctx, WHITE, 484, 468, 502, 466, 10)
+    k = f.get("blush", 1)
+    disc(ctx, F_BLUSH if k == 1 else F_PINK, 318, 504, 36 * k, 22 * k)
+    disc(ctx, F_BLUSH if k == 1 else F_PINK, 706, 504, 36 * k, 22 * k)
     if cap:
         captain_cap(ctx)
 
 
 def captain_cap(ctx):
-    ctx.save()
-    ctx.translate(520, 176)
-    ctx.rotate(math.radians(-6))
-    # Crown.
-    def crown(c):
-        c.move_to(-190, 30)
-        c.curve_to(-220, -40, -120, -96, 0, -96)
-        c.curve_to(120, -96, 220, -40, 190, 30)
-        c.close_path()
-    shaded(ctx, crown, F_CROWN, F_CROWN_SH, -14, -10)
-    # Band.
-    shaded(ctx, lambda c: rrect(c, -192, 6, 384, 52, 20), F_BAND, F_BAND_SH, -10, -6)
-    # Visor.
-    ctx.move_to(-160, 50)
-    ctx.curve_to(-90, 104, 90, 104, 160, 50)
-    ctx.curve_to(90, 76, -90, 76, -160, 50)
-    ctx.close_path()
-    fill(ctx, F_VISOR)
-    # Gold badge with an anchor.
-    shaded(ctx, lambda c: ellipse(c, 0, 4, 40, 36), GOLD, GOLD_SH, -6, -4)
-    ctx.move_to(0, -18); ctx.line_to(0, 22); stroke(ctx, F_BAND, 7)
-    ctx.move_to(-12, -10); ctx.line_to(12, -10); stroke(ctx, F_BAND, 6)
-    ctx.move_to(-18, 8); ctx.curve_to(-14, 24, 14, 24, 18, 8); stroke(ctx, F_BAND, 6)
-    ctx.restore()
+    with turned(ctx, 520, 190, -6):
+        block(ctx, F_CROWN, (322, 180, 20), (292, 62, 74), (744, 62, 80), (712, 180, 20))
+        ctx.move_to(350, 200)
+        ctx.curve_to(430, 262, 620, 262, 716, 200)
+        ctx.close_path()
+        fill(ctx, F_BLACK)
+        block(ctx, F_BAND, (314, 152, 22), (724, 152, 22), (724, 212, 22), (314, 212, 22))
+        disc(ctx, GOLD, 520, 152, 46)
+        pill(ctx, F_BAND, 520, 132, 520, 176, 9)
+        pill(ctx, F_BAND, 506, 142, 534, 142, 8)
+        curve(ctx, F_BAND, 8, (498, 160), (502, 180, 538, 180, 542, 160))
 
 
 def checker_scarf(ctx):
-    def scarf(c):
-        c.move_to(352, 600)
-        c.curve_to(430, 632, 594, 632, 672, 600)
-        c.line_to(600, 700)
-        c.line_to(512, 742)
-        c.line_to(424, 700)
-        c.close_path()
+    kerchief = [(350, 596, 24), (674, 596, 24), (600, 706, 20), (512, 758, 18), (424, 706, 20)]
+    with inside(ctx, *kerchief):
+        ctx.set_source_rgb(*WHITE)
+        ctx.paint()
+        for row in range(5):
+            for col in range(9):
+                if (row + col) % 2 == 0:
+                    ctx.rectangle(341 + 38 * col, 606 + 38 * row, 38, 38)
+                    fill(ctx, F_RED)
+    pill(ctx, F_RED, 368, 606, 656, 606, 36)
+
+
+def paw(ctx, x, y, degrees=0.0):
+    """A raised paw: three toes on a round pad."""
+    with turned(ctx, x, y, degrees):
+        disc(ctx, F_WHITE, x, y, 48)
+        for dx, dy in ((-30, -28), (0, -42), (30, -28)):
+            disc(ctx, F_WHITE, x + dx, y + dy, 22)
+
+
+def fleka_body(ctx, f):
+    jump = "jump" in f
+    bent(ctx, F_WHITE, F_BLACK, 50, *(((660, 890), (770, 936), (850, 900), (852, 812)), ((660, 876), (780, 892), (832, 806), (800, 700)),
+                                      ((660, 882), (790, 920), (872, 850), (866, 744)))[f.get("tail", 0)])
+    for x, dx in ((370, -22), (654, 22)):  # hind paws
+        if jump:
+            disc(ctx, F_SHADE, x + 1.6 * dx, 946, 64, 38, -dx)
+        else:
+            disc(ctx, F_SHADE, x, 928, 78, 38)
+
+    def outline():
+        ctx.move_to(512, 586)
+        ctx.curve_to(660, 586, 720, 720, 716, 840)
+        ctx.curve_to(712, 930, 640, 950, 512, 950)
+        ctx.curve_to(384, 950, 312, 930, 308, 840)
+        ctx.curve_to(304, 720, 364, 586, 512, 586)
+        ctx.close_path()
+
+    outline()
+    fill(ctx, F_WHITE)
     ctx.save()
-    scarf(ctx); ctx.clip()
-    ctx.set_source_rgb(*WHITE); ctx.paint()
-    cell = 30
-    for row in range(-2, 8):
-        for col in range(-2, 14):
-            if (row + col) % 2 == 0:
-                ctx.rectangle(340 + col * cell, 584 + row * cell, cell, cell); fill(ctx, F_RED)
-    ctx.translate(-16, -10)
-    ctx.restore()
-    rrect(ctx, 356, 588, 312, 34, 17); fill(ctx, F_RED)
-
-
-def fleka_body(ctx, mood):
-    jump = mood == "cheer"
-    # Tail.
-    if mood in ("happy", "cheer", "love"):
-        limb(ctx, (676, 860), (790, 840), (806, 700), 46, F_WHITE)
-        ellipse(ctx, 806, 700, 30, 30); fill(ctx, F_SPOT)
+    outline()
+    ctx.clip()
+    disc(ctx, F_BLACK, 350, 826, 36, 34)
+    if f.get("paw"):  # the raised leg hides the other spot, and a grey edge sets it off from the body
+        limb(ctx, F_SHADE, 74, (590, 756), (724, 784), (790, 676))
     else:
-        limb(ctx, (676, 880), (780, 900), (832, 836), 46, F_WHITE)
-        ellipse(ctx, 832, 836, 28, 28); fill(ctx, F_SPOT)
-    # Body.
-    def body(c):
-        c.move_to(512, 586)
-        c.curve_to(660, 586, 716, 720, 712, 840)
-        c.curve_to(708, 930, 640, 950, 512, 950)
-        c.curve_to(384, 950, 316, 930, 312, 840)
-        c.curve_to(308, 720, 364, 586, 512, 586)
-        c.close_path()
-    shaded(ctx, body, F_WHITE, F_SHADE, -22, -12)
-    ctx.save()
-    body(ctx); ctx.clip()
-    ellipse(ctx, 640, 760, 34, 30); fill(ctx, F_SPOT)
-    ellipse(ctx, 372, 820, 28, 26); fill(ctx, F_SPOT)
-    ellipse(ctx, 600, 892, 20, 18); fill(ctx, F_SPOT)
+        disc(ctx, F_BLACK, 664, 772, 42, 38)
     ctx.restore()
-    # Hind paws.
-    for x in (370, 654):
-        shaded(ctx, lambda c, x=x: ellipse(c, x, 930, 74, 40), F_WHITE, F_SHADE, -10, -8)
-    # Front legs and paws.
     if jump:
         for side in (-1, 1):
-            limb(ctx, (512 + side * 80, 700), (512 + side * 270, 690), (512 + side * 318, 540), 74, F_WHITE)
-            shaded(ctx, lambda c, side=side: ellipse(c, 512 + side * 320, 526, 50, 46), F_WHITE, F_SHADE, -8, -8)
-            for dx in (-14, 14):
-                ctx.move_to(512 + side * 320 + dx, 500); ctx.line_to(512 + side * 320 + dx, 516); stroke(ctx, F_PAW_LINE, 6)
+            hand_at = (512 + side * 336, 520) if f["arms"] == 0 else (512 + side * 352, 612)
+            limb(ctx, F_WHITE, 74, (512 + side * 96, 712), (512 + side * 262, 706), hand_at)
+            paw(ctx, hand_at[0] + side * 6, hand_at[1] - 18, side * (18 if f["arms"] == 0 else 34))
     else:
-        for x in (456, 568):
-            shaded(ctx, lambda c, x=x: rrect(c, x - 38, 700, 76, 230, 38), F_WHITE, F_SHADE, -10, -6)
-            shaded(ctx, lambda c, x=x: rrect(c, x - 52, 904, 104, 52, 26), F_WHITE, F_SHADE, -8, -8)
-            for dx in (-16, 16):
-                ctx.move_to(x + dx, 918); ctx.line_to(x + dx, 940); stroke(ctx, F_PAW_LINE, 6)
+        # Front legs: white on white, told apart by a flat grey gap.
+        right = 504 if f.get("paw") else 616
+        block(ctx, F_SHADE, (408, 720, 30), (right, 720, 30), (right, 952, 26), (408, 952, 26))
+        for x in (456, 568) if not f.get("paw") else (456,):
+            pill(ctx, F_WHITE, x, 700, x, 912, 80)
+            pill(ctx, F_WHITE, x - 20, 930, x + 20, 930, 52)
+        if f.get("paw"):
+            limb(ctx, F_WHITE, 74, (572, 736), (724, 768), (790, 660))
+            paw(ctx, 798, 636, 14)
     checker_scarf(ctx)
 
 
-def fleka_shadow(ctx, mood):
-    if mood == "cheer":
-        ground(ctx, 512, 984, 300, 28)
+def fleka_shadow(ctx, frame):
+    if "jump" in FLEKA_FRAMES[frame]:
+        ground(ctx, 512, 320 if frame == "cheer" else 400, 992, 26)
     else:
-        ground(ctx, 512, 966, 470, 34)
+        ground(ctx, 520, 540, 968, 32)
 
 
-def fleka_figure(ctx, mood):
-    ctx.save()
-    if mood == "cheer":
-        ctx.translate(0, -40)
-    fleka_body(ctx, mood)
-    fleka_head(ctx, mood)
-    ctx.restore()
+def fleka_figure(ctx, frame):
+    f = FLEKA_FRAMES[frame]
+    with turned(ctx, dy=-f.get("jump", 0)):
+        fleka_body(ctx, f)
+        with turned(ctx, 512, 600, f.get("tilt", -2)):
+            fleka_head(ctx, frame)
 
 
-def fleka_deco(ctx, mood):
-    if mood == "cheer":
-        sparkle(ctx, 140, 120, 44); sparkle(ctx, 900, 96, 52); sparkle(ctx, 86, 400, 28); sparkle(ctx, 950, 380, 32)
-    elif mood == "love":
-        heart(ctx, 150, 220, 48, F_RED, math.radians(-18))
-        heart(ctx, 880, 150, 62, F_RED, math.radians(16))
-        heart(ctx, 900, 380, 34, F_PINK, math.radians(10))
-    elif mood == "oops":
-        drop(ctx, 840, 230, 40)
+def fleka_deco(ctx, frame):
+    """Sparkles, hearts and a drop. The second frame of a pair moves them."""
+    up = 26 if frame.endswith("2") else 0
+    if frame in ("cheer", "cheer2"):
+        sparkle(ctx, 116, 130 + up, 46 - up * 0.5)
+        sparkle(ctx, 916, 96 + up, 54 - up * 0.6)
+        sparkle(ctx, 60, 380 - up, 26 + up * 0.4)
+        sparkle(ctx, 972, 360 - up, 30 + up * 0.5)
+    elif frame in ("love", "love2"):
+        heart(ctx, 122, 214 - up, 50, F_RED, math.radians(-18))
+        heart(ctx, 902, 150 - up, 64, F_RED, math.radians(16))
+        heart(ctx, 950, 352 - up, 34, F_PINK, math.radians(10))
+    elif frame == "oops":
+        drop(ctx, 872, 226, 42)
 
 
-def draw_fleka(ctx, mood="neutral"):
-    fleka_shadow(ctx, mood)
-    fleka_figure(ctx, mood)
-    fleka_deco(ctx, mood)
+def draw_fleka(ctx, frame="rest"):
+    fleka_shadow(ctx, frame)
+    fleka_figure(ctx, frame)
+    fleka_deco(ctx, frame)
 
 
-# Talk is the neutral pose with the mouth open: the two alternate while the voice reads, and nothing else may move.
-FLEKA_MOODS = {"Fleka": "neutral", "FlekaTalk": "talk", "FlekaHappy": "happy", "FlekaCheer": "cheer", "FlekaOops": "oops",
-               "FlekaLove": "love"}
-
+# Fleka's images by frame. In lessons he is one of the cast, so he has their frames; the big Fleka also cheers and loves.
+FLEKA_IMAGES = {"Fleka": "rest", "FlekaBlink": "blink", "FlekaTalk": "talk", "FlekaOh": "oh", "FlekaIdle": "idle", "FlekaThink": "think",
+                "FlekaHappy": "happy", "FlekaHappy2": "happy2", "FlekaOops": "oops", "FlekaCheer": "cheer", "FlekaCheer2": "cheer2",
+                "FlekaLove": "love", "FlekaLove2": "love2"}
 
 
 RIM = hex_rgb(0xD6DEE5)
 
 
-def render_rimmed(path, shadow, figure, deco, mood, size_px, canvas=1024, rim=10, background=None):
-    """Shadow, then the figure with a light rim round its outline, then decorations."""
+def render_square(path, shadow, figure, deco, mood, size_px, canvas=1024, rim=0):
+    """Shadow, figure and decorations; rim puts a light edge round the figure, for white Fleka."""
     from PIL import Image, ImageFilter
+    big = size_px * (4 if size_px < 300 else 2) if rim else size_px  # the edge is made of pixels, so make it large and shrink it
 
     def layer(draw):
-        surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, size_px, size_px)
+        surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, big, big)
         ctx = cairo.Context(surface)
-        ctx.scale(size_px / canvas, size_px / canvas)
+        ctx.scale(big / canvas, big / canvas)
         if draw:
             draw(ctx, mood)
         buf = io.BytesIO()
@@ -790,180 +1270,242 @@ def render_rimmed(path, shadow, figure, deco, mood, size_px, canvas=1024, rim=10
         return Image.open(buf).convert("RGBA")
 
     fig = layer(figure)
-    out = Image.new("RGBA", fig.size, (0, 0, 0, 0))
-    if background:
-        out = Image.new("RGBA", fig.size, tuple(int(v * 255) for v in background) + (255,))
-    out.alpha_composite(layer(shadow))
-    if rim > 0.05:
-        radius = max(1, round(rim * size_px / canvas))
-        alpha = fig.getchannel("A").point(lambda a: 255 if a > 40 else 0)
-        grown = alpha.filter(ImageFilter.MaxFilter(2 * radius + 1)).filter(ImageFilter.GaussianBlur(max(0.6, radius * 0.25)))
-        rim_layer = Image.new("RGBA", fig.size, tuple(int(v * 255) for v in RIM) + (0,))
-        rim_layer.putalpha(grown)
-        out.alpha_composite(rim_layer)
+    out = layer(shadow)
+    if rim:
+        # Blurred by its own width and cut at one sigma, an outline grows by that width and stays round.
+        width = rim * big / canvas
+        grown = fig.getchannel("A").filter(ImageFilter.GaussianBlur(width)).point(lambda a: 255 if a > 40 else 0)
+        edge = Image.new("RGBA", fig.size, tuple(int(v * 255) for v in RIM) + (0,))
+        edge.putalpha(grown.filter(ImageFilter.GaussianBlur(1)))
+        out.alpha_composite(edge)
     out.alpha_composite(fig)
     out.alpha_composite(layer(deco))
+    if big != size_px:
+        out = out.convert("RGBa").resize((size_px, size_px), Image.LANCZOS).convert("RGBA")
     out.save(path)
 
 
 # ---------------------------------------------------------------- icons (200 x 200)
+#
+# Like the cast: a few big flat blocks, one darker tone at most, nothing that disappears at 26 points. Where an icon can be
+# off (no practice yet, no freezes, no more towns), the app shows its outline in grey, so the outline has to say what it is.
 
 BLUE, BLUE_SH = hex_rgb(0x1CB0F6), hex_rgb(0x1494D2)
-BLUE_LIGHT = hex_rgb(0x7FD3FF)
-RED, RED_SH = hex_rgb(0xE4322B), hex_rgb(0xC02520)
-TOWER, TOWER_SH = hex_rgb(0xFFFFFF), hex_rgb(0xDCE3EA)
-NAVY, NAVY_SH = hex_rgb(0x24406B), hex_rgb(0x1B3255)
-STEEL, STEEL_SH = hex_rgb(0xB7C2CA), hex_rgb(0x95A2AC)
-WOOD, WOOD_SH = hex_rgb(0xC8783A), hex_rgb(0xA45F2A)
-LID, LID_SH = hex_rgb(0xDE9150), hex_rgb(0xBB743B)
-BEAM = hex_rgb(0xFFE99A)
-GEM, GEM_SH = hex_rgb(0x49C0F8), hex_rgb(0x1899D6)
+RED = hex_rgb(0xF1413B)
+NAVY = hex_rgb(0x24508F)
+PALE = hex_rgb(0xE2EAF3)
+STEEL = hex_rgb(0xA5B6C4)
+BEAM = hex_rgb(0xFFE07A)
+WOOD, WOOD_SH, WOOD_IN = hex_rgb(0xD0793A), hex_rgb(0xAF5E28), hex_rgb(0x7A3F1C)
+LID = hex_rgb(0xE8954F)
+GEM, GEM_SH = hex_rgb(0x58C4EE), hex_rgb(0x2B93C9)
+VIOLET, VIOLET_SH = hex_rgb(0x9268EC), hex_rgb(0x744BD0)
+ORANGE, YELLOW = hex_rgb(0xFF8A1F), hex_rgb(0xFFC931)
+
+
+def anchor(ctx, x, y, s, rgb):
+    pill(ctx, rgb, x, y - 11 * s, x, y + 12 * s, 5 * s)
+    pill(ctx, rgb, x - 7 * s, y - 6 * s, x + 7 * s, y - 6 * s, 4.6 * s)
+    curve(ctx, rgb, 5 * s, (x - 12 * s, y + 3 * s), (x - 10 * s, y + 15 * s, x + 10 * s, y + 15 * s, x + 12 * s, y + 3 * s))
 
 
 def icon_lighthouse(ctx, mood=None):
-    # Beams.
-    poly(ctx, [(100, 56), (24, 38), (24, 70)]); fill(ctx, BEAM)
-    poly(ctx, [(100, 56), (176, 38), (176, 70)]); fill(ctx, BEAM)
-    # Sea and rock.
-    shaded(ctx, lambda c: rrect(c, 16, 166, 168, 26, 13), BLUE, BLUE_SH, -6, -4)
-    shaded(ctx, lambda c: rrect(c, 50, 156, 100, 24, 12), STEEL, STEEL_SH, -6, -4)
-    # Tapered tower with two red bands.
-    def tower(c):
-        poly(c, [(72, 164), (84, 80), (116, 80), (128, 164)])
-    ctx.save()
-    tower(ctx); ctx.clip()
-    ctx.set_source_rgb(*TOWER); ctx.paint()
-    for y in (100, 136):
-        ctx.rectangle(0, y, 200, 18); fill(ctx, RED)
-    ctx.rectangle(108, 0, 40, 200); fill(ctx, (0, 0, 0), 0.08)
-    ctx.restore()
-    rrect(ctx, 92, 142, 16, 22, 7); fill(ctx, NAVY)
-    # Gallery, lantern and roof.
-    shaded(ctx, lambda c: rrect(c, 74, 70, 52, 14, 6), NAVY, NAVY_SH, -4, -3)
-    shaded(ctx, lambda c: rrect(c, 84, 42, 32, 30, 6), GOLD, GOLD_SH, -6, -4)
-    ctx.rectangle(98, 42, 4, 30); fill(ctx, GOLD_SH)
-    shaded(ctx, lambda c: poly(c, [(78, 44), (100, 18), (122, 44)]), RED, RED_SH, -6, -2)
-    ellipse(ctx, 100, 16, 5, 5); fill(ctx, RED)
+    """The journey: a lighthouse in the waves."""
+    poly(ctx, [(104, 50), (190, 24), (190, 78)])
+    fill(ctx, BEAM)
+    poly(ctx, [(96, 50), (10, 24), (10, 78)])
+    fill(ctx, BEAM)
+    tower = [(70, 82, 0), (130, 82, 0), (146, 184, 0), (54, 184, 0)]
+    block(ctx, PALE, *tower)
+    with inside(ctx, *tower):
+        for y in (82, 136):
+            ctx.rectangle(0, y, 200, 27)
+            fill(ctx, RED)
+    block(ctx, GOLD, (78, 34, 4), (122, 34, 4), (122, 74, 4), (78, 74, 4))
+    block(ctx, NAVY, (72, 40, 6), (82, 10, 24), (118, 10, 24), (128, 40, 6))
+    block(ctx, NAVY, (58, 68, 8), (142, 68, 8), (142, 86, 8), (58, 86, 8))
+    # Three waves.
+    ctx.move_to(12, 192)
+    ctx.line_to(12, 168)
+    for x in (12, 70, 128):
+        ctx.curve_to(x + 14, 150, x + 44, 150, x + 58, 168)
+    ctx.line_to(186, 184)
+    ctx.curve_to(186, 190, 182, 192, 176, 192)
+    ctx.close_path()
+    fill(ctx, BLUE)
 
 
 def icon_dumbbell(ctx, mood=None):
-    shaded(ctx, lambda c: rrect(c, 40, 90, 120, 20, 10), STEEL, STEEL_SH, -4, -6)
-    for x in (22, 142):
-        shaded(ctx, lambda c, x=x: rrect(c, x, 48, 36, 104, 16), BLUE, BLUE_SH, -8, -6)
-        rrect(ctx, x + 8, 58, 9, 44, 5); fill(ctx, WHITE, 0.45)
-    for x in (58, 128):
-        shaded(ctx, lambda c, x=x: rrect(c, x, 68, 14, 64, 7), BLUE_SH, hex_rgb(0x117CB0), -4, -4)
+    """Practice."""
+    with turned(ctx, 100, 100, -38):
+        pill(ctx, STEEL, 40, 100, 160, 100, 24)
+        for side in (-1, 1):
+            block(ctx, VIOLET, *(corner(100 + side * 62, 100, w, h, 13) for w, h in ((-17, -58), (17, -58), (17, 58), (-17, 58))))
+            block(ctx, VIOLET_SH, *(corner(100 + side * 88, 100, w, h, 10) for w, h in ((-12, -38), (12, -38), (12, 38), (-12, 38))))
 
 
-def icon_chest(ctx, mood=None, opened=False):
-    if opened:
-        ellipse(ctx, 100, 74, 92, 64); fill(ctx, hex_rgb(0xFFF3C4))
-        for angle in range(-160, -10, 25):
-            a = math.radians(angle)
-            ctx.move_to(100 + 64 * math.cos(a), 84 + 64 * math.sin(a))
-            ctx.line_to(100 + 92 * math.cos(a), 84 + 92 * math.sin(a))
-            stroke(ctx, GOLD, 8)
-        # Lid swung open behind.
-        shaded(ctx, lambda c: poly(c, [(34, 96), (48, 34), (152, 34), (166, 96)]), LID_SH, WOOD_SH, -6, -4)
-        rrect(ctx, 46, 44, 108, 40, 10); fill(ctx, hex_rgb(0x7A4520))
-        for x in (60, 124):
-            rrect(ctx, x, 34, 16, 62, 5); fill(ctx, GOLD_SH)
-        # Treasure.
-        for cx, cy in ((74, 100), (96, 92), (120, 98), (140, 104), (86, 106), (110, 106)):
-            shaded(ctx, lambda c, cx=cx, cy=cy: ellipse(c, cx, cy, 15, 10), GOLD, GOLD_SH, -3, -3)
-        shaded(ctx, lambda c: poly(c, [(104, 72), (124, 72), (132, 84), (114, 102), (96, 84)]), GEM, GEM_SH, -4, -3)
-    # Body.
-    shaded(ctx, lambda c: rrect(c, 28, 96, 144, 78, 16), WOOD, WOOD_SH, -14, -8)
-    ctx.rectangle(30, 128, 140, 6); fill(ctx, WOOD_SH)
-    if not opened:
-        def lid(c):
-            c.move_to(28, 104); c.line_to(28, 84)
-            c.curve_to(28, 42, 172, 42, 172, 84)
-            c.line_to(172, 104); c.close_path()
-        shaded(ctx, lid, LID, LID_SH, -14, -6)
-    for x in (56, 128):
-        top = 52 if not opened else 96
-        shaded(ctx, lambda c, x=x, top=top: rrect(c, x, top, 16, 174 - top, 5), GOLD, GOLD_SH, -4, -2)
-    if not opened:
-        shaded(ctx, lambda c: rrect(c, 84, 84, 32, 38, 9), GOLD, GOLD_SH, -6, -4)
-        ellipse(ctx, 100, 98, 6, 6); fill(ctx, hex_rgb(0x5A3A1E))
-        rrect(ctx, 97, 98, 6, 12, 3); fill(ctx, hex_rgb(0x5A3A1E))
+def corner(x, y, w, h, r):
+    return x + w, y + h, r
+
+
+def chest_front(ctx):
+    """The box itself, with its straps and the captain's anchor on the lock."""
+    box = [(20, 98, 8), (180, 98, 8), (172, 184, 18), (28, 184, 18)]
+    block(ctx, WOOD, *box)
+    with inside(ctx, *box):
+        ctx.rectangle(0, 150, 200, 40)
+        fill(ctx, WOOD_SH)
+        for x in (42, 138):
+            ctx.rectangle(x, 90, 20, 100)
+            fill(ctx, GOLD)
+
+
+def chest_lock(ctx, y=100):
+    block(ctx, GOLD_SH, (74, y - 22, 12), (126, y - 22, 12), (126, y + 34, 16), (74, y + 34, 16))
+    block(ctx, GOLD, (74, y - 24, 12), (126, y - 24, 12), (126, y + 26, 16), (74, y + 26, 16))
+    anchor(ctx, 100, y, 1.25, WOOD_IN)
+
+
+def icon_chest(ctx, mood=None):
+    chest_front(ctx)
+    lid = [(14, 100, 8), (22, 34, 40), (178, 34, 40), (186, 100, 8)]
+    block(ctx, LID, *lid)
+    with inside(ctx, *lid):
+        for x in (42, 138):
+            ctx.rectangle(x, 20, 20, 90)
+            fill(ctx, GOLD)
+    ctx.rectangle(18, 98, 164, 7)
+    fill(ctx, WOOD_IN)
+    chest_lock(ctx)
+
+
+def icon_chest_ajar(ctx, mood=None):
+    """Between closed and open: the lid lifts and light gets out."""
+    block(ctx, WOOD_IN, (22, 76, 8), (178, 62, 8), (180, 110, 0), (20, 110, 0))
+    block(ctx, YELLOW, (28, 90, 12), (172, 84, 12), (174, 110, 0), (26, 110, 0))
+    chest_front(ctx)
+    with turned(ctx, 20, 92, -9, dy=-8):
+        lid = [(14, 92, 8), (22, 28, 40), (178, 28, 40), (186, 92, 8)]
+        block(ctx, LID, *lid)
+        with inside(ctx, *lid):
+            for x in (42, 138):
+                ctx.rectangle(x, 20, 20, 90)
+                fill(ctx, GOLD)
+    chest_lock(ctx, 118)
+
+
+def icon_chest_open(ctx, mood=None):
+    """Full of gold, a gem, and somebody's bone."""
+    block(ctx, LID, (24, 84, 8), (34, 14, 34), (166, 14, 34), (176, 84, 8))
+    block(ctx, WOOD_IN, (38, 90, 4), (46, 28, 22), (154, 28, 22), (162, 90, 4))
+    # The bone, the gem and the gold.
+    with turned(ctx, 66, 74, -28):
+        pill(ctx, PALE, 66, 52, 66, 100, 13)
+        for dx in (-8, 8):
+            disc(ctx, PALE, 66 + dx, 48, 10)
+    block(ctx, GEM, (104, 60, 3), (118, 44, 4), (142, 44, 4), (156, 60, 3), (130, 94, 5))
+    poly(ctx, [(130, 94), (130, 60), (156, 60)])
+    fill(ctx, GEM_SH)
+    for x, y in ((52, 98), (148, 98), (84, 90), (116, 92), (100, 100)):
+        disc(ctx, GOLD_SH, x, y + 4, 21, 17)
+        disc(ctx, YELLOW, x, y, 21, 17)
+    chest_front(ctx)
+    chest_lock(ctx, 118)
+    sparkle(ctx, 14, 30, 15)
+    sparkle(ctx, 187, 22, 18)
+    sparkle(ctx, 190, 66, 10)
 
 
 def icon_flag(ctx, mood=None):
-    rrect(ctx, 10, 36, 180, 128, 24)
-    ctx.save()
-    ctx.clip()
-    ctx.set_source_rgb(*WHITE); ctx.paint()
-    ctx.rectangle(0, 0, 200, 79); fill(ctx, RED)
-    ctx.rectangle(0, 121, 200, 60); fill(ctx, NAVY)
-    # A simplified chequered shield.
-    sx, sy, cell = 76, 60, 9.6
-    def shield(c):
-        c.move_to(sx, sy); c.line_to(sx + 5 * cell, sy); c.line_to(sx + 5 * cell, sy + 42)
-        c.curve_to(sx + 5 * cell, sy + 64, sx, sy + 64, sx, sy + 42); c.close_path()
-    ctx.save()
-    shield(ctx); ctx.clip()
-    ctx.set_source_rgb(*WHITE); ctx.paint()
-    for row in range(8):
-        for col in range(5):
-            if (row + col) % 2 == 0:
-                ctx.rectangle(sx + col * cell, sy + row * cell, cell, cell); fill(ctx, RED)
-    ctx.restore()
-    ctx.restore()
+    """Croatia: the tricolour with the chequered shield, big enough to count the squares."""
+    field = [(8, 34, 30), (192, 34, 30), (192, 166, 30), (8, 166, 30)]
+    with inside(ctx, *field):
+        for y, rgb in ((34, RED), (78, PALE), (122, NAVY)):
+            ctx.rectangle(0, y, 200, 45)
+            fill(ctx, rgb)
+    for grow, rgb in ((6, WHITE), (0, RED)):
+        shield = [(64 - grow, 54 - grow, 4 + grow), (136 + grow, 54 - grow, 4 + grow), (136 + grow, 116, 34 + grow),
+                  (100, 150 + grow, 14 + grow), (64 - grow, 116, 34 + grow)]
+        block(ctx, rgb, *shield)
+    with inside(ctx, *shield):
+        for row in range(7):
+            for col in range(5):
+                if (row + col) % 2:
+                    ctx.rectangle(64 + 14.4 * col, 54 + 14.4 * row, 14.4, 14.4)
+                    fill(ctx, WHITE)
 
 
 def icon_fleka(ctx, mood=None):
     ctx.save()
-    ctx.translate(100, 114)
-    ctx.scale(0.27, 0.27)
-    ctx.translate(-512, -392)
-    fleka_head(ctx, "happy")
+    ctx.translate(100, 102)
+    ctx.scale(0.226, 0.226)
+    ctx.translate(-512, -338)
+    fleka_head(ctx, "talk")  # ears down, so the face can be bigger
     ctx.restore()
 
 
-
-ORANGE, ORANGE_SH = hex_rgb(0xFF9600), hex_rgb(0xE47A00)
-FLAME_IN, FLAME_IN_SH = hex_rgb(0xFFD23F), hex_rgb(0xFFB800)
+def flame(ctx, beat):
+    """The streak flame. It leans the other way on the second beat."""
+    k = 7 * beat
+    ctx.move_to(112 + k, 6)
+    ctx.curve_to(124 + k, 48, 184, 78, 182, 130)
+    ctx.curve_to(180, 172, 146, 196, 100, 196)
+    ctx.curve_to(54, 196, 18, 170, 18, 126)
+    ctx.curve_to(18, 98, 30, 76, 44 - k, 56 - k)
+    ctx.curve_to(52, 74, 60, 84, 74, 88)
+    ctx.curve_to(72, 54, 86, 26, 112 + k, 6)
+    ctx.close_path()
+    fill(ctx, ORANGE)
+    ctx.move_to(108 - k, 82)
+    ctx.curve_to(116, 108, 148, 118, 146, 150)
+    ctx.curve_to(144, 176, 124, 188, 100, 188)
+    ctx.curve_to(76, 188, 54, 176, 54, 150)
+    ctx.curve_to(54, 134, 60, 124, 68 + k, 112)
+    ctx.curve_to(74, 122, 80, 126, 88, 128)
+    ctx.curve_to(88, 110, 94, 96, 108 - k, 82)
+    ctx.close_path()
+    fill(ctx, YELLOW)
 
 
 def icon_flame(ctx, mood=None):
-    """The streak flame: an orange flame round a yellow core."""
-    def outer(c):
-        c.move_to(104, 10)
-        c.curve_to(134, 46, 174, 80, 172, 126)
-        c.curve_to(170, 168, 140, 194, 100, 194)
-        c.curve_to(58, 194, 28, 166, 28, 126)
-        c.curve_to(28, 96, 42, 76, 58, 60)
-        c.curve_to(58, 82, 68, 96, 82, 102)
-        c.curve_to(78, 66, 86, 34, 104, 10)
-        c.close_path()
-    shaded(ctx, outer, ORANGE, ORANGE_SH, -16, -8)
-    def core(c):
-        c.move_to(106, 90)
-        c.curve_to(126, 112, 144, 132, 142, 154)
-        c.curve_to(140, 176, 122, 186, 102, 186)
-        c.curve_to(80, 186, 62, 174, 62, 152)
-        c.curve_to(62, 130, 80, 118, 90, 102)
-        c.curve_to(94, 116, 100, 122, 108, 124)
-        c.curve_to(104, 112, 104, 100, 106, 90)
-        c.close_path()
-    shaded(ctx, core, FLAME_IN, FLAME_IN_SH, -8, -6)
-    ellipse(ctx, 74, 128, 9, 16, math.radians(20)); fill(ctx, WHITE, 0.35)
+    flame(ctx, 0)
 
-ICONS = {"TabJourney": icon_lighthouse, "TabPractice": icon_dumbbell, "TabQuests": icon_chest,
-         "TabMe": icon_fleka, "FlagHR": icon_flag, "Chest": icon_chest,
-         "ChestOpen": lambda ctx, mood=None: icon_chest(ctx, opened=True), "Flame": icon_flame}
+
+def flame_face(beat):
+    """The same flame with a face, for where it is big: two frames that flicker."""
+    def draw(ctx, mood=None):
+        flame(ctx, beat)
+        for x, r in ((86, 13), (114, 13)):
+            eye(ctx, x, 142, r, (0.16, 0.1), pupil=1.15)
+        grin(ctx, 100, 160, 12, 12, 0, teeth=False)
+    return draw
+
+
+def icon_freeze(ctx, mood=None):
+    """A streak freeze: a fat snowflake."""
+    for i in range(6):
+        with turned(ctx, 100, 100, 60 * i):
+            pill(ctx, GEM, 100, 100, 100, 18, 21)
+            for side in (-1, 1):
+                pill(ctx, GEM, 100, 58, 100 + side * 25, 36, 16)
+    block(ctx, GEM_SH, *((100 + 27 * math.sin(math.radians(60 * i + 30)), 100 - 27 * math.cos(math.radians(60 * i + 30)), 5) for i in range(6)))
+
+
+# Icon by name: how it is drawn and how many points wide it is stored.
+ICONS = {"TabJourney": (icon_lighthouse, 40), "TabPractice": (icon_dumbbell, 40), "TabQuests": (icon_chest, 40), "TabMe": (icon_fleka, 40),
+         "FlagHR": (icon_flag, 40), "Freeze": (icon_freeze, 40), "Flame": (icon_flame, 40),
+         "FlameFace": (flame_face(0), 160), "FlameFace2": (flame_face(1), 160),
+         "Chest": (icon_chest, 150), "ChestAjar": (icon_chest_ajar, 150), "ChestOpen": (icon_chest_open, 150)}
 
 
 # ---------------------------------------------------------------- output
 
-def render_cast(path, draw, mood, width_pt=120, scale=3):
+def render_cast(path, draw, frame, width_pt, scale):
     w, h = width_pt * scale, int(width_pt * scale * 720 / 600)
     surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
     ctx = cairo.Context(surface)
     ctx.scale(w / 600, h / 720)
-    draw(ctx, mood)
+    draw(ctx, frame)
     surface.write_to_png(path)
 
 
@@ -973,8 +1515,14 @@ def render_app_icon(path):
     ctx = cairo.Context(surface)
     ctx.set_source_rgb(*BLUE)
     ctx.paint()
-    # Two flat waves along the bottom.
-    for top, rgb, phase in ((820, BLUE_SH, 0.0), (900, hex_rgb(0x117CB0), 1.7)):
+    # Fleka having a swim: his head, then two flat waves over his chin.
+    ctx.save()
+    ctx.translate(512, 588)
+    ctx.scale(1.1, 1.1)
+    ctx.translate(-512, -392)
+    fleka_head(ctx, "happy")
+    ctx.restore()
+    for top, rgb, phase in ((812, BLUE_SH, 0.0), (900, hex_rgb(0x117CB0), 1.7)):
         ctx.move_to(0, size)
         ctx.line_to(0, top)
         for x in range(0, size + 1, 8):
@@ -982,12 +1530,6 @@ def render_app_icon(path):
         ctx.line_to(size, size)
         ctx.close_path()
         fill(ctx, rgb)
-    ctx.save()
-    ctx.translate(512, 470)
-    ctx.scale(1.12, 1.12)
-    ctx.translate(-512, -392)
-    fleka_head(ctx, "happy")
-    ctx.restore()
     surface.write_to_png(path)
 
 
@@ -1023,10 +1565,6 @@ def imageset(assets, name, draw_file, scales=(3,)):
         json.dump({"images": images, "info": {"author": "xcode", "version": 1}}, f, indent=2)
 
 
-CAST_DRAW = {"CastAna": draw_ana, "CastIvan": draw_ivan, "CastBaka": draw_baka}
-CAST_MOODS = {"": "neutral", "Happy": "happy", "Sad": "sad", "Talk": "talk"}
-
-
 def main():
     assets = sys.argv[1]
     icon_dir = os.path.join(assets, "AppIcon.appiconset")
@@ -1036,27 +1574,25 @@ def main():
         json.dump({"images": [{"filename": "AppIcon-1024.png", "idiom": "universal",
                                "platform": "ios", "size": "1024x1024"}],
                    "info": {"author": "xcode", "version": 1}}, f, indent=2)
-    # Fleka's moods: one 768 px image each, scaled to fit wherever they appear.
-    for name, mood in FLEKA_MOODS.items():
-        imageset(assets, name, lambda path, scale, mood=mood: render_rimmed(
-            path, fleka_shadow, fleka_figure, fleka_deco, mood, 768), scales=(None,))
+    # Fleka: one 640 px image per frame, sharp at the 210 pt he has after a lesson.
+    for name, frame in FLEKA_IMAGES.items():
+        imageset(assets, name, lambda path, scale, frame=frame: render_square(
+            path, fleka_shadow, fleka_figure, fleka_deco, frame, 640, rim=9), scales=(None,))
     # Launch screen: Fleka at 150 pt.
-    imageset(assets, "LaunchMascot", lambda path, scale: render_rimmed(
-        path, fleka_shadow, fleka_figure, None, "neutral", 150 * scale), scales=(2, 3))
+    imageset(assets, "LaunchMascot", lambda path, scale: render_square(
+        path, fleka_shadow, fleka_figure, None, "rest", 150 * scale, rim=9), scales=(2, 3))
     colorset(os.path.join(assets, "LaunchBackground.colorset"), WHITE, hex_rgb(0x131F24))
-    # The cast at 120 pt wide.
+    # The cast at 150 pt wide, sharp up to the 176 pt height they have on the path.
     for base, draw in CAST_DRAW.items():
-        for suffix, mood in CAST_MOODS.items():
-            imageset(assets, base + suffix, lambda path, scale, draw=draw, mood=mood: render_cast(path, draw, mood, 120, scale))
-    # Icons at 40 pt, chests at 64 pt; white ones get a thin rim.
-    for name, draw in ICONS.items():
-        size = {"Chest": 64, "ChestOpen": 64, "Flame": 160}.get(name, 40)
-        rim = 6 if name in ("TabJourney", "TabMe") else 0.01
-        imageset(assets, name, lambda path, scale, draw=draw, size=size, rim=rim: render_rimmed(
+        for suffix, frame in CAST_FRAMES.items():
+            imageset(assets, base + suffix, lambda path, scale, draw=draw, frame=frame: render_cast(path, draw, frame, 150, scale))
+    for name, (draw, size) in ICONS.items():
+        rim = 4 if name == "TabMe" else 0
+        imageset(assets, name, lambda path, scale, draw=draw, size=size, rim=rim: render_square(
             path, None, draw, None, None, size * scale, canvas=200, rim=rim))
     with open(os.path.join(assets, "Contents.json"), "w") as f:
         json.dump({"info": {"author": "xcode", "version": 1}}, f, indent=2)
-    print("drew", ", ".join(list(FLEKA_MOODS) + [b + s for b in CAST_DRAW for s in CAST_MOODS] + list(ICONS)))
+    print("drew", ", ".join(list(FLEKA_IMAGES) + [b + s for b in CAST_DRAW for s in CAST_FRAMES] + list(ICONS)))
 
 
 if __name__ == "__main__":

@@ -214,9 +214,9 @@ struct JourneyView: View {
         [0, 44, 70, 44, 0, -44, -70, -44][index % 8]
     }
 
+    /// Two of the cast stand by each chapter's path; everyone has had a turn before anyone comes back.
     static func cast(for chapter: Chapter, index: Int) -> Cast {
-        let all: [Cast] = [.ana, .ivan, .baka, .fleka]
-        return all[(chapter.number + index / 4) % all.count]
+        Cast.allCases[(2 * chapter.number + index / 4) % Cast.allCases.count]
     }
 }
 
@@ -273,8 +273,12 @@ struct JourneyTopBar: View {
             .accessibilityLabel("\(streak) day streak\(practised ? "" : ", not practised today")")
             Button { router.tab = .quests } label: {
                 HStack(spacing: 5) {
-                    Image(systemName: "snowflake").font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(progress.streakFreezes > 0 ? Theme.ice : Theme.stone)
+                    Image("Freeze")
+                        .resizable()
+                        .renderingMode(progress.streakFreezes > 0 ? .original : .template)
+                        .scaledToFit()
+                        .foregroundStyle(Theme.stone)
+                        .frame(width: 26, height: 26)
                     Text("\(progress.streakFreezes)").foregroundStyle(progress.streakFreezes > 0 ? Theme.ice : Theme.muted)
                 }
             }
