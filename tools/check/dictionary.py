@@ -9,6 +9,8 @@
 
 3. Wrong options: none of them may turn the sentence into one that is accepted as a translation.
 
+4. Twins: where two sentences have the same English, each must accept the other's Croatian.
+
 Run: python3 tools/check/dictionary.py    (needs: pip install spylls, and git; dictionaries are cached)
 Fails on anything new, so a new chapter can't ship a misspelled word or a wrong case form unnoticed.
 """
@@ -250,6 +252,17 @@ def main():
             problems += [f"option: {e['id']}: '{w}' is offered as wrong but accepted elsewhere"
                          for w in wrongs if w.lower() in accepted[e["sentence"]]]
     print(f"{options} wrong options compared with the accepted answers")
+    twins = collections.defaultdict(list)
+    for ch in chapters:
+        sentences = {s["id"]: s["hr"] for s in ch["sentences"]}
+        for e in ch["exercises"]:
+            if e["kind"] == "translate":
+                twins[e["en"].lower()].append((sentences[e["sentence"]], e))
+
+    def bag(text):  # the order is free
+        return sorted(WORD.findall(text.lower()))
+    problems += [f"twin: {e['id']} ('{en}') refuses '{hr}'" for en, items in twins.items() for hr, _ in items for _, e in items
+                 if bag(hr) not in map(bag, e["answers"])]
     print(f"{len(words)} words spell-checked, {checked} forms checked against paradigms, "
           f"{len(reviewed['lemmas'])} words and {len(reviewed['forms'])} forms reviewed by hand")
     for p in problems:
