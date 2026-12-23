@@ -1,5 +1,5 @@
 """EC 21: from: iz, s and od; from ... to; before and after."""
-from fleka import (BITE, L, P, Q, S, Story, T, X, chapter, decoys, means, noun_thing, show)
+from fleka import (BITE, L, P, Q, S, Story, T, X, chapter, decoys, means, noun_thing, senses, show)
 
 for lemma, g, dl in [("drvo", "drva", "drvu"), ("kamen", "kamena", "kamenu"), ("jutro", "jutra", "jutru"), ("podne", "podneva", "podnevu"),
                      ("ponoć", "ponoći", "ponoći")]:
@@ -17,6 +17,9 @@ drvo: wood, tree
 kamen: stone
 jutro: morning
 """)
+senses("""
+večeri² > večer: evening
+""")
 decoys("""
 iz > u
 s > na
@@ -27,6 +30,8 @@ prije: poslije
 odakle: kamo
 dokad > kada
 """)
+
+EVENING = {"večeri": "večeri²"}  # not večera, supper
 
 CH = chapter(21, [
     P("iz", "Back from school: iz", "iz is from, wherever you went with u: u školu, iz škole. It takes the of-form: iz Splita, iz bolnice.",
@@ -163,7 +168,7 @@ CH = chapter(21, [
     X("Ana ima pismo od svoje sestre.", "Ana has a letter from her sister. (her own)", "od", pick=("svoje", ["svoje", "svoju"]), mean=["Ana has a letter for her sister. (her own)"]),
     X("Trebam kavu prije puta.", "I need a coffee before the trip.", "before-after", pick=("puta", ["puta", "put"]), alt=["Treba mi kava prije puta."], mean=["I need a coffee after the trip."]),
     X("Zbog snijega vlak vozi do Rijeke.", "Because of the snow, the train goes as far as Rijeka.", "od-do", pick=("do", ["do", "od"]), mean=["Because of the snow, the train is coming from Rijeka."]),
-    X("Baka čita od jutra do večeri.", "Grandma reads from morning till evening.", "od-do", pick=("jutra", ["jutra", "jutro"]), mean=["Grandma reads in the evening.", "Grandma reads until morning."]),
+    X("Baka čita od jutra do večeri.", "Grandma reads from morning till evening.", "od-do", pick=("jutra", ["jutra", "jutro"]), mean=["Grandma reads in the evening.", "Grandma reads until morning."], sense=EVENING),
     X("Goran je kod zubara do tri.", "Goran is at the dentist's until three.", "od-do", pick=("do", ["do", "od"]), mean=["Goran is at the dentist's at three."]),
 ], Story("Odakle dolazi Fleka?", "Where is Fleka coming from?",
     L("ana", "Fleka! Odakle dolaziš?", "Fleka! Where are you coming from?"),
@@ -174,6 +179,6 @@ CH = chapter(21, [
       ask=("What's missing?", ["an apple cake", "an apple", "a glass of juice"], "an apple cake", "kolač **od** jabuke: a cake made of apple.")),
     L("ivan", "Fleka uvijek jede prije ručka.", "Fleka always eats before lunch."),
     L("ana", "I poslije ručka.", "And after lunch."),
-    L(None, "Fleka jede od jutra do večeri.", "Fleka eats from morning till evening.",
+    L(None, "Fleka jede od jutra do večeri.", "Fleka eats from morning till evening.", sense=EVENING,
       ask=("When does Fleka eat?", ["all day", "only in the evening"], "all day", "**od** jutra **do** večeri: from morning till evening.")),
 ))

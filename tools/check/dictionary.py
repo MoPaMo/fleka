@@ -35,7 +35,8 @@ WORD = re.compile(r"[^\W\d_]+")
 # Our tag -> the UniMorph features that prove it. Every group needs one match.
 NOUN = {"N sg": [["N;NOM;SG"]], "A sg": [["N;ACC;SG"]], "G sg": [["N;GEN;SG"]],
         "DL sg": [["N;DAT;SG", "N;ESS;SG", "N;LOC;SG"]],
-        "N/A sg": [["N;NOM;SG"], ["N;ACC;SG"]], "N/A pl": [["N;NOM;PL"], ["N;ACC;PL"]], "A/G sg": [["N;ACC;SG", "N;GEN;SG"]]}
+        "N/A sg": [["N;NOM;SG"], ["N;ACC;SG"]], "N/A pl": [["N;NOM;PL"], ["N;ACC;PL"]],
+        "the form for several": [["N;NOM;PL"]], "the form for several, as the object": [["N;ACC;PL"]], "A/G sg": [["N;ACC;SG", "N;GEN;SG"]]}
 VERB = {"inf": None, "pres-1": [["V;PRS;1;SG"]], "pres-2": [["V;PRS;2;SG"]], "pres-3": [["V;PRS;3;SG"]],
         "pres-1pl": [["V;PRS;1;PL"]], "pres-2pl": [["V;PRS;2;PL"]], "pres-3pl": [["V;PRS;3;PL"]],
         "past, he": [["V.PTCP;ACT;PST;SG;MASC"]], "past, she": [["V.PTCP;ACT;PST;SG;FEM"]], "past, it": [["V.PTCP;ACT;PST;SG;NEUT"]],
@@ -83,7 +84,8 @@ def plain(text):
 
 
 # Apertium's tags for the same forms, as sets that must all be present.
-APERTIUM = {"N sg": ["n|np", "sg", "nom"], "A sg": ["n|np", "sg", "acc"], "G sg": ["n|np", "sg", "gen"],
+APERTIUM = {"the form for several": ["n|np", "pl", "nom"], "the form for several, as the object": ["n|np", "pl", "acc"],
+            "N sg": ["n|np", "sg", "nom"], "A sg": ["n|np", "sg", "acc"], "G sg": ["n|np", "sg", "gen"],
             "DL sg": ["n|np", "sg", "dat|loc"], "A/G sg": ["n|np", "sg", "acc|gen"],
             "pres-1": ["pres", "p1", "sg"], "pres-2": ["pres", "p2", "sg"], "pres-3": ["pres", "p3", "sg"],
             "pres-1pl": ["pres", "p1", "pl"], "pres-2pl": ["pres", "p2", "pl"], "pres-3pl": ["pres", "p3", "pl"], "inf": ["inf"],
@@ -140,6 +142,8 @@ class Apertium:
 
 def in_apertium(forms, form, tag):
     number = {"N/A sg": "sg", "N/A pl": "pl"}.get(tag)
+    if not number and tag not in APERTIUM:
+        return False
     needs = [["n|np", number, "nom"], ["n|np", number, "acc"]] if number else [APERTIUM[tag]]
     return all(any(s == form.lower() and all(set(n.split("|")) & t for n in need) for s, t in forms) for need in needs)
 

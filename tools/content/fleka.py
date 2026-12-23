@@ -161,7 +161,7 @@ ADJ_SWAP.update({"fem G": FEM_A, "neut, or fem G": MASC})
 # Past forms that aren't the infinitive without -ti plus -o and -la.
 PAST = {"jesti": ("jeo", "jela"), "ići": ("išao", "išla"), "peći": ("pekao", "pekla"), "rasti": ("rastao", "rasla"),
         "vidjeti": ("vidio", "vidjela"), "željeti": ("želio", "željela"), "voljeti": ("volio", "voljela"),
-        "živjeti": ("živio", "živjela"), "razumjeti": ("razumio", "razumjela")}
+        "živjeti": ("živio", "živjela"), "boljeti": ("bolio", "boljela"), "razumjeti": ("razumio", "razumjela")}
 HE, SHE, IT, MEN, WOMEN = "past, he", "past, she", "past, it", "past, men or mixed", "past, women"
 ADJ_SWAP.update({HE: SHE, SHE: HE, IT: SHE, MEN: HE, WOMEN: MEN, "pres-3pl": "pres-3"})
 
@@ -179,24 +179,52 @@ def verbs_get_past():
             add_past(lemma)
 
 
+def new_verbs(table):
+    """Verbs from EC 26 on: with their past and the they-form from the start."""
+    verbs(table)
+    for line in table.strip().splitlines():
+        lemma = line.split()[0]
+        add_past(lemma)
+        add_they(lemma)
+
+
+def add_they(lemma):
+    he = next(form for form, tag in LEX[lemma] if tag == "pres-3")
+    they = THEY.get(lemma) or he[:-1] + {"a": "aju", "i": "e", "e": "u"}[he[-1]]
+    LEX[lemma] = LEX[lemma] + [[they, "pres-3pl"]]
+
+
 THEY = {"peći": "peku"}
 
 
 def verbs_get_they():
     """And its they-form (EC 25): -a becomes -aju, -i becomes -e, -e becomes -u."""
     for lemma, fs in list(LEX.items()):
-        he = next((form for form, tag in fs if tag == "pres-3"), None)
-        if fs[0][1] == "inf" and he and lemma != "biti":
-            they = THEY.get(lemma) or he[:-1] + {"a": "aju", "i": "e", "e": "u"}[he[-1]]
-            LEX[lemma] = fs + [[they, "pres-3pl"]]
+        if fs[0][1] == "inf" and lemma != "biti" and any(tag == "pres-3" for _, tag in fs):
+            add_they(lemma)
 
 
 ONE_ONLY = {"dijete", "mlijeko", "meso", "voće", "sunce", "nebo", "podne", "ponoć", "ljubav", "trava", "košarka", "drvo"}
 
 
-def nouns_get_plural():
-    """Feminine and neuter nouns get their plural (EC 25). Masculine ones follow in EC 29."""
+# The words here are what the learner reads after a mistake, so apps that don't know the tag yet show it as it is.
+SEVERAL, SEVERAL_A = "the form for several", "the form for several, as the object"
+
+
+def masculine_plurals(table):
+    """'film: filmovi filmove' lines (EC 29)."""
+    for line in table.strip().splitlines():
+        lemma, both = line.split(":")
+        who, whom = both.split()
+        LEX.setdefault(lemma, [[lemma, "N/A sg"]])
+        LEX[lemma] = LEX[lemma] + [[who, SEVERAL], [whom, SEVERAL_A]]
+
+
+def nouns_get_plural(only=None):
+    """Feminine and neuter nouns get their plural (EC 25), later ones as they come. Masculine ones follow in EC 29."""
     for lemma, fs in list(LEX.items()):
+        if only and lemma not in only:
+            continue
         if "sg" not in fs[0][1] or lemma[0].isupper() or GENDER.get(lemma) == "m":
             continue
         of = next((form for form, tag in fs if tag == "G sg"), None)
@@ -449,8 +477,32 @@ CLITICS = {"se", "me", "te", "ga", "ju", "je", "nas", "vas", "sam", "si", "smo",
 PRONOUN = {"pres-1": "Ja", "pres-2": "Ti", "pres-1pl": "Mi", "pres-2pl": "Vi"}
 
 
+SHORT = {"jesam": "sam", "jesi": "si", "je": "je", "jesmo": "smo", "jeste": "ste", "jesu": "su"}
+
+
+def without_li(hr, toks):
+    """What people say for a question with li: Voliš li kavu? -> Voliš kavu? and Da li voliš kavu?"""
+    if len(toks) < 2 or toks[1] != "li":
+        return []
+    first, rest = toks[0].lower(), hr.split(" li", 1)[1].lstrip()
+    out = [] if first == "je" else [f"{toks[0]} {rest}".replace(" ?", "?")]
+    little = []
+    while rest and rest.split()[0].lower() in CLITICS:
+        little.append(rest.split()[0])
+        rest = rest[len(little[-1]):].lstrip()
+    if first == "je":
+        front = little + ([] if "se" in little else ["je"])
+    elif first in SHORT:
+        front = [SHORT[first], *little]
+    else:
+        front = [*little, first]
+    return out + [" ".join(["Da li", *front, rest]).replace(" ?", "?")]
+
+
 def with_pronoun(hr, toks):
     """The sentence with its subject pronoun added (Brijem se. -> Ja se brijem.), or None."""
+    if "li" in toks:
+        return None
     first = lex_entry(toks[0])
     if not first or first[1] not in PRONOUN or toks[0].lower() in ("ja", "ti", "mi", "vi"):
         return None
@@ -664,6 +716,8 @@ def kind_swaps(en, kinds=KINDS):
             if item == "coming" and re.match(" (back|from)", en[m.end():]):  # nobody is leaving back from work
                 continue
             others = [o for o in kind if o != item and not re.search(r"(?<![\w'])" + re.escape(o) + r"(?![\w'])", en)]
+            if re.match(r" ([a-z]+ )?[a-z]+s\b", en[m.end():]):
+                others = [o for o in others if o != "one"]  # not "one birds"
             for other in shuffled(others, en + item)[:2]:
                 before = en[:m.start()]
                 after = re.sub(r"\b(a|an) $", lambda x: ("an " if other[0].lower() in "aeiou" else "a "), before)
@@ -807,7 +861,7 @@ def chapter(num, points, tip, sentences, story=None):
         translations += [v for v in (with_pronoun(s["hr"], toks), with_past_pronoun(toks, s["hr"])) if v]
         translations = alternatives.extra(s["hr"], translations, lambda w: (lex_entry(w) or (None, None, None))[1])
         exercises.append({**base, "id": f"{sid}.translate", "kind": "translate", "en": s["en"],
-                          "answers": dedupe(translations), "explain": why})
+                          "answers": dedupe(translations + without_li(s["hr"], toks)), "explain": why})
         listen = s["listen"] if s["listen"] is not None else len(toks) <= 5
         if listen:
             exercises.append({**base, "id": f"{sid}.listen", "kind": "listen", "answers": [s["hr"]], "explain": why})
@@ -817,7 +871,7 @@ def chapter(num, points, tip, sentences, story=None):
 
     used = {w.lower() for s in sentences for w in words(s["hr"])}
     used |= {o.lower() for s in sentences if s["pick"] for o in s["pick"][1] for o in words(o)}
-    lexicon = {lemma: fs for lemma, fs in LEX.items() if any(form.lower() in used for form, _ in fs)}
+    lexicon = {lemma: list(fs) for lemma, fs in LEX.items() if any(form.lower() in used for form, _ in fs)}
 
     def example(x):
         if isinstance(x, int):

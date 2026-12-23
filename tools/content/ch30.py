@@ -1,0 +1,146 @@
+"""EC 30: two, three, four: dvije kave, dva piva, dva mala piva; još, bar, čak."""
+from fleka import (BITE, LEX, L, P, Q, S, Story, T, X, chapter, decoys, forms, masculine_plurals, means, noun_a, noun_thing, nouns_get_plural,
+                   senses, show)
+
+noun_thing("sat", "sata", "satu")
+noun_thing("tanjur", "tanjura", "tanjuru")
+masculine_plurals("""
+sat: sati sate
+tanjur: tanjuri tanjure
+""")
+noun_a("boca", "bocu", "boce", "boci")
+nouns_get_plural(["boca"])
+LEX["dva"] = [["dva", "the form for masculine and neuter nouns"], ["dvije", "the form for feminine nouns"]]
+means("""
+sat: hour
+tanjur: plate
+boca: bottle
+bar: at least
+čak: even, as many as
+""")
+senses("""
+još²: more, another
+""")
+decoys("""
+dvije: dva
+dva > dvije
+bar: čak
+""")
+MORE = {"još": "još²"}
+
+CH = chapter(30, [
+    P("two-f", "Two coffees: dvije kave", "After 2, 3 and 4, nouns take their of-form: dvije kave, tri mačke, četiri jabuke. With feminine nouns, two is dvije.",
+      T("Good news: after *two, three* and *four* there's no new ending. Nouns take the form you know from **šalica kave**:",
+        table=[["jedna kav**a**", "**dvije** kav**e**"], ["jedna sestr**a**", "**tri** sestr**e**"], ["jedna mačk**a**", "**četiri** mačk**e**"]],
+        q=Q("*three apples*", ["tri jabuke", "tri jabuku"], "tri jabuke", "The of-form: jabuk**e**. It happens to be the plural, too.")),
+      T("With feminine nouns, two is **dvije**, not dva. *tri* and *četiri* never change.",
+        q=Q("You order for two: ___ kave, molim!", ["Dvije", "Dva"], "Dvije", "kava is feminine: **dvije** kave.", en="Two coffees, please!")),
+      goal="Order two coffees and count your sisters."),
+    P("two-m", "Two beers, two brothers: dva", "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka.",
+      T("All other nouns go with **dva**, and take their of-form in **-a**, as in *čaša vina*:",
+        table=[["jedno piv**o**", "**dva** piv**a**"], ["jedan brat", "**dva** brat**a**"], ["jedan vlak", "**tri** vlak**a**"]],
+        q=Q("Imam dva ___.", ["brata", "brat"], "brata", "The same form as in *kod brata*: brat**a**.", en="I have two brothers.")),
+      BITE,
+      T("You need this for time, too. **sat** is an hour, **dan** a day: Čekam dva sat**a**. I've been waiting for two hours.",
+        q=Q("*We're here for three days.* Ovdje smo tri ___.", ["dana", "dani"], "dana", "After three, the of-form: dan**a**. *dani* is for days without a number.")),
+      goal="Order two beers and say how long you've been waiting."),
+    P("adj-num", "Two small beers", "Adjectives rhyme with the noun: dvije velike kave (-e), dva mala piva (-a).",
+      T("With feminine nouns, both end in **-e**:",
+        table=[["dvije velik**e** kav**e**", "two big coffees"], ["tri crn**e** mačk**e**", "three black cats"]],
+        q=Q("Imam dvije ___ sestre.", ["male", "mala"], "male", "sestr**e**, so mal**e**.", en="I have two little sisters.")),
+      BITE,
+      T("With the others, both end in **-a**. Don't let it fool you: velik**a** isn't feminine here.",
+        table=[["dva mal**a** piv**a**", "two small beers"], ["tri velik**a** brod**a**", "three big ships"]],
+        q=Q("Imam dva ___ prijatelja.", ["dobra", "dobri"], "dobra", "prijatelj**a**, so dobr**a**. It simply rhymes.", en="I have two good friends.")),
+      goal="Order exactly what you want."),
+    P("they-num", "Two dogs are sleeping", "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala.",
+      T("The noun may look like one, but the verb counts right:",
+        table=[["Dva prijatelja me ček**aju**.", "Two friends are waiting for me."], ["Dvije mačke spava**ju**.", "Two cats are sleeping."]],
+        q=Q("Tri vlaka ___ u Zagreb.", ["idu", "ide"], "idu", "Three trains: id**u**, they go.", en="Three trains are going to Zagreb.")),
+      BITE,
+      T("In the past, the verb rhymes along: **-la** with dva, **-le** with dvije:",
+        table=[["Dv**a** ps**a** su spava**la**.", "Two dogs were sleeping."], ["Dvije žen**e** su plesa**le**.", "Two women were dancing."]],
+        q=Q("Dva brata su me ___.", ["čekala", "čekali"], "čekala", "After dva it's -a all the way: dv**a** brat**a** su ček**ala**.", en="Two brothers were waiting for me.")),
+      goal="Say what two or three of them are doing."),
+    P("more", "Two more, at least three", "još before a number means more: još dvije kave. bar is at least, čak is as many as.",
+      T("You know **još** as *still*. Before an amount it's *another* or *more*:",
+        table=[["Želim **još** dvije kave.", "I want two more coffees."], ["**Još** jednu, molim.", "One more, please."]],
+        q=Q("*Three more beers, please!*", ["Još tri piva, molim!", "Tri još piva, molim!"], "Još tri piva, molim!", "još goes before the number.")),
+      BITE,
+      T("Two little words for amounts: **bar** is *at least*, and **čak** says that it's surprisingly many.",
+        table=[["**bar** dva sata", "at least two hours"], ["**čak** četiri auta", "as many as four cars"]],
+        q=Q("*I need at least two glasses.* Trebam ___ dvije čaše.", ["bar", "čak"], "bar", "At least: bar. Some people say **barem**.")),
+      goal="Order another round."),
+], {
+    "title": "Two, three, four",
+    "paragraphs": [
+        "After dva, tri, četiri, nouns take their of-form: dvije kave, dva piva, dva brata.",
+        "dvije goes with feminine nouns, dva with all others. tri and četiri don't change.",
+        "Adjectives rhyme: dvije velike kave, dva mala piva.",
+        "The verb is a they-form: Dva psa spavaju. In the past it rhymes too: Dva psa su spavala.",
+        "It only works up to four. From five on, nouns take yet another form, which comes in chapter 38.",
+        "For a man and a woman together, Croatian uses other numbers. Until then, say it with names: Ana i Ivan.",
+    ],
+    "table": {"head": ["one", "two", "three small ones"], "rows": [
+        ["jedna kava", "dvije kave", "tri male kave"], ["jedno pivo", "dva piva", "tri mala piva"], ["jedan brat", "dva brata", "tri mala brata"],
+        ["jedna noć", "dvije noći", "tri kratke noći"]]},
+    "examples": ["Dvije kave, molim.", "Imam dva brata.", "Dva mala piva, molim.", "Dvije mačke spavaju."],
+}, [
+    S("Dvije kave, molim.", "Two coffees, please.", "two-f", pick=("kave", ["kave", "kavu", "kava"]), mean=["One coffee, please."], alt=["Molim dvije kave.", "Dvije kave, molim Vas."]),
+    S("Imam dvije sestre.", "I have two sisters.", "two-f", pick=("dvije", ["dvije", "dva", "jednu"]), mean=["I have one sister."]),
+    S("Ana ima tri mačke.", "Ana has three cats.", "two-f", pick=("mačke", ["mačke", "mačku", "mačka"]), mean=["Ana has two cats."]),
+    S("Vidim četiri ptice.", "I can see four birds.", "two-f", pick=("ptice", ["ptice", "pticu", "ptica"]), mean=["I can see three birds."]),
+    S("Tri karte za Split, molim.", "Three tickets to Split, please.", "two-f", pick=("karte", ["karte", "kartu", "karta"]), mean=["One ticket to Split, please."], alt=["Molim tri karte za Split."]),
+    # Masculine, neuter
+    S("Dva piva, molim.", "Two beers, please.", "two-m", pick=("Dva", ["Dva", "Dvije", "Jedno"]), mean=["One beer, please."], alt=["Molim dva piva.", "Dva piva, molim Vas."]),
+    S("Imam dva brata.", "I have two brothers.", "two-m", pick=("brata", ["brata", "brat", "bratu"]), mean=["I have three brothers."]),
+    S("Goran ima tri auta.", "Goran has three cars.", "two-m", pick=("auta", ["auta", "auto", "auti"]), mean=["Goran has two cars."]),
+    S("Vidim četiri broda.", "I can see four ships.", "two-m", pick=("broda", ["broda", "brod", "brodovi"]), mean=["I can see three ships."]),
+    S("Na stolu su dva tanjura.", "There are two plates on the table.", "two-m", pick=("tanjura", ["tanjura", "tanjur", "tanjuri"]), alt=["Dva tanjura su na stolu."], mean=["There's one plate on the table."]),
+    S("Čekam dva sata.", "I've been waiting for two hours.", "two-m", bite=2, pick=("sata", ["sata", "sat", "sati"]), alt=["Čekam već dva sata."], mean=["I'm waiting until two."]),
+    S("Ovdje smo tri dana.", "We're here for three days.", "two-m", bite=2, pick=("dana", ["dana", "dan", "dani"]), alt=["Tu smo tri dana."], mean=["We're here until three."]),
+    S("Ana spava četiri sata.", "Ana sleeps for four hours.", "two-m", bite=2, pick=("sata", ["sata", "sat", "sati"]), mean=["Ana sleeps until four."]),
+    # Adjectives
+    S("Dvije velike kave, molim.", "Two big coffees, please.", "adj-num", pick=("velike", ["velike", "velika", "veliku"]), mean=["Two small coffees, please."], alt=["Molim dvije velike kave."]),
+    S("Imam dvije male sestre.", "I have two little sisters.", "adj-num", pick=("male", ["male", "mala", "malu"]), alt=["Imam dvije mlađe sestre."], mean=["I have two big sisters."]),
+    S("Vidim tri crne mačke.", "I can see three black cats.", "adj-num", pick=("crne", ["crne", "crna", "crnu"]), mean=["I can see a black cat."]),
+    S("Dva mala piva, molim.", "Two small beers, please.", "adj-num", bite=2, pick=("mala", ["mala", "male", "malo"]), mean=["Two big beers, please."], alt=["Molim dva mala piva."]),
+    S("Imam dva dobra prijatelja.", "I have two good friends.", "adj-num", bite=2, pick=("dobra", ["dobra", "dobri", "dobar"]), mean=["I have good friends."]),
+    S("Gledamo dva nova filma.", "We're watching two new movies.", "adj-num", bite=2, pick=("nova", ["nova", "novi", "nove"]), mean=["We're watching a new movie."]),
+    S("Baka ima tri mala tanjura.", "Grandma has three small plates.", "adj-num", bite=2, pick=("mala", ["mala", "male", "mali"]), mean=["Grandma has three big plates."]),
+    # Verb
+    S("Dva prijatelja me čekaju.", "Two friends are waiting for me.", "they-num", pick=("čekaju", ["čekaju", "čeka", "čekam"]), mean=["I'm waiting for two friends."]),
+    S("Dvije mačke spavaju.", "Two cats are sleeping.", "they-num", pick=("spavaju", ["spavaju", "spava", "spavam"]), mean=["The cat is sleeping."]),
+    S("Tri vlaka idu u Zagreb.", "Three trains are going to Zagreb.", "they-num", pick=("idu", ["idu", "ide", "idem"]), mean=["The train is going to Zagreb at three."]),
+    S("Moja dva brata žive u Splitu.", "My two brothers live in Split.", "they-num", pick=("žive", ["žive", "živi", "živim"]), mean=["My brother lives in Split."]),
+    S("Dva psa su spavala.", "Two dogs were sleeping.", "they-num", bite=2, pick=("spavala", ["spavala", "spavali", "spavale"]), mean=["Two dogs are sleeping."]),
+    S("Dvije žene su plesale.", "Two women were dancing.", "they-num", bite=2, pick=("plesale", ["plesale", "plesala", "plesali"]), mean=["The woman was dancing."]),
+    S("Dva brata su me čekala.", "Two brothers were waiting for me.", "they-num", bite=2, pick=("čekala", ["čekala", "čekali", "čekale"]), mean=["I was waiting for two brothers."]),
+    S("Tri ptice su pjevale.", "Three birds were singing.", "they-num", bite=2, pick=("su", ["su", "je", "smo"]), mean=["Three birds are singing."]),
+    # More
+    S("Još dvije kave, molim.", "Two more coffees, please.", "more", pick=("Još", ["Još", "Već", "Bar"]), alt=["Molim još dvije kave."], mean=["Two coffees, please."], sense=MORE),
+    S("Još tri piva, molim!", "Three more beers, please!", "more", pick=("piva", ["piva", "pivo", "pivu"]), alt=["Molim još tri piva!"], mean=["Three beers, please!"], sense=MORE),
+    S("Želim još dvije jabuke.", "I want two more apples.", "more", pick=("jabuke", ["jabuke", "jabuku", "jabuka"]), mean=["I still want an apple."], sense=MORE),
+    S("Trebam bar dvije čaše.", "I need at least two glasses.", "more", bite=2, pick=("bar", ["bar", "čak", "još"]), alt=["Trebam barem dvije čaše.", "Trebaju mi bar dvije čaše."], mean=["I need two more glasses."]),
+    S("Goran ima čak četiri auta.", "Goran has as many as four cars.", "more", bite=2, pick=("čak", ["čak", "bar", "još"]), mean=["Goran has at least four cars."]),
+    S("Čekamo već bar dva sata.", "We've been waiting for at least two hours.", "more", bite=2, pick=("bar", ["bar", "čak", "još"]), alt=["Već čekamo bar dva sata.", "Čekamo bar dva sata.", "Čekamo već barem dva sata."], mean=["We're waiting until two."]),
+    # Practice
+    X("Imate li dvije karte za koncert?", "Do you have two tickets for the concert? (polite)", "two-f", pick=("karte", ["karte", "kartu"]), mean=["Do you have a ticket for the concert? (polite)"]),
+    X("Dvije boce vode, molim.", "Two bottles of water, please.", "two-f", pick=("vode", ["vode", "voda"]), alt=["Molim dvije boce vode."], mean=["Two glasses of water, please."]),
+    X("Želimo dva soka od jabuke.", "We want two apple juices.", "two-m", pick=("soka", ["soka", "sok"]), mean=["We want an apple juice."]),
+    X("Radila sam tri dana.", "I worked for three days. (a woman speaking)", "two-m", bite=2, pick=("dana", ["dana", "dani"]), mean=["I'm working for three days. (a woman speaking)"]),
+    X("Tvoje dvije knjige su kod Ane.", "Ana has your two books. (to a friend)", "adj-num", pick=("Tvoje", ["Tvoje", "Tvoja"]), alt=["Ana ima tvoje dvije knjige."], mean=["Ana has two books for you. (to a friend)"]),
+    X("Dva stara prijatelja se vole.", "Two old friends love each other.", "they-num", pick=("vole", ["vole", "voli"]), mean=["The old man loves his friend."], sense={"se": "se²"}),
+    X("Fleka je jeo tri kolača.", "Fleka ate three cakes.", "two-m", pick=("kolača", ["kolača", "kolači"]), mean=["Fleka is eating three cakes."]),
+    X("Još jednu noć smo ovdje.", "We're here for one more night.", "more", pick=("jednu", ["jednu", "jedna"]), alt=["Ovdje smo još jednu noć."], mean=["We're here for two nights."], sense=MORE),
+], Story("Dvije kave i jedna torta", "Two coffees and one cake",
+    L("ana", "Dobar dan! Dvije kave, molim.", "Hello! Two coffees, please."),
+    L("ivan", "I tri kolača, molim.", "And three cakes, please.",
+      ask=("How many cakes does Ivan order?", ["three", "two"], "three", "**tri** kolač**a**.")),
+    L("ana", "Tri? A za koga je jedan kolač?", "Three? And who is one cake for?"),
+    L("ivan", "Fleka je gladan. On jede bar dva.", "Fleka is hungry. He eats at least two.",
+      ask=("How many cakes does Fleka eat?", ["two or more", "one at most"], "two or more", "**bar** dva: at least two.")),
+    L("ana", "Gdje je Fleka?", "Where's Fleka?"),
+    L("ivan", "Tamo! Dvije žene mu daju tortu.", "There! Two women are giving him cake."),
+    L(None, "Fleka danas ima tri nova prijatelja: dvije žene i tortu.", "Today Fleka has three new friends: two women and a cake."),
+))
