@@ -109,7 +109,7 @@
     },
     {
      "text": [
-      "**kod kuće** is *at home*, the same as doma. And things can be **kod** someone too: that person has them right now."
+      "**kod kuće** is *at home*, like Doma sam. And things can be **kod** someone too: that person has them right now."
      ],
      "table": [
       [
@@ -350,7 +350,7 @@
   "paragraphs": [
    "of is an ending: nouns in -a take -e (šalica kave), all others -a (čaša vina, kraj filma). Feminine nouns without -a add -i: noći.",
    "kod (at someone's place, with), zbog (because of) and bojati se (be afraid of) take this form: kod bake, zbog kiše, Bojim se psa.",
-   "kod kuće is at home, like doma. Ključ je kod Ane: Ana has the key.",
+   "kod kuće is at home, like Doma sam. Ključ je kod Ane: Ana has the key.",
    "When the owner is more than one word, it follows the thing: auto moje sestre, kuća mog brata.",
    "The table shows all four forms side by side. Come back to it whenever you aren't sure which ending you need.",
    "Adjectives: -e for feminine nouns, -og (or -eg) for the others: čaša hladne vode, kraj dobrog filma."
@@ -527,7 +527,7 @@
    "id": "ec20.s21",
    "hr": "Zbog kiše smo doma.",
    "en": "We're at home because of the rain.",
-   "taps": "smo|doma|doma|zbog|zbog||kiše"
+   "taps": "smo||doma|zbog|zbog||kiše"
   },
   {
    "id": "ec20.s22",
@@ -755,6 +755,22 @@
     "ec20.of"
    ],
    "sentence": "ec20.s1",
+   "id": "ec20.s1.fill",
+   "kind": "fill",
+   "prompt": "Želim šalicu ___.",
+   "en": "I'd like a cup of coffee.",
+   "hint": "kava",
+   "answer": "kave",
+   "answers": [
+    "Želim šalicu kave."
+   ],
+   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+  },
+  {
+   "points": [
+    "ec20.of"
+   ],
+   "sentence": "ec20.s1",
    "id": "ec20.s1.spot",
    "kind": "spot",
    "prompt": "Želim šalicu kavu.",
@@ -882,6 +898,22 @@
     "čaša"
    ],
    "answer": "čašu",
+   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+  },
+  {
+   "points": [
+    "ec20.of"
+   ],
+   "sentence": "ec20.s2",
+   "id": "ec20.s2.fill",
+   "kind": "fill",
+   "prompt": "Trebam ___ vode.",
+   "en": "I need a glass of water.",
+   "hint": "čaša",
+   "answer": "čašu",
+   "answers": [
+    "Trebam čašu vode."
+   ],
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
   },
   {
@@ -1021,6 +1053,22 @@
     "ec20.of"
    ],
    "sentence": "ec20.s3",
+   "id": "ec20.s3.fill",
+   "kind": "fill",
+   "prompt": "Kraj ___ je tužan.",
+   "en": "The end of the book is sad.",
+   "hint": "knjiga",
+   "answer": "knjige",
+   "answers": [
+    "Kraj knjige je tužan."
+   ],
+   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+  },
+  {
+   "points": [
+    "ec20.of"
+   ],
+   "sentence": "ec20.s3",
    "id": "ec20.s3.spot",
    "kind": "spot",
    "prompt": "Kraj knjigu je tužan.",
@@ -1144,6 +1192,22 @@
     "planine"
    ],
    "answer": "planine",
+   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+  },
+  {
+   "points": [
+    "ec20.of"
+   ],
+   "sentence": "ec20.s4",
+   "id": "ec20.s4.fill",
+   "kind": "fill",
+   "prompt": "Vrh ___ je bijel.",
+   "en": "The top of the mountain is white.",
+   "hint": "planina",
+   "answer": "planine",
+   "answers": [
+    "Vrh planine je bijel."
+   ],
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
   },
   {
@@ -1281,6 +1345,22 @@
     "ec20.of"
    ],
    "sentence": "ec20.s5",
+   "id": "ec20.s5.fill",
+   "kind": "fill",
+   "prompt": "Kuća je na kraju ___.",
+   "en": "The house is at the end of the street.",
+   "hint": "ulica",
+   "answer": "ulice",
+   "answers": [
+    "Kuća je na kraju ulice."
+   ],
+   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+  },
+  {
+   "points": [
+    "ec20.of"
+   ],
+   "sentence": "ec20.s5",
    "id": "ec20.s5.spot",
    "kind": "spot",
    "prompt": "Kuća je na kraju ulicu.",
@@ -1409,6 +1489,23 @@
     "vino"
    ],
    "answer": "vina",
+   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+  },
+  {
+   "points": [
+    "ec20.of"
+   ],
+   "sentence": "ec20.s6",
+   "bite": 2,
+   "id": "ec20.s6.fill",
+   "kind": "fill",
+   "prompt": "Želim čašu ___.",
+   "en": "I'd like a glass of wine.",
+   "hint": "vino",
+   "answer": "vina",
+   "answers": [
+    "Želim čašu vina."
+   ],
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
   },
   {
@@ -1559,6 +1656,23 @@
    ],
    "sentence": "ec20.s7",
    "bite": 2,
+   "id": "ec20.s7.fill",
+   "kind": "fill",
+   "prompt": "Kraj ___ je dobar.",
+   "en": "The end of the movie is good.",
+   "hint": "film",
+   "answer": "filma",
+   "answers": [
+    "Kraj filma je dobar."
+   ],
+   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+  },
+  {
+   "points": [
+    "ec20.of"
+   ],
+   "sentence": "ec20.s7",
+   "bite": 2,
    "id": "ec20.s7.spot",
    "kind": "spot",
    "prompt": "Kraj film je dobar.",
@@ -1689,6 +1803,23 @@
     "telefon"
    ],
    "answer": "telefona",
+   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+  },
+  {
+   "points": [
+    "ec20.of"
+   ],
+   "sentence": "ec20.s8",
+   "bite": 2,
+   "id": "ec20.s8.fill",
+   "kind": "fill",
+   "prompt": "Trebam broj ___.",
+   "en": "I need the phone number.",
+   "hint": "telefon",
+   "answer": "telefona",
+   "answers": [
+    "Trebam broj telefona."
+   ],
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
   },
   {
@@ -1840,6 +1971,23 @@
    ],
    "sentence": "ec20.s9",
    "bite": 2,
+   "id": "ec20.s9.fill",
+   "kind": "fill",
+   "prompt": "Hotel je u centru ___.",
+   "en": "The hotel is in the city centre.",
+   "hint": "grad",
+   "answer": "grada",
+   "answers": [
+    "Hotel je u centru grada."
+   ],
+   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+  },
+  {
+   "points": [
+    "ec20.of"
+   ],
+   "sentence": "ec20.s9",
+   "bite": 2,
    "id": "ec20.s9.spot",
    "kind": "spot",
    "prompt": "Hotel je u centru gradu.",
@@ -1973,6 +2121,23 @@
     "mlijeka"
    ],
    "answer": "mlijeka",
+   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+  },
+  {
+   "points": [
+    "ec20.of"
+   ],
+   "sentence": "ec20.s10",
+   "bite": 2,
+   "id": "ec20.s10.fill",
+   "kind": "fill",
+   "prompt": "Baka pije čašu ___.",
+   "en": "Grandma is drinking a glass of milk.",
+   "hint": "mlijeko",
+   "answer": "mlijeka",
+   "answers": [
+    "Baka pije čašu mlijeka."
+   ],
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
   },
   {
@@ -2116,6 +2281,22 @@
     "ec20.kod"
    ],
    "sentence": "ec20.s11",
+   "id": "ec20.s11.fill",
+   "kind": "fill",
+   "prompt": "Ana je kod ___.",
+   "en": "Ana is at Grandma's.",
+   "hint": "baka",
+   "answer": "bake",
+   "answers": [
+    "Ana je kod bake."
+   ],
+   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s11",
    "id": "ec20.s11.spot",
    "kind": "spot",
    "prompt": "Ana je kod baki.",
@@ -2246,6 +2427,22 @@
     "ec20.kod"
    ],
    "sentence": "ec20.s12",
+   "id": "ec20.s12.fill",
+   "kind": "fill",
+   "prompt": "Ivan je kod ___.",
+   "en": "Ivan is at the dentist's.",
+   "hint": "zubar",
+   "answer": "zubara",
+   "answers": [
+    "Ivan je kod zubara."
+   ],
+   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s12",
    "id": "ec20.s12.spot",
    "kind": "spot",
    "prompt": "Ivan je kod zubaru.",
@@ -2369,6 +2566,22 @@
     "brat"
    ],
    "answer": "brata",
+   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s13",
+   "id": "ec20.s13.fill",
+   "kind": "fill",
+   "prompt": "Spavam kod ___.",
+   "en": "I'm sleeping at my brother's.",
+   "hint": "brat",
+   "answer": "brata",
+   "answers": [
+    "Spavam kod brata."
+   ],
    "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
   },
   {
@@ -2511,6 +2724,22 @@
     "ec20.kod"
    ],
    "sentence": "ec20.s14",
+   "id": "ec20.s14.fill",
+   "kind": "fill",
+   "prompt": "Goran je kod ___.",
+   "en": "Goran is at his sister's.",
+   "hint": "sestra",
+   "answer": "sestre",
+   "answers": [
+    "Goran je kod sestre."
+   ],
+   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s14",
    "id": "ec20.s14.spot",
    "kind": "spot",
    "prompt": "Goran je kod sestri.",
@@ -2636,6 +2865,22 @@
     "Ivana"
    ],
    "answer": "Ivana",
+   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s15",
+   "id": "ec20.s15.fill",
+   "kind": "fill",
+   "prompt": "Večeras smo kod ___.",
+   "en": "We're at Ivan's tonight.",
+   "hint": "Ivan",
+   "answer": "Ivana",
+   "answers": [
+    "Večeras smo kod Ivana."
+   ],
    "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
   },
   {
@@ -2772,6 +3017,23 @@
     "kući"
    ],
    "answer": "kuće",
+   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s16",
+   "bite": 2,
+   "id": "ec20.s16.fill",
+   "kind": "fill",
+   "prompt": "Kod ___ sam.",
+   "en": "I'm at home.",
+   "hint": "kuća",
+   "answer": "kuće",
+   "answers": [
+    "Kod kuće sam."
+   ],
    "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
   },
   {
@@ -2920,6 +3182,23 @@
    ],
    "sentence": "ec20.s17",
    "bite": 2,
+   "id": "ec20.s17.fill",
+   "kind": "fill",
+   "prompt": "Baka je kod ___.",
+   "en": "Grandma is at home.",
+   "hint": "kuća",
+   "answer": "kuće",
+   "answers": [
+    "Baka je kod kuće."
+   ],
+   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s17",
+   "bite": 2,
    "id": "ec20.s17.spot",
    "kind": "spot",
    "prompt": "Baka je kod kući.",
@@ -3052,6 +3331,23 @@
     "Ani"
    ],
    "answer": "Ane",
+   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s18",
+   "bite": 2,
+   "id": "ec20.s18.fill",
+   "kind": "fill",
+   "prompt": "Ključ je kod ___.",
+   "en": "Ana has the key.",
+   "hint": "Ana",
+   "answer": "Ane",
+   "answers": [
+    "Ključ je kod Ane."
+   ],
    "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
   },
   {
@@ -3200,6 +3496,23 @@
    ],
    "sentence": "ec20.s19",
    "bite": 2,
+   "id": "ec20.s19.fill",
+   "kind": "fill",
+   "prompt": "Telefon je kod ___.",
+   "en": "Mom has the phone.",
+   "hint": "mama",
+   "answer": "mame",
+   "answers": [
+    "Telefon je kod mame."
+   ],
+   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s19",
+   "bite": 2,
    "id": "ec20.s19.spot",
    "kind": "spot",
    "prompt": "Telefon je kod mami.",
@@ -3340,6 +3653,23 @@
    ],
    "sentence": "ec20.s20",
    "bite": 2,
+   "id": "ec20.s20.fill",
+   "kind": "fill",
+   "prompt": "Torba je kod ___.",
+   "en": "Goran has the bag.",
+   "hint": "Goran",
+   "answer": "Gorana",
+   "answers": [
+    "Torba je kod Gorana."
+   ],
+   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s20",
+   "bite": 2,
    "id": "ec20.s20.spot",
    "kind": "spot",
    "prompt": "Torba je kod Goranu.",
@@ -3470,6 +3800,22 @@
     "kiše"
    ],
    "answer": "kiše",
+   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s21",
+   "id": "ec20.s21.fill",
+   "kind": "fill",
+   "prompt": "Zbog ___ smo doma.",
+   "en": "We're at home because of the rain.",
+   "hint": "kiša",
+   "answer": "kiše",
+   "answers": [
+    "Zbog kiše smo doma."
+   ],
    "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
   },
   {
@@ -3617,6 +3963,22 @@
     "ec20.because"
    ],
    "sentence": "ec20.s22",
+   "id": "ec20.s22.fill",
+   "kind": "fill",
+   "prompt": "Vlak ne vozi zbog ___.",
+   "en": "The train isn't running because of the snow.",
+   "hint": "snijeg",
+   "answer": "snijega",
+   "answers": [
+    "Vlak ne vozi zbog snijega."
+   ],
+   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s22",
    "id": "ec20.s22.spot",
    "kind": "spot",
    "prompt": "Vlak ne vozi zbog snijeg.",
@@ -3745,6 +4107,22 @@
     "kavu"
    ],
    "answer": "kave",
+   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s23",
+   "id": "ec20.s23.fill",
+   "kind": "fill",
+   "prompt": "Ne spavam zbog ___.",
+   "en": "I can't sleep because of the coffee.",
+   "hint": "kava",
+   "answer": "kave",
+   "answers": [
+    "Ne spavam zbog kave."
+   ],
    "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
   },
   {
@@ -3888,6 +4266,22 @@
     "ec20.because"
    ],
    "sentence": "ec20.s24",
+   "id": "ec20.s24.fill",
+   "kind": "fill",
+   "prompt": "Ana plače zbog ___.",
+   "en": "Ana is crying because of the movie.",
+   "hint": "film",
+   "answer": "filma",
+   "answers": [
+    "Ana plače zbog filma."
+   ],
+   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s24",
    "id": "ec20.s24.spot",
    "kind": "spot",
    "prompt": "Ana plače zbog film.",
@@ -4013,6 +4407,22 @@
     "psa"
    ],
    "answer": "psa",
+   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s25",
+   "id": "ec20.s25.fill",
+   "kind": "fill",
+   "prompt": "Goran ne spava zbog ___.",
+   "en": "Goran can't sleep because of the dog.",
+   "hint": "pas",
+   "answer": "psa",
+   "answers": [
+    "Goran ne spava zbog psa."
+   ],
    "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
   },
   {
@@ -4160,6 +4570,23 @@
    ],
    "sentence": "ec20.s26",
    "bite": 2,
+   "id": "ec20.s26.fill",
+   "kind": "fill",
+   "prompt": "Bojim se ___.",
+   "en": "I'm afraid of the dog.",
+   "hint": "pas",
+   "answer": "psa",
+   "answers": [
+    "Bojim se psa."
+   ],
+   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s26",
+   "bite": 2,
    "id": "ec20.s26.spot",
    "kind": "spot",
    "prompt": "Bojim se psu.",
@@ -4289,6 +4716,23 @@
     "zubara"
    ],
    "answer": "zubara",
+   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s27",
+   "bite": 2,
+   "id": "ec20.s27.fill",
+   "kind": "fill",
+   "prompt": "Goran se boji ___.",
+   "en": "Goran is afraid of the dentist.",
+   "hint": "zubar",
+   "answer": "zubara",
+   "answers": [
+    "Goran se boji zubara."
+   ],
    "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
   },
   {
@@ -4435,6 +4879,23 @@
    ],
    "sentence": "ec20.s28",
    "bite": 2,
+   "id": "ec20.s28.fill",
+   "kind": "fill",
+   "prompt": "Fleka se boji ___.",
+   "en": "Fleka is afraid of water.",
+   "hint": "voda",
+   "answer": "vode",
+   "answers": [
+    "Fleka se boji vode."
+   ],
+   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s28",
+   "bite": 2,
    "id": "ec20.s28.spot",
    "kind": "spot",
    "prompt": "Fleka se boji vodu.",
@@ -4564,6 +5025,23 @@
     "vodu"
    ],
    "answer": "vode",
+   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s29",
+   "bite": 2,
+   "id": "ec20.s29.fill",
+   "kind": "fill",
+   "prompt": "Ne bojim se ___.",
+   "en": "I'm not afraid of water.",
+   "hint": "voda",
+   "answer": "vode",
+   "answers": [
+    "Ne bojim se vode."
+   ],
    "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
   },
   {
@@ -4711,6 +5189,23 @@
    ],
    "sentence": "ec20.s30",
    "bite": 2,
+   "id": "ec20.s30.fill",
+   "kind": "fill",
+   "prompt": "Baka se ne boji ___.",
+   "en": "Grandma isn't afraid of the dog.",
+   "hint": "pas",
+   "answer": "psa",
+   "answers": [
+    "Baka se ne boji psa."
+   ],
+   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s30",
+   "bite": 2,
    "id": "ec20.s30.spot",
    "kind": "spot",
    "prompt": "Baka se ne boji psu.",
@@ -4842,6 +5337,22 @@
     "moja"
    ],
    "answer": "moje",
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+  },
+  {
+   "points": [
+    "ec20.whose"
+   ],
+   "sentence": "ec20.s31",
+   "id": "ec20.s31.fill",
+   "kind": "fill",
+   "prompt": "Auto ___ sestre je crven.",
+   "en": "My sister's car is red.",
+   "hint": "moj",
+   "answer": "moje",
+   "answers": [
+    "Auto moje sestre je crven."
+   ],
    "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
   },
   {
@@ -4986,6 +5497,22 @@
     "ec20.whose"
    ],
    "sentence": "ec20.s32",
+   "id": "ec20.s32.fill",
+   "kind": "fill",
+   "prompt": "Kuća moje ___ je stara.",
+   "en": "My grandma's house is old.",
+   "hint": "baka",
+   "answer": "bake",
+   "answers": [
+    "Kuća moje bake je stara."
+   ],
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+  },
+  {
+   "points": [
+    "ec20.whose"
+   ],
+   "sentence": "ec20.s32",
    "id": "ec20.s32.spot",
    "kind": "spot",
    "prompt": "Kuća moje baka je stara.",
@@ -5121,6 +5648,22 @@
     "ec20.whose"
    ],
    "sentence": "ec20.s33",
+   "id": "ec20.s33.fill",
+   "kind": "fill",
+   "prompt": "To je torba ___ mame.",
+   "en": "That's my mom's bag.",
+   "hint": "moj",
+   "answer": "moje",
+   "answers": [
+    "To je torba moje mame."
+   ],
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+  },
+  {
+   "points": [
+    "ec20.whose"
+   ],
+   "sentence": "ec20.s33",
    "id": "ec20.s33.spot",
    "kind": "spot",
    "prompt": "To je torba moja mame.",
@@ -5249,6 +5792,22 @@
     "sestre"
    ],
    "answer": "sestre",
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+  },
+  {
+   "points": [
+    "ec20.whose"
+   ],
+   "sentence": "ec20.s34",
+   "id": "ec20.s34.fill",
+   "kind": "fill",
+   "prompt": "Pas moje ___ voli ribu.",
+   "en": "My sister's dog loves fish.",
+   "hint": "sestra",
+   "answer": "sestre",
+   "answers": [
+    "Pas moje sestre voli ribu."
+   ],
    "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
   },
   {
@@ -5394,6 +5953,24 @@
    ],
    "sentence": "ec20.s35",
    "bite": 2,
+   "id": "ec20.s35.fill",
+   "kind": "fill",
+   "prompt": "Kuća ___ brata je nova.",
+   "en": "My brother's house is new.",
+   "hint": "moj",
+   "answer": "mog",
+   "answers": [
+    "Kuća mog brata je nova.",
+    "Kuća mojeg brata je nova."
+   ],
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+  },
+  {
+   "points": [
+    "ec20.whose"
+   ],
+   "sentence": "ec20.s35",
+   "bite": 2,
    "id": "ec20.s35.spot",
    "kind": "spot",
    "prompt": "Kuća moj brata je nova.",
@@ -5407,7 +5984,8 @@
    ],
    "answer": "moj",
    "answers": [
-    "Kuća mog brata je nova."
+    "Kuća mog brata je nova.",
+    "Kuća mojeg brata je nova."
    ],
    "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
   },
@@ -5530,6 +6108,23 @@
     "bratu"
    ],
    "answer": "brata",
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+  },
+  {
+   "points": [
+    "ec20.whose"
+   ],
+   "sentence": "ec20.s36",
+   "bite": 2,
+   "id": "ec20.s36.fill",
+   "kind": "fill",
+   "prompt": "Telefon mog ___ je ovdje.",
+   "en": "My brother's phone is here.",
+   "hint": "brat",
+   "answer": "brata",
+   "answers": [
+    "Telefon mog brata je ovdje."
+   ],
    "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
   },
   {
@@ -5682,6 +6277,24 @@
    ],
    "sentence": "ec20.s37",
    "bite": 2,
+   "id": "ec20.s37.fill",
+   "kind": "fill",
+   "prompt": "Pas ___ susjeda uvijek pjeva.",
+   "en": "My neighbour's dog is always singing.",
+   "hint": "moj",
+   "answer": "mog",
+   "answers": [
+    "Pas mog susjeda uvijek pjeva.",
+    "Pas mojeg susjeda uvijek pjeva."
+   ],
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+  },
+  {
+   "points": [
+    "ec20.whose"
+   ],
+   "sentence": "ec20.s37",
+   "bite": 2,
    "id": "ec20.s37.spot",
    "kind": "spot",
    "prompt": "Pas moj susjeda uvijek pjeva.",
@@ -5695,7 +6308,8 @@
    ],
    "answer": "moj",
    "answers": [
-    "Pas mog susjeda uvijek pjeva."
+    "Pas mog susjeda uvijek pjeva.",
+    "Pas mojeg susjeda uvijek pjeva."
    ],
    "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
   },
@@ -5826,6 +6440,24 @@
    ],
    "sentence": "ec20.s38",
    "bite": 2,
+   "id": "ec20.s38.fill",
+   "kind": "fill",
+   "prompt": "To je auto ___ prijatelja.",
+   "en": "That's my friend's car.",
+   "hint": "moj",
+   "answer": "mog",
+   "answers": [
+    "To je auto mog prijatelja.",
+    "To je auto mojeg prijatelja."
+   ],
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+  },
+  {
+   "points": [
+    "ec20.whose"
+   ],
+   "sentence": "ec20.s38",
+   "bite": 2,
    "id": "ec20.s38.spot",
    "kind": "spot",
    "prompt": "To je auto moj prijatelja.",
@@ -5839,7 +6471,8 @@
    ],
    "answer": "moj",
    "answers": [
-    "To je auto mog prijatelja."
+    "To je auto mog prijatelja.",
+    "To je auto mojeg prijatelja."
    ],
    "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
   },
@@ -5963,6 +6596,22 @@
     "hladnu"
    ],
    "answer": "hladne",
+   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+  },
+  {
+   "points": [
+    "ec20.adj-g"
+   ],
+   "sentence": "ec20.s39",
+   "id": "ec20.s39.fill",
+   "kind": "fill",
+   "prompt": "Želim čašu ___ vode.",
+   "en": "I'd like a glass of cold water.",
+   "hint": "hladan",
+   "answer": "hladne",
+   "answers": [
+    "Želim čašu hladne vode."
+   ],
    "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
@@ -6105,6 +6754,22 @@
     "ec20.adj-g"
    ],
    "sentence": "ec20.s40",
+   "id": "ec20.s40.fill",
+   "kind": "fill",
+   "prompt": "Bojim se ___ psa.",
+   "en": "I'm afraid of the big dog.",
+   "hint": "velik",
+   "answer": "velikog",
+   "answers": [
+    "Bojim se velikog psa."
+   ],
+   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+  },
+  {
+   "points": [
+    "ec20.adj-g"
+   ],
+   "sentence": "ec20.s40",
    "id": "ec20.s40.spot",
    "kind": "spot",
    "prompt": "Bojim se veliki psa.",
@@ -6229,6 +6894,22 @@
     "ovog"
    ],
    "answer": "ovog",
+   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+  },
+  {
+   "points": [
+    "ec20.adj-g"
+   ],
+   "sentence": "ec20.s41",
+   "id": "ec20.s41.fill",
+   "kind": "fill",
+   "prompt": "Kraj ___ filma je tužan.",
+   "en": "The end of this movie is sad.",
+   "hint": "ovaj (ova, ovo)",
+   "answer": "ovog",
+   "answers": [
+    "Kraj ovog filma je tužan."
+   ],
    "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
@@ -6369,6 +7050,22 @@
     "ec20.adj-g"
    ],
    "sentence": "ec20.s42",
+   "id": "ec20.s42.fill",
+   "kind": "fill",
+   "prompt": "Vrh ___ planine je bijel.",
+   "en": "The top of this mountain is white.",
+   "hint": "ovaj (ova, ovo)",
+   "answer": "ove",
+   "answers": [
+    "Vrh ove planine je bijel."
+   ],
+   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+  },
+  {
+   "points": [
+    "ec20.adj-g"
+   ],
+   "sentence": "ec20.s42",
    "id": "ec20.s42.spot",
    "kind": "spot",
    "prompt": "Vrh ovu planine je bijel.",
@@ -6495,6 +7192,22 @@
     "moje"
    ],
    "answer": "moje",
+   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+  },
+  {
+   "points": [
+    "ec20.adj-g"
+   ],
+   "sentence": "ec20.s43",
+   "id": "ec20.s43.fill",
+   "kind": "fill",
+   "prompt": "Goran se boji ___ bake.",
+   "en": "Goran is afraid of my grandma.",
+   "hint": "moj",
+   "answer": "moje",
+   "answers": [
+    "Goran se boji moje bake."
+   ],
    "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
@@ -6635,6 +7348,22 @@
     "ec20.adj-g"
    ],
    "sentence": "ec20.s44",
+   "id": "ec20.s44.fill",
+   "kind": "fill",
+   "prompt": "Hotel je u centru ___ grada.",
+   "en": "The hotel is in the centre of a big city.",
+   "hint": "velik",
+   "answer": "velikog",
+   "answers": [
+    "Hotel je u centru velikog grada."
+   ],
+   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+  },
+  {
+   "points": [
+    "ec20.adj-g"
+   ],
+   "sentence": "ec20.s44",
    "id": "ec20.s44.spot",
    "kind": "spot",
    "prompt": "Hotel je u centru velikom grada.",
@@ -6742,6 +7471,23 @@
     "crnom"
    ],
    "answer": "crnog",
+   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+  },
+  {
+   "points": [
+    "ec20.adj-g"
+   ],
+   "sentence": "ec20.s45",
+   "extra": true,
+   "id": "ec20.s45.fill",
+   "kind": "fill",
+   "prompt": "Želim čašu ___ vina.",
+   "en": "I'd like a glass of red wine.",
+   "hint": "crn",
+   "answer": "crnog",
+   "answers": [
+    "Želim čašu crnog vina."
+   ],
    "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
@@ -6896,6 +7642,24 @@
    ],
    "sentence": "ec20.s46",
    "extra": true,
+   "id": "ec20.s46.fill",
+   "kind": "fill",
+   "prompt": "Zbog ___ kiše ne idemo na plažu.",
+   "en": "Because of the heavy rain, we're not going to the beach.",
+   "hint": "jak",
+   "answer": "jake",
+   "answers": [
+    "Zbog jake kiše ne idemo na plažu."
+   ],
+   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+  },
+  {
+   "points": [
+    "ec20.adj-g",
+    "ec20.because"
+   ],
+   "sentence": "ec20.s46",
+   "extra": true,
    "id": "ec20.s46.spot",
    "kind": "spot",
    "prompt": "Zbog jaku kiše ne idemo na plažu.",
@@ -7018,6 +7782,24 @@
     "svoje"
    ],
    "answer": "svoje",
+   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+  },
+  {
+   "points": [
+    "ec20.adj-g",
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s47",
+   "extra": true,
+   "id": "ec20.s47.fill",
+   "kind": "fill",
+   "prompt": "Ana je kod ___ bake.",
+   "en": "Ana is at her grandma's. (her own)",
+   "hint": "svoj",
+   "answer": "svoje",
+   "answers": [
+    "Ana je kod svoje bake."
+   ],
    "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
@@ -7168,6 +7950,24 @@
     "gradu"
    ],
    "answer": "grada",
+   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+  },
+  {
+   "points": [
+    "ec20.of"
+   ],
+   "sentence": "ec20.s48",
+   "bite": 2,
+   "extra": true,
+   "id": "ec20.s48.fill",
+   "kind": "fill",
+   "prompt": "Goran živi na kraju ___.",
+   "en": "Goran lives at the edge of town.",
+   "hint": "grad",
+   "answer": "grada",
+   "answers": [
+    "Goran živi na kraju grada."
+   ],
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
   },
   {
@@ -7433,6 +8233,25 @@
    "sentence": "ec20.s50",
    "bite": 2,
    "extra": true,
+   "id": "ec20.s50.fill",
+   "kind": "fill",
+   "prompt": "Idem kod ___, bojim se.",
+   "en": "I'm going to the dentist, I'm afraid.",
+   "hint": "zubar",
+   "answer": "zubara",
+   "answers": [
+    "Idem kod zubara, bojim se."
+   ],
+   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+  },
+  {
+   "points": [
+    "ec20.because",
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s50",
+   "bite": 2,
+   "extra": true,
    "id": "ec20.s50.spot",
    "kind": "spot",
    "prompt": "Idem kod zubaru, bojim se.",
@@ -7593,6 +8412,26 @@
    "sentence": "ec20.s51",
    "bite": 2,
    "extra": true,
+   "id": "ec20.s51.fill",
+   "kind": "fill",
+   "prompt": "Auto je kod ___ brata.",
+   "en": "My brother has the car.",
+   "hint": "moj",
+   "answer": "mog",
+   "answers": [
+    "Auto je kod mog brata.",
+    "Auto je kod mojeg brata."
+   ],
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+  },
+  {
+   "points": [
+    "ec20.whose",
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s51",
+   "bite": 2,
+   "extra": true,
    "id": "ec20.s51.spot",
    "kind": "spot",
    "prompt": "Auto je kod mom brata.",
@@ -7606,7 +8445,8 @@
    ],
    "answer": "mom",
    "answers": [
-    "Auto je kod mog brata."
+    "Auto je kod mog brata.",
+    "Auto je kod mojeg brata."
    ],
    "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
   },
@@ -7744,6 +8584,24 @@
     "čaja"
    ],
    "answer": "čaja",
+   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+  },
+  {
+   "points": [
+    "ec20.of"
+   ],
+   "sentence": "ec20.s52",
+   "bite": 2,
+   "extra": true,
+   "id": "ec20.s52.fill",
+   "kind": "fill",
+   "prompt": "Šalicu ___, molim Vas.",
+   "en": "A cup of tea, please. (polite)",
+   "hint": "čaj",
+   "answer": "čaja",
+   "answers": [
+    "Šalicu čaja, molim Vas."
+   ],
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
   },
   {

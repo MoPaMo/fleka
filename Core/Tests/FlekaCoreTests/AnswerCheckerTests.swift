@@ -87,6 +87,44 @@ final class AnswerCheckerTests: XCTestCase {
         XCTAssertEqual(se.closestAnswer, "Ja se ne brijem.")
     }
 
+    func testAWrongEndingIsNoTypo() {
+        let lexicon = FormLexicon([
+            "plakati": [["plakati", "inf"], ["plačem", "pres-1"], ["plače", "pres-3"]],
+            "vraćati": [["vraćati", "inf"], ["vraćam", "pres-1"], ["vraća", "pres-3"]],
+            "gladan": [["gladan", "masc"], ["gladna", "fem"], ["gladni", "masc before a noun, or plural (men or mixed)"]],
+            "sastanak": [["sastanak", "N/A sg"], ["sastanku", "DL sg"], ["sastanka", "G sg"]],
+            "kuhinja": [["kuhinja", "N sg"], ["kuhinju", "A sg"], ["kuhinji", "DL sg"]],
+            "mlijeko": [["mlijeko", "N/A sg"], ["mlijeku", "DL sg"], ["mlijeka", "G sg"]],
+        ])
+        for (typed, right) in [("plaču", "plače"), ("vraćim", "vraćam"), ("gladana", "gladna"), ("sastanaku", "sastanku"), ("kuhinjo", "kuhinju")] {
+            let r = AnswerChecker.check("Ivan \(typed)", accepted: ["Ivan \(right)."], lexicon: lexicon)
+            XCTAssertFalse(r.accepted, typed)
+            XCTAssertEqual(r.edits.map(\.isEnding), [true], typed)
+            XCTAssertEqual(r.remarks, ["Right word, wrong form: **\(right)**, not **\(typed)**."])
+        }
+        // A slip in the part that never changes says nothing about the form.
+        for (typed, right) in [("kuhnju", "kuhinju"), ("mljeku", "mlijeku"), ("sasatnku", "sastanku"), ("vračaam", "vraćam"), ("glladna", "gladna")] {
+            let r = AnswerChecker.check("Ivan \(typed)", accepted: ["Ivan \(right)."], lexicon: lexicon)
+            XCTAssertEqual(r.accepted, AnswerChecker.levenshtein(Array(Normalizer.folded(typed)), Array(Normalizer.folded(right))) == 1, typed)
+        }
+    }
+
+    func testLongerAdjectiveFormsAreRight() {
+        let lexicon = FormLexicon([
+            "crn": [["crn", "masc"], ["crnog", "A, male person or animal, or G"], ["crnom", "masc or neut DL"]],
+            "moj": [["moj", "masc"], ["mojeg", "A, male person or animal"], ["mojem", "masc or neut DL"]],
+            "grad": [["grad", "N/A sg"], ["gradom", "with, by"]],
+        ])
+        for (typed, right) in [("crnoga", "crnog"), ("crnome", "crnom"), ("crnomu", "crnom"), ("mojega", "mojeg"), ("mojemu", "mojem")] {
+            let r = AnswerChecker.check("Vidim \(typed)", accepted: ["Vidim \(right)."], lexicon: lexicon)
+            XCTAssertTrue(r.accepted, typed)
+            XCTAssertTrue(r.flags.isEmpty, "\(typed) is no typo")
+        }
+        for (typed, right) in [("mojeme", "mojem"), ("crnogu", "crnog"), ("gradome", "gradom")] {
+            XCTAssertFalse(AnswerChecker.check("Vidim \(typed)", accepted: ["Vidim \(right)."], lexicon: lexicon).accepted, typed)
+        }
+    }
+
     func testLocationInsteadOfDestinationIsDiagnosed() {
         let r = AnswerChecker.check("Idem u Zagrebu", accepted: ["Idem u Zagreb."], lexicon: lexicon)
         XCTAssertFalse(r.accepted)
@@ -124,6 +162,13 @@ final class SpeechMatcherTests: XCTestCase {
         XCTAssertEqual(s.value, 0.5, accuracy: 0.001)
         XCTAssertEqual(s.missing, ["kavu"])
         XCTAssertEqual(s.verdict, .retry)
+    }
+
+    func testDigitsCountAsTheirWords() {
+        XCTAssertEqual(SpeechMatcher.best(transcript: "dolazim u 5", answers: ["Dolazim u pet."]).verdict, .pass)
+        XCTAssertEqual(SpeechMatcher.spelled("Imam 2 sestre", like: ["Imam dvije sestre."]), "Imam dvije sestre")
+        XCTAssertEqual(SpeechMatcher.spelled("Imam 2 sestre", like: ["Imam sestre."]), "Imam 2 sestre")
+        XCTAssertEqual(SpeechMatcher.spelled("35.", like: ["trideset i pet"]), "trideset i pet")
     }
 
     func testRecognizerWithoutDiacriticsStillPasses() {

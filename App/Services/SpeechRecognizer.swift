@@ -18,6 +18,8 @@ final class SpeechRecognizer: ObservableObject {
     private var engine: AVAudioEngine?
     private var request: SFSpeechAudioBufferRecognitionRequest?
     private var task: SFSpeechRecognitionTask?
+    /// Goes up with every stop, so a late result can't end or change the next recording.
+    private var round = 0
 
     var isListening: Bool { state == .listening }
 
@@ -44,6 +46,7 @@ final class SpeechRecognizer: ObservableObject {
         }
         stop()
         transcript = ""
+        let current = round
         do {
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(.playAndRecord, mode: .measurement, options: [.duckOthers, .defaultToSpeaker])
@@ -57,17 +60,17 @@ final class SpeechRecognizer: ObservableObject {
             input.installTap(onBus: 0, bufferSize: 1024, format: input.outputFormat(forBus: 0)) { buffer, _ in
                 request.append(buffer)
             }
-            engine.prepare()
-            try engine.start()
             self.engine = engine
             self.request = request
+            engine.prepare()
+            try engine.start()
             state = .listening
 
             task = recognizer.recognitionTask(with: request) { [weak self] result, error in
                 let text = result?.bestTranscription.formattedString
                 let done = error != nil || (result?.isFinal ?? false)
                 Task { @MainActor in
-                    guard let self else { return }
+                    guard let self, self.round == current else { return }
                     if let text { self.transcript = text }
                     if done { self.cleanUp() }
                 }
@@ -87,11 +90,14 @@ final class SpeechRecognizer: ObservableObject {
     }
 
     func stop() {
+        round += 1
         task?.cancel()
         cleanUp()
     }
 
     private func cleanUp() {
+        // Long after a recording, the voice may be reading the next sentence: then the audio isn't ours to stop.
+        let wasRecording = engine != nil
         engine?.stop()
         engine?.inputNode.removeTap(onBus: 0)
         request?.endAudio()
@@ -99,6 +105,6 @@ final class SpeechRecognizer: ObservableObject {
         request = nil
         task = nil
         if state == .listening { state = .idle }
-        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        if wasRecording { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
     }
 }

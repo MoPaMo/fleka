@@ -12,7 +12,7 @@ final class ContentTests: XCTestCase {
         let files = try FileManager.default.contentsOfDirectory(at: chaptersURL, includingPropertiesForKeys: nil)
             .filter { $0.pathExtension == "json" }
         XCTAssertFalse(files.isEmpty, "no chapter files at \(chaptersURL.path)")
-        return try files.map { try JSONDecoder().decode(Chapter.self, from: Data(contentsOf: $0)) }
+        return try files.map { try JSONDecoder().decode(Chapter.self, from: Data(contentsOf: $0)).withSpokenItems() }
             .sorted { $0.number < $1.number }
     }
 
@@ -37,7 +37,17 @@ final class ContentTests: XCTestCase {
                     XCTAssertTrue(options.contains(answer), "\(label): answer not among options")
                     XCTAssertEqual(Set(options).count, options.count, "\(label): duplicate options")
                     XCTAssertEqual(Blank.fill(exercise.prompt ?? "", with: answer).sentence, sentence.hr, label)
-                case .meaning?:
+                case .fill?:
+                    let answer = try XCTUnwrap(exercise.answer, label)
+                    let prompt = try XCTUnwrap(exercise.prompt, label)
+                    XCTAssertEqual(Blank.fill(prompt, with: answer).sentence, sentence.hr, label)
+                    XCTAssertEqual(exercise.acceptedAnswers.first, sentence.hr, "\(label): the sentence itself comes first")
+                    XCTAssertFalse((exercise.en ?? "").isEmpty, "\(label): without the English, more than one word fits")
+                    XCTAssertNotEqual(exercise.hint, "", label)
+                case .meaning?, .heard?:
+                    if exercise.type == .heard {
+                        XCTAssertTrue((2...7).contains(Normalizer.tokens(sentence.hr).count), "\(label): too short or too long to catch")
+                    }
                     let options = exercise.options ?? []
                     XCTAssertEqual(exercise.answer, sentence.en, "\(label): the answer is the sentence's meaning")
                     XCTAssertTrue(options.contains(sentence.en), label)
@@ -62,7 +72,12 @@ final class ContentTests: XCTestCase {
                     XCTAssertEqual(differing.first?.0, wrong, "\(label): the wrong word is the answer")
                     XCTAssertEqual(shown.filter { $0 == wrong }.count, 1, "\(label): the wrong word appears once")
                     XCTAssertEqual(exercise.tiles ?? [], shown, label)
-                    XCTAssertEqual(exercise.acceptedAnswers, [sentence.hr], label)
+                    XCTAssertEqual(exercise.acceptedAnswers.first, sentence.hr, label)
+                    let fine = exercise.withoutMistake
+                    XCTAssertEqual(fine.type, .spot)
+                    XCTAssertEqual(fine.id, exercise.id)
+                    XCTAssertNil(fine.answer, "\(label): there's nothing to find")
+                    XCTAssertEqual(fine.tiles ?? [], right, label)
                 case .build?, .hear?:
                     var tiles = exercise.tiles ?? []
                     for word in Normalizer.displayTokens(sentence.hr) {
@@ -73,6 +88,45 @@ final class ContentTests: XCTestCase {
                 default:
                     let result = AnswerChecker.check(sentence.hr, accepted: exercise.acceptedAnswers, lexicon: lexicon)
                     XCTAssertTrue(result.accepted, "\(label): the sentence itself is not accepted")
+                }
+            }
+        }
+    }
+
+    /// What you type is mostly an ending, so a wrong one must never pass as a typo: not the mistake an item shows, not the form it
+    /// starts from, and not another vowel at the end.
+    func testWrongEndingsNeverPassAsTypos() throws {
+        let chapters = try loadChapters()
+        for (number, chapter) in chapters.enumerated() {
+            let lexicon = FormLexicon(chapters: Array(chapters[...number]))  // what a lesson of this chapter knows
+            var accepted: [String: [String]] = [:]
+            for exercise in chapter.exercises where exercise.type == .translate { accepted[exercise.sentence ?? ""] = exercise.acceptedAnswers }
+            for exercise in chapter.exercises {
+                guard let answers = accepted[exercise.sentence ?? ""], let sentence = answers.first else { continue }
+                func passes(_ typed: String) -> Bool {
+                    // Missing hooks are forgiven.
+                    if answers.contains(where: { Normalizer.folded($0) == Normalizer.folded(typed) }) { return false }
+                    return AnswerChecker.check(typed, accepted: answers, lexicon: lexicon).accepted
+                }
+                switch exercise.type {
+                case .spot?:
+                    XCTAssertFalse(passes(exercise.prompt ?? ""), "\(exercise.id): the mistake passes")
+                case .fill?:
+                    if let hint = exercise.hint {
+                        let typed = Blank.fill(exercise.prompt ?? "", with: hint).sentence
+                        XCTAssertFalse(passes(typed), "\(exercise.id): the hint passes")
+                    }
+                case .translate?:
+                    let words = Normalizer.displayTokens(sentence)
+                    for (index, word) in words.enumerated() {
+                        guard let last = word.last, "aeiou".contains(last) else { continue }
+                        for vowel in "aeiou" where vowel != last {
+                            var typed = words
+                            typed[index] = String(word.dropLast()) + String(vowel)
+                            XCTAssertFalse(passes(typed.joined(separator: " ")), "\(exercise.id): \(typed[index]) passes for \(word)")
+                        }
+                    }
+                default: break
                 }
             }
         }

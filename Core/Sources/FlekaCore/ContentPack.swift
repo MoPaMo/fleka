@@ -48,7 +48,7 @@ public struct ContentFolder: Sendable, Equatable {
     /// Every chapter in order. Throws if one can't be read or a number is missing.
     public func chapters() throws -> [Chapter] {
         let chapters = try pack.files.keys.filter { $0.hasPrefix("chapters/") }
-            .map { try JSONDecoder().decode(Chapter.self, from: Data(contentsOf: file($0))) }
+            .map { try JSONDecoder().decode(Chapter.self, from: Data(contentsOf: file($0))).withSpokenItems() }
             .sorted { $0.number < $1.number }
         guard !chapters.isEmpty, chapters.enumerated().allSatisfy({ $1.number == $0 + 1 }) else { throw ContentInstaller.Failure.incomplete }
         return chapters

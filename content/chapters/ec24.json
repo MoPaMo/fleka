@@ -782,7 +782,7 @@
    "senses": {
     "nije": "nije³"
    },
-   "taps": "|nije³+bio|doma|doma"
+   "taps": "|nije³+bio||doma"
   },
   {
    "id": "ec24.s33",
@@ -931,7 +931,7 @@
    "senses": {
     "nije": "nije³"
    },
-   "taps": "ga|nije³+bilo|doma|doma"
+   "taps": "ga|nije³+bilo||doma"
   },
   {
    "id": "ec24.s50",
@@ -1041,6 +1041,22 @@
     "spavala"
    ],
    "answer": "spavala",
+   "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
+  },
+  {
+   "points": [
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s1",
+   "id": "ec24.s1.fill",
+   "kind": "fill",
+   "prompt": "Ana je ___.",
+   "en": "Ana was sleeping.",
+   "hint": "spavati",
+   "answer": "spavala",
+   "answers": [
+    "Ana je spavala."
+   ],
    "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
   },
   {
@@ -1170,6 +1186,22 @@
     "kuhao"
    ],
    "answer": "kuhala",
+   "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
+  },
+  {
+   "points": [
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s2",
+   "id": "ec24.s2.fill",
+   "kind": "fill",
+   "prompt": "Baka je ___ juhu.",
+   "en": "Grandma was cooking soup.",
+   "hint": "kuhati",
+   "answer": "kuhala",
+   "answers": [
+    "Baka je kuhala juhu."
+   ],
    "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
   },
   {
@@ -1307,6 +1339,22 @@
     "ec24.she-he"
    ],
    "sentence": "ec24.s3",
+   "id": "ec24.s3.fill",
+   "kind": "fill",
+   "prompt": "Ana je jučer ___.",
+   "en": "Ana worked yesterday.",
+   "hint": "raditi",
+   "answer": "radila",
+   "answers": [
+    "Ana je jučer radila."
+   ],
+   "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
+  },
+  {
+   "points": [
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s3",
    "id": "ec24.s3.spot",
    "kind": "spot",
    "prompt": "Ana je jučer radio.",
@@ -1432,6 +1480,22 @@
     "pleše"
    ],
    "answer": "plesala",
+   "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
+  },
+  {
+   "points": [
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s4",
+   "id": "ec24.s4.fill",
+   "kind": "fill",
+   "prompt": "Ivana je cijeli dan ___.",
+   "en": "Ivana danced all day.",
+   "hint": "plesati (pleše)",
+   "answer": "plesala",
+   "answers": [
+    "Ivana je cijeli dan plesala."
+   ],
    "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
   },
   {
@@ -1574,6 +1638,21 @@
     "ec24.she-he"
    ],
    "sentence": "ec24.s5",
+   "id": "ec24.s5.fill",
+   "kind": "fill",
+   "prompt": "Mama ___ pjevala.",
+   "en": "Mom was singing.",
+   "answer": "je",
+   "answers": [
+    "Mama je pjevala."
+   ],
+   "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
+  },
+  {
+   "points": [
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s5",
    "id": "ec24.s5.spot",
    "kind": "spot",
    "prompt": "Mama se pjevala.",
@@ -1698,6 +1777,23 @@
     "spava"
    ],
    "answer": "spavao",
+   "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
+  },
+  {
+   "points": [
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s6",
+   "bite": 2,
+   "id": "ec24.s6.fill",
+   "kind": "fill",
+   "prompt": "Ivan je ___.",
+   "en": "Ivan was sleeping.",
+   "hint": "spavati",
+   "answer": "spavao",
+   "answers": [
+    "Ivan je spavao."
+   ],
    "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
   },
   {
@@ -1835,6 +1931,23 @@
     "radi"
    ],
    "answer": "radio",
+   "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
+  },
+  {
+   "points": [
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s7",
+   "bite": 2,
+   "id": "ec24.s7.fill",
+   "kind": "fill",
+   "prompt": "Goran je jučer ___.",
+   "en": "Goran worked yesterday.",
+   "hint": "raditi",
+   "answer": "radio",
+   "answers": [
+    "Goran je jučer radio."
+   ],
    "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
   },
   {
@@ -1983,6 +2096,23 @@
    ],
    "sentence": "ec24.s8",
    "bite": 2,
+   "id": "ec24.s8.fill",
+   "kind": "fill",
+   "prompt": "Luka je ___ Anu.",
+   "en": "Luka was waiting for Ana.",
+   "hint": "čekati",
+   "answer": "čekao",
+   "answers": [
+    "Luka je čekao Anu."
+   ],
+   "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
+  },
+  {
+   "points": [
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s8",
+   "bite": 2,
    "id": "ec24.s8.spot",
    "kind": "spot",
    "prompt": "Luka je čekala Anu.",
@@ -2113,6 +2243,23 @@
     "kuhala"
    ],
    "answer": "kuhao",
+   "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
+  },
+  {
+   "points": [
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s9",
+   "bite": 2,
+   "id": "ec24.s9.fill",
+   "kind": "fill",
+   "prompt": "Tata je sinoć ___.",
+   "en": "Dad cooked last night.",
+   "hint": "kuhati",
+   "answer": "kuhao",
+   "answers": [
+    "Tata je sinoć kuhao."
+   ],
    "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
   },
   {
@@ -2261,6 +2408,23 @@
    ],
    "sentence": "ec24.s10",
    "bite": 2,
+   "id": "ec24.s10.fill",
+   "kind": "fill",
+   "prompt": "Fleka je ___ na stolu.",
+   "en": "Fleka was sleeping on the table.",
+   "hint": "spavati",
+   "answer": "spavao",
+   "answers": [
+    "Fleka je spavao na stolu."
+   ],
+   "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
+  },
+  {
+   "points": [
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s10",
+   "bite": 2,
    "id": "ec24.s10.spot",
    "kind": "spot",
    "prompt": "Fleka je spavala na stolu.",
@@ -2392,6 +2556,22 @@
     "radio"
    ],
    "answer": "radio",
+   "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
+  },
+  {
+   "points": [
+    "ec24.i-did"
+   ],
+   "sentence": "ec24.s11",
+   "id": "ec24.s11.fill",
+   "kind": "fill",
+   "prompt": "Jučer sam ___.",
+   "en": "I worked yesterday. (a man speaking)",
+   "hint": "raditi",
+   "answer": "radio",
+   "answers": [
+    "Jučer sam radio."
+   ],
    "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
   },
   {
@@ -2534,6 +2714,22 @@
     "ec24.i-did"
    ],
    "sentence": "ec24.s12",
+   "id": "ec24.s12.fill",
+   "kind": "fill",
+   "prompt": "___ sam cijeli dan.",
+   "en": "I slept all day. (a woman speaking)",
+   "hint": "spavati",
+   "answer": "Spavala",
+   "answers": [
+    "Spavala sam cijeli dan."
+   ],
+   "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
+  },
+  {
+   "points": [
+    "ec24.i-did"
+   ],
+   "sentence": "ec24.s12",
    "id": "ec24.s12.spot",
    "kind": "spot",
    "prompt": "Spavao sam cijeli dan.",
@@ -2660,6 +2856,22 @@
     "radio"
    ],
    "answer": "radila",
+   "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
+  },
+  {
+   "points": [
+    "ec24.i-did"
+   ],
+   "sentence": "ec24.s13",
+   "id": "ec24.s13.fill",
+   "kind": "fill",
+   "prompt": "Što si jučer ___?",
+   "en": "What did you do yesterday? (to a woman)",
+   "hint": "raditi",
+   "answer": "radila",
+   "answers": [
+    "Što si jučer radila?"
+   ],
    "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
   },
   {
@@ -2801,6 +3013,21 @@
     "ec24.i-did"
    ],
    "sentence": "ec24.s14",
+   "id": "ec24.s14.fill",
+   "kind": "fill",
+   "prompt": "Sinoć ___ čitao.",
+   "en": "I was reading last night. (a man speaking)",
+   "answer": "sam",
+   "answers": [
+    "Sinoć sam čitao."
+   ],
+   "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
+  },
+  {
+   "points": [
+    "ec24.i-did"
+   ],
+   "sentence": "ec24.s14",
    "id": "ec24.s14.spot",
    "kind": "spot",
    "prompt": "Sinoć je čitao.",
@@ -2934,6 +3161,22 @@
     "ec24.i-did"
    ],
    "sentence": "ec24.s15",
+   "id": "ec24.s15.fill",
+   "kind": "fill",
+   "prompt": "Gdje si ___?",
+   "en": "Where did you sleep? (to a man)",
+   "hint": "spavati",
+   "answer": "spavao",
+   "answers": [
+    "Gdje si spavao?"
+   ],
+   "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
+  },
+  {
+   "points": [
+    "ec24.i-did"
+   ],
+   "sentence": "ec24.s15",
    "id": "ec24.s15.spot",
    "kind": "spot",
    "prompt": "Gdje si spavala?",
@@ -3058,6 +3301,23 @@
     "Plešemo"
    ],
    "answer": "Plesali",
+   "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
+  },
+  {
+   "points": [
+    "ec24.i-did"
+   ],
+   "sentence": "ec24.s16",
+   "bite": 2,
+   "id": "ec24.s16.fill",
+   "kind": "fill",
+   "prompt": "___ smo.",
+   "en": "We danced. (men and women)",
+   "hint": "plesati (pleše)",
+   "answer": "Plesali",
+   "answers": [
+    "Plesali smo."
+   ],
    "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
   },
   {
@@ -3201,6 +3461,23 @@
    ],
    "sentence": "ec24.s17",
    "bite": 2,
+   "id": "ec24.s17.fill",
+   "kind": "fill",
+   "prompt": "___ smo.",
+   "en": "We danced. (only women)",
+   "hint": "plesati (pleše)",
+   "answer": "Plesale",
+   "answers": [
+    "Plesale smo."
+   ],
+   "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
+  },
+  {
+   "points": [
+    "ec24.i-did"
+   ],
+   "sentence": "ec24.s17",
+   "bite": 2,
    "id": "ec24.s17.spot",
    "kind": "spot",
    "prompt": "Plesali smo.",
@@ -3328,6 +3605,22 @@
     "sam"
    ],
    "answer": "smo",
+   "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
+  },
+  {
+   "points": [
+    "ec24.i-did"
+   ],
+   "sentence": "ec24.s18",
+   "bite": 2,
+   "id": "ec24.s18.fill",
+   "kind": "fill",
+   "prompt": "Čekali ___ vlak.",
+   "en": "We were waiting for the train. (men and women)",
+   "answer": "smo",
+   "answers": [
+    "Čekali smo vlak."
+   ],
    "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
   },
   {
@@ -3466,6 +3759,23 @@
     "radio"
    ],
    "answer": "radili",
+   "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
+  },
+  {
+   "points": [
+    "ec24.i-did"
+   ],
+   "sentence": "ec24.s19",
+   "bite": 2,
+   "id": "ec24.s19.fill",
+   "kind": "fill",
+   "prompt": "Što ste jučer ___?",
+   "en": "What did you do yesterday? (polite)",
+   "hint": "raditi",
+   "answer": "radili",
+   "answers": [
+    "Što ste jučer radili?"
+   ],
    "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
   },
   {
@@ -3616,6 +3926,22 @@
    ],
    "sentence": "ec24.s20",
    "bite": 2,
+   "id": "ec24.s20.fill",
+   "kind": "fill",
+   "prompt": "Ana i Ivan ___ plesali.",
+   "en": "Ana and Ivan were dancing.",
+   "answer": "su",
+   "answers": [
+    "Ana i Ivan su plesali."
+   ],
+   "explain": "The helper is sam, si, smo, ste, su. The verb shows who it was: Spavao sam (a man), Spavala sam (a woman), Plesali smo."
+  },
+  {
+   "points": [
+    "ec24.i-did"
+   ],
+   "sentence": "ec24.s20",
+   "bite": 2,
    "id": "ec24.s20.spot",
    "kind": "spot",
    "prompt": "Ana i Ivan je plesali.",
@@ -3747,6 +4073,22 @@
     "bilo"
    ],
    "answer": "bila",
+   "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
+  },
+  {
+   "points": [
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s21",
+   "id": "ec24.s21.fill",
+   "kind": "fill",
+   "prompt": "Ana je ___ u Splitu.",
+   "en": "Ana was in Split.",
+   "hint": "biti",
+   "answer": "bila",
+   "answers": [
+    "Ana je bila u Splitu."
+   ],
    "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
   },
   {
@@ -3887,6 +4229,22 @@
     "ec24.irregular"
    ],
    "sentence": "ec24.s22",
+   "id": "ec24.s22.fill",
+   "kind": "fill",
+   "prompt": "___ sam umoran.",
+   "en": "I was tired. (a man speaking)",
+   "hint": "biti",
+   "answer": "Bio",
+   "answers": [
+    "Bio sam umoran."
+   ],
+   "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
+  },
+  {
+   "points": [
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s22",
    "id": "ec24.s22.spot",
    "kind": "spot",
    "prompt": "Bila sam umoran.",
@@ -4017,6 +4375,22 @@
     "ec24.irregular"
    ],
    "sentence": "ec24.s23",
+   "id": "ec24.s23.fill",
+   "kind": "fill",
+   "prompt": "Ivan je ___ juhu.",
+   "en": "Ivan was eating soup.",
+   "hint": "jesti (jede)",
+   "answer": "jeo",
+   "answers": [
+    "Ivan je jeo juhu."
+   ],
+   "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
+  },
+  {
+   "points": [
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s23",
    "id": "ec24.s23.spot",
    "kind": "spot",
    "prompt": "Ivan je jela juhu.",
@@ -4140,6 +4514,22 @@
     "živio"
    ],
    "answer": "živjela",
+   "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
+  },
+  {
+   "points": [
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s24",
+   "id": "ec24.s24.fill",
+   "kind": "fill",
+   "prompt": "Baka je ___ na otoku.",
+   "en": "Grandma lived on an island.",
+   "hint": "živjeti (živi)",
+   "answer": "živjela",
+   "answers": [
+    "Baka je živjela na otoku."
+   ],
    "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
   },
   {
@@ -4280,6 +4670,22 @@
     "ec24.irregular"
    ],
    "sentence": "ec24.s25",
+   "id": "ec24.s25.fill",
+   "kind": "fill",
+   "prompt": "Jučer sam ___ Anu.",
+   "en": "I saw Ana yesterday. (a man speaking)",
+   "hint": "vidjeti (vidi)",
+   "answer": "vidio",
+   "answers": [
+    "Jučer sam vidio Anu."
+   ],
+   "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
+  },
+  {
+   "points": [
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s25",
    "id": "ec24.s25.spot",
    "kind": "spot",
    "prompt": "Jučer sam vidjela Anu.",
@@ -4411,6 +4817,23 @@
     "ide"
    ],
    "answer": "išla",
+   "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
+  },
+  {
+   "points": [
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s26",
+   "bite": 2,
+   "id": "ec24.s26.fill",
+   "kind": "fill",
+   "prompt": "Ana je ___ na plažu.",
+   "en": "Ana went to the beach.",
+   "hint": "ići (ide)",
+   "answer": "išla",
+   "answers": [
+    "Ana je išla na plažu."
+   ],
    "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
   },
   {
@@ -4560,6 +4983,23 @@
    ],
    "sentence": "ec24.s27",
    "bite": 2,
+   "id": "ec24.s27.fill",
+   "kind": "fill",
+   "prompt": "Goran je ___ na posao.",
+   "en": "Goran went to work.",
+   "hint": "ići (ide)",
+   "answer": "išao",
+   "answers": [
+    "Goran je išao na posao."
+   ],
+   "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
+  },
+  {
+   "points": [
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s27",
+   "bite": 2,
    "id": "ec24.s27.spot",
    "kind": "spot",
    "prompt": "Goran je išla na posao.",
@@ -4693,6 +5133,23 @@
     "idemo"
    ],
    "answer": "išli",
+   "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
+  },
+  {
+   "points": [
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s28",
+   "bite": 2,
+   "id": "ec24.s28.fill",
+   "kind": "fill",
+   "prompt": "Sinoć smo ___ u kino.",
+   "en": "Last night we went to the cinema. (men and women)",
+   "hint": "ići (ide)",
+   "answer": "išli",
+   "answers": [
+    "Sinoć smo išli u kino."
+   ],
    "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
   },
   {
@@ -4848,6 +5305,23 @@
    ],
    "sentence": "ec24.s29",
    "bite": 2,
+   "id": "ec24.s29.fill",
+   "kind": "fill",
+   "prompt": "Baka je ___ kolač.",
+   "en": "Grandma baked a cake.",
+   "hint": "peći (peče)",
+   "answer": "pekla",
+   "answers": [
+    "Baka je pekla kolač."
+   ],
+   "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
+  },
+  {
+   "points": [
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s29",
+   "bite": 2,
    "id": "ec24.s29.spot",
    "kind": "spot",
    "prompt": "Baka je pekao kolač.",
@@ -4985,6 +5459,21 @@
     "ec24.not"
    ],
    "sentence": "ec24.s30",
+   "id": "ec24.s30.fill",
+   "kind": "fill",
+   "prompt": "___ spavao.",
+   "en": "I didn't sleep. (a man speaking)",
+   "answer": "Nisam",
+   "answers": [
+    "Nisam spavao."
+   ],
+   "explain": "For not, the helper turns into nisam, nisi, nije: Nisam spavao. Ana nije radila."
+  },
+  {
+   "points": [
+    "ec24.not"
+   ],
+   "sentence": "ec24.s30",
    "id": "ec24.s30.spot",
    "kind": "spot",
    "prompt": "Ne spavao.",
@@ -5105,6 +5594,21 @@
     "je"
    ],
    "answer": "nije",
+   "explain": "For not, the helper turns into nisam, nisi, nije: Nisam spavao. Ana nije radila."
+  },
+  {
+   "points": [
+    "ec24.not"
+   ],
+   "sentence": "ec24.s31",
+   "id": "ec24.s31.fill",
+   "kind": "fill",
+   "prompt": "Ana jučer ___ radila.",
+   "en": "Ana didn't work yesterday.",
+   "answer": "nije",
+   "answers": [
+    "Ana jučer nije radila."
+   ],
    "explain": "For not, the helper turns into nisam, nisi, nije: Nisam spavao. Ana nije radila."
   },
   {
@@ -5244,6 +5748,21 @@
     "ec24.not"
    ],
    "sentence": "ec24.s32",
+   "id": "ec24.s32.fill",
+   "kind": "fill",
+   "prompt": "Ivan ___ bio doma.",
+   "en": "Ivan wasn't at home.",
+   "answer": "nije",
+   "answers": [
+    "Ivan nije bio doma."
+   ],
+   "explain": "For not, the helper turns into nisam, nisi, nije: Nisam spavao. Ana nije radila."
+  },
+  {
+   "points": [
+    "ec24.not"
+   ],
+   "sentence": "ec24.s32",
    "id": "ec24.s32.spot",
    "kind": "spot",
    "prompt": "Ivan je bio doma.",
@@ -5376,6 +5895,21 @@
     "ec24.not"
    ],
    "sentence": "ec24.s33",
+   "id": "ec24.s33.fill",
+   "kind": "fill",
+   "prompt": "___ vas vidjeli.",
+   "en": "We didn't see you. (polite)",
+   "answer": "Nismo",
+   "answers": [
+    "Nismo vas vidjeli."
+   ],
+   "explain": "For not, the helper turns into nisam, nisi, nije: Nisam spavao. Ana nije radila."
+  },
+  {
+   "points": [
+    "ec24.not"
+   ],
+   "sentence": "ec24.s33",
    "id": "ec24.s33.spot",
    "kind": "spot",
    "prompt": "Nisam vas vidjeli.",
@@ -5499,6 +6033,22 @@
     "bilo"
    ],
    "answer": "bila",
+   "explain": "For not, the helper turns into nisam, nisi, nije: Nisam spavao. Ana nije radila."
+  },
+  {
+   "points": [
+    "ec24.not"
+   ],
+   "sentence": "ec24.s34",
+   "id": "ec24.s34.fill",
+   "kind": "fill",
+   "prompt": "Nikad nisam ___ u Zagrebu.",
+   "en": "I've never been to Zagreb. (a woman speaking)",
+   "hint": "biti",
+   "answer": "bila",
+   "answers": [
+    "Nikad nisam bila u Zagrebu."
+   ],
    "explain": "For not, the helper turns into nisam, nisi, nije: Nisam spavao. Ana nije radila."
   },
   {
@@ -5648,6 +6198,21 @@
     "ec24.order"
    ],
    "sentence": "ec24.s35",
+   "id": "ec24.s35.fill",
+   "kind": "fill",
+   "prompt": "Čekao sam ___.",
+   "en": "I was waiting for you. (a man, to a friend)",
+   "answer": "te",
+   "answers": [
+    "Čekao sam te."
+   ],
+   "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
+  },
+  {
+   "points": [
+    "ec24.order"
+   ],
+   "sentence": "ec24.s35",
    "id": "ec24.s35.spot",
    "kind": "spot",
    "prompt": "Čekao sam ti.",
@@ -5772,6 +6337,21 @@
     "im"
    ],
    "answer": "ih",
+   "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
+  },
+  {
+   "points": [
+    "ec24.order"
+   ],
+   "sentence": "ec24.s36",
+   "id": "ec24.s36.fill",
+   "kind": "fill",
+   "prompt": "Vidjela sam ___.",
+   "en": "I saw them. (a woman speaking)",
+   "answer": "ih",
+   "answers": [
+    "Vidjela sam ih."
+   ],
    "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
   },
   {
@@ -5910,6 +6490,21 @@
     "ec24.order"
    ],
    "sentence": "ec24.s37",
+   "id": "ec24.s37.fill",
+   "kind": "fill",
+   "prompt": "Pisali smo ___.",
+   "en": "We wrote to her. (men and women)",
+   "answer": "joj",
+   "answers": [
+    "Pisali smo joj."
+   ],
+   "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
+  },
+  {
+   "points": [
+    "ec24.order"
+   ],
+   "sentence": "ec24.s37",
    "id": "ec24.s37.spot",
    "kind": "spot",
    "prompt": "Pisali smo ju.",
@@ -6034,6 +6629,21 @@
     "ti"
    ],
    "answer": "ti",
+   "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
+  },
+  {
+   "points": [
+    "ec24.order"
+   ],
+   "sentence": "ec24.s38",
+   "id": "ec24.s38.fill",
+   "kind": "fill",
+   "prompt": "Jučer sam ___ pisao.",
+   "en": "I wrote to you yesterday. (a man, to a friend)",
+   "answer": "ti",
+   "answers": [
+    "Jučer sam ti pisao."
+   ],
    "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
   },
   {
@@ -6170,6 +6780,23 @@
     "čeka"
    ],
    "answer": "čekala",
+   "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
+  },
+  {
+   "points": [
+    "ec24.order"
+   ],
+   "sentence": "ec24.s39",
+   "bite": 2,
+   "id": "ec24.s39.fill",
+   "kind": "fill",
+   "prompt": "Ana me je ___.",
+   "en": "Ana was waiting for me.",
+   "hint": "čekati",
+   "answer": "čekala",
+   "answers": [
+    "Ana me je čekala."
+   ],
    "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
   },
   {
@@ -6316,6 +6943,22 @@
    ],
    "sentence": "ec24.s40",
    "bite": 2,
+   "id": "ec24.s40.fill",
+   "kind": "fill",
+   "prompt": "Ivan ___ je pisao.",
+   "en": "Ivan wrote to her.",
+   "answer": "joj",
+   "answers": [
+    "Ivan joj je pisao."
+   ],
+   "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
+  },
+  {
+   "points": [
+    "ec24.order"
+   ],
+   "sentence": "ec24.s40",
+   "bite": 2,
    "id": "ec24.s40.spot",
    "kind": "spot",
    "prompt": "Ivan ju je pisao.",
@@ -6446,6 +7089,22 @@
     "ju"
    ],
    "answer": "se",
+   "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
+  },
+  {
+   "points": [
+    "ec24.order"
+   ],
+   "sentence": "ec24.s41",
+   "bite": 2,
+   "id": "ec24.s41.fill",
+   "kind": "fill",
+   "prompt": "Ana ___ bojala psa.",
+   "en": "Ana was afraid of the dog.",
+   "answer": "se",
+   "answers": [
+    "Ana se bojala psa."
+   ],
    "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
   },
   {
@@ -6592,6 +7251,23 @@
    ],
    "sentence": "ec24.s42",
    "bite": 2,
+   "id": "ec24.s42.fill",
+   "kind": "fill",
+   "prompt": "Goran se ___.",
+   "en": "Goran was shaving.",
+   "hint": "brijati (brije)",
+   "answer": "brijao",
+   "answers": [
+    "Goran se brijao."
+   ],
+   "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
+  },
+  {
+   "points": [
+    "ec24.order"
+   ],
+   "sentence": "ec24.s42",
+   "bite": 2,
    "id": "ec24.s42.spot",
    "kind": "spot",
    "prompt": "Goran se brijala.",
@@ -6726,6 +7402,22 @@
     "ec24.it-was"
    ],
    "sentence": "ec24.s43",
+   "id": "ec24.s43.fill",
+   "kind": "fill",
+   "prompt": "___ je hladno.",
+   "en": "It was cold.",
+   "hint": "biti",
+   "answer": "Bilo",
+   "answers": [
+    "Bilo je hladno."
+   ],
+   "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
+  },
+  {
+   "points": [
+    "ec24.it-was"
+   ],
+   "sentence": "ec24.s43",
    "id": "ec24.s43.spot",
    "kind": "spot",
    "prompt": "Bila je hladno.",
@@ -6850,6 +7542,21 @@
     "me"
    ],
    "answer": "mi",
+   "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
+  },
+  {
+   "points": [
+    "ec24.it-was"
+   ],
+   "sentence": "ec24.s44",
+   "id": "ec24.s44.fill",
+   "kind": "fill",
+   "prompt": "Bilo ___ je hladno.",
+   "en": "I was cold.",
+   "answer": "mi",
+   "answers": [
+    "Bilo mi je hladno."
+   ],
    "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
   },
   {
@@ -6989,6 +7696,22 @@
     "ec24.it-was"
    ],
    "sentence": "ec24.s45",
+   "id": "ec24.s45.fill",
+   "kind": "fill",
+   "prompt": "Jučer je ___ vruće.",
+   "en": "It was hot yesterday.",
+   "hint": "biti",
+   "answer": "bilo",
+   "answers": [
+    "Jučer je bilo vruće."
+   ],
+   "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
+  },
+  {
+   "points": [
+    "ec24.it-was"
+   ],
+   "sentence": "ec24.s45",
    "id": "ec24.s45.spot",
    "kind": "spot",
    "prompt": "Jučer je bio vruće.",
@@ -7114,6 +7837,22 @@
     "padala"
    ],
    "answer": "padala",
+   "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
+  },
+  {
+   "points": [
+    "ec24.it-was"
+   ],
+   "sentence": "ec24.s46",
+   "id": "ec24.s46.fill",
+   "kind": "fill",
+   "prompt": "Kiša je ___ cijeli dan.",
+   "en": "It rained all day.",
+   "hint": "padati",
+   "answer": "padala",
+   "answers": [
+    "Kiša je padala cijeli dan."
+   ],
    "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
   },
   {
@@ -7261,6 +8000,23 @@
    ],
    "sentence": "ec24.s47",
    "bite": 2,
+   "id": "ec24.s47.fill",
+   "kind": "fill",
+   "prompt": "Nije bilo ___.",
+   "en": "There was no coffee.",
+   "hint": "kava",
+   "answer": "kave",
+   "answers": [
+    "Nije bilo kave."
+   ],
+   "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
+  },
+  {
+   "points": [
+    "ec24.it-was"
+   ],
+   "sentence": "ec24.s47",
+   "bite": 2,
    "id": "ec24.s47.spot",
    "kind": "spot",
    "prompt": "Nije bilo kava.",
@@ -7392,6 +8148,23 @@
     "snijeg"
    ],
    "answer": "snijega",
+   "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
+  },
+  {
+   "points": [
+    "ec24.it-was"
+   ],
+   "sentence": "ec24.s48",
+   "bite": 2,
+   "id": "ec24.s48.fill",
+   "kind": "fill",
+   "prompt": "Jučer nije bilo ___.",
+   "en": "There was no snow yesterday.",
+   "hint": "snijeg",
+   "answer": "snijega",
+   "answers": [
+    "Jučer nije bilo snijega."
+   ],
    "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
   },
   {
@@ -7532,6 +8305,22 @@
     "ih"
    ],
    "answer": "ga",
+   "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
+  },
+  {
+   "points": [
+    "ec24.it-was"
+   ],
+   "sentence": "ec24.s49",
+   "bite": 2,
+   "id": "ec24.s49.fill",
+   "kind": "fill",
+   "prompt": "Nije ___ bilo doma.",
+   "en": "He wasn't at home.",
+   "answer": "ga",
+   "answers": [
+    "Nije ga bilo doma."
+   ],
    "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
   },
   {
@@ -7681,6 +8470,23 @@
    ],
    "sentence": "ec24.s50",
    "extra": true,
+   "id": "ec24.s50.fill",
+   "kind": "fill",
+   "prompt": "Fleka je sinoć ___ moju večeru.",
+   "en": "Fleka ate my supper last night.",
+   "hint": "jesti (jede)",
+   "answer": "jeo",
+   "answers": [
+    "Fleka je sinoć jeo moju večeru."
+   ],
+   "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
+  },
+  {
+   "points": [
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s50",
+   "extra": true,
    "id": "ec24.s50.spot",
    "kind": "spot",
    "prompt": "Fleka je sinoć jela moju večeru.",
@@ -7794,6 +8600,23 @@
     "nam"
    ],
    "answer": "nam",
+   "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
+  },
+  {
+   "points": [
+    "ec24.order"
+   ],
+   "sentence": "ec24.s51",
+   "bite": 2,
+   "extra": true,
+   "id": "ec24.s51.fill",
+   "kind": "fill",
+   "prompt": "Baka ___ je pekla kolač.",
+   "en": "Grandma baked us a cake.",
+   "answer": "nam",
+   "answers": [
+    "Baka nam je pekla kolač."
+   ],
    "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
   },
   {
@@ -7950,6 +8773,22 @@
    ],
    "sentence": "ec24.s52",
    "extra": true,
+   "id": "ec24.s52.fill",
+   "kind": "fill",
+   "prompt": "Nismo ___ razumjeli.",
+   "en": "We didn't understand him. (men and women)",
+   "answer": "ga",
+   "answers": [
+    "Nismo ga razumjeli."
+   ],
+   "explain": "For not, the helper turns into nisam, nisi, nije: Nisam spavao. Ana nije radila."
+  },
+  {
+   "points": [
+    "ec24.not"
+   ],
+   "sentence": "ec24.s52",
+   "extra": true,
    "id": "ec24.s52.spot",
    "kind": "spot",
    "prompt": "Nismo mu razumjeli.",
@@ -8087,6 +8926,23 @@
    ],
    "sentence": "ec24.s53",
    "extra": true,
+   "id": "ec24.s53.fill",
+   "kind": "fill",
+   "prompt": "Na poslu mi je ___ dosadno.",
+   "en": "I was bored at work.",
+   "hint": "biti",
+   "answer": "bilo",
+   "answers": [
+    "Na poslu mi je bilo dosadno."
+   ],
+   "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
+  },
+  {
+   "points": [
+    "ec24.it-was"
+   ],
+   "sentence": "ec24.s53",
+   "extra": true,
    "id": "ec24.s53.spot",
    "kind": "spot",
    "prompt": "Na poslu mi je bio dosadno.",
@@ -8198,6 +9054,23 @@
     "radila"
    ],
    "answer": "radila",
+   "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
+  },
+  {
+   "points": [
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s54",
+   "extra": true,
+   "id": "ec24.s54.fill",
+   "kind": "fill",
+   "prompt": "Ana je ___ od osam do pet.",
+   "en": "Ana worked from eight till five.",
+   "hint": "raditi",
+   "answer": "radila",
+   "answers": [
+    "Ana je radila od osam do pet."
+   ],
    "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
   },
   {
@@ -8318,6 +9191,23 @@
     "Trebala"
    ],
    "answer": "Trebala",
+   "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
+  },
+  {
+   "points": [
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s55",
+   "extra": true,
+   "id": "ec24.s55.fill",
+   "kind": "fill",
+   "prompt": "___ mi je tvoja pomoć.",
+   "en": "I needed your help. (to a friend)",
+   "hint": "trebati",
+   "answer": "Trebala",
+   "answers": [
+    "Trebala mi je tvoja pomoć."
+   ],
    "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
   },
   {
@@ -8470,6 +9360,23 @@
    ],
    "sentence": "ec24.s56",
    "extra": true,
+   "id": "ec24.s56.fill",
+   "kind": "fill",
+   "prompt": "Jučer sam ___ kod zubara.",
+   "en": "I was at the dentist's yesterday. (a man speaking)",
+   "hint": "biti",
+   "answer": "bio",
+   "answers": [
+    "Jučer sam bio kod zubara."
+   ],
+   "explain": "A few verbs are irregular: biti – bio, bila; jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla."
+  },
+  {
+   "points": [
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s56",
+   "extra": true,
    "id": "ec24.s56.spot",
    "kind": "spot",
    "prompt": "Jučer sam bila kod zubara.",
@@ -8608,6 +9515,23 @@
     "Nedostajao"
    ],
    "answer": "Nedostajala",
+   "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
+  },
+  {
+   "points": [
+    "ec24.order"
+   ],
+   "sentence": "ec24.s57",
+   "extra": true,
+   "id": "ec24.s57.fill",
+   "kind": "fill",
+   "prompt": "___ si mi.",
+   "en": "I missed you. (to a woman)",
+   "hint": "nedostajati (nedostaje)",
+   "answer": "Nedostajala",
+   "answers": [
+    "Nedostajala si mi."
+   ],
    "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
   },
   {

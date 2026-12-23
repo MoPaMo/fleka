@@ -82,6 +82,37 @@ final class CurriculumTests: XCTestCase {
         }
     }
 
+    func testTypingListeningAndSpeakingHaveTheirPlace() {
+        var learned = 0, typed = 0, rounds = 0, said = 0
+        for lesson in Self.walk(seed: 4) {
+            let kinds = Set(lesson.items.compactMap(\.type))
+            XCTAssertLessThanOrEqual(lesson.items.count, 16, "\(lesson.label) is too long")
+            switch lesson.step {
+            case let .learn(point):
+                learned += 1
+                if kinds.contains(.fill) { typed += 1 }
+                XCTAssertFalse(lesson.items.contains { $0.type == .heard && ($0.points ?? []).contains(point.id) }, "\(lesson.label): see it first")
+                XCTAssertTrue(kinds.isDisjoint(with: [.speak, .say]), "\(lesson.label): no speaking while learning")
+            case .practice(1):
+                XCTAssertTrue(kinds.isDisjoint(with: [.speak, .say]), "\(lesson.label): speaking comes in the second round")
+            case .practice:
+                XCTAssertTrue(kinds.contains(.speak), lesson.label)
+                // Reading aloud comes before saying it unaided. EC 1 is all single words.
+                if let aloud = lesson.items.lastIndex(where: { $0.type == .speak }), let first = lesson.items.firstIndex(where: { $0.type == .say }) {
+                    XCTAssertLessThan(aloud, first, lesson.label)
+                }
+                rounds += 1
+                if kinds.contains(.say) { said += 1 }
+            case .review:
+                XCTAssertTrue(kinds.contains(.say), lesson.label)
+                XCTAssertTrue(kinds.isDisjoint(with: [.speak, .heard]), "\(lesson.label): too easy")
+            case .story: break
+            }
+        }
+        XCTAssertGreaterThan(Double(typed) / Double(learned), 0.75, "most rules have a gap to type")
+        XCTAssertGreaterThanOrEqual(said, rounds - 1, "every chapter but EC 1")
+    }
+
     func testOlderRulesComeBack() {
         let lessons = Self.walk(seed: 7)
         for lesson in lessons where lesson.chapter.number >= 3 {

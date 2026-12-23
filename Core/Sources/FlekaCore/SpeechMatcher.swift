@@ -18,8 +18,30 @@ public enum SpeechMatcher {
 
     public enum Verdict: Sendable, Equatable { case pass, almost, retry }
 
+    /// The recognizer may write numbers as digits: "u 5" for "u pet". Turns them into the words the answer has.
+    public static func spelled(_ transcript: String, like answers: [String]) -> String {
+        let expected = Set(answers.flatMap(Normalizer.tokens))
+        func word(_ number: Int) -> String? { numbers[number]?.first(where: expected.contains) }
+        return transcript.split(separator: " ").map { part in
+            guard let number = Int(part.trimmingCharacters(in: .punctuationCharacters)) else { return String(part) }
+            if let match = word(number) { return match }
+            if (21...99).contains(number), let tens = word(number - number % 10), let ones = word(number % 10) {
+                return expected.contains("i") ? "\(tens) i \(ones)" : "\(tens) \(ones)"
+            }
+            return String(part)
+        }.joined(separator: " ")
+    }
+
+    private static let numbers: [Int: [String]] = [
+        1: ["jedan", "jedna", "jedno", "jednu", "jednog", "jednom"], 2: ["dva", "dvije"], 3: ["tri"], 4: ["četiri"], 5: ["pet"],
+        6: ["šest"], 7: ["sedam"], 8: ["osam"], 9: ["devet"], 10: ["deset"], 11: ["jedanaest"], 12: ["dvanaest"], 13: ["trinaest"],
+        14: ["četrnaest"], 15: ["petnaest"], 16: ["šesnaest"], 17: ["sedamnaest"], 18: ["osamnaest"], 19: ["devetnaest"],
+        20: ["dvadeset"], 30: ["trideset"], 40: ["četrdeset"], 50: ["pedeset"], 60: ["šezdeset"], 70: ["sedamdeset"],
+        80: ["osamdeset"], 90: ["devedeset"], 100: ["sto"],
+    ]
+
     public static func best(transcript: String, answers: [String]) -> Score {
-        let heard = Normalizer.foldedTokens(transcript)
+        let heard = Normalizer.foldedTokens(spelled(transcript, like: answers))
         var best = Score(answer: answers.first ?? "", value: 0, missing: Normalizer.displayTokens(answers.first ?? ""))
         for answer in answers {
             let target = Normalizer.foldedTokens(answer)

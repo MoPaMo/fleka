@@ -237,7 +237,7 @@ extension LessonPlanner {
             lesson += picker.pick(from: contrast, shares: [0, 0.34, 0.33, 0.33, 0], length: 3)
         }
         lesson = lesson.shuffled(using: &generator)
-        lesson = (0...4).flatMap { bucket in lesson.filter { $0.bucket == bucket } }
+        lesson = lesson.enumerated().sorted { ($0.element.rank, $0.offset) < ($1.element.rank, $1.offset) }.map(\.element)
         if speaking {
             let said = Set(lesson.compactMap(\.sentence))
             let aloud = started(chapters, progress).flatMap(\.exercises)

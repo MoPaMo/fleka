@@ -168,7 +168,7 @@ struct HintText: View {
     /// `hidden` is a word that is the answer, so its meaning isn't given away.
     /// `senses` are the words that mean something else in this sentence.
     init(text: String, senses: [String: String]? = nil, vocabulary: Vocabulary, newWords: Set<String> = [], only: Set<String>? = nil, hidden: String? = nil,
-         gap: String? = nil, size: CGFloat = 19, lookUp: @escaping (String, [Word]) -> Void) {
+         gap: String? = nil, size: CGFloat = 19, lookUp: @escaping (String, [Word]) -> Void, closed: @escaping () -> Void = {}) {
         let tokens = text.split(separator: " ").map(String.init)
         self.tokens = tokens
         words = zip(tokens, vocabulary.lookup(tokens.map(Self.core), senses: senses)).map { token, word in
@@ -180,7 +180,7 @@ struct HintText: View {
         self.size = size
         isEnglish = false
         self.lookUp = lookUp
-        closed = {}
+        self.closed = closed
     }
 
     /// English: a tap shows the Croatian word in its dictionary form. The right form stays yours to find.

@@ -113,6 +113,10 @@ final class LessonModel: ObservableObject {
             playable.insert(playable.remove(at: found), at: 0)
             shownBites = [point: 1]
         }
+        // Now and then, "find the mistake" shows a sentence without one. Not in screenshots.
+        if !arguments.contains("-jumpTo") {
+            playable = playable.map { $0.type == .spot && Int.random(in: 0..<4) == 0 ? $0.withoutMistake : $0 }
+        }
         queue = playable
         total = plan.story?.questions ?? playable.count
         if playable.isEmpty && plan.story == nil { phase = .finished }
@@ -280,9 +284,9 @@ final class LessonModel: ObservableObject {
     // MARK: - Answers
 
     /// Shows the answer and counts the item as missed, so it comes back at the end.
-    func giveUp(solution: String?) {
+    func giveUp(solution: String?, line: String? = nil) {
         guard let exercise = current else { return }
-        submit(correct: false, solution: solution, typed: nil, lines: exercise.explain.map { [$0] } ?? [], gaveUp: true)
+        submit(correct: false, solution: solution, typed: nil, lines: [line, exercise.explain].compactMap { $0 }, gaveUp: true)
     }
 
     /// Records an answer and shows feedback. Missed items come back once at the end.
@@ -331,7 +335,9 @@ final class LessonModel: ObservableObject {
                 missed.insert(exercise.id)
                 if !isTest { queue.append(exercise) }
                 if let answer = solution ?? exercise.acceptedAnswers.first {
-                    let question = exercise.en ?? sentence(for: exercise)?.en ?? exercise.prompt ?? ""
+                    // After "what does it mean", the answer is the English.
+                    let asked = exercise.type == .meaning || exercise.type == .heard ? exercise.prompt : exercise.en
+                    let question = asked ?? sentence(for: exercise)?.en ?? exercise.prompt ?? ""
                     missedItems.append(MissedItem(id: exercise.id, question: question, answer: answer))
                 }
             }
@@ -391,7 +397,9 @@ final class LessonModel: ObservableObject {
     /// Takes the current item out of this lesson's results: a doubtful item is no evidence against you.
     func flagCurrent(_ reason: ItemFlag.Reason, note: String) -> ItemFlag? {
         guard let exercise = current, !flagged.contains(exercise.id) else { return nil }
-        let flag = ItemFlag(exercise: exercise, sentence: sentence(for: exercise), reason: reason, note: note,
+        // The item as the course has it: a find-the-mistake sentence may have come without its mistake.
+        let original = plan.exercises.first { $0.id == exercise.id } ?? exercise
+        let flag = ItemFlag(exercise: original, sentence: sentence(for: exercise), reason: reason, note: note,
                             typed: lastAnswer, date: .now, version: SettingsView.version)
         flagged.insert(exercise.id)
         // A doubtful sentence takes all its items with it, a rejected answer only this one.
@@ -479,7 +487,7 @@ final class LessonModel: ObservableObject {
             }
             return (solution, notes)
         }
-        var lines = result.diagnoses.map(\.message)
+        var lines = result.remarks
         if result.wordOrderOnly {
             lines.append(Self.orderHint(result.closestAnswer))
         }

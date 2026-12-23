@@ -30,6 +30,14 @@ final class FlagTests: XCTestCase {
         XCTAssertTrue(try flag("ec05.s22.translate", .croatian).isFixed(in: [], lexicon: Self.lexicon))
     }
 
+    func testOldFlagsStayWhatTheyWere() throws {
+        // Seven lines, as saved by earlier versions; only typed gaps bring their hint along.
+        XCTAssertEqual(try flag("ec05.s22.translate", .croatian).content.components(separatedBy: "\n").count, 7)
+        XCTAssertTrue(try flag("ec16.s4.fill", .english).content.hasSuffix("\nGoran"))
+        XCTAssertFalse(try flag("ec05.s22.heard", .english).isFixed(in: Self.chapters, lexicon: Self.lexicon), "items made in the app can be flagged too")
+        XCTAssertFalse(try flag("ec05.s22.say", .answer, typed: "Ana gleda magarca").isFixed(in: Self.chapters, lexicon: Self.lexicon))
+    }
+
     func testFlaggingDropsTheSavedMistakeAndSurvivesSaving() throws {
         var progress = CourseProgress()
         progress.mistakes = ["ec05.s22.translate": .now, "ec05.s22.pick": .now, "ec05.s2.translate": .now]

@@ -26,7 +26,7 @@ pripadati: to belong to
 smijati: to laugh
 pomoć: help
 zubar: dentist
-doma: at home
+doma: home, at home
 sličan: similar, like
 dijete: child
 kome: to whom
@@ -43,7 +43,7 @@ kavi > poruci
 poruci > kavi
 pomoći > ručku
 ručku > pomoći
-kući: doma
+doma > kući
 baki > mami
 mami > baki
 bratu > sestri
@@ -79,16 +79,17 @@ CH = chapter(16, [
         de="Danke **für** den Kaffee. Croatian thanks you *on* the coffee.",
         q=Q("*poklon* is a present. Hvala na ___.", ["poklonu", "poklon"], "poklonu", "The form after na is the one you know from na stolu.", en="Thanks for the present.")),
       goal="Thank someone for something."),
-    P("to-people", "Off to Grandma's, off home", "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home.",
+    P("to-people", "Off to Grandma's, off home", "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam.",
       T("Going to a *place* takes u or na. Going to a *person* takes neither:",
         table=[["Idem **u** školu.", "a place"], ["Idem bak**i**.", "a person"], ["Idem zubar**u**.", "I'm going to the dentist."]],
         de="**zur** Oma, **zum** Zahnarzt: the dative again. Croatian leaves out the *zu*.",
         q=Q("Ana ide ___. (sestra)", ["sestri", "u sestru"], "sestri", "Her sister is a person: just the -i form.", en="Ana is going to her sister's.")),
       BITE,
-      T("Your own home works like a person you go to:",
-        table=[["Idem **kući**.", "I'm going home."], ["**Doma** sam.", "I'm at home."], ["U kući sam.", "I'm in the house."]],
+      T("Your own home works like a person you go to. **doma** does the same job, and it also says where you are:",
+        table=[["Idem **kući**.", "I'm going home."], ["Idem **doma**.", "I'm going home."], ["**Doma** sam.", "I'm at home."],
+               ["U kući sam.", "I'm in the house."]],
         de="**nach Hause**, **zu Hause**, **im Haus**.",
-        q=Q("It's late and you're leaving the party.", ["Idem kući.", "Idem u kuću."], "Idem kući.", "Home is kući, without u. Idem u kuću would be: I'm going into the house.")),
+        q=Q("It's late and you're leaving the party.", ["Idem kući.", "Idem u kuću."], "Idem kući.", "Home is kući, or doma, without u. Idem u kuću would be: I'm going into the house.")),
       goal="Say you're going to someone's place, or home."),
     P("body", "Washing someone's hair", "For someone's hair or hands, Croatian says to whom: Ana pere Goranu kosu.",
       T("Whose hair is it? Croatian doesn't say *Goran's hair* here:",
@@ -102,7 +103,7 @@ CH = chapter(16, [
         "Whoever gets something takes the form you know from EC 15, without u or na: -u for nouns in a consonant, -i for nouns in -a. The person usually comes before the thing: Ana daje psu ribu.",
         "Names, family words and mačka keep their k: baki, Luki, mački.",
         "pomagati (help), pripadati (belong) and smijati se (laugh at) take it too. Thanks for something is hvala na: Hvala na kavi.",
-        "Going to a person needs no preposition: Idem zubaru. Idem kući is I'm going home, doma is at home.",
+        "Going to a person needs no preposition: Idem zubaru. Going home is Idem kući or Idem doma, being there is Doma sam.",
         "Doing something to someone's hair or hands: Ana pere Goranu kosu.",
     ],
     "table": {"head": ["", "to whom", "example"], "rows": [
@@ -154,11 +155,15 @@ CH = chapter(16, [
       alt=["Goran ide svom bratu.", "Goran ide kod brata."]),
     S("Fleka trči Ani.", "Fleka is running to Ana.", "to-people", pick=("Ani", ["Ani", "Anu"]), mean=["Ana is running to Fleka."]),
     # Home
-    S("Idem kući.", "I'm going home.", "to-people", bite=2, pick=("kući", ["kući", "kuću"]), mean=["I'm at home."], wrong=["doma", "u"]),
+    S("Idem kući.", "I'm going home.", "to-people", bite=2, pick=("kući", ["kući", "kuću"]), mean=["I'm at home."], wrong=["u"], alt=["Idem doma."]),
+    S("Idemo doma.", "We're going home.", "to-people", bite=2, mean=["We're at home."], wrong=["u", "kuću"], alt=["Idemo kući."],
+      note="Idemo kući means the same."),
     S("Doma sam.", "I'm at home.", "to-people", bite=2, mean=["I'm going home."], wrong=["Kući", "idem"], alt=["Ja sam doma.", "Kod kuće sam."]),
     S("Mama je doma.", "Mom is at home.", "to-people", bite=2, pick=("doma", ["doma", "kući"]), mean=["Mom is going home."], alt=["Mama je kod kuće."]),
-    S("Tata se vraća kući.", "Dad is coming back home.", "to-people", bite=2, pick=("kući", ["kući", "kuću"]), mean=["Dad is at home."]),
-    S("Kasno je, idemo kući.", "It's late, we're going home.", "to-people", bite=2, pick=("kući", ["kući", "doma"]), mean=["It's early, we're at home."]),
+    S("Tata se vraća kući.", "Dad is coming back home.", "to-people", bite=2, pick=("kući", ["kući", "kuću"]), mean=["Dad is at home."],
+      alt=["Tata se vraća doma."]),
+    S("Kasno je, idemo kući.", "It's late, we're going home.", "to-people", bite=2, pick=("kući", ["kući", "kuću"]), mean=["It's early, we're at home."],
+      alt=["Kasno je, idemo doma."]),
     # Hair
     S("Ana pere Goranu kosu.", "Ana is washing Goran's hair.", "body", pick=("Goranu", ["Goranu", "Gorana", "Goran"])),
     S("Mama pere sestri kosu.", "Mom is washing my sister's hair.", "body", pick=("sestri", ["sestri", "sestru"]), mean=["My sister is washing Mom's hair."],

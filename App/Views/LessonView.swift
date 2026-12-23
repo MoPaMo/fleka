@@ -150,7 +150,9 @@ struct ExerciseHost: View {
         switch exercise.type {
         case .pickForm?, .chips?:
             ChoiceExercise(exercise: exercise, model: model)
-        case .meaning?, .ask?:
+        case .fill?:
+            FillExercise(exercise: exercise, model: model)
+        case .meaning?, .heard?, .ask?:
             MeaningExercise(exercise: exercise, model: model)
         case .picture?:
             PictureExercise(exercise: exercise, model: model)
@@ -160,7 +162,7 @@ struct ExerciseHost: View {
             BuildExercise(exercise: exercise, model: model, listening: true)
         case .translate?, .listen?:
             TypeExercise(exercise: exercise, model: model)
-        case .speak?:
+        case .speak?, .say?:
             SpeakExercise(exercise: exercise, model: model)
         case .match?:
             MatchExercise(exercise: exercise, model: model)

@@ -57,7 +57,7 @@ CH = chapter(20, [
         de="**bei** der Oma, **beim** Zahnarzt: kod is bei.",
         q=Q("Ivan je kod ___. (zubar)", ["zubara", "zubaru"], "zubara", "At the dentist's: kod, and the of-form.", en="Ivan is at the dentist's.")),
       BITE,
-      T("**kod kuće** is *at home*, the same as doma. And things can be **kod** someone too: that person has them right now.",
+      T("**kod kuće** is *at home*, like Doma sam. And things can be **kod** someone too: that person has them right now.",
         table=[["**Kod kuće** sam.", "I'm at home."], ["Ključ je **kod** An**e**.", "Ana has the key."]],
         q=Q("*Telefon je kod mame.* Where is your phone?", ["Mom has it.", "It belongs to Mom."], "Mom has it.", "kod says who has it on them, not who owns it.")),
       goal="Say whose place you're at, and that you're at home."),
@@ -98,7 +98,7 @@ CH = chapter(20, [
     "paragraphs": [
         "of is an ending: nouns in -a take -e (šalica kave), all others -a (čaša vina, kraj filma). Feminine nouns without -a add -i: noći.",
         "kod (at someone's place, with), zbog (because of) and bojati se (be afraid of) take this form: kod bake, zbog kiše, Bojim se psa.",
-        "kod kuće is at home, like doma. Ključ je kod Ane: Ana has the key.",
+        "kod kuće is at home, like Doma sam. Ključ je kod Ane: Ana has the key.",
         "When the owner is more than one word, it follows the thing: auto moje sestre, kuća mog brata.",
         "The table shows all four forms side by side. Come back to it whenever you aren't sure which ending you need.",
         "Adjectives: -e for feminine nouns, -og (or -eg) for the others: čaša hladne vode, kraj dobrog filma.",

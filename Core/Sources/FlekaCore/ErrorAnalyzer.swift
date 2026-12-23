@@ -10,8 +10,8 @@ public extension Exercise {
         switch type {
         case .meaning?, .ask?, .picture?, .pickForm?, .chips?, .spot?, .match?: return .choose
         case .build?: return .build
-        case .hear?, .listen?: return .listen
-        case .speak?: return .speak
+        case .hear?, .heard?, .listen?: return .listen
+        case .speak?, .say?: return .speak
         default: return .type
         }
     }
@@ -89,7 +89,8 @@ public struct ErrorAnalyzer: Sendable {
     // MARK: - What a right answer proves
 
     public func tested(_ exercise: Exercise) -> Set<String> {
-        guard exercise.mode != .speak else { return [] }  // the sentence is on screen
+        // Reading aloud, the sentence is on screen; saying it, the recognizer may have smoothed over a wrong ending.
+        guard exercise.mode != .speak else { return [] }
         if exercise.type == .picture { return Set([vocabulary.pictured(in: exercise).map { SpotKey.word($0.lemma).raw }].compactMap { $0 }) }
         let points = Set(exercise.points ?? [])
         var keys: Set<String> = []
@@ -97,9 +98,9 @@ public struct ErrorAnalyzer: Sendable {
         switch exercise.type {
         case .match?:
             return []
-        case .meaning?, .ask?:
+        case .meaning?, .heard?, .ask?:
             keys.formUnion(vocabulary.lemmas(of: exercise).map { SpotKey.word($0).raw })
-        case .pickForm?, .chips?:
+        case .pickForm?, .chips?, .fill?:
             if let answer = exercise.answer, let key = skill(of: Blank.fill(exercise.prompt ?? "", with: answer).word, points: points) {
                 keys.insert(key)
             }
@@ -167,15 +168,15 @@ public struct ErrorAnalyzer: Sendable {
         }
         if gaveUp {
             var key = point
-            if exercise.type == .pickForm || exercise.type == .chips, let option = exercise.answer {
+            if exercise.type == .pickForm || exercise.type == .chips || exercise.type == .fill, let option = exercise.answer {
                 key = usable(skill(of: Blank.fill(exercise.prompt ?? "", with: option).word, points: points)) ?? point
             }
             return [Finding(key: key, cause: .gaveUp, expected: answer)]
         }
         switch exercise.type {
-        case .speak?:
+        case .speak?, .say?:
             return [Finding(key: nil, cause: .speech, typed: typed, expected: answer)]
-        case .meaning?:
+        case .meaning?, .heard?:
             return [Finding(key: point, cause: .meaning, typed: typed, expected: exercise.answer)]
         case .ask?:
             // "Who is she waiting for?" Goran. or Gorana.: one word in two forms shows the rule you missed.
@@ -183,7 +184,10 @@ public struct ErrorAnalyzer: Sendable {
             return [Finding(key: usable(found?.key) ?? point, cause: .choice, typed: typed, expected: exercise.answer,
                             confusedWith: found?.confusedWith)]
         case .spot?:
+            // Without a pair, nothing was wrong, and you thought there was.
             guard let pair = spotPair(exercise) else { return [Finding(key: point, cause: .unclear)] }
+            // You found it, but your correction was wrong too.
+            if let result { return sentenceFindings(exercise, typed: typed, result: result, point: point, usable: usable, missed: missed) }
             let found = classify(typed: pair.wrong, expected: pair.right, points: points)
             return [Finding(key: usable(found?.key) ?? point, cause: .overlooked, typed: pair.wrong, expected: pair.right,
                             confusedWith: found?.confusedWith)]
@@ -245,6 +249,8 @@ public struct ErrorAnalyzer: Sendable {
             } else if let typed = edit.typed, let expected = edit.expected, let lesson = lexicon.point(warningOf: typed),
                       AnswerChecker.levenshtein(Array(Normalizer.folded(typed)), Array(Normalizer.folded(expected))) <= 2 {
                 add(Finding(key: missed(expected, lesson) ?? point, cause: .form, typed: typed, expected: expected))
+            } else if edit.isEnding, let expected = edit.expected {
+                add(Finding(key: usable(skill(of: expected, points: points)) ?? point, cause: .form, typed: edit.typed, expected: expected))
             } else if let expected = edit.expected {
                 let lemma = vocabulary.entry(expected)?.lemma
                 let key = isLexical ? point : lemma.map { SpotKey.word($0).raw } ?? point

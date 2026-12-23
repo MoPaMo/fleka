@@ -14,15 +14,21 @@ public struct FormLexicon: Sendable, Equatable {
     private var otherWords: Set<String> = []
     /// Wrong options that are none of these, without hooks, and the grammar point that warns of them: gladana for gladna.
     private var madeUp: [String: String] = [:]
+    /// Lemma -> how many letters all its forms share, not counting a vowel at the end: 3 for kuća, kuću, kući, 4 for vraćati, vraća.
+    private var stems: [String: Int] = [:]
 
     public init(_ forms: [String: [[String]]] = [:]) {
         for (lemma, entries) in forms {
+            var shared: [Character]?
             for entry in entries where entry.count >= 2 {
-                let form = Normalizer.basic(entry[0])
+                let form = Normalizer.basic(entry[0]), folded = Normalizer.folded(form)
                 let analysis = Analysis(lemma: lemma, tags: entry[1])
                 byForm[form, default: []].append(analysis)
-                byFolded[Normalizer.folded(form), default: []].append(analysis)
+                byFolded[folded, default: []].append(analysis)
+                shared = shared.map { AnswerChecker.start($0, sharedWith: Array(folded)) } ?? Array(folded)
             }
+            while let last = shared?.last, "aeiou".contains(last) { shared?.removeLast() }
+            stems[lemma] = shared?.count ?? 0
         }
     }
 
@@ -57,6 +63,11 @@ public struct FormLexicon: Sendable, Equatable {
     func knows(_ word: String) -> Bool {
         let folded = Normalizer.folded(word)
         return byFolded[folded] != nil || otherWords.contains(folded) || madeUp[folded] != nil
+    }
+
+    /// How many letters of this form belong to the part that never changes; nil for words that have no other forms on file.
+    func stem(of form: String) -> Int? {
+        analyses(of: form).compactMap { stems[$0.lemma] }.min()
     }
 
     public var isEmpty: Bool { byForm.isEmpty }
@@ -118,6 +129,14 @@ public struct CheckResult: Sendable, Equatable {
     public let wordOrderOnly: Bool
     /// Differences no form diagnosis explains: other words, missing words, extra words, typos.
     public var edits: [WordEdit] = []
+
+    /// What was wrong with the forms, one line each.
+    public var remarks: [String] {
+        diagnoses.map(\.message) + edits.compactMap { edit in
+            guard edit.isEnding, let typed = edit.typed, let expected = edit.expected else { return nil }
+            return "Right word, wrong form: **\(expected)**, not **\(typed)**."
+        }
+    }
 }
 
 /// One word that differs from the answer: swapped (both set), missing (`typed` nil) or extra (`expected` nil).
@@ -125,6 +144,8 @@ public struct WordEdit: Sendable, Equatable {
     public let typed: String?
     public let expected: String?
     public var isTypo = false
+    /// The right word with an ending that doesn't fit, or doesn't exist: gladana for gladna.
+    public var isEnding = false
 }
 
 public enum AnswerChecker {
@@ -180,7 +201,7 @@ public enum AnswerChecker {
             let slips = ops.filter { op in
                 guard case let .substitute(i, j) = op else { return false }
                 return diagnose(typed: typedWords[i], expected: words[j], lexicon: lexicon) != nil
-                    || isTypo(typed: typedWords[i], expected: words[j], lexicon: lexicon)
+                    || [isTypo, isEnding, isLongForm].contains { $0(typedWords[i], words[j], lexicon) }
             }.count
             if cost < best.cost || slips > best.slips { best = (answer, ops, cost, slips) }
         }
@@ -201,12 +222,15 @@ public enum AnswerChecker {
                     diagnoses.append(Diagnosis(typed: typedShown[i], typedTags: d.typedTags,
                                                expected: expectedShown[j], expectedTags: d.expectedTags, lemma: d.lemma))
                     wrong.append(i)
+                } else if isLongForm(typed: t, expected: e, lexicon: lexicon) {
+                    continue
                 } else if isTypo(typed: t, expected: e, lexicon: lexicon) {
                     typos.append(.typo(typed: typedShown[i], expected: expectedShown[j]))
                     edits.append(WordEdit(typed: typedShown[i], expected: expectedShown[j], isTypo: true))
                 } else {
                     wrong.append(i)
-                    edits.append(WordEdit(typed: typedShown[i], expected: expectedShown[j]))
+                    edits.append(WordEdit(typed: typedShown[i], expected: expectedShown[j],
+                                          isEnding: isEnding(typed: t, expected: e, lexicon: lexicon)))
                 }
             case let .insert(i):
                 wrong.append(i)
@@ -221,7 +245,7 @@ public enum AnswerChecker {
             case .match, .substitute: return false
             }
         }
-        let isAccepted = wrong.isEmpty && !hasStructuralError && typos.count == 1
+        let isAccepted = wrong.isEmpty && !hasStructuralError && typos.count <= 1
         return CheckResult(accepted: isAccepted, closestAnswer: best.answer, flags: isAccepted ? typos : [],
                            diagnoses: diagnoses, wrongWordIndices: wrong, wordOrderOnly: false, edits: edits)
     }
@@ -290,9 +314,45 @@ public enum AnswerChecker {
         return nil
     }
 
+    /// One letter off, in the part of the word that never changes. A wrong letter in the ending is a wrong form, even if there is
+    /// no such form: that's what the exercises are about. In words without other forms, only the last vowel counts as the ending.
     static func isTypo(typed: String, expected: String, lexicon: FormLexicon) -> Bool {
-        guard expected.count >= minTypoLength, !lexicon.knows(typed) else { return false }
-        return levenshtein(Array(Normalizer.folded(typed)), Array(Normalizer.folded(expected))) == 1
+        let t = Array(Normalizer.folded(typed)), e = Array(Normalizer.folded(expected))
+        guard expected.count >= minTypoLength, !lexicon.knows(typed), levenshtein(t, e) == 1 else { return false }
+        let place = start(t, sharedWith: e).count
+        if t.count > e.count, place > 0, t[place] == t[place - 1] { return true }  // a key pressed twice
+        let ending = lexicon.stem(of: expected).map { max($0, e.count - 3) } ?? e.count - ("aeiou".contains(e[e.count - 1]) ? 1 : 0)
+        return place < ending
+    }
+
+    /// The right word with a wrong ending: one that an exercise warns of (gladana), or any other (plaču, before the they-form is taught).
+    static func isEnding(typed: String, expected: String, lexicon: FormLexicon) -> Bool {
+        // A word of the course is another word, not a wrong form of this one.
+        guard let stem = lexicon.stem(of: expected), !lexicon.knows(typed) || lexicon.point(warningOf: typed) != nil else { return false }
+        let t = Array(Normalizer.folded(typed)), e = Array(Normalizer.folded(expected))
+        let shared = start(t, sharedWith: e).count
+        guard shared >= stem else { return false }
+        return stem >= 3 ? abs(t.count - e.count) <= 2 : shared >= 2 && levenshtein(t, e) == 1
+    }
+
+    /// crnoga for crnog, velikome for velikom: the longer forms are just as right.
+    static func isLongForm(typed: String, expected: String, lexicon: FormLexicon) -> Bool {
+        let more: [String]
+        switch expected.suffix(2) {
+        case "og", "eg": more = ["a"]
+        case "om": more = ["e", "u"]
+        case "em": more = ["u"]
+        default: return false
+        }
+        guard more.contains(where: { typed == expected + $0 }) else { return false }
+        return lexicon.analyses(of: expected).contains {
+            $0.tags.hasPrefix("A, male") || $0.tags.hasPrefix("masc or neut DL") || $0.lemma.hasSuffix("ki")  // na hrvatskome
+        }
+    }
+
+    /// The letters two words have in common from the start.
+    static func start(_ a: [Character], sharedWith b: [Character]) -> [Character] {
+        zip(a, b).prefix { $0 == $1 }.map(\.0)
     }
 
     // MARK: - Alignment

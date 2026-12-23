@@ -56,7 +56,7 @@ struct LessonPlan: Identifiable {
     /// Drops listening items while "Can't listen now" is on.
     private static func playable(_ exercises: [Exercise]) -> [Exercise] {
         guard !Settings.listeningAllowed else { return exercises }
-        return exercises.filter { $0.type != .hear && $0.type != .listen }
+        return exercises.filter { $0.mode != .listen }
     }
 
     /// One step of a chapter; `chapters` is the whole course, so older rules can come back in it.

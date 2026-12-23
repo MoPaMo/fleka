@@ -105,6 +105,33 @@ final class ProgressTests: XCTestCase {
         XCTAssertEqual(next.step, 2)
     }
 
+    func testWorkoutsStayWithTheEarsOrTheVoice() throws {
+        let chapters = try ContentTests.loadChapters()
+        let vocabulary = Vocabulary(chapters: chapters)
+        var progress = CourseProgress()
+        for chapter in chapters.prefix(4) {
+            progress.levels[chapter.id] = LessonPlanner.steps(for: chapter).count
+            progress.introducedPoints.formUnion(chapter.grammarPoints.map(\.id))
+        }
+        // Half of the words are new to you.
+        let lemmas = Set(chapters.prefix(4).flatMap { $0.words ?? [] }.map(\.lemma)).sorted()
+        progress.seenWords = Set(lemmas.enumerated().filter { $0.offset % 2 == 0 }.map(\.element))
+        var kinds: Set<ExerciseKind> = []
+        for seed in 1...20 as ClosedRange<UInt64> {
+            let ears = LessonPlanner.practice(.listening, chapters: chapters, progress: progress, vocabulary: vocabulary, seed: seed)
+            XCTAssertEqual(ears.count, 12)
+            XCTAssertTrue(ears.allSatisfy { $0.mode == .listen }, "nothing to read")
+            let voice = LessonPlanner.practice(.speaking, chapters: chapters, progress: progress, vocabulary: vocabulary, seed: seed)
+            XCTAssertEqual(voice.count, 12)
+            XCTAssertTrue(voice.allSatisfy { $0.mode == .speak })
+            for item in voice where item.type == .say {
+                XCTAssertTrue(vocabulary.lemmas(of: item).allSatisfy(progress.seenWords.contains), "\(item.id): words you haven't met")
+            }
+            kinds.formUnion((ears + voice).compactMap(\.type))
+        }
+        XCTAssertEqual(kinds, [.hear, .heard, .listen, .speak, .say])
+    }
+
     func testQuestsAndChest() {
         var progress = CourseProgress()
         progress.dailyGoal = 20

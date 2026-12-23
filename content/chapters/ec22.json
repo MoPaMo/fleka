@@ -878,7 +878,7 @@
    "senses": {
     "nema": "nema²"
    },
-   "taps": "ga|nema²|doma|doma"
+   "taps": "ga|nema²||doma"
   },
   {
    "id": "ec22.s54",
@@ -925,6 +925,21 @@
     "mi"
    ],
    "answer": "mi",
+   "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
+  },
+  {
+   "points": [
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s1",
+   "id": "ec22.s1.fill",
+   "kind": "fill",
+   "prompt": "Ana ___ piše.",
+   "en": "Ana is writing to me.",
+   "answer": "mi",
+   "answers": [
+    "Ana mi piše."
+   ],
    "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
   {
@@ -1061,6 +1076,21 @@
     "ec22.to-me"
    ],
    "sentence": "ec22.s2",
+   "id": "ec22.s2.fill",
+   "kind": "fill",
+   "prompt": "Pišem ___.",
+   "en": "I'm writing to you. (to a friend)",
+   "answer": "ti",
+   "answers": [
+    "Pišem ti."
+   ],
+   "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
+  },
+  {
+   "points": [
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s2",
    "id": "ec22.s2.spot",
    "kind": "spot",
    "prompt": "Pišem te.",
@@ -1181,6 +1211,21 @@
     "mi"
    ],
    "answer": "mi",
+   "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
+  },
+  {
+   "points": [
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s3",
+   "id": "ec22.s3.fill",
+   "kind": "fill",
+   "prompt": "Ivan ___ pomaže.",
+   "en": "Ivan is helping me.",
+   "answer": "mi",
+   "answers": [
+    "Ivan mi pomaže."
+   ],
    "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
   {
@@ -1310,6 +1355,21 @@
     "te"
    ],
    "answer": "ti",
+   "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
+  },
+  {
+   "points": [
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s4",
+   "id": "ec22.s4.fill",
+   "kind": "fill",
+   "prompt": "Ana ___ daje ključ.",
+   "en": "Ana is giving you the key. (to a friend)",
+   "answer": "ti",
+   "answers": [
+    "Ana ti daje ključ."
+   ],
    "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
   {
@@ -1447,6 +1507,21 @@
     "ec22.to-me"
    ],
    "sentence": "ec22.s5",
+   "id": "ec22.s5.fill",
+   "kind": "fill",
+   "prompt": "Ti ___ uvijek pomažeš.",
+   "en": "You always help me. (to a friend)",
+   "answer": "mi",
+   "answers": [
+    "Ti mi uvijek pomažeš."
+   ],
+   "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
+  },
+  {
+   "points": [
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s5",
    "id": "ec22.s5.spot",
    "kind": "spot",
    "prompt": "Ti me uvijek pomažeš.",
@@ -1574,6 +1649,22 @@
     "nas"
    ],
    "answer": "nam",
+   "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
+  },
+  {
+   "points": [
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s6",
+   "bite": 2,
+   "id": "ec22.s6.fill",
+   "kind": "fill",
+   "prompt": "Baka ___ peče kolač.",
+   "en": "Grandma is baking us a cake.",
+   "answer": "nam",
+   "answers": [
+    "Baka nam peče kolač."
+   ],
    "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
   {
@@ -1722,6 +1813,22 @@
    ],
    "sentence": "ec22.s7",
    "bite": 2,
+   "id": "ec22.s7.fill",
+   "kind": "fill",
+   "prompt": "Pomažem ___.",
+   "en": "I'm helping you. (polite)",
+   "answer": "vam",
+   "answers": [
+    "Pomažem vam."
+   ],
+   "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
+  },
+  {
+   "points": [
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s7",
+   "bite": 2,
    "id": "ec22.s7.spot",
    "kind": "spot",
    "prompt": "Pomažem vas.",
@@ -1850,6 +1957,22 @@
     "nam"
    ],
    "answer": "nam",
+   "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
+  },
+  {
+   "points": [
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s8",
+   "bite": 2,
+   "id": "ec22.s8.fill",
+   "kind": "fill",
+   "prompt": "Tata ___ pjeva pjesmu.",
+   "en": "Dad is singing us a song.",
+   "answer": "nam",
+   "answers": [
+    "Tata nam pjeva pjesmu."
+   ],
    "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
   {
@@ -1987,6 +2110,23 @@
     "pomoć"
    ],
    "answer": "pomoći",
+   "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
+  },
+  {
+   "points": [
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s9",
+   "bite": 2,
+   "id": "ec22.s9.fill",
+   "kind": "fill",
+   "prompt": "Hvala Vam na ___!",
+   "en": "Thank you for your help! (polite)",
+   "hint": "pomoć",
+   "answer": "pomoći",
+   "answers": [
+    "Hvala Vam na pomoći!"
+   ],
    "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
   {
@@ -2133,6 +2273,23 @@
    ],
    "sentence": "ec22.s10",
    "bite": 2,
+   "id": "ec22.s10.fill",
+   "kind": "fill",
+   "prompt": "Hvala ti na ___!",
+   "en": "Thank you for the coffee! (to a friend)",
+   "hint": "kava",
+   "answer": "kavi",
+   "answers": [
+    "Hvala ti na kavi!"
+   ],
+   "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
+  },
+  {
+   "points": [
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s10",
+   "bite": 2,
    "id": "ec22.s10.spot",
    "kind": "spot",
    "prompt": "Hvala ti na kavu!",
@@ -2261,6 +2418,21 @@
     "mu"
    ],
    "answer": "joj",
+   "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
+  },
+  {
+   "points": [
+    "ec22.to-him"
+   ],
+   "sentence": "ec22.s11",
+   "id": "ec22.s11.fill",
+   "kind": "fill",
+   "prompt": "Ivan ___ piše.",
+   "en": "Ivan is writing to her.",
+   "answer": "joj",
+   "answers": [
+    "Ivan joj piše."
+   ],
    "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
   },
   {
@@ -2397,6 +2569,21 @@
     "ec22.to-him"
    ],
    "sentence": "ec22.s12",
+   "id": "ec22.s12.fill",
+   "kind": "fill",
+   "prompt": "Ana ___ pomaže.",
+   "en": "Ana is helping him.",
+   "answer": "mu",
+   "answers": [
+    "Ana mu pomaže."
+   ],
+   "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
+  },
+  {
+   "points": [
+    "ec22.to-him"
+   ],
+   "sentence": "ec22.s12",
    "id": "ec22.s12.spot",
    "kind": "spot",
    "prompt": "Ana ga pomaže.",
@@ -2519,6 +2706,21 @@
     "ju"
    ],
    "answer": "joj",
+   "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
+  },
+  {
+   "points": [
+    "ec22.to-him"
+   ],
+   "sentence": "ec22.s13",
+   "id": "ec22.s13.fill",
+   "kind": "fill",
+   "prompt": "Dajem ___ knjigu.",
+   "en": "I'm giving her a book.",
+   "answer": "joj",
+   "answers": [
+    "Dajem joj knjigu."
+   ],
    "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
   },
   {
@@ -2657,6 +2859,21 @@
     "ec22.to-him"
    ],
    "sentence": "ec22.s14",
+   "id": "ec22.s14.fill",
+   "kind": "fill",
+   "prompt": "Pas ___ pripada.",
+   "en": "The dog belongs to him.",
+   "answer": "mu",
+   "answers": [
+    "Pas mu pripada."
+   ],
+   "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
+  },
+  {
+   "points": [
+    "ec22.to-him"
+   ],
+   "sentence": "ec22.s14",
    "id": "ec22.s14.spot",
    "kind": "spot",
    "prompt": "Pas ga pripada.",
@@ -2779,6 +2996,21 @@
     "mu"
    ],
    "answer": "joj",
+   "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
+  },
+  {
+   "points": [
+    "ec22.to-him"
+   ],
+   "sentence": "ec22.s15",
+   "id": "ec22.s15.fill",
+   "kind": "fill",
+   "prompt": "Goran ___ šalje poruku.",
+   "en": "Goran is sending her a message.",
+   "answer": "joj",
+   "answers": [
+    "Goran joj šalje poruku."
+   ],
    "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
   },
   {
@@ -2919,6 +3151,22 @@
    ],
    "sentence": "ec22.s16",
    "bite": 2,
+   "id": "ec22.s16.fill",
+   "kind": "fill",
+   "prompt": "Vidim ___.",
+   "en": "I can see them.",
+   "answer": "ih",
+   "answers": [
+    "Vidim ih."
+   ],
+   "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
+  },
+  {
+   "points": [
+    "ec22.to-him"
+   ],
+   "sentence": "ec22.s16",
+   "bite": 2,
    "id": "ec22.s16.spot",
    "kind": "spot",
    "prompt": "Vidim im.",
@@ -3047,6 +3295,22 @@
     "im"
    ],
    "answer": "ih",
+   "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
+  },
+  {
+   "points": [
+    "ec22.to-him"
+   ],
+   "sentence": "ec22.s17",
+   "bite": 2,
+   "id": "ec22.s17.fill",
+   "kind": "fill",
+   "prompt": "Ana ___ čeka.",
+   "en": "Ana is waiting for them.",
+   "answer": "ih",
+   "answers": [
+    "Ana ih čeka."
+   ],
    "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
   },
   {
@@ -3192,6 +3456,22 @@
    ],
    "sentence": "ec22.s18",
    "bite": 2,
+   "id": "ec22.s18.fill",
+   "kind": "fill",
+   "prompt": "Pomažemo ___.",
+   "en": "We're helping them.",
+   "answer": "im",
+   "answers": [
+    "Pomažemo im."
+   ],
+   "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
+  },
+  {
+   "points": [
+    "ec22.to-him"
+   ],
+   "sentence": "ec22.s18",
+   "bite": 2,
    "id": "ec22.s18.spot",
    "kind": "spot",
    "prompt": "Pomažemo ih.",
@@ -3320,6 +3600,22 @@
     "ju"
    ],
    "answer": "ih",
+   "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
+  },
+  {
+   "points": [
+    "ec22.to-him"
+   ],
+   "sentence": "ec22.s19",
+   "bite": 2,
+   "id": "ec22.s19.fill",
+   "kind": "fill",
+   "prompt": "Ne poznajem ___.",
+   "en": "I don't know them.",
+   "answer": "ih",
+   "answers": [
+    "Ne poznajem ih."
+   ],
    "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
   },
   {
@@ -3467,6 +3763,22 @@
    ],
    "sentence": "ec22.s20",
    "bite": 2,
+   "id": "ec22.s20.fill",
+   "kind": "fill",
+   "prompt": "Baka ___ daje kolač.",
+   "en": "Grandma is giving them some cake.",
+   "answer": "im",
+   "answers": [
+    "Baka im daje kolač."
+   ],
+   "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
+  },
+  {
+   "points": [
+    "ec22.to-him"
+   ],
+   "sentence": "ec22.s20",
+   "bite": 2,
    "id": "ec22.s20.spot",
    "kind": "spot",
    "prompt": "Baka ih daje kolač.",
@@ -3597,6 +3909,21 @@
     "ju"
    ],
    "answer": "ga",
+   "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
+  },
+  {
+   "points": [
+    "ec22.two"
+   ],
+   "sentence": "ec22.s21",
+   "id": "ec22.s21.fill",
+   "kind": "fill",
+   "prompt": "Šaljem ti ___.",
+   "en": "I'm sending it to you. (the present, to a friend)",
+   "answer": "ga",
+   "answers": [
+    "Šaljem ti ga."
+   ],
    "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
   },
   {
@@ -3735,6 +4062,21 @@
     "ec22.two"
    ],
    "sentence": "ec22.s22",
+   "id": "ec22.s22.fill",
+   "kind": "fill",
+   "prompt": "Ana ___ ga daje.",
+   "en": "Ana is giving it to me. (the present)",
+   "answer": "mi",
+   "answers": [
+    "Ana mi ga daje."
+   ],
+   "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
+  },
+  {
+   "points": [
+    "ec22.two"
+   ],
+   "sentence": "ec22.s22",
    "id": "ec22.s22.spot",
    "kind": "spot",
    "prompt": "Ana me ga daje.",
@@ -3865,6 +4207,22 @@
     "ec22.two"
    ],
    "sentence": "ec22.s23",
+   "id": "ec22.s23.fill",
+   "kind": "fill",
+   "prompt": "Dajem ti ___.",
+   "en": "I'm giving it to you. (the book, to a friend)",
+   "answer": "ju",
+   "answers": [
+    "Dajem ti ju.",
+    "Dajem ti je."
+   ],
+   "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
+  },
+  {
+   "points": [
+    "ec22.two"
+   ],
+   "sentence": "ec22.s23",
    "id": "ec22.s23.spot",
    "kind": "spot",
    "prompt": "Dajem ti ga.",
@@ -3876,7 +4234,8 @@
    ],
    "answer": "ga",
    "answers": [
-    "Dajem ti ju."
+    "Dajem ti ju.",
+    "Dajem ti je."
    ],
    "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
   },
@@ -3991,6 +4350,21 @@
     "mu"
    ],
    "answer": "joj",
+   "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
+  },
+  {
+   "points": [
+    "ec22.two"
+   ],
+   "sentence": "ec22.s24",
+   "id": "ec22.s24.fill",
+   "kind": "fill",
+   "prompt": "Ivan ___ ga čita.",
+   "en": "Ivan is reading it to her. (the letter)",
+   "answer": "joj",
+   "answers": [
+    "Ivan joj ga čita."
+   ],
    "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
   },
   {
@@ -4128,6 +4502,21 @@
     "ec22.two"
    ],
    "sentence": "ec22.s25",
+   "id": "ec22.s25.fill",
+   "kind": "fill",
+   "prompt": "Baka ___ ih daje.",
+   "en": "Grandma is giving them to us.",
+   "answer": "nam",
+   "answers": [
+    "Baka nam ih daje."
+   ],
+   "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
+  },
+  {
+   "points": [
+    "ec22.two"
+   ],
+   "sentence": "ec22.s25",
    "id": "ec22.s25.spot",
    "kind": "spot",
    "prompt": "Baka nas ih daje.",
@@ -4251,6 +4640,22 @@
     "kavu"
    ],
    "answer": "kave",
+   "explain": "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!"
+  },
+  {
+   "points": [
+    "ec22.evo"
+   ],
+   "sentence": "ec22.s26",
+   "id": "ec22.s26.fill",
+   "kind": "fill",
+   "prompt": "Evo ___!",
+   "en": "Here's the coffee!",
+   "hint": "kava",
+   "answer": "kave",
+   "answers": [
+    "Evo kave!"
+   ],
    "explain": "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!"
   },
   {
@@ -4384,6 +4789,22 @@
     "ec22.evo"
    ],
    "sentence": "ec22.s27",
+   "id": "ec22.s27.fill",
+   "kind": "fill",
+   "prompt": "Evo ___!",
+   "en": "Here's the key!",
+   "hint": "ključ",
+   "answer": "ključa",
+   "answers": [
+    "Evo ključa!"
+   ],
+   "explain": "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!"
+  },
+  {
+   "points": [
+    "ec22.evo"
+   ],
+   "sentence": "ec22.s27",
    "id": "ec22.s27.spot",
    "kind": "spot",
    "prompt": "Evo ključ!",
@@ -4503,6 +4924,22 @@
     "našeg"
    ],
    "answer": "našeg",
+   "explain": "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!"
+  },
+  {
+   "points": [
+    "ec22.evo"
+   ],
+   "sentence": "ec22.s28",
+   "id": "ec22.s28.fill",
+   "kind": "fill",
+   "prompt": "Evo ___ autobusa!",
+   "en": "Here's our bus!",
+   "hint": "naš",
+   "answer": "našeg",
+   "answers": [
+    "Evo našeg autobusa!"
+   ],
    "explain": "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!"
   },
   {
@@ -4639,6 +5076,22 @@
     "ec22.evo"
    ],
    "sentence": "ec22.s29",
+   "id": "ec22.s29.fill",
+   "kind": "fill",
+   "prompt": "Evo ___ torbe!",
+   "en": "Here's your bag! (to a friend)",
+   "hint": "tvoj",
+   "answer": "tvoje",
+   "answers": [
+    "Evo tvoje torbe!"
+   ],
+   "explain": "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!"
+  },
+  {
+   "points": [
+    "ec22.evo"
+   ],
+   "sentence": "ec22.s29",
    "id": "ec22.s29.spot",
    "kind": "spot",
    "prompt": "Evo tvoju torbe!",
@@ -4763,6 +5216,22 @@
     "ja"
    ],
    "answer": "me",
+   "explain": "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!"
+  },
+  {
+   "points": [
+    "ec22.evo"
+   ],
+   "sentence": "ec22.s30",
+   "bite": 2,
+   "id": "ec22.s30.fill",
+   "kind": "fill",
+   "prompt": "Evo ___!",
+   "en": "Here I am!",
+   "answer": "me",
+   "answers": [
+    "Evo me!"
+   ],
    "explain": "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!"
   },
   {
@@ -4905,6 +5374,22 @@
    ],
    "sentence": "ec22.s31",
    "bite": 2,
+   "id": "ec22.s31.fill",
+   "kind": "fill",
+   "prompt": "Evo ___!",
+   "en": "Here he is!",
+   "answer": "ga",
+   "answers": [
+    "Evo ga!"
+   ],
+   "explain": "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!"
+  },
+  {
+   "points": [
+    "ec22.evo"
+   ],
+   "sentence": "ec22.s31",
+   "bite": 2,
    "id": "ec22.s31.spot",
    "kind": "spot",
    "prompt": "Evo mu!",
@@ -5031,6 +5516,22 @@
     "nam"
    ],
    "answer": "nas",
+   "explain": "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!"
+  },
+  {
+   "points": [
+    "ec22.evo"
+   ],
+   "sentence": "ec22.s32",
+   "bite": 2,
+   "id": "ec22.s32.fill",
+   "kind": "fill",
+   "prompt": "Evo ___!",
+   "en": "Here we are!",
+   "answer": "nas",
+   "answers": [
+    "Evo nas!"
+   ],
    "explain": "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!"
   },
   {
@@ -5173,6 +5674,22 @@
    ],
    "sentence": "ec22.s33",
    "bite": 2,
+   "id": "ec22.s33.fill",
+   "kind": "fill",
+   "prompt": "Evo ___!",
+   "en": "Here she is!",
+   "answer": "je",
+   "answers": [
+    "Evo je!"
+   ],
+   "explain": "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!"
+  },
+  {
+   "points": [
+    "ec22.evo"
+   ],
+   "sentence": "ec22.s33",
+   "bite": 2,
    "id": "ec22.s33.spot",
    "kind": "spot",
    "prompt": "Evo ga!",
@@ -5297,6 +5814,22 @@
     "kruhu"
    ],
    "answer": "kruha",
+   "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s34",
+   "id": "ec22.s34.fill",
+   "kind": "fill",
+   "prompt": "Nema ___.",
+   "en": "There's no bread.",
+   "hint": "kruh",
+   "answer": "kruha",
+   "answers": [
+    "Nema kruha."
+   ],
    "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
   },
   {
@@ -5430,6 +5963,22 @@
     "ec22.nema"
    ],
    "sentence": "ec22.s35",
+   "id": "ec22.s35.fill",
+   "kind": "fill",
+   "prompt": "Nema ___.",
+   "en": "There's no milk.",
+   "hint": "mlijeko",
+   "answer": "mlijeka",
+   "answers": [
+    "Nema mlijeka."
+   ],
+   "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s35",
    "id": "ec22.s35.spot",
    "kind": "spot",
    "prompt": "Nema mlijeko.",
@@ -5549,6 +6098,22 @@
     "problemu"
    ],
    "answer": "problema",
+   "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s36",
+   "id": "ec22.s36.fill",
+   "kind": "fill",
+   "prompt": "Nema ___!",
+   "en": "No problem!",
+   "hint": "problem",
+   "answer": "problema",
+   "answers": [
+    "Nema problema!"
+   ],
    "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
   },
   {
@@ -5682,6 +6247,22 @@
     "ec22.nema"
    ],
    "sentence": "ec22.s37",
+   "id": "ec22.s37.fill",
+   "kind": "fill",
+   "prompt": "Danas nema ___.",
+   "en": "There's no school today.",
+   "hint": "škola",
+   "answer": "škole",
+   "answers": [
+    "Danas nema škole."
+   ],
+   "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s37",
    "id": "ec22.s37.spot",
    "kind": "spot",
    "prompt": "Danas nema školu.",
@@ -5806,6 +6387,22 @@
     "snijegu"
    ],
    "answer": "snijega",
+   "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s38",
+   "id": "ec22.s38.fill",
+   "kind": "fill",
+   "prompt": "U gradu nema ___.",
+   "en": "There's no snow in the city.",
+   "hint": "snijeg",
+   "answer": "snijega",
+   "answers": [
+    "U gradu nema snijega."
+   ],
    "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
   },
   {
@@ -5948,6 +6545,23 @@
    ],
    "sentence": "ec22.s39",
    "bite": 2,
+   "id": "ec22.s39.fill",
+   "kind": "fill",
+   "prompt": "Nema ___.",
+   "en": "Ivan isn't here.",
+   "hint": "Ivan",
+   "answer": "Ivana",
+   "answers": [
+    "Nema Ivana."
+   ],
+   "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s39",
+   "bite": 2,
    "id": "ec22.s39.spot",
    "kind": "spot",
    "prompt": "Nema Ivan.",
@@ -6076,6 +6690,22 @@
     "ih"
    ],
    "answer": "ga",
+   "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s40",
+   "bite": 2,
+   "id": "ec22.s40.fill",
+   "kind": "fill",
+   "prompt": "Nema ___.",
+   "en": "He isn't here.",
+   "answer": "ga",
+   "answers": [
+    "Nema ga."
+   ],
    "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
   },
   {
@@ -6222,6 +6852,22 @@
    ],
    "sentence": "ec22.s41",
    "bite": 2,
+   "id": "ec22.s41.fill",
+   "kind": "fill",
+   "prompt": "Nema ___.",
+   "en": "They aren't here.",
+   "answer": "ih",
+   "answers": [
+    "Nema ih."
+   ],
+   "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s41",
+   "bite": 2,
    "id": "ec22.s41.spot",
    "kind": "spot",
    "prompt": "Nema im.",
@@ -6348,6 +6994,22 @@
     "ga"
    ],
    "answer": "je",
+   "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s42",
+   "bite": 2,
+   "id": "ec22.s42.fill",
+   "kind": "fill",
+   "prompt": "Danas ___ nema.",
+   "en": "She isn't here today.",
+   "answer": "je",
+   "answers": [
+    "Danas je nema."
+   ],
    "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
   },
   {
@@ -6494,6 +7156,22 @@
     "ec22.understand"
    ],
    "sentence": "ec22.s43",
+   "id": "ec22.s43.fill",
+   "kind": "fill",
+   "prompt": "Ne ___.",
+   "en": "I don't understand.",
+   "hint": "razumjeti (razumije)",
+   "answer": "razumijem",
+   "answers": [
+    "Ne razumijem."
+   ],
+   "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s43",
    "id": "ec22.s43.spot",
    "kind": "spot",
    "prompt": "Ne razumiješ.",
@@ -6614,6 +7292,21 @@
     "te"
    ],
    "answer": "te",
+   "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s44",
+   "id": "ec22.s44.fill",
+   "kind": "fill",
+   "prompt": "Ne razumijem ___.",
+   "en": "I don't understand you. (to a friend)",
+   "answer": "te",
+   "answers": [
+    "Ne razumijem te."
+   ],
    "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
   },
   {
@@ -6750,6 +7443,22 @@
     "ec22.understand"
    ],
    "sentence": "ec22.s45",
+   "id": "ec22.s45.fill",
+   "kind": "fill",
+   "prompt": "Ne ___ pitanje.",
+   "en": "I don't understand the question.",
+   "hint": "razumjeti (razumije)",
+   "answer": "razumijem",
+   "answers": [
+    "Ne razumijem pitanje."
+   ],
+   "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s45",
    "id": "ec22.s45.spot",
    "kind": "spot",
    "prompt": "Ne razumije pitanje.",
@@ -6871,6 +7580,21 @@
     "me"
    ],
    "answer": "me",
+   "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s46",
+   "id": "ec22.s46.fill",
+   "kind": "fill",
+   "prompt": "Razumiješ ___?",
+   "en": "Do you understand me? (to a friend)",
+   "answer": "me",
+   "answers": [
+    "Razumiješ me?"
+   ],
    "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
   },
   {
@@ -7007,6 +7731,22 @@
     "ec22.understand"
    ],
    "sentence": "ec22.s47",
+   "id": "ec22.s47.fill",
+   "kind": "fill",
+   "prompt": "Ana ___ njemački.",
+   "en": "Ana understands German.",
+   "hint": "razumjeti",
+   "answer": "razumije",
+   "answers": [
+    "Ana razumije njemački."
+   ],
+   "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s47",
    "id": "ec22.s47.spot",
    "kind": "spot",
    "prompt": "Ana razumijem njemački.",
@@ -7130,6 +7870,22 @@
     "me"
    ],
    "answer": "mi",
+   "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
+  },
+  {
+   "points": [
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s48",
+   "extra": true,
+   "id": "ec22.s48.fill",
+   "kind": "fill",
+   "prompt": "Ana ___ reže kosu.",
+   "en": "Ana is cutting my hair.",
+   "answer": "mi",
+   "answers": [
+    "Ana mi reže kosu."
+   ],
    "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
   {
@@ -7278,6 +8034,23 @@
    "sentence": "ec22.s49",
    "bite": 2,
    "extra": true,
+   "id": "ec22.s49.fill",
+   "kind": "fill",
+   "prompt": "Mama ___ kuha ručak.",
+   "en": "Mom is cooking them lunch.",
+   "answer": "im",
+   "answers": [
+    "Mama im kuha ručak."
+   ],
+   "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
+  },
+  {
+   "points": [
+    "ec22.to-him"
+   ],
+   "sentence": "ec22.s49",
+   "bite": 2,
+   "extra": true,
    "id": "ec22.s49.spot",
    "kind": "spot",
    "prompt": "Mama ih kuha ručak.",
@@ -7412,6 +8185,22 @@
     "te"
    ],
    "answer": "ti",
+   "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
+  },
+  {
+   "points": [
+    "ec22.two"
+   ],
+   "sentence": "ec22.s50",
+   "extra": true,
+   "id": "ec22.s50.fill",
+   "kind": "fill",
+   "prompt": "Danas ___ ga ne dajem.",
+   "en": "Today I'm not giving it to you. (the key, to a friend)",
+   "answer": "ti",
+   "answers": [
+    "Danas ti ga ne dajem."
+   ],
    "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
   },
   {
@@ -7564,6 +8353,23 @@
    ],
    "sentence": "ec22.s51",
    "extra": true,
+   "id": "ec22.s51.fill",
+   "kind": "fill",
+   "prompt": "Evo ___ od moje sestre!",
+   "en": "Here's a letter from my sister!",
+   "hint": "pismo",
+   "answer": "pisma",
+   "answers": [
+    "Evo pisma od moje sestre!"
+   ],
+   "explain": "evo is here is, when something turns up. It takes the of-form: Evo kave! Evo me!"
+  },
+  {
+   "points": [
+    "ec22.evo"
+   ],
+   "sentence": "ec22.s51",
+   "extra": true,
    "id": "ec22.s51.spot",
    "kind": "spot",
    "prompt": "Evo pismo od moje sestre!",
@@ -7707,6 +8513,25 @@
    "sentence": "ec22.s52",
    "bite": 2,
    "extra": true,
+   "id": "ec22.s52.fill",
+   "kind": "fill",
+   "prompt": "Nema ___ brata.",
+   "en": "My brother isn't here.",
+   "hint": "moj",
+   "answer": "mog",
+   "answers": [
+    "Nema mog brata.",
+    "Nema mojeg brata."
+   ],
+   "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s52",
+   "bite": 2,
+   "extra": true,
    "id": "ec22.s52.spot",
    "kind": "spot",
    "prompt": "Nema moj brata.",
@@ -7718,7 +8543,8 @@
    ],
    "answer": "moj",
    "answers": [
-    "Nema mog brata."
+    "Nema mog brata.",
+    "Nema mojeg brata."
    ],
    "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
   },
@@ -7845,6 +8671,23 @@
     "ga"
    ],
    "answer": "ga",
+   "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s53",
+   "bite": 2,
+   "extra": true,
+   "id": "ec22.s53.fill",
+   "kind": "fill",
+   "prompt": "Nema ___ doma.",
+   "en": "He isn't at home.",
+   "answer": "ga",
+   "answers": [
+    "Nema ga doma."
+   ],
    "explain": "nema is there's no, and isn't here. It takes the of-form: Nema kruha. Nema Ane. Nema ga."
   },
   {
@@ -8001,6 +8844,23 @@
    ],
    "sentence": "ec22.s54",
    "extra": true,
+   "id": "ec22.s54.fill",
+   "kind": "fill",
+   "prompt": "Ne ___ ovaj film.",
+   "en": "We don't understand this movie.",
+   "hint": "razumjeti (razumije)",
+   "answer": "razumijemo",
+   "answers": [
+    "Ne razumijemo ovaj film."
+   ],
+   "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s54",
+   "extra": true,
    "id": "ec22.s54.spot",
    "kind": "spot",
    "prompt": "Ne razumijem ovaj film.",
@@ -8133,6 +8993,23 @@
     "vas"
    ],
    "answer": "vam",
+   "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
+  },
+  {
+   "points": [
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s55",
+   "bite": 2,
+   "extra": true,
+   "id": "ec22.s55.fill",
+   "kind": "fill",
+   "prompt": "Šaljem ___ našu novu adresu.",
+   "en": "I'm sending you our new address. (polite)",
+   "answer": "vam",
+   "answers": [
+    "Šaljem vam našu novu adresu."
+   ],
    "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
   {

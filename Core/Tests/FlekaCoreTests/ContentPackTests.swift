@@ -121,7 +121,12 @@ final class ContentPackTests: XCTestCase {
 
     func testTheShippedCourseIsAPack() throws {
         let shipped = try XCTUnwrap(ContentFolder(at: Self.contentURL))
-        XCTAssertEqual(try shipped.chapters().map(\.id), try ContentTests.loadChapters().map(\.id))
+        let chapters = try shipped.chapters()
+        XCTAssertEqual(chapters, try ContentTests.loadChapters())
+        XCTAssertEqual(chapters.map { $0.withSpokenItems() }, chapters, "added once")
+        XCTAssertTrue(chapters.dropFirst().allSatisfy { chapter in
+            [.fill, .heard, .say].allSatisfy { kind in chapter.exercises.contains { $0.type == kind } }
+        })
         XCTAssertEqual(shipped.pack.format, ContentPack.supportedFormat)
         let words = try shipped.chapters().flatMap { $0.words ?? [] }
         for name in Set(words.compactMap(\.pic)) {

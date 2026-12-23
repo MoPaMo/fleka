@@ -27,6 +27,8 @@ struct SentenceBubble: View {
     var hidden: String? = nil
     var gap: String? = nil
     var english: String? = nil
+    /// A word's meaning was closed.
+    var closed: () -> Void = {}
     let play: () -> Void
     @EnvironmentObject var speaker: Speaker
 
@@ -36,10 +38,10 @@ struct SentenceBubble: View {
                 HStack(alignment: .top, spacing: 6) {
                     SpeakerGlyph(action: play)
                     HintText(text: text, senses: model.sentence(for: exercise)?.senses, vocabulary: model.vocabulary, newWords: model.newWords,
-                             only: model.tappable(in: exercise), hidden: hidden, gap: gap) { spoken, words in
-                        model.lookUp(words)
-                        speaker.say(spoken)
-                    }
+                             only: model.tappable(in: exercise), hidden: hidden, gap: gap, lookUp: { spoken, words in
+                                 model.lookUp(words)
+                                 speaker.say(spoken)
+                             }, closed: closed)
                 }
                 if let english {
                     Text(english).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
@@ -212,7 +214,8 @@ struct ChoiceExercise: View {
 
 // MARK: - What does it mean?
 
-/// "What does this mean?", or a question about the sentence ("Who is Ana waiting for?").
+/// "What does this mean?", or a question about the sentence ("Who is Ana waiting for?"). In a `heard` item you only hear
+/// the sentence; its text comes with the result.
 struct MeaningExercise: View {
     let exercise: Exercise
     @ObservedObject var model: LessonModel
@@ -221,13 +224,26 @@ struct MeaningExercise: View {
     @State var selected: String?
 
     private var sentence: Sentence? { model.sentence(for: exercise) }
+    private var isListening: Bool { exercise.type == .heard }
+
+    private var title: String {
+        switch exercise.type {
+        case .ask?: return exercise.en ?? ""
+        case .heard?: return "Listen. What does it mean?"
+        default: return "What does this mean?"
+        }
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    ExerciseTitle(title: exercise.type == .ask ? exercise.en ?? "" : "What does this mean?", isNew: hasNewWord)
-                    SentenceBubble(exercise: exercise, text: exercise.prompt ?? sentence?.hr ?? "", model: model, play: play)
+                    ExerciseTitle(title: title, isNew: hasNewWord)
+                    if isListening && !model.isShowingFeedback {
+                        ListenBubble(exercise: exercise, mood: model.castMood) { slow in play(slow: slow) }
+                    } else {
+                        SentenceBubble(exercise: exercise, text: exercise.prompt ?? sentence?.hr ?? "", model: model) { play() }
+                    }
                     VStack(spacing: 12) {
                         ForEach(exercise.options ?? [], id: \.self) { option in
                             OptionButton(text: option, look: look(option)) {
@@ -237,6 +253,7 @@ struct MeaningExercise: View {
                         }
                     }
                     .allowsHitTesting(!model.isShowingFeedback)
+                    if isListening { CantListenButton(model: model) }
                 }
                 .padding(20)
             }
@@ -244,7 +261,7 @@ struct MeaningExercise: View {
                 model.giveUp(solution: exercise.answer)
             }, check: check)
         }
-        .onAppear(perform: play)
+        .onAppear { play() }
     }
 
     /// One tap answers.
@@ -258,9 +275,9 @@ struct MeaningExercise: View {
         !Set(model.words(for: exercise).map(\.lemma)).isDisjoint(with: model.newWords)
     }
 
-    private func play() {
+    private func play(slow: Bool = false) {
         guard let sentence else { return }
-        speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id))
+        speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id), slow: slow)
     }
 
     private func look(_ option: String) -> OptionButton.Look {
@@ -455,6 +472,98 @@ struct TypeExercise: View {
     }
 }
 
+// MARK: - Type the missing word
+
+/// The sentence with a gap, and the word to start from: "Which form of brat fits?"
+struct FillExercise: View {
+    let exercise: Exercise
+    @ObservedObject var model: LessonModel
+    @EnvironmentObject var speaker: Speaker
+    @EnvironmentObject var content: ContentStore
+    @State private var text = ""
+    @FocusState private var focused: Bool
+
+    private var prompt: String { exercise.prompt ?? "" }
+    private var word: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    ExerciseTitle(title: "Type the missing word")
+                    SentenceBubble(exercise: exercise, text: prompt, model: model, hidden: exercise.answer, gap: word.isEmpty ? nil : word,
+                                   english: exercise.en, closed: { if !model.isShowingFeedback { focused = true } }) { play() }
+                    if let hint = exercise.hint {
+                        Text(rich("Which form of **\(hint)** fits?"))
+                            .font(Theme.font(17, .medium, relativeTo: .body))
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    WordField(text: $text, focused: $focused) { if word.isEmpty { focused = true } else { check() } }
+                        .disabled(model.isShowingFeedback)
+                }
+                .padding(20)
+            }
+            CheckBar(model: model, canCheck: !word.isEmpty, giveUp: {
+                focused = false
+                model.giveUp(solution: exercise.acceptedAnswers.first)
+            }, check: check)
+        }
+        .onAppear {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { focused = true }
+        }
+    }
+
+    private func play() {
+        if model.isShowingFeedback {
+            speaker.say(exercise.acceptedAnswers.first ?? "", recording: content.audioURL(for: exercise.sentence))
+        } else {
+            speaker.say(prompt.replacingOccurrences(of: Blank.marker, with: "…"))
+        }
+    }
+
+    private func check() {
+        focused = false
+        // The whole sentence is fine too.
+        let whole = AnswerChecker.check(word, accepted: exercise.acceptedAnswers, lexicon: model.lexicon)
+        let typed = whole.accepted ? word : Blank.fill(prompt, with: word).sentence
+        let result = whole.accepted ? whole : AnswerChecker.check(typed, accepted: exercise.acceptedAnswers, lexicon: model.lexicon)
+        let feedback = model.feedback(for: result, exercise: exercise)
+        model.submit(correct: result.accepted, solution: feedback.solution, typed: typed, lines: feedback.lines, result: result)
+        if result.accepted {
+            speaker.say(result.closestAnswer, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+        }
+    }
+}
+
+/// One line for one word, with the hooked letters below. Return checks.
+struct WordField: View {
+    @Binding var text: String
+    var focused: FocusState<Bool>.Binding
+    let submit: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            TextField("Type the word", text: $text)
+                .font(Theme.font(19, .medium, relativeTo: .title3))
+                .foregroundStyle(Theme.ink)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.done)
+                .focused(focused)
+                .onSubmit(submit)
+                .padding(16)
+                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.surface))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(focused.wrappedValue ? Theme.blue : Theme.line, lineWidth: 2))
+            DiacriticKeys { letter in
+                text.append(letter)
+                SoundFX.shared.play(.tap)
+            }
+        }
+    }
+}
+
 /// č ć š ž đ, for keyboards without Croatian letters.
 struct DiacriticKeys: View {
     let type: (String) -> Void
@@ -482,6 +591,7 @@ struct DiacriticKeys: View {
 
 // MARK: - Speaking
 
+/// A sentence to read aloud, or, in a `say` item, to say with only the English to go by.
 struct SpeakExercise: View {
     let exercise: Exercise
     @ObservedObject var model: LessonModel
@@ -490,17 +600,23 @@ struct SpeakExercise: View {
     @StateObject var recognizer = SpeechRecognizer()
 
     private var sentence: Sentence? { model.sentence(for: exercise) }
+    private var isUnaided: Bool { exercise.type == .say }
 
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    ExerciseTitle(title: "Speak this sentence")
-                    if let sentence {
-                        SentenceBubble(exercise: exercise, text: sentence.hr, model: model, english: sentence.en) {
-                            speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id))
+                    ExerciseTitle(title: isUnaided ? "Say it in Croatian" : "Speak this sentence")
+                    Group {
+                        if isUnaided, let en = exercise.en {
+                            EnglishBubble(exercise: exercise, text: en, model: model)
+                        } else if let sentence {
+                            SentenceBubble(exercise: exercise, text: sentence.hr, model: model, english: sentence.en) {
+                                speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id))
+                            }
                         }
                     }
+                    .allowsHitTesting(!recognizer.isListening)  // the voice would cut off the microphone
                     Group {
                         if recognizer.isListening {
                             Button { recognizer.finish() } label: {
@@ -511,7 +627,7 @@ struct SpeakExercise: View {
                             Button {
                                 Task { await recognizer.start() }
                             } label: {
-                                Label("Tap to speak", systemImage: "mic.fill")
+                                Label(recognizer.transcript.isEmpty ? "Tap to speak" : "Say it again", systemImage: "mic.fill")
                             }
                             .buttonStyle(OutlineButtonStyle(text: Theme.blueText))
                             .frame(minHeight: 64)
@@ -537,7 +653,7 @@ struct SpeakExercise: View {
                         Button {
                             recognizer.stop()
                             Settings.pauseSpeaking()
-                            model.skipAll([.speak])
+                            model.skipAll([.speak, .say])
                         } label: {
                             Text("Can't speak now").capsLabel(Theme.blueText, size: 15)
                         }
@@ -547,9 +663,33 @@ struct SpeakExercise: View {
                 }
                 .padding(20)
             }
-            CheckBar(model: model, canCheck: !recognizer.transcript.isEmpty && !recognizer.isListening, check: check)
+            CheckBar(model: model, canCheck: !recognizer.transcript.isEmpty && !recognizer.isListening, giveUp: isUnaided ? giveUp : nil) {
+                recognizer.stop()  // lets go of the microphone, so the voice can answer
+                if isUnaided { checkUnaided() } else { check() }
+            }
         }
         .onDisappear { recognizer.stop() }
+    }
+
+    /// Nothing was there to read, so every word counts, and any way to say it does. You see and hear the usual one either way.
+    private func checkUnaided() {
+        let answers = exercise.acceptedAnswers
+        let said = SpeechMatcher.spelled(recognizer.transcript, like: answers)
+        let isRight = AnswerChecker.check(said, accepted: answers, lexicon: model.lexicon).accepted
+        if isRight || SpeechMatcher.best(transcript: said, answers: answers).verdict != .retry { model.countSpoken() }
+        let heard = "We heard: \(recognizer.transcript)"
+        model.submit(correct: isRight, solution: answers.first, typed: said, lines: isRight ? [heard] : [heard, exercise.explain].compactMap { $0 })
+        playAnswer()
+    }
+
+    private func giveUp() {
+        recognizer.stop()
+        model.giveUp(solution: exercise.acceptedAnswers.first)
+        playAnswer()
+    }
+
+    private func playAnswer() {
+        speaker.say(exercise.acceptedAnswers.first ?? "", recording: content.audioURL(for: exercise.sentence), delay: 0.5)
     }
 
     private func check() {
@@ -683,18 +823,29 @@ struct MatchExercise: View {
 
 // MARK: - Find the mistake
 
-/// One word in the sentence is wrong: tap it, then check.
+/// Tap the wrong word and type it right. Now and then nothing is wrong, and that's the answer.
 struct SpotExercise: View {
     let exercise: Exercise
     @ObservedObject var model: LessonModel
     @EnvironmentObject var speaker: Speaker
     @EnvironmentObject var content: ContentStore
     @State private var selected: Int?
+    @State private var text = ""
+    @FocusState private var focused: Bool
 
     private var tokens: [String] { exercise.tiles ?? [] }
     private var correctSentence: String { exercise.acceptedAnswers.first ?? "" }
+    private var word: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var canCheck: Bool {
+        guard let selected, !word.isEmpty else { return false }
+        return word.lowercased() != tokens[selected].lowercased()
+    }
+    private var wasRight: Bool {
+        if case let .feedback(feedback) = model.phase { return feedback.correct }
+        return false
+    }
 
-    /// Where the wrong word is, and what it should be.
+    /// Where the wrong word is, if there is one, and what it should be.
     private var wrongIndex: Int? {
         guard let answer = exercise.answer else { return nil }
         return tokens.firstIndex { Normalizer.folded($0) == Normalizer.folded(answer) }
@@ -710,63 +861,106 @@ struct SpotExercise: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    ExerciseTitle(title: "Find the mistake")
+                    ExerciseTitle(title: "Is there a mistake?")
                     if let en = exercise.en {
-                        EnglishBubble(exercise: exercise, text: en, model: model)
+                        EnglishBubble(exercise: exercise, text: en, model: model) {
+                            if selected != nil && !model.isShowingFeedback { focused = true }
+                        }
                     }
-                    Text("One word is wrong. Tap it.").capsLabel(Theme.inkSoft, size: 14)
+                    Text("Tap a wrong word to correct it.").capsLabel(Theme.inkSoft, size: 14)
                     FlowLayout(spacing: 10, lineSpacing: 12, centered: true) {
                         ForEach(tokens.indices, id: \.self) { index in
-                            Button {
-                                answer(index)
-                            } label: {
-                                WordTile(text: tokens[index], tint: tint(index))
+                            Button { select(index) } label: {
+                                WordTile(text: shown(index), tint: tint(index))
                             }
-                            .accessibilityHint("Answers right away")
+                            .accessibilityHint("Opens a field to correct it")
                             .buttonStyle(PressableStyle())
                             .accessibilityAddTraits(selected == index ? .isSelected : [])
                         }
                     }
                     .padding(.vertical, 6)
+                    if !model.isShowingFeedback {
+                        if selected != nil {
+                            WordField(text: $text, focused: $focused) { if canCheck { check() } else { focused = true } }
+                        }
+                        Button("There's no mistake", action: approve)
+                            .buttonStyle(OutlineButtonStyle(text: Theme.blueText))
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)
                 .allowsHitTesting(!model.isShowingFeedback)
             }
-            CheckBar(model: model, canCheck: selected != nil, autoCheck: true, giveUp: {
-                model.giveUp(solution: correctSentence)
+            CheckBar(model: model, canCheck: canCheck, giveUp: {
+                focused = false
+                model.giveUp(solution: correctSentence, line: correction)
             }, check: check)
         }
     }
 
-    /// One tap answers.
-    private func answer(_ index: Int) {
-        guard selected == nil, !model.isShowingFeedback else { return }
-        withAnimation(.easeOut(duration: 0.15)) { selected = index }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { check() }
+    /// Opens a word for correction, with its letters already there. Another tap closes it.
+    private func select(_ index: Int) {
+        guard !model.isShowingFeedback else { return }
+        Haptics.tap()
+        SoundFX.shared.play(.tap)
+        if selected == index {
+            focused = false
+            selected = nil
+        } else {
+            text = tokens[index]
+            selected = index
+            // The field has to be there before it can have the keyboard.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { focused = true }
+        }
+    }
+
+    /// The sentence shows your correction, until it turns out wrong.
+    private func shown(_ index: Int) -> String {
+        index == selected && !word.isEmpty && (wasRight || !model.isShowingFeedback) ? word : tokens[index]
     }
 
     private func tint(_ index: Int) -> Color? {
-        if model.isShowingFeedback {
-            if index == wrongIndex { return Theme.redText }
-            return index == selected ? Theme.inkSoft : nil
-        }
-        return index == selected ? Theme.blueText : nil
+        guard model.isShowingFeedback else { return index == selected ? Theme.blueText : nil }
+        if index == wrongIndex { return wasRight ? Theme.greenText : Theme.redText }
+        return index == selected ? Theme.inkSoft : nil
     }
 
     private func check() {
-        guard let selected else { return }
-        var lines: [String] = []
-        if let index = wrongIndex, let right = rightWord {
-            lines.append("**\(tokens[index])** should be **\(right)**.")
-        }
-        if let explain = exercise.explain { lines.append(explain) }
-        if selected == wrongIndex {
-            model.submit(correct: true, solution: correctSentence, lines: lines)
-            speaker.say(correctSentence, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
-        } else {
-            model.submit(correct: false, solution: correctSentence, lines: ["The wrong word was **\(exercise.answer ?? "")**."] + lines)
-        }
+        guard let selected, canCheck else { return }
+        focused = false
+        var words = tokens
+        words[selected] = word
+        let typed = words.joined(separator: " ")
+        guard wrongIndex != nil else { return miss(typed: typed) }
+        let result = AnswerChecker.check(typed, accepted: exercise.acceptedAnswers, lexicon: model.lexicon)
+        guard result.accepted || selected == wrongIndex else { return miss(typed: typed) }
+        let feedback = model.feedback(for: result, exercise: exercise)
+        let why = result.accepted ? exercise.explain.map { [$0] } ?? [] : []  // a wrong answer brings it along
+        model.submit(correct: result.accepted, solution: feedback.solution ?? correctSentence, typed: typed, lines: feedback.lines + why,
+                     result: result)
+        if result.accepted { play(result.closestAnswer) }
+    }
+
+    private func approve() {
+        focused = false
+        guard wrongIndex == nil else { return miss(typed: nil) }
+        selected = nil
+        model.submit(correct: true)
+        play(correctSentence)
+    }
+
+    private var correction: String {
+        guard let index = wrongIndex, let right = rightWord else { return "Nothing was wrong here." }
+        return "**\(tokens[index])** should be **\(right)**."
+    }
+
+    /// You overlooked the mistake, or saw one that isn't there.
+    private func miss(typed: String?) {
+        model.submit(correct: false, solution: correctSentence, typed: typed, lines: [correction, exercise.explain].compactMap { $0 })
+    }
+
+    private func play(_ sentence: String) {
+        speaker.say(sentence, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
     }
 }
 
@@ -778,7 +972,7 @@ struct CantListenButton: View {
         if !model.isShowingFeedback {
             Button {
                 Settings.pauseListening()
-                model.skipAll([.hear, .listen])
+                model.skipAll([.hear, .heard, .listen])
             } label: {
                 Text("Can't listen now").capsLabel(Theme.blueText, size: 15)
             }

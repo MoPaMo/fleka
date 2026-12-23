@@ -49,8 +49,8 @@ public struct ItemFlag: Codable, Sendable, Equatable, Identifiable {
     var hidesSentence: Bool { reason != .answer }
 
     static func content(of item: Exercise, sentence: Sentence?) -> String {
-        [sentence?.hr, sentence?.en, item.prompt, item.en, item.answer, item.options?.joined(separator: " / "), item.explain]
-            .map { $0 ?? "" }.joined(separator: "\n")
+        ([sentence?.hr, sentence?.en, item.prompt, item.en, item.answer, item.options?.joined(separator: " / "), item.explain]
+            .map { $0 ?? "" } + [item.hint].compactMap { $0 }).joined(separator: "\n")
     }
 
     /// Fixed once an update changed the item, or accepts your answer. The item then comes back.
@@ -74,10 +74,7 @@ extension Chapter {
         let items = Set(flags.map(\.exercise))
         let doubtful = Set(flags.filter(\.hidesSentence).compactMap(\.sentence))
         guard exercises.contains(where: { items.contains($0.id) || $0.sentence.map(doubtful.contains) ?? false }) else { return self }
-        return Chapter(id: id, number: number, title: title, unit: unit, unitName: unitName, ecUrl: ecUrl,
-                       grammarPoints: grammarPoints, tip: tip, sentences: sentences,
-                       exercises: exercises.filter { !items.contains($0.id) && !($0.sentence.map(doubtful.contains) ?? false) },
-                       forms: forms, words: words, writing: writing, story: story)
+        return with(exercises: exercises.filter { !items.contains($0.id) && !($0.sentence.map(doubtful.contains) ?? false) })
     }
 }
 

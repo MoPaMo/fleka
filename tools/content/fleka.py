@@ -1,8 +1,8 @@
 """Library for authoring Fleka chapters.
 
 A chapter is authored once as grammar points (with teaching cards) and sentences.
-Every exercise is derived from the sentences: understand (meaning), pick the form,
-ending chips, sentence builder, tap what you hear, translate, dictation, speaking.
+Every exercise is derived from the sentences: understand (meaning), pick the form, type the form,
+ending chips, find the mistake, sentence builder, tap what you hear, translate, dictation, speaking.
 
 How a chapter should teach (checked here and in Core's CurriculumTests):
 - A grammar point is taught in bites: a card or two, then practice on just that. BITE starts the next one.
@@ -450,6 +450,48 @@ def tiles_for(s, toks):
     return out
 
 
+# Little words to type without a hint: the English says which one is missing.
+LITTLE = set("""na u za od do iz s sa kod prije se ga ju me te nas vas mi ti mu joj nam vam im ih je su sam si smo ste nije nisam nisi
+nismo niste nisu jesam jesi jesmo jeste jesu li da tko što koga kome čega gdje kamo odakle dokad kada koliko kakvo njegov svoj""".split())
+PRONOUNS = {"ja", "ti", "on", "ona", "mi", "vi", "oni"}
+
+
+def lemmas_with(form):
+    return [lemma for lemma, fs in LEX.items() if any(f.lower() == form.lower() for f, _ in fs)]
+
+
+def typed_gap(s, toks):
+    """The word to type in "Type the missing word", and the dictionary form to start from (None for little words).
+
+    Only where the options differ in form: whether Ana already or still sleeps is vocabulary, and that lives in Anki."""
+    if s["pick"]:
+        word, options = s["pick"]
+        others = [o for o in options if o != word]
+    elif s["chip"]:
+        stem, ending, options = s["chip"]
+        word = next(t for t in toks if t.startswith(stem + ending))
+        others = [stem + o + word[len(stem + ending):] for o in options if o != ending]
+    else:
+        return None
+    low = word.lower()
+    if len(toks) < 2 or " " in word or [t.lower() for t in toks].count(low) != 1:
+        return None
+    # Ivana is Ivana, or a form of Ivan: the English tells. And next to mala, malo is a form of mali.
+    homes = lemmas_with(word) or [x for x in lemmas_with(others[0]) if x[:3].lower() == low[:3]]
+    named = [x for x in homes if re.search(rf"(?<!\w){re.escape(x)}(?!\w)", s["en"])]
+    lemma = (named or homes or [None])[0]
+    if lemma and any(o.lower() in {f.lower() for f, _ in LEX[lemma]} or lemma_of(o) is None for o in others):
+        tag = next((t for f, t in LEX[lemma] if f.lower() == low), "")
+        if lemma in PRONOUNS or lemma == "nisam" or (lemma == "biti" and not tag.startswith("past")):
+            return word, None
+        assert lemma in MEANING, f"{s['hr']}: no meaning for {lemma}"
+        if MEANING[lemma].endswith("'s") or (MEANING[lemma] == "a name" and LEX[lemma][0][1] == MASC):
+            return word, None  # Anin: the English says Ana's, and how to make it is the exercise
+        entry = shown(lemma) or lemma
+        return word, lemma if lemma == "biti" or low in [w.lower() for w in words(entry)] else entry
+    return (word, None) if low in LITTLE else None
+
+
 def word_entry(toks, phrase):
     if phrase:
         return {"form": " ".join(t.lower() for t in toks), "lemma": phrase[0], "en": phrase[1]}
@@ -873,6 +915,26 @@ def chapter(num, points, tip, sentences, story=None):
             assert word in options and len(set(options)) == len(options), s
             exercises.append({**base, "id": f"{sid}.pick", "kind": "pickForm", "prompt": blank(s["hr"], word),
                               "en": s["en"], "options": shuffled(options, sid + "p"), "answer": word, "explain": why})
+        same_words, with_subject = other_orders(s["hr"], s["en"], toks, sense)
+        assert not s["plain"] or sorted(words(s["plain"].lower())) == sorted(words(s["hr"].lower())), f"{sid}: plain has other words"
+        answers = dedupe([s["plain"] or s["hr"], s["hr"]] + s["alt"] + alternatives.ALSO.get(s["hr"], []) + same_words)
+        translations = list(answers)
+        translations += [v for v in (with_pronoun(s["hr"], toks), with_past_pronoun(toks, s["hr"])) if v] + with_subject
+        translations = alternatives.extra(s["hr"], translations, lambda w: (lex_entry(w) or (None, None, None))[1])
+        translations = dedupe(translations + without_li(s["hr"], toks))
+
+        def with_other(word):
+            """The sentence, and the accepted ones that differ only in this word: mog brata, mojeg brata."""
+            before, after = blank(s["hr"], word).split("___")
+            twins = [t for t in translations if t.startswith(before) and t.endswith(after)
+                     and re.fullmatch(WORD, t[len(before):len(t) - len(after)])]
+            return dedupe([s["hr"]] + twins)
+
+        gap = typed_gap(s, toks)
+        if gap:
+            word, hint = gap
+            exercises.append({**base, "id": f"{sid}.fill", "kind": "fill", "prompt": blank(s["hr"], word), "en": s["en"],
+                              **({"hint": hint} if hint else {}), "answer": word, "answers": with_other(word), "explain": why})
         if s["pick"] and len(toks) >= 2:
             word, options = s["pick"]
             lowered = {t.lower() for t in toks}
@@ -880,7 +942,7 @@ def chapter(num, points, tip, sentences, story=None):
             if wrongs and toks.count(word) == 1:
                 shown_ = blank(s["hr"], word).replace("___", wrongs[0], 1)
                 exercises.append({**base, "id": f"{sid}.spot", "kind": "spot", "prompt": shown_, "en": s["en"],
-                                  "tiles": words(shown_), "answer": wrongs[0], "answers": [s["hr"]], "explain": why})
+                                  "tiles": words(shown_), "answer": wrongs[0], "answers": with_other(word), "explain": why})
         if s["chip"]:
             stem, ending, options = s["chip"]
             assert ending in options, s
@@ -888,9 +950,6 @@ def chapter(num, points, tip, sentences, story=None):
             exercises.append({**base, "id": f"{sid}.chip", "kind": "chips",
                               "prompt": blank(s["hr"], word).replace("___", stem + "___" + word[len(stem + ending):], 1),
                               "en": s["en"], "options": shuffled(options, sid + "c"), "answer": ending, "explain": why})
-        same_words, with_subject = other_orders(s["hr"], s["en"], toks, sense)
-        assert not s["plain"] or sorted(words(s["plain"].lower())) == sorted(words(s["hr"].lower())), f"{sid}: plain has other words"
-        answers = dedupe([s["plain"] or s["hr"], s["hr"]] + s["alt"] + alternatives.ALSO.get(s["hr"], []) + same_words)
         if len(toks) >= 2:
             wrong = tiles_for(s, toks)
             assert len(toks) + len(wrong) >= (4 if len(toks) == 2 else len(toks) + 1), \
@@ -900,11 +959,7 @@ def chapter(num, points, tip, sentences, story=None):
             if len(toks) <= 7:
                 exercises.append({**base, "id": f"{sid}.hear", "kind": "hear",
                                   "tiles": shuffled(toks + wrong, sid + "h"), "answers": [s["hr"]], "explain": why})
-        translations = list(answers)
-        translations += [v for v in (with_pronoun(s["hr"], toks), with_past_pronoun(toks, s["hr"])) if v] + with_subject
-        translations = alternatives.extra(s["hr"], translations, lambda w: (lex_entry(w) or (None, None, None))[1])
-        exercises.append({**base, "id": f"{sid}.translate", "kind": "translate", "en": s["en"],
-                          "answers": dedupe(translations + without_li(s["hr"], toks)), "explain": why})
+        exercises.append({**base, "id": f"{sid}.translate", "kind": "translate", "en": s["en"], "answers": translations, "explain": why})
         listen = s["listen"] if s["listen"] is not None else len(toks) <= 5
         if listen:
             exercises.append({**base, "id": f"{sid}.listen", "kind": "listen", "answers": [s["hr"]], "explain": why})

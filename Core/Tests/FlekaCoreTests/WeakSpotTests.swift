@@ -37,6 +37,8 @@ final class WeakSpotTests: XCTestCase {
         XCTAssertEqual(find("Idem na Zagreb.", for: "Idem u Zagreb.", points: ["ec06.u-dest"]).map(\.key), ["prep"])
         XCTAssertEqual(find("Je hladno.", for: "Nije hladno.", points: ["ec08.nije"]).map(\.key), ["neg"])
         XCTAssertEqual(find("Ivan pije vodu.", for: "Ivan pije kavu.", points: ["ec03.a-u"]).map(\.key), ["word:kava"])
+        // A form that doesn't exist is still the right word.
+        XCTAssertEqual(find("Riba je gladana.", for: "Riba je gladna.", points: ["ec11.fleeting"]).map(\.key), ["agree-fem"])
     }
 
     func testAMadeUpFormCountsAgainstTheRuleThatWarnsOfIt() {
@@ -104,6 +106,52 @@ final class WeakSpotTests: XCTestCase {
         let exercise = typed("Ivan pije kavu.", points: ["ec03.a-u"], kind: .speak)
         XCTAssertEqual(Blame.results([Attempt(exercise: exercise, right: true)]), [:])
         XCTAssertTrue(analyzer.tested(exercise).isEmpty)
+    }
+
+    func testSayingItIsNoGrammarEvidenceEither() {
+        let exercise = typed("Ivan pije kavu.", points: ["ec03.a-u"], kind: .say)
+        XCTAssertTrue(analyzer.tested(exercise).isEmpty, "the recognizer may smooth over an ending")
+        let found = analyzer.findings(for: exercise, typed: "Ivan pije kava", result: nil, known: Self.allPoints)
+        XCTAssertEqual(found.map(\.cause), [.speech])
+        XCTAssertNil(found.first?.key)
+        XCTAssertEqual(Blame.results([Attempt(exercise: exercise, right: false, findings: found)]), [:])
+    }
+
+    private func item(_ id: String) throws -> Exercise {
+        try XCTUnwrap(Self.chapters.flatMap(\.exercises).first { $0.id == id }, id)
+    }
+
+    func testATypedGapIsAboutTheMissingForm() throws {
+        let gap = try item("ec16.s4.fill")  // Šaljem ___ poruku. Goran → Goranu
+        XCTAssertEqual(gap.hint, "Goran")
+        XCTAssertEqual(gap.mode, .type)
+        XCTAssertEqual(analyzer.tested(gap), ["point:ec16.whom", "dl"], "not the words around it")
+        for (answer, cause) in [("Šaljem Gorana poruku.", Finding.Cause.form), ("Šaljem Gorano poruku.", .form), ("Šaljem Ivanu poruku.", .word)] {
+            let result = AnswerChecker.check(answer, accepted: gap.acceptedAnswers, lexicon: analyzer.lexicon)
+            XCTAssertFalse(result.accepted, answer)
+            let found = analyzer.findings(for: gap, typed: answer, result: result, known: Self.allPoints)
+            XCTAssertEqual(found.map(\.cause), [cause], answer)
+            if cause == .form { XCTAssertEqual(found.map(\.key), ["dl"], answer) }
+        }
+        XCTAssertEqual(analyzer.findings(for: gap, typed: nil, result: nil, gaveUp: true, known: Self.allPoints).map(\.key), ["dl"])
+    }
+
+    func testCorrectingAMistake() throws {
+        let spot = try item("ec16.s4.spot")  // Šaljem Gorana poruku.
+        let wrong = "Šaljem Goran poruku"
+        let result = AnswerChecker.check(wrong, accepted: spot.acceptedAnswers, lexicon: analyzer.lexicon)
+        let found = analyzer.findings(for: spot, typed: wrong, result: result, known: Self.allPoints)
+        XCTAssertEqual(found.map(\.cause), [.form], "found, but corrected to another wrong form")
+        XCTAssertEqual(found.map(\.key), ["dl"])
+        XCTAssertEqual(analyzer.findings(for: spot, typed: nil, result: nil, known: Self.allPoints).map(\.cause), [.overlooked])
+        XCTAssertTrue(AnswerChecker.check("Šaljem Goranu poruku", accepted: spot.acceptedAnswers, lexicon: analyzer.lexicon).accepted)
+
+        let fine = spot.withoutMistake
+        XCTAssertEqual(fine.tiles ?? [], ["Šaljem", "Goranu", "poruku"])
+        XCTAssertEqual(analyzer.tested(fine), ["point:ec16.whom"])
+        let seen = analyzer.findings(for: fine, typed: "Šaljem Goranu poruka", result: nil, known: Self.allPoints)
+        XCTAssertEqual(seen.map(\.cause), [.unclear], "you saw a mistake that isn't there")
+        XCTAssertEqual(seen.map(\.key), ["point:ec16.whom"])
     }
 
     func testMovedBlameReachesTheOlderPoint() {

@@ -170,7 +170,7 @@
   {
    "id": "ec16.to-people",
    "title": "Off to Grandma's, off home",
-   "rule": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home.",
+   "rule": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam.",
    "teach": [
     {
      "text": [
@@ -204,11 +204,15 @@
     },
     {
      "text": [
-      "Your own home works like a person you go to:"
+      "Your own home works like a person you go to. **doma** does the same job, and it also says where you are:"
      ],
      "table": [
       [
        "Idem **kući**.",
+       "I'm going home."
+      ],
+      [
+       "Idem **doma**.",
        "I'm going home."
       ],
       [
@@ -227,7 +231,7 @@
        "Idem kući."
       ],
       "answer": "Idem kući.",
-      "explain": "Home is kući, without u. Idem u kuću would be: I'm going into the house."
+      "explain": "Home is kući, or doma, without u. Idem u kuću would be: I'm going into the house."
      },
      "compare": "**nach Hause**, **zu Hause**, **im Haus**.",
      "bite": 2
@@ -272,7 +276,7 @@
    "Whoever gets something takes the form you know from EC 15, without u or na: -u for nouns in a consonant, -i for nouns in -a. The person usually comes before the thing: Ana daje psu ribu.",
    "Names, family words and mačka keep their k: baki, Luki, mački.",
    "pomagati (help), pripadati (belong) and smijati se (laugh at) take it too. Thanks for something is hvala na: Hvala na kavi.",
-   "Going to a person needs no preposition: Idem zubaru. Idem kući is I'm going home, doma is at home.",
+   "Going to a person needs no preposition: Idem zubaru. Going home is Idem kući or Idem doma, being there is Doma sam.",
    "Doing something to someone's hair or hands: Ana pere Goranu kosu."
   ],
   "table": {
@@ -504,16 +508,22 @@
    "taps": "|idem|kući"
   },
   {
+   "id": "ec16.s52",
+   "hr": "Idemo doma.",
+   "en": "We're going home.",
+   "taps": "|idemo|doma"
+  },
+  {
    "id": "ec16.s32",
    "hr": "Doma sam.",
    "en": "I'm at home.",
-   "taps": "sam|doma|doma"
+   "taps": "sam||doma"
   },
   {
    "id": "ec16.s33",
    "hr": "Mama je doma.",
    "en": "Mom is at home.",
-   "taps": "mama|je|doma|doma"
+   "taps": "mama|je||doma"
   },
   {
    "id": "ec16.s34",
@@ -615,7 +625,7 @@
    "id": "ec16.s50",
    "hr": "Više nisam na poslu, doma sam.",
    "en": "I'm not at work anymore, I'm at home.",
-   "taps": "sam|više nisam|na|poslu|više nisam||doma|doma"
+   "taps": "sam|više nisam|na|poslu|više nisam|||doma"
   }
  ],
  "exercises": [
@@ -650,6 +660,22 @@
     "psu"
    ],
    "answer": "psu",
+   "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
+  },
+  {
+   "points": [
+    "ec16.whom"
+   ],
+   "sentence": "ec16.s1",
+   "id": "ec16.s1.fill",
+   "kind": "fill",
+   "prompt": "Ana daje ___ ribu.",
+   "en": "Ana is giving the dog a fish.",
+   "hint": "pas (psa)",
+   "answer": "psu",
+   "answers": [
+    "Ana daje psu ribu."
+   ],
    "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
   },
   {
@@ -780,6 +806,22 @@
     "Ivan"
    ],
    "answer": "Ivanu",
+   "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
+  },
+  {
+   "points": [
+    "ec16.whom"
+   ],
+   "sentence": "ec16.s2",
+   "id": "ec16.s2.fill",
+   "kind": "fill",
+   "prompt": "Baka daje ___ kolač.",
+   "en": "Grandma is giving Ivan a cake.",
+   "hint": "Ivan",
+   "answer": "Ivanu",
+   "answers": [
+    "Baka daje Ivanu kolač."
+   ],
    "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
   },
   {
@@ -919,6 +961,22 @@
     "ec16.whom"
    ],
    "sentence": "ec16.s3",
+   "id": "ec16.s3.fill",
+   "kind": "fill",
+   "prompt": "Ivan piše ___.",
+   "en": "Ivan is writing to his brother.",
+   "hint": "brat",
+   "answer": "bratu",
+   "answers": [
+    "Ivan piše bratu."
+   ],
+   "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
+  },
+  {
+   "points": [
+    "ec16.whom"
+   ],
+   "sentence": "ec16.s3",
    "id": "ec16.s3.spot",
    "kind": "spot",
    "prompt": "Ivan piše brata.",
@@ -1044,6 +1102,22 @@
     "Goranu"
    ],
    "answer": "Goranu",
+   "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
+  },
+  {
+   "points": [
+    "ec16.whom"
+   ],
+   "sentence": "ec16.s4",
+   "id": "ec16.s4.fill",
+   "kind": "fill",
+   "prompt": "Šaljem ___ poruku.",
+   "en": "I'm sending Goran a message.",
+   "hint": "Goran",
+   "answer": "Goranu",
+   "answers": [
+    "Šaljem Goranu poruku."
+   ],
    "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
   },
   {
@@ -1181,6 +1255,22 @@
     "ec16.whom"
    ],
    "sentence": "ec16.s5",
+   "id": "ec16.s5.fill",
+   "kind": "fill",
+   "prompt": "Ana daje ___ jabuku.",
+   "en": "Ana is giving the rabbit an apple.",
+   "hint": "zec",
+   "answer": "zecu",
+   "answers": [
+    "Ana daje zecu jabuku."
+   ],
+   "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
+  },
+  {
+   "points": [
+    "ec16.whom"
+   ],
+   "sentence": "ec16.s5",
    "id": "ec16.s5.spot",
    "kind": "spot",
    "prompt": "Ana daje zeca jabuku.",
@@ -1306,6 +1396,23 @@
     "Anu"
    ],
    "answer": "Ani",
+   "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
+  },
+  {
+   "points": [
+    "ec16.whom"
+   ],
+   "sentence": "ec16.s6",
+   "bite": 2,
+   "id": "ec16.s6.fill",
+   "kind": "fill",
+   "prompt": "Goran daje ___ knjigu.",
+   "en": "Goran is giving Ana a book.",
+   "hint": "Ana",
+   "answer": "Ani",
+   "answers": [
+    "Goran daje Ani knjigu."
+   ],
    "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
   },
   {
@@ -1452,6 +1559,23 @@
    ],
    "sentence": "ec16.s7",
    "bite": 2,
+   "id": "ec16.s7.fill",
+   "kind": "fill",
+   "prompt": "Pišem ___.",
+   "en": "I'm writing to Mom.",
+   "hint": "mama",
+   "answer": "mami",
+   "answers": [
+    "Pišem mami."
+   ],
+   "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
+  },
+  {
+   "points": [
+    "ec16.whom"
+   ],
+   "sentence": "ec16.s7",
+   "bite": 2,
    "id": "ec16.s7.spot",
    "kind": "spot",
    "prompt": "Pišem mamu.",
@@ -1579,6 +1703,23 @@
     "mački"
    ],
    "answer": "mački",
+   "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
+  },
+  {
+   "points": [
+    "ec16.whom"
+   ],
+   "sentence": "ec16.s8",
+   "bite": 2,
+   "id": "ec16.s8.fill",
+   "kind": "fill",
+   "prompt": "Ana daje ___ mlijeko.",
+   "en": "Ana is giving the cat milk.",
+   "hint": "mačka",
+   "answer": "mački",
+   "answers": [
+    "Ana daje mački mlijeko."
+   ],
    "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
   },
   {
@@ -1717,6 +1858,23 @@
     "sestri"
    ],
    "answer": "sestri",
+   "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
+  },
+  {
+   "points": [
+    "ec16.whom"
+   ],
+   "sentence": "ec16.s9",
+   "bite": 2,
+   "id": "ec16.s9.fill",
+   "kind": "fill",
+   "prompt": "Šaljem ___ poruku.",
+   "en": "I'm sending my sister a message.",
+   "hint": "sestra",
+   "answer": "sestri",
+   "answers": [
+    "Šaljem sestri poruku."
+   ],
    "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
   },
   {
@@ -1866,6 +2024,23 @@
    ],
    "sentence": "ec16.s10",
    "bite": 2,
+   "id": "ec16.s10.fill",
+   "kind": "fill",
+   "prompt": "Ivan daje ___ kolač.",
+   "en": "Ivan is giving Grandma a cake.",
+   "hint": "baka",
+   "answer": "baki",
+   "answers": [
+    "Ivan daje baki kolač."
+   ],
+   "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
+  },
+  {
+   "points": [
+    "ec16.whom"
+   ],
+   "sentence": "ec16.s10",
+   "bite": 2,
    "id": "ec16.s10.spot",
    "kind": "spot",
    "prompt": "Ivan daje baci kolač.",
@@ -2003,6 +2178,22 @@
     "ec16.verbs-to"
    ],
    "sentence": "ec16.s11",
+   "id": "ec16.s11.fill",
+   "kind": "fill",
+   "prompt": "Ivan pomaže ___.",
+   "en": "Ivan is helping Grandma.",
+   "hint": "baka",
+   "answer": "baki",
+   "answers": [
+    "Ivan pomaže baki."
+   ],
+   "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s11",
    "id": "ec16.s11.spot",
    "kind": "spot",
    "prompt": "Ivan pomaže baku.",
@@ -2131,6 +2322,22 @@
     "ec16.verbs-to"
    ],
    "sentence": "ec16.s12",
+   "id": "ec16.s12.fill",
+   "kind": "fill",
+   "prompt": "Pomažem ___.",
+   "en": "I'm helping Mom.",
+   "hint": "mama",
+   "answer": "mami",
+   "answers": [
+    "Pomažem mami."
+   ],
+   "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s12",
    "id": "ec16.s12.spot",
    "kind": "spot",
    "prompt": "Pomažem mamu.",
@@ -2250,6 +2457,22 @@
     "bratu"
    ],
    "answer": "bratu",
+   "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s13",
+   "id": "ec16.s13.fill",
+   "kind": "fill",
+   "prompt": "Ana pomaže ___.",
+   "en": "Ana is helping her brother.",
+   "hint": "brat",
+   "answer": "bratu",
+   "answers": [
+    "Ana pomaže bratu."
+   ],
    "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
   },
   {
@@ -2389,6 +2612,22 @@
     "ec16.verbs-to"
    ],
    "sentence": "ec16.s14",
+   "id": "ec16.s14.fill",
+   "kind": "fill",
+   "prompt": "Pas pripada ___.",
+   "en": "The dog belongs to Ana.",
+   "hint": "Ana",
+   "answer": "Ani",
+   "answers": [
+    "Pas pripada Ani."
+   ],
+   "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s14",
    "id": "ec16.s14.spot",
    "kind": "spot",
    "prompt": "Pas pripada Anu.",
@@ -2510,6 +2749,22 @@
     "Goranu"
    ],
    "answer": "Goranu",
+   "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s15",
+   "id": "ec16.s15.fill",
+   "kind": "fill",
+   "prompt": "Auto pripada ___.",
+   "en": "The car belongs to Goran.",
+   "hint": "Goran",
+   "answer": "Goranu",
+   "answers": [
+    "Auto pripada Goranu."
+   ],
    "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
   },
   {
@@ -2747,6 +3002,23 @@
    ],
    "sentence": "ec16.s17",
    "bite": 2,
+   "id": "ec16.s17.fill",
+   "kind": "fill",
+   "prompt": "Goran se smije ___.",
+   "en": "Goran is laughing at Ivan.",
+   "hint": "Ivan",
+   "answer": "Ivanu",
+   "answers": [
+    "Goran se smije Ivanu."
+   ],
+   "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s17",
+   "bite": 2,
    "id": "ec16.s17.spot",
    "kind": "spot",
    "prompt": "Goran se smije Ivana.",
@@ -2876,6 +3148,23 @@
     "psu"
    ],
    "answer": "psu",
+   "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s18",
+   "bite": 2,
+   "id": "ec16.s18.fill",
+   "kind": "fill",
+   "prompt": "Ana se smije ___.",
+   "en": "Ana is laughing at the dog.",
+   "hint": "pas (psa)",
+   "answer": "psu",
+   "answers": [
+    "Ana se smije psu."
+   ],
    "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
   },
   {
@@ -3119,6 +3408,23 @@
    ],
    "sentence": "ec16.s20",
    "bite": 2,
+   "id": "ec16.s20.fill",
+   "kind": "fill",
+   "prompt": "Baka se smije ___.",
+   "en": "Grandma is laughing at Goran.",
+   "hint": "Goran",
+   "answer": "Goranu",
+   "answers": [
+    "Baka se smije Goranu."
+   ],
+   "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s20",
+   "bite": 2,
    "id": "ec16.s20.spot",
    "kind": "spot",
    "prompt": "Baka se smije Gorana.",
@@ -3246,6 +3552,22 @@
     "kavu"
    ],
    "answer": "kavi",
+   "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
+  },
+  {
+   "points": [
+    "ec16.thanks"
+   ],
+   "sentence": "ec16.s21",
+   "id": "ec16.s21.fill",
+   "kind": "fill",
+   "prompt": "Hvala na ___.",
+   "en": "Thanks for the coffee.",
+   "hint": "kava",
+   "answer": "kavi",
+   "answers": [
+    "Hvala na kavi."
+   ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
   {
@@ -3383,6 +3705,22 @@
     "ec16.thanks"
    ],
    "sentence": "ec16.s22",
+   "id": "ec16.s22.fill",
+   "kind": "fill",
+   "prompt": "Hvala na ___.",
+   "en": "Thanks for the help.",
+   "hint": "pomoć",
+   "answer": "pomoći",
+   "answers": [
+    "Hvala na pomoći."
+   ],
+   "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
+  },
+  {
+   "points": [
+    "ec16.thanks"
+   ],
+   "sentence": "ec16.s22",
    "id": "ec16.s22.spot",
    "kind": "spot",
    "prompt": "Hvala na pomoć.",
@@ -3506,6 +3844,22 @@
     "poklonu"
    ],
    "answer": "poklonu",
+   "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
+  },
+  {
+   "points": [
+    "ec16.thanks"
+   ],
+   "sentence": "ec16.s23",
+   "id": "ec16.s23.fill",
+   "kind": "fill",
+   "prompt": "Hvala na ___.",
+   "en": "Thanks for the present.",
+   "hint": "poklon",
+   "answer": "poklonu",
+   "answers": [
+    "Hvala na poklonu."
+   ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
   {
@@ -3644,6 +3998,22 @@
     "ec16.thanks"
    ],
    "sentence": "ec16.s24",
+   "id": "ec16.s24.fill",
+   "kind": "fill",
+   "prompt": "Hvala na ___.",
+   "en": "Thanks for the message.",
+   "hint": "poruka",
+   "answer": "poruci",
+   "answers": [
+    "Hvala na poruci."
+   ],
+   "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
+  },
+  {
+   "points": [
+    "ec16.thanks"
+   ],
+   "sentence": "ec16.s24",
    "id": "ec16.s24.spot",
    "kind": "spot",
    "prompt": "Hvala na poruki.",
@@ -3774,6 +4144,22 @@
     "ec16.thanks"
    ],
    "sentence": "ec16.s25",
+   "id": "ec16.s25.fill",
+   "kind": "fill",
+   "prompt": "Hvala na ___.",
+   "en": "Thanks for lunch.",
+   "hint": "ručak",
+   "answer": "ručku",
+   "answers": [
+    "Hvala na ručku."
+   ],
+   "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
+  },
+  {
+   "points": [
+    "ec16.thanks"
+   ],
+   "sentence": "ec16.s25",
    "id": "ec16.s25.spot",
    "kind": "spot",
    "prompt": "Hvala na ručak.",
@@ -3881,7 +4267,7 @@
     "She's going to the dentist."
    ],
    "answer": "I'm going to the dentist.",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -3898,7 +4284,23 @@
     "zubara"
    ],
    "answer": "zubaru",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s26",
+   "id": "ec16.s26.fill",
+   "kind": "fill",
+   "prompt": "Idem ___.",
+   "en": "I'm going to the dentist.",
+   "hint": "zubar",
+   "answer": "zubaru",
+   "answers": [
+    "Idem zubaru."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -3917,7 +4319,7 @@
    "answers": [
     "Idem zubaru."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -3937,7 +4339,7 @@
     "Idem zubaru.",
     "Idem kod zubara."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -3955,7 +4357,7 @@
    "answers": [
     "Idem zubaru."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -3971,7 +4373,7 @@
     "Ja idem zubaru.",
     "Ja idem kod zubara."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -3983,7 +4385,7 @@
    "answers": [
     "Idem zubaru."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -3995,7 +4397,7 @@
    "answers": [
     "Idem zubaru"
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4011,7 +4413,7 @@
     "Grandma is coming to us."
    ],
    "answer": "We're going to Grandma's.",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4027,7 +4429,23 @@
     "baki"
    ],
    "answer": "baki",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s27",
+   "id": "ec16.s27.fill",
+   "kind": "fill",
+   "prompt": "Idemo ___.",
+   "en": "We're going to Grandma's.",
+   "hint": "baka",
+   "answer": "baki",
+   "answers": [
+    "Idemo baki."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4046,7 +4464,7 @@
    "answers": [
     "Idemo baki."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4066,7 +4484,7 @@
     "Idemo baki.",
     "Idemo kod bake."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4084,7 +4502,7 @@
    "answers": [
     "Idemo baki."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4100,7 +4518,7 @@
     "Mi idemo baki.",
     "Mi idemo kod bake."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4112,7 +4530,7 @@
    "answers": [
     "Idemo baki."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4124,7 +4542,7 @@
    "answers": [
     "Idemo baki"
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4140,7 +4558,7 @@
     "Ana is going to her sister's."
    ],
    "answer": "Ana is going to her sister's.",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4156,7 +4574,23 @@
     "sestri"
    ],
    "answer": "sestri",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s28",
+   "id": "ec16.s28.fill",
+   "kind": "fill",
+   "prompt": "Ana ide ___.",
+   "en": "Ana is going to her sister's.",
+   "hint": "sestra",
+   "answer": "sestri",
+   "answers": [
+    "Ana ide sestri."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4176,7 +4610,7 @@
    "answers": [
     "Ana ide sestri."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4198,7 +4632,7 @@
     "Ana ide svojoj sestri.",
     "Ana ide kod sestre."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4217,7 +4651,7 @@
    "answers": [
     "Ana ide sestri."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4232,7 +4666,7 @@
     "Ana ide svojoj sestri.",
     "Ana ide kod sestre."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4244,7 +4678,7 @@
    "answers": [
     "Ana ide sestri."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4256,7 +4690,7 @@
    "answers": [
     "Ana ide sestri"
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4272,7 +4706,7 @@
     "Goran is going to his brother's."
    ],
    "answer": "Goran is going to his brother's.",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4288,7 +4722,23 @@
     "brata"
    ],
    "answer": "bratu",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s29",
+   "id": "ec16.s29.fill",
+   "kind": "fill",
+   "prompt": "Goran ide ___.",
+   "en": "Goran is going to his brother's.",
+   "hint": "brat",
+   "answer": "bratu",
+   "answers": [
+    "Goran ide bratu."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4308,7 +4758,7 @@
    "answers": [
     "Goran ide bratu."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4330,7 +4780,7 @@
     "Goran ide svom bratu.",
     "Goran ide kod brata."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4349,7 +4799,7 @@
    "answers": [
     "Goran ide bratu."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4365,7 +4815,7 @@
     "Goran ide kod brata.",
     "Goran ide svojem bratu."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4377,7 +4827,7 @@
    "answers": [
     "Goran ide bratu."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4389,7 +4839,7 @@
    "answers": [
     "Goran ide bratu"
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4405,7 +4855,7 @@
     "Ana is running to Fleka."
    ],
    "answer": "Fleka is running to Ana.",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4421,7 +4871,23 @@
     "Anu"
    ],
    "answer": "Ani",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s30",
+   "id": "ec16.s30.fill",
+   "kind": "fill",
+   "prompt": "Fleka trči ___.",
+   "en": "Fleka is running to Ana.",
+   "hint": "Ana",
+   "answer": "Ani",
+   "answers": [
+    "Fleka trči Ani."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4441,7 +4907,7 @@
    "answers": [
     "Fleka trči Ani."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4461,7 +4927,7 @@
    "answers": [
     "Fleka trči Ani."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4480,7 +4946,7 @@
    "answers": [
     "Fleka trči Ani."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4493,7 +4959,7 @@
    "answers": [
     "Fleka trči Ani."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4505,7 +4971,7 @@
    "answers": [
     "Fleka trči Ani."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4517,7 +4983,7 @@
    "answers": [
     "Fleka trči Ani"
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4534,7 +5000,7 @@
     "I'm going home."
    ],
    "answer": "I'm going home.",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4551,7 +5017,25 @@
     "kući"
    ],
    "answer": "kući",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s31",
+   "bite": 2,
+   "id": "ec16.s31.fill",
+   "kind": "fill",
+   "prompt": "Idem ___.",
+   "en": "I'm going home.",
+   "hint": "kuća",
+   "answer": "kući",
+   "answers": [
+    "Idem kući.",
+    "Idem doma."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4569,9 +5053,10 @@
    ],
    "answer": "kuću",
    "answers": [
-    "Idem kući."
+    "Idem kući.",
+    "Idem doma."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4584,14 +5069,15 @@
    "en": "I'm going home.",
    "tiles": [
     "kući",
-    "u",
+    "kuću",
     "Idem",
-    "doma"
+    "u"
    ],
    "answers": [
-    "Idem kući."
+    "Idem kući.",
+    "Idem doma."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4602,15 +5088,15 @@
    "id": "ec16.s31.hear",
    "kind": "hear",
    "tiles": [
-    "doma",
+    "u",
     "kući",
     "Idem",
-    "u"
+    "kuću"
    ],
    "answers": [
     "Idem kući."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4623,9 +5109,11 @@
    "en": "I'm going home.",
    "answers": [
     "Idem kući.",
-    "Ja idem kući."
+    "Idem doma.",
+    "Ja idem kući.",
+    "Ja idem doma."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4638,7 +5126,7 @@
    "answers": [
     "Idem kući."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4651,7 +5139,113 @@
    "answers": [
     "Idem kući"
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s52",
+   "bite": 2,
+   "note": "Idemo kući means the same.",
+   "id": "ec16.s52.meaning",
+   "kind": "meaning",
+   "prompt": "Idemo doma.",
+   "options": [
+    "We're at home.",
+    "I'm going home.",
+    "We're going home."
+   ],
+   "answer": "We're going home.",
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s52",
+   "bite": 2,
+   "note": "Idemo kući means the same.",
+   "id": "ec16.s52.build",
+   "kind": "build",
+   "en": "We're going home.",
+   "tiles": [
+    "doma",
+    "kuću",
+    "Idemo",
+    "u"
+   ],
+   "answers": [
+    "Idemo doma.",
+    "Idemo kući."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s52",
+   "bite": 2,
+   "note": "Idemo kući means the same.",
+   "id": "ec16.s52.hear",
+   "kind": "hear",
+   "tiles": [
+    "doma",
+    "Idemo",
+    "u",
+    "kuću"
+   ],
+   "answers": [
+    "Idemo doma."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s52",
+   "bite": 2,
+   "note": "Idemo kući means the same.",
+   "id": "ec16.s52.translate",
+   "kind": "translate",
+   "en": "We're going home.",
+   "answers": [
+    "Idemo doma.",
+    "Idemo kući.",
+    "Mi idemo doma.",
+    "Mi idemo kući."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s52",
+   "bite": 2,
+   "note": "Idemo kući means the same.",
+   "id": "ec16.s52.listen",
+   "kind": "listen",
+   "answers": [
+    "Idemo doma."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s52",
+   "bite": 2,
+   "note": "Idemo kući means the same.",
+   "id": "ec16.s52.speak",
+   "kind": "speak",
+   "answers": [
+    "Idemo doma"
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4668,7 +5262,7 @@
     "I'm going home."
    ],
    "answer": "I'm at home.",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4690,7 +5284,7 @@
     "Ja sam doma.",
     "Kod kuće sam."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4709,7 +5303,7 @@
    "answers": [
     "Doma sam."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4725,7 +5319,7 @@
     "Ja sam doma.",
     "Kod kuće sam."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4738,7 +5332,7 @@
    "answers": [
     "Doma sam."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4751,7 +5345,7 @@
    "answers": [
     "Doma sam"
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4768,7 +5362,7 @@
     "Mom is at home."
    ],
    "answer": "Mom is at home.",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4785,7 +5379,7 @@
     "doma"
    ],
    "answer": "doma",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4806,7 +5400,7 @@
    "answers": [
     "Mama je doma."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4828,7 +5422,7 @@
     "Mama je doma.",
     "Mama je kod kuće."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4848,7 +5442,7 @@
    "answers": [
     "Mama je doma."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4863,7 +5457,7 @@
     "Mama je doma.",
     "Mama je kod kuće."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4876,7 +5470,7 @@
    "answers": [
     "Mama je doma."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4889,7 +5483,7 @@
    "answers": [
     "Mama je doma"
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4906,7 +5500,7 @@
     "Grandma is coming back home."
    ],
    "answer": "Dad is coming back home.",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4923,7 +5517,25 @@
     "kući"
    ],
    "answer": "kući",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s34",
+   "bite": 2,
+   "id": "ec16.s34.fill",
+   "kind": "fill",
+   "prompt": "Tata se vraća ___.",
+   "en": "Dad is coming back home.",
+   "hint": "kuća",
+   "answer": "kući",
+   "answers": [
+    "Tata se vraća kući.",
+    "Tata se vraća doma."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4943,9 +5555,10 @@
    ],
    "answer": "kuću",
    "answers": [
-    "Tata se vraća kući."
+    "Tata se vraća kući.",
+    "Tata se vraća doma."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4964,9 +5577,10 @@
     "se"
    ],
    "answers": [
-    "Tata se vraća kući."
+    "Tata se vraća kući.",
+    "Tata se vraća doma."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4986,7 +5600,7 @@
    "answers": [
     "Tata se vraća kući."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -4998,9 +5612,10 @@
    "kind": "translate",
    "en": "Dad is coming back home.",
    "answers": [
-    "Tata se vraća kući."
+    "Tata se vraća kući.",
+    "Tata se vraća doma."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -5013,7 +5628,7 @@
    "answers": [
     "Tata se vraća kući."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -5026,7 +5641,7 @@
    "answers": [
     "Tata se vraća kući"
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -5043,7 +5658,7 @@
     "It's late, we're going home."
    ],
    "answer": "It's late, we're going home.",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -5057,10 +5672,28 @@
    "en": "It's late, we're going home.",
    "options": [
     "kući",
-    "doma"
+    "kuću"
    ],
    "answer": "kući",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s35",
+   "bite": 2,
+   "id": "ec16.s35.fill",
+   "kind": "fill",
+   "prompt": "Kasno je, idemo ___.",
+   "en": "It's late, we're going home.",
+   "hint": "kuća",
+   "answer": "kući",
+   "answers": [
+    "Kasno je, idemo kući.",
+    "Kasno je, idemo doma."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -5070,19 +5703,20 @@
    "bite": 2,
    "id": "ec16.s35.spot",
    "kind": "spot",
-   "prompt": "Kasno je, idemo doma.",
+   "prompt": "Kasno je, idemo kuću.",
    "en": "It's late, we're going home.",
    "tiles": [
     "Kasno",
     "je",
     "idemo",
-    "doma"
+    "kuću"
    ],
-   "answer": "doma",
+   "answer": "kuću",
    "answers": [
-    "Kasno je, idemo kući."
+    "Kasno je, idemo kući.",
+    "Kasno je, idemo doma."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -5096,14 +5730,15 @@
    "tiles": [
     "je",
     "Kasno",
-    "doma",
+    "kuću",
     "idemo",
     "kući"
    ],
    "answers": [
-    "Kasno je, idemo kući."
+    "Kasno je, idemo kući.",
+    "Kasno je, idemo doma."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -5118,12 +5753,12 @@
     "kući",
     "je",
     "idemo",
-    "doma"
+    "kuću"
    ],
    "answers": [
     "Kasno je, idemo kući."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -5135,9 +5770,10 @@
    "kind": "translate",
    "en": "It's late, we're going home.",
    "answers": [
-    "Kasno je, idemo kući."
+    "Kasno je, idemo kući.",
+    "Kasno je, idemo doma."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -5150,7 +5786,7 @@
    "answers": [
     "Kasno je, idemo kući."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -5163,7 +5799,7 @@
    "answers": [
     "Kasno je idemo kući"
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -5196,6 +5832,22 @@
     "Gorana"
    ],
    "answer": "Goranu",
+   "explain": "For someone's hair or hands, Croatian says to whom: Ana pere Goranu kosu."
+  },
+  {
+   "points": [
+    "ec16.body"
+   ],
+   "sentence": "ec16.s36",
+   "id": "ec16.s36.fill",
+   "kind": "fill",
+   "prompt": "Ana pere ___ kosu.",
+   "en": "Ana is washing Goran's hair.",
+   "hint": "Goran",
+   "answer": "Goranu",
+   "answers": [
+    "Ana pere Goranu kosu."
+   ],
    "explain": "For someone's hair or hands, Croatian says to whom: Ana pere Goranu kosu."
   },
   {
@@ -5325,6 +5977,22 @@
     "sestru"
    ],
    "answer": "sestri",
+   "explain": "For someone's hair or hands, Croatian says to whom: Ana pere Goranu kosu."
+  },
+  {
+   "points": [
+    "ec16.body"
+   ],
+   "sentence": "ec16.s37",
+   "id": "ec16.s37.fill",
+   "kind": "fill",
+   "prompt": "Mama pere ___ kosu.",
+   "en": "Mom is washing my sister's hair.",
+   "hint": "sestra",
+   "answer": "sestri",
+   "answers": [
+    "Mama pere sestri kosu."
+   ],
    "explain": "For someone's hair or hands, Croatian says to whom: Ana pere Goranu kosu."
   },
   {
@@ -5463,6 +6131,22 @@
     "ec16.body"
    ],
    "sentence": "ec16.s38",
+   "id": "ec16.s38.fill",
+   "kind": "fill",
+   "prompt": "Baka reže ___ kosu.",
+   "en": "Grandma is cutting Ivan's hair.",
+   "hint": "Ivan",
+   "answer": "Ivanu",
+   "answers": [
+    "Baka reže Ivanu kosu."
+   ],
+   "explain": "For someone's hair or hands, Croatian says to whom: Ana pere Goranu kosu."
+  },
+  {
+   "points": [
+    "ec16.body"
+   ],
+   "sentence": "ec16.s38",
    "id": "ec16.s38.spot",
    "kind": "spot",
    "prompt": "Baka reže Ivana kosu.",
@@ -5585,6 +6269,22 @@
     "brata"
    ],
    "answer": "bratu",
+   "explain": "For someone's hair or hands, Croatian says to whom: Ana pere Goranu kosu."
+  },
+  {
+   "points": [
+    "ec16.body"
+   ],
+   "sentence": "ec16.s39",
+   "id": "ec16.s39.fill",
+   "kind": "fill",
+   "prompt": "Ivan reže ___ kosu.",
+   "en": "Ivan is cutting his brother's hair.",
+   "hint": "brat",
+   "answer": "bratu",
+   "answers": [
+    "Ivan reže bratu kosu."
+   ],
    "explain": "For someone's hair or hands, Croatian says to whom: Ana pere Goranu kosu."
   },
   {
@@ -5725,6 +6425,22 @@
     "ec16.body"
    ],
    "sentence": "ec16.s40",
+   "id": "ec16.s40.fill",
+   "kind": "fill",
+   "prompt": "Teta reže ___ kosu.",
+   "en": "My aunt is cutting Ana's hair.",
+   "hint": "Ana",
+   "answer": "Ani",
+   "answers": [
+    "Teta reže Ani kosu."
+   ],
+   "explain": "For someone's hair or hands, Croatian says to whom: Ana pere Goranu kosu."
+  },
+  {
+   "points": [
+    "ec16.body"
+   ],
+   "sentence": "ec16.s40",
    "id": "ec16.s40.spot",
    "kind": "spot",
    "prompt": "Teta reže Anu kosu.",
@@ -5851,6 +6567,23 @@
     "profesoru"
    ],
    "answer": "profesoru",
+   "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
+  },
+  {
+   "points": [
+    "ec16.whom"
+   ],
+   "sentence": "ec16.s41",
+   "extra": true,
+   "id": "ec16.s41.fill",
+   "kind": "fill",
+   "prompt": "Pišem pismo ___.",
+   "en": "I'm writing a letter to my teacher.",
+   "hint": "profesor",
+   "answer": "profesoru",
+   "answers": [
+    "Pišem pismo profesoru."
+   ],
    "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
   },
   {
@@ -6122,6 +6855,24 @@
    "sentence": "ec16.s43",
    "bite": 2,
    "extra": true,
+   "id": "ec16.s43.fill",
+   "kind": "fill",
+   "prompt": "Vraćam ___ knjigu.",
+   "en": "I'm giving the book back to Ana.",
+   "hint": "Ana",
+   "answer": "Ani",
+   "answers": [
+    "Vraćam Ani knjigu."
+   ],
+   "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
+  },
+  {
+   "points": [
+    "ec16.whom"
+   ],
+   "sentence": "ec16.s43",
+   "bite": 2,
+   "extra": true,
    "id": "ec16.s43.spot",
    "kind": "spot",
    "prompt": "Vraćam Anu knjigu.",
@@ -6267,6 +7018,23 @@
    ],
    "sentence": "ec16.s44",
    "extra": true,
+   "id": "ec16.s44.fill",
+   "kind": "fill",
+   "prompt": "Ne pomažem ___.",
+   "en": "I'm not helping Goran.",
+   "hint": "Goran",
+   "answer": "Goranu",
+   "answers": [
+    "Ne pomažem Goranu."
+   ],
+   "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s44",
+   "extra": true,
    "id": "ec16.s44.spot",
    "kind": "spot",
    "prompt": "Ne pomažem Gorana.",
@@ -6396,6 +7164,23 @@
     "brata"
    ],
    "answer": "bratu",
+   "explain": "sličan takes this form too, like German dem Bruder ähnlich."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s45",
+   "extra": true,
+   "id": "ec16.s45.fill",
+   "kind": "fill",
+   "prompt": "Ivan je sličan ___.",
+   "en": "Ivan is like his brother.",
+   "hint": "brat",
+   "answer": "bratu",
+   "answers": [
+    "Ivan je sličan bratu."
+   ],
    "explain": "sličan takes this form too, like German dem Bruder ähnlich."
   },
   {
@@ -6544,6 +7329,23 @@
    ],
    "sentence": "ec16.s46",
    "extra": true,
+   "id": "ec16.s46.fill",
+   "kind": "fill",
+   "prompt": "Mama daje ___ jabuku.",
+   "en": "Mom is giving the child an apple.",
+   "hint": "dijete (djeteta)",
+   "answer": "djetetu",
+   "answers": [
+    "Mama daje djetetu jabuku."
+   ],
+   "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
+  },
+  {
+   "points": [
+    "ec16.whom"
+   ],
+   "sentence": "ec16.s46",
+   "extra": true,
    "id": "ec16.s46.spot",
    "kind": "spot",
    "prompt": "Mama daje dijete jabuku.",
@@ -6656,7 +7458,7 @@
     "The child is running to its mom."
    ],
    "answer": "The child is running to its mom.",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6673,7 +7475,24 @@
     "mamu"
    ],
    "answer": "mami",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s47",
+   "extra": true,
+   "id": "ec16.s47.fill",
+   "kind": "fill",
+   "prompt": "Dijete trči ___.",
+   "en": "The child is running to its mom.",
+   "hint": "mama",
+   "answer": "mami",
+   "answers": [
+    "Dijete trči mami."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6694,7 +7513,7 @@
    "answers": [
     "Dijete trči mami."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6716,7 +7535,7 @@
     "Dijete trči mami.",
     "Dijete trči svojoj mami."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6736,7 +7555,7 @@
    "answers": [
     "Dijete trči mami."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6751,7 +7570,7 @@
     "Dijete trči mami.",
     "Dijete trči svojoj mami."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6764,7 +7583,7 @@
    "answers": [
     "Dijete trči mami."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6777,7 +7596,7 @@
    "answers": [
     "Dijete trči mami"
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6794,7 +7613,7 @@
     "I'm going to the dentist tomorrow."
    ],
    "answer": "I'm going to the dentist tomorrow.",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6811,7 +7630,24 @@
     "zubara"
    ],
    "answer": "zubaru",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s48",
+   "extra": true,
+   "id": "ec16.s48.fill",
+   "kind": "fill",
+   "prompt": "Sutra idem ___.",
+   "en": "I'm going to the dentist tomorrow.",
+   "hint": "zubar",
+   "answer": "zubaru",
+   "answers": [
+    "Sutra idem zubaru."
+   ],
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6832,7 +7668,7 @@
    "answers": [
     "Sutra idem zubaru."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6854,7 +7690,7 @@
     "Sutra idem zubaru.",
     "Sutra idem kod zubara."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6874,7 +7710,7 @@
    "answers": [
     "Sutra idem zubaru."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6891,7 +7727,7 @@
     "Ja sutra idem zubaru.",
     "Ja sutra idem kod zubara."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6904,7 +7740,7 @@
    "answers": [
     "Sutra idem zubaru."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6917,7 +7753,7 @@
    "answers": [
     "Sutra idem zubaru"
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -6951,6 +7787,23 @@
     "večeru"
    ],
    "answer": "večeri",
+   "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
+  },
+  {
+   "points": [
+    "ec16.thanks"
+   ],
+   "sentence": "ec16.s51",
+   "extra": true,
+   "id": "ec16.s51.fill",
+   "kind": "fill",
+   "prompt": "Hvala na ___, mama!",
+   "en": "Thanks for supper, Mom!",
+   "hint": "večera",
+   "answer": "večeri",
+   "answers": [
+    "Hvala na večeri, mama!"
+   ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
   {
@@ -7074,7 +7927,7 @@
     "I'm still at work, I'm not at home."
    ],
    "answer": "I'm not at work anymore, I'm at home.",
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -7098,7 +7951,7 @@
    "answers": [
     "Više nisam na poslu, doma sam."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -7121,7 +7974,7 @@
    "answers": [
     "Više nisam na poslu, doma sam."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
   {
    "points": [
@@ -7136,7 +7989,7 @@
    "answers": [
     "Više nisam na poslu, doma sam."
    ],
-   "explain": "Going to a person needs no little word: Idem baki. Idem kući is I'm going home, doma is at home."
+   "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   }
  ],
  "forms": {
@@ -8206,7 +9059,7 @@
   {
    "form": "doma",
    "lemma": "doma",
-   "en": "at home"
+   "en": "home, at home"
   },
   {
    "form": "kosu",

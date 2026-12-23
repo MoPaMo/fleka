@@ -6,7 +6,7 @@ A personal, Duolingo-style iPhone course for Croatian that follows [Easy Croatia
 
 - **App:** SwiftUI, iOS 17+. `project.yml` is an [XcodeGen](https://github.com/yonaskolb/XcodeGen) spec; the Xcode project is generated, not committed.
 - **Core logic:** `Core/` is a Swift package (answer checking, diacritics, form diagnosis, speech scoring, FSRS-6). Its tests run on Linux in CI.
-- **Content:** `content/chapters/*.json`, one file per EC chapter (1 to 20 so far). `content/ec-index.json` lists all EC chapters.
+- **Content:** `content/chapters/*.json`, one file per EC chapter (1 to 30 so far). `content/ec-index.json` lists all EC chapters.
 - **Audio:** the iOS Croatian voice, offline, at the best quality installed on the phone. `tools/tts/generate_audio.py` can still record sentences with ElevenLabs (`content/audio/config.json`, off), should recordings ever come back.
 - **Art:** `python3 -I tools/art/draw_fleka.py App/Resources/Assets.xcassets` draws Fleka, the cast and the icons, one image per frame (`CAST_FRAMES`, `FLEKA_FRAMES`). `Cast.swift` in FlekaCore says when each frame shows.
 - **Grading model:** `tools/bakeoff/` compares Gemini models on 40 Croatian learner sentences.
@@ -17,6 +17,9 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 
 - A grammar point comes in bites: a card or two with a question, then practice on just that, then the next bite.
 - A lesson brings six new words at most, and you only ever write words you've met.
+- After you've picked a new form, you type it: the sentence has a gap and names the word to start from (*brat* → *bratu*). A wrong ending is a mistake, never a typo; only slips in the rest of the word are forgiven.
+- "Is there a mistake?" wants the wrong word corrected, and about one sentence in four has nothing wrong with it.
+- The app makes two kinds of item itself (`Chapter.withSpokenItems`): a meaning to catch by ear alone, and a sentence to say with only the English on screen. Speaking comes in the second practice round and in reviews.
 - Every lesson warms up with two older items; practice rounds mix in three from earlier chapters. A short story closes the chapter.
 - From EC 5 on, every other chapter has a review step on the path: 14 items on the four chapters before it, the shakiest rules first.
 - Every word can be tapped, in Croatian and in English. `tools/content/taps.py` works out which Croatian words stand behind each English one. Words you look up are kept in Practice → Words and can be exported for Anki.

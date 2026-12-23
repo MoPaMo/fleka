@@ -205,7 +205,7 @@ public struct AudioHint: Codable, Sendable, Equatable {
 }
 
 public enum ExerciseKind: String, Codable, Sendable {
-    case pickForm, chips, build, translate, listen, speak, meaning, ask, picture, hear, match, spot, clitic, transform, aspect, grid, dialogue, write
+    case pickForm, chips, fill, build, translate, listen, speak, say, meaning, heard, ask, picture, hear, match, spot, clitic, transform, aspect, grid, dialogue, write
 }
 
 public struct Exercise: Codable, Sendable, Identifiable, Equatable {
@@ -230,13 +230,15 @@ public struct Exercise: Codable, Sendable, Identifiable, Equatable {
     public let note: String?
     /// The dictionary form a picture question is about.
     public let word: String?
+    /// The dictionary form to start from when you type a missing word: brat for bratu.
+    public let hint: String?
 
     public var part: Int { bite ?? 1 }
 
     public init(id: String, kind: String, points: [String]? = nil, sentence: String? = nil, prompt: String? = nil,
                 en: String? = nil, options: [String]? = nil, answer: String? = nil, answers: [String]? = nil,
                 tiles: [String]? = nil, explain: String? = nil, pairs: [[String]]? = nil, bite: Int? = nil,
-                extra: Bool? = nil, note: String? = nil, word: String? = nil) {
+                extra: Bool? = nil, note: String? = nil, word: String? = nil, hint: String? = nil) {
         self.id = id
         self.kind = kind
         self.points = points
@@ -253,12 +255,20 @@ public struct Exercise: Codable, Sendable, Identifiable, Equatable {
         self.extra = extra
         self.note = note
         self.word = word
+        self.hint = hint
     }
 
     /// The same exercise with other tiles to choose from.
     func with(tiles: [String]) -> Exercise {
         Exercise(id: id, kind: kind, points: points, sentence: sentence, prompt: prompt, en: en, options: options, answer: answer,
-                 answers: answers, tiles: tiles, explain: explain, pairs: pairs, bite: bite, extra: extra, note: note, word: word)
+                 answers: answers, tiles: tiles, explain: explain, pairs: pairs, bite: bite, extra: extra, note: note, word: word, hint: hint)
+    }
+
+    /// "Find the mistake" with none to find: the sentence as it should be, and no wrong word as the answer.
+    public var withoutMistake: Exercise {
+        let right = acceptedAnswers.first ?? ""
+        return Exercise(id: id, kind: kind, points: points, sentence: sentence, prompt: right, en: en, answers: answers,
+                        tiles: Normalizer.displayTokens(right), explain: explain, bite: bite, extra: extra, note: note)
     }
 
     /// nil for kinds this build doesn't know yet, so newer content packs still load.
@@ -267,6 +277,37 @@ public struct Exercise: Codable, Sendable, Identifiable, Equatable {
     public var acceptedAnswers: [String] {
         if let answers, !answers.isEmpty { return answers }
         return answer.map { [$0] } ?? []
+    }
+}
+
+extension Chapter {
+    /// Adds what needs no content of its own, because it asks for something that's there in a harder way: a meaning to catch by ear
+    /// alone, and a sentence to say with only the English to go by.
+    public func withSpokenItems() -> Chapter {
+        guard !exercises.contains(where: { $0.type == .heard || $0.type == .say }) else { return self }
+        var translations: [String: Exercise] = [:]
+        for exercise in exercises where exercise.type == .translate { translations[exercise.sentence ?? ""] = exercise }
+        var all: [Exercise] = []
+        for exercise in exercises {
+            all.append(exercise)
+            guard let id = exercise.sentence, let sentence = sentence(id) else { continue }
+            let length = Normalizer.tokens(sentence.hr).count
+            if exercise.type == .meaning, (2...7).contains(length) {
+                all.append(Exercise(id: "\(id).heard", kind: ExerciseKind.heard.rawValue, points: exercise.points, sentence: id,
+                                    prompt: exercise.prompt, options: exercise.options, answer: exercise.answer, explain: exercise.explain,
+                                    bite: exercise.bite, extra: exercise.extra, note: exercise.note))
+            } else if exercise.type == .speak, length >= 2, let typed = translations[id] {
+                all.append(Exercise(id: "\(id).say", kind: ExerciseKind.say.rawValue, points: exercise.points, sentence: id, en: typed.en,
+                                    answers: typed.answers, explain: exercise.explain, bite: exercise.bite, extra: exercise.extra,
+                                    note: exercise.note))
+            }
+        }
+        return with(exercises: all)
+    }
+
+    func with(exercises: [Exercise]) -> Chapter {
+        Chapter(id: id, number: number, title: title, unit: unit, unitName: unitName, ecUrl: ecUrl, grammarPoints: grammarPoints, tip: tip,
+                sentences: sentences, exercises: exercises, forms: forms, words: words, writing: writing, story: story)
     }
 }
 
