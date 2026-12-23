@@ -4,6 +4,7 @@ import XCTest
 
 final class FlagTests: XCTestCase {
     static let chapters = (try? ContentTests.loadChapters()) ?? []
+    static let lexicon = FormLexicon(chapters: chapters)
 
     func flag(_ id: String, _ reason: ItemFlag.Reason, typed: String? = nil) throws -> ItemFlag {
         let chapter = try XCTUnwrap(Self.chapters.first { $0.exercises.contains { $0.id == id } })
@@ -23,10 +24,10 @@ final class FlagTests: XCTestCase {
     }
 
     func testFlagsClearOnceTheContentIsFixed() throws {
-        XCTAssertFalse(try flag("ec05.s22.translate", .croatian).isFixed(in: Self.chapters))
-        XCTAssertFalse(try flag("ec05.s22.translate", .answer, typed: "Ana gleda magarca.").isFixed(in: Self.chapters))
-        XCTAssertTrue(try flag("ec07.s26.translate", .answer, typed: "Vraćam se sutra.").isFixed(in: Self.chapters))
-        XCTAssertTrue(try flag("ec05.s22.translate", .croatian).isFixed(in: []))
+        XCTAssertFalse(try flag("ec05.s22.translate", .croatian).isFixed(in: Self.chapters, lexicon: Self.lexicon))
+        XCTAssertFalse(try flag("ec05.s22.translate", .answer, typed: "Ana gleda magarca.").isFixed(in: Self.chapters, lexicon: Self.lexicon))
+        XCTAssertTrue(try flag("ec07.s26.translate", .answer, typed: "Vraćam se sutra.").isFixed(in: Self.chapters, lexicon: Self.lexicon))
+        XCTAssertTrue(try flag("ec05.s22.translate", .croatian).isFixed(in: [], lexicon: Self.lexicon))
     }
 
     func testFlaggingDropsTheSavedMistakeAndSurvivesSaving() throws {
@@ -64,20 +65,32 @@ final class FlagTests: XCTestCase {
     func accepts(_ answer: String, for sentence: String) throws -> Bool {
         let chapter = try XCTUnwrap(Self.chapters.first { $0.sentence(sentence) != nil })
         let item = try XCTUnwrap(chapter.exercises.first { $0.id == sentence + ".translate" })
-        return AnswerChecker.check(answer, accepted: item.acceptedAnswers, lexicon: chapter.lexicon).accepted
+        return AnswerChecker.check(answer, accepted: item.acceptedAnswers, lexicon: Self.lexicon).accepted
     }
 
     func testOtherCorrectAnswersAreAccepted() throws {
         let cases = [("ec10.s7", "Ona je zdrava"), ("ec07.s26", "Vraćam se sutra"), ("ec07.s18", "Moje ime je Goran"),
                      ("ec12.s34", "Hvala lijepa"), ("ec13.s31", "Mi smo umorni"), ("ec09.s37", "Kad Ana odlazi u Split"),
                      ("ec14.s24", "Moje je pivo hladno"), ("ec09.s21", "Brod dolazi u pola četiri"), ("ec08.s30", "Toplo je ovdje"),
-                     ("ec12.s36", "Dobrodošli u Hrvatsku"), ("ec05.s25", "Ja ne poznajem Darija"), ("ec04.s6", "Nikada ne pijem kavu")]
+                     ("ec12.s36", "Dobrodošli u Hrvatsku"), ("ec05.s25", "Ja ne poznajem Darija"), ("ec04.s6", "Nikada ne pijem kavu"),
+                     ("ec03.s49", "Marko čeka sestru"), ("ec07.s44", "Ne brijem se danas"), ("ec07.s44", "Ja se ne brijem danas"),
+                     ("ec24.s11", "Ja sam radio jučer"), ("ec25.s3", "Oni nas čekaju"), ("ec16.s2", "Baka daje Ivanu tortu"),
+                     ("ec11.s18", "Kolač je sladak"), ("ec29.s32", "Ove torte su dobre")]
         for (sentence, answer) in cases {
             XCTAssertTrue(try accepts(answer, for: sentence), "\(sentence): \(answer)")
         }
         // Still wrong: the little word first, or no agreement.
-        for (sentence, answer) in [("ec07.s26", "Se vraćam sutra"), ("ec10.s7", "Ona je zdrav"), ("ec08.s30", "Je toplo ovdje")] {
+        for (sentence, answer) in [("ec07.s26", "Se vraćam sutra"), ("ec10.s7", "Ona je zdrav"), ("ec08.s30", "Je toplo ovdje"),
+                                   ("ec07.s44", "Danas ne brijem se"), ("ec24.s11", "Ja jučer sam radio"), ("ec16.s2", "Baka daje Ivanu torta")] {
             XCTAssertFalse(try accepts(answer, for: sentence), "\(sentence): \(answer)")
+        }
+    }
+
+    func testTheEverydayOrderIsTheAnswerShown() throws {
+        let chapter = try XCTUnwrap(Self.chapters.first { $0.id == "ec03" })
+        for kind in ["build", "translate"] {
+            let item = try XCTUnwrap(chapter.exercises.first { $0.id == "ec03.s28.\(kind)" })
+            XCTAssertEqual(item.acceptedAnswers, ["Ivan čeka Anu.", "Anu čeka Ivan."])
         }
     }
 }

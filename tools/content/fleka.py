@@ -531,6 +531,46 @@ def with_past_pronoun(toks, hr):
     return f"{who} {toks[1]} {toks[0][0].lower() + toks[0][1:]}{rest}"
 
 
+PREPOSITIONS = {"u", "na", "kod", "zbog", "iz", "s", "sa", "od", "do", "prije", "poslije", "za"}
+# When and where: these can stand at either end of a sentence.
+WHEN_WHERE = {"danas", "sutra", "jučer", "sinoć", "večeras", "uskoro", "često", "ponekad", "ovdje", "tamo", "vani", "unutra"}
+
+
+def other_orders(hr, en, toks, sense):
+    """Other right orders of a sentence with little words: (with the same words, with the subject said).
+
+    Danas se ne brijem. -> [Ne brijem se danas.], [Ja se danas ne brijem., Ja se ne brijem danas.]"""
+    low = [t.lower() for t in toks]
+    if re.search("[,?]", hr) or set(low) & {"ja", "vi", "on", "ona", "oni", "one", "to"} or low[0] in ("mi", "ti"):
+        return [], []
+    little = CLITICS - {t for t, key in sense.items() if key == "te²"}
+    start = next((i for i, t in enumerate(low) if i and t in little), len(low))
+    end = next((i for i in range(start, len(low)) if low[i] not in little), len(low))
+    front, cluster, rest = toks[:start], toks[start:end], toks[end:]
+    if (lemma_of(front[0]) or front[0])[0].islower():
+        front = [front[0].lower(), *front[1:]]
+
+    def text(*parts):
+        out = " ".join(parts)
+        return out[0].upper() + out[1:] + hr[-1]
+
+    tags = {hit[1] for hit in map(lex_entry, front + rest) if hit}
+    if en.startswith("They") and ("pres-3pl" in tags or "su" in cluster):
+        who = ["One"] if WOMEN in tags else ["Oni"] if MEN in tags else ["Oni", "One"]
+    elif cluster and "pres-3" not in tags:
+        who = {AUX.get(t) for t in cluster} | {PRONOUN.get(tag) for tag in tags} | {alternatives.FUSED.get(t) for t in low}
+        who = sorted(who - {None})
+    else:
+        who = []
+    said = [text(w, *cluster, *front, *rest) for w in who if len(who) == 1 or w in ("Oni", "One")]
+    if not rest or not (front[0] in PREPOSITIONS or front[0] in WHEN_WHERE and len(front) == 1):
+        return [], said
+    said += [text(w, *cluster, *rest, *front) for w in who if len(who) == 1 or w in ("Oni", "One")]
+    # Another word takes the first place, with whatever it can't leave: ne brijem, kod Ivana, tri dana.
+    size = len(rest) if rest[0] in PREPOSITIONS else 2 if rest[0] in ("ne", "dva", "dvije", "tri", "četiri") else 1
+    return [text(*rest[:size], *cluster, *rest[size:], *front)], said
+
+
 def is_pres1(token):
     t = token.lower()
     return any(form == t and tag.endswith("pres-1") for fs in LEX.values() for form, tag in fs)
@@ -541,16 +581,17 @@ BITE = object()
 
 
 def S(hr, en, points, pick=None, chip=None, wrong=(), alt=(), why=None, speak=None, mean=None, listen=None,
-      bite=1, extra=False, note=None, ask=(), sense=None):
+      bite=1, extra=False, note=None, ask=(), sense=None, plain=None):
     """A sentence.
 
     pick=(word, options); chip=(stem, ending, endings); wrong = extra tiles; alt = other accepted translations;
     mean = wrong English meanings for the comprehension item; ask = [(question, options, answer, explain)].
     bite = the bite of the first point it needs; extra = only for practice and reviews, not for the first lesson;
-    note = one line about the sentence, shown the first time you answer it."""
+    note = one line about the sentence, shown the first time you answer it;
+    plain = the everyday order of a sentence that's turned around on purpose: that's the answer shown for its English."""
     return dict(hr=hr, en=en, points=points.split() if isinstance(points, str) else list(points), pick=pick, chip=chip,
                 wrong=list(wrong), alt=list(alt), why=why, speak=speak, mean=list(mean or []), listen=listen,
-                bite=bite, extra=extra, note=note, ask=list(ask), sense=sense)
+                bite=bite, extra=extra, note=note, ask=list(ask), sense=sense, plain=plain)
 
 
 def X(*args, **kw):
@@ -847,7 +888,9 @@ def chapter(num, points, tip, sentences, story=None):
             exercises.append({**base, "id": f"{sid}.chip", "kind": "chips",
                               "prompt": blank(s["hr"], word).replace("___", stem + "___" + word[len(stem + ending):], 1),
                               "en": s["en"], "options": shuffled(options, sid + "c"), "answer": ending, "explain": why})
-        answers = dedupe([s["hr"]] + s["alt"] + alternatives.ALSO.get(s["hr"], []))
+        same_words, with_subject = other_orders(s["hr"], s["en"], toks, sense)
+        assert not s["plain"] or sorted(words(s["plain"].lower())) == sorted(words(s["hr"].lower())), f"{sid}: plain has other words"
+        answers = dedupe([s["plain"] or s["hr"], s["hr"]] + s["alt"] + alternatives.ALSO.get(s["hr"], []) + same_words)
         if len(toks) >= 2:
             wrong = tiles_for(s, toks)
             assert len(toks) + len(wrong) >= (4 if len(toks) == 2 else len(toks) + 1), \
@@ -858,7 +901,7 @@ def chapter(num, points, tip, sentences, story=None):
                 exercises.append({**base, "id": f"{sid}.hear", "kind": "hear",
                                   "tiles": shuffled(toks + wrong, sid + "h"), "answers": [s["hr"]], "explain": why})
         translations = list(answers)
-        translations += [v for v in (with_pronoun(s["hr"], toks), with_past_pronoun(toks, s["hr"])) if v]
+        translations += [v for v in (with_pronoun(s["hr"], toks), with_past_pronoun(toks, s["hr"])) if v] + with_subject
         translations = alternatives.extra(s["hr"], translations, lambda w: (lex_entry(w) or (None, None, None))[1])
         exercises.append({**base, "id": f"{sid}.translate", "kind": "translate", "en": s["en"],
                           "answers": dedupe(translations + without_li(s["hr"], toks)), "explain": why})
@@ -879,6 +922,9 @@ def chapter(num, points, tip, sentences, story=None):
         assert x in ids, f"{cid}: no sentence '{x}' for a card"
         return ids[x]
 
+    # Quick checks are written with the right answer first. Here it moves, to each place about as often.
+    places = iter(shuffled(range(sum(bool(c["question"]) for p in points for c in p["teach"])), f"{cid} checks"))
+
     def card(c):
         out = {"text": c["text"]}
         if c["title"]:
@@ -888,7 +934,9 @@ def chapter(num, points, tip, sentences, story=None):
         if c["examples"]:
             out["examples"] = [example(x) for x in c["examples"]]
         if c["question"]:
-            out["question"] = {k: v for k, v in c["question"].items() if v is not None}
+            out["question"] = q = {k: v for k, v in c["question"].items() if v is not None}
+            q["options"] = [o for o in q["options"] if o != q["answer"]]
+            q["options"].insert(next(places) % (len(q["options"]) + 1), q["answer"])
         if c["de"]:
             out["compare"] = c["de"]
         if c["bite"] > 1:

@@ -102,7 +102,7 @@ struct FlagsView: View {
 
     var body: some View {
         let flags = store.progress.flags.sorted { $0.date > $1.date }
-        let open = flags.filter { !$0.isFixed(in: content.allChapters) }
+        let open = flags.filter { !$0.isFixed(in: content.allChapters, lexicon: content.analyzer.lexicon) }
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 if flags.isEmpty {

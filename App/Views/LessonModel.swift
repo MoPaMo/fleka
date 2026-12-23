@@ -92,11 +92,7 @@ final class LessonModel: ObservableObject {
         var pointLookup: [String: GrammarPoint] = [:]
         for point in allPoints { pointLookup[point.id] = point }
         points = pointLookup
-        var forms: [String: [[String]]] = [:]
-        for chapter in plan.chapters {
-            for (lemma, list) in chapter.forms ?? [:] { forms[lemma] = list }
-        }
-        lexicon = FormLexicon(forms)
+        lexicon = FormLexicon(chapters: plan.chapters)
         analyzer = ErrorAnalyzer(lexicon: lexicon, vocabulary: vocabulary)
         var lookup: [String: Sentence] = [:]
         for sentence in plan.chapters.flatMap(\.sentences) { lookup[sentence.id] = sentence }
@@ -472,7 +468,8 @@ final class LessonModel: ObservableObject {
                 case let .missingDiacritics(_, expected): return "Watch the letters with hooks: \(expected)"
                 case let .cSwap(_, expected): return "č and ć are different letters: \(expected)"
                 case let .typo(_, expected): return "Small typo: \(expected)"
-                case let .wordOrder(expected): return "Correct! The usual order is: \(expected)"
+                case let .wordOrder(expected):
+                    return exercise.mode == .listen ? "Right words! You heard: \(expected)" : "Correct! The usual order is: \(expected)"
                 }
             }
             let solution = notes.isEmpty ? nil : result.closestAnswer
@@ -486,7 +483,9 @@ final class LessonModel: ObservableObject {
         if result.wordOrderOnly {
             lines.append(Self.orderHint(result.closestAnswer))
         }
-        if let explain = exercise.explain { lines.append(explain) }
+        // A made-up form from another lesson, Pisam for Pišem: that lesson's rule says why.
+        let other = result.edits.compactMap { $0.typed.flatMap(lexicon.point(warningOf:)) }.first { !(exercise.points ?? []).contains($0) }
+        if let why = other.flatMap({ points[$0]?.rule }) ?? exercise.explain { lines.append(why) }
         return (result.closestAnswer, lines)
     }
 

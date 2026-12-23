@@ -21,6 +21,7 @@ final class ContentTests: XCTestCase {
     func testEveryExerciseIsConsistent() throws {
         for chapter in try loadChapters() {
             let pointIDs = Set(chapter.grammarPoints.map(\.id))
+            let lexicon = chapter.lexicon
             XCTAssertEqual(Set(chapter.exercises.map(\.id)).count, chapter.exercises.count, "\(chapter.id): duplicate ids")
             for exercise in chapter.exercises {
                 let label = "\(exercise.id)"
@@ -70,7 +71,7 @@ final class ContentTests: XCTestCase {
                     }
                     fallthrough
                 default:
-                    let result = AnswerChecker.check(sentence.hr, accepted: exercise.acceptedAnswers, lexicon: chapter.lexicon)
+                    let result = AnswerChecker.check(sentence.hr, accepted: exercise.acceptedAnswers, lexicon: lexicon)
                     XCTAssertTrue(result.accepted, "\(label): the sentence itself is not accepted")
                 }
             }
@@ -124,6 +125,51 @@ final class ContentTests: XCTestCase {
                         XCTAssertTrue(question.options.contains(question.answer), "\(point.id): answer not among options")
                         XCTAssertEqual(Set(question.options).count, question.options.count, "\(point.id): duplicate options")
                     }
+                }
+            }
+        }
+    }
+
+    /// Nobody should learn that it's always the first one.
+    func testQuickChecksDoNotGiveTheAnswerAway() throws {
+        for chapter in try loadChapters() {
+            let questions = chapter.grammarPoints.flatMap { $0.teach ?? [] }.compactMap(\.question)
+            let first = questions.filter { $0.options.first == $0.answer }.count
+            XCTAssertLessThanOrEqual(abs(2 * first - questions.count), 3, "\(chapter.id): first in \(first) of \(questions.count)")
+        }
+    }
+
+    /// What a tap exercise offers as wrong stays wrong when you type it, with or without hooks, and when it's a tile.
+    func testMistakesTheLessonsWarnOfAreNeverTypos() throws {
+        let chapters = try loadChapters()
+        let lexicon = FormLexicon(chapters: chapters)
+        func check(_ text: String, _ item: Exercise) {
+            let result = AnswerChecker.check(text, accepted: item.acceptedAnswers, lexicon: lexicon)
+            let isTypo = result.flags.contains { if case .typo = $0 { return true } else { return false } }
+            XCTAssertFalse(isTypo, "\(item.id): '\(text)' passes as a typo")
+        }
+        for chapter in chapters {
+            var written: [String: Exercise] = [:]
+            for item in chapter.exercises where item.type == .translate { written[item.sentence ?? ""] = item }
+            for exercise in chapter.exercises {
+                guard let id = exercise.sentence, let item = written[id] else { continue }
+                switch exercise.type {
+                case .pickForm?, .chips?:
+                    for option in exercise.options ?? [] where option != exercise.answer {
+                        let wrong = Blank.fill(exercise.prompt ?? "", with: option).sentence
+                        check(wrong, item)
+                        check(Normalizer.folded(wrong), item)
+                    }
+                case .build?:
+                    let words = Normalizer.displayTokens(chapter.sentence(id)?.hr ?? "")
+                    for tile in exercise.tiles ?? [] where !words.contains(tile) {
+                        for (index, word) in words.enumerated() where word.count >= AnswerChecker.minTypoLength && abs(word.count - tile.count) < 2 {
+                            var built = words
+                            built[index] = tile
+                            check(built.joined(separator: " "), exercise)
+                        }
+                    }
+                default: continue
                 }
             }
         }

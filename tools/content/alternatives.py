@@ -50,6 +50,7 @@ ALSO = {
     "Vruće je, trebam vodu.": ["Vruće je, treba mi voda."],
     "Jako puše vjetar.": ["Puše jak vjetar."],
     "Danas je hladno.": ["Hladno je danas."],
+    "Danas je lijepo, idemo na plažu.": ["Lijepo je danas, idemo na plažu."],
     "Danas je oblačno.": ["Oblačno je danas."],
     "Danas je jako hladno.": ["Jako je hladno danas."],
     "Malo je hladno.": ["Pomalo je hladno."],
@@ -84,6 +85,20 @@ ALSO = {
     "Goran kuha odlično.": ["Goran kuha jako dobro.", "Goran kuha stvarno dobro."],
     "Ivan vozi sporo.": ["Ivan vozi polako."],
     "Ivan puno radi.": ["Ivan mnogo radi."],
+    # Two words for cake: both fit all of these.
+    "Torta je slatka.": ["Kolač je sladak."],
+    "Baka daje Ivanu kolač.": ["Baka daje Ivanu tortu."],
+    "Ivan daje baki kolač.": ["Ivan daje baki tortu."],
+    "Bakin kolač je odličan.": ["Bakina torta je odlična.", "Bakina je torta odlična."],
+    "Baka nam peče kolač.": ["Baka nam peče tortu."],
+    "Baka im daje kolač.": ["Baka im daje tortu."],
+    "Baka je pekla kolač.": ["Baka je pekla tortu."],
+    "Baka nam je pekla kolač.": ["Baka nam je pekla tortu."],
+    "Tko je jeo moj kolač?": ["Tko je jeo moju tortu?"],
+    "Kolači su slatki.": ["Torte su slatke."],
+    "Baka peče kolače.": ["Baka peče torte."],
+    "Ovi kolači su dobri.": ["Ove torte su dobre.", "Ove su torte dobre."],
+    "Fleka je jeo tri kolača.": ["Fleka je jeo tri torte."],
     # EC 12
     "Pivo, molim Vas.": ["Jedno pivo, molim Vas.", "Pivo, molim.", "Jedno pivo, molim.", "Molim Vas pivo.", "Molim Vas jedno pivo.",
                          "Molim jedno pivo."],
@@ -152,6 +167,9 @@ ALSO = {
     "Pas moje sestre voli ribu.": ["Sestrin pas voli ribu."],
     "Pas mog susjeda uvijek pjeva.": ["Susjedov pas uvijek pjeva."],
     "To je auto mog prijatelja.": ["To je prijateljev auto."],
+    # EC 25-29: te is those here, so it stays in its place.
+    "Ne znam te riječi.": ["Ja ne znam te riječi."],
+    "Ne poznajem te ljude.": ["Ja ne poznajem te ljude."],
 }
 
 # One-word twins. Each pair is tried on every answer that has the first word.

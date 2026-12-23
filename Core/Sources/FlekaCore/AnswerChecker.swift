@@ -8,18 +8,55 @@ public struct FormLexicon: Sendable, Equatable {
     }
 
     private var byForm: [String: [Analysis]] = [:]
+    /// The same forms without hooks, for what's typed without them: salica is a form of šalica too.
+    private var byFolded: [String: [Analysis]] = [:]
+    /// The other words the course shows, without hooks.
+    private var otherWords: Set<String> = []
+    /// Wrong options that are none of these, without hooks, and the grammar point that warns of them: gladana for gladna.
+    private var madeUp: [String: String] = [:]
 
     public init(_ forms: [String: [[String]]] = [:]) {
         for (lemma, entries) in forms {
             for entry in entries where entry.count >= 2 {
                 let form = Normalizer.basic(entry[0])
-                byForm[form, default: []].append(Analysis(lemma: lemma, tags: entry[1]))
+                let analysis = Analysis(lemma: lemma, tags: entry[1])
+                byForm[form, default: []].append(analysis)
+                byFolded[Normalizer.folded(form), default: []].append(analysis)
             }
+        }
+    }
+
+    /// Everything these chapters show: forms, words, and the mistakes their exercises warn of.
+    public init(chapters: [Chapter]) {
+        var forms: [String: [[String]]] = [:]
+        for chapter in chapters { forms.merge(chapter.forms ?? [:]) { $1 } }
+        self.init(forms)
+        for word in chapters.flatMap({ $0.words ?? [] }) { otherWords.formUnion(Normalizer.foldedTokens(word.form)) }
+        var seen: Set<String> = []
+        for (options, answer, point) in chapters.flatMap(\.choices) {
+            let new = options.filter { seen.insert($0).inserted }.flatMap(Normalizer.foldedTokens).filter { !knows($0) }
+            // A question with an English answer has no Croatian forms to choose from.
+            if new.isEmpty || !Normalizer.foldedTokens(answer).allSatisfy(knows) { continue }
+            for word in new { madeUp[word] = point }
         }
     }
 
     public func analyses(of form: String) -> [Analysis] {
         byForm[Normalizer.basic(form)] ?? []
+    }
+
+    /// What a typed word may be, hooks or not.
+    func analyses(typed word: String) -> [Analysis] {
+        byFolded[Normalizer.folded(word)] ?? []
+    }
+
+    /// The grammar point whose exercises offer this made-up form as a wrong option.
+    public func point(warningOf word: String) -> String? { madeUp[Normalizer.folded(word)] }
+
+    /// True for every word the course shows, right or wrong: typing one instead of another is a mistake, not a typo.
+    func knows(_ word: String) -> Bool {
+        let folded = Normalizer.folded(word)
+        return byFolded[folded] != nil || otherWords.contains(folded) || madeUp[folded] != nil
     }
 
     public var isEmpty: Bool { byForm.isEmpty }
@@ -115,29 +152,40 @@ public enum AnswerChecker {
             return CheckResult(accepted: true, closestAnswer: hit, flags: flags, diagnoses: [], wrongWordIndices: [], wordOrderOnly: false)
         }
 
-        // 3. Word-level comparison with the closest answer.
         let typedWords = Normalizer.tokens(input)
         let typedShown = Normalizer.displayTokens(input)
         let typedFoldedWords = typedWords.map(Normalizer.folded)
-        var best: (answer: String, ops: [EditOp], cost: Int) = (first, [], Int.max)
+
+        // 3. The same words in another order. Every accepted answer counts here: the closest one may need another word.
+        let sameWords = accepted.map { (answer: $0, words: Normalizer.foldedTokens($0)) }
+            .filter { $0.words.sorted() == typedFoldedWords.sorted() }
+        if let hit = sameWords.first(where: { freeOrderAllowed(typed: typedFoldedWords, expected: $0.words) }) {
+            return CheckResult(accepted: true, closestAnswer: hit.answer, flags: [.wordOrder(expected: hit.answer)],
+                               diagnoses: [], wrongWordIndices: [], wordOrderOnly: true)
+        }
+        func misplaced(_ words: [String]) -> [Int] { words.indices.filter { typedFoldedWords[$0] != words[$0] } }
+        if let nearest = sameWords.min(by: { misplaced($0.words).count < misplaced($1.words).count }) {
+            return CheckResult(accepted: false, closestAnswer: nearest.answer, flags: [], diagnoses: [],
+                               wrongWordIndices: misplaced(nearest.words), wordOrderOnly: true)
+        }
+
+        // 4. Word-level comparison with the closest answer. If two are as close, a word in the wrong form or with a typo
+        // counts as closer than another word: torta is a slip for tortu, not for kolač.
+        var best: (answer: String, ops: [EditOp], cost: Int, slips: Int) = (first, [], Int.max, 0)
         for answer in accepted {
-            let ops = align(typedFoldedWords, Normalizer.foldedTokens(answer))
+            let words = Normalizer.tokens(answer)
+            let ops = align(typedFoldedWords, words.map(Normalizer.folded))
             let cost = ops.filter { !$0.isMatch }.count
-            if cost < best.cost { best = (answer, ops, cost) }
+            guard cost <= best.cost else { continue }
+            let slips = ops.filter { op in
+                guard case let .substitute(i, j) = op else { return false }
+                return diagnose(typed: typedWords[i], expected: words[j], lexicon: lexicon) != nil
+                    || isTypo(typed: typedWords[i], expected: words[j], lexicon: lexicon)
+            }.count
+            if cost < best.cost || slips > best.slips { best = (answer, ops, cost, slips) }
         }
         let expectedWords = Normalizer.tokens(best.answer)
         let expectedShown = Normalizer.displayTokens(best.answer)
-        let expectedFoldedWords = expectedWords.map(Normalizer.folded)
-
-        if typedFoldedWords.count == expectedFoldedWords.count,
-           typedFoldedWords.sorted() == expectedFoldedWords.sorted() {
-            if freeOrderAllowed(typed: typedFoldedWords, expected: expectedFoldedWords) {
-                return CheckResult(accepted: true, closestAnswer: best.answer, flags: [.wordOrder(expected: best.answer)],
-                                   diagnoses: [], wrongWordIndices: [], wordOrderOnly: true)
-            }
-            let wrong = typedFoldedWords.indices.filter { typedFoldedWords[$0] != expectedFoldedWords[$0] }
-            return CheckResult(accepted: false, closestAnswer: best.answer, flags: [], diagnoses: [], wrongWordIndices: wrong, wordOrderOnly: true)
-        }
 
         var diagnoses: [Diagnosis] = []
         var wrong: [Int] = []
@@ -231,7 +279,8 @@ public enum AnswerChecker {
     // MARK: - Diagnosis
 
     static func diagnose(typed: String, expected: String, lexicon: FormLexicon) -> Diagnosis? {
-        let typedAnalyses = lexicon.analyses(of: typed)
+        guard Normalizer.folded(typed) != Normalizer.folded(expected) else { return nil }
+        let typedAnalyses = lexicon.analyses(typed: typed)
         let expectedAnalyses = lexicon.analyses(of: expected)
         for e in expectedAnalyses {
             if let t = typedAnalyses.first(where: { $0.lemma == e.lemma && $0.tags != e.tags }) {
@@ -242,7 +291,7 @@ public enum AnswerChecker {
     }
 
     static func isTypo(typed: String, expected: String, lexicon: FormLexicon) -> Bool {
-        guard expected.count >= minTypoLength, lexicon.analyses(of: typed).isEmpty else { return false }
+        guard expected.count >= minTypoLength, !lexicon.knows(typed) else { return false }
         return levenshtein(Array(Normalizer.folded(typed)), Array(Normalizer.folded(expected))) == 1
     }
 

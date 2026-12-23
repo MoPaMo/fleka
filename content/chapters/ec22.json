@@ -56,9 +56,9 @@
      "question": {
       "prompt": "*Ti mi pišeš.* Who is writing?",
       "options": [
-       "you",
        "I",
-       "we"
+       "we",
+       "you"
       ],
       "answer": "you",
       "explain": "ti stands first and the verb ends in -š: *you* are writing, *to me*."
@@ -160,8 +160,8 @@
      "question": {
       "prompt": "*I'm helping them.* Pomažem ___.",
       "options": [
-       "im",
-       "ih"
+       "ih",
+       "im"
       ],
       "answer": "im",
       "explain": "You remember: pomagati is helping *to* someone. So im, like ihnen."
@@ -193,8 +193,8 @@
      "question": {
       "prompt": "*Ana is giving it to me.* (the present) Ana ___ daje.",
       "options": [
-       "mi ga",
-       "ga mi"
+       "ga mi",
+       "mi ga"
       ],
       "answer": "mi ga",
       "explain": "First the person who gets it, then the thing: mi ga."
@@ -208,8 +208,8 @@
       "prompt": "*knjiga*: Dajem ti ___.",
       "en": "I'm giving it to you.",
       "options": [
-       "ju",
-       "ga"
+       "ga",
+       "ju"
       ],
       "answer": "ju",
       "explain": "knjiga is feminine: ju. Some people say je instead."
@@ -243,8 +243,8 @@
       "prompt": "The bus is coming around the corner. Evo ___!",
       "en": "Here's the bus!",
       "options": [
-       "autobusa",
-       "autobus"
+       "autobus",
+       "autobusa"
       ],
       "answer": "autobusa",
       "explain": "evo takes the of-form: autobus**a**."
@@ -271,8 +271,8 @@
      "question": {
       "prompt": "You and Ana arrive at last. You call:",
       "options": [
-       "Evo nas!",
-       "Evo nam!"
+       "Evo nam!",
+       "Evo nas!"
       ],
       "answer": "Evo nas!",
       "explain": "Here we are: nas."
@@ -322,8 +322,8 @@
       "prompt": "The shop is out of coffee: Nema ___.",
       "en": "There's no coffee.",
       "options": [
-       "kave",
-       "kavu"
+       "kavu",
+       "kave"
       ],
       "answer": "kave",
       "explain": "Nothing *of* it is left, so to speak: kav**e**."
@@ -336,8 +336,8 @@
      "question": {
       "prompt": "*Danas nema škole.* What do the children do?",
       "options": [
-       "They stay at home.",
-       "They go to school."
+       "They go to school.",
+       "They stay at home."
       ],
       "answer": "They stay at home.",
       "explain": "There's no school today."
@@ -364,8 +364,8 @@
      "question": {
       "prompt": "*Gdje je Ana?* You look around. ___",
       "options": [
-       "Nema je.",
-       "Nije je."
+       "Nije je.",
+       "Nema je."
       ],
       "answer": "Nema je.",
       "explain": "She isn't here: nema, and *her* is je, as after evo."
@@ -1615,7 +1615,8 @@
     "kolač"
    ],
    "answers": [
-    "Baka nam peče kolač."
+    "Baka nam peče kolač.",
+    "Baka nam peče tortu."
    ],
    "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
@@ -1649,7 +1650,8 @@
    "kind": "translate",
    "en": "Grandma is baking us a cake.",
    "answers": [
-    "Baka nam peče kolač."
+    "Baka nam peče kolač.",
+    "Baka nam peče tortu."
    ],
    "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
@@ -3393,6 +3395,7 @@
    "en": "I don't know them.",
    "answers": [
     "Ne poznajem ih.",
+    "Ja ih ne poznajem.",
     "Ja ne poznajem ih."
    ],
    "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
@@ -3497,7 +3500,8 @@
     "kolač"
    ],
    "answers": [
-    "Baka im daje kolač."
+    "Baka im daje kolač.",
+    "Baka im daje tortu."
    ],
    "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
   },
@@ -3531,7 +3535,8 @@
    "kind": "translate",
    "en": "Grandma is giving them some cake.",
    "answers": [
-    "Baka im daje kolač."
+    "Baka im daje kolač.",
+    "Baka im daje tortu."
    ],
    "explain": "To him is mu, to her joj, to them im. They go second too: Ivan joj piše."
   },
@@ -3663,7 +3668,8 @@
    "en": "I'm sending it to you. (the present, to a friend)",
    "answers": [
     "Šaljem ti ga.",
-    "Ja ti šaljem ga."
+    "Ja ti šaljem ga.",
+    "Ja ti ga šaljem."
    ],
    "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
   },
@@ -3925,7 +3931,8 @@
    "answers": [
     "Dajem ti ju.",
     "Dajem ti je.",
-    "Ja ti dajem ju."
+    "Ja ti dajem ju.",
+    "Ja ti ju dajem."
    ],
    "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
   },
@@ -6677,7 +6684,8 @@
    "kind": "translate",
    "en": "I don't understand you. (to a friend)",
    "answers": [
-    "Ne razumijem te."
+    "Ne razumijem te.",
+    "Ja te ne razumijem."
    ],
    "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
   },
@@ -7447,7 +7455,8 @@
     "ti"
    ],
    "answers": [
-    "Danas ti ga ne dajem."
+    "Danas ti ga ne dajem.",
+    "Ne dajem ti ga danas."
    ],
    "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
   },
@@ -7482,7 +7491,10 @@
    "kind": "translate",
    "en": "Today I'm not giving it to you. (the key, to a friend)",
    "answers": [
-    "Danas ti ga ne dajem."
+    "Danas ti ga ne dajem.",
+    "Ne dajem ti ga danas.",
+    "Ja ti ga danas ne dajem.",
+    "Ja ti ga ne dajem danas."
    ],
    "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
   },

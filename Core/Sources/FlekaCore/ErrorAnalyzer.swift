@@ -78,9 +78,7 @@ public struct ErrorAnalyzer: Sendable {
 
     /// One analyzer for the whole course.
     public init(chapters: [Chapter]) {
-        var forms: [String: [[String]]] = [:]
-        for chapter in chapters { forms.merge(chapter.forms ?? [:]) { $1 } }
-        self.init(lexicon: FormLexicon(forms), vocabulary: Vocabulary(chapters: chapters))
+        self.init(lexicon: FormLexicon(chapters: chapters), vocabulary: Vocabulary(chapters: chapters))
     }
 
     public init(lexicon: FormLexicon, vocabulary: Vocabulary) {
@@ -156,6 +154,12 @@ public struct ErrorAnalyzer: Sendable {
         }
         let answer = exercise.acceptedAnswers.first
         let points = Set(exercise.points ?? [])
+        /// A made-up form (pasa for psa) still shows which form was needed.
+        func missed(_ right: String, about point: String?) -> String? {
+            guard let point, taught.contains(point) else { return nil }
+            let needed = skill(of: right, points: points)
+            return needed.flatMap { Skill.with(id: $0) }?.points.contains(point) == true ? needed : SpotKey.point(point).raw
+        }
 
         if exercise.type == .picture {
             let lemma = vocabulary.pictured(in: exercise)?.lemma
@@ -187,17 +191,13 @@ public struct ErrorAnalyzer: Sendable {
             guard let typed, let option = exercise.answer else { return [Finding(key: point, cause: .unclear)] }
             let prompt = exercise.prompt ?? ""
             let wrong = Blank.fill(prompt, with: typed).word, right = Blank.fill(prompt, with: option).word
-            // A made-up form (pasa for psa) still shows which form was needed.
             let found = classify(typed: wrong, expected: right, points: points)
             var key = usable(found?.key)
-            if key == nil, let needed = skill(of: right, points: points), let main = exercise.points?.first,
-               Skill.with(id: needed)?.points.contains(main) == true, lexicon.analyses(of: wrong).isEmpty {
-                key = needed
-            }
+            if key == nil, lexicon.analyses(of: wrong).isEmpty { key = missed(right, about: exercise.points?.first) }
             return [Finding(key: key ?? point, cause: .choice, typed: wrong, expected: right, confusedWith: found?.confusedWith)]
         default:
             guard let result else { return [Finding(key: point, cause: .unclear, typed: typed, expected: answer)] }
-            return sentenceFindings(exercise, typed: typed, result: result, point: point, usable: usable)
+            return sentenceFindings(exercise, typed: typed, result: result, point: point, usable: usable, missed: missed)
         }
     }
 
@@ -214,7 +214,7 @@ public struct ErrorAnalyzer: Sendable {
     }
 
     private func sentenceFindings(_ exercise: Exercise, typed: String?, result: CheckResult, point: String?,
-                                  usable: (String?) -> String?) -> [Finding] {
+                                  usable: (String?) -> String?, missed: (String, String?) -> String?) -> [Finding] {
         let words = Normalizer.displayTokens(result.closestAnswer)
         let points = Set(exercise.points ?? [])
         if result.wordOrderOnly {
@@ -242,6 +242,9 @@ public struct ErrorAnalyzer: Sendable {
                 add(Finding(key: nil, cause: .spelling, typed: edit.typed, expected: edit.expected))
             } else if let found = classify(typed: edit.typed, expected: edit.expected, points: points), let key = usable(found.key) {
                 add(Finding(key: key, cause: .little, typed: edit.typed, expected: edit.expected))
+            } else if let typed = edit.typed, let expected = edit.expected, let lesson = lexicon.point(warningOf: typed),
+                      AnswerChecker.levenshtein(Array(Normalizer.folded(typed)), Array(Normalizer.folded(expected))) <= 2 {
+                add(Finding(key: missed(expected, lesson) ?? point, cause: .form, typed: typed, expected: expected))
             } else if let expected = edit.expected {
                 let lemma = vocabulary.entry(expected)?.lemma
                 let key = isLexical ? point : lemma.map { SpotKey.word($0).raw } ?? point

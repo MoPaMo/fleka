@@ -121,7 +121,7 @@ final class ContentStore: ObservableObject {
 
     /// Takes flagged items out of practice, except those an update has fixed.
     func hide(_ flags: [ItemFlag]) {
-        let open = flags.filter { !$0.isFixed(in: allChapters) }
+        let open = flags.filter { !$0.isFixed(in: allChapters, lexicon: analyzer.lexicon) }
         chapters = allChapters.map { $0.hiding(open) }
     }
 

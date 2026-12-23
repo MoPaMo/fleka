@@ -54,12 +54,13 @@ public struct ItemFlag: Codable, Sendable, Equatable, Identifiable {
     }
 
     /// Fixed once an update changed the item, or accepts your answer. The item then comes back.
-    public func isFixed(in chapters: [Chapter]) -> Bool {
+    /// `lexicon` is the whole course's: it judges the answer as a lesson does.
+    public func isFixed(in chapters: [Chapter], lexicon: FormLexicon) -> Bool {
         for chapter in chapters {
             guard let item = chapter.exercises.first(where: { $0.id == exercise }) else { continue }
             if ItemFlag.content(of: item, sentence: chapter.sentence(sentence)) != content { return true }
             if reason == .answer, let typed {
-                return AnswerChecker.check(typed, accepted: item.acceptedAnswers, lexicon: chapter.lexicon).accepted
+                return AnswerChecker.check(typed, accepted: item.acceptedAnswers, lexicon: lexicon).accepted
             }
             return false
         }

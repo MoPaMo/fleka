@@ -68,6 +68,25 @@ final class AnswerCheckerTests: XCTestCase {
         XCTAssertEqual(r.flags, [.typo(typed: "Zagrb", expected: "Zagreb")])
     }
 
+    func testAWrongFormWithoutHooksIsNotATypo() {
+        let lexicon = FormLexicon(["šalica": [["šalica", "N sg"], ["šalicu", "A sg"]]])
+        let r = AnswerChecker.check("Trazim salica", accepted: ["Tražim šalicu."], lexicon: lexicon)
+        XCTAssertFalse(r.accepted)
+        XCTAssertEqual(r.diagnoses.first?.message, "**salica** is the dictionary form. You need the object form: **šalicu**.")
+        XCTAssertTrue(AnswerChecker.check("Trazim salicu", accepted: ["Tražim šalicu."], lexicon: lexicon).accepted)
+    }
+
+    func testOrderIsComparedWithEveryAcceptedAnswer() {
+        // The closest answer needs another word; one further off has the same words.
+        let marko = AnswerChecker.check("Marko čeka sestru", accepted: ["Sestru čeka Marko.", "Marko čeka moju sestru."])
+        XCTAssertTrue(marko.accepted)
+        XCTAssertTrue(AnswerChecker.check("Ja idem na sastanak sutra", accepted: ["Sutra idem na sastanak.", "Ja sutra idem na sastanak."]).accepted)
+        let se = AnswerChecker.check("Ja ne brijem se", accepted: ["Ne brijem se.", "Ja se ne brijem."])
+        XCTAssertFalse(se.accepted)
+        XCTAssertTrue(se.wordOrderOnly)
+        XCTAssertEqual(se.closestAnswer, "Ja se ne brijem.")
+    }
+
     func testLocationInsteadOfDestinationIsDiagnosed() {
         let r = AnswerChecker.check("Idem u Zagrebu", accepted: ["Idem u Zagreb."], lexicon: lexicon)
         XCTAssertFalse(r.accepted)

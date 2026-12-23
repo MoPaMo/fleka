@@ -25,7 +25,27 @@ public struct Chapter: Codable, Sendable, Identifiable, Equatable {
         return sentences.first { $0.id == id }
     }
 
-    public var lexicon: FormLexicon { FormLexicon(forms ?? [:]) }
+    public var lexicon: FormLexicon { FormLexicon(chapters: [self]) }
+
+    /// The words you choose from, by tapping: the options, the right one, and the grammar point they're about.
+    var choices: [(options: [String], answer: String, point: String)] {
+        var out: [(options: [String], answer: String, point: String)] = []
+        for point in grammarPoints {
+            for question in (point.teach ?? []).compactMap(\.question) { out.append((question.options, question.answer, point.id)) }
+        }
+        for exercise in exercises {
+            guard let point = exercise.points?.first, let answer = exercise.acceptedAnswers.first else { continue }
+            switch exercise.type {
+            case .pickForm?, .ask?: out.append((exercise.options ?? [], answer, point))
+            case .chips?:
+                let word = { Blank.fill(exercise.prompt ?? "", with: $0).word }
+                out.append(((exercise.options ?? []).map(word), word(answer), point))
+            case .build?: out.append((exercise.tiles ?? [], answer, point))
+            default: continue
+            }
+        }
+        return out
+    }
 }
 
 public struct GrammarPoint: Codable, Sendable, Identifiable, Equatable {

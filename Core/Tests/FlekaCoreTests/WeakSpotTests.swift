@@ -39,6 +39,20 @@ final class WeakSpotTests: XCTestCase {
         XCTAssertEqual(find("Ivan pije vodu.", for: "Ivan pije kavu.", points: ["ec03.a-u"]).map(\.key), ["word:kava"])
     }
 
+    func testAMadeUpFormCountsAgainstTheRuleThatWarnsOfIt() {
+        let gladana = find("Ana je gladana.", for: "Ana je gladna.", points: ["ec11.fleeting"])
+        XCTAssertEqual(gladana.map(\.key), ["agree-fem"])
+        XCTAssertEqual(gladana.map(\.cause), [.form])
+        // The same as when you tap it.
+        let tapped = Self.chapters.flatMap(\.exercises).first { $0.type == .pickForm && $0.answer == "gladna" && $0.options?.contains("gladana") == true }
+        XCTAssertEqual(tapped.map { analyzer.findings(for: $0, typed: "gladana", result: nil, known: Self.allPoints).map(\.key) }, ["agree-fem"])
+        // A spelling mistake in another lesson goes to the spelling rule, not to this one.
+        let mljeko = find("Trebam mljeko.", for: "Trebam mlijeko.", points: ["ec05.no-change"])
+        XCTAssertEqual(mljeko.first?.key?.hasPrefix("point:ec01."), true)
+        let early = find("Ana je gladana.", for: "Ana je gladna.", points: ["ec10.fem"], known: ["ec10.fem"])
+        XCTAssertEqual(early.map(\.key), ["point:ec10.fem"])
+    }
+
     func testUntaughtRulesFallBackToThePoint() {
         let found = find("Riba je velik.", for: "Riba je velika.", points: ["ec08.je"], known: ["ec08.je"])
         XCTAssertEqual(found.map(\.key), ["point:ec08.je"])

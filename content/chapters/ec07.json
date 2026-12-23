@@ -90,8 +90,8 @@
      "question": {
       "prompt": "*Ivan is waking up.*",
       "options": [
-       "Ivan se budi.",
-       "Ivan budi se."
+       "Ivan budi se.",
+       "Ivan se budi."
       ],
       "answer": "Ivan se budi.",
       "explain": "se always goes second, whatever comes first."
@@ -141,8 +141,8 @@
      "question": {
       "prompt": "*Zovem se Ana.* What does it mean?",
       "options": [
-       "My name is Ana.",
-       "I'm calling Ana."
+       "I'm calling Ana.",
+       "My name is Ana."
       ],
       "answer": "My name is Ana.",
       "explain": "I call myself Ana. The name stays as it is. *Zovem Anu* is *I'm calling Ana*."
@@ -208,8 +208,8 @@
      "question": {
       "prompt": "*The window is opening.*",
       "options": [
-       "Prozor se otvara.",
-       "Prozor otvara."
+       "Prozor otvara.",
+       "Prozor se otvara."
       ],
       "answer": "Prozor se otvara.",
       "explain": "The window isn't opening anything. When it happens on its own, add se."
@@ -242,8 +242,8 @@
       "prompt": "Ivan igra ___.",
       "en": "Ivan plays basketball.",
       "options": [
-       "košarku",
-       "košarka"
+       "košarka",
+       "košarku"
       ],
       "answer": "košarku",
       "explain": "The game is the object: košarka → košarku."
@@ -3638,7 +3638,9 @@
    "en": "I'm coming back soon.",
    "answers": [
     "Uskoro se vraćam.",
-    "Vraćam se uskoro."
+    "Vraćam se uskoro.",
+    "Ja se uskoro vraćam.",
+    "Ja se vraćam uskoro."
    ],
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
   },
@@ -5252,7 +5254,8 @@
     "Danas"
    ],
    "answers": [
-    "Danas se ne brijem."
+    "Danas se ne brijem.",
+    "Ne brijem se danas."
    ],
    "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
@@ -5290,7 +5293,10 @@
    "kind": "translate",
    "en": "I'm not shaving today.",
    "answers": [
-    "Danas se ne brijem."
+    "Danas se ne brijem.",
+    "Ne brijem se danas.",
+    "Ja se danas ne brijem.",
+    "Ja se ne brijem danas."
    ],
    "explain": "se takes the second place: Ana se pere. Danas se brijem."
   },
