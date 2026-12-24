@@ -14,35 +14,10 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Model files
-        run: |
-          cat > files.py <<'PY'
-          import hashlib, json, os, sys, urllib.request
-          repo = "FluidInference/supertonic-3-coreml"
-          get = lambda u: urllib.request.urlopen(u, timeout=120).read()
-          info = json.loads(get(f"https://huggingface.co/api/models/{repo}")); rev = info["sha"]
-          print("REV", rev, info.get("lastModified"), (info.get("cardData") or {}).get("license"))
-          tree, url = [], f"https://huggingface.co/api/models/{repo}/tree/{rev}?recursive=1&limit=1000"
-          while url:
-              r = urllib.request.urlopen(url, timeout=120); tree += json.loads(r.read())
-              link = r.headers.get("Link", ""); url = link.split("<")[1].split(">")[0] if 'rel="next"' in link else None
-          want = ("DurationPredictor_v2.mlmodelc/", "TextEncoder_v2.mlmodelc/", "Vocoder.mlmodelc/", "VectorEstimatorVariants/VectorEstimator_v2_L128_int8.mlmodelc/")
-          single = ("tts.json", "unicode_indexer.json", "voice_styles/F1.json", "voice_styles/M1.json")
-          for f in sorted(t["path"] for t in tree if t["type"] == "file"):
-              if f.startswith(want) or f in single:
-                  data = get(f"https://huggingface.co/{repo}/resolve/{rev}/{f}"); path = os.path.join("model", f)
-                  os.makedirs(os.path.dirname(path), exist_ok=True); open(path, "wb").write(data)
-                  print("FILE", f, len(data), hashlib.sha256(data).hexdigest())
-          print("TOP", sorted({t["path"].split("/")[0] for t in tree}))
-          for m in want:
-              meta = json.load(open(os.path.join("model", m, "metadata.json")))[0]
-              print("IO", m, [(i["name"], i.get("dataType"), i.get("shape")) for i in meta["inputSchema"]], "->", [(i["name"], i.get("dataType"), i.get("shape")) for i in meta["outputSchema"]], meta.get("availability"))
-          PY
-          python3 files.py
       - run: |
           mkdir -p clips/supertonic-swift
           cd tools/voicecheck/swift && swift build -c release 2>&1 | grep -E "error|warning: (var|unused)|Build" | tail -30
-          .build/release/Harness ../lines.json "$GITHUB_WORKSPACE/clips/supertonic-swift" "$GITHUB_WORKSPACE/model"
+          .build/release/Harness ../lines.json "$GITHUB_WORKSPACE/clips/supertonic-swift"
       - uses: actions/upload-artifact@v4
         with: { name: clips-supertonic-swift, path: clips/supertonic-swift }
 
