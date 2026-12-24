@@ -161,13 +161,7 @@ async def live(model, clips):
 
 def main():
     rows = [json.loads(line) for line in open(os.path.join(os.path.dirname(__file__), "requests.jsonl"), encoding="utf-8")]
-    judged = [r for r in rows if r["group"] == "J"]
-    with ThreadPoolExecutor(2) as pool:
-        for job in [pool.submit(run, "gemini-3.1-flash-lite", rows), pool.submit(run, "gemini-3.5-flash-lite", judged)]:
-            try:
-                job.result()
-            except Exception as e:
-                print("failed:", repr(e), flush=True)
+    run("gemini-3.1-flash-lite", rows)
 
 
 main()
