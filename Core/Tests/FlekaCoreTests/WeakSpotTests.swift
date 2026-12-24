@@ -181,17 +181,25 @@ final class WeakSpotTests: XCTestCase {
         progress.finish(summary, now: day(n), calendar: calendar)
     }
 
-    func testThreeDifferentSentencesMakeAPattern() {
+    func testARuleMissedInTwoSentencesMakesAPattern() {
         var progress = CourseProgress()
-        lesson(["a", "a", "b"], right: false, on: 0, into: &progress)
-        XCTAssertTrue(progress.weakSpots(calendar: calendar).isEmpty, "two sentences aren't a pattern")
-        lesson(["c"], right: false, on: 1, into: &progress)
+        lesson(["a", "a"], right: false, on: 0, into: &progress)
+        XCTAssertTrue(progress.weakSpots(calendar: calendar).isEmpty, "one sentence isn't a pattern")
+        lesson(["b", "c"], right: false, on: 1, into: &progress)
         let spot = progress.weakSpots(calendar: calendar).first
         XCTAssertEqual(spot?.key, "acc-live")
         XCTAssertEqual(spot?.wrong, 4)
         XCTAssertEqual(spot?.confusedWith, "nom")
         XCTAssertEqual(progress.errors(for: "acc-live").map(\.sentence), ["c", "b", "a"])
         XCTAssertNil(progress.spots["word:brat"], "words are only followed after an error")
+    }
+
+    func testPatternsOnFileAreFlagged() {
+        var progress = CourseProgress()
+        lesson(["a", "b"], right: false, on: 0, into: &progress)
+        progress.spots["acc-live"]?.weakSince = nil
+        progress.flagPatterns(now: day(1), calendar: calendar)
+        XCTAssertEqual(progress.weakSpots(calendar: calendar).map(\.key), ["acc-live"])
     }
 
     func testGivingUpAloneIsNoPattern() {

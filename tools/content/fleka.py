@@ -16,6 +16,7 @@ import json
 import os
 import random
 import re
+from collections import Counter
 import zlib
 
 import alternatives
@@ -802,31 +803,39 @@ def kind_swaps(en, kinds=KINDS):
                 continue
             if item == "coming" and re.match(" (back|from)", en[m.end():]):  # nobody is leaving back from work
                 continue
+            if (item == "leaving" and en[m.end():].startswith(" for")) or (item == "laughing" and en[m.end():].startswith(" at")):
+                continue  # nobody is coming for Rijeka, or crying at Ivan
             others = [o for o in kind if o != item and not re.search(r"(?<![\w'])" + re.escape(o) + r"(?![\w'])", en)]
             if re.match(r" ([a-z]+ )?[a-z]+s\b", en[m.end():]):
                 others = [o for o in others if o != "one"]  # not "one birds"
             for other in shuffled(others, en + item)[:2]:
                 before = en[:m.start()]
+                if re.search(r"\b([Tt]he|[Aa]n?) $", before) and re.match(r"(the|an?) ", other):
+                    continue  # not "the the cinema"
                 after = re.sub(r"\b(a|an) $", lambda x: ("an " if other[0].lower() in "aeiou" else "a "), before)
                 out.append((m.start(), after + other + en[m.end():]))
             break
     return [text for _, text in sorted(out, key=lambda x: -x[0])]
 
 
-def auto_meanings(s, others):
-    """Wrong meanings, the most telling first: another person, one word flipped or swapped for a neighbour,
-    then other sentences of the chapter that share words with this one."""
-    persons, out = [], []
-    hinted = "(" in s["en"]
-    for prefix, swaps in PERSON_SWAPS:
-        if s["en"].startswith(prefix) and prefix != "I " and not hinted:
-            rest = s["en"][len(prefix):]
-            singular = rest.startswith(("a ", "an "))
-            persons = [swap + rest for swap in swaps if not (singular and swap == "We're ")]
-            break
-    flipped = opposite(s["en"])
-    swapped = kind_swaps(s["en"])
-    out += persons[:1] + ([flipped] if flipped else []) + swapped[:1] + persons[1:] + swapped[1:]
+def variants(en):
+    """Sentences one change away: another person, one word flipped, one swapped for a neighbour. Most telling first."""
+    persons = []
+    if "(" not in en:
+        for prefix, swaps in PERSON_SWAPS:
+            if en.startswith(prefix) and prefix != "I ":
+                rest = en[len(prefix):]
+                singular = rest.startswith(("a ", "an "))
+                persons = [swap + rest for swap in swaps if not (singular and swap == "We're ")]
+                break
+    flipped = opposite(en)
+    swapped = kind_swaps(en)
+    out = dedupe(persons[:1] + ([flipped] if flipped else []) + swapped[:1] + persons[1:] + swapped[1:])
+    return [o for o in out if not re.search(r"n't\b.*\bbadly", o)]  # "doesn't see badly" says nothing
+
+
+def near_meanings(s, others):
+    """Other sentences of the chapter, those that share words with this one first, and a swapped name."""
 
     def content(text):
         return set(re.findall(r"[a-z']+", text.lower())) - STOP
@@ -843,8 +852,44 @@ def auto_meanings(s, others):
     alike = [o for o in others if shape(o) == shape(s["en"]) and o != s["en"]]
     pool = alike if len(alike) >= 2 else [o for o in others if o != s["en"]]
     near = sorted(pool, key=lambda o: (-closeness(o), zlib.crc32((s["en"] + o).encode("utf-8"))))
-    out += [o for o in near if closeness(o) >= 0.34] + kind_swaps(s["en"], NAME_KINDS) + near
-    return out
+    return [o for o in near if closeness(o) >= 0.34] + kind_swaps(s["en"], NAME_KINDS) + near
+
+
+def changed(a, b):
+    """The words of a that b no longer has, and the ones it has instead."""
+    def count(text):
+        return Counter(w for w in re.findall(r"[a-z'0-9-]+", text.lower()) if w not in ("a", "an"))
+    return set(count(a) - count(b)), set(count(b) - count(a))
+
+
+def wrong_meanings(s, others, sid):
+    """Two wrong meanings that don't give the right one away. If both are one change from it, it's the one "in the
+    middle" and you can pick it without reading the Croatian. So the middle one is the right one only a third of
+    the time; otherwise the second wrong meaning is a change of the first."""
+    en = s["en"]
+    def fair(o):
+        """She's healthy isn't a wrong reading of Ana is healthy."""
+        rest = re.sub(r"^(She's|He's) ", "", o)
+        return o != en and (rest == o or not re.fullmatch(r"[A-Z]\w+ is " + re.escape(rest), en))
+
+    firsts = dedupe([m for m in s["mean"] + variants(en) if fair(m)])
+    near = [o for o in near_meanings(s, others) if fair(o) and o not in firsts]
+    turn = zlib.crc32((sid + " turn").encode("utf-8")) % 3
+    # Both one change from the answer, in different places.
+    middle = next(([a, b] for a in firsts for b in firsts
+                   if a != b and not changed(en, a)[0] & changed(en, b)[0]), None)
+    # The second changes the first somewhere else, so it's two changes from the answer.
+    chain = next(([a, b] for a in firsts for b in variants(a)
+                  if fair(b) and b not in firsts and not changed(a, b)[0] & changed(en, a)[1]), None)
+    if turn == 0 and middle:
+        return middle
+    if chain:
+        return chain
+    # Only one thing to change: the pair that looks alike is the two wrong ones a third of the time.
+    pair = next(([o, v] for o in near for v in variants(o) if fair(v) and v != o), None)
+    if pair and (turn == 0 or not firsts):
+        return pair
+    return dedupe(firsts[:1] + near)[:2]
 
 
 def number_of(cid, hr):
@@ -905,10 +950,10 @@ def chapter(num, points, tip, sentences, story=None):
             base["note"] = s["note"]
         toks = words(s["hr"])
 
-        wrong_meanings = dedupe([m for m in s["mean"] + auto_meanings(s, english) if m != s["en"]])[:2]
-        if wrong_meanings:
+        wrong = wrong_meanings(s, english, sid)
+        if wrong:
             exercises.append({**base, "id": f"{sid}.meaning", "kind": "meaning", "prompt": s["hr"],
-                              "options": shuffled([s["en"]] + wrong_meanings, sid + "m"), "answer": s["en"],
+                              "options": shuffled([s["en"]] + wrong, sid + "m"), "answer": s["en"],
                               "explain": why})
         for k, (question, options, answer, explain) in enumerate(s["ask"], 1):
             assert answer in options and len(set(options)) == len(options), (sid, question)

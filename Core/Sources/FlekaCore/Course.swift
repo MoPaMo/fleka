@@ -326,3 +326,8 @@ public enum Blank {
         return (sentence, String(stem) + filler + String(tail))
     }
 }
+
+public extension Chapter {
+    /// A few words for the path and the stamps; `title` is the long one from Easy Croatian.
+    var shortTitle: String { tip?.title ?? title }
+}

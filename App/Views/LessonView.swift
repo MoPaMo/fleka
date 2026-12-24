@@ -574,7 +574,7 @@ struct TipView: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text("\(Journey.stop(chapter: chapter.number).town) · EC \(chapter.number) · \(chapter.title)")
+                    Text("\(Journey.stop(chapter: chapter.number).town) · EC \(chapter.number) · \(chapter.shortTitle)")
                         .capsLabel(Theme.unitText(chapter.unit), size: 14)
                     Text(tip.title).font(Theme.heading(28, relativeTo: .title)).foregroundStyle(Theme.ink)
                     ForEach(tip.paragraphs, id: \.self) { paragraph in

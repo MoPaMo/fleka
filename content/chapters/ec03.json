@@ -82,7 +82,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say what you're reading, drinking or cooking."
+   "goal": "Order your dinner"
   },
   {
    "id": "ec03.have-need",
@@ -120,7 +120,7 @@
      "compare": "Ich brauche **einen** Kaffee: brauchen takes the accusative as well."
     }
    ],
-   "goal": "Say what you have, need or watch."
+   "goal": "Say what you have"
   },
   {
    "id": "ec03.no-prep",
@@ -158,7 +158,7 @@
      "compare": "Ich suche **das Buch**, ich höre **ein Lied**: just like German, except for *warten auf*."
     }
    ],
-   "goal": "Say who you're waiting for or what you're looking for."
+   "goal": "Look for your friend"
   },
   {
    "id": "ec03.names",
@@ -222,7 +222,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say who is waiting for whom."
+   "goal": "Say who's waiting"
   },
   {
    "id": "ec03.sto",
@@ -289,7 +289,7 @@
      "bite": 2
     }
    ],
-   "goal": "Ask someone what they're doing."
+   "goal": "Ask what's up"
   }
  ],
  "tip": {
@@ -657,7 +657,7 @@
    "kind": "meaning",
    "prompt": "Pijem kavu.",
    "options": [
-    "I'm drinking wine.",
+    "She's drinking milk.",
     "She's drinking coffee.",
     "I'm drinking coffee."
    ],
@@ -800,7 +800,7 @@
    "prompt": "Ana čita knjigu.",
    "options": [
     "Ana is reading a book.",
-    "Ana is writing a book.",
+    "Ana is writing a letter.",
     "Ana is reading a letter."
    ],
    "answer": "Ana is reading a book.",
@@ -1209,8 +1209,8 @@
    "prompt": "Ivan pije kavu.",
    "options": [
     "Ivan is drinking coffee.",
-    "Ivan is drinking milk.",
-    "Ivan is drinking beer."
+    "I'm drinking wine.",
+    "I'm drinking coffee."
    ],
    "answer": "Ivan is drinking coffee.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
@@ -1332,7 +1332,7 @@
    "kind": "meaning",
    "prompt": "Čitam knjigu.",
    "options": [
-    "I'm reading a letter.",
+    "She's reading a letter.",
     "She's reading a book.",
     "I'm reading a book."
    ],
@@ -1425,7 +1425,7 @@
    "prompt": "Tata čita knjigu.",
    "options": [
     "Dad is reading a letter.",
-    "Dad is writing a book.",
+    "Dad is writing a letter.",
     "Dad is reading a book."
    ],
    "answer": "Dad is reading a book.",
@@ -1524,7 +1524,7 @@
    "options": [
     "Mom is cooking soup.",
     "Mom is cooking fruit.",
-    "Mom is cooking pizza."
+    "Mom is eating soup."
    ],
    "answer": "Mom is cooking soup.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
@@ -1677,7 +1677,7 @@
    "prompt": "Sestra pije vodu.",
    "options": [
     "My sister is drinking beer.",
-    "My sister is drinking milk.",
+    "My aunt is drinking beer.",
     "My sister is drinking water."
    ],
    "answer": "My sister is drinking water.",
@@ -1840,7 +1840,7 @@
    "prompt": "Sestra jede jabuku.",
    "options": [
     "My sister is eating a salad.",
-    "My sister is eating a pizza.",
+    "My sister is cooking a salad.",
     "My sister is eating an apple."
    ],
    "answer": "My sister is eating an apple.",
@@ -1994,9 +1994,9 @@
    "kind": "meaning",
    "prompt": "Trebam kavu.",
    "options": [
-    "I need juice.",
+    "She's drinking coffee.",
     "I need coffee.",
-    "I need beer."
+    "I'm drinking coffee."
    ],
    "answer": "I need coffee.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
@@ -2277,7 +2277,7 @@
    "kind": "meaning",
    "prompt": "Gledam televiziju.",
    "options": [
-    "We're watching TV.",
+    "Dad is watching TV.",
     "She's watching TV.",
     "I'm watching TV."
    ],
@@ -2413,7 +2413,7 @@
    "options": [
     "I have a sister.",
     "I'm waiting for my sister.",
-    "I have an apple."
+    "She's waiting for my sister."
    ],
    "answer": "I have a sister.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
@@ -2563,7 +2563,7 @@
    "prompt": "Ana gleda televiziju.",
    "options": [
     "I'm watching TV.",
-    "She's watching TV.",
+    "We're watching TV.",
     "Ana is watching TV."
    ],
    "answer": "Ana is watching TV.",
@@ -2662,7 +2662,7 @@
    "prompt": "Goran treba vodu.",
    "options": [
     "Goran needs water.",
-    "Goran needs coffee.",
+    "Luka needs water.",
     "Goran needs milk."
    ],
    "answer": "Goran needs water.",
@@ -2817,7 +2817,7 @@
    "kind": "meaning",
    "prompt": "Ivan čeka baku.",
    "options": [
-    "Ivan is listening to his grandma.",
+    "Ivan is waiting for Ines.",
     "Ivan is looking for his grandma.",
     "Ivan is waiting for his grandma."
    ],
@@ -2980,7 +2980,7 @@
    "kind": "meaning",
    "prompt": "Tražim knjigu.",
    "options": [
-    "I'm looking for the letter.",
+    "She's looking for the letter.",
     "I'm looking for the book.",
     "She's looking for the book."
    ],
@@ -3133,7 +3133,7 @@
    "options": [
     "She's listening to a song.",
     "I'm listening to a song.",
-    "I'm looking for a song."
+    "She's looking for a song."
    ],
    "answer": "I'm listening to a song.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
@@ -3360,7 +3360,7 @@
    "kind": "meaning",
    "prompt": "Goran čeka tatu.",
    "options": [
-    "Goran is listening to his dad.",
+    "Luka is waiting for his dad.",
     "Goran is waiting for his dad.",
     "Goran is looking for his dad."
    ],
@@ -3655,7 +3655,7 @@
    "prompt": "Ivan čeka Anu.",
    "options": [
     "Ana is waiting for Ivan.",
-    "Ivan is looking for Ana.",
+    "Ana is listening to Ivan.",
     "Ivan is waiting for Ana."
    ],
    "answer": "Ivan is waiting for Ana.",
@@ -3979,7 +3979,7 @@
    "options": [
     "Ana is looking for Luka.",
     "Luka is looking for Ana.",
-    "Ana is listening to Luka."
+    "Luka is waiting for Ana."
    ],
    "answer": "Ana is looking for Luka.",
    "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
@@ -4420,7 +4420,7 @@
    "kind": "meaning",
    "prompt": "Anu čeka Ivan.",
    "options": [
-    "Ivan is looking for Ana.",
+    "Ana is listening to Ivan.",
     "Ivan is waiting for Ana.",
     "Ana is waiting for Ivan."
    ],
@@ -4532,7 +4532,7 @@
    "options": [
     "Ana is listening to Mom.",
     "Mom is listening to Ana.",
-    "Ana is listening to Dad."
+    "Mom is looking for Ana."
    ],
    "answer": "Ana is listening to Mom.",
    "explain": "Mam**u** is the object: Ana listens to Mom."
@@ -4748,8 +4748,8 @@
    "kind": "meaning",
    "prompt": "Što Ana radi?",
    "options": [
-    "What are you doing?",
-    "What is Ivana doing?",
+    "What are you reading?",
+    "What are you writing?",
     "What is Ana doing?"
    ],
    "answer": "What is Ana doing?",
@@ -4915,7 +4915,7 @@
    "prompt": "Što Ivan pije?",
    "options": [
     "What is Ivan drinking?",
-    "Who is Ivan waiting for?",
+    "What are you drinking?",
     "What is Ivan eating?"
    ],
    "answer": "What is Ivan drinking?",
@@ -5028,7 +5028,7 @@
    "options": [
     "What is Goran drinking?",
     "What is Goran eating?",
-    "What is Goran cooking?"
+    "What is Goran watching?"
    ],
    "answer": "What is Goran eating?",
    "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
@@ -5296,7 +5296,7 @@
    "prompt": "Što čitaš?",
    "options": [
     "What are you reading?",
-    "What are you writing?",
+    "What is he writing?",
     "What is he reading?"
    ],
    "answer": "What are you reading?",
@@ -5601,7 +5601,7 @@
    "options": [
     "Mom is cooking lunch.",
     "Mom is cooking supper.",
-    "Mom is eating supper."
+    "Mom is eating lunch."
    ],
    "answer": "Mom is cooking supper.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
@@ -5753,7 +5753,7 @@
    "prompt": "Jedem večeru.",
    "options": [
     "I'm eating supper.",
-    "I'm eating lunch.",
+    "She's eating lunch.",
     "She's eating supper."
    ],
    "answer": "I'm eating supper.",
@@ -5885,7 +5885,7 @@
    "options": [
     "Goran is eating a pizza.",
     "Goran is eating a salad.",
-    "Goran is eating a cake."
+    "Goran is cooking a salad."
    ],
    "answer": "Goran is eating a pizza.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
@@ -6017,7 +6017,7 @@
    "options": [
     "My aunt is cooking meat.",
     "My aunt is cooking fish.",
-    "My aunt is cooking bread."
+    "My aunt is eating fish."
    ],
    "answer": "My aunt is cooking fish.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
@@ -6150,7 +6150,7 @@
    "kind": "meaning",
    "prompt": "Gleda televiziju.",
    "options": [
-    "We're watching TV.",
+    "Dad is watching TV.",
     "I'm watching TV.",
     "She's watching TV."
    ],
@@ -6258,7 +6258,7 @@
    "options": [
     "Ivana is looking for water.",
     "Ivana is looking for coffee.",
-    "Ivana is looking for juice."
+    "Ivana is waiting for coffee."
    ],
    "answer": "Ivana is looking for water.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
@@ -6418,8 +6418,8 @@
    "kind": "meaning",
    "prompt": "Trebam čašu.",
    "options": [
-    "I need a cup.",
-    "I need a mug.",
+    "I need coffee.",
+    "I need beer.",
     "I need a glass."
    ],
    "answer": "I need a glass.",
@@ -6721,7 +6721,7 @@
    "kind": "meaning",
    "prompt": "Tata gleda televiziju.",
    "options": [
-    "Mom is watching TV.",
+    "I'm watching TV.",
     "Dad is watching TV.",
     "Grandma is watching TV."
    ],
@@ -6884,7 +6884,7 @@
    "kind": "meaning",
    "prompt": "Baka sluša pjesmu.",
    "options": [
-    "Grandma is waiting for a song.",
+    "Mom is looking for a song.",
     "Grandma is looking for a song.",
     "Grandma is listening to a song."
    ],
@@ -7314,7 +7314,7 @@
    "prompt": "Sestru čeka Marko.",
    "options": [
     "My sister is waiting for Marko.",
-    "Marko is waiting for my aunt.",
+    "My sister is listening to Marko.",
     "Marko is waiting for my sister."
    ],
    "answer": "Marko is waiting for my sister.",
@@ -7520,8 +7520,8 @@
    "kind": "meaning",
    "prompt": "Što trebaš?",
    "options": [
-    "What do you have?",
-    "What are you doing?",
+    "What are you reading?",
+    "What are you writing?",
     "What do you need?"
    ],
    "answer": "What do you need?",

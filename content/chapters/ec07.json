@@ -62,7 +62,7 @@
      "bite": 2
     }
    ],
-   "goal": "Talk about your morning: waking up, washing, getting dressed."
+   "goal": "Describe your morning"
   },
   {
    "id": "ec07.second",
@@ -124,7 +124,7 @@
      "bite": 2
     }
    ],
-   "goal": "Put se in the right place."
+   "goal": "Talk about your routine"
   },
   {
    "id": "ec07.shift",
@@ -184,7 +184,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say your name, and that you're coming back."
+   "goal": "Say your name"
   },
   {
    "id": "ec07.itself",
@@ -217,7 +217,7 @@
      "compare": "Die Tür öffnet **sich**. Croatian does it with soup as well."
     }
    ],
-   "goal": "Say that something is cooking or opening."
+   "goal": "Say what's cooking"
   },
   {
    "id": "ec07.igrati",
@@ -250,11 +250,11 @@
      }
     }
    ],
-   "goal": "Say what you play."
+   "goal": "Play a game"
   }
  ],
  "tip": {
-  "title": "Verbs that need an object, and se",
+  "title": "Verbs with se",
   "paragraphs": [
    "Some verbs always need an object: to wash, shave, wake, dress, return. If you do it to yourself, the object is se.",
    "se goes second in the sentence: Ana se pere. Ne brijem se.",
@@ -608,8 +608,8 @@
    "kind": "meaning",
    "prompt": "Ana pere majicu.",
    "options": [
-    "Ana is washing herself.",
-    "Ana is putting on a T-shirt.",
+    "I'm washing.",
+    "She's washing.",
     "Ana is washing a T-shirt."
    ],
    "answer": "Ana is washing a T-shirt.",
@@ -846,7 +846,7 @@
    "options": [
     "I'm shaving.",
     "I'm washing.",
-    "She's shaving."
+    "She's washing."
    ],
    "answer": "I'm shaving.",
    "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
@@ -988,8 +988,8 @@
    "prompt": "Goran se brije.",
    "options": [
     "Goran is shaving.",
-    "I'm shaving.",
-    "Goran isn't shaving."
+    "I'm not shaving.",
+    "She's not shaving."
    ],
    "answer": "Goran is shaving.",
    "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
@@ -1080,7 +1080,7 @@
    "prompt": "Perem se.",
    "options": [
     "I'm shaving.",
-    "She's washing.",
+    "She's shaving.",
     "I'm washing."
    ],
    "answer": "I'm washing.",
@@ -1553,7 +1553,7 @@
    "options": [
     "I'm waking up.",
     "She's waking up.",
-    "We're waking up."
+    "Ana is waking up."
    ],
    "answer": "I'm waking up.",
    "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
@@ -1917,8 +1917,8 @@
    "prompt": "Ana oblači majicu.",
    "options": [
     "Ana is putting on a T-shirt.",
-    "Ana is washing a T-shirt.",
-    "Ana is getting dressed."
+    "Ana rarely washes.",
+    "Ana often washes."
    ],
    "answer": "Ana is putting on a T-shirt.",
    "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
@@ -2015,7 +2015,7 @@
    "prompt": "Danas se brijem.",
    "options": [
     "She's shaving today.",
-    "I'm shaving tomorrow.",
+    "She's shaving tomorrow.",
     "I'm shaving today."
    ],
    "answer": "I'm shaving today.",
@@ -2373,7 +2373,7 @@
    "kind": "meaning",
    "prompt": "Sutra se vraćam.",
    "options": [
-    "I'm coming back today.",
+    "She's coming back today.",
     "I'm coming back tomorrow.",
     "She's coming back tomorrow."
    ],
@@ -2797,9 +2797,9 @@
    "kind": "meaning",
    "prompt": "Skoro nikad se ne brijem.",
    "options": [
-    "I almost always shave.",
+    "Ivan is going back to Split.",
     "I almost never shave.",
-    "I always shave."
+    "Ivan is going back to Zagreb."
    ],
    "answer": "I almost never shave.",
    "explain": "se takes the second place: Ana se pere. Danas se brijem."
@@ -3013,8 +3013,8 @@
    "kind": "meaning",
    "prompt": "Zovem Ivana.",
    "options": [
-    "My name is Ivan.",
-    "She's calling Ivan.",
+    "Ivan is going back to Zagreb.",
+    "Ivan is going back to Split.",
     "I'm calling Ivan."
    ],
    "answer": "I'm calling Ivan.",
@@ -3509,9 +3509,9 @@
    "kind": "meaning",
    "prompt": "Ana vraća knjigu.",
    "options": [
-    "Ana is coming back.",
+    "Ivana is returning a book.",
     "Ana is returning a book.",
-    "Ana is returning a letter."
+    "Ivana is returning a letter."
    ],
    "answer": "Ana is returning a book.",
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
@@ -3708,7 +3708,7 @@
    "options": [
     "I'm coming back soon.",
     "I'm leaving soon.",
-    "She's coming back soon."
+    "She's leaving soon."
    ],
    "answer": "I'm coming back soon.",
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
@@ -3813,9 +3813,9 @@
    "kind": "meaning",
    "prompt": "Zabavljamo se.",
    "options": [
-    "She's having fun.",
+    "She's not having fun.",
     "We're having fun.",
-    "I'm having fun."
+    "I'm not having fun."
    ],
    "answer": "We're having fun.",
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
@@ -3965,7 +3965,7 @@
    "kind": "meaning",
    "prompt": "Juha se kuha.",
    "options": [
-    "The soup is eating.",
+    "Ana is cooking meat.",
     "The soup is cooking.",
     "Ana is cooking soup."
    ],
@@ -4058,8 +4058,8 @@
    "prompt": "Prozor se otvara.",
    "options": [
     "The window is opening.",
-    "The meat is roasting.",
-    "Goran is opening the window."
+    "The pizza is roasting.",
+    "The meat is roasting."
    ],
    "answer": "The window is opening.",
    "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
@@ -4242,7 +4242,7 @@
    "prompt": "Kava se kuha.",
    "options": [
     "The coffee is brewing.",
-    "The beer is brewing.",
+    "I'm making juice.",
     "I'm making coffee."
    ],
    "answer": "The coffee is brewing.",
@@ -4333,7 +4333,7 @@
    "kind": "meaning",
    "prompt": "Meso se peče.",
    "options": [
-    "The pizza is roasting.",
+    "We're roasting a fish.",
     "The meat is roasting.",
     "The soup is cooking."
    ],
@@ -4693,9 +4693,9 @@
    "kind": "meaning",
    "prompt": "Goran se igra.",
    "options": [
-    "I'm playing.",
+    "We're playing.",
     "Goran is playing.",
-    "Goran plays chess."
+    "I'm playing."
    ],
    "answer": "Goran is playing.",
    "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
@@ -4785,7 +4785,7 @@
    "kind": "meaning",
    "prompt": "Igram nogomet.",
    "options": [
-    "I play basketball.",
+    "Ana is putting on a T-shirt.",
     "I play football.",
     "I'm watching football."
    ],
@@ -4876,8 +4876,8 @@
    "kind": "meaning",
    "prompt": "Igramo šah.",
    "options": [
-    "She's playing chess.",
-    "I'm playing chess.",
+    "She's playing.",
+    "I'm playing.",
     "We're playing chess."
    ],
    "answer": "We're playing chess.",
@@ -5229,7 +5229,7 @@
    "kind": "meaning",
    "prompt": "Juha se hladi.",
    "options": [
-    "The bread is cooling.",
+    "The fish is cooking.",
     "The soup is cooling.",
     "The soup is cooking."
    ],
@@ -5327,8 +5327,8 @@
    "kind": "meaning",
    "prompt": "Igram se.",
    "options": [
-    "She's playing.",
-    "I play football.",
+    "I'm playing chess.",
+    "We're playing chess.",
     "I'm playing."
    ],
    "answer": "I'm playing.",
@@ -6060,7 +6060,7 @@
    "kind": "meaning",
    "prompt": "Pečemo ribu.",
    "options": [
-    "I'm roasting a fish.",
+    "The bread is roasting.",
     "We're roasting a fish.",
     "The fish is roasting."
    ],

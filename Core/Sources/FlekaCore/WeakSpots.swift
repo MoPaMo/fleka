@@ -44,8 +44,12 @@ public struct SpotRecord: Codable, Sendable, Equatable {
     public var wrong: Int { outcomes.filter { $0.result == .wrong }.count }
     public var gaveUp: Int { outcomes.filter { $0.result == .gaveUp }.count }
 
-    /// The same cause in three different sentences, at least one of them a real wrong answer.
-    var showsPattern: Bool { wrong > 0 && Set(misses.map(\.sentence)).count >= WeakSpot.missesToFlag }
+    /// The same cause in different sentences, at least one of them a real wrong answer. A grammar rule
+    /// is specific enough after two; a chapter point or a word takes three.
+    func showsPattern(_ key: String) -> Bool {
+        let needed = if case .skill = SpotKey(key) { WeakSpot.ruleMissesToFlag } else { WeakSpot.missesToFlag }
+        return wrong > 0 && Set(misses.map(\.sentence)).count >= needed
+    }
 
     /// How far a weak spot is towards being fixed.
     func fix(calendar: Calendar) -> FixProgress {
@@ -77,6 +81,7 @@ public struct FixProgress: Sendable, Equatable {
 
 public struct WeakSpot: Sendable, Equatable, Identifiable {
     public static let missesToFlag = 3
+    public static let ruleMissesToFlag = 2
     public static let rightsToFix = 3
     public static let daysToFix = 2
 
@@ -175,8 +180,15 @@ extension CourseProgress {
             record.add(.init(date: now, sentence: sentence, result: finding.cause == .gaveUp ? .gaveUp : .wrong, mode: mode))
             record.errorModes.insert(mode)
             if let other = finding.confusedWith, other != key { record.confusedWith[other, default: 0] += 1 }
-            if record.weakSince == nil && record.showsPattern { record.weakSince = now }
+            if record.weakSince == nil && record.showsPattern(key) { record.weakSince = now }
             spots[key] = record
+        }
+    }
+
+    /// Flags the patterns already on file, for when the rule for one gets looser.
+    public mutating func flagPatterns(now: Date, calendar: Calendar = .current) {
+        for (key, record) in spots where record.weakSince == nil && record.showsPattern(key) && !record.fix(calendar: calendar).done {
+            spots[key]?.weakSince = now
         }
     }
 

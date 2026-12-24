@@ -368,7 +368,7 @@ struct TownDivider: View {
                 Rectangle().fill(Theme.line).frame(height: 2)
                 HStack(spacing: 6) {
                     Image(systemName: stop.icon).font(.system(size: 14, weight: .heavy))
-                    Text("\(stop.town) · \(chapter.title)").lineLimit(1)
+                    Text("\(stop.town) · \(chapter.shortTitle)").lineLimit(1)
                 }
                 .capsLabel(unlocked ? Theme.inkSoft : Theme.muted, size: 15)
                 .layoutPriority(1)
@@ -377,7 +377,7 @@ struct TownDivider: View {
         }
         .buttonStyle(.plain)
         .disabled(chapter.tip == nil)
-        .accessibilityLabel("\(stop.town), EC \(chapter.number), \(chapter.title)")
+        .accessibilityLabel("\(stop.town), EC \(chapter.number), \(chapter.shortTitle)")
         .accessibilityHint(chapter.tip == nil ? "" : "Opens the chapter summary")
     }
 }
@@ -540,12 +540,12 @@ struct StepCard: View {
     var body: some View {
         let locked = status == .locked
         VStack(alignment: .leading, spacing: 10) {
-            Text(step.title)
+            Text(title)
                 .font(Theme.heading(20, relativeTo: .title3))
                 .foregroundStyle(locked ? Theme.ink : .white)
                 .fixedSize(horizontal: false, vertical: true)
             Text(detail)
-                .font(Theme.font(16, .semibold, relativeTo: .subheadline))
+                .font(Theme.font(15, .semibold, relativeTo: .subheadline))
                 .foregroundStyle(locked ? Theme.inkSoft : Color.white.opacity(0.88))
                 .fixedSize(horizontal: false, vertical: true)
             Button(action: start) {
@@ -558,19 +558,20 @@ struct StepCard: View {
         .frame(width: 300)
     }
 
-    private var detail: String {
-        let place = "\(Journey.stop(chapter: chapter.number).town) · Step \(index + 1) of \(count)"
-        switch (step, status) {
-        case (_, .locked):
-            let test = testSize()
-            return "\(place). Opens once the steps before it are done. Know them already? \(test.questions) questions, \(test.hearts) hearts."
-        case let (.learn(point), _): return "\(place). \(point.goal ?? "New grammar in small steps, then practice.")"
-        case let (.review(range), _):
-            return "\(place). The rules of EC \(range.lowerBound) to \(range.upperBound) once more, the shaky ones first."
-        case let (.practice(round), _):
-            return round == 1 ? "\(place). Mix the chapter's grammar together." : "\(place). Write and speak whole sentences."
-        case let (.story(story), _): return "\(place). \(story.en): a short story to earn the stamp."
+    /// What the step is for, in a few words.
+    private var title: String {
+        switch step {
+        case let .learn(point): return point.goal ?? point.title
+        case .review: return "Review"
+        case let .practice(round): return round == 1 ? "Mixed practice" : "Write and speak"
+        case let .story(story): return story.title
         }
+    }
+
+    private var detail: String {
+        guard status == .locked else { return "Step \(index + 1) of \(count)" }
+        let test = testSize()
+        return "Know this already? \(test.questions) questions, \(test.hearts) hearts."
     }
 
     private var isStory: Bool {
@@ -598,7 +599,7 @@ struct TownSheet: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 30)
             Text(date == nil ? "Finish every step of EC \(chapter.number) to collect this stamp." :
-                    "Collected for EC \(chapter.number) · \(chapter.title)")
+                    "Collected for EC \(chapter.number) · \(chapter.shortTitle)")
                 .capsLabel(Theme.muted, size: 13)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 30)

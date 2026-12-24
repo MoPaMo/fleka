@@ -78,7 +78,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say what colour something is."
+   "goal": "Name the colours"
   },
   {
    "id": "ec11.shades",
@@ -139,7 +139,7 @@
      "bite": 2
     }
    ],
-   "goal": "Order red wine, and describe someone's hair."
+   "goal": "Order red wine"
   },
   {
    "id": "ec11.fleeting",
@@ -211,7 +211,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say that something is good, or someone is hungry."
+   "goal": "Say you're hungry"
   },
   {
    "id": "ec11.how",
@@ -263,7 +263,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say how well or how fast someone does something."
+   "goal": "Say how you do it"
   },
   {
    "id": "ec11.kao",
@@ -296,11 +296,11 @@
      "compare": "kao is **wie**: Sie schwimmt wie ein Fisch."
     }
    ],
-   "goal": "Compare someone to an animal."
+   "goal": "Compare people to animals"
   }
  ],
  "tip": {
-  "title": "Colours, more adjectives, and how",
+  "title": "Colours",
   "paragraphs": [
    "Colours are adjectives: crven, crvena, crveno. After č, ć, š, ž, đ, j the neuter ends in -e: smeđe, loše.",
    "tamno- and svjetlo- are glued on: tamnoplav. plava kosa is blond hair, crno vino is red wine.",
@@ -967,9 +967,9 @@
    "kind": "meaning",
    "prompt": "Sunce je žuto.",
    "options": [
-    "The sun is red.",
+    "The sky is yellow.",
     "The sun is yellow.",
-    "The sky is yellow."
+    "The sky is red."
    ],
    "answer": "The sun is yellow.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
@@ -1238,7 +1238,7 @@
    "prompt": "Auto je plav.",
    "options": [
     "The car is red.",
-    "The car is green.",
+    "The car is dark blue.",
     "The car is blue."
    ],
    "answer": "The car is blue.",
@@ -1693,7 +1693,7 @@
    "prompt": "Pas je smeđ.",
    "options": [
     "The dog is black.",
-    "The cat is brown.",
+    "The cat is black.",
     "The dog is brown."
    ],
    "answer": "The dog is brown.",
@@ -1848,7 +1848,7 @@
    "options": [
     "The sky is grey today.",
     "The sky is blue today.",
-    "The sky is white today."
+    "The sky is grey."
    ],
    "answer": "The sky is grey today.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
@@ -2040,7 +2040,7 @@
    "prompt": "Soba je svjetlozelena.",
    "options": [
     "The room is dark green.",
-    "The kitchen is light green.",
+    "The kitchen is dark green.",
     "The room is light green."
    ],
    "answer": "The room is light green.",
@@ -2377,7 +2377,7 @@
    "prompt": "Pijem crno vino.",
    "options": [
     "I'm drinking red wine.",
-    "She's drinking red wine.",
+    "She's drinking white wine.",
     "I'm drinking white wine."
    ],
    "answer": "I'm drinking red wine.",
@@ -2513,7 +2513,7 @@
    "kind": "meaning",
    "prompt": "Ivan pije bijelo vino.",
    "options": [
-    "Ivan is drinking black wine.",
+    "Ivan is drinking white water.",
     "Ivan is drinking white wine.",
     "Ivan is drinking red wine."
    ],
@@ -2612,7 +2612,7 @@
    "options": [
     "The coffee is good.",
     "The coffee is bad.",
-    "The water is good."
+    "The milk is bad."
    ],
    "answer": "The coffee is good.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -2756,8 +2756,8 @@
    "prompt": "Ana je umorna.",
    "options": [
     "Ana is tired.",
-    "Ivana is tired.",
-    "Dad is tired and hungry."
+    "Dad is tired and hungry.",
+    "Dad is tired and thirsty."
    ],
    "answer": "Ana is tired.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -2900,7 +2900,7 @@
    "kind": "meaning",
    "prompt": "Pas je gladan.",
    "options": [
-    "The cat is hungry.",
+    "The cat is thirsty.",
     "The dog is thirsty.",
     "The dog is hungry."
    ],
@@ -3336,7 +3336,7 @@
    "prompt": "Mačka je žedna.",
    "options": [
     "The cat is hungry.",
-    "The dog is thirsty.",
+    "The dog is hungry.",
     "The cat is thirsty."
    ],
    "answer": "The cat is thirsty.",
@@ -3482,7 +3482,7 @@
    "options": [
     "The soup is warm.",
     "The soup is cold.",
-    "The meat is warm."
+    "The pizza is cold."
    ],
    "answer": "The soup is warm.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -3791,8 +3791,8 @@
    "prompt": "Knjiga je teška.",
    "options": [
     "The book is heavy.",
-    "The table is heavy.",
-    "The book is light."
+    "The table is light.",
+    "The table is heavy."
    ],
    "answer": "The book is heavy.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -4097,8 +4097,8 @@
    "kind": "meaning",
    "prompt": "Ivan vozi sporo.",
    "options": [
-    "Ivan drives fast.",
     "Ivan works a lot.",
+    "Ivan works a little.",
     "Ivan drives slowly."
    ],
    "answer": "Ivan drives slowly.",
@@ -4247,7 +4247,7 @@
    "prompt": "Ana trči brzo.",
    "options": [
     "Ana runs slowly.",
-    "Ana runs a lot.",
+    "Ivana runs fast.",
     "Ana runs fast."
    ],
    "answer": "Ana runs fast.",
@@ -4391,8 +4391,8 @@
    "kind": "meaning",
    "prompt": "Goran dobro kuha.",
    "options": [
-    "Goran cooks badly.",
     "Goran cooks really well.",
+    "Goran cooks really badly.",
     "Goran cooks well."
    ],
    "answer": "Goran cooks well.",
@@ -4538,7 +4538,7 @@
    "kind": "meaning",
    "prompt": "Pas loše vidi.",
    "options": [
-    "The dog can't see the cat.",
+    "The cat doesn't see well.",
     "The dog sees well.",
     "The dog doesn't see well."
    ],
@@ -4931,8 +4931,8 @@
    "prompt": "Malo spavam.",
    "options": [
     "I sleep a little.",
-    "I sleep a lot.",
-    "I sleep well."
+    "The dog doesn't see well.",
+    "The cat doesn't see well."
    ],
    "answer": "I sleep a little.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
@@ -5029,7 +5029,7 @@
    "prompt": "Danas puno čitam.",
    "options": [
     "I'm reading a little today.",
-    "She's reading a lot today.",
+    "She's reading a little today.",
     "I'm reading a lot today."
    ],
    "answer": "I'm reading a lot today.",
@@ -5130,7 +5130,7 @@
    "prompt": "Ana pliva kao riba.",
    "options": [
     "Ana swims like a fish.",
-    "Ana swims like a fruit.",
+    "Ivana swims like a fish.",
     "Ana swims like a meat."
    ],
    "answer": "Ana swims like a fish.",
@@ -5259,8 +5259,8 @@
    "prompt": "Goran jede kao svinja.",
    "options": [
     "Goran eats like a pig.",
-    "Goran eats like a horse.",
-    "Luka eats like a pig."
+    "Goran is happy.",
+    "Goran is sad."
    ],
    "answer": "Goran eats like a pig.",
    "explain": "kao is like or as: Ana pliva kao riba."
@@ -5350,7 +5350,7 @@
    "kind": "meaning",
    "prompt": "Ivan je jak kao konj.",
    "options": [
-    "Ivan is as strong as a rabbit.",
+    "Ivan is as weak as a rabbit.",
     "Ivan is as strong as a horse.",
     "Ivan is as weak as a horse."
    ],
@@ -5742,7 +5742,7 @@
    "prompt": "Trava je zelena.",
    "options": [
     "The grass is green.",
-    "The grass is red.",
+    "The room is light green.",
     "The grass is yellow."
    ],
    "answer": "The grass is green.",
@@ -5841,7 +5841,7 @@
    "prompt": "Nebo je sivo.",
    "options": [
     "The sky is grey.",
-    "The sky is white.",
+    "The sky is grey today.",
     "The sky is blue."
    ],
    "answer": "The sky is grey.",
@@ -5944,7 +5944,7 @@
    "prompt": "Majica je narančasta.",
    "options": [
     "The T-shirt is orange.",
-    "The T-shirt is dark blue.",
+    "The T-shirt is red.",
     "The T-shirt is green."
    ],
    "answer": "The T-shirt is orange.",
@@ -6230,8 +6230,8 @@
    "kind": "meaning",
    "prompt": "Čaša je prazna.",
    "options": [
-    "The glass is full.",
-    "The glass is new.",
+    "Goran cooks really well.",
+    "Goran cooks really badly.",
     "The glass is empty."
    ],
    "answer": "The glass is empty.",
@@ -6734,8 +6734,8 @@
    "kind": "meaning",
    "prompt": "Goran kuha odlično.",
    "options": [
+    "Goran cooks well.",
     "Goran cooks badly.",
-    "Goran cooks really badly.",
     "Goran cooks really well."
    ],
    "answer": "Goran cooks really well.",
@@ -6839,7 +6839,7 @@
    "kind": "meaning",
    "prompt": "Jabuka je crvena kao krv.",
    "options": [
-    "The apple is as green as blood.",
+    "The apple is red.",
     "The apple is as red as blood.",
     "The apple is as green as grass."
    ],
@@ -6945,7 +6945,7 @@
    "prompt": "Baka jako dobro kuha.",
    "options": [
     "Grandma cooks very well.",
-    "Grandma cooks very badly.",
+    "Grandma cooks quite badly.",
     "Grandma cooks quite well."
    ],
    "answer": "Grandma cooks very well.",
@@ -7047,7 +7047,7 @@
    "prompt": "Tata je umoran i gladan.",
    "options": [
     "Dad is tired and hungry.",
-    "Mom is tired and hungry.",
+    "Mom is tired and thirsty.",
     "Dad is tired and thirsty."
    ],
    "answer": "Dad is tired and hungry.",
@@ -7146,8 +7146,8 @@
    "kind": "meaning",
    "prompt": "Ivana brzo piše.",
    "options": [
-    "Ivana writes slowly.",
-    "Ivana writes a lot.",
+    "Ana writes fast.",
+    "Ana writes slow.",
     "Ivana writes fast."
    ],
    "answer": "Ivana writes fast.",

@@ -71,7 +71,7 @@ struct WeakSpotsSection: View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle(text: "Weak spots", trailing: known.isEmpty ? nil : "\(known.count) to fix")
             if known.isEmpty {
-                Text("None right now. When the same kind of mistake turns up in three different sentences, it lands here with practice made for it.")
+                Text("None right now. When you keep making the same kind of mistake, it lands here with practice made for it.")
                     .font(Theme.font(16, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
                     .fixedSize(horizontal: false, vertical: true)
                     .card()
@@ -297,7 +297,7 @@ struct SpotsPage: View {
                     }
                 }
                 .card()
-                note("The same mistake came up in three different sentences. Practice → Weak spots has exercises for it.")
+                note("The same mistake keeps coming up. Practice → Weak spots has exercises for it.")
             }
             Spacer(minLength: 10)
         }

@@ -55,7 +55,7 @@
      "bite": 2
     }
    ],
-   "goal": "Count to ten."
+   "goal": "Count to ten"
   },
   {
    "id": "ec09.teens",
@@ -121,7 +121,7 @@
      }
     }
    ],
-   "goal": "Count from eleven to nineteen."
+   "goal": "Count to nineteen"
   },
   {
    "id": "ec09.tens",
@@ -176,7 +176,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say any number up to sixty."
+   "goal": "Count to sixty"
   },
   {
    "id": "ec09.at",
@@ -228,7 +228,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say when a train arrives."
+   "goal": "Catch a train"
   },
   {
    "id": "ec09.about",
@@ -287,7 +287,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say that a train is early or late."
+   "goal": "Say the train's late"
   },
   {
    "id": "ec09.time",
@@ -331,7 +331,7 @@
      }
     }
    ],
-   "goal": "Ask for the time, and tell it."
+   "goal": "Tell the time"
   },
   {
    "id": "ec09.days",
@@ -411,7 +411,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say on which day something happens."
+   "goal": "Pick a day"
   },
   {
    "id": "ec09.za",
@@ -444,7 +444,7 @@
      "compare": "der Zug **nach** Rijeka."
     }
    ],
-   "goal": "Find the right train."
+   "goal": "Find your train"
   }
  ],
  "tip": {
@@ -896,8 +896,8 @@
    "kind": "meaning",
    "prompt": "jedan",
    "options": [
-    "ten",
-    "eleven",
+    "four",
+    "eight",
     "one"
    ],
    "answer": "one",
@@ -967,8 +967,8 @@
    "prompt": "dva",
    "options": [
     "two",
-    "three",
-    "five"
+    "forty-nine",
+    "forty-two"
    ],
    "answer": "two",
    "explain": "jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset."
@@ -1021,7 +1021,7 @@
    "options": [
     "six",
     "three",
-    "two"
+    "ten"
    ],
    "answer": "three",
    "explain": "jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset."
@@ -1073,7 +1073,7 @@
    "prompt": "četiri",
    "options": [
     "four",
-    "eight",
+    "forty-two",
     "one"
    ],
    "answer": "four",
@@ -1142,7 +1142,7 @@
    "kind": "meaning",
    "prompt": "pet",
    "options": [
-    "three",
+    "thirty-five",
     "five",
     "fifteen"
    ],
@@ -1197,7 +1197,7 @@
    "prompt": "šest",
    "options": [
     "six",
-    "ten",
+    "four",
     "seven"
    ],
    "answer": "six",
@@ -1255,7 +1255,7 @@
    "options": [
     "eight",
     "seven",
-    "nine"
+    "sixteen"
    ],
    "answer": "seven",
    "explain": "jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset."
@@ -1311,7 +1311,7 @@
    "prompt": "osam",
    "options": [
     "seven",
-    "ten",
+    "twenty-eight",
     "eight"
    ],
    "answer": "eight",
@@ -1368,7 +1368,7 @@
    "prompt": "devet",
    "options": [
     "ten",
-    "seven",
+    "twelve",
     "nine"
    ],
    "answer": "nine",
@@ -1424,7 +1424,7 @@
    "kind": "meaning",
    "prompt": "deset",
    "options": [
-    "six",
+    "eight",
     "ten",
     "nine"
    ],
@@ -1480,7 +1480,7 @@
    "kind": "meaning",
    "prompt": "dvanaest",
    "options": [
-    "two",
+    "thirty-five",
     "twenty",
     "twelve"
    ],
@@ -1534,7 +1534,7 @@
    "prompt": "petnaest",
    "options": [
     "fifteen",
-    "five",
+    "nine",
     "fifty"
    ],
    "answer": "fifteen",
@@ -1586,8 +1586,8 @@
    "kind": "meaning",
    "prompt": "trinaest",
    "options": [
-    "three",
-    "thirty",
+    "forty-nine",
+    "forty-two",
     "thirteen"
    ],
    "answer": "thirteen",
@@ -1639,7 +1639,7 @@
    "kind": "meaning",
    "prompt": "jedanaest",
    "options": [
-    "nineteen",
+    "twenty-eight",
     "one",
     "eleven"
    ],
@@ -1711,7 +1711,7 @@
    "options": [
     "forty",
     "fourteen",
-    "four"
+    "seven"
    ],
    "answer": "fourteen",
    "explain": "11 to 19 are the number plus -naest: petnaest. Three get squeezed: jedanaest, četrnaest, šesnaest."
@@ -1780,7 +1780,7 @@
    "prompt": "šesnaest",
    "options": [
     "sixteen",
-    "six",
+    "twenty-eight",
     "sixty"
    ],
    "answer": "sixteen",
@@ -1850,8 +1850,8 @@
    "kind": "meaning",
    "prompt": "devetnaest",
    "options": [
-    "nine",
-    "ninety",
+    "eight",
+    "ten",
     "nineteen"
    ],
    "answer": "nineteen",
@@ -1906,7 +1906,7 @@
    "kind": "meaning",
    "prompt": "dvadeset",
    "options": [
-    "two",
+    "twenty-eight",
     "twelve",
     "twenty"
    ],
@@ -1960,7 +1960,7 @@
    "prompt": "trideset",
    "options": [
     "thirty",
-    "three",
+    "thirty-five",
     "thirteen"
    ],
    "answer": "thirty",
@@ -2013,7 +2013,7 @@
    "prompt": "četrdeset",
    "options": [
     "fourteen",
-    "four",
+    "forty-two",
     "forty"
    ],
    "answer": "forty",
@@ -2067,7 +2067,7 @@
    "options": [
     "fifteen",
     "fifty",
-    "five"
+    "six"
    ],
    "answer": "fifty",
    "explain": "The tens end in -deset: dvadeset, trideset. In between, join with i: trideset i pet."
@@ -2136,7 +2136,7 @@
    "kind": "meaning",
    "prompt": "trideset i pet",
    "options": [
-    "thirty-three",
+    "five",
     "fifty-three",
     "thirty-five"
    ],
@@ -2234,8 +2234,8 @@
    "kind": "meaning",
    "prompt": "četrdeset i dva",
    "options": [
-    "forty-nine",
-    "twenty-four",
+    "five",
+    "two",
     "forty-two"
    ],
    "answer": "forty-two",
@@ -2333,8 +2333,8 @@
    "prompt": "dvadeset i osam",
    "options": [
     "twenty-eight",
-    "twenty-seven",
-    "eighty-two"
+    "ten",
+    "eight"
    ],
    "answer": "twenty-eight",
    "explain": "The tens end in -deset: dvadeset, trideset. In between, join with i: trideset i pet."
@@ -2432,7 +2432,7 @@
    "options": [
     "sixteen",
     "sixty",
-    "six"
+    "nine"
    ],
    "answer": "sixty",
    "explain": "The tens end in -deset: dvadeset, trideset. In between, join with i: trideset i pet."
@@ -2487,8 +2487,8 @@
    "prompt": "Vlak dolazi u tri.",
    "options": [
     "The train arrives at three.",
-    "The train arrives at six.",
-    "The train arrives at two."
+    "The train arrives at exactly seven.",
+    "The train arrives at exactly three."
    ],
    "answer": "The train arrives at three.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
@@ -2632,7 +2632,7 @@
    "options": [
     "The bus arrives at seven.",
     "The bus leaves at seven.",
-    "The bus arrives at two."
+    "The bus leaves at five."
    ],
    "answer": "The bus arrives at seven.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
@@ -2775,8 +2775,8 @@
    "prompt": "Ana se vraća u četiri.",
    "options": [
     "Ana is coming back at four.",
-    "Ana is coming back at five.",
-    "Ana is coming back at six."
+    "Ivana is coming back at four.",
+    "Ivana is coming back at ten."
    ],
    "answer": "Ana is coming back at four.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
@@ -2872,7 +2872,7 @@
    "kind": "meaning",
    "prompt": "Film je u osam.",
    "options": [
-    "The movie is at five.",
+    "I'm going to the cinema at eight tomorrow.",
     "The movie is at eight.",
     "The movie is at seven."
    ],
@@ -2969,8 +2969,8 @@
    "prompt": "Vlak dolazi u tri i dvadeset.",
    "options": [
     "The train arrives at 3:20.",
-    "The train arrives at 3:12.",
-    "The train arrives at three."
+    "The train arrives at three.",
+    "The train arrives at two."
    ],
    "answer": "The train arrives at 3:20.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
@@ -3050,7 +3050,7 @@
    "prompt": "Autobus dolazi u tri i pol.",
    "options": [
     "The bus arrives at half past three.",
-    "The bus arrives at half past four.",
+    "The bus arrives at six.",
     "The bus arrives at three."
    ],
    "answer": "The bus arrives at half past three.",
@@ -3407,7 +3407,7 @@
    "kind": "meaning",
    "prompt": "Autobus odlazi točno u pet.",
    "options": [
-    "The bus leaves at exactly seven.",
+    "The bus leaves around eight.",
     "The bus leaves at exactly five.",
     "The bus leaves around five."
    ],
@@ -3510,7 +3510,7 @@
    "options": [
     "The train arrives as early as eight.",
     "The train doesn't arrive until eight.",
-    "The train doesn't arrive until three."
+    "The train arrives as early as seven."
    ],
    "answer": "The train doesn't arrive until eight.",
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
@@ -3656,7 +3656,7 @@
    "kind": "meaning",
    "prompt": "Vlak dolazi već u dva.",
    "options": [
-    "The train arrives as early as seven.",
+    "The train doesn't arrive until seven.",
     "The train arrives as early as two.",
     "The train doesn't arrive until two."
    ],
@@ -3804,7 +3804,7 @@
    "kind": "meaning",
    "prompt": "Ana dolazi tek u subotu.",
    "options": [
-    "Ana isn't coming until Friday.",
+    "Ana is coming on Friday already.",
     "Ana is coming on Saturday already.",
     "Ana isn't coming until Saturday."
    ],
@@ -4113,7 +4113,7 @@
    "options": [
     "Already five.",
     "Almost five.",
-    "Almost two."
+    "Already six."
    ],
    "answer": "Almost five.",
    "explain": "Ask Koliko je sati? and answer with the time: Tri. Skoro pet. Noon is podne, midnight ponoć."
@@ -4297,7 +4297,7 @@
    "options": [
     "It's almost noon.",
     "It's already noon.",
-    "It's still noon."
+    "It's only noon."
    ],
    "answer": "It's already noon.",
    "explain": "Ask Koliko je sati? and answer with the time: Tri. Skoro pet. Noon is podne, midnight ponoć."
@@ -4479,7 +4479,7 @@
    "kind": "meaning",
    "prompt": "Danas je srijeda.",
    "options": [
-    "Tomorrow is Wednesday.",
+    "Tomorrow is Saturday.",
     "Today is Saturday.",
     "Today is Wednesday."
    ],
@@ -4720,7 +4720,7 @@
    "prompt": "Danas je subota.",
    "options": [
     "Today is Friday.",
-    "Tomorrow is Saturday.",
+    "Tomorrow is Friday.",
     "Today is Saturday."
    ],
    "answer": "Today is Saturday.",
@@ -4815,7 +4815,7 @@
    "prompt": "Ana odlazi u subotu.",
    "options": [
     "Ana is leaving on Wednesday.",
-    "Ana is leaving on Friday.",
+    "Ana is coming on Wednesday.",
     "Ana is leaving on Saturday."
    ],
    "answer": "Ana is leaving on Saturday.",
@@ -4968,7 +4968,7 @@
    "kind": "meaning",
    "prompt": "U petak idem na koncert.",
    "options": [
-    "She's going to a concert on Friday.",
+    "She's going to a concert on Saturday.",
     "I'm going to a concert on Friday.",
     "I'm going to a concert on Saturday."
    ],
@@ -5155,7 +5155,7 @@
    "options": [
     "The train to Rijeka leaves at seven.",
     "The train to Rijeka leaves at five.",
-    "The train to Rijeka leaves at nine."
+    "The train to Zagreb leaves at five."
    ],
    "answer": "The train to Rijeka leaves at five.",
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
@@ -5288,7 +5288,7 @@
    "prompt": "Autobus za Split odlazi u sedam.",
    "options": [
     "The bus to Split leaves at two.",
-    "The bus to Split leaves at one.",
+    "The bus to Zadar leaves at seven.",
     "The bus to Split leaves at seven."
    ],
    "answer": "The bus to Split leaves at seven.",
@@ -5395,7 +5395,7 @@
    "kind": "meaning",
    "prompt": "Čekam autobus za Zagreb.",
    "options": [
-    "She's waiting for the bus to Zagreb.",
+    "She's waiting for the train to Zagreb.",
     "I'm waiting for the bus to Zagreb.",
     "I'm waiting for the train to Zagreb."
    ],
@@ -5541,7 +5541,7 @@
    "prompt": "Vlak za Split dolazi.",
    "options": [
     "The train to Split is coming.",
-    "The train to Zagreb is coming.",
+    "The train to Zadar is leaving.",
     "The train to Split is leaving."
    ],
    "answer": "The train to Split is coming.",
@@ -5636,7 +5636,7 @@
    "options": [
     "I'm looking for the train to Rijeka.",
     "I'm waiting for the train to Rijeka.",
-    "She's looking for the train to Rijeka."
+    "She's waiting for the train to Rijeka."
    ],
    "answer": "I'm looking for the train to Rijeka.",
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
@@ -5782,7 +5782,7 @@
    "kind": "meaning",
    "prompt": "Brod dolazi u tri i pol.",
    "options": [
-    "The ship arrives at half past four.",
+    "The ship arrives at seven.",
     "The ship arrives at three.",
     "The ship arrives at half past three."
    ],
@@ -5865,8 +5865,8 @@
    "kind": "meaning",
    "prompt": "Tek je podne.",
    "options": [
-    "It's already noon.",
-    "It's exactly noon.",
+    "Today is Saturday.",
+    "Tomorrow is Saturday.",
     "It's only noon."
    ],
    "answer": "It's only noon.",
@@ -5966,7 +5966,7 @@
    "options": [
     "When is Ana leaving for Split?",
     "When is Ana leaving for Rijeka?",
-    "When is Ana leaving for Zagreb?"
+    "When is Ivana leaving for Split?"
    ],
    "answer": "When is Ana leaving for Split?",
    "explain": "On a day is u plus the object form: u srijedu, u petak."
@@ -6154,7 +6154,7 @@
    "kind": "meaning",
    "prompt": "Idemo na Brač za vikend.",
    "options": [
-    "We're going to Hvar at the weekend.",
+    "I'm going to Krk at the weekend.",
     "We're going to Brač at the weekend.",
     "I'm going to Brač at the weekend."
    ],
@@ -6265,7 +6265,7 @@
    "prompt": "Autobus za Zadar odlazi u jedan.",
    "options": [
     "The bus to Zadar leaves at one.",
-    "The bus to Zadar leaves at two.",
+    "The bus to Zagreb leaves at nine.",
     "The bus to Zadar leaves at nine."
    ],
    "answer": "The bus to Zadar leaves at one.",
@@ -6345,7 +6345,7 @@
    "prompt": "Kada dolazi vlak za Osijek?",
    "options": [
     "When does the train to Osijek arrive?",
-    "What time is it?",
+    "When is Ana leaving for Rijeka?",
     "When is Ana leaving for Split?"
    ],
    "answer": "When does the train to Osijek arrive?",
@@ -6471,7 +6471,7 @@
    "prompt": "U nedjelju se ne brijem.",
    "options": [
     "I shave on Sunday.",
-    "I don't shave on Monday.",
+    "Ana is leaving on Saturday.",
     "I don't shave on Sunday."
    ],
    "answer": "I don't shave on Sunday.",
@@ -6640,7 +6640,7 @@
    "prompt": "Sutra je ponedjeljak.",
    "options": [
     "Tomorrow is Tuesday.",
-    "Today is Monday.",
+    "Today is Tuesday.",
     "Tomorrow is Monday."
    ],
    "answer": "Tomorrow is Monday.",
@@ -6846,7 +6846,7 @@
    "kind": "meaning",
    "prompt": "Tata odlazi na posao u sedam.",
    "options": [
-    "Dad leaves for work at two.",
+    "Grandma leaves for work at eight.",
     "Dad leaves for work at eight.",
     "Dad leaves for work at seven."
    ],
@@ -6924,7 +6924,7 @@
    "kind": "meaning",
    "prompt": "Sutra idem u kino u osam.",
    "options": [
-    "She's going to the cinema at eight tomorrow.",
+    "She's going to the cinema at seven tomorrow.",
     "I'm going to the cinema at eight tomorrow.",
     "I'm going to the cinema at seven tomorrow."
    ],
