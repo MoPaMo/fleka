@@ -1,53 +1,25 @@
 name: Voice check
 
-# Temporary, on this branch only: which voice should Fleka speak with?
+# Temporary, on this branch only.
 on:
   push:
     branches: [voice-check]
 
 permissions:
-  contents: write
-  actions: read
+  contents: read
 
 jobs:
-  judge:
-    strategy:
-      fail-fast: false
-      matrix:
-        voice: [gemini]
+  files:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - uses: actions/download-artifact@v4
-        with: { name: "clips-${{ matrix.voice }}", path: clips, run-id: 51659637008, github-token: "${{ github.token }}" }
       - run: |
-          sudo apt-get install -yq ffmpeg > /dev/null
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "transformers<5" faster-whisper soundfile
-      - run: python3 tools/voicecheck/judge.py ${{ matrix.voice }} clips 2>&1 | tee ${{ matrix.voice }}.log; mkdir -p out; mv ${{ matrix.voice }}.log out/
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "out-${{ matrix.voice }}", path: out }
-
-  report:
-    needs: judge
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { pattern: out-*, merge-multiple: true, path: out }
-      - env:
-          TOKEN: ${{ github.token }}
-        run: |
-          grep -hE '^(##|stress off|heard wrong)' out/*.log || true
-          cd out
-          git init -q -b ci-voice-check2
-          git config user.name "fleka-bot"
-          git config user.email "fleka-bot@users.noreply.github.com"
-          git add -A
-          git commit -qm "Voice check $GITHUB_RUN_NUMBER"
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-voice-check2
+          for repo in supertone-oss-archive/supertonic-3 Supertone/supertonic-3; do
+            echo "== $repo"
+            curl -sL "https://huggingface.co/api/models/$repo" | python3 -c "import json,sys; d=json.load(sys.stdin); print('REV', d.get('id'), d.get('sha'), d.get('lastModified'), d.get('gated'), d.get('cardData',{}).get('license'))"
+            curl -sL "https://huggingface.co/api/models/$repo/tree/main?recursive=1" | python3 -c "import json,sys; [print('FILE', f['path'], f['size'], f.get('lfs',{}).get('oid','-')) for f in json.load(sys.stdin) if f['type']=='file']"
+          done
+          rev=$(curl -sL https://huggingface.co/api/models/supertone-oss-archive/supertonic-3 | python3 -c "import json,sys; print(json.load(sys.stdin)['sha'])")
+          base="https://huggingface.co/supertone-oss-archive/supertonic-3/resolve/$rev"
+          for f in onnx/tts.json onnx/unicode_indexer.json voice_styles/F1.json voice_styles/M1.json; do curl -sSfL -o f "$base/$f" && echo "SHA $f $(stat -c %s f) $(sha256sum f | cut -d' ' -f1)"; done
+          curl -sIL "$base/onnx/vocoder.onnx" | grep -iE '^(HTTP|location|content-length|accept-ranges)' | cut -c1-160 | sed 's/^/HEAD /'
+          curl -sL "$base/LICENSE" | head -c 6000 | sed 's/^/LIC /'
