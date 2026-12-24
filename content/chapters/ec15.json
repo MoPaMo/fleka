@@ -789,6 +789,24 @@
    "hr": "Idem u kuhinju, gladan sam.",
    "en": "I'm going to the kitchen, I'm hungry. (a man speaking)",
    "taps": "sam|idem|u||kuhinju||gladan|||"
+  },
+  {
+   "id": "ec15.s65",
+   "hr": "Ana živi u Zagrebu, ali radi u Rijeci.",
+   "en": "Ana lives in Zagreb, but she works in Rijeka.",
+   "taps": "|živi|u|zagrebu|ali||radi||rijeci"
+  },
+  {
+   "id": "ec15.s66",
+   "hr": "Ne idem na koncert jer sam na poslu.",
+   "en": "I'm not going to the concert because I'm at work.",
+   "taps": "sam|ne|idem|na||koncert|jer|||poslu"
+  },
+  {
+   "id": "ec15.s67",
+   "hr": "Mama je u kuhinji jer smo gladni.",
+   "en": "Mom is in the kitchen because we're hungry.",
+   "taps": "mama|je|u||kuhinji|jer||gladni"
   }
  ],
  "exercises": [
@@ -5841,7 +5859,8 @@
     "je"
    ],
    "answers": [
-    "Gdje je moj telefon?"
+    "Gdje je moj telefon?",
+    "Gdje mi je telefon?"
    ],
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
   },
@@ -5873,7 +5892,8 @@
    "kind": "translate",
    "en": "Where is my phone?",
    "answers": [
-    "Gdje je moj telefon?"
+    "Gdje je moj telefon?",
+    "Gdje mi je telefon?"
    ],
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
   },
@@ -8791,7 +8811,8 @@
     "Moj"
    ],
    "answers": [
-    "Moj ključ je u autu."
+    "Moj ključ je u autu.",
+    "Moj je ključ u autu."
    ],
    "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
@@ -8828,7 +8849,8 @@
    "kind": "translate",
    "en": "My key is in the car.",
    "answers": [
-    "Moj ključ je u autu."
+    "Moj ključ je u autu.",
+    "Moj je ključ u autu."
    ],
    "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
@@ -9114,7 +9136,8 @@
     "Ameriku"
    ],
    "answers": [
-    "Moj brat je u Americi."
+    "Moj brat je u Americi.",
+    "Moj je brat u Americi."
    ],
    "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
@@ -9151,7 +9174,8 @@
    "kind": "translate",
    "en": "My brother is in America.",
    "answers": [
-    "Moj brat je u Americi."
+    "Moj brat je u Americi.",
+    "Moj je brat u Americi."
    ],
    "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
@@ -10447,6 +10471,448 @@
     "Idem u kuhinju gladan sam"
    ],
    "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.meaning",
+   "kind": "meaning",
+   "prompt": "Ana živi u Zagrebu, ali radi u Rijeci.",
+   "options": [
+    "Ana lives in Split, but she works in Rijeka.",
+    "Ana works in Zagreb, but she lives in Rijeka.",
+    "Ana lives in Zagreb, but she works in Rijeka."
+   ],
+   "answer": "Ana lives in Zagreb, but she works in Rijeka.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.pick",
+   "kind": "pickForm",
+   "prompt": "Ana živi u Zagrebu, ali radi u ___.",
+   "en": "Ana lives in Zagreb, but she works in Rijeka.",
+   "options": [
+    "Rijeci",
+    "Rijeku",
+    "Rijeka"
+   ],
+   "answer": "Rijeci",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.fill",
+   "kind": "fill",
+   "prompt": "Ana živi u Zagrebu, ali radi u ___.",
+   "en": "Ana lives in Zagreb, but she works in Rijeka.",
+   "hint": "Rijeka",
+   "answer": "Rijeci",
+   "answers": [
+    "Ana živi u Zagrebu, ali radi u Rijeci."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.spot",
+   "kind": "spot",
+   "prompt": "Ana živi u Zagrebu, ali radi u Rijeku.",
+   "en": "Ana lives in Zagreb, but she works in Rijeka.",
+   "tiles": [
+    "Ana",
+    "živi",
+    "u",
+    "Zagrebu",
+    "ali",
+    "radi",
+    "u",
+    "Rijeku"
+   ],
+   "answer": "Rijeku",
+   "answers": [
+    "Ana živi u Zagrebu, ali radi u Rijeci."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.build",
+   "kind": "build",
+   "en": "Ana lives in Zagreb, but she works in Rijeka.",
+   "tiles": [
+    "Zagrebu",
+    "u",
+    "radi",
+    "Rijeci",
+    "živi",
+    "Rijeku",
+    "Ana",
+    "u",
+    "ali"
+   ],
+   "answers": [
+    "Ana živi u Zagrebu, ali radi u Rijeci."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.translate",
+   "kind": "translate",
+   "en": "Ana lives in Zagreb, but she works in Rijeka.",
+   "answers": [
+    "Ana živi u Zagrebu, ali radi u Rijeci.",
+    "Ana živi u Zagrebu, a radi u Rijeci."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana živi u Zagrebu ali radi u Rijeci"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.meaning",
+   "kind": "meaning",
+   "prompt": "Ne idem na koncert jer sam na poslu.",
+   "options": [
+    "I'm not going to the concert because I'm at work.",
+    "She's not at work because I'm going to the concert.",
+    "I'm not at work because I'm going to the concert."
+   ],
+   "answer": "I'm not going to the concert because I'm at work.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.pick",
+   "kind": "pickForm",
+   "prompt": "Ne idem na ___ jer sam na poslu.",
+   "en": "I'm not going to the concert because I'm at work.",
+   "options": [
+    "koncert",
+    "koncertu"
+   ],
+   "answer": "koncert",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.fill",
+   "kind": "fill",
+   "prompt": "Ne idem na ___ jer sam na poslu.",
+   "en": "I'm not going to the concert because I'm at work.",
+   "hint": "koncert",
+   "answer": "koncert",
+   "answers": [
+    "Ne idem na koncert jer sam na poslu."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.spot",
+   "kind": "spot",
+   "prompt": "Ne idem na koncertu jer sam na poslu.",
+   "en": "I'm not going to the concert because I'm at work.",
+   "tiles": [
+    "Ne",
+    "idem",
+    "na",
+    "koncertu",
+    "jer",
+    "sam",
+    "na",
+    "poslu"
+   ],
+   "answer": "koncertu",
+   "answers": [
+    "Ne idem na koncert jer sam na poslu."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.build",
+   "kind": "build",
+   "en": "I'm not going to the concert because I'm at work.",
+   "tiles": [
+    "koncert",
+    "idem",
+    "jer",
+    "koncertu",
+    "poslu",
+    "na",
+    "sam",
+    "na",
+    "Ne"
+   ],
+   "answers": [
+    "Ne idem na koncert jer sam na poslu."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.translate",
+   "kind": "translate",
+   "en": "I'm not going to the concert because I'm at work.",
+   "answers": [
+    "Ne idem na koncert jer sam na poslu.",
+    "Ne idem na koncert jer sam ja na poslu.",
+    "Ja ne idem na koncert jer sam na poslu.",
+    "Ja ne idem na koncert jer sam ja na poslu.",
+    "Ne idem na koncert zato što sam na poslu.",
+    "Ne idem na koncert zato što sam ja na poslu.",
+    "Ja ne idem na koncert zato što sam na poslu.",
+    "Ja ne idem na koncert zato što sam ja na poslu."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.speak",
+   "kind": "speak",
+   "answers": [
+    "Ne idem na koncert jer sam na poslu"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.meaning",
+   "kind": "meaning",
+   "prompt": "Mama je u kuhinji jer smo gladni.",
+   "options": [
+    "Mom is in the kitchen because she's thirsty.",
+    "Mom is in the kitchen because she's hungry.",
+    "Mom is in the kitchen because we're hungry."
+   ],
+   "answer": "Mom is in the kitchen because we're hungry.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.pick",
+   "kind": "pickForm",
+   "prompt": "Mama je u ___ jer smo gladni.",
+   "en": "Mom is in the kitchen because we're hungry.",
+   "options": [
+    "kuhinji",
+    "kuhinja",
+    "kuhinju"
+   ],
+   "answer": "kuhinji",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.fill",
+   "kind": "fill",
+   "prompt": "Mama je u ___ jer smo gladni.",
+   "en": "Mom is in the kitchen because we're hungry.",
+   "hint": "kuhinja",
+   "answer": "kuhinji",
+   "answers": [
+    "Mama je u kuhinji jer smo gladni."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.spot",
+   "kind": "spot",
+   "prompt": "Mama je u kuhinju jer smo gladni.",
+   "en": "Mom is in the kitchen because we're hungry.",
+   "tiles": [
+    "Mama",
+    "je",
+    "u",
+    "kuhinju",
+    "jer",
+    "smo",
+    "gladni"
+   ],
+   "answer": "kuhinju",
+   "answers": [
+    "Mama je u kuhinji jer smo gladni."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.build",
+   "kind": "build",
+   "en": "Mom is in the kitchen because we're hungry.",
+   "tiles": [
+    "gladni",
+    "je",
+    "jer",
+    "Mama",
+    "smo",
+    "u",
+    "kuhinji",
+    "kuhinju"
+   ],
+   "answers": [
+    "Mama je u kuhinji jer smo gladni."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.hear",
+   "kind": "hear",
+   "tiles": [
+    "gladni",
+    "je",
+    "kuhinji",
+    "smo",
+    "Mama",
+    "kuhinju",
+    "jer",
+    "u"
+   ],
+   "answers": [
+    "Mama je u kuhinji jer smo gladni."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.translate",
+   "kind": "translate",
+   "en": "Mom is in the kitchen because we're hungry.",
+   "answers": [
+    "Mama je u kuhinji jer smo gladni.",
+    "Mama je u kuhinji jer smo mi gladni.",
+    "Mama je u kuhinji zato što smo gladni.",
+    "Mama je u kuhinji zato što smo mi gladni."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.speak",
+   "kind": "speak",
+   "answers": [
+    "Mama je u kuhinji jer smo gladni"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
   }
  ],
  "forms": {
@@ -11661,6 +12127,7 @@
    "form": "restoranu",
    "lemma": "restoran",
    "en": "restaurant",
+   "stress": 4,
    "g": "m",
    "pic": "fork-and-knife-with-plate"
   },
@@ -11745,7 +12212,8 @@
   {
    "form": "americi",
    "lemma": "Amerika",
-   "en": "America"
+   "en": "America",
+   "stress": 2
   },
   {
    "form": "rijeci",
@@ -11829,6 +12297,7 @@
    "form": "televiziji",
    "lemma": "televizija",
    "en": "TV",
+   "stress": 5,
    "g": "f",
    "pic": "television",
    "group": "thing"
@@ -11837,6 +12306,7 @@
    "form": "telefonu",
    "lemma": "telefon",
    "en": "phone",
+   "stress": 3,
    "g": "m",
    "pic": "mobile-phone",
    "group": "thing"
@@ -11850,6 +12320,7 @@
    "form": "telefon",
    "lemma": "telefon",
    "en": "phone",
+   "stress": 3,
    "g": "m",
    "pic": "mobile-phone",
    "group": "thing"

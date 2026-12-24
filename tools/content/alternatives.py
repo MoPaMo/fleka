@@ -102,7 +102,7 @@ ALSO = {
     "Kolači su slatki.": ["Torte su slatke."],
     "Baka peče kolače.": ["Baka peče torte."],
     "Ovi kolači su dobri.": ["Ove torte su dobre.", "Ove su torte dobre."],
-    "Fleka je jeo tri kolača.": ["Fleka je jeo tri torte."],
+    "Fleka jede tri kolača.": ["Fleka jede tri torte."],
     # EC 12
     "Pivo, molim Vas.": ["Jedno pivo, molim Vas.", "Pivo, molim.", "Jedno pivo, molim.", "Molim Vas pivo.", "Molim Vas jedno pivo.",
                          "Molim jedno pivo."],
@@ -145,7 +145,11 @@ ALSO = {
     "Gladni ste.": ["Vi ste gladni."],
     "Uopće nisam umorna.": ["Ja uopće nisam umorna."],
     "Dobro sam.": ["Ja sam dobro."],
+    "Ne vidim ju.": ["Ne vidim je."],
+    "Puno radim.": ["Mnogo radim."],
+    "Puno radi.": ["Mnogo radi."],
     # EC 14
+    "Puno jede.": ["Mnogo jede."],
     "Moje pivo je hladno.": ["Moje je pivo hladno."],
     "Ana je moja cura.": ["Ana je moja djevojka."],
     "Marko je moj dečko.": ["Marko je moj momak."],
@@ -157,7 +161,10 @@ ALSO = {
     "Vraćam Ani knjigu.": ["Vraćam knjigu Ani."],
     "Šaljem sestri poruku.": ["Šaljem mojoj sestri poruku."],
     "Pišem pismo profesoru.": ["Pišem pismo svom profesoru.", "Pišem pismo mom profesoru."],
-    # EC 18
+    # EC 18-19
+    "Preskupa je.": ["Previše je skupa."],
+    "Gdje je moj telefon?": ["Gdje mi je telefon?"],
+    "Kako se zove tvoj pas?": ["Kako se tvoj pas zove?", "Kako ti se zove pas?"],
     "To sam ja.": ["Ja sam."],
     "To smo mi.": ["Mi smo."],
     "Goran želi onu crvenu jaknu.": ["Goran bi želio onu crvenu jaknu.", "Goran bi htio onu crvenu jaknu."],
@@ -174,6 +181,10 @@ ALSO = {
     "Pas moje sestre voli ribu.": ["Sestrin pas voli ribu."],
     "Pas mog susjeda uvijek pjeva.": ["Susjedov pas uvijek pjeva."],
     "To je auto mog prijatelja.": ["To je prijateljev auto."],
+    # EC 23
+    "Danas se osjećam loše.": ["Danas se loše osjećam."],
+    # EC 28: the everyday question for the same thing.
+    "Zbog čega plačeš?": ["Zašto plačeš?"],
     # EC 25-29: te is those here, so it stays in its place.
     "Ne znam te riječi.": ["Ja ne znam te riječi."],
     "Ne poznajem te ljude.": ["Ja ne poznajem te ljude."],
@@ -184,13 +195,13 @@ SWAPS = [("kada", "kad"), ("nikad", "nikada"), ("jako", "vrlo"), ("skoro", "goto
          ("dosta", "prilično"), ("prilično", "dosta"), ("strašno", "užasno"), ("auto", "automobil"),
          ("televiziju", "TV"), ("što", "šta"), ("opet", "ponovno"), ("opet", "ponovo"), ("još", "još uvijek"),
          ("mom", "mojem"), ("mog", "mojeg"), ("tvom", "tvojem"), ("tvog", "tvojeg"), ("svom", "svojem"), ("svog", "svojeg"),
-         ("njezin", "njen"), ("njezina", "njena"), ("njezino", "njeno"), ("njezinu", "njenu"), ("njezinog", "njenog")]
+         ("kome", "komu"), ("njezin", "njen"), ("njezina", "njena"), ("njezino", "njeno"), ("njezinu", "njenu"), ("njezinog", "njenog")]
 # Where a twin would change the meaning or sound wrong.
 KEEP = {("Jako pada.", "jako"), ("Jako pada kiša.", "jako"), ("Jako puše vjetar.", "jako"), ("Vjetar jako puše.", "jako"),
         ("Jako puše.", "jako")}
 
 PERSON = {"pres-1": "Ja", "pres-2": "Ti", "pres-1pl": "Mi", "pres-2pl": "Vi"}
-QUESTION = {"što", "šta", "tko", "koga", "kome", "kamo", "gdje", "kada", "kad", "kako", "koliko", "kakvo", "čiji", "čija", "čije"}
+QUESTION = {"što", "šta", "tko", "koga", "kome", "zašto", "kamo", "gdje", "kada", "kad", "kako", "koliko", "kakvo", "čiji", "čija", "čije"}
 SECOND = {"se", "me", "te", "ga", "ju", "je", "nas", "vas", "sam", "si", "smo", "ste", "mi", "ti", "ja", "vi", "on", "ona"}
 FUSED = {"nemam": "Ja", "nemamo": "Mi", "nisam": "Ja", "nismo": "Mi", "znam": "Ja"}
 WORD = re.compile(r"[^\W\d_]+")
@@ -231,8 +242,18 @@ def extra(hr, answers, tag_of):
     for text in list(out):
         if text.startswith("Želim "):
             out += [f"{polite} bih {text[6:]}" for polite in ("Želio", "Željela", "Htio", "Htjela")]
+    return swaps(out, tag_of)
+
+
+def swaps(answers, tag_of):
+    """These answers, and each of them with a word's twin."""
+    out = list(answers)
     for a, b in SWAPS:
         for text in list(out):
+            # Vrlo is only for how something is, jako also for how hard it snows. And zato što stays zato što.
+            after = re.search(r"\bjako (\w+)", text, re.IGNORECASE) if a == "jako" else None
+            if after and str(tag_of(after.group(1))).startswith("pres") or a == "što" and "zato što" in text.lower():
+                continue
             if (text, a) in KEEP or (a == "još" and re.search(r"\bjoš (jed(an|n)|dv|tri|četiri)", text, re.IGNORECASE)):
                 continue
             new = swap(text, a, b)

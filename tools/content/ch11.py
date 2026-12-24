@@ -1,5 +1,5 @@
 """EC 11: colours, adjectives that lose a vowel, how something is done, and kao."""
-from fleka import (BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, noun_thing)
+from fleka import (J, BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, noun_thing)
 
 for lemma, a, g, dl in [
     ("trava", "travu", "trave", "travi"), ("mačka", "mačku", "mačke", "mački"), ("kosa", "kosu", "kose", "kosi"),
@@ -195,6 +195,11 @@ CH = chapter(11, [
     X("Ivana brzo piše.", "Ivana writes fast.", "how", wrong=["brza", "sporo"], mean=["Ivana writes slowly.", "Ivana writes a lot."], alt=["Ivana piše brzo."]),
     X("Kosa je crna, majica je bijela.", "The hair is black, the T-shirt is white.", "colors", bite=2, wrong=["bijel"],
       mean=["The hair is white, the T-shirt is black."], alt=["Kosa je crna, a majica je bijela."]),
+    # Two sentences in one
+    J("Juha je topla, ali pivo je hladno.", "The soup is warm, but the beer is cold.", "fleeting", "Juha je topla.", "Pivo je hladno.", pick=("topla", ["topla", "topala", "topao"]), mean=["The soup is cold, but the beer is warm."]),
+    J("Goran dobro kuha, ali loše vozi.", "Goran cooks well but drives badly.", "how", "Goran dobro kuha.", "Loše vozi.", pick=("dobro", ["dobro", "dobar", "dobra"]), mean=["Goran cooks badly but drives well."]),
+    J("Pas je mali, ali jako gladan.", "The dog is small but very hungry.", "fleeting", pick=("gladan", ["gladan", "gladna", "gladn"]), alt=["Pas je mali, ali je jako gladan."], mean=["The dog is big but not hungry."]),
+    J("Ana je umorna, ali puno radi.", "Ana is tired, but she's working a lot.", "how", "Ana je umorna.", "Puno radi.", pick=("puno", ["puno", "puna", "pun"]), alt=["Ana je umorna, ali radi puno."], mean=["Ana is tired, but she isn't sleeping."]),
 ], Story("Crna torta", "The black cake",
     L("baka", "Torta je gotova!", "The cake is ready!"),
     L("ana", "Torta je crna kao noć.", "The cake is as black as night.",

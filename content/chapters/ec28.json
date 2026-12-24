@@ -336,11 +336,11 @@
   {
    "id": "ec28.s4",
    "hr": "Tko je jeo moj kolač?",
-   "en": "Who ate my cake?",
+   "en": "Who's been eating my cake?",
    "senses": {
     "je": "je³"
    },
-   "taps": "tko|jeo|moj|kolač"
+   "taps": "tko+je³||jeo|moj|kolač"
   },
   {
    "id": "ec28.s5",
@@ -647,6 +647,30 @@
     "ti": "ti²"
    },
    "taps": "da²||pomažem|ti²|||"
+  },
+  {
+   "id": "ec28.s44",
+   "hr": "Što da kuham, juhu ili ribu?",
+   "en": "What should I cook, soup or fish?",
+   "senses": {
+    "da": "da²"
+   },
+   "taps": "što|da²||kuham|juhu|ili|ribu"
+  },
+  {
+   "id": "ec28.s45",
+   "hr": "Da čekamo ili da idemo doma?",
+   "en": "Should we wait or go home?",
+   "senses": {
+    "da": "da²"
+   },
+   "taps": "da²||čekamo|ili|idemo|doma"
+  },
+  {
+   "id": "ec28.s47",
+   "hr": "Čega se bojiš, psa ili mačke?",
+   "en": "What are you afraid of, the dog or the cat? (to a friend)",
+   "taps": "čega|||bojiš+se|||psa|ili||mačke|||"
   }
  ],
  "exercises": [
@@ -1095,11 +1119,11 @@
    "kind": "meaning",
    "prompt": "Tko je jeo moj kolač?",
    "options": [
-    "Who ate my cake?",
-    "Who was singing?",
-    "Who was dancing?"
+    "Who's been eating my cake?",
+    "Who's singing there?",
+    "Who's dancing there?"
    ],
-   "answer": "Who ate my cake?",
+   "answer": "Who's been eating my cake?",
    "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
@@ -1110,7 +1134,7 @@
    "id": "ec28.s4.pick",
    "kind": "pickForm",
    "prompt": "Tko je ___ moj kolač?",
-   "en": "Who ate my cake?",
+   "en": "Who's been eating my cake?",
    "options": [
     "jeo",
     "jela",
@@ -1127,7 +1151,7 @@
    "id": "ec28.s4.fill",
    "kind": "fill",
    "prompt": "Tko je ___ moj kolač?",
-   "en": "Who ate my cake?",
+   "en": "Who's been eating my cake?",
    "hint": "jesti (jede)",
    "answer": "jeo",
    "answers": [
@@ -1143,7 +1167,7 @@
    "id": "ec28.s4.spot",
    "kind": "spot",
    "prompt": "Tko je jela moj kolač?",
-   "en": "Who ate my cake?",
+   "en": "Who's been eating my cake?",
    "tiles": [
     "Tko",
     "je",
@@ -1164,7 +1188,7 @@
    "sentence": "ec28.s4",
    "id": "ec28.s4.build",
    "kind": "build",
-   "en": "Who ate my cake?",
+   "en": "Who's been eating my cake?",
    "tiles": [
     "je",
     "jeo",
@@ -1206,7 +1230,7 @@
    "sentence": "ec28.s4",
    "id": "ec28.s4.translate",
    "kind": "translate",
-   "en": "Who ate my cake?",
+   "en": "Who's been eating my cake?",
    "answers": [
     "Tko je jeo moj kolač?",
     "Tko je jeo moju tortu?"
@@ -2211,7 +2235,8 @@
    "en": "Who did you write to? (to a man)",
    "answer": "Kome",
    "answers": [
-    "Kome si pisao?"
+    "Kome si pisao?",
+    "Komu si pisao?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -2231,7 +2256,8 @@
    ],
    "answer": "Koga",
    "answers": [
-    "Kome si pisao?"
+    "Kome si pisao?",
+    "Komu si pisao?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -2283,7 +2309,8 @@
    "kind": "translate",
    "en": "Who did you write to? (to a man)",
    "answers": [
-    "Kome si pisao?"
+    "Kome si pisao?",
+    "Komu si pisao?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -2355,7 +2382,8 @@
    "en": "Who are you helping? (to a friend)",
    "answer": "Kome",
    "answers": [
-    "Kome pomažeš?"
+    "Kome pomažeš?",
+    "Komu pomažeš?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -2374,7 +2402,8 @@
    ],
    "answer": "Koga",
    "answers": [
-    "Kome pomažeš?"
+    "Kome pomažeš?",
+    "Komu pomažeš?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -2424,7 +2453,8 @@
    "kind": "translate",
    "en": "Who are you helping? (to a friend)",
    "answers": [
-    "Kome pomažeš?"
+    "Kome pomažeš?",
+    "Komu pomažeš?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -3087,7 +3117,7 @@
    "kind": "meaning",
    "prompt": "Čega se bojiš?",
    "options": [
-    "What are you reading there? (to a friend)",
+    "What are you afraid of, the dog or the cat? (to a friend)",
     "Who is afraid of you? (to a friend)",
     "What are you afraid of? (to a friend)"
    ],
@@ -3602,7 +3632,8 @@
     "čega"
    ],
    "answers": [
-    "Zbog čega plačeš?"
+    "Zbog čega plačeš?",
+    "Zašto plačeš?"
    ],
    "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
   },
@@ -3634,7 +3665,8 @@
    "kind": "translate",
    "en": "What are you crying about? (to a friend)",
    "answers": [
-    "Zbog čega plačeš?"
+    "Zbog čega plačeš?",
+    "Zašto plačeš?"
    ],
    "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
   },
@@ -5039,8 +5071,8 @@
    "prompt": "Što da radim?",
    "options": [
     "What should I do?",
-    "Should I come tomorrow?",
-    "Should I come today?"
+    "What should I cook, soup or fish?",
+    "What should I cook, fruit or fish?"
    ],
    "answer": "What should I do?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
@@ -6306,7 +6338,8 @@
    "en": "Who are you sending that letter to? (to a friend)",
    "answer": "Kome",
    "answers": [
-    "Kome šalješ to pismo?"
+    "Kome šalješ to pismo?",
+    "Komu šalješ to pismo?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -6328,7 +6361,8 @@
    ],
    "answer": "Koga",
    "answers": [
-    "Kome šalješ to pismo?"
+    "Kome šalješ to pismo?",
+    "Komu šalješ to pismo?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -6383,7 +6417,8 @@
    "kind": "translate",
    "en": "Who are you sending that letter to? (to a friend)",
    "answers": [
-    "Kome šalješ to pismo?"
+    "Kome šalješ to pismo?",
+    "Komu šalješ to pismo?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -7165,6 +7200,472 @@
     "Da ti pomažem"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.meaning",
+   "kind": "meaning",
+   "prompt": "Što da kuham, juhu ili ribu?",
+   "options": [
+    "What am I cooking, soup or fish?",
+    "What should I cook, soup or fish?",
+    "What should I cook, fruit or fish?"
+   ],
+   "answer": "What should I cook, soup or fish?",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.pick",
+   "kind": "pickForm",
+   "prompt": "Što da ___, juhu ili ribu?",
+   "en": "What should I cook, soup or fish?",
+   "options": [
+    "kuha",
+    "kuham",
+    "kuhati"
+   ],
+   "answer": "kuham",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.fill",
+   "kind": "fill",
+   "prompt": "Što da ___, juhu ili ribu?",
+   "en": "What should I cook, soup or fish?",
+   "hint": "kuhati",
+   "answer": "kuham",
+   "answers": [
+    "Što da kuham, juhu ili ribu?",
+    "Što da skuham, juhu ili ribu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.spot",
+   "kind": "spot",
+   "prompt": "Što da kuhati, juhu ili ribu?",
+   "en": "What should I cook, soup or fish?",
+   "tiles": [
+    "Što",
+    "da",
+    "kuhati",
+    "juhu",
+    "ili",
+    "ribu"
+   ],
+   "answer": "kuhati",
+   "answers": [
+    "Što da kuham, juhu ili ribu?",
+    "Što da skuham, juhu ili ribu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.build",
+   "kind": "build",
+   "en": "What should I cook, soup or fish?",
+   "tiles": [
+    "da",
+    "juhu",
+    "Što",
+    "kuhati",
+    "kuham",
+    "ili",
+    "ribu"
+   ],
+   "answers": [
+    "Što da kuham, juhu ili ribu?",
+    "Što da kuham, ribu ili juhu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.hear",
+   "kind": "hear",
+   "tiles": [
+    "Što",
+    "kuhati",
+    "kuham",
+    "da",
+    "ili",
+    "juhu",
+    "ribu"
+   ],
+   "answers": [
+    "Što da kuham, juhu ili ribu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.translate",
+   "kind": "translate",
+   "en": "What should I cook, soup or fish?",
+   "answers": [
+    "Što da kuham, juhu ili ribu?",
+    "Što da kuham, ribu ili juhu?",
+    "Što da skuham, juhu ili ribu?",
+    "Šta da kuham, juhu ili ribu?",
+    "Šta da kuham, ribu ili juhu?",
+    "Šta da skuham, juhu ili ribu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.speak",
+   "kind": "speak",
+   "answers": [
+    "Što da kuham juhu ili ribu"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.meaning",
+   "kind": "meaning",
+   "prompt": "Da čekamo ili da idemo doma?",
+   "options": [
+    "What should I cook, soup or fish?",
+    "What should I cook, fruit or fish?",
+    "Should we wait or go home?"
+   ],
+   "answer": "Should we wait or go home?",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.pick",
+   "kind": "pickForm",
+   "prompt": "Da čekamo ili da ___ doma?",
+   "en": "Should we wait or go home?",
+   "options": [
+    "ići",
+    "idem",
+    "idemo"
+   ],
+   "answer": "idemo",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.fill",
+   "kind": "fill",
+   "prompt": "Da čekamo ili da ___ doma?",
+   "en": "Should we wait or go home?",
+   "hint": "ići (ide)",
+   "answer": "idemo",
+   "answers": [
+    "Da čekamo ili da idemo doma?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.spot",
+   "kind": "spot",
+   "prompt": "Da čekamo ili da ići doma?",
+   "en": "Should we wait or go home?",
+   "tiles": [
+    "Da",
+    "čekamo",
+    "ili",
+    "da",
+    "ići",
+    "doma"
+   ],
+   "answer": "ići",
+   "answers": [
+    "Da čekamo ili da idemo doma?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.build",
+   "kind": "build",
+   "en": "Should we wait or go home?",
+   "tiles": [
+    "ili",
+    "Da",
+    "ići",
+    "doma",
+    "čekamo",
+    "idemo",
+    "da"
+   ],
+   "answers": [
+    "Da čekamo ili da idemo doma?",
+    "Da idemo doma ili da čekamo?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.hear",
+   "kind": "hear",
+   "tiles": [
+    "idemo",
+    "da",
+    "ili",
+    "čekamo",
+    "Da",
+    "ići",
+    "doma"
+   ],
+   "answers": [
+    "Da čekamo ili da idemo doma?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.translate",
+   "kind": "translate",
+   "en": "Should we wait or go home?",
+   "answers": [
+    "Da čekamo ili da idemo doma?",
+    "Da čekamo ili idemo doma?",
+    "Da čekamo ili da idemo kući?",
+    "Da idemo doma ili da čekamo?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.speak",
+   "kind": "speak",
+   "answers": [
+    "Da čekamo ili da idemo doma"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.meaning",
+   "kind": "meaning",
+   "prompt": "Čega se bojiš, psa ili mačke?",
+   "options": [
+    "What are you crying about? (to a friend)",
+    "What are you afraid of, the dog or the cat? (to a friend)",
+    "What are you laughing about? (to a friend)"
+   ],
+   "answer": "What are you afraid of, the dog or the cat? (to a friend)",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.pick",
+   "kind": "pickForm",
+   "prompt": "___ se bojiš, psa ili mačke?",
+   "en": "What are you afraid of, the dog or the cat? (to a friend)",
+   "options": [
+    "Čega",
+    "Što",
+    "Kome"
+   ],
+   "answer": "Čega",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.fill",
+   "kind": "fill",
+   "prompt": "___ se bojiš, psa ili mačke?",
+   "en": "What are you afraid of, the dog or the cat? (to a friend)",
+   "answer": "Čega",
+   "answers": [
+    "Čega se bojiš, psa ili mačke?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.spot",
+   "kind": "spot",
+   "prompt": "Što se bojiš, psa ili mačke?",
+   "en": "What are you afraid of, the dog or the cat? (to a friend)",
+   "tiles": [
+    "Što",
+    "se",
+    "bojiš",
+    "psa",
+    "ili",
+    "mačke"
+   ],
+   "answer": "Što",
+   "answers": [
+    "Čega se bojiš, psa ili mačke?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.build",
+   "kind": "build",
+   "en": "What are you afraid of, the dog or the cat? (to a friend)",
+   "tiles": [
+    "Što",
+    "psa",
+    "Čega",
+    "ili",
+    "mačke",
+    "se",
+    "bojiš"
+   ],
+   "answers": [
+    "Čega se bojiš, psa ili mačke?",
+    "Čega se bojiš, mačke ili psa?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.hear",
+   "kind": "hear",
+   "tiles": [
+    "mačke",
+    "Čega",
+    "se",
+    "Što",
+    "bojiš",
+    "ili",
+    "psa"
+   ],
+   "answers": [
+    "Čega se bojiš, psa ili mačke?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.translate",
+   "kind": "translate",
+   "en": "What are you afraid of, the dog or the cat? (to a friend)",
+   "answers": [
+    "Čega se bojiš, psa ili mačke?",
+    "Čega se bojiš, mačke ili psa?",
+    "Čega se ti bojiš, psa ili mačke?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.speak",
+   "kind": "speak",
+   "answers": [
+    "Čega se bojiš psa ili mačke"
+   ],
+   "explain": "**ili** is *or*."
   }
  ],
  "forms": {
@@ -7576,6 +8077,28 @@
     "N/A pl"
    ]
   ],
+  "riba": [
+   [
+    "riba",
+    "N sg"
+   ],
+   [
+    "ribu",
+    "A sg"
+   ],
+   [
+    "ribe",
+    "G sg"
+   ],
+   [
+    "ribi",
+    "DL sg"
+   ],
+   [
+    "ribe",
+    "N/A pl"
+   ]
+  ],
   "Ana": [
    [
     "Ana",
@@ -7888,6 +8411,28 @@
    [
     "stolu",
     "DL sg"
+   ]
+  ],
+  "mačka": [
+   [
+    "mačka",
+    "N sg"
+   ],
+   [
+    "mačku",
+    "A sg"
+   ],
+   [
+    "mačke",
+    "G sg"
+   ],
+   [
+    "mački",
+    "DL sg"
+   ],
+   [
+    "mačke",
+    "N/A pl"
    ]
   ],
   "biti": [
@@ -8525,13 +9070,15 @@
    "form": "događa",
    "lemma": "događati",
    "en": "to happen",
-   "show": "događati se (događa se)"
+   "show": "događati se (događa se)",
+   "stress": 3
   },
   {
    "form": "događalo",
    "lemma": "događati",
    "en": "to happen",
-   "show": "događati se (događa se)"
+   "show": "događati se (događa se)",
+   "stress": 3
   },
   {
    "form": "da²",
@@ -8548,7 +9095,8 @@
    "form": "pomagao",
    "lemma": "pomagati",
    "en": "to help",
-   "show": "pomagati (pomaže)"
+   "show": "pomagati (pomaže)",
+   "stress": 3
   },
   {
    "form": "šalješ",
@@ -8587,7 +9135,7 @@
  "writing": [
   {
    "id": "ec28.w1",
-   "task": "Your cake has disappeared. Ask who was in the kitchen and who ate it.",
+   "task": "Someone has been at your cake. Ask who was in the kitchen and who was eating it.",
    "hint": [
     "Tko je",
     "-o"
@@ -8613,12 +9161,12 @@
  ],
  "story": {
   "title": "Tko je jeo ribu?",
-  "en": "Who ate the fish?",
+  "en": "Who's been eating the fish?",
   "lines": [
    {
     "id": "ec28.story1",
     "hr": "Tko je jeo moju ribu?",
-    "en": "Who ate my fish?",
+    "en": "Who's been eating my fish?",
     "senses": {
      "je": "je³"
     },
@@ -8663,7 +9211,7 @@
     "en": "A cat! Whose cat is that?",
     "who": "ivan",
     "ask": {
-     "prompt": "Who might have eaten the fish?",
+     "prompt": "Who might have been at the fish?",
      "options": [
       "Ivan",
       "a cat"

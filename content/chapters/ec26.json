@@ -666,6 +666,24 @@
     "ti": "ti²"
    },
    "taps": "je|ti²|hladno|||"
+  },
+  {
+   "id": "ec26.s48",
+   "hr": "Želite li kavu ili čaj?",
+   "en": "Would you like coffee or tea? (polite)",
+   "taps": "||želite|kavu|ili|čaj|"
+  },
+  {
+   "id": "ec26.s49",
+   "hr": "Idemo li na plažu ili u kino?",
+   "en": "Are we going to the beach or to the cinema?",
+   "taps": "||idemo|na||plažu|ili|u||kino"
+  },
+  {
+   "id": "ec26.s50",
+   "hr": "Je li Ana doma ili na poslu?",
+   "en": "Is Ana at home or at work?",
+   "taps": "je||na|doma|ili||poslu"
   }
  ],
  "exercises": [
@@ -7775,6 +7793,478 @@
     "Hladno ti je"
    ],
    "explain": "In everyday speech, li often disappears: Dolaziš sutra? Umorna si? Only the voice goes up."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.meaning",
+   "kind": "meaning",
+   "prompt": "Želite li kavu ili čaj?",
+   "options": [
+    "Would you like beer or wine? (polite)",
+    "Do you like coffee? (to a friend)",
+    "Would you like coffee or tea? (polite)"
+   ],
+   "answer": "Would you like coffee or tea? (polite)",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.pick",
+   "kind": "pickForm",
+   "prompt": "Želite ___ kavu ili čaj?",
+   "en": "Would you like coffee or tea? (polite)",
+   "options": [
+    "je",
+    "ili",
+    "li"
+   ],
+   "answer": "li",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.fill",
+   "kind": "fill",
+   "prompt": "Želite ___ kavu ili čaj?",
+   "en": "Would you like coffee or tea? (polite)",
+   "answer": "li",
+   "answers": [
+    "Želite li kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.spot",
+   "kind": "spot",
+   "prompt": "Želite je kavu ili čaj?",
+   "en": "Would you like coffee or tea? (polite)",
+   "tiles": [
+    "Želite",
+    "je",
+    "kavu",
+    "ili",
+    "čaj"
+   ],
+   "answer": "je",
+   "answers": [
+    "Želite li kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.build",
+   "kind": "build",
+   "en": "Would you like coffee or tea? (polite)",
+   "tiles": [
+    "li",
+    "Želite",
+    "čaj",
+    "vodu",
+    "kavu",
+    "ili"
+   ],
+   "answers": [
+    "Želite li kavu ili čaj?",
+    "Želite li čaj ili kavu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.hear",
+   "kind": "hear",
+   "tiles": [
+    "kavu",
+    "vodu",
+    "ili",
+    "čaj",
+    "Želite",
+    "li"
+   ],
+   "answers": [
+    "Želite li kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.translate",
+   "kind": "translate",
+   "en": "Would you like coffee or tea? (polite)",
+   "answers": [
+    "Želite li kavu ili čaj?",
+    "Želite li čaj ili kavu?",
+    "Želite kavu ili čaj?",
+    "Da li želite kavu ili čaj?",
+    "Hoćete li kavu ili čaj?",
+    "Biste li željeli kavu ili čaj?",
+    "Biste li kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.listen",
+   "kind": "listen",
+   "answers": [
+    "Želite li kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.speak",
+   "kind": "speak",
+   "answers": [
+    "Želite li kavu ili čaj"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.meaning",
+   "kind": "meaning",
+   "prompt": "Idemo li na plažu ili u kino?",
+   "options": [
+    "Are we going to the beach or are we at the cinema?",
+    "Are we going to the beach or are we at the hospital?",
+    "Are we going to the beach or to the cinema?"
+   ],
+   "answer": "Are we going to the beach or to the cinema?",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.pick",
+   "kind": "pickForm",
+   "prompt": "Idemo ___ na plažu ili u kino?",
+   "en": "Are we going to the beach or to the cinema?",
+   "options": [
+    "ili",
+    "da",
+    "li"
+   ],
+   "answer": "li",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.fill",
+   "kind": "fill",
+   "prompt": "Idemo ___ na plažu ili u kino?",
+   "en": "Are we going to the beach or to the cinema?",
+   "answer": "li",
+   "answers": [
+    "Idemo li na plažu ili u kino?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.spot",
+   "kind": "spot",
+   "prompt": "Idemo da na plažu ili u kino?",
+   "en": "Are we going to the beach or to the cinema?",
+   "tiles": [
+    "Idemo",
+    "da",
+    "na",
+    "plažu",
+    "ili",
+    "u",
+    "kino"
+   ],
+   "answer": "da",
+   "answers": [
+    "Idemo li na plažu ili u kino?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.build",
+   "kind": "build",
+   "en": "Are we going to the beach or to the cinema?",
+   "tiles": [
+    "ili",
+    "na",
+    "Idemo",
+    "kino",
+    "je",
+    "plažu",
+    "li",
+    "u"
+   ],
+   "answers": [
+    "Idemo li na plažu ili u kino?",
+    "Idemo li u kino ili na plažu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.hear",
+   "kind": "hear",
+   "tiles": [
+    "kino",
+    "Idemo",
+    "je",
+    "ili",
+    "li",
+    "na",
+    "plažu",
+    "u"
+   ],
+   "answers": [
+    "Idemo li na plažu ili u kino?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.translate",
+   "kind": "translate",
+   "en": "Are we going to the beach or to the cinema?",
+   "answers": [
+    "Idemo li na plažu ili u kino?",
+    "Idemo li u kino ili na plažu?",
+    "Idemo na plažu ili u kino?",
+    "Da li idemo na plažu ili u kino?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.speak",
+   "kind": "speak",
+   "answers": [
+    "Idemo li na plažu ili u kino"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.meaning",
+   "kind": "meaning",
+   "prompt": "Je li Ana doma ili na poslu?",
+   "options": [
+    "Is Ana at home?",
+    "Is Ana at home or at work?",
+    "Is Ana going home or to work?"
+   ],
+   "answer": "Is Ana at home or at work?",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.pick",
+   "kind": "pickForm",
+   "prompt": "___ li Ana doma ili na poslu?",
+   "en": "Is Ana at home or at work?",
+   "options": [
+    "Jesi",
+    "Je",
+    "Ima"
+   ],
+   "answer": "Je",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.fill",
+   "kind": "fill",
+   "prompt": "___ li Ana doma ili na poslu?",
+   "en": "Is Ana at home or at work?",
+   "answer": "Je",
+   "answers": [
+    "Je li Ana doma ili na poslu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.spot",
+   "kind": "spot",
+   "prompt": "Jesi li Ana doma ili na poslu?",
+   "en": "Is Ana at home or at work?",
+   "tiles": [
+    "Jesi",
+    "li",
+    "Ana",
+    "doma",
+    "ili",
+    "na",
+    "poslu"
+   ],
+   "answer": "Jesi",
+   "answers": [
+    "Je li Ana doma ili na poslu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.build",
+   "kind": "build",
+   "en": "Is Ana at home or at work?",
+   "tiles": [
+    "Ana",
+    "Je",
+    "poslu",
+    "doma",
+    "ili",
+    "na",
+    "li",
+    "Jesi"
+   ],
+   "answers": [
+    "Je li Ana doma ili na poslu?",
+    "Je li Ana na poslu ili doma?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.hear",
+   "kind": "hear",
+   "tiles": [
+    "Je",
+    "doma",
+    "ili",
+    "li",
+    "poslu",
+    "na",
+    "Ana",
+    "Jesi"
+   ],
+   "answers": [
+    "Je li Ana doma ili na poslu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.translate",
+   "kind": "translate",
+   "en": "Is Ana at home or at work?",
+   "answers": [
+    "Je li Ana doma ili na poslu?",
+    "Je li Ana na poslu ili doma?",
+    "Je li Ana kod kuće ili na poslu?",
+    "Da li je Ana doma ili na poslu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.speak",
+   "kind": "speak",
+   "answers": [
+    "Je li Ana doma ili na poslu"
+   ],
+   "explain": "**ili** is *or*."
   }
  ],
  "forms": {
@@ -8544,6 +9034,28 @@
     "pres-3pl"
    ]
   ],
+  "plaža": [
+   [
+    "plaža",
+    "N sg"
+   ],
+   [
+    "plažu",
+    "A sg"
+   ],
+   [
+    "plaže",
+    "G sg"
+   ],
+   [
+    "plaži",
+    "DL sg"
+   ],
+   [
+    "plaže",
+    "N/A pl"
+   ]
+  ],
   "Zagreb": [
    [
     "Zagreb",
@@ -8569,6 +9081,38 @@
    ],
    [
     "Splitu",
+    "DL sg"
+   ]
+  ],
+  "kino": [
+   [
+    "kino",
+    "N/A sg"
+   ],
+   [
+    "kina",
+    "G sg"
+   ],
+   [
+    "kinu",
+    "DL sg"
+   ],
+   [
+    "kina",
+    "N/A pl"
+   ]
+  ],
+  "posao": [
+   [
+    "posao",
+    "N/A sg"
+   ],
+   [
+    "posla",
+    "G sg"
+   ],
+   [
+    "poslu",
     "DL sg"
    ]
   ],
@@ -9561,13 +10105,15 @@
    "lemma": "govoriti",
    "en": "to speak",
    "show": "govoriti (govori)",
+   "stress": 3,
    "pic": "speaking-head"
   },
   {
    "form": "razumijete",
    "lemma": "razumjeti",
    "en": "to understand",
-   "show": "razumjeti (razumije)"
+   "show": "razumjeti (razumije)",
+   "stress": 3
   },
   {
    "form": "da",
@@ -9655,16 +10201,11 @@
    "en": "his"
   },
   {
-   "form": "bili",
-   "lemma": "biti",
-   "en": "were",
-   "show": "bili"
-  },
-  {
    "form": "razumjela",
    "lemma": "razumjeti",
    "en": "to understand",
-   "show": "razumjeti (razumije)"
+   "show": "razumjeti (razumije)",
+   "stress": 3
   },
   {
    "form": "davao",

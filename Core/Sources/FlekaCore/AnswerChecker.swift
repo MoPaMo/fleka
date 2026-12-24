@@ -278,10 +278,22 @@ public enum AnswerChecker {
         "dvadeset", "trideset", "cetrdeset", "pedeset", "sezdeset", "sedamdeset", "osamdeset", "devedeset",
     ]
 
+    /// Words that join two sentences (folded spelling).
+    static let joiners: Set<String> = ["ali", "ili", "jer", "a"]
+    /// Little words follow these at once: jer sam umoran. After a, they wait for the next word.
+    static let firstWords: Set<String> = ["ali", "ili", "jer"]
+
     /// Croatian word order is free, except for second-position words, words glued to the next one, and question words,
     /// which stay first. Numbers keep their order too, and so do two clauses: Ja čitam, Ana spava isn't Ja spava, Ana čitam.
-    /// The clauses as a whole may change places.
+    /// The clauses as a whole may change places, unless a word like ali or jer joins them.
     static func freeOrderAllowed(typed: [String], expected: [String], answer: String = "", lexicon: FormLexicon = FormLexicon()) -> Bool {
+        if let place = expected.indices.dropFirst().first(where: { joiners.contains(expected[$0]) }) {
+            guard typed.count == expected.count, typed[place] == expected[place] else { return false }
+            return [0..<place, (place + 1)..<expected.count].allSatisfy { part in
+                let mine = Array(typed[part]), theirs = Array(expected[part])
+                return mine == theirs || (mine.sorted() == theirs.sorted() && freeOrderAllowed(typed: mine, expected: theirs, lexicon: lexicon))
+            }
+        }
         if expected.contains(where: { secondPosition.contains($0) }) { return false }
         if expected.contains("i"), expected.allSatisfy({ $0 == "i" || numbers.contains($0) }) { return false }
         let verbs = expected.filter { word in lexicon.analyses(typed: word).contains { $0.tags.hasPrefix("pres") } }
@@ -302,12 +314,18 @@ public enum AnswerChecker {
     static func orderHint(typed yours: [String], answer: String) -> String {
         let words = Normalizer.displayTokens(answer)
         let isLittle = { (word: String) in secondPosition.contains(Normalizer.folded(word)) }
-        guard let little = words.dropFirst().first(where: isLittle) else { return "Right words, wrong order." }
+        guard let index = words.indices.dropFirst().first(where: { isLittle(words[$0]) }) else { return "Right words, wrong order." }
+        let little = words[index], front = words[..<index]
         let place = yours.firstIndex(of: Normalizer.folded(little))
         if place == 1, yours.first == "ne" {
             return "Right words, wrong order. **ne** and its verb count as one word, so **\(little)** comes after both."
         }
-        return place == 1 ? "Right words, wrong order." : "Right words, wrong order. **\(little)** goes second."
+        if let joiner = front.last, firstWords.contains(Normalizer.folded(joiner)) {
+            return "Right words, wrong order. **\(little)** comes right after **\(joiner)**."
+        }
+        if place == 1 { return "Right words, wrong order." }
+        // "Second" means after the first group: moja sestra, svaki dan.
+        return "Right words, wrong order. **\(little)** " + (index == 1 ? "goes second." : "comes right after **\(front.joined(separator: " "))**.")
     }
 
     // MARK: - Diacritics

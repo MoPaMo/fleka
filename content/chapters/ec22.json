@@ -891,6 +891,27 @@
    "hr": "Šaljem vam našu novu adresu.",
    "en": "I'm sending you our new address. (polite)",
    "taps": "|šaljem|vam|našu|novu|adresu|"
+  },
+  {
+   "id": "ec22.s56",
+   "hr": "Razumijem hrvatski, ali ga ne govorim dobro.",
+   "en": "I understand Croatian, but I don't speak it well.",
+   "taps": "|razumijem|hrvatski|ali||ne|govorim|ga|dobro"
+  },
+  {
+   "id": "ec22.s57",
+   "hr": "Ne pijem kavu jer nema mlijeka.",
+   "en": "I'm not drinking coffee because there's no milk.",
+   "taps": "|ne|pijem|kavu|jer|||mlijeka"
+  },
+  {
+   "id": "ec22.s58",
+   "hr": "Ivan mi piše, ali ga ne razumijem.",
+   "en": "Ivan writes to me, but I don't understand him.",
+   "senses": {
+    "mi": "mi²"
+   },
+   "taps": "|piše||mi²|ali||ne|razumijem|ga"
   }
  ],
  "exercises": [
@@ -1189,8 +1210,8 @@
    "kind": "meaning",
    "prompt": "Ivan mi pomaže.",
    "options": [
-    "I'm helping them.",
-    "We're helping them.",
+    "Ivan writes to us, but I don't understand him.",
+    "Ivan writes to me, but I don't understand him.",
     "Ivan is helping me."
    ],
    "answer": "Ivan is helping me.",
@@ -9125,6 +9146,485 @@
     "Šaljem vam našu novu adresu"
    ],
    "explain": "To someone is mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s56",
+   "extra": true,
+   "id": "ec22.s56.meaning",
+   "kind": "meaning",
+   "prompt": "Razumijem hrvatski, ali ga ne govorim dobro.",
+   "options": [
+    "I understand Croatian, but I don't speak it well.",
+    "I don't understand.",
+    "I speak Croatian, but I don't understand it well."
+   ],
+   "answer": "I understand Croatian, but I don't speak it well.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s56",
+   "extra": true,
+   "id": "ec22.s56.pick",
+   "kind": "pickForm",
+   "prompt": "Razumijem hrvatski, ali ___ ne govorim dobro.",
+   "en": "I understand Croatian, but I don't speak it well.",
+   "options": [
+    "ga",
+    "mu",
+    "ju"
+   ],
+   "answer": "ga",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s56",
+   "extra": true,
+   "id": "ec22.s56.fill",
+   "kind": "fill",
+   "prompt": "Razumijem hrvatski, ali ___ ne govorim dobro.",
+   "en": "I understand Croatian, but I don't speak it well.",
+   "answer": "ga",
+   "answers": [
+    "Razumijem hrvatski, ali ga ne govorim dobro."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s56",
+   "extra": true,
+   "id": "ec22.s56.spot",
+   "kind": "spot",
+   "prompt": "Razumijem hrvatski, ali mu ne govorim dobro.",
+   "en": "I understand Croatian, but I don't speak it well.",
+   "tiles": [
+    "Razumijem",
+    "hrvatski",
+    "ali",
+    "mu",
+    "ne",
+    "govorim",
+    "dobro"
+   ],
+   "answer": "mu",
+   "answers": [
+    "Razumijem hrvatski, ali ga ne govorim dobro."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s56",
+   "extra": true,
+   "id": "ec22.s56.build",
+   "kind": "build",
+   "en": "I understand Croatian, but I don't speak it well.",
+   "tiles": [
+    "hrvatski",
+    "dobro",
+    "ali",
+    "ga",
+    "Razumijem",
+    "govorim",
+    "mu",
+    "ne"
+   ],
+   "answers": [
+    "Razumijem hrvatski, ali ga ne govorim dobro.",
+    "Razumijem hrvatski, ali ne govorim ga dobro."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s56",
+   "extra": true,
+   "id": "ec22.s56.hear",
+   "kind": "hear",
+   "tiles": [
+    "Razumijem",
+    "hrvatski",
+    "govorim",
+    "mu",
+    "ga",
+    "ne",
+    "ali",
+    "dobro"
+   ],
+   "answers": [
+    "Razumijem hrvatski, ali ga ne govorim dobro."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s56",
+   "extra": true,
+   "id": "ec22.s56.translate",
+   "kind": "translate",
+   "en": "I understand Croatian, but I don't speak it well.",
+   "answers": [
+    "Razumijem hrvatski, ali ga ne govorim dobro.",
+    "Razumijem hrvatski, ali ne govorim ga dobro.",
+    "Razumijem hrvatski, ali ga ja ne govorim dobro.",
+    "Razumijem hrvatski, ali ja ga ne govorim dobro.",
+    "Ja razumijem hrvatski, ali ga ne govorim dobro.",
+    "Ja razumijem hrvatski, ali ne govorim ga dobro.",
+    "Ja razumijem hrvatski, ali ga ja ne govorim dobro.",
+    "Ja razumijem hrvatski, ali ja ga ne govorim dobro.",
+    "Razumijem hrvatski, a ne govorim ga dobro.",
+    "Razumijem hrvatski, a ja ga ne govorim dobro.",
+    "Ja razumijem hrvatski, a ne govorim ga dobro.",
+    "Ja razumijem hrvatski, a ja ga ne govorim dobro.",
+    "Razumijem hrvatski, ali ne govorim dobro.",
+    "Razumijem hrvatski, ali ga ne govorim baš dobro."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand"
+   ],
+   "sentence": "ec22.s56",
+   "extra": true,
+   "id": "ec22.s56.speak",
+   "kind": "speak",
+   "answers": [
+    "Razumijem hrvatski ali ga ne govorim dobro"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s57",
+   "extra": true,
+   "id": "ec22.s57.meaning",
+   "kind": "meaning",
+   "prompt": "Ne pijem kavu jer nema mlijeka.",
+   "options": [
+    "I'm not drinking coffee because there's no milk.",
+    "She's not drinking coffee because there's no milk.",
+    "I'm not drinking milk because there's no coffee."
+   ],
+   "answer": "I'm not drinking coffee because there's no milk.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s57",
+   "extra": true,
+   "id": "ec22.s57.pick",
+   "kind": "pickForm",
+   "prompt": "Ne pijem kavu jer nema ___.",
+   "en": "I'm not drinking coffee because there's no milk.",
+   "options": [
+    "mlijeko",
+    "mlijeku",
+    "mlijeka"
+   ],
+   "answer": "mlijeka",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s57",
+   "extra": true,
+   "id": "ec22.s57.fill",
+   "kind": "fill",
+   "prompt": "Ne pijem kavu jer nema ___.",
+   "en": "I'm not drinking coffee because there's no milk.",
+   "hint": "mlijeko",
+   "answer": "mlijeka",
+   "answers": [
+    "Ne pijem kavu jer nema mlijeka."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s57",
+   "extra": true,
+   "id": "ec22.s57.spot",
+   "kind": "spot",
+   "prompt": "Ne pijem kavu jer nema mlijeko.",
+   "en": "I'm not drinking coffee because there's no milk.",
+   "tiles": [
+    "Ne",
+    "pijem",
+    "kavu",
+    "jer",
+    "nema",
+    "mlijeko"
+   ],
+   "answer": "mlijeko",
+   "answers": [
+    "Ne pijem kavu jer nema mlijeka."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s57",
+   "extra": true,
+   "id": "ec22.s57.build",
+   "kind": "build",
+   "en": "I'm not drinking coffee because there's no milk.",
+   "tiles": [
+    "nema",
+    "Ne",
+    "mlijeko",
+    "pijem",
+    "kavu",
+    "mlijeka",
+    "jer"
+   ],
+   "answers": [
+    "Ne pijem kavu jer nema mlijeka."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s57",
+   "extra": true,
+   "id": "ec22.s57.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ne",
+    "jer",
+    "nema",
+    "kavu",
+    "pijem",
+    "mlijeko",
+    "mlijeka"
+   ],
+   "answers": [
+    "Ne pijem kavu jer nema mlijeka."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s57",
+   "extra": true,
+   "id": "ec22.s57.translate",
+   "kind": "translate",
+   "en": "I'm not drinking coffee because there's no milk.",
+   "answers": [
+    "Ne pijem kavu jer nema mlijeka.",
+    "Ja ne pijem kavu jer nema mlijeka.",
+    "Ne pijem kavu zato što nema mlijeka.",
+    "Ja ne pijem kavu zato što nema mlijeka."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec22.nema"
+   ],
+   "sentence": "ec22.s57",
+   "extra": true,
+   "id": "ec22.s57.speak",
+   "kind": "speak",
+   "answers": [
+    "Ne pijem kavu jer nema mlijeka"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec22.understand",
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s58",
+   "extra": true,
+   "id": "ec22.s58.meaning",
+   "kind": "meaning",
+   "prompt": "Ivan mi piše, ali ga ne razumijem.",
+   "options": [
+    "I write to Ivan, but he doesn't understand me.",
+    "Ivan writes to me, but I don't understand him.",
+    "Ivan writes to us, but I don't understand him."
+   ],
+   "answer": "Ivan writes to me, but I don't understand him.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand",
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s58",
+   "extra": true,
+   "id": "ec22.s58.pick",
+   "kind": "pickForm",
+   "prompt": "Ivan ___ piše, ali ga ne razumijem.",
+   "en": "Ivan writes to me, but I don't understand him.",
+   "options": [
+    "ja",
+    "mi",
+    "me"
+   ],
+   "answer": "mi",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand",
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s58",
+   "extra": true,
+   "id": "ec22.s58.fill",
+   "kind": "fill",
+   "prompt": "Ivan ___ piše, ali ga ne razumijem.",
+   "en": "Ivan writes to me, but I don't understand him.",
+   "answer": "mi",
+   "answers": [
+    "Ivan mi piše, ali ga ne razumijem."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand",
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s58",
+   "extra": true,
+   "id": "ec22.s58.spot",
+   "kind": "spot",
+   "prompt": "Ivan me piše, ali ga ne razumijem.",
+   "en": "Ivan writes to me, but I don't understand him.",
+   "tiles": [
+    "Ivan",
+    "me",
+    "piše",
+    "ali",
+    "ga",
+    "ne",
+    "razumijem"
+   ],
+   "answer": "me",
+   "answers": [
+    "Ivan mi piše, ali ga ne razumijem."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand",
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s58",
+   "extra": true,
+   "id": "ec22.s58.build",
+   "kind": "build",
+   "en": "Ivan writes to me, but I don't understand him.",
+   "tiles": [
+    "ne",
+    "piše",
+    "mi",
+    "me",
+    "ga",
+    "razumijem",
+    "ali",
+    "Ivan"
+   ],
+   "answers": [
+    "Ivan mi piše, ali ga ne razumijem.",
+    "Ivan mi piše, ali ne razumijem ga."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand",
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s58",
+   "extra": true,
+   "id": "ec22.s58.hear",
+   "kind": "hear",
+   "tiles": [
+    "Ivan",
+    "razumijem",
+    "ne",
+    "ali",
+    "mi",
+    "me",
+    "ga",
+    "piše"
+   ],
+   "answers": [
+    "Ivan mi piše, ali ga ne razumijem."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand",
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s58",
+   "extra": true,
+   "id": "ec22.s58.translate",
+   "kind": "translate",
+   "en": "Ivan writes to me, but I don't understand him.",
+   "answers": [
+    "Ivan mi piše, ali ga ne razumijem.",
+    "Ivan mi piše, ali ne razumijem ga.",
+    "Ivan mi piše, ali ga ja ne razumijem.",
+    "Ivan mi piše, ali ja ga ne razumijem.",
+    "Ivan mi piše, a ne razumijem ga.",
+    "Ivan mi piše, a ja ga ne razumijem."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec22.understand",
+    "ec22.to-me"
+   ],
+   "sentence": "ec22.s58",
+   "extra": true,
+   "id": "ec22.s58.speak",
+   "kind": "speak",
+   "answers": [
+    "Ivan mi piše ali ga ne razumijem"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
@@ -9267,6 +9767,32 @@
    ],
    [
     "pjevate",
+    "pres-2pl"
+   ]
+  ],
+  "piti": [
+   [
+    "piti",
+    "inf"
+   ],
+   [
+    "pije",
+    "pres-3"
+   ],
+   [
+    "pijem",
+    "pres-1"
+   ],
+   [
+    "pijemo",
+    "pres-1pl"
+   ],
+   [
+    "piješ",
+    "pres-2"
+   ],
+   [
+    "pijete",
     "pres-2pl"
    ]
   ],
@@ -9778,6 +10304,44 @@
     "DL sg"
    ]
   ],
+  "dobar": [
+   [
+    "dobar",
+    "masc"
+   ],
+   [
+    "dobra",
+    "fem"
+   ],
+   [
+    "dobro",
+    "neut"
+   ],
+   [
+    "dobri",
+    "masc before a noun, or plural (men or mixed)"
+   ],
+   [
+    "dobru",
+    "fem A"
+   ],
+   [
+    "dobrog",
+    "A, male person or animal, or G"
+   ],
+   [
+    "dobre",
+    "fem G, or plural (only women)"
+   ],
+   [
+    "dobroj",
+    "fem DL"
+   ],
+   [
+    "dobrom",
+    "masc or neut DL"
+   ]
+  ],
   "biti": [
    [
     "biti",
@@ -10118,6 +10682,20 @@
     "DL sg"
    ]
   ],
+  "hrvatski": [
+   [
+    "hrvatski",
+    "N/A sg"
+   ],
+   [
+    "hrvatskog",
+    "G sg"
+   ],
+   [
+    "hrvatskom",
+    "DL sg"
+   ]
+  ],
   "njemački": [
    [
     "njemački",
@@ -10130,6 +10708,32 @@
    [
     "njemačkom",
     "DL sg"
+   ]
+  ],
+  "govoriti": [
+   [
+    "govoriti",
+    "inf"
+   ],
+   [
+    "govori",
+    "pres-3"
+   ],
+   [
+    "govorim",
+    "pres-1"
+   ],
+   [
+    "govorimo",
+    "pres-1pl"
+   ],
+   [
+    "govoriš",
+    "pres-2"
+   ],
+   [
+    "govorite",
+    "pres-2pl"
    ]
   ],
   "ovaj": [
@@ -10372,7 +10976,8 @@
    "form": "pomažeš",
    "lemma": "pomagati",
    "en": "to help",
-   "show": "pomagati (pomaže)"
+   "show": "pomagati (pomaže)",
+   "stress": 3
   },
   {
    "form": "nam",
@@ -10419,7 +11024,8 @@
    "form": "pomažemo",
    "lemma": "pomagati",
    "en": "to help",
-   "show": "pomagati (pomaže)"
+   "show": "pomagati (pomaže)",
+   "stress": 3
   },
   {
    "form": "im",
@@ -10448,6 +11054,7 @@
    "form": "autobusa",
    "lemma": "autobus",
    "en": "bus",
+   "stress": 3,
    "g": "m",
    "pic": "bus",
    "group": "ride"
@@ -10495,7 +11102,8 @@
    "form": "razumijem",
    "lemma": "razumjeti",
    "en": "to understand",
-   "show": "razumjeti (razumije)"
+   "show": "razumjeti (razumije)",
+   "stress": 3
   },
   {
    "form": "pitanje",
@@ -10507,13 +11115,15 @@
    "form": "razumiješ",
    "lemma": "razumjeti",
    "en": "to understand",
-   "show": "razumjeti (razumije)"
+   "show": "razumjeti (razumije)",
+   "stress": 3
   },
   {
    "form": "razumije",
    "lemma": "razumjeti",
    "en": "to understand",
-   "show": "razumjeti (razumije)"
+   "show": "razumjeti (razumije)",
+   "stress": 3
   },
   {
    "form": "našu",
@@ -10532,7 +11142,8 @@
    "form": "razumijemo",
    "lemma": "razumjeti",
    "en": "to understand",
-   "show": "razumjeti (razumije)"
+   "show": "razumjeti (razumije)",
+   "stress": 3
   },
   {
    "form": "imaš",

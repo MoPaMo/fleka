@@ -1,5 +1,5 @@
 """EC 10: gender. Adjectives after je and before the noun, feminine nouns without -a, very and too."""
-from fleka import (BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, noun_alive, noun_thing, senses, verbs)
+from fleka import (J, BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, noun_alive, noun_thing, senses, verbs)
 
 for lemma, a, g, dl in [("soba", "sobu", "sobe", "sobi"), ("salata", "salatu", "salate", "salati")]:
     noun_a(lemma, a, g, dl)
@@ -19,6 +19,7 @@ adj("hladan", "hladn")
 adj("topao", "topl")
 verbs("rasti raste")
 means("""
+ali: but
 soba: room
 velik: big
 nov: new
@@ -238,6 +239,11 @@ CH = chapter(10, [
     X("Mlijeko nije svježe.", "The milk isn't fresh.", "neut", pick=("svježe", ["svježe", "svježo", "svježa"]), mean=["The milk is fresh."]),
     X("Goran je visok, Ana je mala.", "Goran is tall, Ana is small.", "masc fem", wrong=["visoka"], mean=["Goran is small, Ana is tall."],
       alt=["Goran je visok, a Ana je mala."]),
+    # Two sentences in one
+    J("Kuća je stara, ali jako lijepa.", "The house is old but very beautiful.", "very fem", pick=("lijepa", ["lijepa", "lijep", "lijepo"]), alt=["Kuća je stara, ali je jako lijepa."], mean=["The house is new but very small."],
+      note="**ali** is *but*, always with a comma in front."),
+    J("Auto je nov, ali strašno spor.", "The car is new but awfully slow.", "very masc", pick=("spor", ["spor", "spora", "sporo"]), alt=["Auto je nov, ali je strašno spor."], mean=["The car is old but awfully fast."]),
+    J("Pivo je hladno, ali kava je topla.", "The beer is cold, but the coffee is warm.", "neut fem", "Pivo je hladno.", "Kava je topla.", pick=("hladno", ["hladno", "hladna", "hladan"]), mean=["The beer is warm, but the coffee is cold."]),
 ], Story("Stara kuća", "The old house",
     L("ivan", "Kuća je velika i stara.", "The house is big and old."),
     L("ana", "Stol je nov. Soba je jako lijepa!", "The table is new. The room is really nice!",

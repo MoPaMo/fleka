@@ -685,6 +685,24 @@
    "hr": "Ljudi vole mog psa.",
    "en": "People love my dog.",
    "taps": "ljudi|vole|mog|psa"
+  },
+  {
+   "id": "ec29.s52",
+   "hr": "Ljudi čekaju autobus, ali autobus ne dolazi.",
+   "en": "People are waiting for the bus, but the bus isn't coming.",
+   "taps": "ljudi||čekaju|čekaju||autobus|ali|||ne|dolazi"
+  },
+  {
+   "id": "ec29.s53",
+   "hr": "Baka peče kolače jer gosti dolaze.",
+   "en": "Grandma is baking cakes because guests are coming.",
+   "taps": "baka||peče|kolače|jer|gosti||dolaze"
+  },
+  {
+   "id": "ec29.s54",
+   "hr": "Otoci su lijepi, ali restorani su preskupi.",
+   "en": "The islands are beautiful, but the restaurants are too expensive.",
+   "taps": "|otoci|su|lijepi|ali||restorani||preskupi|preskupi"
   }
  ],
  "exercises": [
@@ -3687,7 +3705,7 @@
    "prompt": "Otoci su lijepi.",
    "options": [
     "The islands are beautiful.",
-    "I like islands.",
+    "The islands are beautiful, but the restaurants are too expensive.",
     "The island is beautiful."
    ],
    "answer": "The islands are beautiful.",
@@ -8417,6 +8435,482 @@
     "Ljudi vole mog psa"
    ],
    "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.meaning",
+   "kind": "meaning",
+   "prompt": "Ljudi čekaju autobus, ali autobus ne dolazi.",
+   "options": [
+    "People are waiting for the bus, and the bus is coming.",
+    "People are waiting for the bus, but the bus isn't coming.",
+    "People are waiting for the bus, and the bus is leaving."
+   ],
+   "answer": "People are waiting for the bus, but the bus isn't coming.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.pick",
+   "kind": "pickForm",
+   "prompt": "Ljudi ___ autobus, ali autobus ne dolazi.",
+   "en": "People are waiting for the bus, but the bus isn't coming.",
+   "options": [
+    "čekaju",
+    "čeka",
+    "čekam"
+   ],
+   "answer": "čekaju",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.fill",
+   "kind": "fill",
+   "prompt": "Ljudi ___ autobus, ali autobus ne dolazi.",
+   "en": "People are waiting for the bus, but the bus isn't coming.",
+   "hint": "čekati",
+   "answer": "čekaju",
+   "answers": [
+    "Ljudi čekaju autobus, ali autobus ne dolazi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.spot",
+   "kind": "spot",
+   "prompt": "Ljudi čeka autobus, ali autobus ne dolazi.",
+   "en": "People are waiting for the bus, but the bus isn't coming.",
+   "tiles": [
+    "Ljudi",
+    "čeka",
+    "autobus",
+    "ali",
+    "autobus",
+    "ne",
+    "dolazi"
+   ],
+   "answer": "čeka",
+   "answers": [
+    "Ljudi čekaju autobus, ali autobus ne dolazi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.build",
+   "kind": "build",
+   "en": "People are waiting for the bus, but the bus isn't coming.",
+   "tiles": [
+    "Ljudi",
+    "ali",
+    "čeka",
+    "ne",
+    "dolazi",
+    "autobus",
+    "čekaju",
+    "autobus"
+   ],
+   "answers": [
+    "Ljudi čekaju autobus, ali autobus ne dolazi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.hear",
+   "kind": "hear",
+   "tiles": [
+    "autobus",
+    "dolazi",
+    "čekaju",
+    "autobus",
+    "ali",
+    "Ljudi",
+    "ne",
+    "čeka"
+   ],
+   "answers": [
+    "Ljudi čekaju autobus, ali autobus ne dolazi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.translate",
+   "kind": "translate",
+   "en": "People are waiting for the bus, but the bus isn't coming.",
+   "answers": [
+    "Ljudi čekaju autobus, ali autobus ne dolazi.",
+    "Ljudi čekaju autobus, a autobus ne dolazi.",
+    "Ljudi čekaju autobus, ali on ne dolazi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.speak",
+   "kind": "speak",
+   "answers": [
+    "Ljudi čekaju autobus ali autobus ne dolazi"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.meaning",
+   "kind": "meaning",
+   "prompt": "Baka peče kolače jer gosti dolaze.",
+   "options": [
+    "Grandma is baking cakes because guests are coming.",
+    "Grandma is baking cakes, but no guests are coming.",
+    "Grandma is baking cakes because guests are leaving."
+   ],
+   "answer": "Grandma is baking cakes because guests are coming.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.pick",
+   "kind": "pickForm",
+   "prompt": "Baka peče ___ jer gosti dolaze.",
+   "en": "Grandma is baking cakes because guests are coming.",
+   "options": [
+    "kolač",
+    "kolači",
+    "kolače"
+   ],
+   "answer": "kolače",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.fill",
+   "kind": "fill",
+   "prompt": "Baka peče ___ jer gosti dolaze.",
+   "en": "Grandma is baking cakes because guests are coming.",
+   "hint": "kolač",
+   "answer": "kolače",
+   "answers": [
+    "Baka peče kolače jer gosti dolaze.",
+    "Baka peče torte jer gosti dolaze."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.spot",
+   "kind": "spot",
+   "prompt": "Baka peče kolači jer gosti dolaze.",
+   "en": "Grandma is baking cakes because guests are coming.",
+   "tiles": [
+    "Baka",
+    "peče",
+    "kolači",
+    "jer",
+    "gosti",
+    "dolaze"
+   ],
+   "answer": "kolači",
+   "answers": [
+    "Baka peče kolače jer gosti dolaze.",
+    "Baka peče torte jer gosti dolaze."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.build",
+   "kind": "build",
+   "en": "Grandma is baking cakes because guests are coming.",
+   "tiles": [
+    "dolaze",
+    "gosti",
+    "jer",
+    "Baka",
+    "kolači",
+    "kolače",
+    "peče"
+   ],
+   "answers": [
+    "Baka peče kolače jer gosti dolaze."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.hear",
+   "kind": "hear",
+   "tiles": [
+    "kolače",
+    "jer",
+    "gosti",
+    "peče",
+    "Baka",
+    "kolači",
+    "dolaze"
+   ],
+   "answers": [
+    "Baka peče kolače jer gosti dolaze."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.translate",
+   "kind": "translate",
+   "en": "Grandma is baking cakes because guests are coming.",
+   "answers": [
+    "Baka peče kolače jer gosti dolaze.",
+    "Baka peče torte jer gosti dolaze.",
+    "Baka peče kolače zato što gosti dolaze.",
+    "Baka peče torte zato što gosti dolaze."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.speak",
+   "kind": "speak",
+   "answers": [
+    "Baka peče kolače jer gosti dolaze"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.meaning",
+   "kind": "meaning",
+   "prompt": "Otoci su lijepi, ali restorani su preskupi.",
+   "options": [
+    "The islands are beautiful.",
+    "The islands are beautiful, and the restaurants are cheap.",
+    "The islands are beautiful, but the restaurants are too expensive."
+   ],
+   "answer": "The islands are beautiful, but the restaurants are too expensive.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.pick",
+   "kind": "pickForm",
+   "prompt": "Otoci su lijepi, ali restorani su ___.",
+   "en": "The islands are beautiful, but the restaurants are too expensive.",
+   "options": [
+    "preskupi",
+    "preskup",
+    "preskupe"
+   ],
+   "answer": "preskupi",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.fill",
+   "kind": "fill",
+   "prompt": "Otoci su lijepi, ali restorani su ___.",
+   "en": "The islands are beautiful, but the restaurants are too expensive.",
+   "hint": "preskup",
+   "answer": "preskupi",
+   "answers": [
+    "Otoci su lijepi, ali restorani su preskupi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.spot",
+   "kind": "spot",
+   "prompt": "Otoci su lijepi, ali restorani su preskup.",
+   "en": "The islands are beautiful, but the restaurants are too expensive.",
+   "tiles": [
+    "Otoci",
+    "su",
+    "lijepi",
+    "ali",
+    "restorani",
+    "su",
+    "preskup"
+   ],
+   "answer": "preskup",
+   "answers": [
+    "Otoci su lijepi, ali restorani su preskupi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.build",
+   "kind": "build",
+   "en": "The islands are beautiful, but the restaurants are too expensive.",
+   "tiles": [
+    "preskup",
+    "restorani",
+    "ali",
+    "Otoci",
+    "su",
+    "su",
+    "lijepi",
+    "preskupi"
+   ],
+   "answers": [
+    "Otoci su lijepi, ali restorani su preskupi.",
+    "Otoci su lijepi, ali su restorani preskupi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.hear",
+   "kind": "hear",
+   "tiles": [
+    "Otoci",
+    "restorani",
+    "ali",
+    "su",
+    "su",
+    "lijepi",
+    "preskupi",
+    "preskup"
+   ],
+   "answers": [
+    "Otoci su lijepi, ali restorani su preskupi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.translate",
+   "kind": "translate",
+   "en": "The islands are beautiful, but the restaurants are too expensive.",
+   "answers": [
+    "Otoci su lijepi, ali restorani su preskupi.",
+    "Otoci su lijepi, ali su restorani preskupi.",
+    "Otoci su lijepi, a restorani su preskupi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.speak",
+   "kind": "speak",
+   "answers": [
+    "Otoci su lijepi ali restorani su preskupi"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
@@ -9664,6 +10158,44 @@
     "masc or neut DL"
    ]
   ],
+  "preskup": [
+   [
+    "preskup",
+    "masc"
+   ],
+   [
+    "preskupa",
+    "fem, or neut plural"
+   ],
+   [
+    "preskupo",
+    "neut"
+   ],
+   [
+    "preskupi",
+    "masc before a noun, or plural (men or mixed)"
+   ],
+   [
+    "preskupu",
+    "fem A"
+   ],
+   [
+    "preskupog",
+    "A, male person or animal, or G"
+   ],
+   [
+    "preskupe",
+    "fem G, or fem plural"
+   ],
+   [
+    "preskupoj",
+    "fem DL"
+   ],
+   [
+    "preskupom",
+    "masc or neut DL"
+   ]
+  ],
   "lijep": [
    [
     "lijep",
@@ -10844,6 +11376,7 @@
    "form": "telefoni",
    "lemma": "telefon",
    "en": "phone",
+   "stress": 3,
    "g": "m",
    "pic": "mobile-phone",
    "group": "thing"
@@ -10857,6 +11390,7 @@
    "form": "restorani",
    "lemma": "restoran",
    "en": "restaurant",
+   "stress": 4,
    "g": "m",
    "pic": "fork-and-knife-with-plate"
   },
@@ -11156,6 +11690,7 @@
    "form": "autobusi",
    "lemma": "autobus",
    "en": "bus",
+   "stress": 3,
    "g": "m",
    "pic": "bus",
    "group": "ride"
@@ -11185,6 +11720,11 @@
    "form": "vaši",
    "lemma": "vaš",
    "en": "your (polite, several)"
+  },
+  {
+   "form": "preskupi",
+   "lemma": "preskup",
+   "en": "too expensive"
   },
   {
    "form": "susjede",

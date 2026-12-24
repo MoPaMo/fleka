@@ -714,6 +714,24 @@
    "hr": "Šalicu čaja, molim Vas.",
    "en": "A cup of tea, please. (polite)",
    "taps": "|šalicu||čaja|molim vas|"
+  },
+  {
+   "id": "ec20.s53",
+   "hr": "Ne idem zubaru jer se jako bojim.",
+   "en": "I'm not going to the dentist because I'm very scared.",
+   "taps": "|ne|idem+se|||zubaru|jer||jako|"
+  },
+  {
+   "id": "ec20.s54",
+   "hr": "Naš pas je velik, ali se boji vode.",
+   "en": "Our dog is big, but he's afraid of water.",
+   "taps": "naš|pas|je|velik|ali|boji+se|boji+se||vode"
+  },
+  {
+   "id": "ec20.s55",
+   "hr": "Kod kuće smo jer jako pada snijeg.",
+   "en": "We're at home because it's snowing hard.",
+   "taps": "smo|kod|kuće|jer||pada+snijeg|jako"
   }
  ],
  "exercises": [
@@ -8724,6 +8742,461 @@
     "Šalicu čaja molim Vas"
    ],
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.meaning",
+   "kind": "meaning",
+   "prompt": "Ne idem zubaru jer se jako bojim.",
+   "options": [
+    "I'm not going to the dentist because I'm very scared.",
+    "I'm going to the dentist, but I'm very scared.",
+    "She's not going to the dentist because I'm very scared."
+   ],
+   "answer": "I'm not going to the dentist because I'm very scared.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.pick",
+   "kind": "pickForm",
+   "prompt": "Ne idem zubaru jer ___ jako bojim.",
+   "en": "I'm not going to the dentist because I'm very scared.",
+   "options": [
+    "ga",
+    "sam",
+    "se"
+   ],
+   "answer": "se",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.fill",
+   "kind": "fill",
+   "prompt": "Ne idem zubaru jer ___ jako bojim.",
+   "en": "I'm not going to the dentist because I'm very scared.",
+   "answer": "se",
+   "answers": [
+    "Ne idem zubaru jer se jako bojim."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.spot",
+   "kind": "spot",
+   "prompt": "Ne idem zubaru jer sam jako bojim.",
+   "en": "I'm not going to the dentist because I'm very scared.",
+   "tiles": [
+    "Ne",
+    "idem",
+    "zubaru",
+    "jer",
+    "sam",
+    "jako",
+    "bojim"
+   ],
+   "answer": "sam",
+   "answers": [
+    "Ne idem zubaru jer se jako bojim."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.build",
+   "kind": "build",
+   "en": "I'm not going to the dentist because I'm very scared.",
+   "tiles": [
+    "Ne",
+    "jako",
+    "idem",
+    "jer",
+    "sam",
+    "zubaru",
+    "bojim",
+    "se"
+   ],
+   "answers": [
+    "Ne idem zubaru jer se jako bojim."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.hear",
+   "kind": "hear",
+   "tiles": [
+    "jako",
+    "se",
+    "sam",
+    "jer",
+    "zubaru",
+    "Ne",
+    "bojim",
+    "idem"
+   ],
+   "answers": [
+    "Ne idem zubaru jer se jako bojim."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.translate",
+   "kind": "translate",
+   "en": "I'm not going to the dentist because I'm very scared.",
+   "answers": [
+    "Ne idem zubaru jer se jako bojim.",
+    "Ne idem zubaru jer se ja jako bojim.",
+    "Ne idem zubaru jer se vrlo bojim.",
+    "Ja ne idem zubaru jer se jako bojim.",
+    "Ja ne idem zubaru jer se ja jako bojim.",
+    "Ja ne idem zubaru jer se vrlo bojim.",
+    "Ne idem zubaru zato što se jako bojim.",
+    "Ne idem zubaru zato što se ja jako bojim.",
+    "Ne idem zubaru zato što se vrlo bojim.",
+    "Ja ne idem zubaru zato što se jako bojim.",
+    "Ja ne idem zubaru zato što se ja jako bojim.",
+    "Ja ne idem zubaru zato što se vrlo bojim.",
+    "Ne idem kod zubara jer se jako bojim."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.speak",
+   "kind": "speak",
+   "answers": [
+    "Ne idem zubaru jer se jako bojim"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.meaning",
+   "kind": "meaning",
+   "prompt": "Naš pas je velik, ali se boji vode.",
+   "options": [
+    "Our dog is big, but he's afraid of milk.",
+    "Our dog is big, but he's afraid of water.",
+    "Our dog is small, but he's not afraid of water."
+   ],
+   "answer": "Our dog is big, but he's afraid of water.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.pick",
+   "kind": "pickForm",
+   "prompt": "Naš pas je velik, ali se boji ___.",
+   "en": "Our dog is big, but he's afraid of water.",
+   "options": [
+    "vode",
+    "vodu",
+    "voda"
+   ],
+   "answer": "vode",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.fill",
+   "kind": "fill",
+   "prompt": "Naš pas je velik, ali se boji ___.",
+   "en": "Our dog is big, but he's afraid of water.",
+   "hint": "voda",
+   "answer": "vode",
+   "answers": [
+    "Naš pas je velik, ali se boji vode."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.spot",
+   "kind": "spot",
+   "prompt": "Naš pas je velik, ali se boji vodu.",
+   "en": "Our dog is big, but he's afraid of water.",
+   "tiles": [
+    "Naš",
+    "pas",
+    "je",
+    "velik",
+    "ali",
+    "se",
+    "boji",
+    "vodu"
+   ],
+   "answer": "vodu",
+   "answers": [
+    "Naš pas je velik, ali se boji vode."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.build",
+   "kind": "build",
+   "en": "Our dog is big, but he's afraid of water.",
+   "tiles": [
+    "velik",
+    "pas",
+    "vodu",
+    "je",
+    "boji",
+    "vode",
+    "se",
+    "Naš",
+    "ali"
+   ],
+   "answers": [
+    "Naš pas je velik, ali se boji vode.",
+    "Naš pas je velik, ali boji se vode.",
+    "Naš je pas velik, ali se boji vode.",
+    "Naš je pas velik, ali boji se vode."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.translate",
+   "kind": "translate",
+   "en": "Our dog is big, but he's afraid of water.",
+   "answers": [
+    "Naš pas je velik, ali se boji vode.",
+    "Naš pas je velik, ali boji se vode.",
+    "Naš je pas velik, ali se boji vode.",
+    "Naš je pas velik, ali boji se vode.",
+    "Naš pas je velik, a boji se vode.",
+    "Naš je pas velik, a boji se vode."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.speak",
+   "kind": "speak",
+   "answers": [
+    "Naš pas je velik ali se boji vode"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.meaning",
+   "kind": "meaning",
+   "prompt": "Kod kuće smo jer jako pada snijeg.",
+   "options": [
+    "I'm at home because it's snowing hard.",
+    "We're not at home because it's snowing hard.",
+    "We're at home because it's snowing hard."
+   ],
+   "answer": "We're at home because it's snowing hard.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.pick",
+   "kind": "pickForm",
+   "prompt": "Kod ___ smo jer jako pada snijeg.",
+   "en": "We're at home because it's snowing hard.",
+   "options": [
+    "kuću",
+    "kuća",
+    "kuće"
+   ],
+   "answer": "kuće",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.fill",
+   "kind": "fill",
+   "prompt": "Kod ___ smo jer jako pada snijeg.",
+   "en": "We're at home because it's snowing hard.",
+   "hint": "kuća",
+   "answer": "kuće",
+   "answers": [
+    "Kod kuće smo jer jako pada snijeg."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.spot",
+   "kind": "spot",
+   "prompt": "Kod kuću smo jer jako pada snijeg.",
+   "en": "We're at home because it's snowing hard.",
+   "tiles": [
+    "Kod",
+    "kuću",
+    "smo",
+    "jer",
+    "jako",
+    "pada",
+    "snijeg"
+   ],
+   "answer": "kuću",
+   "answers": [
+    "Kod kuće smo jer jako pada snijeg."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.build",
+   "kind": "build",
+   "en": "We're at home because it's snowing hard.",
+   "tiles": [
+    "Kod",
+    "kuće",
+    "pada",
+    "smo",
+    "jer",
+    "jako",
+    "snijeg",
+    "kuću"
+   ],
+   "answers": [
+    "Kod kuće smo jer jako pada snijeg."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.hear",
+   "kind": "hear",
+   "tiles": [
+    "kuće",
+    "snijeg",
+    "jer",
+    "pada",
+    "smo",
+    "kuću",
+    "jako",
+    "Kod"
+   ],
+   "answers": [
+    "Kod kuće smo jer jako pada snijeg."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.translate",
+   "kind": "translate",
+   "en": "We're at home because it's snowing hard.",
+   "answers": [
+    "Kod kuće smo jer jako pada snijeg.",
+    "Mi smo kod kuće jer jako pada snijeg.",
+    "Kod kuće smo zato što jako pada snijeg.",
+    "Mi smo kod kuće zato što jako pada snijeg.",
+    "Doma smo jer jako pada snijeg."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.speak",
+   "kind": "speak",
+   "answers": [
+    "Kod kuće smo jer jako pada snijeg"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
   }
  ],
  "forms": {
@@ -9345,6 +9818,32 @@
     "DL sg"
    ]
   ],
+  "padati": [
+   [
+    "padati",
+    "inf"
+   ],
+   [
+    "pada",
+    "pres-3"
+   ],
+   [
+    "padam",
+    "pres-1"
+   ],
+   [
+    "padamo",
+    "pres-1pl"
+   ],
+   [
+    "padaš",
+    "pres-2"
+   ],
+   [
+    "padate",
+    "pres-2pl"
+   ]
+  ],
   "hotel": [
    [
     "hotel",
@@ -9799,6 +10298,16 @@
     "A"
    ]
   ],
+  "on": [
+   [
+    "on",
+    "N"
+   ],
+   [
+    "ga",
+    "A"
+   ]
+  ],
   "prijatelj": [
    [
     "prijatelj",
@@ -10115,6 +10624,36 @@
     "masc or neut DL"
    ]
   ],
+  "naš": [
+   [
+    "naš",
+    "masc"
+   ],
+   [
+    "naša",
+    "fem"
+   ],
+   [
+    "naše",
+    "neut, or fem G"
+   ],
+   [
+    "našu",
+    "fem A"
+   ],
+   [
+    "našeg",
+    "A, male person or animal, or G"
+   ],
+   [
+    "našoj",
+    "fem DL"
+   ],
+   [
+    "našem",
+    "masc or neut DL"
+   ]
+  ],
   "kraj": [
    [
     "kraj",
@@ -10255,6 +10794,7 @@
    "form": "planine",
    "lemma": "planina",
    "en": "mountain",
+   "stress": 4,
    "g": "f",
    "pic": "snow-capped-mountain",
    "group": "place"
@@ -10303,6 +10843,7 @@
    "form": "telefona",
    "lemma": "telefon",
    "en": "phone",
+   "stress": 3,
    "g": "m",
    "pic": "mobile-phone",
    "group": "thing"

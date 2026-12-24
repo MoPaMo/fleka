@@ -81,7 +81,7 @@ CH = chapter(8, [
         table=[["Hladno **je**.", "It's cold."], ["Danas **je** hladno.", "It's cold today."]],
         de="Heute **ist** es kalt: the verb is second in German too.",
         q=Q("*It's warm today.*", ["Danas je toplo.", "Danas toplo je."], "Danas je toplo.", "Whatever comes first, je is second.")),
-      goal="Say you're cold"),
+      goal="Say that it's cold"),
     P("weather", "Sunny, cloudy, hot", "Weather words work like hladno: Sunčano je. Danas je oblačno.",
       T("More words you can put before **je**:",
         table=[["**sunčano**", "sunny"], ["**oblačno**", "cloudy"], ["**vruće**", "hot"], ["**mračno**", "dark"]],

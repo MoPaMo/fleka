@@ -1,5 +1,5 @@
 """EC 21: from: iz, s and od; from ... to; before and after."""
-from fleka import (BITE, L, P, Q, S, Story, T, X, chapter, decoys, means, noun_thing, senses, show)
+from fleka import (J, BITE, L, P, Q, S, Story, T, X, chapter, decoys, means, noun_thing, senses, show)
 
 for lemma, g, dl in [("drvo", "drva", "drvu"), ("kamen", "kamena", "kamenu"), ("jutro", "jutra", "jutru"), ("podne", "podneva", "podnevu"),
                      ("ponoć", "ponoći", "ponoći")]:
@@ -170,6 +170,10 @@ CH = chapter(21, [
     X("Zbog snijega vlak vozi do Rijeke.", "Because of the snow, the train goes as far as Rijeka.", "od-do", pick=("do", ["do", "od"]), mean=["Because of the snow, the train is coming from Rijeka."]),
     X("Baka čita od jutra do večeri.", "Grandma reads from morning till evening.", "od-do", pick=("jutra", ["jutra", "jutro"]), mean=["Grandma reads in the evening.", "Grandma reads until morning."], sense=EVENING),
     X("Goran je kod zubara do tri.", "Goran is at the dentist's until three.", "od-do", pick=("do", ["do", "od"]), mean=["Goran is at the dentist's at three."]),
+    # Two sentences in one
+    J("Ja sam iz Berlina, a mama je iz Zagreba.", "I'm from Berlin, but my mom is from Zagreb.", "iz", "Ja sam iz Berlina.", "Mama je iz Zagreba.", pick=("Zagreba", ["Zagreba", "Zagreb", "Zagrebu"]), alt=["Ja sam iz Berlina, a moja mama je iz Zagreba.", "Ja sam iz Berlina, a moja je mama iz Zagreba.", "Ja sam iz Berlina, ali moja mama je iz Zagreba.", "Ja sam iz Berlina, ali moja je mama iz Zagreba."], speak=False, mean=["I'm from Zagreb, but my mom is from Berlin."]),
+    J("Danas radim do pet, ali sutra ne radim.", "I'm working until five today, but I'm not working tomorrow.", "od-do", "Danas radim do pet.", "Sutra ne radim.", pick=("ali", ["ali", "jer", "ili"]), mean=["I'm not working today, but tomorrow I'm working until five."]),
+    J("Poslije posla idem kući ili na plažu.", "After work I go home or to the beach.", "before-after", pick=("posla", ["posla", "posao", "poslu"]), alt=["Poslije posla idem na plažu ili kući.", "Poslije posla idem doma ili na plažu.", "Nakon posla idem kući ili na plažu."], mean=["Before work I go home or to the beach."]),
 ], Story("Odakle dolazi Fleka?", "Where is Fleka coming from?",
     L("ana", "Fleka! Odakle dolaziš?", "Fleka! Where are you coming from?"),
     L("luka", "Dolazi s plaže.", "He's coming from the beach.",

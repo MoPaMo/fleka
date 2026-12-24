@@ -1,5 +1,5 @@
 """EC 12: greetings, ti and vi, how are you, what's your name, ordering and wishes."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, noun_a, noun_thing, phrases, show, verbs)
+from fleka import (J, LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, noun_a, noun_thing, phrases, show, verbs)
 
 noun_a("karta", "kartu", "karte", "karti")
 noun_thing("jutro", "jutra", "jutru")
@@ -8,6 +8,7 @@ verbs("izgledati")
 LEX["jedan"] = [["jedan", "masc"], ["jedna", "fem"], ["jedno", "neut"], ["jednu", "fem A"]]
 LEX["biti"] = [["biti", "inf"], ["sam", "pres-1"], ["si", "pres-2"], ["je", "pres-3"], ["smo", "pres-1pl"], ["ste", "pres-2pl"]]
 means("""
+ili: or
 bok: hi, bye
 izgledati: to look, to seem
 karta: ticket
@@ -194,6 +195,12 @@ CH = chapter(12, [
     X("Bok, vidimo se u petak!", "Bye, see you on Friday!", "greet", bite=2, wrong=["petka"], mean=["Bye, see you on Saturday!"]),
     X("Kako se zove pas?", "What's the dog's name?", "name", wrong=["psa"], mean=["How is the dog?"], ask=[("Choose the answer.", ["Fleka.", "Fleku."], "Fleka.", "zvati se keeps the dictionary form.")]),
     X("Čaj i vodu, molim Vas.", "A tea and a water, please. (polite)", "please", wrong=["voda"], mean=["A coffee and a water, please. (polite)"]),
+    # Two sentences in one
+    J("Što pijete, kavu ili čaj?", "What are you drinking, coffee or tea? (polite)", "ti-vi", pick=("pijete", ["pijete", "piješ", "pije"]), alt=["Što pijete, čaj ili kavu?", "Što Vi pijete, kavu ili čaj?"], mean=["What are you drinking, beer or wine? (polite)"],
+      note="**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**"),
+    J("Kamo ideš, u Zagreb ili u Split?", "Where are you going, to Zagreb or to Split? (to a friend)", "ti-vi", pick=("ideš", ["ideš", "idete", "ide"]), alt=["Kamo ideš, u Split ili u Zagreb?", "Kamo ideš, u Zagreb ili Split?"], mean=["Where are you going, to Zadar or to Krk? (to a friend)"]),
+    J("Ana je dobro, a Ivan je umoran.", "Ana is fine, but Ivan is tired.", "kako", "Ana je dobro.", "Ivan je umoran.", pick=("dobro", ["dobro", "dobra"]), mean=["Ana is tired, but Ivan is fine."],
+      note="**a** compares two people or things. **ali** works as well, but it sounds more like *still*."),
 ], Story("U kafiću", "In the café",
     L("ana", "Dobar dan! Jednu kavu, molim Vas.", "Hello! A coffee, please."),
     L("baka", "Izvolite. A što pije pas?", "Here you are. And what is the dog drinking?",

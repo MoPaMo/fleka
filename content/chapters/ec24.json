@@ -440,7 +440,7 @@
    "The ending goes with the person: -o for a man, -la for a woman, -lo for it, -li for several, -le for several women.",
    "If you're a man, you always say -o about yourself; if you're a woman, -la.",
    "The helper goes second. Other little words follow it: Čekao sam te. Only je goes last: Čekala me je.",
-   "Later you'll meet verbs for finished things, such as pročitati (to read to the end). For now, one verb does it all."
+   "These verbs say what somebody was doing, or did for a while. For what got finished, Croatian has a second set: Ana je čitala, she was reading, but Ana je pročitala knjigu, she read the book to the end. You'll hear them long before you learn them in chapter 37."
   ],
   "table": {
    "head": [
@@ -751,11 +751,11 @@
   {
    "id": "ec24.s29",
    "hr": "Baka je pekla kolač.",
-   "en": "Grandma baked a cake.",
+   "en": "Grandma was baking a cake.",
    "senses": {
     "je": "je³"
    },
-   "taps": "baka|pekla||kolač"
+   "taps": "baka|je³|pekla||kolač"
   },
   {
    "id": "ec24.s30",
@@ -936,20 +936,20 @@
   {
    "id": "ec24.s50",
    "hr": "Fleka je sinoć jeo moju večeru.",
-   "en": "Fleka ate my supper last night.",
+   "en": "Fleka was eating my supper last night.",
    "senses": {
     "je": "je³"
    },
-   "taps": "|jeo|moju|večeru|sinoć|sinoć"
+   "taps": "|je³|jeo|moju|večeru|sinoć|sinoć"
   },
   {
    "id": "ec24.s51",
    "hr": "Baka nam je pekla kolač.",
-   "en": "Grandma baked us a cake.",
+   "en": "Grandma was baking us a cake.",
    "senses": {
     "je": "je³"
    },
-   "taps": "baka|pekla|nam||kolač"
+   "taps": "baka|je³|pekla|nam||kolač"
   },
   {
    "id": "ec24.s52",
@@ -1007,6 +1007,46 @@
     "si": "si³"
    },
    "taps": "mi²|nedostajala||||"
+  },
+  {
+   "id": "ec24.s58",
+   "hr": "Nisam radio jer mi je bilo loše.",
+   "en": "I didn't work because I felt sick. (a man speaking)",
+   "senses": {
+    "mi": "mi²",
+    "nisam": "nisam³",
+    "je": "je³"
+   },
+   "taps": "mi²|nisam³+radio+je³||jer||||||"
+  },
+  {
+   "id": "ec24.s59",
+   "hr": "Bili smo na plaži, ali nismo plivali.",
+   "en": "We were at the beach, but we didn't swim. (men and women)",
+   "senses": {
+    "smo": "smo³",
+    "nismo": "nismo³"
+   },
+   "taps": "|bili|na||plaži|ali||nismo³+smo³|plivali|||"
+  },
+  {
+   "id": "ec24.s60",
+   "hr": "Čekala sam te, ali nisi bio doma.",
+   "en": "I was waiting for you, but you weren't at home. (a woman, to a man)",
+   "senses": {
+    "sam": "sam³",
+    "nisi": "nisi³"
+   },
+   "taps": "|bio|čekala|čekala|te|ali||nisi³+sam³||doma|||||"
+  },
+  {
+   "id": "ec24.s61",
+   "hr": "Ivan je spavao jer je bio umoran.",
+   "en": "Ivan was asleep because he was tired.",
+   "senses": {
+    "je": "je³"
+   },
+   "taps": "|bio||jer||je³|umoran"
   }
  ],
  "exercises": [
@@ -1540,7 +1580,8 @@
    ],
    "answers": [
     "Ivana je cijeli dan plesala.",
-    "Ivana je plesala cijeli dan."
+    "Ivana je plesala cijeli dan.",
+    "Cijeli dan je Ivana plesala."
    ],
    "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
   },
@@ -1574,7 +1615,8 @@
    "en": "Ivana danced all day.",
    "answers": [
     "Ivana je cijeli dan plesala.",
-    "Ivana je plesala cijeli dan."
+    "Ivana je plesala cijeli dan.",
+    "Cijeli dan je Ivana plesala."
    ],
    "explain": "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao."
   },
@@ -4838,7 +4880,8 @@
    "hint": "ići (ide)",
    "answer": "išla",
    "answers": [
-    "Ana je išla na plažu."
+    "Ana je išla na plažu.",
+    "Ana je otišla na plažu."
    ],
    "explain": "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila."
   },
@@ -4861,7 +4904,8 @@
    ],
    "answer": "išao",
    "answers": [
-    "Ana je išla na plažu."
+    "Ana je išla na plažu.",
+    "Ana je otišla na plažu."
    ],
    "explain": "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila."
   },
@@ -4883,7 +4927,8 @@
     "Ana"
    ],
    "answers": [
-    "Ana je išla na plažu."
+    "Ana je išla na plažu.",
+    "Ana je otišla na plažu."
    ],
    "explain": "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila."
   },
@@ -4918,7 +4963,8 @@
    "kind": "translate",
    "en": "Ana went to the beach.",
    "answers": [
-    "Ana je išla na plažu."
+    "Ana je išla na plažu.",
+    "Ana je otišla na plažu."
    ],
    "explain": "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila."
   },
@@ -4996,7 +5042,8 @@
    "hint": "ići (ide)",
    "answer": "išao",
    "answers": [
-    "Goran je išao na posao."
+    "Goran je išao na posao.",
+    "Goran je otišao na posao."
    ],
    "explain": "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila."
   },
@@ -5019,7 +5066,8 @@
    ],
    "answer": "išla",
    "answers": [
-    "Goran je išao na posao."
+    "Goran je išao na posao.",
+    "Goran je otišao na posao."
    ],
    "explain": "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila."
   },
@@ -5041,7 +5089,8 @@
     "Goran"
    ],
    "answers": [
-    "Goran je išao na posao."
+    "Goran je išao na posao.",
+    "Goran je otišao na posao."
    ],
    "explain": "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila."
   },
@@ -5076,7 +5125,8 @@
    "kind": "translate",
    "en": "Goran went to work.",
    "answers": [
-    "Goran je išao na posao."
+    "Goran je išao na posao.",
+    "Goran je otišao na posao."
    ],
    "explain": "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila."
   },
@@ -5154,7 +5204,8 @@
    "hint": "ići (ide)",
    "answer": "išli",
    "answers": [
-    "Sinoć smo išli u kino."
+    "Sinoć smo išli u kino.",
+    "Sinoć smo otišli u kino."
    ],
    "explain": "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila."
   },
@@ -5177,7 +5228,8 @@
    ],
    "answer": "išao",
    "answers": [
-    "Sinoć smo išli u kino."
+    "Sinoć smo išli u kino.",
+    "Sinoć smo otišli u kino."
    ],
    "explain": "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila."
   },
@@ -5201,7 +5253,8 @@
    "answers": [
     "Sinoć smo išli u kino.",
     "Išli smo sinoć u kino.",
-    "Išli smo u kino sinoć."
+    "Išli smo u kino sinoć.",
+    "Sinoć smo otišli u kino."
    ],
    "explain": "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila."
   },
@@ -5239,6 +5292,7 @@
     "Sinoć smo išli u kino.",
     "Išli smo sinoć u kino.",
     "Išli smo u kino sinoć.",
+    "Sinoć smo otišli u kino.",
     "Mi smo sinoć išli u kino.",
     "Mi smo išli u kino sinoć."
    ],
@@ -5282,9 +5336,9 @@
    "options": [
     "Grandma is baking a cake.",
     "Grandma is baking a salad.",
-    "Grandma baked a cake."
+    "Grandma was baking a cake."
    ],
-   "answer": "Grandma baked a cake.",
+   "answer": "Grandma was baking a cake.",
    "explain": "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila."
   },
   {
@@ -5296,7 +5350,7 @@
    "id": "ec24.s29.pick",
    "kind": "pickForm",
    "prompt": "Baka je ___ kolač.",
-   "en": "Grandma baked a cake.",
+   "en": "Grandma was baking a cake.",
    "options": [
     "pekao",
     "pekla",
@@ -5314,7 +5368,7 @@
    "id": "ec24.s29.fill",
    "kind": "fill",
    "prompt": "Baka je ___ kolač.",
-   "en": "Grandma baked a cake.",
+   "en": "Grandma was baking a cake.",
    "hint": "peći (peče)",
    "answer": "pekla",
    "answers": [
@@ -5331,7 +5385,7 @@
    "id": "ec24.s29.spot",
    "kind": "spot",
    "prompt": "Baka je pekao kolač.",
-   "en": "Grandma baked a cake.",
+   "en": "Grandma was baking a cake.",
    "tiles": [
     "Baka",
     "je",
@@ -5352,7 +5406,7 @@
    "bite": 2,
    "id": "ec24.s29.build",
    "kind": "build",
-   "en": "Grandma baked a cake.",
+   "en": "Grandma was baking a cake.",
    "tiles": [
     "pekao",
     "je",
@@ -5394,7 +5448,7 @@
    "bite": 2,
    "id": "ec24.s29.translate",
    "kind": "translate",
-   "en": "Grandma baked a cake.",
+   "en": "Grandma was baking a cake.",
    "answers": [
     "Baka je pekla kolač.",
     "Baka je pekla tortu."
@@ -6283,7 +6337,6 @@
    "en": "I was waiting for you. (a man, to a friend)",
    "answers": [
     "Čekao sam te.",
-    "Ja sam čekao te.",
     "Ja sam te čekao."
    ],
    "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
@@ -6429,7 +6482,6 @@
    "en": "I saw them. (a woman speaking)",
    "answers": [
     "Vidjela sam ih.",
-    "Ja sam vidjela ih.",
     "Ja sam ih vidjela."
    ],
    "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
@@ -6575,7 +6627,6 @@
    "en": "We wrote to her. (men and women)",
    "answers": [
     "Pisali smo joj.",
-    "Mi smo pisali joj.",
     "Mi smo joj pisali."
    ],
    "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
@@ -7751,7 +7802,8 @@
    ],
    "answers": [
     "Jučer je bilo vruće.",
-    "Bilo je vruće jučer."
+    "Bilo je vruće jučer.",
+    "Bilo je jučer vruće."
    ],
    "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
   },
@@ -7784,7 +7836,8 @@
    "en": "It was hot yesterday.",
    "answers": [
     "Jučer je bilo vruće.",
-    "Bilo je vruće jučer."
+    "Bilo je vruće jučer.",
+    "Bilo je jučer vruće."
    ],
    "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
   },
@@ -7902,7 +7955,8 @@
    "answers": [
     "Kiša je padala cijeli dan.",
     "Cijeli dan je padala kiša.",
-    "Padala je kiša cijeli dan."
+    "Padala je kiša cijeli dan.",
+    "Cijeli dan je kiša padala."
    ],
    "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
   },
@@ -7937,7 +7991,8 @@
    "answers": [
     "Kiša je padala cijeli dan.",
     "Cijeli dan je padala kiša.",
-    "Padala je kiša cijeli dan."
+    "Padala je kiša cijeli dan.",
+    "Cijeli dan je kiša padala."
    ],
    "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
   },
@@ -8446,11 +8501,11 @@
    "kind": "meaning",
    "prompt": "Fleka je sinoć jeo moju večeru.",
    "options": [
-    "Fleka ate my lunch last night.",
-    "Fleka ate my supper last night.",
+    "Fleka was eating my lunch last night.",
+    "Fleka was eating my supper last night.",
     "Fleka is eating my supper."
    ],
-   "answer": "Fleka ate my supper last night.",
+   "answer": "Fleka was eating my supper last night.",
    "explain": "A few verbs surprise you: jesti – jeo, jela; vidjeti – vidio, vidjela; ići – išao, išla. biti is regular: bio, bila."
   },
   {
@@ -8462,7 +8517,7 @@
    "id": "ec24.s50.pick",
    "kind": "pickForm",
    "prompt": "Fleka je sinoć ___ moju večeru.",
-   "en": "Fleka ate my supper last night.",
+   "en": "Fleka was eating my supper last night.",
    "options": [
     "jela",
     "jeo"
@@ -8479,7 +8534,7 @@
    "id": "ec24.s50.fill",
    "kind": "fill",
    "prompt": "Fleka je sinoć ___ moju večeru.",
-   "en": "Fleka ate my supper last night.",
+   "en": "Fleka was eating my supper last night.",
    "hint": "jesti (jede)",
    "answer": "jeo",
    "answers": [
@@ -8496,7 +8551,7 @@
    "id": "ec24.s50.spot",
    "kind": "spot",
    "prompt": "Fleka je sinoć jela moju večeru.",
-   "en": "Fleka ate my supper last night.",
+   "en": "Fleka was eating my supper last night.",
    "tiles": [
     "Fleka",
     "je",
@@ -8519,7 +8574,7 @@
    "extra": true,
    "id": "ec24.s50.build",
    "kind": "build",
-   "en": "Fleka ate my supper last night.",
+   "en": "Fleka was eating my supper last night.",
    "tiles": [
     "večeru",
     "moju",
@@ -8566,7 +8621,7 @@
    "extra": true,
    "id": "ec24.s50.translate",
    "kind": "translate",
-   "en": "Fleka ate my supper last night.",
+   "en": "Fleka was eating my supper last night.",
    "answers": [
     "Fleka je sinoć jeo moju večeru.",
     "Fleka je jeo moju večeru sinoć.",
@@ -8585,11 +8640,11 @@
    "kind": "meaning",
    "prompt": "Baka nam je pekla kolač.",
    "options": [
-    "We baked Grandma a cake.",
-    "Grandma baked us a cake.",
-    "We baked Grandma a pizza."
+    "We were baking Grandma a cake.",
+    "Grandma was baking us a cake.",
+    "We were baking Grandma an apple."
    ],
-   "answer": "Grandma baked us a cake.",
+   "answer": "Grandma was baking us a cake.",
    "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
   },
   {
@@ -8602,7 +8657,7 @@
    "id": "ec24.s51.pick",
    "kind": "pickForm",
    "prompt": "Baka ___ je pekla kolač.",
-   "en": "Grandma baked us a cake.",
+   "en": "Grandma was baking us a cake.",
    "options": [
     "nas",
     "nam"
@@ -8620,7 +8675,7 @@
    "id": "ec24.s51.fill",
    "kind": "fill",
    "prompt": "Baka ___ je pekla kolač.",
-   "en": "Grandma baked us a cake.",
+   "en": "Grandma was baking us a cake.",
    "answer": "nam",
    "answers": [
     "Baka nam je pekla kolač."
@@ -8637,7 +8692,7 @@
    "id": "ec24.s51.spot",
    "kind": "spot",
    "prompt": "Baka nas je pekla kolač.",
-   "en": "Grandma baked us a cake.",
+   "en": "Grandma was baking us a cake.",
    "tiles": [
     "Baka",
     "nas",
@@ -8660,7 +8715,7 @@
    "extra": true,
    "id": "ec24.s51.build",
    "kind": "build",
-   "en": "Grandma baked us a cake.",
+   "en": "Grandma was baking us a cake.",
    "tiles": [
     "kolač",
     "nam",
@@ -8706,7 +8761,7 @@
    "extra": true,
    "id": "ec24.s51.translate",
    "kind": "translate",
-   "en": "Grandma baked us a cake.",
+   "en": "Grandma was baking us a cake.",
    "answers": [
     "Baka nam je pekla kolač.",
     "Baka nam je pekla tortu."
@@ -8989,7 +9044,8 @@
    ],
    "answers": [
     "Na poslu mi je bilo dosadno.",
-    "Bilo mi je dosadno na poslu."
+    "Bilo mi je dosadno na poslu.",
+    "Bilo mi je na poslu dosadno."
    ],
    "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
   },
@@ -9026,7 +9082,8 @@
    "en": "I was bored at work.",
    "answers": [
     "Na poslu mi je bilo dosadno.",
-    "Bilo mi je dosadno na poslu."
+    "Bilo mi je dosadno na poslu.",
+    "Bilo mi je na poslu dosadno."
    ],
    "explain": "Without a subject, the verb ends in -o: Bilo je hladno. There was no is nije bilo: Nije bilo kave."
   },
@@ -9615,7 +9672,6 @@
    "en": "I missed you. (to a woman)",
    "answers": [
     "Nedostajala si mi.",
-    "Ti si nedostajala mi.",
     "Ti si mi nedostajala."
    ],
    "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
@@ -9645,6 +9701,678 @@
     "Nedostajala si mi"
    ],
    "explain": "sam, si, smo, ste, su come before other little words, je after them: Čekao sam te. Čekala me je. After se, je disappears."
+  },
+  {
+   "points": [
+    "ec24.it-was",
+    "ec24.not"
+   ],
+   "sentence": "ec24.s58",
+   "extra": true,
+   "id": "ec24.s58.meaning",
+   "kind": "meaning",
+   "prompt": "Nisam radio jer mi je bilo loše.",
+   "options": [
+    "I didn't work because I felt sick. (a man speaking)",
+    "I was writing last night. (a man speaking)",
+    "I was reading last night. (a man speaking)"
+   ],
+   "answer": "I didn't work because I felt sick. (a man speaking)",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.it-was",
+    "ec24.not"
+   ],
+   "sentence": "ec24.s58",
+   "extra": true,
+   "id": "ec24.s58.pick",
+   "kind": "pickForm",
+   "prompt": "Nisam radio jer mi je ___ loše.",
+   "en": "I didn't work because I felt sick. (a man speaking)",
+   "options": [
+    "bilo",
+    "bila",
+    "bio"
+   ],
+   "answer": "bilo",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.it-was",
+    "ec24.not"
+   ],
+   "sentence": "ec24.s58",
+   "extra": true,
+   "id": "ec24.s58.fill",
+   "kind": "fill",
+   "prompt": "Nisam radio jer mi je ___ loše.",
+   "en": "I didn't work because I felt sick. (a man speaking)",
+   "hint": "biti",
+   "answer": "bilo",
+   "answers": [
+    "Nisam radio jer mi je bilo loše."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.it-was",
+    "ec24.not"
+   ],
+   "sentence": "ec24.s58",
+   "extra": true,
+   "id": "ec24.s58.spot",
+   "kind": "spot",
+   "prompt": "Nisam radio jer mi je bio loše.",
+   "en": "I didn't work because I felt sick. (a man speaking)",
+   "tiles": [
+    "Nisam",
+    "radio",
+    "jer",
+    "mi",
+    "je",
+    "bio",
+    "loše"
+   ],
+   "answer": "bio",
+   "answers": [
+    "Nisam radio jer mi je bilo loše."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.it-was",
+    "ec24.not"
+   ],
+   "sentence": "ec24.s58",
+   "extra": true,
+   "id": "ec24.s58.build",
+   "kind": "build",
+   "en": "I didn't work because I felt sick. (a man speaking)",
+   "tiles": [
+    "jer",
+    "Nisam",
+    "bilo",
+    "radio",
+    "bio",
+    "je",
+    "mi",
+    "loše"
+   ],
+   "answers": [
+    "Nisam radio jer mi je bilo loše."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.it-was",
+    "ec24.not"
+   ],
+   "sentence": "ec24.s58",
+   "extra": true,
+   "id": "ec24.s58.hear",
+   "kind": "hear",
+   "tiles": [
+    "radio",
+    "Nisam",
+    "je",
+    "loše",
+    "bio",
+    "jer",
+    "bilo",
+    "mi"
+   ],
+   "answers": [
+    "Nisam radio jer mi je bilo loše."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.it-was",
+    "ec24.not"
+   ],
+   "sentence": "ec24.s58",
+   "extra": true,
+   "id": "ec24.s58.translate",
+   "kind": "translate",
+   "en": "I didn't work because I felt sick. (a man speaking)",
+   "answers": [
+    "Nisam radio jer mi je bilo loše.",
+    "Ja nisam radio jer mi je bilo loše.",
+    "Nisam radio zato što mi je bilo loše.",
+    "Ja nisam radio zato što mi je bilo loše.",
+    "Nisam radio jer sam se loše osjećao.",
+    "Nisam radio jer sam se osjećao loše."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.it-was",
+    "ec24.not"
+   ],
+   "sentence": "ec24.s58",
+   "extra": true,
+   "id": "ec24.s58.speak",
+   "kind": "speak",
+   "answers": [
+    "Nisam radio jer mi je bilo loše"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.not",
+    "ec24.i-did",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s59",
+   "extra": true,
+   "id": "ec24.s59.meaning",
+   "kind": "meaning",
+   "prompt": "Bili smo na plaži, ali nismo plivali.",
+   "options": [
+    "We weren't at the square, but we swam. (men and women)",
+    "We were at the beach, but we didn't swim. (men and women)",
+    "We weren't at the beach, but we swam. (men and women)"
+   ],
+   "answer": "We were at the beach, but we didn't swim. (men and women)",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.not",
+    "ec24.i-did",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s59",
+   "extra": true,
+   "id": "ec24.s59.pick",
+   "kind": "pickForm",
+   "prompt": "Bili smo na plaži, ali ___ plivali.",
+   "en": "We were at the beach, but we didn't swim. (men and women)",
+   "options": [
+    "ne",
+    "nismo",
+    "nisu"
+   ],
+   "answer": "nismo",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.not",
+    "ec24.i-did",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s59",
+   "extra": true,
+   "id": "ec24.s59.fill",
+   "kind": "fill",
+   "prompt": "Bili smo na plaži, ali ___ plivali.",
+   "en": "We were at the beach, but we didn't swim. (men and women)",
+   "answer": "nismo",
+   "answers": [
+    "Bili smo na plaži, ali nismo plivali."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.not",
+    "ec24.i-did",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s59",
+   "extra": true,
+   "id": "ec24.s59.spot",
+   "kind": "spot",
+   "prompt": "Bili smo na plaži, ali ne plivali.",
+   "en": "We were at the beach, but we didn't swim. (men and women)",
+   "tiles": [
+    "Bili",
+    "smo",
+    "na",
+    "plaži",
+    "ali",
+    "ne",
+    "plivali"
+   ],
+   "answer": "ne",
+   "answers": [
+    "Bili smo na plaži, ali nismo plivali."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.not",
+    "ec24.i-did",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s59",
+   "extra": true,
+   "id": "ec24.s59.build",
+   "kind": "build",
+   "en": "We were at the beach, but we didn't swim. (men and women)",
+   "tiles": [
+    "plivali",
+    "Bili",
+    "plaži",
+    "ali",
+    "na",
+    "ne",
+    "smo",
+    "nismo"
+   ],
+   "answers": [
+    "Bili smo na plaži, ali nismo plivali."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.not",
+    "ec24.i-did",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s59",
+   "extra": true,
+   "id": "ec24.s59.hear",
+   "kind": "hear",
+   "tiles": [
+    "nismo",
+    "plaži",
+    "ali",
+    "Bili",
+    "plivali",
+    "na",
+    "ne",
+    "smo"
+   ],
+   "answers": [
+    "Bili smo na plaži, ali nismo plivali."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.not",
+    "ec24.i-did",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s59",
+   "extra": true,
+   "id": "ec24.s59.translate",
+   "kind": "translate",
+   "en": "We were at the beach, but we didn't swim. (men and women)",
+   "answers": [
+    "Bili smo na plaži, ali nismo plivali.",
+    "Bili smo na plaži, ali mi nismo plivali.",
+    "Mi smo bili na plaži, ali nismo plivali.",
+    "Mi smo bili na plaži, ali mi nismo plivali.",
+    "Bili smo na plaži, a nismo plivali.",
+    "Bili smo na plaži, a mi nismo plivali.",
+    "Mi smo bili na plaži, a nismo plivali.",
+    "Mi smo bili na plaži, a mi nismo plivali."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.not",
+    "ec24.i-did",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s59",
+   "extra": true,
+   "id": "ec24.s59.speak",
+   "kind": "speak",
+   "answers": [
+    "Bili smo na plaži ali nismo plivali"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.order",
+    "ec24.not",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s60",
+   "extra": true,
+   "id": "ec24.s60.meaning",
+   "kind": "meaning",
+   "prompt": "Čekala sam te, ali nisi bio doma.",
+   "options": [
+    "I was waiting for you, but you weren't at home. (a woman, to a man)",
+    "You were waiting for me, but I wasn't at home. (a man, to a woman)",
+    "You were listening to me, but I wasn't at home. (a man, to a woman)"
+   ],
+   "answer": "I was waiting for you, but you weren't at home. (a woman, to a man)",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.order",
+    "ec24.not",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s60",
+   "extra": true,
+   "id": "ec24.s60.pick",
+   "kind": "pickForm",
+   "prompt": "Čekala sam ___, ali nisi bio doma.",
+   "en": "I was waiting for you, but you weren't at home. (a woman, to a man)",
+   "options": [
+    "ti",
+    "se",
+    "te"
+   ],
+   "answer": "te",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.order",
+    "ec24.not",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s60",
+   "extra": true,
+   "id": "ec24.s60.fill",
+   "kind": "fill",
+   "prompt": "Čekala sam ___, ali nisi bio doma.",
+   "en": "I was waiting for you, but you weren't at home. (a woman, to a man)",
+   "answer": "te",
+   "answers": [
+    "Čekala sam te, ali nisi bio doma."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.order",
+    "ec24.not",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s60",
+   "extra": true,
+   "id": "ec24.s60.spot",
+   "kind": "spot",
+   "prompt": "Čekala sam ti, ali nisi bio doma.",
+   "en": "I was waiting for you, but you weren't at home. (a woman, to a man)",
+   "tiles": [
+    "Čekala",
+    "sam",
+    "ti",
+    "ali",
+    "nisi",
+    "bio",
+    "doma"
+   ],
+   "answer": "ti",
+   "answers": [
+    "Čekala sam te, ali nisi bio doma."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.order",
+    "ec24.not",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s60",
+   "extra": true,
+   "id": "ec24.s60.build",
+   "kind": "build",
+   "en": "I was waiting for you, but you weren't at home. (a woman, to a man)",
+   "tiles": [
+    "bio",
+    "ti",
+    "sam",
+    "te",
+    "Čekala",
+    "doma",
+    "nisi",
+    "ali"
+   ],
+   "answers": [
+    "Čekala sam te, ali nisi bio doma."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.order",
+    "ec24.not",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s60",
+   "extra": true,
+   "id": "ec24.s60.hear",
+   "kind": "hear",
+   "tiles": [
+    "bio",
+    "nisi",
+    "Čekala",
+    "sam",
+    "te",
+    "ali",
+    "doma",
+    "ti"
+   ],
+   "answers": [
+    "Čekala sam te, ali nisi bio doma."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.order",
+    "ec24.not",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s60",
+   "extra": true,
+   "id": "ec24.s60.translate",
+   "kind": "translate",
+   "en": "I was waiting for you, but you weren't at home. (a woman, to a man)",
+   "answers": [
+    "Čekala sam te, ali nisi bio doma.",
+    "Čekala sam te, ali ti nisi bio doma.",
+    "Ja sam te čekala, ali nisi bio doma.",
+    "Ja sam te čekala, ali ti nisi bio doma.",
+    "Čekala sam te, a nisi bio doma.",
+    "Čekala sam te, a ti nisi bio doma.",
+    "Ja sam te čekala, a nisi bio doma.",
+    "Ja sam te čekala, a ti nisi bio doma."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.order",
+    "ec24.not",
+    "ec24.irregular"
+   ],
+   "sentence": "ec24.s60",
+   "extra": true,
+   "id": "ec24.s60.speak",
+   "kind": "speak",
+   "answers": [
+    "Čekala sam te ali nisi bio doma"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec24.irregular",
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s61",
+   "extra": true,
+   "id": "ec24.s61.meaning",
+   "kind": "meaning",
+   "prompt": "Ivan je spavao jer je bio umoran.",
+   "options": [
+    "Ivan was asleep because he was tired.",
+    "Ivan was sleeping.",
+    "Ivan wasn't asleep, but he was tired."
+   ],
+   "answer": "Ivan was asleep because he was tired.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.irregular",
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s61",
+   "extra": true,
+   "id": "ec24.s61.pick",
+   "kind": "pickForm",
+   "prompt": "Ivan je spavao jer je ___ umoran.",
+   "en": "Ivan was asleep because he was tired.",
+   "options": [
+    "bilo",
+    "bila",
+    "bio"
+   ],
+   "answer": "bio",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.irregular",
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s61",
+   "extra": true,
+   "id": "ec24.s61.fill",
+   "kind": "fill",
+   "prompt": "Ivan je spavao jer je ___ umoran.",
+   "en": "Ivan was asleep because he was tired.",
+   "hint": "biti",
+   "answer": "bio",
+   "answers": [
+    "Ivan je spavao jer je bio umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.irregular",
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s61",
+   "extra": true,
+   "id": "ec24.s61.spot",
+   "kind": "spot",
+   "prompt": "Ivan je spavao jer je bila umoran.",
+   "en": "Ivan was asleep because he was tired.",
+   "tiles": [
+    "Ivan",
+    "je",
+    "spavao",
+    "jer",
+    "je",
+    "bila",
+    "umoran"
+   ],
+   "answer": "bila",
+   "answers": [
+    "Ivan je spavao jer je bio umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.irregular",
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s61",
+   "extra": true,
+   "id": "ec24.s61.build",
+   "kind": "build",
+   "en": "Ivan was asleep because he was tired.",
+   "tiles": [
+    "bila",
+    "jer",
+    "je",
+    "bio",
+    "spavao",
+    "Ivan",
+    "umoran",
+    "je"
+   ],
+   "answers": [
+    "Ivan je spavao jer je bio umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.irregular",
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s61",
+   "extra": true,
+   "id": "ec24.s61.hear",
+   "kind": "hear",
+   "tiles": [
+    "jer",
+    "bila",
+    "je",
+    "Ivan",
+    "bio",
+    "spavao",
+    "umoran",
+    "je"
+   ],
+   "answers": [
+    "Ivan je spavao jer je bio umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.irregular",
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s61",
+   "extra": true,
+   "id": "ec24.s61.translate",
+   "kind": "translate",
+   "en": "Ivan was asleep because he was tired.",
+   "answers": [
+    "Ivan je spavao jer je bio umoran.",
+    "Ivan je spavao jer je on bio umoran.",
+    "Ivan je spavao zato što je bio umoran.",
+    "Ivan je spavao zato što je on bio umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec24.irregular",
+    "ec24.she-he"
+   ],
+   "sentence": "ec24.s61",
+   "extra": true,
+   "id": "ec24.s61.speak",
+   "kind": "speak",
+   "answers": [
+    "Ivan je spavao jer je bio umoran"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
   }
  ],
  "forms": {
@@ -9847,6 +10575,52 @@
    ],
    [
     "pjevale",
+    "past, women"
+   ]
+  ],
+  "plivati": [
+   [
+    "plivati",
+    "inf"
+   ],
+   [
+    "pliva",
+    "pres-3"
+   ],
+   [
+    "plivam",
+    "pres-1"
+   ],
+   [
+    "plivamo",
+    "pres-1pl"
+   ],
+   [
+    "plivaš",
+    "pres-2"
+   ],
+   [
+    "plivate",
+    "pres-2pl"
+   ],
+   [
+    "plivao",
+    "past, he"
+   ],
+   [
+    "plivala",
+    "past, she"
+   ],
+   [
+    "plivalo",
+    "past, it"
+   ],
+   [
+    "plivali",
+    "past, men or mixed"
+   ],
+   [
+    "plivale",
     "past, women"
    ]
   ],
@@ -10714,6 +11488,40 @@
     "masc or neut DL"
    ]
   ],
+  "loš": [
+   [
+    "loš",
+    "masc"
+   ],
+   [
+    "loša",
+    "fem"
+   ],
+   [
+    "loše",
+    "neut, fem G, or plural (only women)"
+   ],
+   [
+    "loši",
+    "masc before a noun, or plural (men or mixed)"
+   ],
+   [
+    "lošu",
+    "fem A"
+   ],
+   [
+    "lošeg",
+    "A, male person or animal, or G"
+   ],
+   [
+    "lošoj",
+    "fem DL"
+   ],
+   [
+    "lošem",
+    "masc or neut DL"
+   ]
+  ],
   "umoran": [
    [
     "umoran",
@@ -11566,13 +12374,34 @@
    "form": "razumjeli",
    "lemma": "razumjeti",
    "en": "to understand",
-   "show": "razumjeti (razumije)"
+   "show": "razumjeti (razumije)",
+   "stress": 3
+  },
+  {
+   "form": "bili",
+   "lemma": "biti",
+   "en": "were",
+   "show": "bili"
+  },
+  {
+   "form": "plivali",
+   "lemma": "plivati",
+   "en": "to swim",
+   "pic": "person-swimming",
+   "group": "action"
   },
   {
    "form": "nedostajala",
    "lemma": "nedostajati",
    "en": "to be missing",
-   "show": "nedostajati (nedostaje)"
+   "show": "nedostajati (nedostaje)",
+   "stress": 3
+  },
+  {
+   "form": "nisi³",
+   "lemma": "notpast³",
+   "en": "not, in the past",
+   "show": "nisi"
   },
   {
    "form": "ponoći",
@@ -11667,7 +12496,7 @@
    {
     "id": "ec24.story5",
     "hr": "Prije ponoći je jeo ribu. Poslije je spavao.",
-    "en": "Before midnight he ate fish. Afterwards he slept.",
+    "en": "Before midnight he was eating fish. Afterwards he slept.",
     "senses": {
      "je": "je³"
     },

@@ -110,7 +110,7 @@ TASKS = {
            ["hurt", "hurt-past"], ["Boli me", "Jučer me je"]),
          W("Describe someone in your family: hair, eyes, anything else.", "Moja sestra ima dugu kosu. Ima zelene oči.",
            ["has-hair"], ["ima", "kosu", "oči"])],
-    28: [W("Your cake has disappeared. Ask who was in the kitchen and who ate it.", "Tko je bio u kuhinji? Tko je jeo moj kolač?",
+    28: [W("Someone has been at your cake. Ask who was in the kitchen and who was eating it.", "Tko je bio u kuhinji? Tko je jeo moj kolač?",
            ["who-did"], ["Tko je", "-o"]),
          W("Guests are coming tonight. Ask a friend for advice.", "Što da kuham? Koga da zovem?",
            ["should"], ["Što da", "Kamo da", "Koga da"])],

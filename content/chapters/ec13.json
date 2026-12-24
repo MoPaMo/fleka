@@ -714,6 +714,30 @@
    "hr": "Nismo umorni.",
    "en": "We're not tired. (men, or a mixed group)",
    "taps": "nismo|nismo|umorni|||||"
+  },
+  {
+   "id": "ec13.s50",
+   "hr": "Danas sam umoran jer puno radim.",
+   "en": "I'm tired today because I'm working a lot. (a man speaking)",
+   "taps": "sam|umoran|danas|jer||radim||puno|||"
+  },
+  {
+   "id": "ec13.s51",
+   "hr": "Pijem vodu jer sam jako žedna.",
+   "en": "I'm drinking water because I'm very thirsty. (a woman speaking)",
+   "taps": "sam|pijem|vodu|jer||jako|žedna|||"
+  },
+  {
+   "id": "ec13.s52",
+   "hr": "Jako sam umorna, ali nisam gladna.",
+   "en": "I'm very tired, but I'm not hungry. (a woman speaking)",
+   "taps": "sam|jako|umorna|ali|nisam|nisam|gladna|||"
+  },
+  {
+   "id": "ec13.s53",
+   "hr": "Ana me čeka, ali ne vidim ju.",
+   "en": "Ana is waiting for me, but I can't see her.",
+   "taps": "||čeka|čeka|me|ali||ne|vidim|ju"
   }
  ],
  "exercises": [
@@ -4799,9 +4823,9 @@
    "kind": "meaning",
    "prompt": "Umorna si.",
    "options": [
-    "I'm hungry. (a woman speaking)",
+    "I'm very tired, but I'm not hungry. (a woman speaking)",
     "You're tired. (to a woman)",
-    "I'm thirsty. (a woman speaking)"
+    "I'm very tired, but I'm not thirsty. (a woman speaking)"
    ],
    "answer": "You're tired. (to a woman)",
    "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
@@ -6010,7 +6034,7 @@
    "options": [
     "I'm not tired at all. (a woman speaking)",
     "I'm very tired. (a woman speaking)",
-    "You're tired. (to a woman)"
+    "I'm very tired, but I'm not hungry. (a woman speaking)"
    ],
    "answer": "I'm not tired at all. (a woman speaking)",
    "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
@@ -6438,7 +6462,8 @@
     "me"
    ],
    "answers": [
-    "Vidim te svaki dan."
+    "Vidim te svaki dan.",
+    "Svaki dan te vidim."
    ],
    "explain": "me, te, nas, vas are the objects of ja, ti, mi, vi. They go second: Ana me čeka."
   },
@@ -6473,6 +6498,7 @@
    "en": "I see you every day. (to a friend)",
    "answers": [
     "Vidim te svaki dan.",
+    "Svaki dan te vidim.",
     "Ja te vidim svaki dan."
    ],
    "explain": "me, te, nas, vas are the objects of ja, ti, mi, vi. They go second: Ana me čeka."
@@ -6600,7 +6626,8 @@
    ],
    "answers": [
     "Kuham ju svaki dan.",
-    "Kuham je svaki dan."
+    "Kuham je svaki dan.",
+    "Svaki dan ju kuham."
    ],
    "explain": "juha is feminine, so *it* is ju."
   },
@@ -6638,6 +6665,7 @@
    "answers": [
     "Kuham ju svaki dan.",
     "Kuham je svaki dan.",
+    "Svaki dan ju kuham.",
     "Ja ju kuham svaki dan."
    ],
    "explain": "juha is feminine, so *it* is ju."
@@ -6708,7 +6736,8 @@
    ],
    "answers": [
     "Danas smo gladni i žedni.",
-    "Gladni smo i žedni danas."
+    "Gladni smo i žedni danas.",
+    "Gladni smo danas i žedni."
    ],
    "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
   },
@@ -6747,6 +6776,7 @@
    "answers": [
     "Danas smo gladni i žedni.",
     "Gladni smo i žedni danas.",
+    "Gladni smo danas i žedni.",
     "Mi smo danas gladni i žedni.",
     "Mi smo gladni i žedni danas."
    ],
@@ -6989,9 +7019,737 @@
     "Nismo umorni"
    ],
    "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s50",
+   "extra": true,
+   "note": "**jer** is *because*, without a comma.",
+   "id": "ec13.s50.meaning",
+   "kind": "meaning",
+   "prompt": "Danas sam umoran jer puno radim.",
+   "options": [
+    "I'm tired today because I'm working a lot. (a man speaking)",
+    "I'm tired today because I'm hungry. (a man speaking)",
+    "I'm tired today. (a man speaking)"
+   ],
+   "answer": "I'm tired today because I'm working a lot. (a man speaking)",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s50",
+   "extra": true,
+   "note": "**jer** is *because*, without a comma.",
+   "id": "ec13.s50.pick",
+   "kind": "pickForm",
+   "prompt": "Danas sam ___ jer puno radim.",
+   "en": "I'm tired today because I'm working a lot. (a man speaking)",
+   "options": [
+    "umorna",
+    "umoran"
+   ],
+   "answer": "umoran",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s50",
+   "extra": true,
+   "note": "**jer** is *because*, without a comma.",
+   "id": "ec13.s50.fill",
+   "kind": "fill",
+   "prompt": "Danas sam ___ jer puno radim.",
+   "en": "I'm tired today because I'm working a lot. (a man speaking)",
+   "hint": "umoran",
+   "answer": "umoran",
+   "answers": [
+    "Danas sam umoran jer puno radim."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s50",
+   "extra": true,
+   "note": "**jer** is *because*, without a comma.",
+   "id": "ec13.s50.spot",
+   "kind": "spot",
+   "prompt": "Danas sam umorna jer puno radim.",
+   "en": "I'm tired today because I'm working a lot. (a man speaking)",
+   "tiles": [
+    "Danas",
+    "sam",
+    "umorna",
+    "jer",
+    "puno",
+    "radim"
+   ],
+   "answer": "umorna",
+   "answers": [
+    "Danas sam umoran jer puno radim."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s50",
+   "extra": true,
+   "note": "**jer** is *because*, without a comma.",
+   "id": "ec13.s50.build",
+   "kind": "build",
+   "en": "I'm tired today because I'm working a lot. (a man speaking)",
+   "tiles": [
+    "umoran",
+    "sam",
+    "jer",
+    "Danas",
+    "puno",
+    "umorna",
+    "radim"
+   ],
+   "answers": [
+    "Danas sam umoran jer puno radim.",
+    "Umoran sam danas jer puno radim.",
+    "Danas sam umoran jer radim puno."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s50",
+   "extra": true,
+   "note": "**jer** is *because*, without a comma.",
+   "id": "ec13.s50.hear",
+   "kind": "hear",
+   "tiles": [
+    "puno",
+    "Danas",
+    "jer",
+    "umoran",
+    "radim",
+    "umorna",
+    "sam"
+   ],
+   "answers": [
+    "Danas sam umoran jer puno radim."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s50",
+   "extra": true,
+   "note": "**jer** is *because*, without a comma.",
+   "id": "ec13.s50.translate",
+   "kind": "translate",
+   "en": "I'm tired today because I'm working a lot. (a man speaking)",
+   "answers": [
+    "Danas sam umoran jer puno radim.",
+    "Danas sam umoran jer mnogo radim.",
+    "Danas sam umoran jer ja puno radim.",
+    "Danas sam umoran jer ja mnogo radim.",
+    "Umoran sam danas jer puno radim.",
+    "Umoran sam danas jer mnogo radim.",
+    "Umoran sam danas jer ja puno radim.",
+    "Umoran sam danas jer ja mnogo radim.",
+    "Ja sam danas umoran jer puno radim.",
+    "Ja sam danas umoran jer mnogo radim.",
+    "Ja sam danas umoran jer ja puno radim.",
+    "Ja sam danas umoran jer ja mnogo radim.",
+    "Ja sam umoran danas jer puno radim.",
+    "Ja sam umoran danas jer mnogo radim.",
+    "Ja sam umoran danas jer ja puno radim.",
+    "Ja sam umoran danas jer ja mnogo radim.",
+    "Danas sam umoran zato što puno radim.",
+    "Danas sam umoran zato što mnogo radim.",
+    "Danas sam umoran zato što ja puno radim.",
+    "Danas sam umoran zato što ja mnogo radim.",
+    "Umoran sam danas zato što puno radim.",
+    "Umoran sam danas zato što mnogo radim.",
+    "Umoran sam danas zato što ja puno radim.",
+    "Umoran sam danas zato što ja mnogo radim.",
+    "Ja sam danas umoran zato što puno radim.",
+    "Ja sam danas umoran zato što mnogo radim.",
+    "Ja sam danas umoran zato što ja puno radim.",
+    "Ja sam danas umoran zato što ja mnogo radim.",
+    "Ja sam umoran danas zato što puno radim.",
+    "Ja sam umoran danas zato što mnogo radim.",
+    "Ja sam umoran danas zato što ja puno radim.",
+    "Ja sam umoran danas zato što ja mnogo radim.",
+    "Danas sam umoran jer radim puno."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s50",
+   "extra": true,
+   "note": "**jer** is *because*, without a comma.",
+   "id": "ec13.s50.speak",
+   "kind": "speak",
+   "answers": [
+    "Danas sam umoran jer puno radim"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s51",
+   "extra": true,
+   "note": "Little words follow **jer** at once: jer **sam** žedna.",
+   "id": "ec13.s51.meaning",
+   "kind": "meaning",
+   "prompt": "Pijem vodu jer sam jako žedna.",
+   "options": [
+    "I'm drinking water because I'm very thirsty. (a woman speaking)",
+    "I'm drinking tea because I'm very tired. (a woman speaking)",
+    "I'm drinking water because I'm very tired. (a woman speaking)"
+   ],
+   "answer": "I'm drinking water because I'm very thirsty. (a woman speaking)",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s51",
+   "extra": true,
+   "note": "Little words follow **jer** at once: jer **sam** žedna.",
+   "id": "ec13.s51.pick",
+   "kind": "pickForm",
+   "prompt": "Pijem vodu jer sam jako ___.",
+   "en": "I'm drinking water because I'm very thirsty. (a woman speaking)",
+   "options": [
+    "žedna",
+    "žedan"
+   ],
+   "answer": "žedna",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s51",
+   "extra": true,
+   "note": "Little words follow **jer** at once: jer **sam** žedna.",
+   "id": "ec13.s51.fill",
+   "kind": "fill",
+   "prompt": "Pijem vodu jer sam jako ___.",
+   "en": "I'm drinking water because I'm very thirsty. (a woman speaking)",
+   "hint": "žedan",
+   "answer": "žedna",
+   "answers": [
+    "Pijem vodu jer sam jako žedna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s51",
+   "extra": true,
+   "note": "Little words follow **jer** at once: jer **sam** žedna.",
+   "id": "ec13.s51.spot",
+   "kind": "spot",
+   "prompt": "Pijem vodu jer sam jako žedan.",
+   "en": "I'm drinking water because I'm very thirsty. (a woman speaking)",
+   "tiles": [
+    "Pijem",
+    "vodu",
+    "jer",
+    "sam",
+    "jako",
+    "žedan"
+   ],
+   "answer": "žedan",
+   "answers": [
+    "Pijem vodu jer sam jako žedna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s51",
+   "extra": true,
+   "note": "Little words follow **jer** at once: jer **sam** žedna.",
+   "id": "ec13.s51.build",
+   "kind": "build",
+   "en": "I'm drinking water because I'm very thirsty. (a woman speaking)",
+   "tiles": [
+    "Pijem",
+    "žedna",
+    "jako",
+    "vodu",
+    "sam",
+    "žedan",
+    "jer"
+   ],
+   "answers": [
+    "Pijem vodu jer sam jako žedna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s51",
+   "extra": true,
+   "note": "Little words follow **jer** at once: jer **sam** žedna.",
+   "id": "ec13.s51.hear",
+   "kind": "hear",
+   "tiles": [
+    "sam",
+    "vodu",
+    "jako",
+    "žedan",
+    "žedna",
+    "jer",
+    "Pijem"
+   ],
+   "answers": [
+    "Pijem vodu jer sam jako žedna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s51",
+   "extra": true,
+   "note": "Little words follow **jer** at once: jer **sam** žedna.",
+   "id": "ec13.s51.translate",
+   "kind": "translate",
+   "en": "I'm drinking water because I'm very thirsty. (a woman speaking)",
+   "answers": [
+    "Pijem vodu jer sam jako žedna.",
+    "Pijem vodu jer sam ja jako žedna.",
+    "Pijem vodu jer sam ja vrlo žedna.",
+    "Ja pijem vodu jer sam jako žedna.",
+    "Ja pijem vodu jer sam ja jako žedna.",
+    "Ja pijem vodu jer sam ja vrlo žedna.",
+    "Pijem vodu zato što sam jako žedna.",
+    "Pijem vodu zato što sam ja jako žedna.",
+    "Pijem vodu zato što sam ja vrlo žedna.",
+    "Ja pijem vodu zato što sam jako žedna.",
+    "Ja pijem vodu zato što sam ja jako žedna.",
+    "Ja pijem vodu zato što sam ja vrlo žedna.",
+    "Pijem vodu jer sam vrlo žedna.",
+    "Ja pijem vodu jer sam vrlo žedna.",
+    "Pijem vodu zato što sam vrlo žedna.",
+    "Ja pijem vodu zato što sam vrlo žedna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s51",
+   "extra": true,
+   "note": "Little words follow **jer** at once: jer **sam** žedna.",
+   "id": "ec13.s51.speak",
+   "kind": "speak",
+   "answers": [
+    "Pijem vodu jer sam jako žedna"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s52",
+   "extra": true,
+   "id": "ec13.s52.meaning",
+   "kind": "meaning",
+   "prompt": "Jako sam umorna, ali nisam gladna.",
+   "options": [
+    "I'm very thirsty, but I'm not tired. (a woman speaking)",
+    "I'm very hungry, but I'm not tired. (a woman speaking)",
+    "I'm very tired, but I'm not hungry. (a woman speaking)"
+   ],
+   "answer": "I'm very tired, but I'm not hungry. (a woman speaking)",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s52",
+   "extra": true,
+   "id": "ec13.s52.pick",
+   "kind": "pickForm",
+   "prompt": "Jako sam umorna, ali ___ gladna.",
+   "en": "I'm very tired, but I'm not hungry. (a woman speaking)",
+   "options": [
+    "ne",
+    "nisam",
+    "nije"
+   ],
+   "answer": "nisam",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s52",
+   "extra": true,
+   "id": "ec13.s52.fill",
+   "kind": "fill",
+   "prompt": "Jako sam umorna, ali ___ gladna.",
+   "en": "I'm very tired, but I'm not hungry. (a woman speaking)",
+   "answer": "nisam",
+   "answers": [
+    "Jako sam umorna, ali nisam gladna."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s52",
+   "extra": true,
+   "id": "ec13.s52.spot",
+   "kind": "spot",
+   "prompt": "Jako sam umorna, ali nije gladna.",
+   "en": "I'm very tired, but I'm not hungry. (a woman speaking)",
+   "tiles": [
+    "Jako",
+    "sam",
+    "umorna",
+    "ali",
+    "nije",
+    "gladna"
+   ],
+   "answer": "nije",
+   "answers": [
+    "Jako sam umorna, ali nisam gladna."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s52",
+   "extra": true,
+   "id": "ec13.s52.build",
+   "kind": "build",
+   "en": "I'm very tired, but I'm not hungry. (a woman speaking)",
+   "tiles": [
+    "nije",
+    "ali",
+    "sam",
+    "nisam",
+    "gladna",
+    "umorna",
+    "Jako"
+   ],
+   "answers": [
+    "Jako sam umorna, ali nisam gladna."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s52",
+   "extra": true,
+   "id": "ec13.s52.hear",
+   "kind": "hear",
+   "tiles": [
+    "sam",
+    "nisam",
+    "umorna",
+    "gladna",
+    "Jako",
+    "ali",
+    "nije"
+   ],
+   "answers": [
+    "Jako sam umorna, ali nisam gladna."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s52",
+   "extra": true,
+   "id": "ec13.s52.translate",
+   "kind": "translate",
+   "en": "I'm very tired, but I'm not hungry. (a woman speaking)",
+   "answers": [
+    "Jako sam umorna, ali nisam gladna.",
+    "Jako sam umorna, ali ja nisam gladna.",
+    "Ja sam jako umorna, ali nisam gladna.",
+    "Ja sam jako umorna, ali ja nisam gladna.",
+    "Ja sam vrlo umorna, ali nisam gladna.",
+    "Ja sam vrlo umorna, ali ja nisam gladna.",
+    "Jako sam umorna, a nisam gladna.",
+    "Jako sam umorna, a ja nisam gladna.",
+    "Ja sam jako umorna, a nisam gladna.",
+    "Ja sam jako umorna, a ja nisam gladna.",
+    "Ja sam vrlo umorna, a nisam gladna.",
+    "Ja sam vrlo umorna, a ja nisam gladna."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s52",
+   "extra": true,
+   "id": "ec13.s52.speak",
+   "kind": "speak",
+   "answers": [
+    "Jako sam umorna ali nisam gladna"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.ga-ju",
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s53",
+   "extra": true,
+   "id": "ec13.s53.meaning",
+   "kind": "meaning",
+   "prompt": "Ana me čeka, ali ne vidim ju.",
+   "options": [
+    "Ana is waiting for me, but she can't see me.",
+    "Ana is listening to me, but she can't see me.",
+    "Ana is waiting for me, but I can't see her."
+   ],
+   "answer": "Ana is waiting for me, but I can't see her.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.ga-ju",
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s53",
+   "extra": true,
+   "id": "ec13.s53.pick",
+   "kind": "pickForm",
+   "prompt": "Ana me čeka, ali ne vidim ___.",
+   "en": "Ana is waiting for me, but I can't see her.",
+   "options": [
+    "ona",
+    "ju",
+    "ga"
+   ],
+   "answer": "ju",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.ga-ju",
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s53",
+   "extra": true,
+   "id": "ec13.s53.fill",
+   "kind": "fill",
+   "prompt": "Ana me čeka, ali ne vidim ___.",
+   "en": "Ana is waiting for me, but I can't see her.",
+   "answer": "ju",
+   "answers": [
+    "Ana me čeka, ali ne vidim ju.",
+    "Ana me čeka, ali ne vidim je."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.ga-ju",
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s53",
+   "extra": true,
+   "id": "ec13.s53.spot",
+   "kind": "spot",
+   "prompt": "Ana me čeka, ali ne vidim ona.",
+   "en": "Ana is waiting for me, but I can't see her.",
+   "tiles": [
+    "Ana",
+    "me",
+    "čeka",
+    "ali",
+    "ne",
+    "vidim",
+    "ona"
+   ],
+   "answer": "ona",
+   "answers": [
+    "Ana me čeka, ali ne vidim ju.",
+    "Ana me čeka, ali ne vidim je."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.ga-ju",
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s53",
+   "extra": true,
+   "id": "ec13.s53.build",
+   "kind": "build",
+   "en": "Ana is waiting for me, but I can't see her.",
+   "tiles": [
+    "ne",
+    "vidim",
+    "Ana",
+    "čeka",
+    "ali",
+    "me",
+    "ona",
+    "ju"
+   ],
+   "answers": [
+    "Ana me čeka, ali ne vidim ju.",
+    "Ana me čeka, ali ju ne vidim."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.ga-ju",
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s53",
+   "extra": true,
+   "id": "ec13.s53.hear",
+   "kind": "hear",
+   "tiles": [
+    "čeka",
+    "ne",
+    "ju",
+    "me",
+    "vidim",
+    "ona",
+    "Ana",
+    "ali"
+   ],
+   "answers": [
+    "Ana me čeka, ali ne vidim ju."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.ga-ju",
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s53",
+   "extra": true,
+   "id": "ec13.s53.translate",
+   "kind": "translate",
+   "en": "Ana is waiting for me, but I can't see her.",
+   "answers": [
+    "Ana me čeka, ali ne vidim ju.",
+    "Ana me čeka, ali ju ne vidim.",
+    "Ana me čeka, ali je ne vidim.",
+    "Ana me čeka, ali ne vidim je.",
+    "Ana me čeka, ali ju ja ne vidim.",
+    "Ana me čeka, ali ja ju ne vidim.",
+    "Ana me čeka, a ne vidim ju.",
+    "Ana me čeka, a ne vidim je.",
+    "Ana me čeka, a ja ju ne vidim."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.ga-ju",
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s53",
+   "extra": true,
+   "id": "ec13.s53.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana me čeka ali ne vidim ju"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
+  "voda": [
+   [
+    "voda",
+    "N sg"
+   ],
+   [
+    "vodu",
+    "A sg"
+   ],
+   [
+    "vode",
+    "G sg"
+   ],
+   [
+    "vodi",
+    "DL sg"
+   ]
+  ],
   "čitati": [
    [
     "čitati",
@@ -7287,6 +8045,32 @@
    ],
    [
     "tražite",
+    "pres-2pl"
+   ]
+  ],
+  "raditi": [
+   [
+    "raditi",
+    "inf"
+   ],
+   [
+    "radi",
+    "pres-3"
+   ],
+   [
+    "radim",
+    "pres-1"
+   ],
+   [
+    "radimo",
+    "pres-1pl"
+   ],
+   [
+    "radiš",
+    "pres-2"
+   ],
+   [
+    "radite",
     "pres-2pl"
    ]
   ],
@@ -7794,6 +8578,7 @@
    "form": "profesorica",
    "lemma": "profesorica",
    "en": "teacher (a woman)",
+   "stress": 6,
    "g": "f",
    "pic": "woman-teacher"
   },
@@ -7843,6 +8628,16 @@
    "form": "uopće nisam",
    "lemma": "uopće ne",
    "en": "not at all"
+  },
+  {
+   "form": "jer",
+   "lemma": "jer",
+   "en": "because"
+  },
+  {
+   "form": "radim",
+   "lemma": "raditi",
+   "en": "to do, to work"
   },
   {
    "form": "žedni",

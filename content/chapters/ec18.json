@@ -622,6 +622,24 @@
    "hr": "Večeras želim pizzu.",
    "en": "I'd like a pizza tonight.",
    "taps": "želim|želim||pizzu|večeras"
+  },
+  {
+   "id": "ec18.s48",
+   "hr": "Želim ovu jaknu, ali je preskupa.",
+   "en": "I want this jacket, but it's too expensive.",
+   "taps": "|želim|ovu|jaknu|ali|je|preskupa|preskupa"
+  },
+  {
+   "id": "ec18.s49",
+   "hr": "Večeras ne idemo van jer pada kiša.",
+   "en": "We're not going out tonight because it's raining.",
+   "taps": "|ne|idemo|van|večeras|jer||pada+kiša"
+  },
+  {
+   "id": "ec18.s50",
+   "hr": "Što želiš, ovu majicu ili onu?",
+   "en": "What do you want, this T-shirt or that one? (to a friend)",
+   "taps": "što|||želiš|ovu|majicu|ili|onu||||"
   }
  ],
  "exercises": [
@@ -6028,7 +6046,8 @@
    ],
    "answers": [
     "Jutros je Ana umorna.",
-    "Ana je jutros umorna."
+    "Ana je jutros umorna.",
+    "Ana je umorna jutros."
    ],
    "explain": "večeras is this evening, jutros this morning, noćas during the night. They need no little word."
   },
@@ -6061,7 +6080,8 @@
    "en": "Ana is tired this morning.",
    "answers": [
     "Jutros je Ana umorna.",
-    "Ana je jutros umorna."
+    "Ana je jutros umorna.",
+    "Ana je umorna jutros."
    ],
    "explain": "večeras is this evening, jutros this morning, noćas during the night. They need no little word."
   },
@@ -6932,7 +6952,7 @@
    "kind": "meaning",
    "prompt": "Ta mačka spava na ovom stolu.",
    "options": [
-    "This beer is good.",
+    "What do you want, this T-shirt or that one? (to a friend)",
     "This cat sleeps on that table.",
     "That cat sleeps on this table."
    ],
@@ -7347,6 +7367,495 @@
     "Večeras želim pizzu"
    ],
    "explain": "večeras is this evening, jutros this morning, noćas during the night. They need no little word."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s48",
+   "extra": true,
+   "id": "ec18.s48.meaning",
+   "kind": "meaning",
+   "prompt": "Želim ovu jaknu, ali je preskupa.",
+   "options": [
+    "I want this jacket, but it's too expensive.",
+    "I want this jacket because it's cheap.",
+    "I'd like this jacket."
+   ],
+   "answer": "I want this jacket, but it's too expensive.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s48",
+   "extra": true,
+   "id": "ec18.s48.pick",
+   "kind": "pickForm",
+   "prompt": "Želim ___ jaknu, ali je preskupa.",
+   "en": "I want this jacket, but it's too expensive.",
+   "options": [
+    "ovu",
+    "ova",
+    "ovo"
+   ],
+   "answer": "ovu",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s48",
+   "extra": true,
+   "id": "ec18.s48.fill",
+   "kind": "fill",
+   "prompt": "Želim ___ jaknu, ali je preskupa.",
+   "en": "I want this jacket, but it's too expensive.",
+   "hint": "ovaj (ova, ovo)",
+   "answer": "ovu",
+   "answers": [
+    "Želim ovu jaknu, ali je preskupa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s48",
+   "extra": true,
+   "id": "ec18.s48.spot",
+   "kind": "spot",
+   "prompt": "Želim ova jaknu, ali je preskupa.",
+   "en": "I want this jacket, but it's too expensive.",
+   "tiles": [
+    "Želim",
+    "ova",
+    "jaknu",
+    "ali",
+    "je",
+    "preskupa"
+   ],
+   "answer": "ova",
+   "answers": [
+    "Želim ovu jaknu, ali je preskupa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s48",
+   "extra": true,
+   "id": "ec18.s48.build",
+   "kind": "build",
+   "en": "I want this jacket, but it's too expensive.",
+   "tiles": [
+    "ova",
+    "Želim",
+    "jaknu",
+    "ovu",
+    "je",
+    "ali",
+    "preskupa"
+   ],
+   "answers": [
+    "Želim ovu jaknu, ali je preskupa.",
+    "Želim ovu jaknu, ali preskupa je."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s48",
+   "extra": true,
+   "id": "ec18.s48.hear",
+   "kind": "hear",
+   "tiles": [
+    "ova",
+    "je",
+    "preskupa",
+    "ovu",
+    "Želim",
+    "ali",
+    "jaknu"
+   ],
+   "answers": [
+    "Želim ovu jaknu, ali je preskupa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s48",
+   "extra": true,
+   "id": "ec18.s48.translate",
+   "kind": "translate",
+   "en": "I want this jacket, but it's too expensive.",
+   "answers": [
+    "Želim ovu jaknu, ali je preskupa.",
+    "Želim ovu jaknu, ali preskupa je.",
+    "Želim ovu jaknu, ali je previše skupa.",
+    "Želim ovu jaknu, ali previše je skupa.",
+    "Ja želim ovu jaknu, ali je preskupa.",
+    "Ja želim ovu jaknu, ali preskupa je.",
+    "Ja želim ovu jaknu, ali je previše skupa.",
+    "Ja želim ovu jaknu, ali previše je skupa.",
+    "Želio bih ovu jaknu, ali je preskupa.",
+    "Želio bih ovu jaknu, ali preskupa je.",
+    "Želio bih ovu jaknu, ali je previše skupa.",
+    "Želio bih ovu jaknu, ali previše je skupa.",
+    "Željela bih ovu jaknu, ali je preskupa.",
+    "Željela bih ovu jaknu, ali preskupa je.",
+    "Željela bih ovu jaknu, ali je previše skupa.",
+    "Željela bih ovu jaknu, ali previše je skupa.",
+    "Htio bih ovu jaknu, ali je preskupa.",
+    "Htio bih ovu jaknu, ali preskupa je.",
+    "Htio bih ovu jaknu, ali je previše skupa.",
+    "Htio bih ovu jaknu, ali previše je skupa.",
+    "Htjela bih ovu jaknu, ali je preskupa.",
+    "Htjela bih ovu jaknu, ali preskupa je.",
+    "Htjela bih ovu jaknu, ali je previše skupa.",
+    "Htjela bih ovu jaknu, ali previše je skupa.",
+    "Želim ovu jaknu, a preskupa je.",
+    "Želim ovu jaknu, a previše je skupa.",
+    "Ja želim ovu jaknu, a preskupa je.",
+    "Ja želim ovu jaknu, a previše je skupa.",
+    "Želio bih ovu jaknu, a preskupa je.",
+    "Želio bih ovu jaknu, a previše je skupa.",
+    "Željela bih ovu jaknu, a preskupa je.",
+    "Željela bih ovu jaknu, a previše je skupa.",
+    "Htio bih ovu jaknu, a preskupa je.",
+    "Htio bih ovu jaknu, a previše je skupa.",
+    "Htjela bih ovu jaknu, a preskupa je.",
+    "Htjela bih ovu jaknu, a previše je skupa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s48",
+   "extra": true,
+   "id": "ec18.s48.speak",
+   "kind": "speak",
+   "answers": [
+    "Želim ovu jaknu ali je preskupa"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec18.tonight"
+   ],
+   "sentence": "ec18.s49",
+   "extra": true,
+   "id": "ec18.s49.meaning",
+   "kind": "meaning",
+   "prompt": "Večeras ne idemo van jer pada kiša.",
+   "options": [
+    "We're going out tonight, but it's raining.",
+    "We're not going out tonight because it's raining.",
+    "I'm going out tonight, but it's raining."
+   ],
+   "answer": "We're not going out tonight because it's raining.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec18.tonight"
+   ],
+   "sentence": "ec18.s49",
+   "extra": true,
+   "id": "ec18.s49.pick",
+   "kind": "pickForm",
+   "prompt": "Večeras ne idemo van ___ pada kiša.",
+   "en": "We're not going out tonight because it's raining.",
+   "options": [
+    "ili",
+    "ali",
+    "jer"
+   ],
+   "answer": "jer",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec18.tonight"
+   ],
+   "sentence": "ec18.s49",
+   "extra": true,
+   "id": "ec18.s49.fill",
+   "kind": "fill",
+   "prompt": "Večeras ne idemo van ___ pada kiša.",
+   "en": "We're not going out tonight because it's raining.",
+   "answer": "jer",
+   "answers": [
+    "Večeras ne idemo van jer pada kiša."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec18.tonight"
+   ],
+   "sentence": "ec18.s49",
+   "extra": true,
+   "id": "ec18.s49.spot",
+   "kind": "spot",
+   "prompt": "Večeras ne idemo van ali pada kiša.",
+   "en": "We're not going out tonight because it's raining.",
+   "tiles": [
+    "Večeras",
+    "ne",
+    "idemo",
+    "van",
+    "ali",
+    "pada",
+    "kiša"
+   ],
+   "answer": "ali",
+   "answers": [
+    "Večeras ne idemo van jer pada kiša."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec18.tonight"
+   ],
+   "sentence": "ec18.s49",
+   "extra": true,
+   "id": "ec18.s49.build",
+   "kind": "build",
+   "en": "We're not going out tonight because it's raining.",
+   "tiles": [
+    "van",
+    "Večeras",
+    "pada",
+    "ne",
+    "jer",
+    "idemo",
+    "kiša",
+    "ali"
+   ],
+   "answers": [
+    "Večeras ne idemo van jer pada kiša.",
+    "Ne idemo van večeras jer pada kiša."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec18.tonight"
+   ],
+   "sentence": "ec18.s49",
+   "extra": true,
+   "id": "ec18.s49.hear",
+   "kind": "hear",
+   "tiles": [
+    "ali",
+    "kiša",
+    "Večeras",
+    "ne",
+    "van",
+    "jer",
+    "pada",
+    "idemo"
+   ],
+   "answers": [
+    "Večeras ne idemo van jer pada kiša."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec18.tonight"
+   ],
+   "sentence": "ec18.s49",
+   "extra": true,
+   "id": "ec18.s49.translate",
+   "kind": "translate",
+   "en": "We're not going out tonight because it's raining.",
+   "answers": [
+    "Večeras ne idemo van jer pada kiša.",
+    "Mi večeras ne idemo van jer pada kiša.",
+    "Večeras ne idemo van zato što pada kiša.",
+    "Mi večeras ne idemo van zato što pada kiša.",
+    "Ne idemo van večeras jer pada kiša.",
+    "Večeras ne izlazimo jer pada kiša."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec18.tonight"
+   ],
+   "sentence": "ec18.s49",
+   "extra": true,
+   "id": "ec18.s49.speak",
+   "kind": "speak",
+   "answers": [
+    "Večeras ne idemo van jer pada kiša"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s50",
+   "extra": true,
+   "id": "ec18.s50.meaning",
+   "kind": "meaning",
+   "prompt": "Što želiš, ovu majicu ili onu?",
+   "options": [
+    "What do you want, this T-shirt or that one? (to a friend)",
+    "I'd like this T-shirt.",
+    "What do you want, this T-shirt or this jacket? (to a friend)"
+   ],
+   "answer": "What do you want, this T-shirt or that one? (to a friend)",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s50",
+   "extra": true,
+   "id": "ec18.s50.pick",
+   "kind": "pickForm",
+   "prompt": "Što želiš, ovu majicu ili ___?",
+   "en": "What do you want, this T-shirt or that one? (to a friend)",
+   "options": [
+    "ona",
+    "onu",
+    "onaj"
+   ],
+   "answer": "onu",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s50",
+   "extra": true,
+   "id": "ec18.s50.fill",
+   "kind": "fill",
+   "prompt": "Što želiš, ovu majicu ili ___?",
+   "en": "What do you want, this T-shirt or that one? (to a friend)",
+   "hint": "onaj (ona, ono)",
+   "answer": "onu",
+   "answers": [
+    "Što želiš, ovu majicu ili onu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s50",
+   "extra": true,
+   "id": "ec18.s50.spot",
+   "kind": "spot",
+   "prompt": "Što želiš, ovu majicu ili ona?",
+   "en": "What do you want, this T-shirt or that one? (to a friend)",
+   "tiles": [
+    "Što",
+    "želiš",
+    "ovu",
+    "majicu",
+    "ili",
+    "ona"
+   ],
+   "answer": "ona",
+   "answers": [
+    "Što želiš, ovu majicu ili onu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s50",
+   "extra": true,
+   "id": "ec18.s50.build",
+   "kind": "build",
+   "en": "What do you want, this T-shirt or that one? (to a friend)",
+   "tiles": [
+    "ona",
+    "majicu",
+    "želiš",
+    "onu",
+    "Što",
+    "ovu",
+    "ili"
+   ],
+   "answers": [
+    "Što želiš, ovu majicu ili onu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s50",
+   "extra": true,
+   "id": "ec18.s50.hear",
+   "kind": "hear",
+   "tiles": [
+    "ovu",
+    "želiš",
+    "ona",
+    "majicu",
+    "ili",
+    "onu",
+    "Što"
+   ],
+   "answers": [
+    "Što želiš, ovu majicu ili onu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s50",
+   "extra": true,
+   "id": "ec18.s50.translate",
+   "kind": "translate",
+   "en": "What do you want, this T-shirt or that one? (to a friend)",
+   "answers": [
+    "Što želiš, ovu majicu ili onu?",
+    "Šta želiš, ovu majicu ili onu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec18.ovu"
+   ],
+   "sentence": "ec18.s50",
+   "extra": true,
+   "id": "ec18.s50.speak",
+   "kind": "speak",
+   "answers": [
+    "Što želiš ovu majicu ili onu"
+   ],
+   "explain": "**ili** is *or*."
   }
  ],
  "forms": {
@@ -8985,7 +9494,8 @@
   {
    "form": "večeras",
    "lemma": "večeras",
-   "en": "tonight, this evening"
+   "en": "tonight, this evening",
+   "stress": 3
   },
   {
    "form": "jutros",
@@ -9014,6 +9524,11 @@
    "lemma": "onaj",
    "en": "that one over there",
    "show": "onaj (ona, ono)"
+  },
+  {
+   "form": "preskupa",
+   "lemma": "preskup",
+   "en": "too expensive"
   },
   {
    "form": "smeđu",

@@ -1,5 +1,5 @@
 """EC 13: me, te, nas, vas, ga, ju; the whole of biti; hungry men and hungry women."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, noun_a, noun_alive, phrases, show)
+from fleka import (J, LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, noun_a, noun_alive, phrases, show)
 
 for lemma, a, g, dl in [
     ("studentica", "studenticu", "studentice", "studentici"), ("profesorica", "profesoricu", "profesorice", "profesorici"),
@@ -15,6 +15,7 @@ LEX["on"] = [["on", "N"], ["ga", "A"]]
 LEX["ona"] = [["ona", "N"], ["ju", "A"]]
 LEX["nisam"] = [["nisam", "pres-1"], ["nisi", "pres-2"], ["nije", "pres-3"], ["nismo", "pres-1pl"], ["niste", "pres-2pl"]]
 means("""
+jer: because
 me: me
 te: you (a friend)
 nas: us
@@ -212,6 +213,13 @@ CH = chapter(13, [
       mean=["We're hungry and tired today. (men, or a mixed group)"]),
     X("Ne poznajem ju dobro.", "I don't know her well.", "ga-ju", wrong=["ga"], mean=["She doesn't know me well."], alt=["Ne poznajem je dobro."]),
     X("Nismo umorni.", "We're not tired. (men, or a mixed group)", "agree nisam", bite=2, wrong=["Niste", "umorna"], mean=["We're tired. (men, or a mixed group)"]),
+    # Two sentences in one
+    J("Danas sam umoran jer puno radim.", "I'm tired today because I'm working a lot. (a man speaking)", "agree biti", "Danas sam umoran.", "Puno radim.", pick=("umoran", ["umoran", "umorna"]), alt=["Danas sam umoran jer radim puno.", "Umoran sam danas jer puno radim."], mean=["I'm tired today because I'm hungry. (a man speaking)"],
+      note="**jer** is *because*, without a comma."),
+    J("Pijem vodu jer sam jako žedna.", "I'm drinking water because I'm very thirsty. (a woman speaking)", "agree biti", "Pijem vodu.", "Jako sam žedna.", pick=("žedna", ["žedna", "žedan"]), mean=["I'm drinking water because I'm very tired. (a woman speaking)"],
+      note="Little words follow **jer** at once: jer **sam** žedna."),
+    J("Jako sam umorna, ali nisam gladna.", "I'm very tired, but I'm not hungry. (a woman speaking)", "agree nisam", "Jako sam umorna.", "Nisam gladna.", pick=("nisam", ["nisam", "nije", "ne"]), mean=["I'm very hungry, but I'm not tired. (a woman speaking)"]),
+    J("Ana me čeka, ali ne vidim ju.", "Ana is waiting for me, but I can't see her.", "ga-ju me-te", "Ana me čeka.", "Ne vidim ju.", pick=("ju", ["ju", "ona", "ga"]), mean=["Ana is waiting for me, but she can't see me."]),
 ], Story("Gladni smo", "We're hungry",
     L("ana", "Umorna sam i gladna sam.", "I'm tired and I'm hungry."),
     L("ivan", "Ja sam gladan i žedan.", "I'm hungry and thirsty."),

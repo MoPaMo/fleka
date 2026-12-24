@@ -1,5 +1,5 @@
 """EC 24: the past: Ana je spavala, Ivan je spavao; nisam, čekao sam ga, bilo je hladno."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, phrases, senses, show, verbs_get_past)
+from fleka import (J, LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, phrases, senses, show, verbs_get_past)
 
 verbs_get_past()
 LEX["biti"] = [f for f in LEX.get("biti", []) if not f[1].startswith("past")] + [
@@ -114,7 +114,7 @@ CH = chapter(24, [
         "The ending goes with the person: -o for a man, -la for a woman, -lo for it, -li for several, -le for several women.",
         "If you're a man, you always say -o about yourself; if you're a woman, -la.",
         "The helper goes second. Other little words follow it: Čekao sam te. Only je goes last: Čekala me je.",
-        "Later you'll meet verbs for finished things, such as pročitati (to read to the end). For now, one verb does it all.",
+        "These verbs say what somebody was doing, or did for a while. For what got finished, Croatian has a second set: Ana je čitala, she was reading, but Ana je pročitala knjigu, she read the book to the end. You'll hear them long before you learn them in chapter 37.",
     ],
     "table": {"head": ["", "a man", "a woman", "several"], "rows": [
         ["raditi", "radio", "radila", "radili"], ["biti", "bio", "bila", "bili"], ["ići", "išao", "išla", "išli"], ["jesti", "jeo", "jela", "jeli"],
@@ -148,10 +148,10 @@ CH = chapter(24, [
     S("Ivan je jeo juhu.", "Ivan was eating soup.", "irregular", pick=("jeo", ["jeo", "jela", "jede"]), mean=["Ivan is eating soup."]),
     S("Baka je živjela na otoku.", "Grandma lived on an island.", "irregular", pick=("živjela", ["živjela", "živio", "živi"]), mean=["Grandma lives on an island."]),
     S("Jučer sam vidio Anu.", "I saw Ana yesterday. (a man speaking)", "irregular", pick=("vidio", ["vidio", "vidjela", "vidim"]), alt=["Vidio sam jučer Anu.", "Vidio sam Anu jučer."], mean=["Ana saw me yesterday."]),
-    S("Ana je išla na plažu.", "Ana went to the beach.", "irregular", bite=2, pick=("išla", ["išla", "išao", "ide"]), mean=["Ana is going to the beach."]),
-    S("Goran je išao na posao.", "Goran went to work.", "irregular", bite=2, pick=("išao", ["išao", "išla", "ide"]), mean=["Goran came from work."]),
-    S("Sinoć smo išli u kino.", "Last night we went to the cinema. (men and women)", "irregular", bite=2, pick=("išli", ["išli", "išao", "idemo"]), alt=["Išli smo sinoć u kino.", "Išli smo u kino sinoć."], mean=["Tonight we're going to the cinema."]),
-    S("Baka je pekla kolač.", "Grandma baked a cake.", "irregular", bite=2, pick=("pekla", ["pekla", "pekao", "peče"]), mean=["Grandma is baking a cake."]),
+    S("Ana je išla na plažu.", "Ana went to the beach.", "irregular", bite=2, pick=("išla", ["išla", "išao", "ide"]), alt=["Ana je otišla na plažu."], mean=["Ana is going to the beach."]),
+    S("Goran je išao na posao.", "Goran went to work.", "irregular", bite=2, pick=("išao", ["išao", "išla", "ide"]), alt=["Goran je otišao na posao."], mean=["Goran came from work."]),
+    S("Sinoć smo išli u kino.", "Last night we went to the cinema. (men and women)", "irregular", bite=2, pick=("išli", ["išli", "išao", "idemo"]), alt=["Išli smo sinoć u kino.", "Išli smo u kino sinoć.", "Sinoć smo otišli u kino."], mean=["Tonight we're going to the cinema."]),
+    S("Baka je pekla kolač.", "Grandma was baking a cake.", "irregular", bite=2, pick=("pekla", ["pekla", "pekao", "peče"]), mean=["Grandma is baking a cake."]),
     # Not
     S("Nisam spavao.", "I didn't sleep. (a man speaking)", "not", pick=("Nisam", ["Nisam", "Ne", "Nije"]), mean=["He didn't sleep."], wrong=["Ne", "spavala"]),
     S("Ana jučer nije radila.", "Ana didn't work yesterday.", "not", pick=("nije", ["nije", "ne", "je"]), alt=["Ana nije radila jučer."], mean=["Ana doesn't work."]),
@@ -176,21 +176,26 @@ CH = chapter(24, [
     S("Jučer nije bilo snijega.", "There was no snow yesterday.", "it-was", bite=2, pick=("snijega", ["snijega", "snijeg", "snijegu"]), alt=["Nije bilo snijega jučer."], mean=["There's no snow today."]),
     S("Nije ga bilo doma.", "He wasn't at home.", "it-was", bite=2, pick=("ga", ["ga", "mu", "ih"]), alt=["On nije bio doma.", "Nije bio doma."], mean=["She wasn't at home."]),
     # Practice
-    X("Fleka je sinoć jeo moju večeru.", "Fleka ate my supper last night.", "irregular", pick=("jeo", ["jeo", "jela"]), alt=["Fleka je jeo moju večeru sinoć."], mean=["Fleka is eating my supper."]),
-    X("Baka nam je pekla kolač.", "Grandma baked us a cake.", "order", bite=2, pick=("nam", ["nam", "nas"]), mean=["We baked Grandma a cake."]),
+    X("Fleka je sinoć jeo moju večeru.", "Fleka was eating my supper last night.", "irregular", pick=("jeo", ["jeo", "jela"]), alt=["Fleka je jeo moju večeru sinoć."], mean=["Fleka is eating my supper."]),
+    X("Baka nam je pekla kolač.", "Grandma was baking us a cake.", "order", bite=2, pick=("nam", ["nam", "nas"]), mean=["We were baking Grandma a cake."]),
     X("Nismo ga razumjeli.", "We didn't understand him. (men and women)", "not", pick=("ga", ["ga", "mu"]), mean=["He didn't understand us."]),
     X("Na poslu mi je bilo dosadno.", "I was bored at work.", "it-was", pick=("bilo", ["bilo", "bio"]), alt=["Bilo mi je dosadno na poslu."], mean=["I'm bored at work."]),
     X("Ana je radila od osam do pet.", "Ana worked from eight till five.", "she-he", pick=("radila", ["radila", "radio"]), mean=["Ana works from eight till five."]),
     X("Trebala mi je tvoja pomoć.", "I needed your help. (to a friend)", "irregular", pick=("Trebala", ["Trebala", "Trebao"]), alt=["Trebao sam tvoju pomoć.", "Trebala sam tvoju pomoć."], mean=["I need your help. (to a friend)"]),
     X("Jučer sam bio kod zubara.", "I was at the dentist's yesterday. (a man speaking)", "irregular", pick=("bio", ["bio", "bila"]), alt=["Bio sam jučer kod zubara.", "Bio sam kod zubara jučer."], mean=["I'm going to the dentist tomorrow. (a man speaking)"]),
     X("Nedostajala si mi.", "I missed you. (to a woman)", "order", pick=("Nedostajala", ["Nedostajala", "Nedostajao"]), mean=["You missed me. (to a woman)"]),
+    # Two sentences in one
+    J("Nisam radio jer mi je bilo loše.", "I didn't work because I felt sick. (a man speaking)", "it-was not", "Nisam radio.", "Bilo mi je loše.", alt=["Nisam radio jer sam se loše osjećao.", "Nisam radio jer sam se osjećao loše."], pick=("bilo", ["bilo", "bio", "bila"]), mean=["I worked, but I felt sick. (a man speaking)"]),
+    J("Bili smo na plaži, ali nismo plivali.", "We were at the beach, but we didn't swim. (men and women)", "not i-did irregular", "Bili smo na plaži.", "Nismo plivali.", pick=("nismo", ["nismo", "ne", "nisu"]), mean=["We weren't at the beach, but we swam. (men and women)"]),
+    J("Čekala sam te, ali nisi bio doma.", "I was waiting for you, but you weren't at home. (a woman, to a man)", "order not irregular", "Čekala sam te.", "Nisi bio doma.", pick=("te", ["te", "ti", "se"]), mean=["You were waiting for me, but I wasn't at home. (a man, to a woman)"]),
+    J("Ivan je spavao jer je bio umoran.", "Ivan was asleep because he was tired.", "irregular she-he", "Ivan je spavao.", "Bio je umoran.", pick=("bio", ["bio", "bila", "bilo"]), mean=["Ivan wasn't asleep, but he was tired."]),
 ], Story("Gdje je bio Fleka?", "Where was Fleka?",
     L("ana", "Sinoć Fleka nije bio doma.", "Fleka wasn't at home last night."),
     L("ivan", "Čekali smo ga do ponoći!", "We waited for him until midnight!",
       ask=("Who was waiting?", ["Ivan and Ana", "only Ivan"], "Ivan and Ana", "čeka**li smo**: we.")),
     L("baka", "Fleka je spavao u mojoj kuhinji.", "Fleka was sleeping in my kitchen."),
     L("ana", "Što je radio?", "What was he doing?"),
-    L("baka", "Prije ponoći je jeo ribu. Poslije je spavao.", "Before midnight he ate fish. Afterwards he slept.",
+    L("baka", "Prije ponoći je jeo ribu. Poslije je spavao.", "Before midnight he was eating fish. Afterwards he slept.",
       ask=("What did he do first?", ["He ate.", "He slept."], "He ate.", "**Prije** ponoći: before midnight he was eating.")),
     L("ivan", "Bilo nam je hladno, a on je jeo ribu!", "We were cold, and he was eating fish!",
       ask=("Who was cold?", ["Ivan and Ana", "Fleka"], "Ivan and Ana", "Bilo **nam** je hladno: *to us*.")),

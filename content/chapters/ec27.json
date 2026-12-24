@@ -653,6 +653,28 @@
    "hr": "Psu su noge mokre.",
    "en": "The dog's legs are wet.",
    "taps": "|psu|noge|su|mokre"
+  },
+  {
+   "id": "ec27.s49",
+   "hr": "Ne idem na posao jer me boli glava.",
+   "en": "I'm not going to work because I have a headache.",
+   "taps": "me|ne|idem|na|posao|jer||||"
+  },
+  {
+   "id": "ec27.s50",
+   "hr": "Boljela me je glava, ali sam radio.",
+   "en": "I had a headache, but I worked. (a man speaking)",
+   "senses": {
+    "je": "je³",
+    "sam": "sam³"
+   },
+   "taps": "me|je³|||ali||radio|||"
+  },
+  {
+   "id": "ec27.s51",
+   "hr": "Fleka ima male noge, ali velike uši.",
+   "en": "Fleka has small legs but big ears.",
+   "taps": "|ima|male|noge|ali|velike|uši"
   }
  ],
  "exercises": [
@@ -3932,7 +3954,8 @@
    "answers": [
     "Jučer ga je boljela noga.",
     "Jučer ga je noga boljela.",
-    "Boljela ga je noga jučer."
+    "Boljela ga je noga jučer.",
+    "Boljela ga je jučer noga."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -3967,7 +3990,8 @@
    "answers": [
     "Jučer ga je boljela noga.",
     "Jučer ga je noga boljela.",
-    "Boljela ga je noga jučer."
+    "Boljela ga je noga jučer.",
+    "Boljela ga je jučer noga."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -4392,7 +4416,8 @@
    ],
    "answers": [
     "Jučer su me boljele oči.",
-    "Boljele su me oči jučer."
+    "Boljele su me oči jučer.",
+    "Boljele su me jučer oči."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -4428,7 +4453,8 @@
    "en": "My eyes hurt yesterday.",
    "answers": [
     "Jučer su me boljele oči.",
-    "Boljele su me oči jučer."
+    "Boljele su me oči jučer.",
+    "Boljele su me jučer oči."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -4553,7 +4579,8 @@
    "answers": [
     "Sinoć su ju boljela leđa.",
     "Sinoć su je boljela leđa.",
-    "Boljela su ju leđa sinoć."
+    "Boljela su ju leđa sinoć.",
+    "Boljela su ju sinoć leđa."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -4590,7 +4617,8 @@
    "answers": [
     "Sinoć su ju boljela leđa.",
     "Sinoć su je boljela leđa.",
-    "Boljela su ju leđa sinoć."
+    "Boljela su ju leđa sinoć.",
+    "Boljela su ju sinoć leđa."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -5228,8 +5256,8 @@
    "kind": "meaning",
    "prompt": "Majica ti je prljava.",
    "options": [
-    "Ana has short hair.",
-    "Ana has long hair.",
+    "Fleka has big legs but big ears.",
+    "Fleka has small legs but big ears.",
     "Your T-shirt is dirty. (to a friend)"
    ],
    "answer": "Your T-shirt is dirty. (to a friend)",
@@ -7602,7 +7630,8 @@
    "answers": [
     "Poslije posla me bole leđa.",
     "Bole me leđa poslije posla.",
-    "Nakon posla me bole leđa."
+    "Nakon posla me bole leđa.",
+    "Bole me poslije posla leđa."
    ],
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
@@ -7639,7 +7668,8 @@
    "answers": [
     "Poslije posla me bole leđa.",
     "Bole me leđa poslije posla.",
-    "Nakon posla me bole leđa."
+    "Nakon posla me bole leđa.",
+    "Bole me poslije posla leđa."
    ],
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
@@ -7824,6 +7854,461 @@
     "Psu su noge mokre"
    ],
    "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.meaning",
+   "kind": "meaning",
+   "prompt": "Ne idem na posao jer me boli glava.",
+   "options": [
+    "I'm not going to work because I have a headache.",
+    "She's going to work, but I have a headache.",
+    "I'm going to work, but I have a headache."
+   ],
+   "answer": "I'm not going to work because I have a headache.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.pick",
+   "kind": "pickForm",
+   "prompt": "Ne idem na posao jer ___ boli glava.",
+   "en": "I'm not going to work because I have a headache.",
+   "options": [
+    "mi",
+    "me",
+    "moja"
+   ],
+   "answer": "me",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.fill",
+   "kind": "fill",
+   "prompt": "Ne idem na posao jer ___ boli glava.",
+   "en": "I'm not going to work because I have a headache.",
+   "answer": "me",
+   "answers": [
+    "Ne idem na posao jer me boli glava."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.spot",
+   "kind": "spot",
+   "prompt": "Ne idem na posao jer mi boli glava.",
+   "en": "I'm not going to work because I have a headache.",
+   "tiles": [
+    "Ne",
+    "idem",
+    "na",
+    "posao",
+    "jer",
+    "mi",
+    "boli",
+    "glava"
+   ],
+   "answer": "mi",
+   "answers": [
+    "Ne idem na posao jer me boli glava."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.build",
+   "kind": "build",
+   "en": "I'm not going to work because I have a headache.",
+   "tiles": [
+    "mi",
+    "posao",
+    "glava",
+    "idem",
+    "jer",
+    "na",
+    "Ne",
+    "boli",
+    "me"
+   ],
+   "answers": [
+    "Ne idem na posao jer me boli glava.",
+    "Ne idem na posao jer me glava boli."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.translate",
+   "kind": "translate",
+   "en": "I'm not going to work because I have a headache.",
+   "answers": [
+    "Ne idem na posao jer me boli glava.",
+    "Ne idem na posao jer me glava boli.",
+    "Ja ne idem na posao jer me boli glava.",
+    "Ja ne idem na posao jer me glava boli.",
+    "Ne idem na posao zato što me boli glava.",
+    "Ne idem na posao zato što me glava boli.",
+    "Ja ne idem na posao zato što me boli glava.",
+    "Ja ne idem na posao zato što me glava boli.",
+    "Ne idem na posao jer imam glavobolju."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.speak",
+   "kind": "speak",
+   "answers": [
+    "Ne idem na posao jer me boli glava"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.meaning",
+   "kind": "meaning",
+   "prompt": "Boljela me je glava, ali sam radio.",
+   "options": [
+    "I'm not going to work because I have a headache.",
+    "I had a headache, but I worked. (a man speaking)",
+    "I had a headache, so I didn't work. (a man speaking)"
+   ],
+   "answer": "I had a headache, but I worked. (a man speaking)",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.pick",
+   "kind": "pickForm",
+   "prompt": "___ me je glava, ali sam radio.",
+   "en": "I had a headache, but I worked. (a man speaking)",
+   "options": [
+    "Boljela",
+    "Bolio",
+    "Boljelo"
+   ],
+   "answer": "Boljela",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.fill",
+   "kind": "fill",
+   "prompt": "___ me je glava, ali sam radio.",
+   "en": "I had a headache, but I worked. (a man speaking)",
+   "hint": "boljeti (boli)",
+   "answer": "Boljela",
+   "answers": [
+    "Boljela me je glava, ali sam radio."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.spot",
+   "kind": "spot",
+   "prompt": "Bolio me je glava, ali sam radio.",
+   "en": "I had a headache, but I worked. (a man speaking)",
+   "tiles": [
+    "Bolio",
+    "me",
+    "je",
+    "glava",
+    "ali",
+    "sam",
+    "radio"
+   ],
+   "answer": "Bolio",
+   "answers": [
+    "Boljela me je glava, ali sam radio."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.build",
+   "kind": "build",
+   "en": "I had a headache, but I worked. (a man speaking)",
+   "tiles": [
+    "sam",
+    "Bolio",
+    "je",
+    "ali",
+    "radio",
+    "glava",
+    "me",
+    "Boljela"
+   ],
+   "answers": [
+    "Boljela me je glava, ali sam radio.",
+    "Boljela me je glava, ali radio sam.",
+    "Glava me je boljela, ali sam radio.",
+    "Glava me je boljela, ali radio sam."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.hear",
+   "kind": "hear",
+   "tiles": [
+    "radio",
+    "me",
+    "Boljela",
+    "glava",
+    "je",
+    "ali",
+    "sam",
+    "Bolio"
+   ],
+   "answers": [
+    "Boljela me je glava, ali sam radio."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.translate",
+   "kind": "translate",
+   "en": "I had a headache, but I worked. (a man speaking)",
+   "answers": [
+    "Boljela me je glava, ali sam radio.",
+    "Boljela me je glava, ali radio sam.",
+    "Boljela me je glava, ali sam ja radio.",
+    "Boljela me je glava, ali ja sam radio.",
+    "Glava me je boljela, ali sam radio.",
+    "Glava me je boljela, ali radio sam.",
+    "Glava me je boljela, ali sam ja radio.",
+    "Glava me je boljela, ali ja sam radio.",
+    "Boljela me je glava, a radio sam.",
+    "Boljela me je glava, a ja sam radio.",
+    "Glava me je boljela, a radio sam.",
+    "Glava me je boljela, a ja sam radio."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.speak",
+   "kind": "speak",
+   "answers": [
+    "Boljela me je glava ali sam radio"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.meaning",
+   "kind": "meaning",
+   "prompt": "Fleka ima male noge, ali velike uši.",
+   "options": [
+    "Fleka has big legs but small ears.",
+    "Fleka has small legs but big ears.",
+    "Fleka has small legs but small ears."
+   ],
+   "answer": "Fleka has small legs but big ears.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.pick",
+   "kind": "pickForm",
+   "prompt": "Fleka ima male noge, ali ___ uši.",
+   "en": "Fleka has small legs but big ears.",
+   "options": [
+    "velike",
+    "velika",
+    "veliki"
+   ],
+   "answer": "velike",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.fill",
+   "kind": "fill",
+   "prompt": "Fleka ima male noge, ali ___ uši.",
+   "en": "Fleka has small legs but big ears.",
+   "hint": "velik",
+   "answer": "velike",
+   "answers": [
+    "Fleka ima male noge, ali velike uši."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.spot",
+   "kind": "spot",
+   "prompt": "Fleka ima male noge, ali velika uši.",
+   "en": "Fleka has small legs but big ears.",
+   "tiles": [
+    "Fleka",
+    "ima",
+    "male",
+    "noge",
+    "ali",
+    "velika",
+    "uši"
+   ],
+   "answer": "velika",
+   "answers": [
+    "Fleka ima male noge, ali velike uši."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.build",
+   "kind": "build",
+   "en": "Fleka has small legs but big ears.",
+   "tiles": [
+    "ali",
+    "Fleka",
+    "velika",
+    "male",
+    "ima",
+    "uši",
+    "velike",
+    "noge"
+   ],
+   "answers": [
+    "Fleka ima male noge, ali velike uši."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.hear",
+   "kind": "hear",
+   "tiles": [
+    "uši",
+    "ali",
+    "male",
+    "Fleka",
+    "velika",
+    "noge",
+    "velike",
+    "ima"
+   ],
+   "answers": [
+    "Fleka ima male noge, ali velike uši."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.translate",
+   "kind": "translate",
+   "en": "Fleka has small legs but big ears.",
+   "answers": [
+    "Fleka ima male noge, ali velike uši.",
+    "Fleka ima male noge, ali ima velike uši."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.speak",
+   "kind": "speak",
+   "answers": [
+    "Fleka ima male noge ali velike uši"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
@@ -8003,6 +8488,56 @@
     "pres-3pl"
    ]
   ],
+  "raditi": [
+   [
+    "raditi",
+    "inf"
+   ],
+   [
+    "radi",
+    "pres-3"
+   ],
+   [
+    "radim",
+    "pres-1"
+   ],
+   [
+    "radimo",
+    "pres-1pl"
+   ],
+   [
+    "radiš",
+    "pres-2"
+   ],
+   [
+    "radite",
+    "pres-2pl"
+   ],
+   [
+    "radio",
+    "past, he"
+   ],
+   [
+    "radila",
+    "past, she"
+   ],
+   [
+    "radilo",
+    "past, it"
+   ],
+   [
+    "radili",
+    "past, men or mixed"
+   ],
+   [
+    "radile",
+    "past, women"
+   ],
+   [
+    "rade",
+    "pres-3pl"
+   ]
+  ],
   "brat": [
    [
     "brat",
@@ -8057,6 +8592,56 @@
    [
     "poslu",
     "DL sg"
+   ]
+  ],
+  "ići": [
+   [
+    "ići",
+    "inf"
+   ],
+   [
+    "ide",
+    "pres-3"
+   ],
+   [
+    "idem",
+    "pres-1"
+   ],
+   [
+    "idemo",
+    "pres-1pl"
+   ],
+   [
+    "ideš",
+    "pres-2"
+   ],
+   [
+    "idete",
+    "pres-2pl"
+   ],
+   [
+    "išao",
+    "past, he"
+   ],
+   [
+    "išla",
+    "past, she"
+   ],
+   [
+    "išlo",
+    "past, it"
+   ],
+   [
+    "išli",
+    "past, men or mixed"
+   ],
+   [
+    "išle",
+    "past, women"
+   ],
+   [
+    "idu",
+    "pres-3pl"
    ]
   ],
   "majica": [
@@ -8192,6 +8777,36 @@
    ],
    [
     "lijepom",
+    "masc or neut DL"
+   ]
+  ],
+  "mali": [
+   [
+    "mali",
+    "masc"
+   ],
+   [
+    "mala",
+    "fem, or neut plural"
+   ],
+   [
+    "malu",
+    "fem A"
+   ],
+   [
+    "malog",
+    "A, male person or animal, or G"
+   ],
+   [
+    "male",
+    "fem G, or fem plural"
+   ],
+   [
+    "maloj",
+    "fem DL"
+   ],
+   [
+    "malom",
     "masc or neut DL"
    ]
   ],
@@ -9208,6 +9823,11 @@
    "g": "f",
    "pic": "raised-hand",
    "group": "body"
+  },
+  {
+   "form": "male",
+   "lemma": "mali",
+   "en": "small, little"
   },
   {
    "form": "mokar",

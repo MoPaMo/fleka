@@ -1,5 +1,5 @@
 """EC 29: several masculine things: prozori, gradovi, ključevi, otoci, psi; their adjectives; people."""
-from fleka import BITE, LEX, LONG, L, P, Q, S, Story, T, X, chapter, decoys, forms, masculine_plurals, means, noun_alive, noun_thing, senses, show
+from fleka import J, BITE, LEX, LONG, L, P, Q, S, Story, T, X, chapter, decoys, forms, masculine_plurals, means, noun_alive, noun_thing, senses, show
 
 noun_thing("dan", "dana", "danu")
 noun_alive("gost", "gosta", "gostu")
@@ -181,6 +181,10 @@ CH = chapter(29, [
     X("Gosti dolaze iz Njemačke.", "The guests are coming from Germany.", "change", bite=2, pick=("Gosti", ["Gosti", "Goste"]), mean=["The guests are going to Germany."]),
     X("Poznaješ li moje susjede?", "Do you know my neighbors? (to a friend)", "adj-m", bite=2, pick=("susjede", ["susjede", "susjedi"]), mean=["Do my neighbors know you? (to a friend)"]),
     X("Ljudi vole mog psa.", "People love my dog.", "people", pick=("Ljudi", ["Ljudi", "Ljude"]), mean=["My dog loves people."]),
+    # Two sentences in one
+    J("Ljudi čekaju autobus, ali autobus ne dolazi.", "People are waiting for the bus, but the bus isn't coming.", "people", "Ljudi čekaju autobus.", "Autobus ne dolazi.", pick=("čekaju", ["čekaju", "čeka", "čekam"]), alt=["Ljudi čekaju autobus, ali on ne dolazi."], mean=["People are waiting for the bus, and the bus is coming."]),
+    J("Baka peče kolače jer gosti dolaze.", "Grandma is baking cakes because guests are coming.", "change i-e", "Baka peče kolače.", "Gosti dolaze.", pick=("kolače", ["kolače", "kolači", "kolač"]), mean=["Grandma is baking cakes, but no guests are coming."]),
+    J("Otoci su lijepi, ali restorani su preskupi.", "The islands are beautiful, but the restaurants are too expensive.", "adj-m change", "Otoci su lijepi.", "Restorani su preskupi.", pick=("preskupi", ["preskupi", "preskup", "preskupe"]), mean=["The islands are beautiful, and the restaurants are cheap."]),
 ], Story("Gosti dolaze", "Guests are coming",
     L("baka", "Danas dolaze gosti! Kolači su već na stolu.", "Guests are coming today! The cakes are already on the table."),
     L("luka", "Tko dolazi, baka?", "Who's coming, Grandma?"),

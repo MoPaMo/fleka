@@ -603,6 +603,24 @@
    "hr": "U mojoj kuhinji nije toplo.",
    "en": "It isn't warm in my kitchen.",
    "taps": "|nije|toplo|u|mojoj|kuhinji"
+  },
+  {
+   "id": "ec17.s50",
+   "hr": "Govorim njemački, ali ne govorim dobro hrvatski.",
+   "en": "I speak German, but I don't speak Croatian well.",
+   "taps": "|govorim|njemački|ali||ne||hrvatski|dobro"
+  },
+  {
+   "id": "ec17.s51",
+   "hr": "Učim hrvatski jer moja baka živi u Hrvatskoj.",
+   "en": "I'm learning Croatian because my grandma lives in Croatia.",
+   "taps": "|učim|hrvatski|jer|moja|baka|živi|u|hrvatskoj"
+  },
+  {
+   "id": "ec17.s52",
+   "hr": "Živim u velikom gradu, ali radim u malom selu.",
+   "en": "I live in a big city, but I work in a small village.",
+   "taps": "|živim|u||velikom|gradu|ali||radim|||malom|selu"
   }
  ],
  "exercises": [
@@ -2060,7 +2078,7 @@
    "prompt": "Živimo u malom stanu.",
    "options": [
     "We live in a big apartment.",
-    "I live in Germany.",
+    "I live in a big city, but I work in a small village.",
     "We live in a small apartment."
    ],
    "answer": "We live in a small apartment.",
@@ -5105,9 +5123,9 @@
    "kind": "meaning",
    "prompt": "Učim hrvatski.",
    "options": [
-    "I'm reading a book in Croatian.",
+    "I'm learning Croatian because my grandma lives in Croatia.",
     "I'm learning Croatian.",
-    "She's reading a book in Croatian."
+    "She's learning Croatian because my grandma lives in Croatia."
    ],
    "answer": "I'm learning Croatian.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -7807,6 +7825,439 @@
     "U mojoj kuhinji nije toplo"
    ],
    "explain": "moj follows along: u mojoj sobi, u mom autu."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.meaning",
+   "kind": "meaning",
+   "prompt": "Govorim njemački, ali ne govorim dobro hrvatski.",
+   "options": [
+    "I speak German, but I don't speak Croatian well.",
+    "Goran speaks German badly.",
+    "Goran speaks German well."
+   ],
+   "answer": "I speak German, but I don't speak Croatian well.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.pick",
+   "kind": "pickForm",
+   "prompt": "Govorim njemački, ___ ne govorim dobro hrvatski.",
+   "en": "I speak German, but I don't speak Croatian well.",
+   "options": [
+    "ali",
+    "jer"
+   ],
+   "answer": "ali",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.fill",
+   "kind": "fill",
+   "prompt": "Govorim njemački, ___ ne govorim dobro hrvatski.",
+   "en": "I speak German, but I don't speak Croatian well.",
+   "answer": "ali",
+   "answers": [
+    "Govorim njemački, ali ne govorim dobro hrvatski.",
+    "Govorim njemački, a ne govorim dobro hrvatski."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.spot",
+   "kind": "spot",
+   "prompt": "Govorim njemački, jer ne govorim dobro hrvatski.",
+   "en": "I speak German, but I don't speak Croatian well.",
+   "tiles": [
+    "Govorim",
+    "njemački",
+    "jer",
+    "ne",
+    "govorim",
+    "dobro",
+    "hrvatski"
+   ],
+   "answer": "jer",
+   "answers": [
+    "Govorim njemački, ali ne govorim dobro hrvatski.",
+    "Govorim njemački, a ne govorim dobro hrvatski."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.build",
+   "kind": "build",
+   "en": "I speak German, but I don't speak Croatian well.",
+   "tiles": [
+    "njemački",
+    "dobro",
+    "jer",
+    "Govorim",
+    "ali",
+    "ne",
+    "hrvatski",
+    "govorim"
+   ],
+   "answers": [
+    "Govorim njemački, ali ne govorim dobro hrvatski.",
+    "Govorim njemački, ali ne govorim hrvatski dobro."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.hear",
+   "kind": "hear",
+   "tiles": [
+    "Govorim",
+    "ali",
+    "jer",
+    "njemački",
+    "govorim",
+    "hrvatski",
+    "dobro",
+    "ne"
+   ],
+   "answers": [
+    "Govorim njemački, ali ne govorim dobro hrvatski."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.translate",
+   "kind": "translate",
+   "en": "I speak German, but I don't speak Croatian well.",
+   "answers": [
+    "Govorim njemački, ali ne govorim dobro hrvatski.",
+    "Govorim njemački, ali ne govorim hrvatski dobro.",
+    "Govorim njemački, ali ja ne govorim dobro hrvatski.",
+    "Govorim njemački, ali ja ne govorim hrvatski dobro.",
+    "Ja govorim njemački, ali ne govorim dobro hrvatski.",
+    "Ja govorim njemački, ali ne govorim hrvatski dobro.",
+    "Ja govorim njemački, ali ja ne govorim dobro hrvatski.",
+    "Ja govorim njemački, ali ja ne govorim hrvatski dobro.",
+    "Govorim njemački, a ne govorim dobro hrvatski.",
+    "Govorim njemački, a ne govorim hrvatski dobro.",
+    "Govorim njemački, a ja ne govorim dobro hrvatski.",
+    "Govorim njemački, a ja ne govorim hrvatski dobro.",
+    "Ja govorim njemački, a ne govorim dobro hrvatski.",
+    "Ja govorim njemački, a ne govorim hrvatski dobro.",
+    "Ja govorim njemački, a ja ne govorim dobro hrvatski.",
+    "Ja govorim njemački, a ja ne govorim hrvatski dobro."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.speak",
+   "kind": "speak",
+   "answers": [
+    "Govorim njemački ali ne govorim dobro hrvatski"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.meaning",
+   "kind": "meaning",
+   "prompt": "Učim hrvatski jer moja baka živi u Hrvatskoj.",
+   "options": [
+    "I'm learning Croatian because my grandma lives in Croatia.",
+    "I'm learning Croatian.",
+    "I'm learning Croatian because I'm going to Croatia."
+   ],
+   "answer": "I'm learning Croatian because my grandma lives in Croatia.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.pick",
+   "kind": "pickForm",
+   "prompt": "Učim hrvatski jer moja baka živi u ___.",
+   "en": "I'm learning Croatian because my grandma lives in Croatia.",
+   "options": [
+    "Hrvatska",
+    "Hrvatsku",
+    "Hrvatskoj"
+   ],
+   "answer": "Hrvatskoj",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.fill",
+   "kind": "fill",
+   "prompt": "Učim hrvatski jer moja baka živi u ___.",
+   "en": "I'm learning Croatian because my grandma lives in Croatia.",
+   "hint": "Hrvatska",
+   "answer": "Hrvatskoj",
+   "answers": [
+    "Učim hrvatski jer moja baka živi u Hrvatskoj."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.spot",
+   "kind": "spot",
+   "prompt": "Učim hrvatski jer moja baka živi u Hrvatsku.",
+   "en": "I'm learning Croatian because my grandma lives in Croatia.",
+   "tiles": [
+    "Učim",
+    "hrvatski",
+    "jer",
+    "moja",
+    "baka",
+    "živi",
+    "u",
+    "Hrvatsku"
+   ],
+   "answer": "Hrvatsku",
+   "answers": [
+    "Učim hrvatski jer moja baka živi u Hrvatskoj."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.build",
+   "kind": "build",
+   "en": "I'm learning Croatian because my grandma lives in Croatia.",
+   "tiles": [
+    "Hrvatskoj",
+    "baka",
+    "u",
+    "živi",
+    "Hrvatsku",
+    "moja",
+    "Učim",
+    "hrvatski",
+    "jer"
+   ],
+   "answers": [
+    "Učim hrvatski jer moja baka živi u Hrvatskoj."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.translate",
+   "kind": "translate",
+   "en": "I'm learning Croatian because my grandma lives in Croatia.",
+   "answers": [
+    "Učim hrvatski jer moja baka živi u Hrvatskoj.",
+    "Ja učim hrvatski jer moja baka živi u Hrvatskoj.",
+    "Učim hrvatski zato što moja baka živi u Hrvatskoj.",
+    "Ja učim hrvatski zato što moja baka živi u Hrvatskoj."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.speak",
+   "kind": "speak",
+   "answers": [
+    "Učim hrvatski jer moja baka živi u Hrvatskoj"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s52",
+   "extra": true,
+   "id": "ec17.s52.meaning",
+   "kind": "meaning",
+   "prompt": "Živim u velikom gradu, ali radim u malom selu.",
+   "options": [
+    "I live in a big city, but I work in a small village.",
+    "I live in a small city, but I work in a small village.",
+    "I work in a big city, but I live in a small village."
+   ],
+   "answer": "I live in a big city, but I work in a small village.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s52",
+   "extra": true,
+   "id": "ec17.s52.pick",
+   "kind": "pickForm",
+   "prompt": "Živim u velikom gradu, ali radim u ___ selu.",
+   "en": "I live in a big city, but I work in a small village.",
+   "options": [
+    "malo",
+    "maloj",
+    "malom"
+   ],
+   "answer": "malom",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s52",
+   "extra": true,
+   "id": "ec17.s52.fill",
+   "kind": "fill",
+   "prompt": "Živim u velikom gradu, ali radim u ___ selu.",
+   "en": "I live in a big city, but I work in a small village.",
+   "hint": "mali",
+   "answer": "malom",
+   "answers": [
+    "Živim u velikom gradu, ali radim u malom selu."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s52",
+   "extra": true,
+   "id": "ec17.s52.spot",
+   "kind": "spot",
+   "prompt": "Živim u velikom gradu, ali radim u maloj selu.",
+   "en": "I live in a big city, but I work in a small village.",
+   "tiles": [
+    "Živim",
+    "u",
+    "velikom",
+    "gradu",
+    "ali",
+    "radim",
+    "u",
+    "maloj",
+    "selu"
+   ],
+   "answer": "maloj",
+   "answers": [
+    "Živim u velikom gradu, ali radim u malom selu."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s52",
+   "extra": true,
+   "id": "ec17.s52.build",
+   "kind": "build",
+   "en": "I live in a big city, but I work in a small village.",
+   "tiles": [
+    "maloj",
+    "malom",
+    "Živim",
+    "velikom",
+    "ali",
+    "radim",
+    "u",
+    "gradu",
+    "selu",
+    "u"
+   ],
+   "answers": [
+    "Živim u velikom gradu, ali radim u malom selu."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s52",
+   "extra": true,
+   "id": "ec17.s52.translate",
+   "kind": "translate",
+   "en": "I live in a big city, but I work in a small village.",
+   "answers": [
+    "Živim u velikom gradu, ali radim u malom selu.",
+    "Živim u velikom gradu, ali ja radim u malom selu.",
+    "Ja živim u velikom gradu, ali radim u malom selu.",
+    "Ja živim u velikom gradu, ali ja radim u malom selu.",
+    "Živim u velikom gradu, a radim u malom selu.",
+    "Živim u velikom gradu, a ja radim u malom selu.",
+    "Ja živim u velikom gradu, a radim u malom selu.",
+    "Ja živim u velikom gradu, a ja radim u malom selu."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
@@ -8447,6 +8898,20 @@
    ],
    [
     "hotelu",
+    "DL sg"
+   ]
+  ],
+  "selo": [
+   [
+    "selo",
+    "N/A sg"
+   ],
+   [
+    "sela",
+    "G sg"
+   ],
+   [
+    "selu",
     "DL sg"
    ]
   ],
@@ -9528,6 +9993,7 @@
    "lemma": "govoriti",
    "en": "to speak",
    "show": "govoriti (govori)",
+   "stress": 3,
    "pic": "speaking-head"
   },
   {
@@ -9540,6 +10006,7 @@
    "lemma": "govoriti",
    "en": "to speak",
    "show": "govoriti (govori)",
+   "stress": 3,
    "pic": "speaking-head"
   },
   {
@@ -9587,6 +10054,7 @@
    "form": "planini",
    "lemma": "planina",
    "en": "mountain",
+   "stress": 4,
    "g": "f",
    "pic": "snow-capped-mountain",
    "group": "place"
@@ -9602,6 +10070,13 @@
    "form": "na autobusnom kolodvoru",
    "lemma": "na autobusnom kolodvoru",
    "en": "at the bus station"
+  },
+  {
+   "form": "selu",
+   "lemma": "selo",
+   "en": "village",
+   "g": "n",
+   "pic": "houses"
   },
   {
    "form": "u crnoj gori",

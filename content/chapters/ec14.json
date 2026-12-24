@@ -578,6 +578,24 @@
    "hr": "Imam novog prijatelja.",
    "en": "I have a new friend.",
    "taps": "|imam||novog|prijatelja"
+  },
+  {
+   "id": "ec14.s45",
+   "hr": "Moj brat spava jer je umoran.",
+   "en": "My brother is asleep because he's tired.",
+   "taps": "moj|brat|je||jer||umoran"
+  },
+  {
+   "id": "ec14.s46",
+   "hr": "Moj pas je mali, ali puno jede.",
+   "en": "My dog is small, but he eats a lot.",
+   "taps": "moj|pas|je|mali|ali||jede||puno"
+  },
+  {
+   "id": "ec14.s47",
+   "hr": "Imam novi auto, ali vozim stari.",
+   "en": "I have a new car, but I drive the old one.",
+   "taps": "|imam||novi|auto|ali||vozim||stari|"
   }
  ],
  "exercises": [
@@ -6099,8 +6117,8 @@
    "prompt": "Moj stari auto je spor.",
    "options": [
     "My old car is slow.",
-    "Ana is walking my car.",
-    "Ana is driving my car."
+    "I have an old car, but I drive the old one.",
+    "I have a new car, but I drive the old one."
    ],
    "answer": "My old car is slow.",
    "explain": "moj copies the noun like an adjective: moj brat, moja sestra, moje pivo. As objects: moju sestru, mog brata, moj auto."
@@ -6889,6 +6907,487 @@
     "Imam novog prijatelja"
    ],
    "explain": "With a male person or animal as the object, the adjective ends in -og: Imam crnog psa. After č, ć, š, ž, đ, j it's -eg."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s45",
+   "extra": true,
+   "note": "**je** follows **jer** at once, just like sam: jer **je** umoran.",
+   "id": "ec14.s45.meaning",
+   "kind": "meaning",
+   "prompt": "Moj brat spava jer je umoran.",
+   "options": [
+    "My aunt isn't asleep because he's hungry.",
+    "My brother is asleep because he's tired.",
+    "My brother isn't asleep because he's hungry."
+   ],
+   "answer": "My brother is asleep because he's tired.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s45",
+   "extra": true,
+   "note": "**je** follows **jer** at once, just like sam: jer **je** umoran.",
+   "id": "ec14.s45.pick",
+   "kind": "pickForm",
+   "prompt": "___ brat spava jer je umoran.",
+   "en": "My brother is asleep because he's tired.",
+   "options": [
+    "Mog",
+    "Moj",
+    "Moja"
+   ],
+   "answer": "Moj",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s45",
+   "extra": true,
+   "note": "**je** follows **jer** at once, just like sam: jer **je** umoran.",
+   "id": "ec14.s45.fill",
+   "kind": "fill",
+   "prompt": "___ brat spava jer je umoran.",
+   "en": "My brother is asleep because he's tired.",
+   "hint": "moj",
+   "answer": "Moj",
+   "answers": [
+    "Moj brat spava jer je umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s45",
+   "extra": true,
+   "note": "**je** follows **jer** at once, just like sam: jer **je** umoran.",
+   "id": "ec14.s45.spot",
+   "kind": "spot",
+   "prompt": "Moja brat spava jer je umoran.",
+   "en": "My brother is asleep because he's tired.",
+   "tiles": [
+    "Moja",
+    "brat",
+    "spava",
+    "jer",
+    "je",
+    "umoran"
+   ],
+   "answer": "Moja",
+   "answers": [
+    "Moj brat spava jer je umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s45",
+   "extra": true,
+   "note": "**je** follows **jer** at once, just like sam: jer **je** umoran.",
+   "id": "ec14.s45.build",
+   "kind": "build",
+   "en": "My brother is asleep because he's tired.",
+   "tiles": [
+    "jer",
+    "Moja",
+    "brat",
+    "umoran",
+    "je",
+    "Moj",
+    "spava"
+   ],
+   "answers": [
+    "Moj brat spava jer je umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s45",
+   "extra": true,
+   "note": "**je** follows **jer** at once, just like sam: jer **je** umoran.",
+   "id": "ec14.s45.hear",
+   "kind": "hear",
+   "tiles": [
+    "jer",
+    "brat",
+    "Moja",
+    "Moj",
+    "umoran",
+    "je",
+    "spava"
+   ],
+   "answers": [
+    "Moj brat spava jer je umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s45",
+   "extra": true,
+   "note": "**je** follows **jer** at once, just like sam: jer **je** umoran.",
+   "id": "ec14.s45.translate",
+   "kind": "translate",
+   "en": "My brother is asleep because he's tired.",
+   "answers": [
+    "Moj brat spava jer je umoran.",
+    "Moj brat spava zato što je umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s45",
+   "extra": true,
+   "note": "**je** follows **jer** at once, just like sam: jer **je** umoran.",
+   "id": "ec14.s45.speak",
+   "kind": "speak",
+   "answers": [
+    "Moj brat spava jer je umoran"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s46",
+   "extra": true,
+   "id": "ec14.s46.meaning",
+   "kind": "meaning",
+   "prompt": "Moj pas je mali, ali puno jede.",
+   "options": [
+    "My dog is small, but he eats a lot.",
+    "My dog is big, but he doesn't eat a lot.",
+    "My dog is big, but he doesn't eat a little."
+   ],
+   "answer": "My dog is small, but he eats a lot.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s46",
+   "extra": true,
+   "id": "ec14.s46.pick",
+   "kind": "pickForm",
+   "prompt": "Moj pas je ___, ali puno jede.",
+   "en": "My dog is small, but he eats a lot.",
+   "options": [
+    "malog",
+    "mala",
+    "mali"
+   ],
+   "answer": "mali",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s46",
+   "extra": true,
+   "id": "ec14.s46.fill",
+   "kind": "fill",
+   "prompt": "Moj pas je ___, ali puno jede.",
+   "en": "My dog is small, but he eats a lot.",
+   "hint": "mali",
+   "answer": "mali",
+   "answers": [
+    "Moj pas je mali, ali puno jede."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s46",
+   "extra": true,
+   "id": "ec14.s46.spot",
+   "kind": "spot",
+   "prompt": "Moj pas je mala, ali puno jede.",
+   "en": "My dog is small, but he eats a lot.",
+   "tiles": [
+    "Moj",
+    "pas",
+    "je",
+    "mala",
+    "ali",
+    "puno",
+    "jede"
+   ],
+   "answer": "mala",
+   "answers": [
+    "Moj pas je mali, ali puno jede."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s46",
+   "extra": true,
+   "id": "ec14.s46.build",
+   "kind": "build",
+   "en": "My dog is small, but he eats a lot.",
+   "tiles": [
+    "je",
+    "puno",
+    "Moj",
+    "jede",
+    "mala",
+    "ali",
+    "pas",
+    "mali"
+   ],
+   "answers": [
+    "Moj pas je mali, ali puno jede.",
+    "Moj je pas mali, ali puno jede.",
+    "Moj pas je mali, ali jede puno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s46",
+   "extra": true,
+   "id": "ec14.s46.hear",
+   "kind": "hear",
+   "tiles": [
+    "Moj",
+    "pas",
+    "mali",
+    "mala",
+    "je",
+    "ali",
+    "jede",
+    "puno"
+   ],
+   "answers": [
+    "Moj pas je mali, ali puno jede."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s46",
+   "extra": true,
+   "id": "ec14.s46.translate",
+   "kind": "translate",
+   "en": "My dog is small, but he eats a lot.",
+   "answers": [
+    "Moj pas je mali, ali puno jede.",
+    "Moj pas je mali, ali mnogo jede.",
+    "Moj je pas mali, ali puno jede.",
+    "Moj je pas mali, ali mnogo jede.",
+    "Moj pas je mali, a puno jede.",
+    "Moj pas je mali, a mnogo jede.",
+    "Moj je pas mali, a puno jede.",
+    "Moj je pas mali, a mnogo jede.",
+    "Moj pas je mali, ali jede puno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.moj"
+   ],
+   "sentence": "ec14.s46",
+   "extra": true,
+   "id": "ec14.s46.speak",
+   "kind": "speak",
+   "answers": [
+    "Moj pas je mali ali puno jede"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.same"
+   ],
+   "sentence": "ec14.s47",
+   "extra": true,
+   "id": "ec14.s47.meaning",
+   "kind": "meaning",
+   "prompt": "Imam novi auto, ali vozim stari.",
+   "options": [
+    "I have an old car, but I drive the new one.",
+    "I have a new car, but I drive the old one.",
+    "I have an old car, but I drive the old one."
+   ],
+   "answer": "I have a new car, but I drive the old one.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.same"
+   ],
+   "sentence": "ec14.s47",
+   "extra": true,
+   "id": "ec14.s47.pick",
+   "kind": "pickForm",
+   "prompt": "Imam ___ auto, ali vozim stari.",
+   "en": "I have a new car, but I drive the old one.",
+   "options": [
+    "novi",
+    "novog",
+    "novu"
+   ],
+   "answer": "novi",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.same"
+   ],
+   "sentence": "ec14.s47",
+   "extra": true,
+   "id": "ec14.s47.fill",
+   "kind": "fill",
+   "prompt": "Imam ___ auto, ali vozim stari.",
+   "en": "I have a new car, but I drive the old one.",
+   "hint": "nov",
+   "answer": "novi",
+   "answers": [
+    "Imam novi auto, ali vozim stari."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.same"
+   ],
+   "sentence": "ec14.s47",
+   "extra": true,
+   "id": "ec14.s47.spot",
+   "kind": "spot",
+   "prompt": "Imam novog auto, ali vozim stari.",
+   "en": "I have a new car, but I drive the old one.",
+   "tiles": [
+    "Imam",
+    "novog",
+    "auto",
+    "ali",
+    "vozim",
+    "stari"
+   ],
+   "answer": "novog",
+   "answers": [
+    "Imam novi auto, ali vozim stari."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.same"
+   ],
+   "sentence": "ec14.s47",
+   "extra": true,
+   "id": "ec14.s47.build",
+   "kind": "build",
+   "en": "I have a new car, but I drive the old one.",
+   "tiles": [
+    "vozim",
+    "Imam",
+    "auto",
+    "novi",
+    "stari",
+    "novog",
+    "ali"
+   ],
+   "answers": [
+    "Imam novi auto, ali vozim stari."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.same"
+   ],
+   "sentence": "ec14.s47",
+   "extra": true,
+   "id": "ec14.s47.hear",
+   "kind": "hear",
+   "tiles": [
+    "novog",
+    "novi",
+    "auto",
+    "ali",
+    "vozim",
+    "Imam",
+    "stari"
+   ],
+   "answers": [
+    "Imam novi auto, ali vozim stari."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.same"
+   ],
+   "sentence": "ec14.s47",
+   "extra": true,
+   "id": "ec14.s47.translate",
+   "kind": "translate",
+   "en": "I have a new car, but I drive the old one.",
+   "answers": [
+    "Imam novi auto, ali vozim stari.",
+    "Imam novi auto, ali ja vozim stari.",
+    "Ja imam novi auto, ali vozim stari.",
+    "Ja imam novi auto, ali ja vozim stari.",
+    "Imam novi automobil, ali vozim stari.",
+    "Imam novi automobil, ali ja vozim stari.",
+    "Ja imam novi automobil, ali vozim stari.",
+    "Ja imam novi automobil, ali ja vozim stari.",
+    "Imam novi auto, a vozim stari.",
+    "Imam novi auto, a ja vozim stari.",
+    "Ja imam novi auto, a vozim stari.",
+    "Ja imam novi auto, a ja vozim stari.",
+    "Imam novi automobil, a vozim stari.",
+    "Imam novi automobil, a ja vozim stari.",
+    "Ja imam novi automobil, a vozim stari.",
+    "Ja imam novi automobil, a ja vozim stari."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec14.same"
+   ],
+   "sentence": "ec14.s47",
+   "extra": true,
+   "id": "ec14.s47.speak",
+   "kind": "speak",
+   "answers": [
+    "Imam novi auto ali vozim stari"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
@@ -8158,6 +8657,36 @@
     "plural (only women)"
    ]
   ],
+  "umoran": [
+   [
+    "umoran",
+    "masc"
+   ],
+   [
+    "umorna",
+    "fem"
+   ],
+   [
+    "umorno",
+    "neut"
+   ],
+   [
+    "umorni",
+    "masc before a noun, or plural (men or mixed)"
+   ],
+   [
+    "umornu",
+    "fem A"
+   ],
+   [
+    "umornog",
+    "A, male person or animal"
+   ],
+   [
+    "umorne",
+    "plural (only women)"
+   ]
+  ],
   "biti": [
    [
     "biti",
@@ -8406,7 +8935,8 @@
    "form": "poznaješ",
    "lemma": "poznavati",
    "en": "to know (a person)",
-   "show": "poznavati (poznaje)"
+   "show": "poznavati (poznaje)",
+   "stress": 4
   },
   {
    "form": "ženu",
