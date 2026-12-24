@@ -329,6 +329,9 @@ final class ProgressStore: ObservableObject {
 
     /// Fits progress from an earlier build to the course as it is now.
     func upgrade(for chapters: [Chapter]) {
+        let flagged = progress.weakSpots().count
+        progress.flagPatterns(now: .now)
+        if progress.weakSpots().count != flagged { save() }
         guard progress.version < CourseProgress.currentVersion else { return }
         progress.upgrade(for: chapters)
         save()
