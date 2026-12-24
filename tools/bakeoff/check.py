@@ -70,32 +70,16 @@ WRONG = ["Pijem kava.", "Ana gleda pas.", "Idem u Zagrebu.", "Živim u Berlin.",
 RIGHT = ["Pijem kavu.", "Živim u Berlinu.", "Ana je spavala.", "Dvije kave, molim.", "Boli me glava.", "Vidim ljude na trgu."]
 
 
-def speak(sentence):
-    """(wav, who) spoken by Gemini, or by a Croatian Microsoft voice if that isn't available."""
-    body = {"contents": [{"parts": [{"text": sentence}]}],
-            "generationConfig": {"responseModalities": ["AUDIO"],
-                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Kore"}}}}}
-    payload, seconds, err = post("models/gemini-3.8-flash-lite-tts:generateContent", body, tries=2)
-    if payload:
-        try:
-            part = payload["candidates"][0]["content"]["parts"][0]["inlineData"]
-            raw = base64.b64decode(part["data"])
-            if raw[:4] != b"RIFF":
-                box = io.BytesIO()
-                with wave.open(box, "wb") as w:
-                    w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(raw)
-                raw = box.getvalue()
-            return raw, "audio/wav", "gemini-3.8-flash-lite-tts", round(seconds, 1), None
-        except Exception as e:
-            err = f"{type(e).__name__}: {e}"
+def speak(sentence, voice="hr-HR-GabrijelaNeural"):
+    """Read out word for word by a Croatian Microsoft voice: Gemini's own voice might correct a mistake while speaking."""
     import edge_tts
     box = io.BytesIO()
     async def go():
-        async for chunk in edge_tts.Communicate(sentence, "hr-HR-GabrijelaNeural", rate="-15%").stream():
+        async for chunk in edge_tts.Communicate(sentence, voice, rate="-15%").stream():
             if chunk["type"] == "audio":
                 box.write(chunk["data"])
     asyncio.run(go())
-    return box.getvalue(), "audio/mp3", "edge hr-HR-GabrijelaNeural", 0, err
+    return box.getvalue(), "audio/mp3", voice, 0, None
 
 
 def hearing():
@@ -121,57 +105,78 @@ def hearing():
         list(pool.map(listen, ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]))
 
 
-LIVE = ["Bok, bako! Danas sam umoran jer puno učim.", "Učim hrvatski. Moja cura je iz Hrvatske.", "Jučer sam bila u kinu i film je bio dobar."]
+TALK = ["Bok, bako! Danas sam umoran.", "Jučer sam pio kava u gradu.", "Moja cura živi u Zagreb.", "Moja mama je radio jučer.",
+        "Vidio sam Ana u kinu.", "Imam brata, ali nemam sestra.", "Kako si ti, bako?"]
 
 
-async def live(model):
+def pcm(mp3):
+    import subprocess
+    return subprocess.run(["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-f", "s16le", "-ar", "16000", "-ac", "1", "pipe:1"],
+                          input=mp3, stdout=subprocess.PIPE, check=True).stdout
+
+
+async def live(model, clips):
     import websockets
     url = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" + KEY
     system = ("You are Baka Mara, a warm Croatian grandma talking with a learner who has finished 24 chapters of the course Easy Croatian. Speak only "
-              "Croatian (standard, ijekavian), slowly, in short sentences with very common words. React to what they said and ask one short question.")
+              "standard Croatian (ijekavian), slowly, at most two short sentences with very common words. The learner gets endings wrong. When they do, "
+              "first say their sentence back correctly, as part of your reaction, without explaining it. Then react and ask one short question.")
     out = {"model": model, "turns": []}
     async with websockets.connect(url, max_size=None, open_timeout=30) as ws:
         await ws.send(json.dumps({"setup": {"model": "models/" + model, "generationConfig": {"responseModalities": ["AUDIO"]},
-                                            "systemInstruction": {"parts": [{"text": system}]}, "outputAudioTranscription": {}}}))
+                                            "systemInstruction": {"parts": [{"text": system}]}, "outputAudioTranscription": {},
+                                            "inputAudioTranscription": {}}}))
         out["setup"] = str(json.loads(await asyncio.wait_for(ws.recv(), 30)))[:300]
-        for said in LIVE:
-            t0, first, heard, size = time.time(), None, "", 0
-            await ws.send(json.dumps({"clientContent": {"turns": [{"role": "user", "parts": [{"text": said}]}], "turnComplete": True}}))
-            while True:
-                message = json.loads(await asyncio.wait_for(ws.recv(), 40))
-                content = message.get("serverContent", {})
-                heard += content.get("outputTranscription", {}).get("text", "")
-                for part in content.get("modelTurn", {}).get("parts", []):
-                    if "inlineData" in part:
-                        first = first or time.time() - t0
-                        size += len(part["inlineData"]["data"]) * 3 // 4
-                if content.get("turnComplete"):
-                    break
-            out["turns"].append({"you": said, "grandma": heard, "first_sound_s": round(first or 0, 2), "audio_s": round(size / 48000, 1)})
-            save("live-" + model, out)
+        for said, raw in clips:
+            async def talk():
+                sound = raw + b"\0" * 32000 * 3  # three seconds of silence, so it notices the end
+                for i in range(0, len(sound), 3200):
+                    piece = base64.b64encode(sound[i:i + 3200]).decode()
+                    await ws.send(json.dumps({"realtimeInput": {"audio": {"data": piece, "mimeType": "audio/pcm;rate=16000"}}}))
+                    await asyncio.sleep(0.1)
+            t0, first, heard, reply, size = time.time(), None, "", "", 0
+            speaking = asyncio.create_task(talk())
+            try:
+                while True:
+                    message = json.loads(await asyncio.wait_for(ws.recv(), 40))
+                    content = message.get("serverContent", {})
+                    heard += content.get("inputTranscription", {}).get("text", "")
+                    reply += content.get("outputTranscription", {}).get("text", "")
+                    for part in content.get("modelTurn", {}).get("parts", []):
+                        if "inlineData" in part:
+                            first = first or time.time() - t0
+                            size += len(part["inlineData"]["data"]) * 3 // 4
+                    if content.get("turnComplete"):
+                        break
+            except asyncio.TimeoutError:
+                reply += " [no end]"
+            await speaking
+            out["turns"].append({"said": said, "transcript": heard, "grandma": reply, "after_speech_s": round((first or 0) - len(raw) / 32000, 2),
+                                 "audio_s": round(size / 48000, 1)})
+            save("talk-" + model, out)
+            print(out["turns"][-1], flush=True)
+            await asyncio.sleep(max(0, size / 48000 - 1))  # let her finish
     return out
 
 
 def main():
     rows = [json.loads(line) for line in open(os.path.join(os.path.dirname(__file__), "requests.jsonl"), encoding="utf-8")]
-    few = [r for r in rows if r["id"] in ("W2 W7 W14 W15 W17 W18 W29 W30 W32 W36 R1 R3 R4 R6 R7 R8 G7 G8".split())]
-    with ThreadPoolExecutor(4) as pool:
-        jobs = [pool.submit(run, "gemini-3.1-flash-lite", rows), pool.submit(run, "gemini-3.5-flash-lite", rows), pool.submit(run, "gemini-3.8-flash", few)]
+    with ThreadPoolExecutor(2) as pool:
+        jobs = [pool.submit(run, model, rows) for model in ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite")]
+        try:
+            clips = [(said, pcm(speak(said, "hr-HR-SreckoNeural")[0])) for said in TALK]
+            asyncio.run(live("gemini-3.8-live", clips))
+        except Exception as e:
+            save("live-failed", repr(e)); print("live failed:", repr(e), flush=True)
         for job in jobs:
             try:
                 job.result()
             except Exception as e:
                 print("failed:", repr(e), flush=True)
-    for step in (hearing,):
-        try:
-            step()
-        except Exception as e:
-            save("hearing-failed", repr(e)); print("failed:", repr(e), flush=True)
-    for model in ("gemini-3.8-live",):
-        try:
-            print(asyncio.run(live(model)), flush=True)
-        except Exception as e:
-            save("live-failed", repr(e)); print("live failed:", repr(e), flush=True)
+    try:
+        hearing()
+    except Exception as e:
+        save("hearing-failed", repr(e)); print("failed:", repr(e), flush=True)
 
 
 main()
