@@ -7,6 +7,7 @@ struct StoryView: View {
     let story: Story
     @ObservedObject var model: LessonModel
     @EnvironmentObject var speaker: Speaker
+    @AppStorage(Settings.storyPictures) private var showsPictures = false
     @State private var answers: [String: String] = [:]
 
     private var shown: [StoryLine] { Array(story.lines.prefix(model.storyLine + 1)) }
@@ -26,6 +27,7 @@ struct StoryView: View {
                         }
                         .accessibilityElement(children: .combine)
                         .accessibilityAddTraits(.isHeader)
+                        if showsPictures, let scene = story.scene { StoryPicture(name: scene) }
                         ForEach(shown) { line in
                             VStack(alignment: .leading, spacing: 16) {
                                 StoryLineView(line: line, isCurrent: line == current, model: model)
@@ -38,6 +40,10 @@ struct StoryView: View {
                             }
                             .id(line.id)
                             .transition(.move(edge: .bottom).combined(with: .opacity))
+                        }
+                        if showsPictures, isLast, !waiting, let ending = story.ending {
+                            StoryPicture(name: ending)
+                                .transition(.scale(scale: 0.94).combined(with: .opacity))
                         }
                         Color.clear.frame(height: 1).id("end")
                     }
@@ -81,6 +87,22 @@ struct StoryView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
                 withAnimation(.easeInOut(duration: 0.3)) { proxy.scrollTo("end", anchor: .bottom) }
             }
+        }
+    }
+}
+
+/// Where a story starts, or how it turned out: transparent, so it stands on the page. tools/art/draw_scenes.py draws them.
+struct StoryPicture: View {
+    let name: String
+    @EnvironmentObject private var content: ContentStore
+
+    var body: some View {
+        if let image = content.picture(name) {
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: 560)
+                .accessibilityHidden(true)
         }
     }
 }

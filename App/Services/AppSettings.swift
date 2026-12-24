@@ -9,6 +9,8 @@ enum Settings {
     static let german = "germanOn"
     /// The trial voice, off until you switch it on.
     static let supertonic = "supertonicOn"
+    /// The pictures before and after a story, also on trial: they can give something away.
+    static let storyPictures = "storyPicturesOn"
     static let speakingOffUntil = "speakingOffUntil"
     static let listeningOffUntil = "listeningOffUntil"
     static let onboarded = "onboarded"

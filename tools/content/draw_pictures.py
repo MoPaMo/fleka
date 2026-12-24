@@ -28,7 +28,8 @@ def main(clone):
         image = Image.open(io.BytesIO(cairosvg.svg2png(url=found[0], output_width=SIZE, output_height=SIZE))).convert("RGBA")
         image.quantize(96, method=Image.Quantize.FASTOCTREE).save(os.path.join(OUT, PICTURE[lemma] + ".png"))
     for path in glob.glob(os.path.join(OUT, "*.png")):
-        if os.path.basename(path)[:-4] not in PICTURE.values():
+        name = os.path.basename(path)[:-4]
+        if name not in PICTURE.values() and not name.endswith(("-scene", "-ending")):  # those are the stories'
             os.remove(path)
     if missing:
         raise SystemExit(f"not in the clone: {missing}")
