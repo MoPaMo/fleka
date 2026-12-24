@@ -41,6 +41,9 @@ final class SupertonicVoice: ObservableObject {
     private static let bytes = files.reduce(0) { $0 + $1.size }
     static var megabytes: Int { bytes / 1_000_000 }
 
+    /// The model by itself speaks faster than the iPhone's voice, too fast for learning.
+    private static let speed: Float = 0.85
+
     @Published private(set) var state = State.missing
     /// Called with true while a download runs, so the app can keep the screen on: iOS stops downloads when it locks.
     var keepAwake: (Bool) -> Void = { _ in }
@@ -97,7 +100,7 @@ final class SupertonicVoice: ObservableObject {
                 state = .downloading(Double(done) / Double(Self.bytes))
             }
             state = .preparing
-            _ = try await worker.wav("Dobar dan!", voice: "F1", speed: 1)
+            _ = try await worker.wav("Dobar dan!", voice: "F1", speed: Self.speed)
             state = .ready
         } catch {
             state = Task.isCancelled ? .missing : .failed(error.localizedDescription)
@@ -151,10 +154,10 @@ final class SupertonicVoice: ObservableObject {
     func unload() { worker.unload() }
 
     /// A sentence as a WAV file. A newer call makes the ones still waiting fail.
-    func wav(_ text: String, byMan: Bool, slow: Bool) async throws -> Data {
-        let voice = byMan ? "M1" : "F1", key = "\(voice) \(slow) \(text)" as NSString
+    func wav(_ text: String, byMan: Bool) async throws -> Data {
+        let voice = byMan ? "M1" : "F1", key = "\(voice) \(text)" as NSString
         if let known = spoken.object(forKey: key) { return known as Data }
-        let wav = try await worker.wav(text, voice: voice, speed: slow ? 0.75 : 1)
+        let wav = try await worker.wav(text, voice: voice, speed: Self.speed)
         spoken.setObject(wav as NSData, forKey: key, cost: wav.count)
         return wav
     }

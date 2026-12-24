@@ -58,11 +58,7 @@ final class Speaker: NSObject, ObservableObject {
         stop()
         activatePlayback()
         if let recording, let player = try? AVAudioPlayer(contentsOf: recording) {
-            player.enableRate = true
-            player.rate = slow ? 0.75 : 1
-            self.player = player
-            player.play(atTime: player.deviceCurrentTime + delay)
-            return
+            return play(player, slow: slow, delay: delay)
         }
         if usesSupertonic {
             sayWithSupertonic(text, by: cast, slow: slow, delay: delay)
@@ -86,14 +82,24 @@ final class Speaker: NSObject, ObservableObject {
     private func sayWithSupertonic(_ text: String, by cast: Cast?, slow: Bool, delay: TimeInterval) {
         let start = Date(), mine = turn
         Task {
-            let wav = try? await supertonic.wav(text, byMan: cast.map { !$0.isWoman } ?? false, slow: slow)
+            let wav = try? await supertonic.wav(text, byMan: cast.map { !$0.isWoman } ?? false)
             guard mine == turn else { return }
             let left = max(0, delay + start.timeIntervalSinceNow)
             guard let wav, let player = try? AVAudioPlayer(data: wav) else { return sayWithPhone(text, slow: slow, delay: left) }
-            self.player = player
-            player.delegate = self
-            player.play(atTime: player.deviceCurrentTime + left)
-            try? await Task.sleep(for: .seconds(left))
+            play(player, slow: slow, delay: left)
+        }
+    }
+
+    private func play(_ player: AVAudioPlayer, slow: Bool, delay: TimeInterval) {
+        self.player = player
+        player.delegate = self
+        if slow {
+            player.enableRate = true
+            player.rate = 0.75
+        }
+        if delay > 0 { player.play(atTime: player.deviceCurrentTime + delay) } else { player.play() }
+        Task {
+            try? await Task.sleep(for: .seconds(delay))
             if self.player === player { isSpeaking = true }
         }
     }
