@@ -66,8 +66,9 @@ final class FlagTests: XCTestCase {
         progress.bookAttempts(attempts, now: start)
         XCTAssertEqual(progress.weakSpots().count, 1)
         progress.add(flag: try flag(wrong[0].id, .croatian))
-        XCTAssertTrue(progress.weakSpots().isEmpty, "two sentences are no pattern")
-        XCTAssertEqual(progress.errorLog.count, 2)
+        progress.add(flag: try flag(wrong[1].id, .croatian))
+        XCTAssertTrue(progress.weakSpots().isEmpty, "one sentence is no pattern")
+        XCTAssertEqual(progress.errorLog.count, 1)
     }
 
     func accepts(_ answer: String, for sentence: String) throws -> Bool {
