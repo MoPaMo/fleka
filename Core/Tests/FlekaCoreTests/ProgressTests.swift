@@ -114,10 +114,10 @@ final class ProgressTests: XCTestCase {
         progress.finish(lesson([attempt("1", ["a"], right: true)]), now: day1.addingTimeInterval(600), calendar: calendar)
         XCTAssertTrue(progress.recalls.isEmpty)
 
-        let before = progress.xp
+        let before = progress.xp, expected = progress.memory["a"]?.stability
         let kept = progress.finish(lesson([attempt("1", ["a"], right: true), attempt("2", ["b"], right: false), attempt("3", ["b"], right: true)]),
                                    now: day(9), calendar: calendar)
-        XCTAssertEqual(kept, [Recall(day: CourseProgress.day(day(9), calendar), point: "a", gap: 9, knew: true, mode: .type)])
+        XCTAssertEqual(kept, [Recall(day: CourseProgress.day(day(9), calendar), point: "a", gap: 9, knew: true, mode: .type, stability: expected)])
         XCTAssertEqual(progress.recalls.map(\.point), ["a", "b"])
         XCTAssertEqual(progress.recalls.map(\.knew), [true, false], "only the first question on a rule shows what you remembered")
         XCTAssertEqual(progress.xp - before, 12, "two more for a rule kept over a week")
@@ -184,6 +184,15 @@ final class ProgressTests: XCTestCase {
         var finished = remember(1, dueDaysAgo: 1)
         finished.markDone(before: 99, in: chapters, now: day1, calendar: calendar)
         XCTAssertTrue(finished.reviewIsNext(in: chapters, now: day(30), calendar: calendar))
+        // Where the path looks back anyway, there's no second review in front of it.
+        let ec11 = try XCTUnwrap(chapters.first { $0.number == 11 })
+        let lookBack = try XCTUnwrap(LessonPlanner.steps(for: ec11).firstIndex { if case .review = $0 { return true } else { return false } })
+        var midway = remember(12, dueDaysAgo: 1)
+        midway.markDone(before: 11, in: chapters, now: day1, calendar: calendar)
+        midway.levels["ec11"] = lookBack
+        XCTAssertFalse(midway.reviewIsNext(in: chapters, now: day(30), calendar: calendar))
+        midway.levels["ec11"] = lookBack + 1
+        XCTAssertTrue(midway.reviewIsNext(in: chapters, now: day(30), calendar: calendar))
     }
 
     func testAnswersOfYourOwnCount() {

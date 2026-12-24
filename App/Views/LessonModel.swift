@@ -486,7 +486,7 @@ final class LessonModel: ObservableObject {
         summary.attempts = counted
         summary.sentences = practised
         summary.lookups = lookups
-        summary.repeatsDue = plan.kind == .review
+        summary.repeatsDue = plan.kind == .review || plan.reviewed != nil
         summary.written = written
         return summary
     }

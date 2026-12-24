@@ -11,6 +11,7 @@ A simulated learner starts at EC 10, does two steps a day and forgets at the usu
 | Path today | 90 | 0 | 89% | 19 | 82%, 34 shaky |
 | Review first when 4 rules are due, 4 rules a review | 118 | 55 | 93% | 5 | 88%, 16 shaky |
 | **Review first when 8 rules are due, 8 rules a review** | 104 | 27 | 93% | 3 | 89%, 13 shaky |
+| After the three rounds, with "Your turn" as a step of its own | 118 | 33 | 93% | 2 | 89%, 13 shaky |
 
 Two decisions follow:
 
@@ -79,3 +80,19 @@ Changed:
 - In the first practice round, 64% of the answers are now built or written, and every rule of the chapter comes up.
 - A copy with more lessons in it than this iPhone is never overwritten or deleted. Pick a folder with such a copy, and Fleka offers to bring it back. The welcome screen has "I have a backup", and the Me tab says so when a copy fails.
 - The verdict always fits the list of errors, and a tap reads the corrected answer aloud.
+
+### Round 3: right answers, and the days between
+
+- **Teacher:** "I drew 78 sentences and wrote down what a good student might answer. *Je li ovo vlak za Split?* Wrong, says Fleka. *Čeka me Ana.* Wrong. *Dolazi naš vlak.* Wrong, and the hint says that *naš* goes second."
+- **Developer:** "Without its hook, *naš* looks like *nas*. The checker took *our* for *us*."
+- **Linguist:** "Two answers it did accept are wrong: *Ja ti dajem ju* and *Ja ti šaljem ga*. The little words have to stay together."
+- **Learner:** "First Fleka's review, then the path's own look back: two reviews in a row, up to four times on the way to EC 30."
+- **Learning scientist:** "For a slower learner, 13 rules stay shaky. Should the intervals adapt to you?" Tried in the simulation: 9 rules instead of 13, but 71 reviews instead of 43, and the average learner's results scatter more. Dropped for now. The log notes how long each rule should have lasted, so after a few hundred entries the intervals can be checked against a real memory.
+- **Psychologist:** "And whoever doesn't do two steps a day?" With one a day it takes 265 days, a review comes about every fourth day, and 92% stays. With four a day it's 56 days and 94%.
+- **Developer, again:** "Progress saved by the app as it is on `main`, at eight places in the course, opens in this one. Stamps, streak and XP are the same, and so is the next step, unless a chapter is just finished: then its new last one comes up."
+
+Changed:
+
+- The course accepts 4,154 translations instead of 3,045: *tu* for *ovdje*, *u četiri sata*, *jednu čašu*, *hoćemo*, *stanujem*, *onaj* for *that*, *Tvoja je kosa mokra*, *Čeka me Ana*, *Ana me čekala*. A fresh sample of 44 right answers was the measure: today's app takes 21 of them, the branch took 30, and 37 once the last gaps were closed.
+- *naš* and *vaš* may stand anywhere, but together with their noun. The two wrong answers are gone.
+- A look back on the path counts as the day's review, so there are never two in a row.

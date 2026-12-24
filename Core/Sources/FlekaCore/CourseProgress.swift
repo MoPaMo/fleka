@@ -38,7 +38,7 @@ public struct LessonSummary: Sendable, Equatable {
     public var sentences: Set<String> = []
     /// Words you tapped to see what they mean, and the sentence each was in.
     public var lookups: [String: String] = [:]
-    /// The review of the rules that are due, not a workout or a review step on the path.
+    /// The review of the rules that are due, or a look back on the path. A workout isn't one.
     public var repeatsDue = false
     /// Answers of your own, from "Your turn".
     public var written = 0
@@ -295,9 +295,11 @@ public struct CourseProgress: Codable, Sendable, Equatable {
     }
 
     /// Whether a review comes before the next step: once enough rules are due to fill one, or when a rule has waited for a week.
-    /// Once every chapter is practised, any rule will do. Once a day at most, so there is always time for something new.
+    /// Once every chapter is practised, any rule will do. Once a day at most, so there is always time for something new, and never
+    /// right before the path looks back anyway.
     public func reviewIsNext(in chapters: [Chapter], now: Date, calendar: Calendar = .current) -> Bool {
         guard lastReviewDay != CourseProgress.day(now, calendar) else { return false }
+        if let next = next(in: chapters), case .review? = LessonPlanner.steps(for: next.chapter).dropFirst(next.step).first { return false }
         let due = LessonPlanner.duePoints(chapters: chapters, memory: memory, now: now)
         guard let oldest = due.first.flatMap({ memory[$0]?.due }) else { return false }
         return due.count >= LessonPlanner.reviewRules || now.timeIntervalSince(oldest) >= 7 * 86_400 || chapters.allSatisfy(isPractised)

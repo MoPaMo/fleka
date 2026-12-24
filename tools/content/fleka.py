@@ -533,6 +533,12 @@ def without_li(hr, toks):
     if len(toks) < 2 or toks[1] != "li":
         return []
     first, rest = toks[0].lower(), hr.split(" li", 1)[1].lstrip()
+    # What follows may change places: Je li se Fleka bojao? Je li se bojao Fleka?
+    at = next((i for i in range(2, len(toks)) if toks[i].lower() not in CLITICS), len(toks))
+    pair = toks[at:]
+    apart = len(pair) == 2 and describes(pair[0]) and not str(tag_of(pair[1])).startswith("past")  # ovaj vlak, but dugo čekali
+    turned = [] if len(pair) != 2 or apart or pair[0].lower() in PREPOSITIONS or pair[0] in ("ne", "još", "tako") or str(tag_of(pair[1])).startswith("G") else [
+        " ".join([*toks[:at], *reversed(pair)]) + hr[-1]]
     out = [] if first == "je" else [f"{toks[0]} {rest}".replace(" ?", "?")]
     little = []
     while rest and rest.split()[0].lower() in CLITICS:
@@ -544,7 +550,7 @@ def without_li(hr, toks):
         front = [SHORT[first], *little]
     else:
         front = [*little, first]
-    return out + [" ".join(["Da li", *front, rest]).replace(" ?", "?")]
+    return turned + out + [" ".join(["Da li", *front, rest]).replace(" ?", "?")]
 
 
 def with_pronoun(hr, toks):
@@ -553,6 +559,9 @@ def with_pronoun(hr, toks):
         return None
     first = lex_entry(toks[0])
     if not first or first[1] not in PRONOUN or toks[0].lower() in ("ja", "ti", "mi", "vi"):
+        return None
+    # Two little words stay together: other_orders knows Ja ti ju dajem.
+    if len(toks) > 2 and {t.lower() for t in toks[1:3]} <= CLITICS:
         return None
     pronoun = PRONOUN[first[1]]
     verb_word = toks[0][0].lower() + toks[0][1:]
@@ -586,6 +595,11 @@ WHEN_WHERE = {"danas", "sutra", "jučer", "sinoć", "jutros", "večeras", "uskor
 WHEN_PHRASES = [("svaki", "dan"), ("cijeli", "dan")]
 
 
+def is_name(token):
+    """Ana, Zagreb: written with a capital anywhere, unlike the first word of a sentence."""
+    return (lemma_of(token) or "")[:1].isupper()
+
+
 def describes(token):
     """Moj, ovaj, nova, Anin, dva: a word that belongs to the noun after it, though a little word may come between them."""
     hit = lex_entry(token)
@@ -603,7 +617,7 @@ def other_orders(hr, en, toks, sense):
     start = next((i for i, t in enumerate(low) if i and t in little), len(low))
     end = next((i for i in range(start, len(low)) if low[i] not in little), len(low))
     front, cluster, rest = toks[:start], toks[start:end], toks[end:]
-    if (lemma_of(front[0]) or front[0])[0].islower():
+    if not is_name(front[0]):
         front = [front[0].lower(), *front[1:]]
 
     def text(*parts):
@@ -620,11 +634,17 @@ def other_orders(hr, en, toks, sense):
         who = []
     said = [text(w, *cluster, *front, *rest) for w in who if len(who) == 1 or w in ("Oni", "One")]
     # "Second" can also mean after the first word of a group: Moja je sestra mala, dva su psa spavala.
-    split = [text(front[0], *cluster, *front[1:], *rest)] if cluster and len(front) == 2 and describes(front[0]) else []
+    # Star vlak je spor has no such twin: Star je vlak spor would say that it's old.
+    split = [text(front[0], *cluster, *front[1:], *rest)] if cluster and len(front) == 2 and describes(front[0]) and front[0] != "star" else []
     if not rest or not (front[0] in PREPOSITIONS or front[0] in WHEN_WHERE and len(front) == 1):
         # A when or where from the middle may go first: Ana je jučer radila. -> Jučer je Ana radila.
         when = next(([t] for t in rest if t in WHEN_WHERE), None)
         when = when or next((list(p) for p in WHEN_PHRASES if any(tuple(rest[i:i + 2]) == p for i in range(len(rest)))), None)
+        # The verb may go first, if that's all there is: Ana me čeka. -> Čeka me Ana.
+        verb = rest[1:] if rest[:1] == ["ne"] else rest
+        someone = is_name(front[-1]) or not str(tag_of(front[-1])).startswith(("None", "pres", "past"))
+        if cluster and len(verb) == 1 and someone and str(tag_of(verb[0])).startswith(("pres", "past")):
+            split.append(text(*rest, *cluster, *front))
         if not cluster or not when:
             return split, said
         return [text(*when, *cluster, *front, *(t for t in rest if t not in when)), *split], said
@@ -700,13 +720,13 @@ def joined(num, s):
     """Every accepted way to say a joined sentence: each version of the first part with each of the second."""
     word, *parts = s["parts"]
     if not parts:
-        return alternatives.swaps(dedupe([s["hr"]] + s["alt"]), tag_of)
+        return alternatives.wider(alternatives.swaps(dedupe([s["hr"]] + s["alt"]), tag_of), s["en"])
     first, second = ([v for v in accepted(num, hr, en, ALTS.get(hr, []))[1] if "," not in v]
                      for hr, en in zip(parts, re.split(r"\b(?:but|because|or)\b", s["en"], maxsplit=1)))
     out = [f"{a[:-1]}{',' if w in ('ali', 'a') else ''} {w} {b}{s['hr'][-1]}"
            for w in JOIN_TWINS[word] for a in first for v in second for b in after_joiner(w, v)]
     assert s["hr"] in out, f"{s['hr']}: the parts give {out[:4]}"
-    return alternatives.swaps(dedupe([s["hr"]] + out + s["alt"]), tag_of)
+    return alternatives.wider(alternatives.swaps(dedupe([s["hr"]] + out + s["alt"]), tag_of), s["en"])
 
 
 def Q(prompt, options, answer, explain, en=None):
@@ -973,9 +993,12 @@ def accepted(num, hr, en, alt=(), plain=None, sense=None):
     """(with the same words, all): the right answers to a sentence."""
     toks, sense = words(hr), senses_in(num, hr, sense)
     same_words, with_subject = other_orders(hr, en, toks, sense)
-    answers = dedupe([plain or hr, hr, *alt, *alternatives.ALSO.get(hr, []), *same_words])
+    others = [*alt, *alternatives.ALSO.get(hr, [])]
+    answers = dedupe([plain or hr, hr, *others, *same_words])
     more = [v for v in (with_pronoun(hr, toks), with_past_pronoun(toks, hr)) if v] + with_subject
-    translations = alternatives.extra(hr, answers + more, tag_of)
+    # The other ways to say it have other orders, too.
+    more += [v for other in others if "-" not in other for orders in other_orders(other, en, words(other), {}) for v in orders]
+    translations = alternatives.wider(alternatives.extra(hr, answers + more, tag_of), en)
     return answers, dedupe(translations + without_li(hr, toks))
 
 

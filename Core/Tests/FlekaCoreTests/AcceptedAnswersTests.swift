@@ -84,6 +84,43 @@ final class AcceptedAnswersTests: XCTestCase {
     Goran dobro kuha, ali loše vozi. > Goran kuha dobro, ali vozi loše.
     Razumijem hrvatski, ali ga ne govorim dobro. > Razumijem hrvatski, ali ne govorim ga dobro.
     Želite li kavu ili čaj? > Želite li čaj ili kavu? | Da li želite kavu ili čaj?
+    Ana se vraća u četiri. > Ana se vraća u četiri sata.
+    Vlak dolazi već u dva. > Vlak dolazi već u dva sata. | Vlak stiže već u dva.
+    Vlak dolazi tek u osam. > Vlak ne dolazi do osam.
+    Danas radim do pet, ali sutra ne radim. > Danas radim do pet sati, ali sutra ne radim.
+    Ključ je u džepu. > Ključ mi je u džepu.
+    Živimo u malom stanu. > Stanujemo u malom stanu.
+    Želim čašu vina. > Želim jednu čašu vina. | Htio bih jednu čašu vina.
+    Poslije posla idem kući ili na plažu. > Nakon posla idem doma ili na plažu.
+    Pas mu pripada. > Pas pripada njemu.
+    Nema mog brata. > Moj brat nije tu. | Mog brata nema.
+    Baka je bolesna i loše joj je. > Baka je bolesna i osjeća se loše.
+    Je li ovaj vlak za Split? > Je li ovo vlak za Split?
+    Je li to tvoj pas? > Je li ono tvoj pas?
+    Je li se Fleka bojao? > Je li se bojao Fleka?
+    Jeste li dugo čekali? > Jeste li čekali dugo?
+    Bole ju ruke. > Ruke je bole.
+    Kosa ti je mokra. > Tvoja je kosa mokra.
+    Tko je bio ovdje? > Tko je bio tu? | Tko je ovdje bio?
+    Dva mala piva, molim. > Dva mala piva, molim Vas. | Molim Vas dva mala piva.
+    Tri karte za Split, molim. > Tri karte do Splita, molim.
+    Dva prijatelja me čekaju. > Čekaju me dva prijatelja.
+    Naš vlak dolazi. > Dolazi naš vlak.
+    Ana me čeka. > Čeka me Ana.
+    Ptice su pjevale. > Pjevale su ptice.
+    Marko je moj dečko. > Marko mi je dečko.
+    Film je na engleskom. > Film je na engleskom jeziku.
+    Mama, to sam ja! > Mama, ja sam!
+    Idemo u Aninu kuću. > Idemo Ani. | Idemo kod Ane.
+    Hvala Vam na pomoći! > Hvala Vam na Vašoj pomoći!
+    Hladno mi je. > Zima mi je.
+    Od koga je to pismo? > Od koga je ono pismo?
+    Želimo dva soka od jabuke. > Hoćemo dva soka od jabuke.
+    Fleka spava u smeđem autu. > Fleka spava u smeđem automobilu.
+    Ana me je čekala. > Ana me čekala.
+    Čiji je to pas? > Čiji je taj pas? | Čiji je onaj pas?
+    Danas je sunčano. > Danas sja sunce.
+    Tri vlaka idu u Zagreb. > U Zagreb idu tri vlaka. | Tri vlaka voze u Zagreb.
     """
 
     /// The order of the little words is a rule, not a matter of taste.
@@ -95,6 +132,9 @@ final class AcceptedAnswersTests: XCTestCase {
     Pivo je hladno, ali kava je topla. > Pivo je hladno, a je kava topla. | Kava je hladna, ali pivo je toplo.
     Želite li kavu ili čaj? > Želite li ili kavu čaj?
     Ne idem na posao jer mi je loše. > Ne idem na posao jer loše mi je. | Ne idem na posao jer je mi loše.
+    Dajem ti ju. > Ja ti dajem ju.
+    Nismo ga razumjeli. > Razumjeli ga nismo.
+    Naš vlak dolazi. > Naš dolazi vlak.
     """
 
     private func each(_ list: String, _ check: (_ answer: String, _ result: CheckResult) -> Void) throws {
@@ -137,6 +177,7 @@ final class AcceptedAnswersTests: XCTestCase {
     func testTheHintNamesWhatComesFirst() {
         func hint(_ typed: String, _ answer: String) -> String? { AnswerChecker.check(typed, accepted: [answer]).orderHint }
         XCTAssertEqual(hint("Svaki dan vidim te.", "Svaki dan te vidim."), "Right words, wrong order. **te** comes right after **Svaki dan**.")
+        XCTAssertEqual(hint("Ovo pas je naš.", "Ovo je naš pas."), "Right words, wrong order. **je** goes second.", "naš may stand anywhere")
         XCTAssertEqual(hint("Idem kući jer umoran sam.", "Idem kući jer sam umoran."), "Right words, wrong order. **sam** comes right after **jer**.")
     }
 }
