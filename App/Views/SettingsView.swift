@@ -103,7 +103,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Writing and talking")
                 } footer: {
-                    Text("Gemini 3.1 Flash-Lite checks what you write and speaks for Grandma, on Google's free tier. Create a key in Google AI Studio. The key is kept in this iPhone's Keychain and never leaves it except to call Gemini; your answers are sent to Google, with the list of words you've met.")
+                    Text("Gemini 3.1 Flash-Lite checks what you write, speaks for Grandma and explains your mistakes, on Google's free tier. Create a key in Google AI Studio. The key is kept in this iPhone's Keychain and never leaves it except to call Gemini; your answers are sent to Google, with the list of words you've met.")
                 }
 
                 Section {

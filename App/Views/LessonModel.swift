@@ -68,8 +68,13 @@ final class LessonModel: ObservableObject {
     let total: Int
     /// Your last answer, for the flag report, and the items flagged in this lesson.
     private(set) var lastAnswer: String?
+    /// You said you didn't know, rather than getting it wrong.
+    private var gaveUp = false
     private var comboBefore = 0
     @Published private(set) var flagged: Set<String> = []
+    /// Items whose explanation you've reported, and what Gemini has explained so far.
+    @Published private(set) var reported: Set<String> = []
+    private var explanations: [Mistake: Explanation] = [:]
     let startedAt = Date()
 
     init(plan: LessonPlan, vocabulary: Vocabulary, progress: CourseProgress) {
@@ -325,6 +330,7 @@ final class LessonModel: ObservableObject {
             attempts.append(attempt)
         }
         lastAnswer = gaveUp ? nil : picked ?? typed
+        self.gaveUp = gaveUp
         comboBefore = combo
         if correct {
             combo += 1
@@ -440,6 +446,52 @@ final class LessonModel: ObservableObject {
         queue = Array(queue[...index]) + queue[(index + 1)...].filter { !doubtful($0) }
         if !wasRight { combo = comboBefore }
         return flag
+    }
+
+    // MARK: - Explanations
+
+    var isCurrentReported: Bool { current.map { reported.contains($0.id) } ?? false }
+
+    /// What Fleka says about the answer on screen, right or wrong.
+    var shownExplanation: String {
+        if case let .feedback(feedback) = phase { return feedback.lines.joined(separator: " ") }
+        return ""
+    }
+
+    /// Notes a wrong explanation. The item and your answer to it stay as they are.
+    func report(_ explanation: String, by author: ItemFlag.Author, note: String) -> ItemFlag? {
+        guard let exercise = current else { return nil }
+        reported.insert(exercise.id)
+        return ItemFlag(exercise: plan.exercises.first { $0.id == exercise.id } ?? exercise, sentence: sentence(for: exercise),
+                        reason: .explanation, note: note, typed: lastAnswer, date: .now, version: SettingsView.version,
+                        explanation: explanation, author: author)
+    }
+
+    /// The chapter an item comes from.
+    private func home(of exercise: Exercise) -> Chapter? { plan.chapters.first { exercise.id.hasPrefix($0.id + ".") } }
+
+    /// The wrong answer on screen, if there is something to explain about it.
+    var mistake: Mistake? {
+        guard case let .feedback(feedback) = phase, !feedback.correct, let exercise = current else { return nil }
+        return Mistake(exercise: exercise, sentence: sentence(for: exercise), answer: lastAnswer ?? (gaveUp ? nil : "(that nothing is wrong)"),
+                       point: exercise.points?.first.flatMap { points[$0] }, notes: feedback.lines,
+                       chapter: plan.chapter?.number ?? home(of: exercise)?.number ?? 1)
+    }
+
+    func explanation(for mistake: Mistake) -> Explanation? { explanations[mistake] }
+    func keep(_ explanation: Explanation, for mistake: Mistake) { explanations[mistake] = explanation }
+
+    /// Two more sentences of the course with the rule on screen, made of words you've met.
+    var sameRule: [Sentence] {
+        guard let exercise = current, let point = exercise.points?.first, let chapter = home(of: exercise) else { return [] }
+        let met = knownWords.union(seenNow)
+        let others = chapter.exercises.filter {
+            $0.type == .translate && $0.points?.first == point && $0.sentence != exercise.sentence
+                && vocabulary.lemmas(of: $0).allSatisfy(met.contains)
+        }
+        // From the same part of the lesson first.
+        return (others.filter { $0.part == exercise.part } + others.filter { $0.part != exercise.part })
+            .prefix(2).compactMap { chapter.sentence($0.sentence) }
     }
 
     /// Counts a sentence said out loud, for the speaking quest.

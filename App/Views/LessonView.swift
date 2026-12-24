@@ -224,7 +224,13 @@ struct CheckBar: View {
                         .font(Theme.font(16, .bold, relativeTo: .subheadline))
                         .foregroundStyle(Theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
+                } else if model.isCurrentReported {
+                    Text(FlagButton.reported)
+                        .font(Theme.font(16, .bold, relativeTo: .subheadline))
+                        .foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                if !feedback.correct { ExplainButton(model: model) }
                 Button(feedback.correct ? "Continue" : "Got it") { model.next() }
                     .buttonStyle(ChunkyButtonStyle(feedback.correct ? .primary : .danger))
                     .padding(.top, 2)

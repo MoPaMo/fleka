@@ -39,7 +39,7 @@ struct YourTurnView: View {
                         if let task { question(task) }
                         ForEach(turns) { turn in
                             OwnAnswer(text: turn.text)
-                            GradeCard(result: turn.result, typed: turn.text)
+                            if let task { GradeCard(result: turn.result, typed: turn.text, task: task) }
                             if let reply = turn.reply {
                                 StoryLineView(line: reply, isCurrent: turn.id == turns.count - 1, model: model)
                             }

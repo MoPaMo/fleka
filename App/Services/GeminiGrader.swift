@@ -2,43 +2,65 @@ import Foundation
 import FlekaCore
 
 enum GraderError: LocalizedError, Equatable {
-    case noKey, offline, quota, badKey, server(String), unreadable
+    case noKey, offline, quota, badKey, gone, server(String), unreadable
 
     var errorDescription: String? {
         switch self {
-        case .noKey: return "Add your Gemini API key in Settings to get feedback on your writing."
+        case .noKey: return "Add your Gemini API key in Settings first."
         case .offline: return "Couldn't reach Gemini. Check your connection and try again."
-        case .quota: return "Gemini's free daily limit is used up. Try again later, or compare with the example."
+        case .quota: return "Gemini's free daily limit is used up. Try again tomorrow."
         case .badKey: return "Gemini didn't accept the API key. Check it in Settings."
+        case .gone: return "Google has switched off the Gemini model Fleka uses. Fleka needs an update."
         case let .server(detail): return "Gemini had a problem: \(detail)"
         case .unreadable: return "Gemini's answer couldn't be read. Try again."
         }
     }
 }
 
-/// Checks free writing with Gemini 3.1 Flash-Lite, which won the grading bake-off (30 of 30 exact fixes,
-/// no false alarms). The key stays in the Keychain on this phone; the text you write is sent to Google.
-/// What is asked and how the answer is read: `Grading` in FlekaCore.
+/// Asks Gemini to check what you write, to speak for Grandma, and to explain your mistakes. The key stays in the Keychain on
+/// this phone; your answers are sent to Google. What is asked and how the answers are read: `Grading` and `Explaining` in FlekaCore.
 enum GeminiGrader {
-    static let model = "gemini-3.1-flash-lite"
+    /// The first one won the grading bake-off (30 of 30 exact fixes, no false alarms). Google retires models after a year or so;
+    /// then the next one takes over.
+    static let models = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]
     static let keyAccount = "gemini-api-key"
 
     static var hasKey: Bool { !(Keychain.read(account: keyAccount) ?? "").isEmpty }
 
     static func grade(_ text: String, task: String, chapter: Int, chat: Chat? = nil, earlier: [Chat.Exchange] = [],
                       words: [String] = []) async throws -> GradeResult {
-        guard let key = Keychain.read(account: keyAccount), !key.isEmpty else { throw GraderError.noKey }
-        func body(thinking: Bool) -> [String: Any] {
+        let data = try await ask { thinking in
             Grading.body(answer: text, task: task, chapter: chapter, chat: chat, earlier: earlier, words: words, thinking: thinking)
         }
-        do {
-            return try await send(body(thinking: true), answer: text, key: key)
-        } catch GraderError.server(let detail) where detail.lowercased().contains("thinking") {
-            return try await send(body(thinking: false), answer: text, key: key)
-        }
+        guard let result = Grading.result(from: data, answer: text) else { throw GraderError.unreadable }
+        return result
     }
 
-    private static func send(_ body: [String: Any], answer: String, key: String) async throws -> GradeResult {
+    static func explain(_ mistake: Mistake) async throws -> Explanation {
+        let german = Settings.flag(Settings.german)
+        let data = try await ask { Explaining.body(mistake, german: german, thinking: $0) }
+        guard let explanation = Explaining.result(from: data) else { throw GraderError.unreadable }
+        return explanation
+    }
+
+    /// The answer of the first model there is. `body` makes the request, with or without thinking.
+    private static func ask(_ body: (_ thinking: Bool) -> [String: Any]) async throws -> Data {
+        guard let key = Keychain.read(account: keyAccount), !key.isEmpty else { throw GraderError.noKey }
+        for model in models {
+            do {
+                do {
+                    return try await send(body(true), to: model, key: key)
+                } catch GraderError.server(let detail) where detail.lowercased().contains("thinking") {
+                    return try await send(body(false), to: model, key: key)
+                }
+            } catch GraderError.gone {
+                continue
+            }
+        }
+        throw GraderError.gone
+    }
+
+    private static func send(_ body: [String: Any], to model: String, key: String) async throws -> Data {
         guard let url = URL(string: "https://generativelanguage.googleapis.com/v1beta/models/\(model):generateContent") else {
             throw GraderError.unreadable
         }
@@ -61,12 +83,12 @@ enum GeminiGrader {
         guard status == 200 else {
             let detail = String(data: data, encoding: .utf8) ?? ""
             switch status {
+            case 404: throw GraderError.gone
             case 429: throw GraderError.quota
             case 400 where detail.contains("API_KEY_INVALID"), 401, 403: throw GraderError.badKey
             default: throw GraderError.server(String(detail.prefix(240)))
             }
         }
-        guard let result = Grading.result(from: data, answer: answer) else { throw GraderError.unreadable }
-        return result
+        return data
     }
 }

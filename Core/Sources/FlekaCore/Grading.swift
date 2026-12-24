@@ -73,17 +73,27 @@ public enum Grading {
     /// The body of a request. `chat` is nil for a writing task on its own; `earlier` is the chat so far.
     public static func body(answer: String, task: String, chapter: Int, chat: Chat? = nil, earlier: [Chat.Exchange] = [],
                             words: [String] = [], thinking: Bool = true) -> [String: Any] {
-        var generation: [String: Any] = [
-            "temperature": 0.1,
-            "responseMimeType": "application/json",
-            "responseSchema": schema(chat),
-        ]
+        request(system: instructions(chapter: chapter, chat: chat, words: words),
+                user: message(answer: answer, task: task, earlier: earlier), schema: schema(chat), thinking: thinking)
+    }
+
+    /// A question to Gemini that has to be answered in JSON.
+    static func request(system: String, user: String, schema: [String: Any], thinking: Bool) -> [String: Any] {
+        var generation: [String: Any] = ["temperature": 0.1, "responseMimeType": "application/json", "responseSchema": schema]
         if thinking { generation["thinkingConfig"] = ["thinkingLevel": "low"] }
         return [
-            "systemInstruction": ["parts": [["text": instructions(chapter: chapter, chat: chat, words: words)]]],
-            "contents": [["role": "user", "parts": [["text": message(answer: answer, task: task, earlier: earlier)]]]],
+            "systemInstruction": ["parts": [["text": system]]],
+            "contents": [["role": "user", "parts": [["text": user]]]],
             "generationConfig": generation,
         ]
+    }
+
+    /// What the service wrote; nil if it wrote nothing. What the model thought along the way is left out.
+    static func text(from data: Data) -> String? {
+        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let content = (json["candidates"] as? [[String: Any]])?.first?["content"] as? [String: Any],
+              let parts = content["parts"] as? [[String: Any]] else { return nil }
+        return parts.filter { ($0["thought"] as? Bool) != true }.compactMap { $0["text"] as? String }.joined()
     }
 
     static func message(answer: String, task: String, earlier: [Chat.Exchange]) -> String {
@@ -160,14 +170,10 @@ public enum Grading {
         return object(properties, required)
     }
 
-    /// The grade in the service's answer; nil if there is none. What the model thought along the way is left out.
+    /// The grade in the service's answer; nil if there is none.
     /// The verdict always fits the list below it: with an error it's wrong, and without one, if nothing changed, it's right.
     public static func result(from data: Data, answer: String) -> GradeResult? {
-        guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let content = (json["candidates"] as? [[String: Any]])?.first?["content"] as? [String: Any],
-              let parts = content["parts"] as? [[String: Any]] else { return nil }
-        let text = parts.filter { ($0["thought"] as? Bool) != true }.compactMap { $0["text"] as? String }.joined()
-        guard let read = text.data(using: .utf8).flatMap({ try? JSONDecoder().decode(GradeResult.self, from: $0) }) else { return nil }
+        guard let text = text(from: data), let read = try? JSONDecoder().decode(GradeResult.self, from: Data(text.utf8)) else { return nil }
         var seen: Set<String> = []
         let errors = read.errors.filter { $0.wrong != $0.right && seen.insert($0.id).inserted }
         let same = Normalizer.tokens(read.corrected) == Normalizer.tokens(answer)

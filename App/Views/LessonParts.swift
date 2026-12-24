@@ -14,6 +14,8 @@ struct TeachView: View {
     @State private var page = 0
     @State private var picked: String?
     @AppStorage(Settings.german) private var german = true
+    @EnvironmentObject private var store: ProgressStore
+    @State private var reporting = false
 
     private var cards: [TeachCard] { bite?.cards ?? point.teach ?? [] }
     private var isLast: Bool { page >= cards.count - 1 }
@@ -42,6 +44,7 @@ struct TeachView: View {
                                 .accessibilityElement()
                                 .accessibilityLabel("Card \(page + 1) of \(cards.count)")
                             }
+                            flag(for: card)
                         }
                         Text(card.title ?? point.title)
                             .font(Theme.heading(26, relativeTo: .title2))
@@ -104,6 +107,30 @@ struct TeachView: View {
             if arguments.contains("-teachAnswer") {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) { picked = cards[page].question?.answer }
             }
+        }
+    }
+
+    /// Reports a card that's wrong or hard to follow.
+    private func flag(for card: TeachCard) -> some View {
+        let number = (point.teach?.firstIndex(of: card) ?? page) + 1
+        let isReported = store.progress.flags.contains { $0.exercise == "\(point.id).card\(number)" }
+        return Button {
+            Haptics.tap()
+            reporting = true
+        } label: {
+            Image(systemName: isReported ? "flag.fill" : "flag")
+                .font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.muted)
+                .frame(width: 44, height: 44)
+        }
+        .disabled(isReported)
+        .accessibilityLabel(isReported ? "Reported" : "Report a wrong explanation")
+        .sheet(isPresented: $reporting) {
+            FlagSheet(reasons: [.explanation]) { _, note in
+                reporting = false
+                store.add(flag: ItemFlag(card: card, number: number, of: point, note: note, date: .now, version: SettingsView.version))
+                Haptics.success()
+            }
+            .presentationDetents([.medium, .large])
         }
     }
 

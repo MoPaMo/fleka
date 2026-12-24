@@ -102,7 +102,7 @@ struct WritingView: View {
                         .font(Theme.font(16, .semibold, relativeTo: .subheadline))
                         .foregroundStyle(Theme.redText)
                 }
-                if let result { GradeCard(result: result, typed: text) }
+                if let result { GradeCard(result: result, typed: text, task: prompt) }
                 if showExample || result != nil || failure != nil { ExampleCard(example: prompt.example) }
                 if let earned {
                     Label("+\(earned) XP", systemImage: "bolt.fill")
@@ -191,7 +191,11 @@ struct WritingView: View {
 struct GradeCard: View {
     let result: GradeResult
     let typed: String
+    let task: WritingPrompt
     @EnvironmentObject private var speaker: Speaker
+    @EnvironmentObject private var store: ProgressStore
+    @State private var reporting = false
+    @State private var reported = false
 
     var body: some View {
         let accent = result.isCorrect ? Theme.greenText : Theme.redText
@@ -228,11 +232,23 @@ struct GradeCard: View {
                     }
                     .accessibilityElement(children: .combine)
                 }
+                ReportLink(reported: reported) { reporting = true }
             }
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(result.isCorrect ? Theme.greenTint : Theme.redTint))
+        .sheet(isPresented: $reporting) {
+            FlagSheet(reasons: [.explanation]) { _, note in
+                reporting = false
+                let said = result.errors.map { "\($0.wrong) → \($0.right): \($0.explanation)" }.joined(separator: " ")
+                store.add(flag: ItemFlag(task: task, typed: typed, corrected: result.corrected, explanation: said, note: note, date: .now,
+                                         version: SettingsView.version))
+                reported = true
+                Haptics.success()
+            }
+            .presentationDetents([.medium, .large])
+        }
     }
 
     /// The corrected answer, with words that aren't in yours in bold olive.

@@ -314,8 +314,8 @@ final class ProgressStore: ObservableObject {
         save()
     }
 
-    func removeFlag(_ exercise: String) {
-        progress.removeFlag(exercise)
+    func removeFlag(_ id: String) {
+        progress.removeFlag(id)
         save()
     }
 
