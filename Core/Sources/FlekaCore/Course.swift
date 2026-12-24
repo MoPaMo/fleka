@@ -142,11 +142,15 @@ public struct Word: Codable, Sendable, Equatable, Hashable {
     }
 }
 
-/// A few lines with Fleka, Ana, Ivan and Grandma, and a question here and there.
+/// A few lines with Fleka, Ana, Ivan and Grandma, a question here and there, and a picture before and after.
 public struct Story: Codable, Sendable, Equatable {
     public let title: String
     public let en: String
     public let lines: [StoryLine]
+    /// The picture of where it starts. It gives none of the answers away.
+    public var scene: String? = nil
+    /// The picture of how it turned out, for after the last question.
+    public var ending: String? = nil
 
     public var questions: Int { lines.filter { $0.ask != nil }.count }
 }
@@ -155,7 +159,7 @@ public struct StoryLine: Codable, Sendable, Equatable, Identifiable {
     public let id: String
     public let hr: String
     public let en: String
-    /// ana, ivan, baka, fleka, goran, ivana or luka; nil is the narrator.
+    /// ana, ivan, baka, fleka, goran, ivana, luka, marko, petra, djed, maja, mama, tata, josip or nika; nil is the narrator.
     public let who: String?
     /// A question about what you've just read.
     public let ask: TeachQuestion?

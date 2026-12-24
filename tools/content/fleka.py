@@ -25,6 +25,7 @@ import taps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "content", "chapters")
+PICTURES = os.path.join(ROOT, "content", "pictures")
 IDS = os.path.join(ROOT, "content", "ids.json")
 WORD = r"[\wčćđšžČĆĐŠŽ]+"
 
@@ -669,7 +670,8 @@ def P(pid, title, rule, *cards, goal=None):
 
 
 def L(who, hr, en, ask=None, sense=None):
-    """A line of a story. who = ana, ivan, baka, fleka, goran, ivana, luka or none (the narrator); ask = a question that follows it."""
+    """A line of a story. who = ana, ivan, baka, fleka, goran, ivana, luka, marko, petra, djed, maja, mama, tata,
+    josip, nika or none (the narrator); ask = a question that follows it."""
     return {"who": who, "hr": hr, "en": en, "ask": ask, "sense": sense}
 
 
@@ -1086,6 +1088,9 @@ def chapter(num, points, tip, sentences, story=None):
                                 "explain": line["ask"][3] if len(line["ask"]) > 3 else ""}
             lines.append(entry)
         out["story"] = {"title": story["title"], "en": story["en"], "lines": lines}
+        for part in ("scene", "ending"):  # drawn by tools/art/draw_scenes.py
+            if os.path.exists(os.path.join(PICTURES, f"{cid}-{part}.png")):
+                out["story"][part] = f"{cid}-{part}"
     return out
 
 
