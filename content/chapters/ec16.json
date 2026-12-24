@@ -68,7 +68,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say who gives, sends or writes something to whom."
+   "goal": "Give someone a present"
   },
   {
    "id": "ec16.verbs-to",
@@ -129,7 +129,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say who you're helping and what belongs to whom."
+   "goal": "Help a friend"
   },
   {
    "id": "ec16.thanks",
@@ -165,7 +165,7 @@
      "compare": "Danke **für** den Kaffee. Croatian thanks you *on* the coffee."
     }
    ],
-   "goal": "Thank someone for something."
+   "goal": "Say thank you"
   },
   {
    "id": "ec16.to-people",
@@ -237,7 +237,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say you're going to someone's place, or home."
+   "goal": "Visit Grandma"
   },
   {
    "id": "ec16.body",
@@ -267,7 +267,7 @@
      "compare": "Ana wäscht **dem** Goran die Haare: just like German."
     }
    ],
-   "goal": "Say whose hair is being washed or cut."
+   "goal": "Wash your hair"
   }
  ],
  "tip": {
@@ -639,7 +639,7 @@
    "prompt": "Ana daje psu ribu.",
    "options": [
     "Ana is giving the dog a meat.",
-    "Ana is giving the dog a fruit.",
+    "The dog belongs to Ana.",
     "Ana is giving the dog a fish."
    ],
    "answer": "Ana is giving the dog a fish.",
@@ -785,7 +785,7 @@
    "prompt": "Baka daje Ivanu kolač.",
    "options": [
     "Grandma is giving Ivan a cake.",
-    "Grandma is giving Ivan a pizza.",
+    "Ivan is giving Grandma a pizza.",
     "Ivan is giving Grandma a cake."
    ],
    "answer": "Grandma is giving Ivan a cake.",
@@ -932,7 +932,7 @@
    "kind": "meaning",
    "prompt": "Ivan piše bratu.",
    "options": [
-    "Ivan is reading to his brother.",
+    "His brother is reading to Ivan.",
     "Ivan is writing to his brother.",
     "His brother is writing to Ivan."
    ],
@@ -1080,8 +1080,8 @@
    "kind": "meaning",
    "prompt": "Šaljem Goranu poruku.",
    "options": [
-    "Goran is sending me a message.",
-    "She's sending Goran a message.",
+    "I'm sending my sister a message.",
+    "She's sending my sister a message.",
     "I'm sending Goran a message."
    ],
    "answer": "I'm sending Goran a message.",
@@ -1228,7 +1228,7 @@
    "options": [
     "Ana is giving the rabbit an apple.",
     "Ana is giving the dog an apple.",
-    "Ana is giving the rabbit a cake."
+    "Ana is giving the dog a pizza."
    ],
    "answer": "Ana is giving the rabbit an apple.",
    "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
@@ -1373,7 +1373,7 @@
    "kind": "meaning",
    "prompt": "Goran daje Ani knjigu.",
    "options": [
-    "Goran is giving Ana a letter.",
+    "Ana is giving Goran a letter.",
     "Goran is giving Ana a book.",
     "Ana is giving Goran a book."
    ],
@@ -1530,7 +1530,7 @@
    "options": [
     "Mom is writing to me.",
     "I'm writing to Mom.",
-    "She's writing to Mom."
+    "Mom is reading to me."
    ],
    "answer": "I'm writing to Mom.",
    "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
@@ -1680,7 +1680,7 @@
    "kind": "meaning",
    "prompt": "Ana daje mački mlijeko.",
    "options": [
-    "Ana is giving the cat water.",
+    "Ana is giving the dog beer.",
     "Ana is giving the dog milk.",
     "Ana is giving the cat milk."
    ],
@@ -1837,7 +1837,7 @@
    "options": [
     "My sister is sending me a message.",
     "I'm sending my sister a message.",
-    "She's sending my sister a message."
+    "My brother is sending me a message."
    ],
    "answer": "I'm sending my sister a message.",
    "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
@@ -1998,7 +1998,7 @@
    "options": [
     "Ivan is giving Grandma a cake.",
     "Grandma is giving Ivan a cake.",
-    "Ivan is giving Grandma a pizza."
+    "Grandma is giving Ivan a pizza."
    ],
    "answer": "Ivan is giving Grandma a cake.",
    "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
@@ -2153,7 +2153,7 @@
    "prompt": "Ivan pomaže baki.",
    "options": [
     "Grandma is helping Ivan.",
-    "Ivan is helping Mom.",
+    "Dad is helping Ivan.",
     "Ivan is helping Grandma."
    ],
    "answer": "Ivan is helping Grandma.",
@@ -2298,7 +2298,7 @@
    "prompt": "Pomažem mami.",
    "options": [
     "Mom is helping me.",
-    "She's helping Mom.",
+    "I'm helping Dad.",
     "I'm helping Mom."
    ],
    "answer": "I'm helping Mom.",
@@ -2586,7 +2586,7 @@
    "kind": "meaning",
    "prompt": "Pas pripada Ani.",
    "options": [
-    "The cat belongs to Ana.",
+    "The cat loves Ana.",
     "The dog loves Ana.",
     "The dog belongs to Ana."
    ],
@@ -2976,8 +2976,8 @@
    "prompt": "Goran se smije Ivanu.",
    "options": [
     "Goran is laughing at Ivan.",
-    "Ivan is laughing at Goran.",
-    "Goran is crying at Ivan."
+    "Goran is laughing.",
+    "Goran is crying."
    ],
    "answer": "Goran is laughing at Ivan.",
    "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
@@ -3129,7 +3129,7 @@
    "kind": "meaning",
    "prompt": "Ana se smije psu.",
    "options": [
-    "Ana is crying at the dog.",
+    "The dog belongs to Ana.",
     "Ana is laughing at the dog.",
     "Ana is helping the dog."
    ],
@@ -3285,7 +3285,7 @@
    "options": [
     "I'm laughing.",
     "I'm crying.",
-    "She's laughing."
+    "She's crying."
    ],
    "answer": "I'm laughing.",
    "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
@@ -3383,7 +3383,7 @@
    "options": [
     "Goran is laughing at Grandma.",
     "Grandma is laughing at Goran.",
-    "Grandma is crying at Goran."
+    "Dad is laughing at Goran."
    ],
    "answer": "Grandma is laughing at Goran.",
    "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
@@ -3536,7 +3536,7 @@
    "options": [
     "Thanks for the message.",
     "Thanks for the coffee.",
-    "Thanks for the wine."
+    "Thanks for the help."
    ],
    "answer": "Thanks for the coffee.",
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
@@ -3680,8 +3680,8 @@
    "kind": "meaning",
    "prompt": "Hvala na pomoći.",
    "options": [
-    "Thanks for lunch.",
     "Thanks for the coffee.",
+    "Thanks for the wine.",
     "Thanks for the help."
    ],
    "answer": "Thanks for the help.",
@@ -4121,7 +4121,7 @@
    "options": [
     "Thanks for lunch.",
     "Thanks for the help.",
-    "Thanks for supper."
+    "Thanks for the message."
    ],
    "answer": "Thanks for lunch.",
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
@@ -4267,7 +4267,7 @@
    "options": [
     "The dentist is coming to me.",
     "I'm going to the dentist.",
-    "She's going to the dentist."
+    "I'm going to the dentist tomorrow."
    ],
    "answer": "I'm going to the dentist.",
    "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
@@ -4411,7 +4411,7 @@
    "kind": "meaning",
    "prompt": "Idemo baki.",
    "options": [
-    "I'm going to Grandma's.",
+    "We're going home.",
     "We're going to Grandma's.",
     "Grandma is coming to us."
    ],
@@ -4704,8 +4704,8 @@
    "kind": "meaning",
    "prompt": "Goran ide bratu.",
    "options": [
-    "Marko is going to his brother's.",
-    "Goran is looking for his brother.",
+    "I'm going home.",
+    "We're going home.",
     "Goran is going to his brother's."
    ],
    "answer": "Goran is going to his brother's.",
@@ -4854,7 +4854,7 @@
    "prompt": "Fleka trči Ani.",
    "options": [
     "Fleka is running to Ana.",
-    "Fleka is swimming to Ana.",
+    "Ana is swimming to Fleka.",
     "Ana is running to Fleka."
    ],
    "answer": "Fleka is running to Ana.",
@@ -4999,7 +4999,7 @@
    "prompt": "Idem kući.",
    "options": [
     "I'm at home.",
-    "She's going home.",
+    "She's at home.",
     "I'm going home."
    ],
    "answer": "I'm going home.",
@@ -5261,7 +5261,7 @@
    "prompt": "Doma sam.",
    "options": [
     "I'm at home.",
-    "She's at home.",
+    "She's going home.",
     "I'm going home."
    ],
    "answer": "I'm at home.",
@@ -5360,7 +5360,7 @@
    "kind": "meaning",
    "prompt": "Mama je doma.",
    "options": [
-    "Grandma is at home.",
+    "Grandma is going home.",
     "Mom is going home.",
     "Mom is at home."
    ],
@@ -5500,7 +5500,7 @@
    "options": [
     "Dad is coming back home.",
     "Dad is at home.",
-    "Grandma is coming back home."
+    "Grandma is at home."
    ],
    "answer": "Dad is coming back home.",
    "explain": "Going to a person needs no little word: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
@@ -5657,7 +5657,7 @@
    "prompt": "Kasno je, idemo kući.",
    "options": [
     "It's early, we're at home.",
-    "It's early, we're going home.",
+    "I'm going home.",
     "It's late, we're going home."
    ],
    "answer": "It's late, we're going home.",
@@ -5814,8 +5814,8 @@
    "prompt": "Ana pere Goranu kosu.",
    "options": [
     "Ana is washing Goran's hair.",
-    "Mom is washing my sister's hair.",
-    "Ivana is washing Goran's hair."
+    "Dad is washing my sister's hair.",
+    "Mom is washing my sister's hair."
    ],
    "answer": "Ana is washing Goran's hair.",
    "explain": "For someone's hair or hands, Croatian says to whom: Ana pere Goranu kosu."
@@ -5961,7 +5961,7 @@
    "options": [
     "My sister is washing Mom's hair.",
     "Mom is washing my sister's hair.",
-    "Dad is washing my sister's hair."
+    "Ana is washing Goran's hair."
    ],
    "answer": "Mom is washing my sister's hair.",
    "explain": "For someone's hair or hands, Croatian says to whom: Ana pere Goranu kosu."
@@ -6106,7 +6106,7 @@
    "kind": "meaning",
    "prompt": "Baka reže Ivanu kosu.",
    "options": [
-    "Mom is cutting Ivan's hair.",
+    "My aunt is cutting Ana's hair.",
     "Ivan is cutting Grandma's hair.",
     "Grandma is cutting Ivan's hair."
    ],
@@ -6399,9 +6399,9 @@
    "kind": "meaning",
    "prompt": "Teta reže Ani kosu.",
    "options": [
-    "Ana is cutting my aunt's hair.",
+    "Grandma is cutting Ivan's hair.",
     "My aunt is cutting Ana's hair.",
-    "My brother is cutting Ana's hair."
+    "Mom is cutting Ivan's hair."
    ],
    "answer": "My aunt is cutting Ana's hair.",
    "explain": "For someone's hair or hands, Croatian says to whom: Ana pere Goranu kosu."
@@ -6548,7 +6548,7 @@
    "kind": "meaning",
    "prompt": "Pišem pismo profesoru.",
    "options": [
-    "She's writing a letter to my teacher.",
+    "I'm writing a book to my teacher.",
     "I'm writing a letter to my teacher.",
     "My teacher is writing me a letter."
    ],
@@ -6838,7 +6838,7 @@
    "options": [
     "I'm giving the book back to Ana.",
     "Ana is giving me the book back.",
-    "She's giving the book back to Ana."
+    "Ana is giving me the letter back."
    ],
    "answer": "I'm giving the book back to Ana.",
    "explain": "Whoever gets something takes -u or -i, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
@@ -7002,8 +7002,8 @@
    "prompt": "Ne pomažem Goranu.",
    "options": [
     "I'm not helping Goran.",
-    "Goran isn't helping me.",
-    "She's not helping Goran."
+    "I'm not helping Luka.",
+    "She's not helping Luka."
    ],
    "answer": "I'm not helping Goran.",
    "explain": "pomagati, pripadati and smijati se take the same form: Pomažem baki. Pas pripada Ani."
@@ -7157,7 +7157,7 @@
    "options": [
     "Ivan is like his brother.",
     "Ivan is waiting for his brother.",
-    "Ivan is taller than his brother."
+    "Ivan is writing to his brother."
    ],
    "answer": "Ivan is like his brother.",
    "explain": "sličan takes this form too, like German dem Bruder ähnlich."
@@ -7312,7 +7312,7 @@
    "kind": "meaning",
    "prompt": "Mama daje djetetu jabuku.",
    "options": [
-    "Mom is giving the child a cake.",
+    "The child is giving Mom a pizza.",
     "Mom is giving the child an apple.",
     "The child is giving Mom an apple."
    ],
@@ -7466,7 +7466,7 @@
    "kind": "meaning",
    "prompt": "Dijete trči mami.",
    "options": [
-    "The child is swimming to its mom.",
+    "Mom is swimming to the child.",
     "Mom is running to the child.",
     "The child is running to its mom."
    ],
@@ -7622,7 +7622,7 @@
    "prompt": "Sutra idem zubaru.",
    "options": [
     "I'm at the dentist's tomorrow.",
-    "She's going to the dentist tomorrow.",
+    "She's at the dentist's tomorrow.",
     "I'm going to the dentist tomorrow."
    ],
    "answer": "I'm going to the dentist tomorrow.",
@@ -7779,7 +7779,7 @@
    "prompt": "Hvala na večeri, mama!",
    "options": [
     "Good evening, Mom!",
-    "Thanks for supper, Dad!",
+    "Good evening, Dad!",
     "Thanks for supper, Mom!"
    ],
    "answer": "Thanks for supper, Mom!",

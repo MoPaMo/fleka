@@ -63,7 +63,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say that it's cold, warm or late."
+   "goal": "Say you're cold"
   },
   {
    "id": "ec08.weather",
@@ -106,7 +106,7 @@
      }
     }
    ],
-   "goal": "Describe the weather."
+   "goal": "Talk about the weather"
   },
   {
    "id": "ec08.very",
@@ -175,7 +175,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say how cold or how hot it is."
+   "goal": "Complain about the heat"
   },
   {
    "id": "ec08.nije",
@@ -212,7 +212,7 @@
      "compare": "nije is **ist nicht** in one word."
     }
    ],
-   "goal": "Say that it isn't cold."
+   "goal": "Say it's not so bad"
   },
   {
    "id": "ec08.rain",
@@ -267,7 +267,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say that it's raining, snowing or windy."
+   "goal": "Say it's raining"
   },
   {
    "id": "ec08.where",
@@ -319,11 +319,11 @@
      "bite": 2
     }
    ],
-   "goal": "Ask what the weather is like, and say where it's cold."
+   "goal": "Say where it's cold"
   }
  ],
  "tip": {
-  "title": "It's cold: sentences with je",
+  "title": "Weather",
   "paragraphs": [
    "Croatian has no it here: Hladno je (it's cold). je goes second: Danas je hladno.",
    "Words like jako go right before the word they strengthen: jako hladno. pre- means too: prevruće.",
@@ -690,8 +690,8 @@
    "prompt": "Hladno je.",
    "options": [
     "It's cold.",
-    "It's warm.",
-    "It isn't cold."
+    "It isn't cold.",
+    "It isn't warm."
    ],
    "answer": "It's cold.",
    "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
@@ -994,9 +994,9 @@
    "kind": "meaning",
    "prompt": "Lijepo je.",
    "options": [
-    "It's boring.",
+    "It's nice today, we're going to the beach.",
     "It's nice.",
-    "It's nice today, we're going to the beach."
+    "It's nice tomorrow, we're going to the beach."
    ],
    "answer": "It's nice.",
    "explain": "For it's cold, say a word like hladno plus je. je goes second: Danas je hladno."
@@ -1185,8 +1185,8 @@
    "kind": "meaning",
    "prompt": "Danas je toplo.",
    "options": [
+    "It isn't cold today.",
     "It isn't warm today.",
-    "It's cold today.",
     "It's warm today."
    ],
    "answer": "It's warm today.",
@@ -1285,7 +1285,7 @@
    "kind": "meaning",
    "prompt": "Već je kasno.",
    "options": [
-    "It's already early.",
+    "It's late.",
     "It's already late.",
     "It's still early."
    ],
@@ -1386,7 +1386,7 @@
    "prompt": "Još je rano.",
    "options": [
     "It's still early.",
-    "It's still late.",
+    "It's early.",
     "It's already late."
    ],
    "answer": "It's still early.",
@@ -1488,8 +1488,8 @@
    "prompt": "Sunčano je.",
    "options": [
     "It's sunny.",
-    "It's cloudy.",
-    "It's sunny today."
+    "It's sunny today.",
+    "It's sunny tomorrow."
    ],
    "answer": "It's sunny.",
    "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
@@ -1585,7 +1585,7 @@
    "options": [
     "It's sunny today.",
     "It's cloudy today.",
-    "It's cloudy tomorrow."
+    "It's sunny tomorrow."
    ],
    "answer": "It's cloudy today.",
    "explain": "Weather words work like hladno: Sunčano je. Danas je oblačno."
@@ -1878,7 +1878,7 @@
    "prompt": "Danas je sunčano.",
    "options": [
     "It's cloudy today.",
-    "It's sunny tomorrow.",
+    "It's cloudy tomorrow.",
     "It's sunny today."
    ],
    "answer": "It's sunny today.",
@@ -1977,7 +1977,7 @@
    "kind": "meaning",
    "prompt": "Vruće je, trebam vodu.",
    "options": [
-    "It's hot, I need tea.",
+    "It's cold, I need juice.",
     "It's hot, I need water.",
     "It's cold, I need water."
    ],
@@ -2221,7 +2221,7 @@
    "options": [
     "It's a bit cold today.",
     "It's very cold today.",
-    "It's a bit warm today."
+    "It's very warm today."
    ],
    "answer": "It's a bit cold today.",
    "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
@@ -2361,7 +2361,7 @@
    "kind": "meaning",
    "prompt": "Danas je jako vruće.",
    "options": [
-    "It's very cold today.",
+    "It's a bit cold today.",
     "It's very hot today.",
     "It's a bit hot today."
    ],
@@ -2504,7 +2504,7 @@
    "kind": "meaning",
    "prompt": "Stvarno je kasno.",
    "options": [
-    "It's really early.",
+    "It's a bit early.",
     "It's a bit late.",
     "It's really late."
    ],
@@ -2717,7 +2717,7 @@
    "options": [
     "It's too hot.",
     "It's hot.",
-    "It's too cold."
+    "It's cold."
    ],
    "answer": "It's too hot.",
    "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
@@ -2860,7 +2860,7 @@
    "options": [
     "It's a bit cold.",
     "It's very cold.",
-    "It's a bit warm."
+    "It's very warm."
    ],
    "answer": "It's a bit cold.",
    "explain": "jako, malo and the like go right before the word they strengthen: jako hladno. Too is pre-: prevruće."
@@ -2963,7 +2963,7 @@
    "prompt": "Nije hladno.",
    "options": [
     "It isn't cold.",
-    "It isn't warm.",
+    "It's warm.",
     "It's cold."
    ],
    "answer": "It isn't cold.",
@@ -3176,7 +3176,7 @@
    "prompt": "Nije kasno.",
    "options": [
     "It isn't late.",
-    "It isn't early.",
+    "It's early.",
     "It's late."
    ],
    "answer": "It isn't late.",
@@ -3266,7 +3266,7 @@
    "prompt": "Danas nije toplo.",
    "options": [
     "It's warm today.",
-    "It isn't cold today.",
+    "It's cold today.",
     "It isn't warm today."
    ],
    "answer": "It isn't warm today.",
@@ -3357,9 +3357,9 @@
    "kind": "meaning",
    "prompt": "Nije dosadno.",
    "options": [
-    "It isn't late.",
+    "It isn't early.",
     "It isn't boring.",
-    "It's boring."
+    "It isn't late."
    ],
    "answer": "It isn't boring.",
    "explain": "je turns into nije, and nije may come first: Nije hladno."
@@ -3538,8 +3538,8 @@
    "prompt": "Pada snijeg.",
    "options": [
     "It's snowing.",
-    "The wind often blows.",
-    "It's raining."
+    "The wind rarely blows.",
+    "The wind often blows."
    ],
    "answer": "It's snowing.",
    "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
@@ -3627,9 +3627,9 @@
    "kind": "meaning",
    "prompt": "Puše vjetar.",
    "options": [
-    "It's raining.",
+    "The wind often blows.",
     "The wind is blowing.",
-    "The wind is blowing hard."
+    "The wind rarely blows."
    ],
    "answer": "The wind is blowing.",
    "explain": "It's raining is Pada kiša (rain falls). Pada snijeg, Puše vjetar."
@@ -3813,8 +3813,8 @@
    "kind": "meaning",
    "prompt": "Jako pada.",
    "options": [
-    "It's drizzling.",
-    "It's snowing.",
+    "It's still early.",
+    "It's still late.",
     "It's pouring."
    ],
    "answer": "It's pouring.",
@@ -4136,7 +4136,7 @@
    "kind": "meaning",
    "prompt": "Vani je hladno.",
    "options": [
-    "It's warm outside.",
+    "It's warm inside.",
     "It's cold inside.",
     "It's cold outside."
    ],
@@ -4437,8 +4437,8 @@
    "prompt": "Vani je oblačno.",
    "options": [
     "It's cloudy outside.",
-    "It's very hot outside.",
-    "It's sunny outside."
+    "It's very cold outside.",
+    "It's very hot outside."
    ],
    "answer": "It's cloudy outside.",
    "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
@@ -4536,8 +4536,8 @@
    "kind": "meaning",
    "prompt": "Tamo je dosadno.",
    "options": [
-    "It's boring here.",
-    "It's boring.",
+    "It's very hot today.",
+    "It's very cold today.",
     "It's boring there."
    ],
    "answer": "It's boring there.",
@@ -4636,8 +4636,8 @@
    "kind": "meaning",
    "prompt": "Kakvo je vrijeme?",
    "options": [
-    "What time is it?",
-    "Where is it cold?",
+    "It's a bit cold today.",
+    "It's a bit warm today.",
     "What's the weather like?"
    ],
    "answer": "What's the weather like?",
@@ -4920,9 +4920,9 @@
    "kind": "meaning",
    "prompt": "Ovdje pada kiša.",
    "options": [
-    "It's snowing here.",
+    "It's warm here.",
     "It's raining here.",
-    "It's raining."
+    "It's cold here."
    ],
    "answer": "It's raining here.",
    "explain": "ovdje, tamo, vani and unutra often come first, with je right after: Vani je hladno."
@@ -5122,8 +5122,8 @@
    "kind": "meaning",
    "prompt": "Dosadno je.",
    "options": [
-    "It's nice.",
-    "It's terribly boring.",
+    "It's very hot outside.",
+    "It's very cold outside.",
     "It's boring."
    ],
    "answer": "It's boring.",
@@ -5335,7 +5335,7 @@
    "prompt": "Uopće nije hladno.",
    "options": [
     "It isn't cold at all.",
-    "It isn't warm at all.",
+    "It isn't warm yet.",
     "It isn't cold yet."
    ],
    "answer": "It isn't cold at all.",
@@ -5840,8 +5840,8 @@
    "kind": "meaning",
    "prompt": "Vani je jako vruće.",
    "options": [
-    "It's very cold outside.",
     "It's hot.",
+    "It's cold.",
     "It's very hot outside."
    ],
    "answer": "It's very hot outside.",
@@ -5955,7 +5955,7 @@
    "prompt": "Još nije kasno.",
    "options": [
     "It's already late.",
-    "It isn't early yet.",
+    "It's already early.",
     "It isn't late yet."
    ],
    "answer": "It isn't late yet.",

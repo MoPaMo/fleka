@@ -67,7 +67,7 @@
      "bite": 2
     }
    ],
-   "goal": "Tell a doctor what hurts."
+   "goal": "See a doctor"
   },
   {
    "id": "ec27.pairs",
@@ -131,7 +131,7 @@
      "bite": 2
     }
    ],
-   "goal": "Talk about eyes, ears and your back."
+   "goal": "Say your back hurts"
   },
   {
    "id": "ec27.hurt-past",
@@ -192,7 +192,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say what hurt yesterday."
+   "goal": "Say what hurt"
   },
   {
    "id": "ec27.my-hair",
@@ -239,7 +239,7 @@
      "bite": 2
     }
    ],
-   "goal": "Point out that someone's hair is wet or T-shirt dirty."
+   "goal": "Point out a stain"
   },
   {
    "id": "ec27.has-hair",
@@ -272,11 +272,11 @@
      }
     }
    ],
-   "goal": "Describe what someone looks like."
+   "goal": "Describe someone"
   }
  ],
  "tip": {
-  "title": "What hurts?",
+  "title": "The body",
   "paragraphs": [
    "Boli me glava: the head is the subject, I'm the object. With several parts it's bole.",
    "In the past, the verb copies the body part: boljela (glava), bolio (zub), boljele (noge).",
@@ -811,9 +811,9 @@
    "kind": "meaning",
    "prompt": "Boli me zub.",
    "options": [
-    "Goran's tooth hurts.",
+    "My hand hurts and I'm not reading.",
     "My tooth hurts.",
-    "I'm at the dentist's."
+    "My hand hurts and I'm not writing."
    ],
    "answer": "My tooth hurts.",
    "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
@@ -958,8 +958,8 @@
    "kind": "meaning",
    "prompt": "Boli me trbuh.",
    "options": [
-    "I'm hungry. (a man)",
-    "Dad's stomach hurts again.",
+    "My hand hurts and I'm not writing.",
+    "My hand hurts and I'm not reading.",
     "My stomach hurts."
    ],
    "answer": "My stomach hurts.",
@@ -1251,8 +1251,8 @@
    "kind": "meaning",
    "prompt": "Boli ju noga.",
    "options": [
-    "His leg hurts.",
-    "My head hurts.",
+    "My hand hurts and I'm not writing.",
+    "My hand hurts and I'm not reading.",
     "Her leg hurts."
    ],
    "answer": "Her leg hurts.",
@@ -1401,9 +1401,9 @@
    "kind": "meaning",
    "prompt": "Boli li te glava?",
    "options": [
-    "Does his head hurt?",
+    "My hands are cold.",
     "Does your head hurt? (to a friend)",
-    "Did your head hurt yesterday? (to a friend)"
+    "My hands are warm."
    ],
    "answer": "Does your head hurt? (to a friend)",
    "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
@@ -1549,9 +1549,9 @@
    "kind": "meaning",
    "prompt": "Anu boli glava.",
    "options": [
-    "Ana has a small head.",
+    "My hand hurts and I'm not writing.",
     "Ana's head hurts.",
-    "My head hurts."
+    "My hand hurts and I'm not reading."
    ],
    "answer": "Ana's head hurts.",
    "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
@@ -2011,9 +2011,9 @@
    "kind": "meaning",
    "prompt": "Psa boli uho.",
    "options": [
-    "My back hurts.",
+    "My hand hurts and I'm not reading.",
     "The dog's ear hurts.",
-    "The dog has big ears."
+    "My hand hurts and I'm not writing."
    ],
    "answer": "The dog's ear hurts.",
    "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
@@ -2780,8 +2780,8 @@
    "kind": "meaning",
    "prompt": "Baku bole leđa.",
    "options": [
-    "Grandma's knee hurts.",
-    "My back hurts.",
+    "My hand hurts and I'm not writing.",
+    "My hand hurts and I'm not reading.",
     "Grandma's back hurts."
    ],
    "answer": "Grandma's back hurts.",
@@ -3403,7 +3403,7 @@
    "options": [
     "Fleka has a big nose.",
     "Fleka has a big mouth.",
-    "Fleka has a small mouth."
+    "Fleka has a small nose."
    ],
    "answer": "Fleka has a big mouth.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
@@ -4005,8 +4005,8 @@
    "prompt": "Anu je boljelo koljeno.",
    "options": [
     "Ana's knee was hurting.",
-    "My head was hurting.",
-    "Ana's knee hurts."
+    "Ana has short hair.",
+    "Ana has long hair."
    ],
    "answer": "Ana's knee was hurting.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
@@ -4309,8 +4309,8 @@
    "prompt": "Jučer su me boljele oči.",
    "options": [
     "My eyes hurt yesterday.",
-    "My ears hurt yesterday.",
-    "His leg hurt yesterday."
+    "Grandma has blue eyes.",
+    "Grandma has green eyes."
    ],
    "answer": "My eyes hurt yesterday.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
@@ -4629,9 +4629,9 @@
    "kind": "meaning",
    "prompt": "Kosa ti je mokra.",
    "options": [
-    "Your hands are dirty. (to a friend)",
+    "Ana has short hair.",
     "Your hair is wet. (to a friend)",
-    "Your hair is dirty. (to a friend)"
+    "Ana has long hair."
    ],
    "answer": "Your hair is wet. (to a friend)",
    "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
@@ -4779,8 +4779,8 @@
    "prompt": "Ruke su mi hladne.",
    "options": [
     "My hands are cold.",
-    "My hands are dirty.",
-    "My hands are warm."
+    "My nose is cold.",
+    "My nose is warm."
    ],
    "answer": "My hands are cold.",
    "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
@@ -4928,8 +4928,8 @@
    "prompt": "Nos mi je hladan.",
    "options": [
     "My nose is cold.",
-    "My nose is big.",
-    "My nose is warm."
+    "My hands are cold.",
+    "My hands are warm."
    ],
    "answer": "My nose is cold.",
    "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
@@ -5228,8 +5228,8 @@
    "kind": "meaning",
    "prompt": "Majica ti je prljava.",
    "options": [
-    "Your hands are dirty. (to a friend)",
-    "Your T-shirt is new. (to a friend)",
+    "Ana has short hair.",
+    "Ana has long hair.",
     "Your T-shirt is dirty. (to a friend)"
    ],
    "answer": "Your T-shirt is dirty. (to a friend)",
@@ -5386,8 +5386,8 @@
    "prompt": "Cipele su mi mokre.",
    "options": [
     "My shoes are wet.",
-    "My jacket is wet.",
-    "My shoes are red."
+    "My hand hurts and I'm not reading.",
+    "My hand hurts and I'm not writing."
    ],
    "answer": "My shoes are wet.",
    "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
@@ -5545,8 +5545,8 @@
    "prompt": "Hlače su mu čiste.",
    "options": [
     "His trousers are clean.",
-    "His ears are red.",
-    "Her trousers are clean."
+    "His ears are green.",
+    "His ears are red."
    ],
    "answer": "His trousers are clean.",
    "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
@@ -6002,7 +6002,7 @@
    "prompt": "Baka ima plave oči.",
    "options": [
     "Grandma has green eyes.",
-    "Dad has blue eyes.",
+    "Mom has green eyes.",
     "Grandma has blue eyes."
    ],
    "answer": "Grandma has blue eyes.",
@@ -6595,7 +6595,7 @@
    "prompt": "Boli me ruka i ne pišem.",
    "options": [
     "My hands are cold and I'm not writing.",
-    "My hand hurts and I'm not reading.",
+    "My hands are cold and I'm not reading.",
     "My hand hurts and I'm not writing."
    ],
    "answer": "My hand hurts and I'm not writing.",
@@ -6898,8 +6898,8 @@
    "prompt": "Jesu li ti ruke čiste?",
    "options": [
     "Are your hands clean? (to a friend)",
-    "Are your hands cold? (to a friend)",
-    "Your hands are dirty. (to a friend)"
+    "My hands are cold.",
+    "My hands are warm."
    ],
    "answer": "Are your hands clean? (to a friend)",
    "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
@@ -7225,8 +7225,8 @@
    "prompt": "Luka ima velik nos.",
    "options": [
     "Luka has a big nose.",
-    "Luka has a small nose.",
-    "Marko has a big nose."
+    "Marko has a big nose.",
+    "Marko has a small nose."
    ],
    "answer": "Luka has a big nose.",
    "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."

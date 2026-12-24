@@ -86,7 +86,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say that you're cold or hot, and who else is."
+   "goal": "Say you're freezing"
   },
   {
    "id": "ec23.bored",
@@ -157,7 +157,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say that you're bored, sick or sorry."
+   "goal": "Say you're bored"
   },
   {
    "id": "ec23.feel",
@@ -219,7 +219,7 @@
      "bite": 2
     }
    ],
-   "goal": "Ask how someone feels, and answer."
+   "goal": "Ask how someone feels"
   },
   {
    "id": "ec23.need",
@@ -267,7 +267,7 @@
      }
     }
    ],
-   "goal": "Say what you and others need, the way Croatians do."
+   "goal": "Say what you need"
   },
   {
    "id": "ec23.miss",
@@ -314,7 +314,7 @@
      }
     }
    ],
-   "goal": "Tell someone that you miss them."
+   "goal": "Say you miss someone"
   },
   {
    "id": "ec23.enough",
@@ -361,11 +361,11 @@
      }
     }
    ],
-   "goal": "Complain in Croatian."
+   "goal": "Complain a little"
   }
  ],
  "tip": {
-  "title": "It's cold to me",
+  "title": "Feelings",
   "paragraphs": [
    "Feelings that come from outside have no I in Croatian: Hladno mi je. The person stands in the to-whom form.",
    "It works with words like hladno, dosadno, loše, drago and žao. Hungry and tired are adjectives about you, so: Gladan sam.",
@@ -769,7 +769,7 @@
    "prompt": "Ani je hladno.",
    "options": [
     "Ana is cold.",
-    "Ana is warm.",
+    "I'm cold.",
     "Ana is hot."
    ],
    "answer": "Ana is cold.",
@@ -1058,7 +1058,7 @@
    "kind": "meaning",
    "prompt": "Baki je toplo.",
    "options": [
-    "Mom is warm.",
+    "Mom is cold.",
     "Grandma is warm.",
     "Grandma is cold."
    ],
@@ -1203,7 +1203,7 @@
    "kind": "meaning",
    "prompt": "Mom bratu je hladno.",
    "options": [
-    "My brother is warm.",
+    "My aunt is hot.",
     "My brother is cold.",
     "My brother is hot."
    ],
@@ -1356,7 +1356,7 @@
    "kind": "meaning",
    "prompt": "Hladno mi je.",
    "options": [
-    "She's cold.",
+    "I'm warm.",
     "It's cold.",
     "I'm cold."
    ],
@@ -1510,7 +1510,7 @@
    "prompt": "Vruće nam je.",
    "options": [
     "It's hot.",
-    "I'm hot.",
+    "It's cold.",
     "We're hot."
    ],
    "answer": "We're hot.",
@@ -1663,7 +1663,7 @@
    "prompt": "Toplo mu je.",
    "options": [
     "She's warm.",
-    "I'm warm.",
+    "She's cold.",
     "He's warm."
    ],
    "answer": "He's warm.",
@@ -1817,7 +1817,7 @@
    "options": [
     "He's cold today.",
     "She's cold today.",
-    "I'm cold today."
+    "He's warm today."
    ],
    "answer": "She's cold today.",
    "explain": "Who feels cold stands in the to-whom form: Ani je hladno. Hladno mi je. je never changes."
@@ -1972,7 +1972,7 @@
    "prompt": "Često mi je hladno.",
    "options": [
     "I'm often cold.",
-    "She's often cold.",
+    "It's often warm.",
     "It's often cold."
    ],
    "answer": "I'm often cold.",
@@ -2128,7 +2128,7 @@
    "options": [
     "I'm boring.",
     "I'm bored.",
-    "She's bored."
+    "She's boring."
    ],
    "answer": "I'm bored.",
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
@@ -2271,7 +2271,7 @@
    "kind": "meaning",
    "prompt": "Zabavno nam je.",
    "options": [
-    "I'm having fun.",
+    "I'm bored.",
     "We're bored.",
     "We're having fun."
    ],
@@ -2565,8 +2565,8 @@
    "kind": "meaning",
    "prompt": "Na sastanku mi je dosadno.",
    "options": [
-    "The meeting is boring.",
-    "She's bored in the meeting.",
+    "I'm bored.",
+    "She's bored.",
     "I'm bored in the meeting."
    ],
    "answer": "I'm bored in the meeting.",
@@ -3014,8 +3014,8 @@
    "kind": "meaning",
    "prompt": "Ani je loše.",
    "options": [
-    "Ana is bad.",
-    "Ana is sorry.",
+    "Grandma is ill and feels sick.",
+    "Dad is ill and feels sick.",
     "Ana feels sick."
    ],
    "answer": "Ana feels sick.",
@@ -3169,7 +3169,7 @@
    "prompt": "Žao mi je.",
    "options": [
     "I'm sorry.",
-    "She's sorry.",
+    "She's glad.",
     "I'm glad."
    ],
    "answer": "I'm sorry.",
@@ -3305,9 +3305,9 @@
    "kind": "meaning",
    "prompt": "Ivanu je žao.",
    "options": [
-    "Ivan is glad.",
+    "I'm sorry.",
     "Ivan is sorry.",
-    "I'm sorry."
+    "We're sorry."
    ],
    "answer": "Ivan is sorry.",
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
@@ -3606,7 +3606,7 @@
    "prompt": "Osjećam se dobro.",
    "options": [
     "I'm good at it.",
-    "I feel bad.",
+    "I'm bad at it.",
     "I feel good."
    ],
    "answer": "I feel good.",
@@ -3885,7 +3885,7 @@
    "kind": "meaning",
    "prompt": "Baka se osjeća odlično.",
    "options": [
-    "Mom feels great.",
+    "Mom feels awful.",
     "Grandma feels awful.",
     "Grandma feels great."
    ],
@@ -4651,7 +4651,7 @@
    "options": [
     "I need a glass.",
     "I have a glass.",
-    "I need a cup."
+    "I have a cup."
    ],
    "answer": "I need a glass.",
    "explain": "Treba mi čaša is the usual way to say I need a glass. The glass keeps its dictionary form."
@@ -4799,7 +4799,7 @@
    "options": [
     "I need a new phone.",
     "I have a new phone.",
-    "I need an old phone."
+    "I have an old phone."
    ],
    "answer": "I need a new phone.",
    "explain": "Treba mi čaša is the usual way to say I need a glass. The glass keeps its dictionary form."
@@ -4945,8 +4945,8 @@
    "kind": "meaning",
    "prompt": "Ani treba odmor.",
    "options": [
-    "Ana is on holiday.",
-    "Ivana needs a holiday.",
+    "Ana is cold.",
+    "Ana is warm.",
     "Ana needs a holiday."
    ],
    "answer": "Ana needs a holiday.",
@@ -5095,8 +5095,8 @@
    "prompt": "Treba nam auto.",
    "options": [
     "We need a car.",
-    "We have a car.",
-    "I need a glass."
+    "I need a glass.",
+    "I need a cup."
    ],
    "answer": "We need a car.",
    "explain": "Treba mi čaša is the usual way to say I need a glass. The glass keeps its dictionary form."
@@ -5392,9 +5392,9 @@
    "kind": "meaning",
    "prompt": "Nedostaješ mi.",
    "options": [
-    "You miss me. (to a friend)",
+    "How are things for you in Zagreb? (to a friend)",
     "I miss you. (to a friend)",
-    "I miss Ana."
+    "How are things for you in Split? (to a friend)"
    ],
    "answer": "I miss you. (to a friend)",
    "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
@@ -5539,9 +5539,9 @@
    "kind": "meaning",
    "prompt": "Nedostaje mi Ana.",
    "options": [
-    "I miss Ivana.",
+    "Ana is warm.",
     "I miss Ana.",
-    "Ana misses me."
+    "Ana is cold."
    ],
    "answer": "I miss Ana.",
    "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
@@ -5689,8 +5689,8 @@
    "prompt": "Nedostaje nam more.",
    "options": [
     "We miss the sea.",
-    "I miss you. (to a friend)",
-    "We're at the seaside."
+    "We have enough beer.",
+    "We have enough coffee."
    ],
    "answer": "We miss the sea.",
    "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
@@ -5836,7 +5836,7 @@
    "kind": "meaning",
    "prompt": "Baki nedostaje Fleka.",
    "options": [
-    "Dad misses Fleka.",
+    "Fleka misses Dad.",
     "Grandma misses Fleka.",
     "Fleka misses Grandma."
    ],
@@ -6138,7 +6138,7 @@
    "options": [
     "There's enough sugar in the coffee.",
     "There's too much sugar in the coffee.",
-    "There's too much sugar in the beer."
+    "There's enough sugar in the water."
    ],
    "answer": "There's too much sugar in the coffee.",
    "explain": "dosta is enough, previše too much. Both take the of-form: dosta kave, previše šećera. Dosta mi je means I've had enough."
@@ -6730,7 +6730,7 @@
    "prompt": "Prevruće mi je.",
    "options": [
     "It's too hot.",
-    "She's too hot.",
+    "It's too cold.",
     "I'm too hot."
    ],
    "answer": "I'm too hot.",
@@ -6891,7 +6891,7 @@
    "options": [
     "They're never bored at the beach.",
     "They're often bored at the beach.",
-    "They're never bored at the square."
+    "They're often bored at the square."
    ],
    "answer": "They're never bored at the beach.",
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
@@ -7028,7 +7028,7 @@
    "prompt": "Mami je žao.",
    "options": [
     "Mom is sorry.",
-    "Grandma is sorry.",
+    "Dad is glad.",
     "Mom is glad."
    ],
    "answer": "Mom is sorry.",
@@ -7188,7 +7188,7 @@
    "kind": "meaning",
    "prompt": "Danas se osjećam loše.",
    "options": [
-    "I feel good today.",
+    "Today it's good.",
     "Today it's bad.",
     "I feel bad today."
    ],
@@ -7503,9 +7503,9 @@
    "kind": "meaning",
    "prompt": "Nedostaje mu njegov pas.",
    "options": [
-    "His dog misses him.",
+    "The dog is bored.",
     "He misses his dog.",
-    "The dog is bored."
+    "The cat is bored."
    ],
    "answer": "He misses his dog.",
    "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
@@ -7660,7 +7660,7 @@
    "prompt": "Baka je bolesna i loše joj je.",
    "options": [
     "Grandma is ill and feels sick.",
-    "Dad is ill and feels sick.",
+    "Mom is old and feels cold.",
     "Grandma is old and feels cold."
    ],
    "answer": "Grandma is ill and feels sick.",

@@ -65,7 +65,7 @@
      "bite": 2
     }
    ],
-   "goal": "Describe a house, a room or a woman."
+   "goal": "Describe a house"
   },
   {
    "id": "ec10.neut",
@@ -139,7 +139,7 @@
      "bite": 2
     }
    ],
-   "goal": "Describe the sea, a village or a cold beer."
+   "goal": "Describe the sea"
   },
   {
    "id": "ec10.masc",
@@ -213,7 +213,7 @@
      "bite": 2
     }
    ],
-   "goal": "Describe a table, a train or a man."
+   "goal": "Describe a table"
   },
   {
    "id": "ec10.i-nouns",
@@ -248,7 +248,7 @@
      "compare": "**die** Nacht, **die** Liebe, **die** Familie: for these, German is a good guide."
     }
    ],
-   "goal": "Talk about the night, love and your family."
+   "goal": "Talk about family"
   },
   {
    "id": "ec10.before",
@@ -299,7 +299,7 @@
      }
     }
    ],
-   "goal": "Talk about a new car or a cold beer."
+   "goal": "Show off your car"
   },
   {
    "id": "ec10.very",
@@ -356,11 +356,11 @@
      "bite": 2
     }
    ],
-   "goal": "Say that something is too expensive."
+   "goal": "Say it's too expensive"
   }
  ],
  "tip": {
-  "title": "Gender: every noun is feminine, neuter or masculine",
+  "title": "Gender",
   "paragraphs": [
    "Nouns in -a are feminine, nouns in -o or -e neuter, nouns ending in a consonant masculine.",
    "Exceptions: tata, Luka and auto are masculine; noć, ljubav, obitelj, večer, riječ and sol are feminine.",
@@ -819,8 +819,8 @@
    "kind": "meaning",
    "prompt": "Kuća je nova.",
    "options": [
+    "The old house is big.",
     "The new house is big.",
-    "The house is old.",
     "The house is new."
    ],
    "answer": "The house is new.",
@@ -964,7 +964,7 @@
    "kind": "meaning",
    "prompt": "Soba je velika.",
    "options": [
-    "The drawer is big.",
+    "The drawer is small.",
     "The room is small.",
     "The room is big."
    ],
@@ -1111,7 +1111,7 @@
    "options": [
     "The room is small.",
     "The room is big.",
-    "The drawer is small."
+    "The drawer is big."
    ],
    "answer": "The room is small.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
@@ -1254,8 +1254,8 @@
    "kind": "meaning",
    "prompt": "Kuća je stara.",
    "options": [
-    "The house is new.",
     "The house is really old.",
+    "The house is really new.",
     "The house is old."
    ],
    "answer": "The house is old.",
@@ -1379,7 +1379,7 @@
    "kind": "meaning",
    "prompt": "Riba je velika.",
    "options": [
-    "The soup is big.",
+    "The bread is small.",
     "The fish is small.",
     "The fish is big."
    ],
@@ -1672,7 +1672,7 @@
    "options": [
     "He's healthy.",
     "She's healthy.",
-    "I'm healthy."
+    "She's sick."
    ],
    "answer": "She's healthy.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
@@ -1786,7 +1786,7 @@
    "prompt": "Visoka je.",
    "options": [
     "He's tall.",
-    "I'm tall.",
+    "He's short.",
     "She's tall."
    ],
    "answer": "She's tall.",
@@ -1884,8 +1884,8 @@
    "prompt": "Ana je zdrava.",
    "options": [
     "Ana is healthy.",
-    "Ana is sick.",
-    "She's healthy."
+    "Ivana is healthy.",
+    "Ivana is sick."
    ],
    "answer": "Ana is healthy.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
@@ -2191,7 +2191,7 @@
    "prompt": "Pivo je hladno.",
    "options": [
     "The beer is cold.",
-    "The milk is cold.",
+    "The wine is warm.",
     "The beer is warm."
    ],
    "answer": "The beer is cold.",
@@ -2917,7 +2917,7 @@
    "prompt": "Mlijeko je svježe.",
    "options": [
     "The milk is fresh.",
-    "The tea is fresh.",
+    "The milk isn't fresh.",
     "The coffee is fresh."
    ],
    "answer": "The milk is fresh.",
@@ -3070,9 +3070,9 @@
    "kind": "meaning",
    "prompt": "Voće je svježe.",
    "options": [
-    "The soup is fresh.",
+    "The milk isn't fresh.",
     "The fruit is fresh.",
-    "The salad is fresh."
+    "The tea isn't fresh."
    ],
    "answer": "The fruit is fresh.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
@@ -3205,7 +3205,7 @@
    "options": [
     "Closed (on a sign).",
     "Open (on a sign).",
-    "Sold out (on a sign)."
+    "The train is slow."
    ],
    "answer": "Open (on a sign).",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
@@ -3261,7 +3261,7 @@
    "prompt": "Zatvoreno.",
    "options": [
     "Open (on a sign).",
-    "Sold out (on a sign).",
+    "I'm drinking a cold beer.",
     "Closed (on a sign)."
    ],
    "answer": "Closed (on a sign).",
@@ -3316,8 +3316,8 @@
    "kind": "meaning",
    "prompt": "Stol je velik.",
    "options": [
-    "The table is small.",
     "We have a big table.",
+    "We have a small table.",
     "The table is big."
    ],
    "answer": "The table is big.",
@@ -3753,7 +3753,7 @@
    "options": [
     "Lunch is ready.",
     "Lunch isn't ready yet.",
-    "Supper is ready."
+    "The beer is cold."
    ],
    "answer": "Lunch is ready.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
@@ -3897,7 +3897,7 @@
    "prompt": "Pas je velik.",
    "options": [
     "The dog is big.",
-    "The cat is big.",
+    "The cat is small.",
     "The dog is small."
    ],
    "answer": "The dog is big.",
@@ -4044,7 +4044,7 @@
    "options": [
     "He's tall.",
     "She's tall.",
-    "I'm tall."
+    "She's short."
    ],
    "answer": "He's tall.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
@@ -4158,7 +4158,7 @@
    "prompt": "Tata je zdrav.",
    "options": [
     "Dad is healthy.",
-    "Mom is healthy.",
+    "Mom is sick.",
     "Dad is sick."
    ],
    "answer": "Dad is healthy.",
@@ -4465,7 +4465,7 @@
    "kind": "meaning",
    "prompt": "Goran je visok.",
    "options": [
-    "He's tall.",
+    "Goran is tall, Ana is small.",
     "Goran is short.",
     "Goran is tall."
    ],
@@ -4907,9 +4907,9 @@
    "kind": "meaning",
    "prompt": "Večer je topla.",
    "options": [
-    "The evening is nice and warm.",
+    "The evening is nice and cold.",
     "The evening is warm.",
-    "The evening is cold."
+    "The evening is nice and warm."
    ],
    "answer": "The evening is warm.",
    "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
@@ -5052,8 +5052,8 @@
    "kind": "meaning",
    "prompt": "Riječ je duga.",
    "options": [
+    "The night is short.",
     "The night is long.",
-    "The word is short.",
     "The word is long."
    ],
    "answer": "The word is long.",
@@ -5144,7 +5144,7 @@
    "kind": "meaning",
    "prompt": "Ljubav je slijepa.",
    "options": [
-    "The dog is blind.",
+    "The village is old.",
     "Love is deep.",
     "Love is blind."
    ],
@@ -5415,7 +5415,7 @@
    "prompt": "Vozim novi auto.",
    "options": [
     "I'm driving a new car.",
-    "I'm driving an old car.",
+    "She's driving an old car.",
     "She's driving a new car."
    ],
    "answer": "I'm driving a new car.",
@@ -5571,7 +5571,7 @@
    "options": [
     "She's drinking a cold beer.",
     "I'm drinking a cold beer.",
-    "I'm drinking a warm beer."
+    "She's drinking a warm beer."
    ],
    "answer": "I'm drinking a cold beer.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
@@ -5809,7 +5809,7 @@
    "kind": "meaning",
    "prompt": "Mali brat spava.",
    "options": [
-    "My little brother is studying.",
+    "My big brother is studying.",
     "My little brother is sleeping.",
     "My big brother is sleeping."
    ],
@@ -5957,7 +5957,7 @@
    "prompt": "Velika riba jede kruh.",
    "options": [
     "The big fish is eating bread.",
-    "The big fish is eating fruit.",
+    "The small fish is eating meat.",
     "The small fish is eating bread."
    ],
    "answer": "The big fish is eating bread.",
@@ -6102,8 +6102,8 @@
    "kind": "meaning",
    "prompt": "Trebam novi stol.",
    "options": [
+    "The table is old.",
     "The table is new.",
-    "I need an old table.",
     "I need a new table."
    ],
    "answer": "I need a new table.",
@@ -6499,7 +6499,7 @@
    "prompt": "Vlak je strašno spor.",
    "options": [
     "The train is terribly slow.",
-    "The train is terribly fast.",
+    "The train is slow.",
     "The train is very fast."
    ],
    "answer": "The train is terribly slow.",
@@ -6779,7 +6779,7 @@
    "prompt": "Vino je preskupo.",
    "options": [
     "The wine is too expensive.",
-    "The water is too expensive.",
+    "The milk is too cheap.",
     "The wine is too cheap."
    ],
    "answer": "The wine is too expensive.",
@@ -7094,7 +7094,7 @@
    "options": [
     "The restaurant is too expensive.",
     "The restaurant isn't too expensive.",
-    "The restaurant isn't too cheap."
+    "The restaurant is too cheap."
    ],
    "answer": "The restaurant isn't too expensive.",
    "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
@@ -7192,7 +7192,7 @@
    "kind": "meaning",
    "prompt": "Knjiga je poznata.",
    "options": [
-    "The movie is well-known.",
+    "The book is old.",
     "The book is new.",
     "The book is well-known."
    ],
@@ -7585,7 +7585,7 @@
    "options": [
     "The meat is fresh.",
     "The salad is fresh.",
-    "The fruit is fresh."
+    "The milk is fresh."
    ],
    "answer": "The salad is fresh.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
@@ -7737,7 +7737,7 @@
    "kind": "meaning",
    "prompt": "Pizza je slana.",
    "options": [
-    "The pizza is sweet.",
+    "The soup is salty.",
     "The pizza is cold.",
     "The pizza is salty."
    ],
@@ -7989,7 +7989,7 @@
    "kind": "meaning",
    "prompt": "Vino je skupo.",
    "options": [
-    "The milk is expensive.",
+    "The coffee is cheap.",
     "The wine is cheap.",
     "The wine is expensive."
    ],
@@ -8220,9 +8220,9 @@
    "kind": "meaning",
    "prompt": "Selo je daleko.",
    "options": [
-    "The village is very old.",
+    "The village is small.",
     "The village is far away.",
-    "The village is small."
+    "The village is big."
    ],
    "answer": "The village is far away.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
@@ -8472,7 +8472,7 @@
    "kind": "meaning",
    "prompt": "Hotel je pun.",
    "options": [
-    "The hotel is new.",
+    "The car is new.",
     "The hotel is full.",
     "The hotel is empty."
    ],
@@ -8880,7 +8880,7 @@
    "options": [
     "The old oak is still growing.",
     "The new oak is still growing.",
-    "The old oak is already growing."
+    "The new oak is already growing."
    ],
    "answer": "The old oak is still growing.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
@@ -9139,8 +9139,8 @@
    "prompt": "Večer je lijepa i topla.",
    "options": [
     "The evening is nice and warm.",
-    "The evening is nice and cold.",
-    "The evening is warm."
+    "The evening is warm.",
+    "The evening is cold."
    ],
    "answer": "The evening is nice and warm.",
    "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
@@ -9399,7 +9399,7 @@
    "prompt": "Mlijeko nije svježe.",
    "options": [
     "The milk is fresh.",
-    "The tea isn't fresh.",
+    "The coffee is fresh.",
     "The milk isn't fresh."
    ],
    "answer": "The milk isn't fresh.",
@@ -9553,7 +9553,7 @@
    "kind": "meaning",
    "prompt": "Goran je visok, Ana je mala.",
    "options": [
-    "Goran is short, Ana is small.",
+    "Goran is big, Ana is tall.",
     "Goran is tall, Ana is small.",
     "Goran is small, Ana is tall."
    ],

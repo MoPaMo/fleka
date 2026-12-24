@@ -72,7 +72,7 @@
      "bite": 2
     }
    ],
-   "goal": "Order a glass of wine, and talk about the end of a movie."
+   "goal": "Order a glass of wine"
   },
   {
    "id": "ec20.kod",
@@ -133,7 +133,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say whose place you're at, and that you're at home."
+   "goal": "Say whose place"
   },
   {
    "id": "ec20.because",
@@ -194,7 +194,7 @@
      "bite": 2
     }
    ],
-   "goal": "Give a reason, and say what you're afraid of."
+   "goal": "Give a reason"
   },
   {
    "id": "ec20.whose",
@@ -255,7 +255,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say that something belongs to your sister or your brother."
+   "goal": "Say whose it is"
   },
   {
    "id": "ec20.adj-g",
@@ -342,11 +342,11 @@
      }
     }
    ],
-   "goal": "Order a glass of cold water."
+   "goal": "Order some water"
   }
  ],
  "tip": {
-  "title": "The genitive: of, at, because of",
+  "title": "Of and at",
   "paragraphs": [
    "of is an ending: nouns in -a take -e (šalica kave), all others -a (čaša vina, kraj filma). Feminine nouns without -a add -i: noći.",
    "kod (at someone's place, with), zbog (because of) and bojati se (be afraid of) take this form: kod bake, zbog kiše, Bojim se psa.",
@@ -727,8 +727,8 @@
    "prompt": "Želim šalicu kave.",
    "options": [
     "I'd like a cup of coffee.",
-    "I'd like a cup of beer.",
-    "I'd like a glass of water."
+    "I'd like a glass of beer.",
+    "I'd like a cup of beer."
    ],
    "answer": "I'd like a cup of coffee.",
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
@@ -876,9 +876,9 @@
    "kind": "meaning",
    "prompt": "Trebam čašu vode.",
    "options": [
-    "I need a cup of coffee.",
+    "I need a glass of beer.",
     "I need a glass of water.",
-    "I need a glass of beer."
+    "I need a cup of beer."
    ],
    "answer": "I need a glass of water.",
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
@@ -1025,7 +1025,7 @@
    "prompt": "Kraj knjige je tužan.",
    "options": [
     "The end of the book is good.",
-    "The end of the book is happy.",
+    "The end of the letter is good.",
     "The end of the book is sad."
    ],
    "answer": "The end of the book is sad.",
@@ -1170,7 +1170,7 @@
    "kind": "meaning",
    "prompt": "Vrh planine je bijel.",
    "options": [
-    "The top of the mountain is black.",
+    "The top of this mountain is white.",
     "The big mountain is white.",
     "The top of the mountain is white."
    ],
@@ -1316,9 +1316,9 @@
    "kind": "meaning",
    "prompt": "Kuća je na kraju ulice.",
    "options": [
-    "The end of the book is sad.",
+    "The end of the book is happy.",
     "The house is at the end of the street.",
-    "The house is in the street."
+    "The end of the book is sad."
    ],
    "answer": "The house is at the end of the street.",
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
@@ -1467,7 +1467,7 @@
    "prompt": "Želim čašu vina.",
    "options": [
     "I'd like a glass of wine.",
-    "I'd like a glass of milk.",
+    "I'd like a cup of water.",
     "I'd like a glass of water."
    ],
    "answer": "I'd like a glass of wine.",
@@ -1627,7 +1627,7 @@
    "options": [
     "The end of the book is good.",
     "The end of the movie is good.",
-    "The end of the movie is bad."
+    "The end of the book is bad."
    ],
    "answer": "The end of the movie is good.",
    "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
@@ -1780,8 +1780,8 @@
    "kind": "meaning",
    "prompt": "Trebam broj telefona.",
    "options": [
-    "I need the phone.",
     "Mom has the phone.",
+    "Dad has the phone.",
     "I need the phone number."
    ],
    "answer": "I need the phone number.",
@@ -2099,7 +2099,7 @@
    "prompt": "Baka pije čašu mlijeka.",
    "options": [
     "Grandma is drinking a glass of milk.",
-    "Grandma is drinking a glass of coffee.",
+    "Grandma is drinking a cup of wine.",
     "Grandma is drinking a glass of wine."
    ],
    "answer": "Grandma is drinking a glass of milk.",
@@ -2400,7 +2400,7 @@
    "options": [
     "Ivan is at the dentist's.",
     "Ivan is going to the dentist.",
-    "Ivan is a dentist."
+    "Mom has the phone."
    ],
    "answer": "Ivan is at the dentist's.",
    "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
@@ -2545,7 +2545,7 @@
    "prompt": "Spavam kod brata.",
    "options": [
     "I'm sleeping at my brother's.",
-    "She's sleeping at my brother's.",
+    "I'm studying at my brother's.",
     "My brother is sleeping at my place."
    ],
    "answer": "I'm sleeping at my brother's.",
@@ -2701,8 +2701,8 @@
    "prompt": "Goran je kod sestre.",
    "options": [
     "Goran is at his sister's.",
-    "Goran is waiting for his sister.",
-    "Luka is at his sister's."
+    "My sister's car is red.",
+    "My sister's car is green."
    ],
    "answer": "Goran is at his sister's.",
    "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
@@ -2850,7 +2850,7 @@
    "options": [
     "We're at Ivan's tonight.",
     "We're going to Ivan's tonight.",
-    "I'm at Ivan's tonight."
+    "I'm going to Ivan's tonight."
    ],
    "answer": "We're at Ivan's tonight.",
    "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
@@ -3001,7 +3001,7 @@
    "options": [
     "I'm at home.",
     "I'm going home.",
-    "She's at home."
+    "She's going home."
    ],
    "answer": "I'm at home.",
    "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
@@ -3785,7 +3785,7 @@
    "options": [
     "We're at home because of the rain.",
     "We're at home because of the snow.",
-    "I'm at home because of the rain."
+    "I'm at home because of the snow."
    ],
    "answer": "We're at home because of the rain.",
    "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
@@ -3940,7 +3940,7 @@
    "prompt": "Vlak ne vozi zbog snijega.",
    "options": [
     "The train isn't running because of the snow.",
-    "The train isn't swimming because of the snow.",
+    "The train isn't swimming because of the rain.",
     "The train isn't running because of the rain."
    ],
    "answer": "The train isn't running because of the snow.",
@@ -4091,7 +4091,7 @@
    "prompt": "Ne spavam zbog kave.",
    "options": [
     "I can't sleep because of the coffee.",
-    "I can't sleep because of the water.",
+    "Goran can't sleep because of the dog.",
     "I can't sleep because of the dog."
    ],
    "answer": "I can't sleep because of the coffee.",
@@ -4392,7 +4392,7 @@
    "options": [
     "Goran can't sleep because of the dog.",
     "The dog can't sleep because of Goran.",
-    "I can't sleep because of the coffee."
+    "The cat can't sleep because of Goran."
    ],
    "answer": "Goran can't sleep because of the dog.",
    "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
@@ -4546,7 +4546,7 @@
    "options": [
     "I'm afraid of the dog.",
     "The dog is afraid of me.",
-    "She's afraid of the dog."
+    "The cat is afraid of me."
    ],
    "answer": "I'm afraid of the dog.",
    "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
@@ -4699,9 +4699,9 @@
    "kind": "meaning",
    "prompt": "Goran se boji zubara.",
    "options": [
-    "Goran is afraid of my grandma.",
+    "She's going to the dentist, I'm afraid.",
     "Goran is afraid of the dentist.",
-    "The dentist is afraid of Goran."
+    "I'm going to the dentist, I'm afraid."
    ],
    "answer": "Goran is afraid of the dentist.",
    "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
@@ -4855,7 +4855,7 @@
    "options": [
     "Fleka is afraid of water.",
     "Fleka loves water.",
-    "Fleka is afraid of juice."
+    "Fleka loves tea."
    ],
    "answer": "Fleka is afraid of water.",
    "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
@@ -5164,7 +5164,7 @@
    "kind": "meaning",
    "prompt": "Baka se ne boji psa.",
    "options": [
-    "Mom isn't afraid of the dog.",
+    "The dog isn't afraid of Dad.",
     "The dog isn't afraid of Grandma.",
     "Grandma isn't afraid of the dog."
    ],
@@ -5775,7 +5775,7 @@
    "kind": "meaning",
    "prompt": "Pas moje sestre voli ribu.",
    "options": [
-    "My sister's dog loves fruit.",
+    "My sister loves salad.",
     "My sister loves fish.",
     "My sister's dog loves fish."
    ],
@@ -6254,7 +6254,7 @@
    "kind": "meaning",
    "prompt": "Pas mog susjeda uvijek pjeva.",
    "options": [
-    "My neighbour's dog is always dancing.",
+    "My neighbour is always dancing to the dog.",
     "My neighbour is always singing to the dog.",
     "My neighbour's dog is always singing."
    ],
@@ -6733,7 +6733,7 @@
    "kind": "meaning",
    "prompt": "Bojim se velikog psa.",
    "options": [
-    "She's afraid of the big dog.",
+    "She's afraid of the big horse.",
     "I'm afraid of the big dog.",
     "I'm afraid of the big horse."
    ],
@@ -6882,7 +6882,7 @@
    "options": [
     "The end of this book is sad.",
     "The end of this movie is sad.",
-    "The end of this movie is happy."
+    "The end of this book is happy."
    ],
    "answer": "The end of this movie is sad.",
    "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
@@ -7327,9 +7327,9 @@
    "kind": "meaning",
    "prompt": "Hotel je u centru velikog grada.",
    "options": [
-    "The hotel is at the end of a long street.",
+    "I'm afraid of the big dog.",
     "The hotel is in the centre of a big city.",
-    "The hotel is in the centre of a small city."
+    "She's afraid of the big dog."
    ],
    "answer": "The hotel is in the centre of a big city.",
    "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
@@ -7457,7 +7457,7 @@
    "prompt": "Želim čašu crnog vina.",
    "options": [
     "I'd like a glass of red wine.",
-    "I'd like a glass of green wine.",
+    "I'd like a glass of white coffee.",
     "I'd like a glass of white wine."
    ],
    "answer": "I'd like a glass of red wine.",
@@ -7619,7 +7619,7 @@
    "options": [
     "Because of the strong wind, we're not going to the beach.",
     "Because of the heavy rain, we're not going to the beach.",
-    "Because of the light rain, we're not going to the beach."
+    "Because of the heavy rain, we're not going to the square."
    ],
    "answer": "Because of the heavy rain, we're not going to the beach.",
    "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
@@ -8101,7 +8101,7 @@
    "kind": "meaning",
    "prompt": "Bojim se noći.",
    "options": [
-    "She's afraid of the night.",
+    "She's afraid of the dentist.",
     "I'm afraid of the dentist.",
     "I'm afraid of the night."
    ],
@@ -8385,7 +8385,7 @@
    "kind": "meaning",
    "prompt": "Auto je kod mog brata.",
    "options": [
-    "My aunt has the car.",
+    "The car belongs to my sister.",
     "The car belongs to my brother.",
     "My brother has the car."
    ],
@@ -8568,7 +8568,7 @@
    "kind": "meaning",
    "prompt": "Šalicu čaja, molim Vas.",
    "options": [
-    "A cup of beer, please. (polite)",
+    "I'd like a cup of coffee.",
     "A cup of coffee, please. (polite)",
     "A cup of tea, please. (polite)"
    ],

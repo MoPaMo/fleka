@@ -93,7 +93,7 @@
      "bite": 2
     }
    ],
-   "goal": "Ask someone a question, and answer yes or no."
+   "goal": "Answer yes or no"
   },
   {
    "id": "ec26.jesi-li",
@@ -162,7 +162,7 @@
      "bite": 2
     }
    ],
-   "goal": "Ask how someone is and where they are."
+   "goal": "Check on someone"
   },
   {
    "id": "ec26.past-li",
@@ -234,7 +234,7 @@
      "bite": 2
     }
    ],
-   "goal": "Ask what someone did."
+   "goal": "Ask what happened"
   },
   {
    "id": "ec26.spoken",
@@ -280,11 +280,11 @@
      }
     }
    ],
-   "goal": "Understand questions as people really ask them."
+   "goal": "Catch quick questions"
   }
  ],
  "tip": {
-  "title": "Yes or no?",
+  "title": "Questions",
   "paragraphs": [
    "The verb goes first, li second: Radiš li danas? All other little words come after li.",
    "The short forms of biti can't stand first. They become jesam, jesi, jesmo, jeste, jesu. je stays je.",
@@ -679,8 +679,8 @@
    "prompt": "Pjevaš li?",
    "options": [
     "Do you sing? (to a friend)",
-    "Do you like coffee? (to a friend)",
-    "Are you dancing? (to a friend)"
+    "Do you like beer? (to a friend)",
+    "Do you like coffee? (to a friend)"
    ],
    "answer": "Do you sing? (to a friend)",
    "explain": "Put the verb first and li right after it: Voliš li kavu? The answer can be just the verb: Volim."
@@ -968,9 +968,9 @@
    "kind": "meaning",
    "prompt": "Radiš li danas?",
    "options": [
-    "Are you working tomorrow? (to a friend)",
+    "You're not working tomorrow? (to a friend)",
     "Are you working today? (to a friend)",
-    "Did you work yesterday? (to a man)"
+    "You're not working today? (to a friend)"
    ],
    "answer": "Are you working today? (to a friend)",
    "explain": "Put the verb first and li right after it: Voliš li kavu? The answer can be just the verb: Volim."
@@ -1115,8 +1115,8 @@
    "kind": "meaning",
    "prompt": "Idete li na more?",
    "options": [
-    "Are you at the seaside? (polite)",
-    "Are you tired? (polite)",
+    "Have you been to Zagreb? (polite)",
+    "Have you been to Zadar? (polite)",
     "Are you going to the seaside? (polite)"
    ],
    "answer": "Are you going to the seaside? (polite)",
@@ -1264,7 +1264,7 @@
    "options": [
     "Is Ana on the bus?",
     "Is Ana waiting for the bus?",
-    "Is Ana looking for the bus?"
+    "Is Ivana waiting for the bus?"
    ],
    "answer": "Is Ana waiting for the bus?",
    "explain": "Put the verb first and li right after it: Voliš li kavu? The answer can be just the verb: Volim."
@@ -1410,9 +1410,9 @@
    "kind": "meaning",
    "prompt": "Govorite li engleski?",
    "options": [
-    "Do you understand me? (polite)",
+    "Do you understand us? (polite)",
     "Do you speak English? (polite)",
-    "Are you learning English? (polite)"
+    "Do you understand me? (polite)"
    ],
    "answer": "Do you speak English? (polite)",
    "explain": "Put the verb first and li right after it: Voliš li kavu? The answer can be just the verb: Volim."
@@ -1558,7 +1558,7 @@
    "prompt": "Razumijete li me?",
    "options": [
     "Do you understand me? (polite)",
-    "Do you understand us? (polite)",
+    "Do you love me? (to a friend)",
     "Do I understand you? (polite)"
    ],
    "answer": "Do you understand me? (polite)",
@@ -1706,7 +1706,7 @@
    "options": [
     "Do you have a dog? (to a friend)",
     "Is that your dog? (to a friend)",
-    "Do you have a rabbit? (to a friend)"
+    "Do you sing? (to a friend)"
    ],
    "answer": "Do you have a dog? (to a friend)",
    "explain": "Put the verb first and li right after it: Voliš li kavu? The answer can be just the verb: Volim."
@@ -1860,7 +1860,7 @@
    "kind": "meaning",
    "prompt": "Da, imam.",
    "options": [
-    "Yes, you have one.",
+    "No, I don't have five.",
     "No, I don't have one.",
     "Yes, I have one."
    ],
@@ -2016,7 +2016,7 @@
    "options": [
     "Yes, I have one.",
     "No, I don't have one.",
-    "No, you don't have one."
+    "Yes, I have three."
    ],
    "answer": "No, I don't have one.",
    "explain": "Put the verb first and li right after it: Voliš li kavu? The answer can be just the verb: Volim."
@@ -2478,7 +2478,7 @@
    "kind": "meaning",
    "prompt": "Ima li mlijeka?",
    "options": [
-    "Is there any tea?",
+    "Is the wine cold?",
     "Is the milk cold?",
     "Is there any milk?"
    ],
@@ -2634,7 +2634,7 @@
    "prompt": "Jesi li gladan?",
    "options": [
     "Are you hungry? (to a man)",
-    "Are you thirsty? (to a man)",
+    "I'm thirsty. (a man)",
     "I'm hungry. (a man)"
    ],
    "answer": "Are you hungry? (to a man)",
@@ -2927,8 +2927,8 @@
    "kind": "meaning",
    "prompt": "Jeste li umorni?",
    "options": [
-    "Are you hungry? (polite)",
-    "Are you tired? (to a woman)",
+    "Did you wait long? (polite)",
+    "Did you wait short? (polite)",
     "Are you tired? (polite)"
    ],
    "answer": "Are you tired? (polite)",
@@ -3073,7 +3073,7 @@
    "kind": "meaning",
    "prompt": "Jesu li vrata otvorena?",
    "options": [
-    "Is the door closed?",
+    "The door isn't closed.",
     "Is the door open?",
     "The door isn't open."
    ],
@@ -3221,7 +3221,7 @@
    "prompt": "Jesmo li u Splitu?",
    "options": [
     "Are we going to Split?",
-    "Are we in Rijeka?",
+    "Are we going to Zagreb?",
     "Are we in Split?"
    ],
    "answer": "Are we in Split?",
@@ -3368,9 +3368,9 @@
    "kind": "meaning",
    "prompt": "Je li Ana doma?",
    "options": [
-    "Is Ivana at home?",
+    "Is Ana looking for the bus?",
     "Is Ana at home?",
-    "Ana isn't at home."
+    "Is Ana waiting for the bus?"
    ],
    "answer": "Is Ana at home?",
    "explain": "To start a question, sam, si, smo, ste, su grow into jesam, jesi, jesmo, jeste, jesu. Only je stays: Je li Ana doma?"
@@ -3682,7 +3682,7 @@
    "prompt": "Je li vani hladno?",
    "options": [
     "Is it cold outside?",
-    "Is it warm outside?",
+    "It's warm outside.",
     "It's cold outside."
    ],
    "answer": "Is it cold outside?",
@@ -3840,7 +3840,7 @@
    "options": [
     "Do you have a dog? (to a friend)",
     "Is that your dog? (to a friend)",
-    "Are your trousers new? (to a friend)"
+    "Do you have a rabbit? (to a friend)"
    ],
    "answer": "Is that your dog? (to a friend)",
    "explain": "To start a question, sam, si, smo, ste, su grow into jesam, jesi, jesmo, jeste, jesu. Only je stays: Je li Ana doma?"
@@ -4601,7 +4601,7 @@
    "prompt": "Jeste li dugo čekali?",
    "options": [
     "Did you sleep long? (polite)",
-    "Were you waiting for us? (polite)",
+    "Did you sleep short? (polite)",
     "Did you wait long? (polite)"
    ],
    "answer": "Did you wait long? (polite)",
@@ -4747,8 +4747,8 @@
    "kind": "meaning",
    "prompt": "Je li Ana jučer radila?",
    "options": [
-    "Is Ana working tomorrow?",
-    "Did Ivana work yesterday?",
+    "Is Ana waiting for the bus?",
+    "Is Ana looking for the bus?",
     "Did Ana work yesterday?"
    ],
    "answer": "Did Ana work yesterday?",
@@ -5029,7 +5029,7 @@
    "prompt": "Jesi li me čekala?",
    "options": [
     "Are you waiting for me? (to a woman)",
-    "Were you waiting for us? (to a woman)",
+    "Are you waiting for us? (to a woman)",
     "Were you waiting for me? (to a woman)"
    ],
    "answer": "Were you waiting for me? (to a woman)",
@@ -5186,7 +5186,7 @@
    "options": [
     "Did you write to her? (to a man)",
     "Did she write to you? (to a man)",
-    "Did you write to him? (to a man)"
+    "Did you sleep? (to a man)"
    ],
    "answer": "Did you write to her? (to a man)",
    "explain": "Questions about the past also start with jesi li, je li, jesu li: Jesi li spavao? Other little words follow: Jesi li me čekala?"
@@ -5816,7 +5816,7 @@
    "options": [
     "Are you coming tomorrow? (to a friend)",
     "Are you coming today? (to a friend)",
-    "Are you leaving tomorrow? (to a friend)"
+    "Are you leaving today? (to a friend)"
    ],
    "answer": "Are you coming tomorrow? (to a friend)",
    "explain": "In everyday speech, li often disappears: Dolaziš sutra? Umorna si? Only the voice goes up."
@@ -5959,9 +5959,9 @@
    "kind": "meaning",
    "prompt": "Umorna si?",
    "options": [
-    "Are you tired? (polite)",
+    "Were you waiting for us? (to a woman)",
     "Are you tired? (to a woman)",
-    "Is she tired?"
+    "Were you waiting for me? (to a woman)"
    ],
    "answer": "Are you tired? (to a woman)",
    "explain": "In everyday speech, li often disappears: Dolaziš sutra? Umorna si? Only the voice goes up."
@@ -6102,8 +6102,8 @@
    "kind": "meaning",
    "prompt": "Voliš me?",
    "options": [
-    "Do I love you?",
-    "Do you love us? (to a friend)",
+    "Do you have a dog? (to a friend)",
+    "Do you have a rabbit? (to a friend)",
     "Do you love me? (to a friend)"
    ],
    "answer": "Do you love me? (to a friend)",
@@ -6246,8 +6246,8 @@
    "kind": "meaning",
    "prompt": "Danas ne radiš?",
    "options": [
-    "You weren't working yesterday? (to a friend)",
-    "You're not working tomorrow? (to a friend)",
+    "Are you working today? (to a friend)",
+    "Are you working tomorrow? (to a friend)",
     "You're not working today? (to a friend)"
    ],
    "answer": "You're not working today? (to a friend)",
@@ -6694,8 +6694,8 @@
    "kind": "meaning",
    "prompt": "Znaš li njegovu adresu?",
    "options": [
-    "Do you know her address? (to a friend)",
-    "Do you sing? (to a friend)",
+    "Do you like coffee? (to a friend)",
+    "Do you like beer? (to a friend)",
     "Do you know his address? (to a friend)"
    ],
    "answer": "Do you know his address? (to a friend)",
@@ -6853,7 +6853,7 @@
    "options": [
     "Is this the train to Split?",
     "Is this train coming from Split?",
-    "Is this the train to Zadar?"
+    "Is this train coming from Rijeka?"
    ],
    "answer": "Is this the train to Split?",
    "explain": "To start a question, sam, si, smo, ste, su grow into jesam, jesi, jesmo, jeste, jesu. Only je stays: Je li Ana doma?"
@@ -6993,7 +6993,7 @@
    "kind": "meaning",
    "prompt": "Pomažeš li mu često?",
    "options": [
-    "Do you often help her? (to a friend)",
+    "Does he rarely help you? (to a friend)",
     "Does he often help you? (to a friend)",
     "Do you often help him? (to a friend)"
    ],
@@ -7311,9 +7311,9 @@
    "kind": "meaning",
    "prompt": "Jesi li ga razumjela?",
    "options": [
-    "Did you understand her? (to a woman)",
+    "Do you understand us? (polite)",
     "Did you understand him? (to a woman)",
-    "Did he understand you? (to a woman)"
+    "Do you understand me? (polite)"
    ],
    "answer": "Did you understand him? (to a woman)",
    "explain": "Questions about the past also start with jesi li, je li, jesu li: Jesi li spavao? Other little words follow: Jesi li me čekala?"
@@ -7476,7 +7476,7 @@
    "options": [
     "Are those your trousers? (to a friend)",
     "Are your trousers new? (to a friend)",
-    "Are your trousers old? (to a friend)"
+    "Is that your dog? (to a friend)"
    ],
    "answer": "Are your trousers new? (to a friend)",
    "explain": "To start a question, sam, si, smo, ste, su grow into jesam, jesi, jesmo, jeste, jesu. Only je stays: Je li Ana doma?"
@@ -7634,7 +7634,7 @@
    "options": [
     "Is it cold?",
     "Are you cold? (to a friend)",
-    "Are you warm? (to a friend)"
+    "Is it warm?"
    ],
    "answer": "Are you cold? (to a friend)",
    "explain": "In everyday speech, li often disappears: Dolaziš sutra? Umorna si? Only the voice goes up."

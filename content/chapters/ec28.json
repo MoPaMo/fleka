@@ -63,7 +63,7 @@
      "bite": 2
     }
    ],
-   "goal": "Ask who did it and what it was."
+   "goal": "Ask who did it"
   },
   {
    "id": "ec28.whom",
@@ -128,7 +128,7 @@
      "bite": 2
     }
    ],
-   "goal": "Ask whom, to whom and from whom."
+   "goal": "Ask to whom"
   },
   {
    "id": "ec28.of-what",
@@ -162,7 +162,7 @@
      }
     }
    ],
-   "goal": "Ask what something is made of, and why."
+   "goal": "Ask what and why"
   },
   {
    "id": "ec28.now",
@@ -209,7 +209,7 @@
      "bite": 2
     }
    ],
-   "goal": "Ask what's going on right now."
+   "goal": "Ask what's going on"
   },
   {
    "id": "ec28.should",
@@ -256,11 +256,11 @@
      "bite": 2
     }
    ],
-   "goal": "Ask for advice."
+   "goal": "Ask for advice"
   }
  ],
  "tip": {
-  "title": "Who, whom, what",
+  "title": "Who and what",
   "paragraphs": [
    "The question word has the form of the answer: Koga čekaš? Anu. Kome pišeš? Ani.",
    "In the past, tko takes the he-form (Tko je pjevao?) and što the it-form (Što je bilo?).",
@@ -1096,8 +1096,8 @@
    "prompt": "Tko je jeo moj kolač?",
    "options": [
     "Who ate my cake?",
-    "Who is eating my cake?",
-    "Who should I ask?"
+    "Who was singing?",
+    "Who was dancing?"
    ],
    "answer": "Who ate my cake?",
    "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
@@ -1248,8 +1248,8 @@
    "prompt": "Što je to bilo?",
    "options": [
     "What was that?",
-    "What is that?",
-    "What was on the table?"
+    "Who was singing?",
+    "Who was dancing?"
    ],
    "answer": "What was that?",
    "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
@@ -1562,9 +1562,9 @@
    "kind": "meaning",
    "prompt": "Što te je boljelo?",
    "options": [
-    "What are you afraid of? (to a friend)",
+    "What are you laughing about? (to a friend)",
     "What was hurting? (to a friend)",
-    "What hurts? (to a friend)"
+    "What are you crying about? (to a friend)"
    ],
    "answer": "What was hurting? (to a friend)",
    "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
@@ -2024,8 +2024,8 @@
    "prompt": "Tko je vidio Anu?",
    "options": [
     "Who saw Ana?",
-    "Who was waiting for Ana?",
-    "Who did Ana see?"
+    "Who was listening to Ana?",
+    "Who was waiting for Ana?"
    ],
    "answer": "Who saw Ana?",
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
@@ -3233,7 +3233,7 @@
    "options": [
     "What is this soup made of?",
     "Who is this soup from?",
-    "What is this meat made of?"
+    "Who is this salad from?"
    ],
    "answer": "What is this soup made of?",
    "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
@@ -3528,7 +3528,7 @@
    "prompt": "Zbog čega plačeš?",
    "options": [
     "Who are you crying for? (to a friend)",
-    "What are you laughing about? (to a friend)",
+    "Who are you laughing for? (to a friend)",
     "What are you crying about? (to a friend)"
    ],
    "answer": "What are you crying about? (to a friend)",
@@ -3820,7 +3820,7 @@
    "prompt": "Tko to pjeva?",
    "options": [
     "What is he singing there?",
-    "Who's dancing there?",
+    "What is he dancing there?",
     "Who's singing there?"
    ],
    "answer": "Who's singing there?",
@@ -3967,7 +3967,7 @@
    "options": [
     "What did you read there? (to a man)",
     "What are you reading there? (to a friend)",
-    "What are you writing there? (to a friend)"
+    "What are you doing there? (to a friend)"
    ],
    "answer": "What are you reading there? (to a friend)",
    "explain": "A little to after the question word means there, right now: Što to radiš? And Što se događa? is what's going on?"
@@ -4116,7 +4116,7 @@
    "prompt": "Što to pas jede?",
    "options": [
     "Who is feeding the dog there?",
-    "What's the dog cooking there?",
+    "What's happening?",
     "What's the dog eating there?"
    ],
    "answer": "What's the dog eating there?",
@@ -4895,8 +4895,8 @@
    "prompt": "Kamo da idemo?",
    "options": [
     "Where should we go?",
-    "Where are we going?",
-    "Should we wait?"
+    "Should I come tomorrow?",
+    "Should I come today?"
    ],
    "answer": "Where should we go?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
@@ -5039,8 +5039,8 @@
    "prompt": "Što da radim?",
    "options": [
     "What should I do?",
-    "What am I doing?",
-    "What should I cook?"
+    "Should I come tomorrow?",
+    "Should I come today?"
    ],
    "answer": "What should I do?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
@@ -5490,8 +5490,8 @@
    "prompt": "Da čekamo?",
    "options": [
     "Should we wait?",
-    "Who should we wait for?",
-    "Yes, we're waiting."
+    "Should I make beer?",
+    "Should I make coffee?"
    ],
    "answer": "Should we wait?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
@@ -5643,7 +5643,7 @@
    "prompt": "Da kuham kavu?",
    "options": [
     "Yes, I'm making coffee.",
-    "Should I make beer?",
+    "Yes, I'm making water.",
     "Should I make coffee?"
    ],
    "answer": "Should I make coffee?",
@@ -5799,8 +5799,8 @@
    "kind": "meaning",
    "prompt": "Tko ti je pomagao?",
    "options": [
-    "Who were you helping? (to a man)",
-    "Who are you helping? (to a friend)",
+    "What are you crying about? (to a friend)",
+    "What are you laughing about? (to a friend)",
     "Who was helping you? (to a friend)"
    ],
    "answer": "Who was helping you? (to a friend)",
@@ -6579,8 +6579,8 @@
    "kind": "meaning",
    "prompt": "Što se događa vani?",
    "options": [
-    "What's happening?",
-    "Who's outside?",
+    "What's the dog cooking there?",
+    "What's the dog eating there?",
     "What's happening outside?"
    ],
    "answer": "What's happening outside?",

@@ -55,7 +55,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say what kind of apple you're eating."
+   "goal": "Pick your apple"
   },
   {
    "id": "ec14.alive",
@@ -115,7 +115,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say what your dog or your brother is like."
+   "goal": "Describe your brother"
   },
   {
    "id": "ec14.same",
@@ -184,7 +184,7 @@
      }
     }
    ],
-   "goal": "Say what kind of car or beer it is."
+   "goal": "Describe your car"
   },
   {
    "id": "ec14.moj",
@@ -268,11 +268,11 @@
      "bite": 2
     }
    ],
-   "goal": "Talk about your brother, your sister and your things."
+   "goal": "Talk about your things"
   }
  ],
  "tip": {
-  "title": "My, and adjectives with an object",
+  "title": "My things",
   "paragraphs": [
    "Feminine objects: -u on the adjective and the noun: crvenu jabuku, veliku obitelj.",
    "Male people and animals: the adjective ends in -og (-eg after č, ć, š, ž, đ, j), the noun in -a: crnog psa, smeđeg konja.",
@@ -592,7 +592,7 @@
    "options": [
     "She's eating a red apple.",
     "I'm eating a red apple.",
-    "I'm eating a green apple."
+    "She's eating a green apple."
    ],
    "answer": "I'm eating a red apple.",
    "explain": "With a feminine object, the adjective ends in -u too: Jedem crvenu jabuku."
@@ -737,8 +737,8 @@
    "prompt": "Imam crnu mačku.",
    "options": [
     "I have a black cat.",
-    "I have a white cat.",
-    "I have a black dog."
+    "I have a black dog.",
+    "I have a white dog."
    ],
    "answer": "I have a black cat.",
    "explain": "With a feminine object, the adjective ends in -u too: Jedem crvenu jabuku."
@@ -884,7 +884,7 @@
    "options": [
     "I can see a big fish.",
     "I can see a small fish.",
-    "I can see a big bread."
+    "I can see a small meat."
    ],
    "answer": "I can see a big fish.",
    "explain": "With a feminine object, the adjective ends in -u too: Jedem crvenu jabuku."
@@ -1012,7 +1012,7 @@
    "options": [
     "Ana is reading an old book.",
     "Ana is reading a new book.",
-    "Ana is writing a new book."
+    "Ana is writing an old book."
    ],
    "answer": "Ana is reading a new book.",
    "explain": "With a feminine object, the adjective ends in -u too: Jedem crvenu jabuku."
@@ -1157,7 +1157,7 @@
    "options": [
     "Ivan is drinking cold water.",
     "Ivan is drinking warm water.",
-    "Ivan is drinking cold juice."
+    "Ivan is drinking warm wine."
    ],
    "answer": "Ivan is drinking cold water.",
    "explain": "With a feminine object, the adjective ends in -u too: Jedem crvenu jabuku."
@@ -1458,7 +1458,7 @@
    "options": [
     "I'm learning an old word.",
     "I'm learning a new word.",
-    "She's learning a new word."
+    "She's learning an old word."
    ],
    "answer": "I'm learning a new word.",
    "explain": "With a feminine object, the adjective ends in -u too: Jedem crvenu jabuku."
@@ -1611,8 +1611,8 @@
    "prompt": "Volim toplu noć.",
    "options": [
     "I love a warm night.",
-    "I love a cold night.",
-    "I love a long night."
+    "Ana is watching an old movie.",
+    "Ana is watching a new movie."
    ],
    "answer": "I love a warm night.",
    "explain": "With a feminine object, the adjective ends in -u too: Jedem crvenu jabuku."
@@ -1763,8 +1763,8 @@
    "kind": "meaning",
    "prompt": "Imam crnog psa.",
    "options": [
-    "I have a white dog.",
     "I have a black cat.",
+    "I have a white cat.",
     "I have a black dog."
    ],
    "answer": "I have a black dog.",
@@ -2201,7 +2201,7 @@
    "kind": "meaning",
    "prompt": "Ana čeka starog prijatelja.",
    "options": [
-    "Ana is listening to an old friend.",
+    "Ana is looking for a new friend.",
     "Ana is waiting for a new friend.",
     "Ana is waiting for an old friend."
    ],
@@ -2659,7 +2659,7 @@
    "options": [
     "I'm driving a black car.",
     "She's driving a black car.",
-    "I'm driving a white car."
+    "She's driving a white car."
    ],
    "answer": "I'm driving a black car.",
    "explain": "With things and neuter words, the adjective stays as it is before the noun: Vozim crni auto. Gledam plavo more."
@@ -2814,7 +2814,7 @@
    "options": [
     "She's looking at the blue sea.",
     "I'm looking at the blue sea.",
-    "I'm looking at the green sea."
+    "She's looking at the green sea."
    ],
    "answer": "I'm looking at the blue sea.",
    "explain": "With things and neuter words, the adjective stays as it is before the noun: Vozim crni auto. Gledam plavo more."
@@ -3109,7 +3109,7 @@
    "kind": "meaning",
    "prompt": "Ivan pije hladno mlijeko.",
    "options": [
-    "Ivan is drinking cold beer.",
+    "Ivan is drinking warm tea.",
     "Ivan is drinking cold milk.",
     "Ivan is drinking warm milk."
    ],
@@ -3400,7 +3400,7 @@
    "kind": "meaning",
    "prompt": "Moj brat spava.",
    "options": [
-    "My aunt is sleeping.",
+    "My sister is studying.",
     "My brother is studying.",
     "My brother is sleeping."
    ],
@@ -3691,7 +3691,7 @@
    "prompt": "Moje pivo je hladno.",
    "options": [
     "My beer is warm.",
-    "My wine is cold.",
+    "My milk is warm.",
     "My beer is cold."
    ],
    "answer": "My beer is cold.",
@@ -3839,8 +3839,8 @@
    "prompt": "Moj pas voli ribu.",
    "options": [
     "My dog loves fish.",
-    "My dog loves pizza.",
-    "My dog loves salad."
+    "She's looking for my dog.",
+    "I'm looking for my dog."
    ],
    "answer": "My dog loves fish.",
    "explain": "moj copies the noun like an adjective: moj brat, moja sestra, moje pivo. As objects: moju sestru, mog brata, moj auto."
@@ -4149,7 +4149,7 @@
    "prompt": "Ana vozi mog brata na posao.",
    "options": [
     "Ana is driving my brother to work.",
-    "Ana is driving my sister to work.",
+    "Ana is walking my aunt to work.",
     "Ana is driving my aunt to work."
    ],
    "answer": "Ana is driving my brother to work.",
@@ -4597,8 +4597,8 @@
    "kind": "meaning",
    "prompt": "Ana je moja cura.",
    "options": [
-    "Ivana is my girlfriend.",
-    "Ana is my sister.",
+    "Ana is walking my car.",
+    "Ana is driving my car.",
     "Ana is my girlfriend."
    ],
    "answer": "Ana is my girlfriend.",
@@ -5199,8 +5199,8 @@
    "kind": "meaning",
    "prompt": "Vidim žuto sunce.",
    "options": [
+    "I can see a black horse.",
     "I can see a brown horse.",
-    "I can see the red sun.",
     "I can see the yellow sun."
    ],
    "answer": "I can see the yellow sun.",
@@ -5354,8 +5354,8 @@
    "kind": "meaning",
    "prompt": "Ana gleda novi film.",
    "options": [
-    "Ana is watching an old movie.",
     "Ana is watching a good movie.",
+    "Ana is watching a bad movie.",
     "Ana is watching a new movie."
    ],
    "answer": "Ana is watching a new movie.",
@@ -5620,7 +5620,7 @@
    "prompt": "Čekamo moju sestru.",
    "options": [
     "I'm waiting for my sister.",
-    "We're waiting for my brother.",
+    "I'm waiting for my aunt.",
     "We're waiting for my sister."
    ],
    "answer": "We're waiting for my sister.",
@@ -5784,7 +5784,7 @@
    "prompt": "Poznaješ moju ženu.",
    "options": [
     "You know my sister. (to a friend)",
-    "My wife knows you.",
+    "I have a new friend.",
     "You know my wife. (to a friend)"
    ],
    "answer": "You know my wife. (to a friend)",
@@ -5889,8 +5889,8 @@
    "prompt": "Marko je moj dečko.",
    "options": [
     "Marko is my boyfriend.",
-    "Goran is my boyfriend.",
-    "Marko is my brother."
+    "She's driving a black car.",
+    "I'm driving a black car."
    ],
    "answer": "Marko is my boyfriend.",
    "explain": "moj copies the noun like an adjective: moj brat, moja sestra, moje pivo. As objects: moju sestru, mog brata, moj auto."
@@ -5994,7 +5994,7 @@
    "kind": "meaning",
    "prompt": "Idemo u moj stan.",
    "options": [
-    "She's going to my apartment.",
+    "Tomorrow we're going to a big beach.",
     "I'm going to my apartment.",
     "We're going to my apartment."
    ],
@@ -6099,8 +6099,8 @@
    "prompt": "Moj stari auto je spor.",
    "options": [
     "My old car is slow.",
-    "Ana is driving my car.",
-    "My new car is slow."
+    "Ana is walking my car.",
+    "Ana is driving my car."
    ],
    "answer": "My old car is slow.",
    "explain": "moj copies the noun like an adjective: moj brat, moja sestra, moje pivo. As objects: moju sestru, mog brata, moj auto."
@@ -6260,7 +6260,7 @@
    "options": [
     "I'm looking for my dog.",
     "She's looking for my dog.",
-    "I'm listening to my dog."
+    "She's listening to my dog."
    ],
    "answer": "I'm looking for my dog.",
    "explain": "moj copies the noun like an adjective: moj brat, moja sestra, moje pivo. As objects: moju sestru, mog brata, moj auto."
@@ -6438,7 +6438,7 @@
    "prompt": "Moja obitelj voli more.",
    "options": [
     "My family loves the sea.",
-    "My dog loves fish.",
+    "I have a small family.",
     "I have a big family."
    ],
    "answer": "My family loves the sea.",
@@ -6593,7 +6593,7 @@
    "prompt": "Pijem crnu kavu.",
    "options": [
     "I'm drinking black coffee.",
-    "She's drinking black coffee.",
+    "She's drinking red wine.",
     "I'm drinking red wine."
    ],
    "answer": "I'm drinking black coffee.",

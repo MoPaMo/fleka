@@ -77,7 +77,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say who loves you, and who's waiting for you."
+   "goal": "Say who loves you"
   },
   {
    "id": "ec13.ga-ju",
@@ -157,7 +157,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say him, her and it."
+   "goal": "Talk about him and her"
   },
   {
    "id": "ec13.biti",
@@ -245,7 +245,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say who and what you are."
+   "goal": "Say who you are"
   },
   {
    "id": "ec13.nisam",
@@ -289,7 +289,7 @@
      }
     }
    ],
-   "goal": "Say what you're not."
+   "goal": "Say who you're not"
   },
   {
    "id": "ec13.agree",
@@ -362,11 +362,11 @@
      "bite": 2
     }
    ],
-   "goal": "Say that you're hungry or tired."
+   "goal": "Say how you feel"
   }
  ],
  "tip": {
-  "title": "Pronouns, and the verb to be",
+  "title": "Pronouns",
   "paragraphs": [
    "Objects: me, te, nas, vas (me, you, us, you). Him or it is ga, her or it ju or je. They go second: Ana me čeka.",
    "It follows the noun's gender: knjiga → ju, auto → ga, pivo → ga.",
@@ -727,7 +727,7 @@
    "prompt": "Ana me čeka.",
    "options": [
     "I'm waiting for Ana.",
-    "Ana is waiting for us.",
+    "I'm looking for Ana.",
     "Ana is waiting for me."
    ],
    "answer": "Ana is waiting for me.",
@@ -1013,7 +1013,7 @@
    "prompt": "Mama te traži.",
    "options": [
     "Mom is looking for you. (to a friend)",
-    "Mom is waiting for you. (to a friend)",
+    "You're looking for Dad. (to a friend)",
     "You're looking for Mom. (to a friend)"
    ],
    "answer": "Mom is looking for you. (to a friend)",
@@ -1105,8 +1105,8 @@
    "prompt": "Goran me ne poznaje.",
    "options": [
     "Goran doesn't know me.",
-    "Goran doesn't know us.",
-    "I don't know Goran."
+    "Marko doesn't know us.",
+    "Marko doesn't know me."
    ],
    "answer": "Goran doesn't know me.",
    "explain": "me, te, nas, vas are the objects of ja, ti, mi, vi. They go second: Ana me čeka."
@@ -1295,7 +1295,7 @@
    "options": [
     "Ivan is waiting for us.",
     "We're waiting for Ivan.",
-    "Ivan is waiting for me."
+    "We're looking for Ivan."
    ],
    "answer": "Ivan is waiting for us.",
    "explain": "me, te, nas, vas are the objects of ja, ti, mi, vi. They go second: Ana me čeka."
@@ -1599,7 +1599,7 @@
    "prompt": "Tata nas vozi na posao.",
    "options": [
     "We drive Dad to work.",
-    "Dad drives me to work.",
+    "Mom drives us to work.",
     "Dad drives us to work."
    ],
    "answer": "Dad drives us to work.",
@@ -1986,7 +1986,7 @@
    "kind": "meaning",
    "prompt": "Ivan ju čeka.",
    "options": [
-    "Ivan is waiting for him.",
+    "Ivan is listening to her.",
     "She's waiting for Ivan.",
     "Ivan is waiting for her."
    ],
@@ -2081,7 +2081,7 @@
    "prompt": "Ona ga ne poznaje.",
    "options": [
     "She doesn't know him.",
-    "She doesn't know her.",
+    "Goran doesn't know me.",
     "He doesn't know her."
    ],
    "answer": "She doesn't know him.",
@@ -2334,7 +2334,7 @@
    "options": [
     "I'm watching it. (the movie)",
     "I'm eating it. (the pizza)",
-    "I'm reading it. (the book)"
+    "I'm eating it. (the meat)"
    ],
    "answer": "I'm watching it. (the movie)",
    "explain": "film is masculine, so *it* is ga."
@@ -2483,7 +2483,7 @@
    "prompt": "Pijem ga.",
    "options": [
     "I'm drinking it. (the water)",
-    "I'm drinking it. (the tea)",
+    "I'm watching it. (the movie)",
     "I'm drinking it. (the beer)"
    ],
    "answer": "I'm drinking it. (the beer)",
@@ -2634,7 +2634,7 @@
    "options": [
     "I'm eating it. (the pizza)",
     "I'm eating it. (the meat)",
-    "I'm eating it. (the fruit)"
+    "I'm cooking it. (the meat)"
    ],
    "answer": "I'm eating it. (the pizza)",
    "explain": "pizza is feminine, so *it* is ju."
@@ -2788,8 +2788,8 @@
    "kind": "meaning",
    "prompt": "Ja sam student.",
    "options": [
-    "I'm not a student. (a man)",
-    "You're a student. (to a man)",
+    "I'm thirsty. (a man speaking)",
+    "I'm hungry. (a man speaking)",
     "I'm a student. (a man)"
    ],
    "answer": "I'm a student. (a man)",
@@ -3080,7 +3080,7 @@
    "kind": "meaning",
    "prompt": "Ivan je student.",
    "options": [
-    "I'm a student. (a man)",
+    "I'm Ana and Ivan.",
     "We're Ana and Ivan.",
     "Ivan is a student."
    ],
@@ -3224,9 +3224,9 @@
    "kind": "meaning",
    "prompt": "Goran je glumac.",
    "options": [
-    "Goran isn't an actor.",
+    "Goran is very hungry.",
     "Goran is an actor.",
-    "Marko is an actor."
+    "Goran is very thirsty."
    ],
    "answer": "Goran is an actor.",
    "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
@@ -3522,9 +3522,9 @@
    "kind": "meaning",
    "prompt": "Mi smo Ana i Ivan.",
    "options": [
-    "I'm Ana and Ivan.",
+    "I'm Ivana and Ivan.",
     "We're Ana and Ivan.",
-    "You're Ana and Ivan. (several people)"
+    "We're Ivana and Ivan."
    ],
    "answer": "We're Ana and Ivan.",
    "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
@@ -3840,7 +3840,7 @@
    "options": [
     "You're fine. (polite)",
     "We're fine.",
-    "I'm fine."
+    "You're a student. (to a man)"
    ],
    "answer": "We're fine.",
    "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
@@ -4172,8 +4172,8 @@
    "prompt": "Nisi student.",
    "options": [
     "You're not a student. (to a man)",
-    "You're a student. (to a man)",
-    "I'm not a student. (a man)"
+    "I'm not thirsty. (a man speaking)",
+    "I'm not hungry. (a man speaking)"
    ],
    "answer": "You're not a student. (to a man)",
    "explain": "Put ni- in front: nisam, nisi, nije, nismo, niste. They can start the sentence."
@@ -4512,7 +4512,7 @@
    "kind": "meaning",
    "prompt": "Gladan sam.",
    "options": [
-    "I'm thirsty. (a man speaking)",
+    "I'm thirsty. (a woman speaking)",
     "I'm hungry. (a woman speaking)",
     "I'm hungry. (a man speaking)"
    ],
@@ -4799,9 +4799,9 @@
    "kind": "meaning",
    "prompt": "Umorna si.",
    "options": [
-    "You're tired. (to a man)",
+    "I'm hungry. (a woman speaking)",
     "You're tired. (to a woman)",
-    "I'm not tired at all. (a woman speaking)"
+    "I'm thirsty. (a woman speaking)"
    ],
    "answer": "You're tired. (to a woman)",
    "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
@@ -4942,7 +4942,7 @@
    "kind": "meaning",
    "prompt": "Danas sam umoran.",
    "options": [
-    "I'm tired tomorrow. (a man speaking)",
+    "I'm tired tomorrow. (a woman speaking)",
     "I'm tired today. (a man speaking)",
     "I'm tired today. (a woman speaking)"
    ],
@@ -5136,8 +5136,8 @@
    "kind": "meaning",
    "prompt": "Umorni smo.",
    "options": [
-    "We're not tired. (men, or a mixed group)",
-    "We're tired. (only women)",
+    "We're thirsty. (men, or a mixed group)",
+    "We're hungry. (men, or a mixed group)",
     "We're tired. (men, or a mixed group)"
    ],
    "answer": "We're tired. (men, or a mixed group)",
@@ -5289,9 +5289,9 @@
    "kind": "meaning",
    "prompt": "Umorne smo.",
    "options": [
-    "We're tired. (men, or a mixed group)",
+    "I'm tired today. (a man speaking)",
     "We're tired. (only women)",
-    "You're tired. (to a woman)"
+    "I'm tired tomorrow. (a man speaking)"
    ],
    "answer": "We're tired. (only women)",
    "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
@@ -5442,7 +5442,7 @@
    "prompt": "Gladni ste.",
    "options": [
     "You're hungry. (polite)",
-    "You're thirsty. (polite)",
+    "We're thirsty.",
     "We're hungry."
    ],
    "answer": "You're hungry. (polite)",
@@ -5596,7 +5596,7 @@
    "options": [
     "We're hungry. (only women)",
     "We're hungry. (men, or a mixed group)",
-    "We're thirsty. (men, or a mixed group)"
+    "We're thirsty. (only women)"
    ],
    "answer": "We're hungry. (men, or a mixed group)",
    "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
@@ -5748,8 +5748,8 @@
    "prompt": "Vozim ga.",
    "options": [
     "I'm driving it. (the car)",
-    "I'm walking it. (the car)",
-    "I'm eating it. (the pizza)"
+    "I'm eating it. (the pizza)",
+    "I'm eating it. (the meat)"
    ],
    "answer": "I'm driving it. (the car)",
    "explain": "auto is masculine, so *it* is ga."
@@ -5905,9 +5905,9 @@
    "kind": "meaning",
    "prompt": "Ana je profesorica.",
    "options": [
-    "Ana is a student.",
+    "We're Ana and Ivan.",
     "Ana is a teacher.",
-    "Ana isn't a teacher."
+    "I'm Ana and Ivan."
    ],
    "answer": "Ana is a teacher.",
    "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
@@ -6113,7 +6113,7 @@
    "kind": "meaning",
    "prompt": "Goran je jako gladan.",
    "options": [
-    "Goran is very thirsty.",
+    "Goran isn't thirsty.",
     "Goran isn't hungry.",
     "Goran is very hungry."
    ],
@@ -6212,9 +6212,9 @@
    "kind": "meaning",
    "prompt": "Dobro sam.",
    "options": [
-    "She's fine.",
+    "Ana is waiting for me.",
     "I'm fine.",
-    "We're fine."
+    "Ana is waiting for us."
    ],
    "answer": "I'm fine.",
    "explain": "Words for *how* never change: Dobro sam works for anyone."
@@ -6311,7 +6311,7 @@
    "kind": "meaning",
    "prompt": "Baka nas uvijek čeka.",
    "options": [
-    "Grandma is always waiting for me.",
+    "We're always waiting for Mom.",
     "We're always waiting for Grandma.",
     "Grandma is always waiting for us."
    ],
@@ -6792,7 +6792,7 @@
    "options": [
     "She doesn't know me well.",
     "I don't know her well.",
-    "I don't know her badly."
+    "I love her."
    ],
    "answer": "I don't know her well.",
    "explain": "ga is him, ju is her. It follows the noun's gender: knjiga → ju, auto → ga, pivo → ga."

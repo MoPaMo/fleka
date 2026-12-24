@@ -72,7 +72,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say what you're watching, eating or drinking, whatever the noun."
+   "goal": "Choose something to eat"
   },
   {
    "id": "ec05.add-a",
@@ -138,7 +138,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say who you see or know."
+   "goal": "Say who you know"
   },
   {
    "id": "ec05.case-base",
@@ -200,7 +200,7 @@
      "bite": 2
     }
    ],
-   "goal": "Talk about your dog, or about Marko."
+   "goal": "Talk about your dog"
   },
   {
    "id": "ec05.koga-sto",
@@ -249,11 +249,11 @@
      "bite": 2
     }
    ],
-   "goal": "Ask who someone is waiting for, and answer."
+   "goal": "Ask who it is"
   }
  ],
  "tip": {
-  "title": "The accusative for almost every noun",
+  "title": "Accusative",
   "paragraphs": [
    "Nouns in -a change -a to -u. Nouns in -o or -e, and things ending in a consonant, don't change at all.",
    "Male people and animals ending in a consonant add -a: Ana čeka Gorana.",
@@ -606,8 +606,8 @@
    "kind": "meaning",
    "prompt": "Ana gleda film.",
    "options": [
-    "Ana is watching the sea.",
     "Ana is watching a dog.",
+    "Ana is watching a rabbit.",
     "Ana is watching a movie."
    ],
    "answer": "Ana is watching a movie.",
@@ -753,7 +753,7 @@
    "options": [
     "Goran is drinking coffee.",
     "Goran is drinking juice.",
-    "Goran is drinking wine."
+    "Luka is drinking juice."
    ],
    "answer": "Goran is drinking juice.",
    "explain": "Things that end in a consonant, and nouns in -o or -e, look the same as objects: Gledam film. Pijem pivo."
@@ -899,7 +899,7 @@
    "kind": "meaning",
    "prompt": "Jedem kruh.",
    "options": [
-    "I'm eating meat.",
+    "She's eating fish.",
     "I'm eating bread.",
     "She's eating bread."
    ],
@@ -1184,7 +1184,7 @@
    "kind": "meaning",
    "prompt": "Ivana kuha ručak.",
    "options": [
-    "Ivana is eating lunch.",
+    "Ivana is eating supper.",
     "Ivana is cooking supper.",
     "Ivana is cooking lunch."
    ],
@@ -1330,7 +1330,7 @@
    "prompt": "Pijem pivo.",
    "options": [
     "I'm drinking beer.",
-    "I'm drinking tea.",
+    "She's drinking tea.",
     "She's drinking beer."
    ],
    "answer": "I'm drinking beer.",
@@ -1481,9 +1481,9 @@
    "kind": "meaning",
    "prompt": "Ana gleda more.",
    "options": [
-    "Ana is watching a movie.",
+    "Ana is watching a horse.",
     "Ana is watching the sea.",
-    "Ana is watching a horse."
+    "Ana is watching a dog."
    ],
    "answer": "Ana is watching the sea.",
    "explain": "Things that end in a consonant, and nouns in -o or -e, look the same as objects: Gledam film. Pijem pivo."
@@ -1635,7 +1635,7 @@
    "kind": "meaning",
    "prompt": "Ivan pije mlijeko.",
    "options": [
-    "Ivan is drinking coffee.",
+    "I'm waiting for Ivan.",
     "Ivan is drinking beer.",
     "Ivan is drinking milk."
    ],
@@ -1789,8 +1789,8 @@
    "kind": "meaning",
    "prompt": "Goran treba pivo.",
    "options": [
-    "Goran needs a milk.",
-    "Goran needs a juice.",
+    "Marko needs a beer.",
+    "Marko needs a juice.",
     "Goran needs a beer."
    ],
    "answer": "Goran needs a beer.",
@@ -1945,7 +1945,7 @@
    "options": [
     "Ivan is waiting for his brother.",
     "Ivan is listening to his brother.",
-    "Ivan is looking for his brother."
+    "I'm waiting for Ivan."
    ],
    "answer": "Ivan is waiting for his brother.",
    "explain": "Men's names and male people or animals in a consonant add -a as objects: brat → brata."
@@ -2072,7 +2072,7 @@
    "prompt": "Ana gleda konja.",
    "options": [
     "Ana is watching a horse.",
-    "Ana is watching a cat.",
+    "Ana is watching a movie.",
     "Ana is watching a dog."
    ],
    "answer": "Ana is watching a horse.",
@@ -2363,7 +2363,7 @@
    "prompt": "Vidim konja.",
    "options": [
     "I can see a rabbit.",
-    "I can see a dog.",
+    "I can see the sea.",
     "I can see a horse."
    ],
    "answer": "I can see a horse.",
@@ -2808,7 +2808,7 @@
    "kind": "meaning",
    "prompt": "Čekam Ivanu.",
    "options": [
-    "She's waiting for Ivana.",
+    "She's waiting for Ivan.",
     "I'm waiting for Ivan.",
     "I'm waiting for Ivana."
    ],
@@ -2960,7 +2960,7 @@
    "prompt": "Čekam Ivana.",
    "options": [
     "I'm waiting for Ivana.",
-    "She's waiting for Ivan.",
+    "She's waiting for Ivana.",
     "I'm waiting for Ivan."
    ],
    "answer": "I'm waiting for Ivan.",
@@ -3110,7 +3110,7 @@
    "prompt": "Imam psa.",
    "options": [
     "I have a horse.",
-    "I have a cat.",
+    "I'm looking for my dog.",
     "I have a dog."
    ],
    "answer": "I have a dog.",
@@ -3252,9 +3252,9 @@
    "kind": "meaning",
    "prompt": "Ana gleda psa.",
    "options": [
-    "Ana is watching a rabbit.",
+    "Ana is watching a horse.",
     "Ana is watching a dog.",
-    "Ana is watching a donkey."
+    "Ana is watching a cat."
    ],
    "answer": "Ana is watching a dog.",
    "explain": "Some nouns lose their last a before the ending: pas → psa. Men's names in -o swap it for -a: Marko → Marka."
@@ -3399,7 +3399,7 @@
    "options": [
     "Ana sees a cat.",
     "Ana sees a donkey.",
-    "Ana sees a rabbit."
+    "Ivana sees a donkey."
    ],
    "answer": "Ana sees a donkey.",
    "explain": "Some nouns lose their last a before the ending: pas → psa. Men's names in -o swap it for -a: Marko → Marka."
@@ -3695,7 +3695,7 @@
    "kind": "meaning",
    "prompt": "Ana čeka Marka.",
    "options": [
-    "Ana is listening to Marko.",
+    "Marko is looking for Ana.",
     "Ana is waiting for Marko.",
     "Marko is waiting for Ana."
    ],
@@ -3849,8 +3849,8 @@
    "kind": "meaning",
    "prompt": "Poznajem Marka.",
    "options": [
-    "I know Goran.",
-    "I know Luka.",
+    "Ana is waiting for Marko.",
+    "Ana is listening to Marko.",
     "I know Marko."
    ],
    "answer": "I know Marko.",
@@ -4294,8 +4294,8 @@
    "prompt": "Što Ana gleda?",
    "options": [
     "What is Ana watching?",
-    "What is Ivana watching?",
-    "Who is Ana watching?"
+    "Who is Ana waiting for?",
+    "Who is Ana looking for?"
    ],
    "answer": "What is Ana watching?",
    "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
@@ -4456,7 +4456,7 @@
    "prompt": "Koga Ana traži?",
    "options": [
     "What is Ana looking for?",
-    "Who is Ana waiting for?",
+    "What is Ana waiting for?",
     "Who is Ana looking for?"
    ],
    "answer": "Who is Ana looking for?",
@@ -4781,8 +4781,8 @@
    "kind": "meaning",
    "prompt": "Ne znam.",
    "options": [
-    "I know.",
-    "I don't know Kruno.",
+    "I'm waiting for a train.",
+    "She's waiting for a train.",
     "I don't know."
    ],
    "answer": "I don't know.",
@@ -4878,8 +4878,8 @@
    "kind": "meaning",
    "prompt": "Što Ivan pije?",
    "options": [
-    "Who is Ivan waiting for?",
-    "What is Ivan eating?",
+    "Who are you listening to?",
+    "Who are you waiting for?",
     "What is Ivan drinking?"
    ],
    "answer": "What is Ivan drinking?",
@@ -4996,7 +4996,7 @@
    "options": [
     "Goran is drinking wine.",
     "Goran is drinking milk.",
-    "Goran is drinking beer."
+    "Goran is drinking juice."
    ],
    "answer": "Goran is drinking wine.",
    "explain": "Things that end in a consonant, and nouns in -o or -e, look the same as objects: Gledam film. Pijem pivo."
@@ -5092,7 +5092,7 @@
    "kind": "meaning",
    "prompt": "Trebam kruh i mlijeko.",
    "options": [
-    "I need bread and wine.",
+    "I have bread and coffee.",
     "I need bread and milk.",
     "I have bread and milk."
    ],
@@ -5197,7 +5197,7 @@
    "prompt": "Jedem voće.",
    "options": [
     "I'm eating fruit.",
-    "I'm eating meat.",
+    "She's eating pizza.",
     "She's eating fruit."
    ],
    "answer": "I'm eating fruit.",
@@ -5294,7 +5294,7 @@
    "prompt": "Pišem pismo.",
    "options": [
     "I'm writing a letter.",
-    "I'm writing a book.",
+    "She's writing a book.",
     "She's writing a letter."
    ],
    "answer": "I'm writing a letter.",
@@ -5390,9 +5390,9 @@
    "kind": "meaning",
    "prompt": "Ivana vozi auto.",
    "options": [
-    "Ana is driving a car.",
+    "Ana is walking a car.",
     "Ivana is driving a car.",
-    "Ivana is walking a car."
+    "Ana is driving a car."
    ],
    "answer": "Ivana is driving a car.",
    "explain": "Things that end in a consonant, and nouns in -o or -e, look the same as objects: Gledam film. Pijem pivo."
@@ -5547,7 +5547,7 @@
    "kind": "meaning",
    "prompt": "Vidim more.",
    "options": [
-    "Ana is watching the sea.",
+    "I can see a rabbit.",
     "I can see a horse.",
     "I can see the sea."
    ],
@@ -5646,7 +5646,7 @@
    "options": [
     "Ana likes beer.",
     "Ana likes juice.",
-    "Ana likes tea."
+    "Ivana likes beer."
    ],
    "answer": "Ana likes beer.",
    "explain": "Things that end in a consonant, and nouns in -o or -e, look the same as objects: Gledam film. Pijem pivo."
@@ -5799,7 +5799,7 @@
    "options": [
     "She's cutting bread.",
     "I'm cutting bread.",
-    "I'm cutting pizza."
+    "She's cutting salad."
    ],
    "answer": "I'm cutting bread.",
    "explain": "Things that end in a consonant, and nouns in -o or -e, look the same as objects: Gledam film. Pijem pivo."
@@ -6047,9 +6047,9 @@
    "kind": "meaning",
    "prompt": "Volim Gorana.",
    "options": [
-    "I love Luka.",
+    "Goran is drinking coffee.",
     "I love Goran.",
-    "Goran loves me."
+    "Goran is drinking juice."
    ],
    "answer": "I love Goran.",
    "explain": "Men's names and male people or animals in a consonant add -a as objects: brat → brata."
@@ -6198,7 +6198,7 @@
    "kind": "meaning",
    "prompt": "Sestra voli psa.",
    "options": [
-    "My brother loves the dog.",
+    "The dog loves my aunt.",
     "My sister loves the dog.",
     "The dog loves my sister."
    ],
@@ -6355,7 +6355,7 @@
    "options": [
     "Dad is looking for the dog.",
     "The dog is looking for Dad.",
-    "Dad is listening to the dog."
+    "The dog is looking for Mom."
    ],
    "answer": "Dad is looking for the dog.",
    "explain": "Some nouns lose their last a before the ending: pas → psa. Men's names in -o swap it for -a: Marko → Marka."
@@ -6508,8 +6508,8 @@
    "prompt": "Josip ne poznaje Hrvoja.",
    "options": [
     "Josip doesn't know Hrvoje.",
-    "I don't know.",
-    "I know Marko."
+    "Ana is waiting for Marko.",
+    "Ana is listening to Marko."
    ],
    "answer": "Josip doesn't know Hrvoje.",
    "explain": "Some nouns lose their last a before the ending: pas → psa. Men's names in -o swap it for -a: Marko → Marka."
@@ -6670,9 +6670,9 @@
    "kind": "meaning",
    "prompt": "Ne poznajem Darija.",
    "options": [
-    "I don't know Kruno.",
+    "She's waiting for Ante.",
     "I don't know Dario.",
-    "I don't know."
+    "I'm waiting for Ante."
    ],
    "answer": "I don't know Dario.",
    "explain": "Some nouns lose their last a before the ending: pas → psa. Men's names in -o swap it for -a: Marko → Marka."
@@ -6834,8 +6834,8 @@
    "kind": "meaning",
    "prompt": "Ne poznajem Krunu.",
    "options": [
-    "I don't know Dario.",
-    "I don't know.",
+    "Ana likes juice.",
+    "Ana likes beer.",
     "I don't know Kruno."
    ],
    "answer": "I don't know Kruno.",
@@ -6982,8 +6982,8 @@
    "kind": "meaning",
    "prompt": "Gledam Brada Pitta.",
    "options": [
-    "She's watching Brad Pitt.",
-    "We're watching Brad Pitt.",
+    "Ana is watching a dog.",
+    "Ana is watching a rabbit.",
     "I'm watching Brad Pitt."
    ],
    "answer": "I'm watching Brad Pitt.",
@@ -7083,7 +7083,7 @@
    "options": [
     "Goran is waiting for Ana.",
     "Ana is waiting for Goran.",
-    "Ana is looking for Goran."
+    "Goran is looking for Ana."
    ],
    "answer": "Ana is waiting for Goran.",
    "explain": "Goran**a** is the object form: Ana waits for Goran."
@@ -7185,7 +7185,7 @@
    "kind": "meaning",
    "prompt": "Psa čeka Ivan.",
    "options": [
-    "Ivan is looking for the dog.",
+    "The dog is listening to Ivan.",
     "Ivan is waiting for the dog.",
     "The dog is waiting for Ivan."
    ],

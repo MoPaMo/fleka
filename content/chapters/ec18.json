@@ -85,7 +85,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say who or what something is."
+   "goal": "Name things"
   },
   {
    "id": "ec18.ovaj",
@@ -151,7 +151,7 @@
      "bite": 2
     }
    ],
-   "goal": "Point out this one, that one and the one over there."
+   "goal": "Point things out"
   },
   {
    "id": "ec18.ovu",
@@ -215,7 +215,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say which one you'd like, or where you live."
+   "goal": "Choose this one"
   },
   {
    "id": "ec18.another",
@@ -248,7 +248,7 @@
      "compare": "**noch einen** Kaffee, **einen anderen** Kaffee."
     }
    ],
-   "goal": "Order one more, or ask for a different one."
+   "goal": "Ask for another"
   },
   {
    "id": "ec18.tonight",
@@ -287,11 +287,11 @@
      }
     }
    ],
-   "goal": "Say what's happening tonight."
+   "goal": "Talk about tonight"
   }
  ],
  "tip": {
-  "title": "This, that and another",
+  "title": "This and that",
   "paragraphs": [
    "to je introduces anything, without changing: To je pas. To je moja sestra. With people: To sam ja. To smo mi.",
    "ovaj, ova, ovo is this one here; taj, ta, to that one; onaj, ona, ono the one over there.",
@@ -785,7 +785,7 @@
    "options": [
     "That's my brother.",
     "That's my sister.",
-    "That's my aunt."
+    "That's very expensive."
    ],
    "answer": "That's my sister.",
    "explain": "To introduce someone or something, say to je, whatever its gender: To je moja sestra. With sam and smo: To sam ja."
@@ -1564,9 +1564,9 @@
    "kind": "meaning",
    "prompt": "To smo mi.",
    "options": [
-    "It's Ivan.",
+    "This movie is bad.",
     "It's us.",
-    "It's me."
+    "This movie is good."
    ],
    "answer": "It's us.",
    "explain": "To introduce someone or something, say to je, whatever its gender: To je moja sestra. With sam and smo: To sam ja."
@@ -1719,7 +1719,7 @@
    "kind": "meaning",
    "prompt": "Mama, to sam ja!",
    "options": [
-    "Mom, it's us!",
+    "Dad, that's Ivan!",
     "Mom, it's me!",
     "Mom, that's Ivan!"
    ],
@@ -1874,7 +1874,7 @@
    "options": [
     "It's Ana and Ivan.",
     "It's Ana and me.",
-    "It's Ana and us."
+    "It's me."
    ],
    "answer": "It's Ana and me.",
    "explain": "To introduce someone or something, say to je, whatever its gender: To je moja sestra. With sam and smo: To sam ja."
@@ -2180,7 +2180,7 @@
    "kind": "meaning",
    "prompt": "Ova kava je hladna.",
    "options": [
-    "This tea is cold.",
+    "This beer is warm.",
     "This coffee is warm.",
     "This coffee is cold."
    ],
@@ -2328,7 +2328,7 @@
    "kind": "meaning",
    "prompt": "Ovo pivo je dobro.",
    "options": [
-    "This tea is good.",
+    "This water is bad.",
     "This beer is good.",
     "This beer is bad."
    ],
@@ -2478,7 +2478,7 @@
    "options": [
     "That bag is empty.",
     "This bag is heavy.",
-    "This bag is light."
+    "The key is in this bag."
    ],
    "answer": "This bag is heavy.",
    "explain": "ovaj is this one here, taj that one, onaj the one over there. They copy the noun: ovaj auto, ova kava, ovo pivo."
@@ -2625,7 +2625,7 @@
    "prompt": "Ovaj vlak ide u Split.",
    "options": [
     "That train over there goes to Split.",
-    "This train goes to Zadar.",
+    "That train over there goes to Zadar.",
     "This train goes to Split."
    ],
    "answer": "This train goes to Split.",
@@ -2776,7 +2776,7 @@
    "options": [
     "That dog is hungry.",
     "This dog is hungry.",
-    "That dog is thirsty."
+    "This dog is thirsty."
    ],
    "answer": "That dog is hungry.",
    "explain": "ovaj is this one here, taj that one, onaj the one over there. They copy the noun: ovaj auto, ova kava, ovo pivo."
@@ -2932,7 +2932,7 @@
    "prompt": "Ta soba je mala.",
    "options": [
     "This room is small.",
-    "That room is big.",
+    "This room is big.",
     "That room is small."
    ],
    "answer": "That room is small.",
@@ -3088,9 +3088,9 @@
    "kind": "meaning",
    "prompt": "Onaj auto je moj.",
    "options": [
-    "Grandma is sitting in that restaurant over there.",
+    "Grandma is standing in that restaurant over there.",
     "That car over there is mine.",
-    "This car here is mine."
+    "Grandma is sitting in that restaurant over there."
    ],
    "answer": "That car over there is mine.",
    "explain": "auto counts as masculine: onaj auto."
@@ -3247,7 +3247,7 @@
    "kind": "meaning",
    "prompt": "Onaj hotel je preskup.",
    "options": [
-    "That hotel over there is too cheap.",
+    "This hotel here is too cheap.",
     "This hotel here is too expensive.",
     "That hotel over there is too expensive."
    ],
@@ -3849,7 +3849,7 @@
    "prompt": "Ana čita ovu knjigu.",
    "options": [
     "Ana is reading that book over there.",
-    "Ana is writing this book.",
+    "Ana is writing that book over there.",
     "Ana is reading this book."
    ],
    "answer": "Ana is reading this book.",
@@ -4296,9 +4296,9 @@
    "kind": "meaning",
    "prompt": "Ivan radi u ovom gradu.",
    "options": [
-    "We're in this restaurant tonight.",
+    "I'm in this restaurant tonight.",
     "Ivan works in this city.",
-    "Ivan works in this hotel."
+    "We're in this restaurant tonight."
    ],
    "answer": "Ivan works in this city.",
    "explain": "As objects they change like adjectives: ovu kavu, ovog psa, ovaj film. željeti (želi) is to want: Želim ovu majicu."
@@ -5217,8 +5217,8 @@
    "prompt": "Trebam drugi ključ.",
    "options": [
     "I need a different key.",
-    "That's not my key, that's a different key.",
-    "I need one more key."
+    "I'd like a different juice.",
+    "I'd like a different coffee."
    ],
    "answer": "I need a different key.",
    "explain": "još jedan is one more, drugi a different one: Još jednu kavu, molim. Želim drugu kavu."
@@ -5647,8 +5647,8 @@
    "kind": "meaning",
    "prompt": "Jutros pada kiša.",
    "options": [
+    "Ana is tired this evening.",
     "Ana is tired this morning.",
-    "It's raining this evening.",
     "It's raining this morning."
    ],
    "answer": "It's raining this morning.",
@@ -5779,7 +5779,7 @@
    "options": [
     "I'm cooking soup this morning.",
     "I'm cooking soup tonight.",
-    "She's cooking soup tonight."
+    "She's cooking soup this morning."
    ],
    "answer": "I'm cooking soup tonight.",
    "explain": "večeras is this evening, jutros this morning, noćas during the night. They need no little word."
@@ -5874,7 +5874,7 @@
    "prompt": "Večeras je hladno.",
    "options": [
     "It's cold this morning.",
-    "It's warm tonight.",
+    "It's warm this morning.",
     "It's cold tonight."
    ],
    "answer": "It's cold tonight.",
@@ -5967,9 +5967,9 @@
    "kind": "meaning",
    "prompt": "Jutros je Ana umorna.",
    "options": [
-    "Goran is tired this morning.",
+    "Goran is tired this evening.",
     "Ana is tired this morning.",
-    "Ana is tired tonight."
+    "Goran is tired this morning."
    ],
    "answer": "Ana is tired this morning.",
    "explain": "večeras is this evening, jutros this morning, noćas during the night. They need no little word."
@@ -6258,7 +6258,7 @@
    "options": [
     "My dog is sleeping in the car.",
     "Some dog is sleeping in the car.",
-    "Some dog is studying in the car."
+    "My dog is studying in the car."
    ],
    "answer": "Some dog is sleeping in the car.",
    "explain": "ovaj is this one here, taj that one, onaj the one over there. They copy the noun: ovaj auto, ova kava, ovo pivo."
@@ -6476,7 +6476,7 @@
    "prompt": "Goran želi onu crvenu jaknu.",
    "options": [
     "Goran would like that red jacket over there.",
-    "Goran would like that green jacket over there.",
+    "Goran would like this green jacket.",
     "Goran would like this red jacket."
    ],
    "answer": "Goran would like that red jacket over there.",
@@ -6640,7 +6640,7 @@
    "options": [
     "We're in this restaurant tonight.",
     "We're in that restaurant tomorrow.",
-    "I'm in this restaurant tonight."
+    "I'm in that restaurant tomorrow."
    ],
    "answer": "We're in this restaurant tonight.",
    "explain": "večeras is this evening, jutros this morning, noćas during the night. They need no little word."
@@ -7247,7 +7247,7 @@
    "kind": "meaning",
    "prompt": "Večeras želim pizzu.",
    "options": [
-    "I'd like a cake tonight.",
+    "I'd like this jacket.",
     "I'd like a pizza tonight.",
     "I'd like soup tonight."
    ],

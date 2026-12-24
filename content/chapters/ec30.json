@@ -55,7 +55,7 @@
      }
     }
    ],
-   "goal": "Order two coffees and count your sisters."
+   "goal": "Order two coffees"
   },
   {
    "id": "ec30.two-m",
@@ -107,7 +107,7 @@
      "bite": 2
     }
    ],
-   "goal": "Order two beers and say how long you've been waiting."
+   "goal": "Order two beers"
   },
   {
    "id": "ec30.adj-num",
@@ -166,7 +166,7 @@
      "bite": 2
     }
    ],
-   "goal": "Order exactly what you want."
+   "goal": "Order just enough"
   },
   {
    "id": "ec30.they-num",
@@ -225,7 +225,7 @@
      "bite": 2
     }
    ],
-   "goal": "Say what two or three of them are doing."
+   "goal": "Count the dogs"
   },
   {
    "id": "ec30.more",
@@ -282,7 +282,7 @@
      "bite": 2
     }
    ],
-   "goal": "Order another round."
+   "goal": "Order another round"
   }
  ],
  "tip": {
@@ -777,8 +777,8 @@
    "kind": "meaning",
    "prompt": "Imam dvije sestre.",
    "options": [
-    "I have one sister.",
-    "I have ten sisters.",
+    "I have two little sisters.",
+    "I have two big sisters.",
     "I have two sisters."
    ],
    "answer": "I have two sisters.",
@@ -924,8 +924,8 @@
    "prompt": "Ana ima tri mačke.",
    "options": [
     "Ana has three cats.",
-    "Ana has two cats.",
-    "Ana has nine cats."
+    "Ivana has three cats.",
+    "Ivana has four cats."
    ],
    "answer": "Ana has three cats.",
    "explain": "After 2, 3 and 4, nouns take their of-form: dvije kave, tri mačke, četiri jabuke. With feminine nouns, two is dvije."
@@ -1070,7 +1070,7 @@
    "prompt": "Vidim četiri ptice.",
    "options": [
     "I can see four birds.",
-    "I can see nine birds.",
+    "I can see four ships.",
     "I can see three birds."
    ],
    "answer": "I can see four birds.",
@@ -1515,9 +1515,9 @@
    "kind": "meaning",
    "prompt": "Imam dva brata.",
    "options": [
-    "I have three brothers.",
+    "I have two sisters.",
     "I have two brothers.",
-    "I have seven brothers."
+    "I have ten sisters."
    ],
    "answer": "I have two brothers.",
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
@@ -1662,8 +1662,8 @@
    "prompt": "Goran ima tri auta.",
    "options": [
     "Goran has three cars.",
-    "Goran has two cars.",
-    "Goran has ten cars."
+    "Goran has as many as four cars.",
+    "Goran has as many as five cars."
    ],
    "answer": "Goran has three cars.",
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
@@ -1809,7 +1809,7 @@
    "options": [
     "I can see four ships.",
     "I can see three ships.",
-    "I can see ten ships."
+    "I can see four birds."
    ],
    "answer": "I can see four ships.",
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
@@ -1954,8 +1954,8 @@
    "prompt": "Na stolu su dva tanjura.",
    "options": [
     "There are two plates on the table.",
-    "There are five plates on the table.",
-    "There's one plate on the table."
+    "I have three brothers.",
+    "I have two brothers."
    ],
    "answer": "There are two plates on the table.",
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
@@ -2264,7 +2264,7 @@
    "prompt": "Ovdje smo tri dana.",
    "options": [
     "We're here for three days.",
-    "I'm here for three days.",
+    "I'm here until three.",
     "We're here until three."
    ],
    "answer": "We're here for three days.",
@@ -2425,7 +2425,7 @@
    "prompt": "Ana spava četiri sata.",
    "options": [
     "Ana sleeps until four.",
-    "Ana sleeps for five hours.",
+    "Ana sleeps until ten.",
     "Ana sleeps for four hours."
    ],
    "answer": "Ana sleeps for four hours.",
@@ -2579,8 +2579,8 @@
    "prompt": "Dvije velike kave, molim.",
    "options": [
     "Two big coffees, please.",
-    "Two coffees, please.",
-    "Two small coffees, please."
+    "Two big beers, please.",
+    "Two small beers, please."
    ],
    "answer": "Two big coffees, please.",
    "explain": "Adjectives rhyme with the noun: dvije velike kave (-e), dva mala piva (-a)."
@@ -2727,7 +2727,7 @@
    "prompt": "Imam dvije male sestre.",
    "options": [
     "I have two big sisters.",
-    "I have four little sisters.",
+    "I have ten big sisters.",
     "I have two little sisters."
    ],
    "answer": "I have two little sisters.",
@@ -2880,7 +2880,7 @@
    "options": [
     "I can see a black cat.",
     "I can see three black cats.",
-    "I can see three white cats."
+    "I can see a white cat."
    ],
    "answer": "I can see three black cats.",
    "explain": "Adjectives rhyme with the noun: dvije velike kave (-e), dva mala piva (-a)."
@@ -3497,7 +3497,7 @@
    "options": [
     "Grandma has three big plates.",
     "Grandma has three small plates.",
-    "Grandma has nine small plates."
+    "Grandma has two big plates."
    ],
    "answer": "Grandma has three small plates.",
    "explain": "Adjectives rhyme with the noun: dvije velike kave (-e), dva mala piva (-a)."
@@ -3652,7 +3652,7 @@
    "kind": "meaning",
    "prompt": "Dva prijatelja me čekaju.",
    "options": [
-    "Two friends are waiting for us.",
+    "I'm waiting for eight friends.",
     "Two friends are waiting for me.",
     "I'm waiting for two friends."
    ],
@@ -3799,7 +3799,7 @@
    "prompt": "Dvije mačke spavaju.",
    "options": [
     "Two cats are sleeping.",
-    "Two cats are studying.",
+    "The cat is studying.",
     "The cat is sleeping."
    ],
    "answer": "Two cats are sleeping.",
@@ -4093,7 +4093,7 @@
    "prompt": "Moja dva brata žive u Splitu.",
    "options": [
     "My brother lives in Split.",
-    "My two brothers live in Zadar.",
+    "My brother lives in Zagreb.",
     "My two brothers live in Split."
    ],
    "answer": "My two brothers live in Split.",
@@ -4223,7 +4223,7 @@
    "options": [
     "Two dogs were sleeping.",
     "Two dogs are sleeping.",
-    "Two dogs were studying."
+    "Two dogs are studying."
    ],
    "answer": "Two dogs were sleeping.",
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
@@ -4532,7 +4532,7 @@
    "prompt": "Dva brata su me čekala.",
    "options": [
     "I was waiting for two brothers.",
-    "Two brothers were waiting for us.",
+    "I was waiting for four brothers.",
     "Two brothers were waiting for me."
    ],
    "answer": "Two brothers were waiting for me.",
@@ -4691,7 +4691,7 @@
    "options": [
     "Three birds are singing.",
     "Three birds were singing.",
-    "Three birds were dancing."
+    "Three birds are dancing."
    ],
    "answer": "Three birds were singing.",
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
@@ -5137,9 +5137,9 @@
    "kind": "meaning",
    "prompt": "Želim još dvije jabuke.",
    "options": [
-    "I still want an apple.",
+    "We want two apple juices.",
     "I want two more apples.",
-    "I want five more apples."
+    "We want eight apple juices."
    ],
    "answer": "I want two more apples.",
    "explain": "još before a number means more: još dvije kave. bar is at least, čak is as many as."
@@ -5290,7 +5290,7 @@
    "prompt": "Trebam bar dvije čaše.",
    "options": [
     "I need two more glasses.",
-    "I need at least four glasses.",
+    "I need seven more glasses.",
     "I need at least two glasses."
    ],
    "answer": "I need at least two glasses.",
@@ -5435,7 +5435,7 @@
    "prompt": "Goran ima čak četiri auta.",
    "options": [
     "Goran has as many as four cars.",
-    "Goran has as many as five cars.",
+    "Goran has at least nine cars.",
     "Goran has at least four cars."
    ],
    "answer": "Goran has as many as four cars.",
@@ -5576,7 +5576,7 @@
    "prompt": "Čekamo već bar dva sata.",
    "options": [
     "We've been waiting for at least two hours.",
-    "We've been waiting for at least eight hours.",
+    "We're waiting until three.",
     "We're waiting until two."
    ],
    "answer": "We've been waiting for at least two hours.",
@@ -5727,7 +5727,7 @@
    "kind": "meaning",
    "prompt": "Imate li dvije karte za koncert?",
    "options": [
-    "Do you have five tickets for the concert? (polite)",
+    "I have two brothers.",
     "Do you have two tickets for the concert? (polite)",
     "Do you have a ticket for the concert? (polite)"
    ],
@@ -5865,7 +5865,7 @@
    "options": [
     "Two bottles of water, please.",
     "Two glasses of water, please.",
-    "Two bottles of milk, please."
+    "Two glasses of juice, please."
    ],
    "answer": "Two bottles of water, please.",
    "explain": "After 2, 3 and 4, nouns take their of-form: dvije kave, tri mačke, četiri jabuke. With feminine nouns, two is dvije."
@@ -6021,7 +6021,7 @@
    "options": [
     "We want two apple juices.",
     "We want an apple juice.",
-    "We want eight apple juices."
+    "We want a salad juice."
    ],
    "answer": "We want two apple juices.",
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
@@ -6343,7 +6343,7 @@
    "options": [
     "Ana has two books for you. (to a friend)",
     "Ana has your two books. (to a friend)",
-    "Ana has your seven books. (to a friend)"
+    "Ana has five books for you. (to a friend)"
    ],
    "answer": "Ana has your two books. (to a friend)",
    "explain": "Adjectives rhyme with the noun: dvije velike kave (-e), dva mala piva (-a)."
@@ -6478,7 +6478,7 @@
    "prompt": "Dva stara prijatelja se vole.",
    "options": [
     "The old man loves his friend.",
-    "Two new friends love each other.",
+    "The new man loves his friend.",
     "Two old friends love each other."
    ],
    "answer": "Two old friends love each other.",
@@ -6635,7 +6635,7 @@
    "prompt": "Fleka je jeo tri kolača.",
    "options": [
     "Fleka is eating three cakes.",
-    "Fleka ate four cakes.",
+    "Fleka is eating seven cakes.",
     "Fleka ate three cakes."
    ],
    "answer": "Fleka ate three cakes.",
