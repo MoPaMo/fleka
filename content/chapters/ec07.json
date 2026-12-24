@@ -7173,13 +7173,30 @@
     "id": "ec07.story1",
     "hr": "Kako se zove pas?",
     "en": "What's the dog's name?",
-    "who": "baka"
+    "who": "baka",
+    "build": {
+     "tiles": [
+      "pere",
+      "voli",
+      "pas",
+      "kako",
+      "zove",
+      "se"
+     ],
+     "accept": [
+      "kako se zove pas"
+     ]
+    }
    },
    {
     "id": "ec07.story2",
     "hr": "Zove se Fleka.",
     "en": "His name is Fleka.",
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "is called",
+     "answer": "Zove"
+    }
    },
    {
     "id": "ec07.story3",
@@ -7201,7 +7218,16 @@
     "id": "ec07.story4",
     "hr": "Skoro nikad. Fleka ne voli vodu.",
     "en": "Almost never. Fleka doesn't like water.",
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "Skoro nikad. Fleka ne voli",
+     "answer": "vodu.",
+     "options": [
+      "vodu.",
+      "prozor.",
+      "ručak."
+     ]
+    }
    },
    {
     "id": "ec07.story5",
@@ -7238,8 +7264,49 @@
      ],
      "answer": "at lunchtime",
      "explain": "na ručak: for lunch."
-    }
+    },
+    "listen": true
    }
-  ]
+  ],
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Pas se",
+     "answer": "zove",
+     "after": " Fleka."
+    },
+    {
+     "before": "Fleka ne voli",
+     "answer": "vodu",
+     "after": "."
+    },
+    {
+     "before": "Fleka se vraća na",
+     "answer": "ručak",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "prozor",
+    "pere",
+    "vodu",
+    "ručak",
+    "zove"
+   ]
+  },
+  "order": {
+   "events": [
+    "Fleka ne voli vodu.",
+    "Prozor se otvara.",
+    "Fleka odlazi.",
+    "Fleka se vraća na ručak."
+   ],
+   "shown": [
+    "Fleka odlazi.",
+    "Fleka se vraća na ručak.",
+    "Fleka ne voli vodu.",
+    "Prozor se otvara."
+   ]
+  }
  }
 }

@@ -9284,7 +9284,19 @@
     "id": "ec11.story1",
     "hr": "Torta je gotova!",
     "en": "The cake is ready!",
-    "who": "baka"
+    "who": "baka",
+    "build": {
+     "tiles": [
+      "crna",
+      "je",
+      "gladna",
+      "torta",
+      "gotova"
+     ],
+     "accept": [
+      "torta je gotova"
+     ]
+    }
    },
    {
     "id": "ec11.story2",
@@ -9300,13 +9312,18 @@
      ],
      "answer": "It was in the oven too long.",
      "explain": "crna kao noć: as black as night."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec11.story3",
     "hr": "Crna? Večer je, loše vidim.",
     "en": "Black? It's evening, I can't see well.",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "badly",
+     "answer": "loše"
+    }
    },
    {
     "id": "ec11.story4",
@@ -9317,7 +9334,16 @@
    {
     "id": "ec11.story5",
     "hr": "Fleka brzo jede. Torta je teška i slatka.",
-    "en": "Fleka is eating fast. The cake is heavy and sweet."
+    "en": "Fleka is eating fast. The cake is heavy and sweet.",
+    "ending": {
+     "start": "Fleka brzo jede. Torta je teška i",
+     "answer": "slatka.",
+     "options": [
+      "slatka.",
+      "gladan.",
+      "gladna."
+     ]
+    }
    },
    {
     "id": "ec11.story6",
@@ -9335,6 +9361,46 @@
      "explain": "Fleka brzo jede: he's gobbling it up."
     }
    }
-  ]
+  ],
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Torta je",
+     "answer": "crna",
+     "after": "."
+    },
+    {
+     "before": "Ana je",
+     "answer": "gladna",
+     "after": "."
+    },
+    {
+     "before": "Fleka je",
+     "answer": "sretan",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "crna",
+    "gladan",
+    "sretan",
+    "gladna",
+    "dobra"
+   ]
+  },
+  "order": {
+   "events": [
+    "Torta je gotova.",
+    "Baka loše vidi.",
+    "Fleka brzo jede.",
+    "Fleka je sretan."
+   ],
+   "shown": [
+    "Fleka brzo jede.",
+    "Torta je gotova.",
+    "Baka loše vidi.",
+    "Fleka je sretan."
+   ]
+  }
  }
 }

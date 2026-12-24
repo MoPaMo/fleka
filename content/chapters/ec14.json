@@ -8464,13 +8464,31 @@
     "id": "ec14.story1",
     "hr": "Imam veliku ribu i hladno pivo!",
     "en": "I have a big fish and a cold beer!",
-    "who": "ivan"
+    "who": "ivan",
+    "tap": {
+     "en": "cold",
+     "answer": "hladno"
+    }
    },
    {
     "id": "ec14.story2",
     "hr": "Moj pas jako voli ribu.",
     "en": "My dog loves fish very much.",
-    "who": "ana"
+    "who": "ana",
+    "build": {
+     "tiles": [
+      "jako",
+      "moj",
+      "moja",
+      "voli",
+      "ribu",
+      "psa",
+      "pas"
+     ],
+     "accept": [
+      "moj pas jako voli ribu"
+     ]
+    }
    },
    {
     "id": "ec14.story3",
@@ -8522,14 +8540,64 @@
      ],
      "answer": "the beer",
      "explain": "Ivan pije hladno pivo."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec14.story7",
     "hr": "Pivo je moje.",
     "en": "The beer is mine.",
-    "who": "ivan"
+    "who": "ivan",
+    "ending": {
+     "start": "Pivo je",
+     "answer": "moje.",
+     "options": [
+      "moja.",
+      "moje.",
+      "moj."
+     ]
+    }
    }
-  ]
+  ],
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Ivan ima veliku",
+     "answer": "ribu",
+     "after": "."
+    },
+    {
+     "before": "Ivan vidi malog",
+     "answer": "psa",
+     "after": "."
+    },
+    {
+     "before": "Ivan pije hladno",
+     "answer": "pivo",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "pas",
+    "pivo",
+    "psa",
+    "ribu",
+    "riba"
+   ]
+  },
+  "order": {
+   "events": [
+    "Ivan ima veliku ribu.",
+    "Ivan vidi malog psa.",
+    "Fleka jede veliku ribu.",
+    "Ivan pije hladno pivo."
+   ],
+   "shown": [
+    "Ivan vidi malog psa.",
+    "Ivan pije hladno pivo.",
+    "Fleka jede veliku ribu.",
+    "Ivan ima veliku ribu."
+   ]
+  }
  }
 }

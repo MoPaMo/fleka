@@ -6959,18 +6959,32 @@
      ],
      "answer": "water",
      "explain": "Fleka nema vodu: he has no water."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec04.story3",
     "hr": "Fleka traži čašu.",
-    "en": "Fleka is looking for the glass."
+    "en": "Fleka is looking for the glass.",
+    "tap": {
+     "en": "a glass",
+     "answer": "čašu"
+    }
    },
    {
     "id": "ec04.story4",
     "hr": "Ne, Fleka! Još spavam.",
     "en": "No, Fleka! I'm still sleeping.",
-    "who": "ivan"
+    "who": "ivan",
+    "ending": {
+     "start": "Ne, Fleka! Još",
+     "answer": "spavam.",
+     "options": [
+      "pjevam.",
+      "spavam.",
+      "tražim."
+     ]
+    }
    },
    {
     "id": "ec04.story5",
@@ -6990,7 +7004,19 @@
     "id": "ec04.story6",
     "hr": "Više ne spavam.",
     "en": "I'm not sleeping anymore.",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "spavam",
+      "više",
+      "spava",
+      "još",
+      "ne"
+     ],
+     "accept": [
+      "više ne spavam"
+     ]
+    }
    },
    {
     "id": "ec04.story7",
@@ -7008,6 +7034,46 @@
      "explain": "svaki dan: every day."
     }
    }
-  ]
+  ],
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Fleka nema",
+     "answer": "vodu",
+     "after": "."
+    },
+    {
+     "before": "Fleka traži",
+     "answer": "čašu",
+     "after": "."
+    },
+    {
+     "before": "Fleka",
+     "answer": "pjeva",
+     "after": " svaki dan."
+    }
+   ],
+   "bank": [
+    "pjeva",
+    "spava",
+    "dan",
+    "čašu",
+    "vodu"
+   ]
+  },
+  "order": {
+   "events": [
+    "Ivan spava.",
+    "Fleka traži čašu.",
+    "Fleka pjeva.",
+    "Ivan više ne spava."
+   ],
+   "shown": [
+    "Fleka traži čašu.",
+    "Ivan spava.",
+    "Fleka pjeva.",
+    "Ivan više ne spava."
+   ]
+  }
  }
 }

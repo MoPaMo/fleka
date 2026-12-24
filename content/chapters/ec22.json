@@ -10585,7 +10585,19 @@
     "id": "ec22.story1",
     "hr": "Baka, imaš kolač?",
     "en": "Grandma, do you have any cake?",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "kolač",
+      "baka",
+      "kolača",
+      "imaš",
+      "nema"
+     ],
+     "accept": [
+      "baka imaš kolač"
+     ]
+    }
    },
    {
     "id": "ec22.story2",
@@ -10609,7 +10621,11 @@
     "id": "ec22.story3",
     "hr": "Ne razumijem. Tvoj kolač je uvijek na stolu!",
     "en": "I don't understand. Your cake is always on the table!",
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "always",
+     "answer": "uvijek"
+    }
    },
    {
     "id": "ec22.story4",
@@ -10633,7 +10649,8 @@
      ],
      "answer": "Fleka",
      "explain": "Evo **ga**: here he is."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec22.story6",
@@ -10657,8 +10674,57 @@
    {
     "id": "ec22.story7",
     "hr": "Fleka ne razumije pitanje.",
-    "en": "Fleka doesn't understand the question."
+    "en": "Fleka doesn't understand the question.",
+    "ending": {
+     "start": "Fleka ne razumije",
+     "answer": "pitanje.",
+     "options": [
+      "stol.",
+      "kuhinju.",
+      "pitanje."
+     ]
+    }
    }
-  ]
+  ],
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Nema",
+     "answer": "kolača",
+     "after": "."
+    },
+    {
+     "before": "Fleka spava u",
+     "answer": "kuhinji",
+     "after": "."
+    },
+    {
+     "before": "Baka daje Fleki",
+     "answer": "ribu",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "kuhinji",
+    "ribu",
+    "psa",
+    "kolač",
+    "kolača"
+   ]
+  },
+  "order": {
+   "events": [
+    "Baka, imaš kolač?",
+    "Nema kolača.",
+    "Evo ga!",
+    "Fleka ne razumije pitanje."
+   ],
+   "shown": [
+    "Evo ga!",
+    "Baka, imaš kolač?",
+    "Fleka ne razumije pitanje.",
+    "Nema kolača."
+   ]
+  }
  }
 }

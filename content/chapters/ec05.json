@@ -8325,7 +8325,20 @@
     "id": "ec05.story1",
     "hr": "Koga Fleka čeka?",
     "en": "Who is Fleka waiting for?",
-    "who": "ana"
+    "who": "ana",
+    "build": {
+     "tiles": [
+      "Fleka",
+      "čeka",
+      "Goran",
+      "koga",
+      "voli"
+     ],
+     "accept": [
+      "koga Fleka čeka",
+      "koga čeka Fleka"
+     ]
+    }
    },
    {
     "id": "ec05.story2",
@@ -8346,13 +8359,26 @@
     "id": "ec05.story3",
     "hr": "Ne, Goran nema psa. Fleka ne voli Gorana.",
     "en": "No, Goran doesn't have a dog. Fleka doesn't like Goran.",
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "Ne, Goran nema psa. Fleka ne voli",
+     "answer": "Gorana.",
+     "options": [
+      "Gorana.",
+      "kruh.",
+      "ribu."
+     ]
+    }
    },
    {
     "id": "ec05.story4",
     "hr": "Vidim baku.",
     "en": "I can see Grandma.",
-    "who": "ivan"
+    "who": "ivan",
+    "tap": {
+     "en": "I see",
+     "answer": "Vidim"
+    }
    },
    {
     "id": "ec05.story5",
@@ -8368,7 +8394,8 @@
      ],
      "answer": "Baku.",
      "explain": "Fleka čeka bak**u**: the answer keeps the object form."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec05.story6",
@@ -8386,6 +8413,44 @@
      "explain": "Baka ima ribu."
     }
    }
-  ]
+  ],
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Goran nema",
+     "answer": "psa",
+     "after": "."
+    },
+    {
+     "before": "Ivan vidi",
+     "answer": "baku",
+     "after": "."
+    },
+    {
+     "before": "Baka ima",
+     "answer": "kruh",
+     "after": " i ribu."
+    }
+   ],
+   "bank": [
+    "Koga",
+    "kruh",
+    "Gorana",
+    "psa",
+    "baku"
+   ]
+  },
+  "order": {
+   "events": [
+    "Možda Gorana.",
+    "Vidim baku.",
+    "Fleka voli baku."
+   ],
+   "shown": [
+    "Vidim baku.",
+    "Fleka voli baku.",
+    "Možda Gorana."
+   ]
+  }
  }
 }

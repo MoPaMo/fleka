@@ -8927,7 +8927,21 @@
     "id": "ec30.story2",
     "hr": "Dobar dan! Dvije kave, molim.",
     "en": "Hello! Two coffees, please.",
-    "who": "ana"
+    "who": "ana",
+    "build": {
+     "tiles": [
+      "molim",
+      "kave",
+      "dan",
+      "dva",
+      "dobar",
+      "dvije",
+      "kava"
+     ],
+     "accept": [
+      "dobar dan dvije kave molim"
+     ]
+    }
    },
    {
     "id": "ec30.story3",
@@ -8942,13 +8956,18 @@
      ],
      "answer": "three",
      "explain": "**tri** kolač**a**."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec30.story4",
     "hr": "Tri? A za koga je jedan kolač?",
     "en": "Three? And who is one cake for?",
-    "who": "goran"
+    "who": "goran",
+    "tap": {
+     "en": "whom",
+     "answer": "koga"
+    }
    },
    {
     "id": "ec30.story5",
@@ -8975,13 +8994,62 @@
     "id": "ec30.story7",
     "hr": "Tamo! Dvije žene mu daju tortu.",
     "en": "There! Two women are giving him cake.",
-    "who": "ivan"
+    "who": "ivan",
+    "ending": {
+     "start": "Tamo! Dvije žene mu daju",
+     "answer": "tortu.",
+     "options": [
+      "torta.",
+      "torte.",
+      "tortu."
+     ]
+    }
    },
    {
     "id": "ec30.story8",
     "hr": "Fleka danas ima tri nova prijatelja: dvije žene i tortu.",
     "en": "Today Fleka has three new friends: two women and a cake."
    }
-  ]
+  ],
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Ana želi dvije",
+     "answer": "kave",
+     "after": "."
+    },
+    {
+     "before": "Ivan želi tri",
+     "answer": "kolača",
+     "after": "."
+    },
+    {
+     "before": "Dvije žene daju Fleki",
+     "answer": "tortu",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "tortu",
+    "kavu",
+    "kolača",
+    "kolač",
+    "kave"
+   ]
+  },
+  "order": {
+   "events": [
+    "Želite li kavu?",
+    "I tri kolača, molim.",
+    "Gdje je Fleka?",
+    "Dvije žene mu daju tortu."
+   ],
+   "shown": [
+    "Želite li kavu?",
+    "Dvije žene mu daju tortu.",
+    "I tri kolača, molim.",
+    "Gdje je Fleka?"
+   ]
+  }
  }
 }

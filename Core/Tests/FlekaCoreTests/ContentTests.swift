@@ -229,6 +229,37 @@ final class ContentTests: XCTestCase {
         }
     }
 
+    func testStoryTasksCanBeSolved() throws {
+        for chapter in try loadChapters() {
+            let story = try XCTUnwrap(chapter.story, chapter.id)
+            let gaps = try XCTUnwrap(story.gaps, chapter.id)
+            let order = try XCTUnwrap(story.order, chapter.id)
+            for sentence in gaps.sentences { XCTAssertTrue(gaps.bank.contains(sentence.answer), chapter.id) }
+            XCTAssertGreaterThan(gaps.bank.count, gaps.sentences.count)
+            XCTAssertEqual(order.shown.sorted(), order.events.sorted(), chapter.id)
+            XCTAssertNotEqual(order.shown, order.events, chapter.id)
+            for line in story.lines {
+                XCTAssertLessThanOrEqual([line.ask != nil, line.tap != nil, line.build != nil, line.ending != nil].filter { $0 }.count, 1, line.id)
+                if line.listen == true { XCTAssertNotNil(line.ask, line.id) }
+                if let tap = line.tap {
+                    XCTAssertTrue(line.hr.split { !$0.isLetter }.map(String.init).contains(tap.answer), line.id)
+                }
+                if let build = line.build {
+                    for answer in build.accept {
+                        let words = answer.split(separator: " ").map(String.init)
+                        XCTAssertTrue(words.allSatisfy(build.tiles.contains), line.id)
+                        XCTAssertTrue(build.accepts(words), line.id)
+                    }
+                }
+                if let ending = line.ending {
+                    XCTAssertTrue(line.hr.hasSuffix(ending.answer), line.id)
+                    XCTAssertTrue(ending.options.contains(ending.answer), line.id)
+                }
+            }
+            XCTAssertEqual(story.steps, story.lines.count + 2)
+        }
+    }
+
     func testLessonsTeachOnePointAtATimeAndOnlyKnownWordsForWriting() throws {
         let chapters = try loadChapters()
         let vocabulary = Vocabulary(chapters: chapters)
