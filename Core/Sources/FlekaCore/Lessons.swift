@@ -326,7 +326,7 @@ public enum LessonPlanner {
             }
             if round == 1, let picture = picker.picture(first: Set(picker.new), seed: seed) { main.append(picture) }
             lesson = (main + mixedIn).enumerated().sorted { ($0.element.rank, $0.offset) < ($1.element.rank, $1.offset) }.map(\.element)
-            return familiar(lesson, known: learner.words, vocabulary: vocabulary)
+            return familiar(wordsFirst(lesson, known: learner.words, vocabulary: vocabulary), known: learner.words, vocabulary: vocabulary)
         case .story, .yourTurn:
             return []
         }
@@ -431,6 +431,22 @@ public enum LessonPlanner {
         case 2: return [0, 1, 2, 3]
         default: return [0, 1, 2]
         }
+    }
+
+    /// Whatever needs a word waits for the item that brings it.
+    static func wordsFirst(_ lesson: [Exercise], known: Set<String>, vocabulary: Vocabulary) -> [Exercise] {
+        var known = known, out: [Exercise] = [], waiting: [Exercise] = []
+        func isReady(_ exercise: Exercise) -> Bool {
+            (exercise.stage < 2 && exercise.type != .spot) || vocabulary.lemmas(of: exercise).allSatisfy(known.contains)
+        }
+        for exercise in lesson {
+            guard isReady(exercise) else { waiting.append(exercise); continue }
+            out.append(exercise)
+            known.formUnion(vocabulary.lemmas(of: exercise))
+            out += waiting.filter(isReady)
+            waiting.removeAll(where: isReady)
+        }
+        return out + waiting
     }
 
     /// Swaps tiles that don't belong, and that you've never met, for words you know.

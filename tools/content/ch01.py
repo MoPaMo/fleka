@@ -125,5 +125,5 @@ CH = chapter(1, [
     S("juha", "soup", "r-ije", pick=("juha", ["juha", "jua", "juka"]), bite=2),
     S("lijepo", "nice", "r-ije", pick=("lijepo", ["lijepo", "ljepo", "lepo"]), bite=2),
     X("prije", "before", "r-ije", pick=("prije", ["prije", "prje", "pre"])),
-    X("Dobar dan!", "Good day!", "r-ije", speak=True, wrong=["Dobro", "noć"], mean=["Good night!", "Good lunch!"]),
+    X("Dobar dan!", "Good day!", "r-ije", speak=True, wrong=["ručak", "noć"], mean=["Good night!", "Good lunch!"]),
 ])

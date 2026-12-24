@@ -73,17 +73,20 @@ public struct Recall: Codable, Sendable, Equatable {
     public let knew: Bool
     /// How it was asked: picking a form leaves room for a lucky guess, typing doesn't.
     public let mode: PracticeMode
+    /// How long the memory should have lasted, in days: with enough of these, the intervals can be checked against your own memory.
+    public let stability: Double?
 
-    public init(day: String, point: String, gap: Int, knew: Bool, mode: PracticeMode) {
+    public init(day: String, point: String, gap: Int, knew: Bool, mode: PracticeMode, stability: Double? = nil) {
         self.day = day
         self.point = point
         self.gap = gap
         self.knew = knew
         self.mode = mode
+        self.stability = stability.map { ($0 * 10).rounded() / 10 }
     }
 
     // Short names: there will be thousands of these in the file.
-    enum CodingKeys: String, CodingKey { case day = "d", point = "p", gap = "g", knew = "k", mode = "m" }
+    enum CodingKeys: String, CodingKey { case day = "d", point = "p", gap = "g", knew = "k", mode = "m", stability = "s" }
 }
 
 /// One day's activity, for the daily goal and quests.
@@ -422,7 +425,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
             if let state = memory[point] {
                 let last = CourseProgress.day(state.lastReview, calendar)
                 if let first = firstTries[point], let gap = CourseProgress.daysSince(last, now: now, calendar: calendar), gap >= 1 {
-                    let recall = Recall(day: today, point: point, gap: gap, knew: first.knew, mode: first.mode)
+                    let recall = Recall(day: today, point: point, gap: gap, knew: first.knew, mode: first.mode, stability: state.stability)
                     recalls.append(recall)
                     if recall.knew, gap >= CourseProgress.longGap { kept.append(recall) }
                 }
