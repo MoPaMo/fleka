@@ -8,7 +8,7 @@ colour is allowed where two parts of the same colour would run together. The ico
 Usage: python3 -I tools/art/draw_fleka.py <assets.xcassets dir>
        python3 -I tools/art/draw_fleka.py --widgets Widgets/Assets.xcassets
 Writes one image per frame: CastAna, CastAnaBlink, CastAnaTalk and so on for each of CAST_DRAW and CAST_FRAMES, Fleka's
-FLEKA_IMAGES, and the ICONS; also LaunchMascot, the LaunchBackground colour, and AppIcon.appiconset/AppIcon-1024.png.
+FLEKA_IMAGES, and the ICONS; also LaunchMascot, the LaunchBackground colour, and the APP_ICONS with their previews.
 Core/Sources/FlekaCore/Cast.swift plays the frames; its tests check that every frame it asks for is drawn.
 Needs: pip install cairocffi pillow
 """
@@ -1958,11 +1958,13 @@ def bent(ctx, rgb, tip, width, p0, p1, p2, p3, part=0.3):
     curve(ctx, tip, width, mix(d, e), (*e, *c, *p3))
 
 
-def fleka_head(ctx, frame, cap=True):
-    """Fleka's head, centred at (512, 380)."""
+def fleka_head(ctx, frame, cap=True, close=False, cropped=False):
+    """Fleka's head, centred at (512, 380). Two switches are for the app icons. close: the muzzle lies over the eyes, so
+    the white of the right one doesn't bite into it. cropped: his face runs off the edges, so there are no ears and no
+    spot or blush that an edge would cut to a sliver."""
     f = FLEKA_FRAMES[frame]
     look, mouth, lift = f.get("eyes"), f.get("mouth"), f.get("lift", 0)
-    for side in (-1, 1):
+    for side in () if cropped else (-1, 1):
         ctx.save()
         ctx.translate(512 + side * 236, 222)
         ctx.scale(side, 1)
@@ -1980,8 +1982,10 @@ def fleka_head(ctx, frame, cap=True):
         disc(ctx, F_BLACK, 408, 392, 112, 122, -14)
         disc(ctx, F_BLACK, 712, 264, 48, 42)
         disc(ctx, F_BLACK, 762, 350, 24)
-        disc(ctx, F_BLACK, 272, 540, 28)
-    disc(ctx, F_MUZZLE, 512, 514, 128, 84)
+        if not cropped:
+            disc(ctx, F_BLACK, 272, 540, 28)
+    if not close:
+        disc(ctx, F_MUZZLE, 512, 514, 128, 84)
     near, far = (418, 400, 60), (606, 400, 60)
     if look == "shut":
         shut_eye(ctx, *near, WHITE, 19)
@@ -2011,6 +2015,8 @@ def fleka_head(ctx, frame, cap=True):
             brow(ctx, F_BLACK, 584, 296, 652, 316, 19)
         elif look == "up":
             brow(ctx, F_BLACK, 576, 300, 640, 296, 19, arch=12)
+    if close:
+        disc(ctx, F_MUZZLE, 512, 514, 128, 84)
     if f.get("mouth") == "tongue":
         grin(ctx, 512, 536, 72, 64, 0, teeth=False)
         block(ctx, TONGUE, (486, 574, 10), (540, 574, 10), (542, 640, 28), (484, 640, 28))
@@ -2040,7 +2046,8 @@ def fleka_head(ctx, frame, cap=True):
     pill(ctx, WHITE, 484, 468, 502, 466, 10)
     k = f.get("blush", 1)
     disc(ctx, F_BLUSH if k == 1 else F_PINK, 318, 504, 36 * k, 22 * k)
-    disc(ctx, F_BLUSH if k == 1 else F_PINK, 706, 504, 36 * k, 22 * k)
+    if not cropped:
+        disc(ctx, F_BLUSH if k == 1 else F_PINK, 706, 504, 36 * k, 22 * k)
     if f.get("glasses"):  # round reading glasses, gold so they show on the black patch and on the white
         for x, y, r in (near, far):
             ellipse(ctx, x, y + 2, 88, 88)
@@ -2521,28 +2528,92 @@ def render_cast(path, draw, frame, width_pt, scale):
     surface.write_to_png(path)
 
 
-def render_app_icon(path):
-    size = 1024
+def icon_head(ctx, x, y, scale, degrees, frame, **switches):
+    """Fleka's head on an app icon, its centre at (x, y)."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(math.radians(degrees))
+    ctx.scale(scale, scale)
+    ctx.translate(-512, -380)
+    fleka_head(ctx, frame, **switches)
+    ctx.restore()
+
+
+def icon_wave(ctx, top, height, waves, phase, rgb):
+    ctx.move_to(0, 1024)
+    ctx.line_to(0, top)
+    for x in range(0, 1025, 8):
+        ctx.line_to(x, top + height * math.sin(x / 1024 * waves * 2 * math.pi + phase))
+    ctx.line_to(1024, 1024)
+    ctx.close_path()
+    fill(ctx, rgb)
+
+
+def app_icon_close_up(ctx):
+    """So close that his face runs off every edge: the patch, both eyes, nose, grin and the band of his cap."""
+    ctx.set_source_rgb(*F_WHITE)
+    ctx.paint()
+    icon_head(ctx, 567.6, 519.8, 2.4, -12, "happy", close=True, cropped=True)
+
+
+def app_icon_captain(ctx):
+    icon_head(ctx, 499, 530, 2.0, -9, "happy", close=True)
+
+
+def app_icon_swimmer(ctx):
+    icon_head(ctx, 500, 580, 1.42, -8, "happy", close=True)
+    icon_wave(ctx, 905, 22, 1.5, 0.4, BLUE_SH)
+
+
+def app_icon_laughing(ctx):
+    icon_head(ctx, 512, 545, 1.36, 7, "cheer")
+
+
+def app_icon_scarf(ctx):
+    ctx.save()
+    ctx.translate(512, 520)
+    ctx.scale(1.3, 1.3)
+    ctx.translate(-512, -395)
+    block(ctx, F_WHITE, (330, 600, 60), (694, 600, 60), (760, 900, 40), (264, 900, 40))
+    checker_scarf(ctx)
+    with turned(ctx, 512, 600, -7):
+        fleka_head(ctx, "idle", close=True)
+    ctx.restore()
+
+
+def app_icon_first(ctx):
+    """The icon until December 2026: his head, then two flat waves over his chin."""
+    icon_head(ctx, 512, 574.8, 1.1, 0, "happy")
+    icon_wave(ctx, 812, 18, 2.5, 0.0, BLUE_SH)
+    icon_wave(ctx, 900, 18, 2.5, 1.7, hex_rgb(0x117CB0))
+
+
+# The first is the app's own icon; you choose the others in Settings. HomeIcon in App/Views/IconPicker.swift has the
+# same names, and shows the picture called Preview + name, because an app can't show its icon sets itself.
+APP_ICONS = {"AppIcon": app_icon_close_up, "AppIconCaptain": app_icon_captain, "AppIconSwimmer": app_icon_swimmer,
+             "AppIconLaughing": app_icon_laughing, "AppIconScarf": app_icon_scarf, "AppIconFirst": app_icon_first}
+
+
+def render_app_icon(path, draw, size=1024):
     surface = cairo.ImageSurface(cairo.FORMAT_RGB24, size, size)
     ctx = cairo.Context(surface)
+    ctx.scale(size / 1024, size / 1024)
     ctx.set_source_rgb(*BLUE)
     ctx.paint()
-    # Fleka having a swim: his head, then two flat waves over his chin.
-    ctx.save()
-    ctx.translate(512, 588)
-    ctx.scale(1.1, 1.1)
-    ctx.translate(-512, -392)
-    fleka_head(ctx, "happy")
-    ctx.restore()
-    for top, rgb, phase in ((812, BLUE_SH, 0.0), (900, hex_rgb(0x117CB0), 1.7)):
-        ctx.move_to(0, size)
-        ctx.line_to(0, top)
-        for x in range(0, size + 1, 8):
-            ctx.line_to(x, top + 18 * math.sin(x / size * 2.5 * 2 * math.pi + phase))
-        ctx.line_to(size, size)
-        ctx.close_path()
-        fill(ctx, rgb)
+    draw(ctx)
     surface.write_to_png(path)
+
+
+def app_icons(assets):
+    for name, draw in APP_ICONS.items():
+        folder = os.path.join(assets, name + ".appiconset")
+        os.makedirs(folder, exist_ok=True)
+        render_app_icon(os.path.join(folder, f"{name}-1024.png"), draw)
+        with open(os.path.join(folder, "Contents.json"), "w") as f:
+            json.dump({"images": [{"filename": f"{name}-1024.png", "idiom": "universal",
+                                   "platform": "ios", "size": "1024x1024"}],
+                       "info": {"author": "xcode", "version": 1}}, f, indent=2)
+        imageset(assets, "Preview" + name, lambda path, scale, draw=draw: render_app_icon(path, draw, 80 * scale))
 
 
 def colorset(path, light, dark):
@@ -2582,13 +2653,7 @@ def main():
         widgets(sys.argv[2])
         return
     assets = sys.argv[1]
-    icon_dir = os.path.join(assets, "AppIcon.appiconset")
-    os.makedirs(icon_dir, exist_ok=True)
-    render_app_icon(os.path.join(icon_dir, "AppIcon-1024.png"))
-    with open(os.path.join(icon_dir, "Contents.json"), "w") as f:
-        json.dump({"images": [{"filename": "AppIcon-1024.png", "idiom": "universal",
-                               "platform": "ios", "size": "1024x1024"}],
-                   "info": {"author": "xcode", "version": 1}}, f, indent=2)
+    app_icons(assets)
     # Fleka: one 640 px image per frame, sharp at the 210 pt he has after a lesson.
     for name, frame in FLEKA_IMAGES.items():
         imageset(assets, name, lambda path, scale, frame=frame: render_square(

@@ -78,6 +78,8 @@ struct SettingsView: View {
                     Text("In a lesson, “Can't listen now” and “Can't speak now” pause those exercises for an hour instead.")
                 }
 
+                IconSection()
+
                 Section {
                     Toggle("Pictures in stories", isOn: $storyPictures)
                 } header: {
