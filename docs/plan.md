@@ -1,0 +1,46 @@
+# Plan: rules that last, and more talking
+
+Branch `improve/lasting-rules`, December 2026. It follows the analysis of 24 December. In short: Fleka explains grammar well, but the path lets rules fade and hardly ever has you say something of your own.
+
+## Decided by simulation
+
+A simulated learner starts at EC 10, does two steps a day and forgets at the usual rate. The slower learner keeps half of what each repetition adds. "Shaky" means a chance under 80% to recall the rule at the end of EC 30, out of 109 rules.
+
+| | Days | Reviews | Still known | Shaky rules | Slower learner |
+| --- | --- | --- | --- | --- | --- |
+| Path today | 90 | 0 | 89% | 19 | 82%, 34 shaky |
+| Review first when 4 rules are due, 4 rules a review | 118 | 55 | 93% | 5 | 88%, 16 shaky |
+| **Review first when 8 rules are due, 8 rules a review** | 104 | 27 | 93% | 3 | 89%, 13 shaky |
+
+Two decisions follow:
+
+- The review becomes the next step on the path, and each one covers eight rules instead of four. That's one review about every fourth day.
+- **Dropped: the stricter "easy" rating**, my first proposal in the analysis. On its own it changes nothing. With reviews on the path it nearly doubles them for two points more.
+
+## What gets built
+
+| # | Change | Where | Done when |
+| --- | --- | --- | --- |
+| 1 | A review is the next step once eight rules are due or one has waited a week, once a day at most. The lesson below it stays open. | `Lessons.swift`, `CourseProgress.swift`, `JourneyView.swift` | Simulation: under 5 shaky rules |
+| 2 | Opening the rule during a question counts as help: the rule comes back sooner. | `LessonModel.swift`, `CourseProgress.swift` | Core test |
+| 3 | A log of every rule you meet again, and one figure on the Me tab: how many you still knew after a week or more. | `CourseProgress.swift`, `ProfileView.swift` | Core test |
+| 4 | Croatian fixes: finished actions (*pojeo*, *ispekla*, *otišao*), "It's cold" in EC 8, right answers that were refused, the hint about second place. | `tools/content`, `AnswerChecker.swift` | All 83 variants from the analysis accepted, as a test |
+| 5 | Every lesson ends with one of its sentences said aloud. | `Lessons.swift` | Curriculum test |
+| 6 | A last step in every chapter, "Your turn": say or write something of your own, Gemini corrects it, and Grandma asks back. | `Lessons.swift`, `WritingViews.swift`, `GeminiGrader.swift` | Core tests, app builds |
+| 7 | Longer sentences with *ali*, *ili* and *jer* from EC 10 on, two in every practice round. | `tools/content`, `AnswerChecker.swift`, `Lessons.swift` | Every chapter from EC 10 has three or more |
+| 8 | The stress on word cards, where it isn't on the first syllable. | `tools/content`, `LessonParts.swift` | Checked against Easy Croatian |
+| 9 | A backup after every lesson, in a folder you pick once. | `App/Services`, `SettingsView.swift` | App builds |
+| 10 | XP for rules you still knew instead of for flawless lessons, and a quests page only when a quest is done. | `LessonModel.swift`, `LessonView.swift` | Core test |
+
+Not now: new chapters, because 181 steps are waiting from EC 10 on, and other learners.
+
+## Rules for the work
+
+- Saved progress counts finished steps, so new steps only go at the end of a chapter. Nothing you've done moves.
+- Grammar points keep their ids and order.
+- `main` stays as it is: a push there publishes a release and the course.
+- No screenshot runs. The iOS build runs on the branch only to see that the app compiles.
+
+## Expert rounds
+
+After the build, six experts go over the result three times: a learning scientist, a psychologist, a linguist, a Croatian teacher, a developer and a learner. Each round looks at real lessons, the diff and the simulation, and ends in changes. Their notes go below.

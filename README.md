@@ -20,8 +20,11 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 - A lesson brings six new words at most, and you only ever write words you've met.
 - After you've picked a new form, you type it: the sentence has a gap and names the word to start from (*brat* → *bratu*). A wrong ending is a mistake, never a typo; only slips in the rest of the word are forgiven.
 - "Is there a mistake?" wants the wrong word corrected, and about one sentence in four has nothing wrong with it.
-- The app makes two kinds of item itself (`Chapter.withSpokenItems`): a meaning to catch by ear alone, and a sentence to say with only the English on screen. Speaking comes in the second practice round and in reviews.
-- Every lesson warms up with two older items; practice rounds mix in three from earlier chapters. A short story closes the chapter.
+- The app makes two kinds of item itself (`Chapter.withSpokenItems`): a meaning to catch by ear alone, and a sentence to say with only the English on screen. Every lesson ends with one of its sentences said aloud; more speaking comes in the second practice round and in reviews.
+- Every lesson warms up with two older items; practice rounds mix in three from earlier chapters. A short story closes the chapter, and then it's your turn: you say or write something of your own, Gemini checks it, and Grandma asks back. The next chapter opens without these two.
+- Rules that are due come first on the path: once eight are, or one has waited for a week, a review of eight rules is the next step, once a day at most (`CourseProgress.reviewIsNext`). Opening a rule's card before you answer counts as help. `CourseProgress.recalls` logs whether you still knew each rule you met again.
+- Longer sentences are two shorter ones joined by *ali*, *a*, *jer* or *ili* (`J` in `tools/content/fleka.py`), and every way to say the parts counts. From EC 10 on, a practice round has two at least.
+- Word cards underline the stressed vowel where it isn't in the first syllable (`tools/content/stress.py`).
 - From EC 5 on, every other chapter has a review step on the path: 14 items on the four chapters before it, the shakiest rules first.
 - Every word can be tapped, in Croatian and in English. `tools/content/taps.py` works out which Croatian words stand behind each English one. Words you look up are kept in Practice → Words and can be exported for Anki.
 - Words a picture shows clearly have one (`tools/content/pictures.py`). "Which of these is *pas*?" comes at most once a lesson, or the other way round for a word you already know. It counts for the word, not for the rule.
@@ -34,7 +37,7 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 The app ships with a course and looks for a newer one on the `course` branch. `content/pack.json` lists every chapter and picture with its SHA-256; `build.py` raises its version whenever something changes.
 
 - To publish, merge to `main`. The course goes live once the tests pass, and the app fetches only the changed files.
-- The grammar points of a published chapter must keep their ids and order, since progress is saved as steps. The app refuses a pack that changes them; ship that with an app update.
+- The grammar points of a published chapter must keep their ids and order, since progress is saved as a number of steps. The app refuses a pack that changes them; ship that with an app update. A new kind of step goes at the end of a chapter.
 - If old apps can't read new content, raise `PACK_FORMAT` in `tools/content/fleka.py` and `ContentPack.supportedFormat` together.
 
 ## CI
