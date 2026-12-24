@@ -7,6 +7,8 @@ enum Settings {
     static let speaking = "speakingOn"
     static let listening = "listeningOn"
     static let german = "germanOn"
+    /// The trial voice, off until you switch it on.
+    static let supertonic = "supertonicOn"
     static let speakingOffUntil = "speakingOffUntil"
     static let listeningOffUntil = "listeningOffUntil"
     static let onboarded = "onboarded"

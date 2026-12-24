@@ -40,7 +40,7 @@ struct SentenceBubble: View {
                     HintText(text: text, senses: model.sentence(for: exercise)?.senses, vocabulary: model.vocabulary, newWords: model.newWords,
                              only: model.tappable(in: exercise), hidden: hidden, gap: gap, lookUp: { spoken, words in
                                  model.lookUp(words)
-                                 speaker.say(spoken)
+                                 speaker.say(spoken, by: model.speaker(for: exercise))
                              }, closed: closed)
                 }
                 if let english {
@@ -65,7 +65,7 @@ struct EnglishBubble: View {
                 HintText(english: sentence, vocabulary: model.vocabulary, newWords: model.newWords,
                          only: model.tappable(in: exercise), lookUp: { spoken, words in
                              model.lookUp(words)
-                             speaker.say(spoken)
+                             speaker.say(spoken, by: model.speaker(for: exercise))
                          }, closed: closed)
             } else {
                 Text(text)
@@ -188,10 +188,10 @@ struct ChoiceExercise: View {
     private func play() {
         let text = exercise.answer.map { Blank.fill(exercise.prompt ?? "", with: $0).sentence } ?? sentence?.hr ?? ""
         if model.isShowingFeedback || isSpelling {
-            speaker.say(text, recording: content.audioURL(for: exercise.sentence))
+            speaker.say(text, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence))
         } else {
             // Before answering, read the sentence with a pause where the gap is.
-            speaker.say((exercise.prompt ?? "").replacingOccurrences(of: Blank.marker, with: "…"))
+            speaker.say((exercise.prompt ?? "").replacingOccurrences(of: Blank.marker, with: "…"), by: model.speaker(for: exercise))
         }
     }
 
@@ -201,7 +201,7 @@ struct ChoiceExercise: View {
         let expected = Blank.fill(prompt, with: answer)
         if selected == answer {
             model.submit(correct: true)
-            speaker.say(expected.sentence, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+            speaker.say(expected.sentence, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
         } else {
             let typed = Blank.fill(prompt, with: selected)
             let result = AnswerChecker.check(typed.sentence, accepted: [expected.sentence], lexicon: model.lexicon)
@@ -277,7 +277,7 @@ struct MeaningExercise: View {
 
     private func play(slow: Bool = false) {
         guard let sentence else { return }
-        speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id), slow: slow)
+        speaker.say(sentence.hr, by: model.speaker(for: exercise), recording: content.audioURL(for: sentence.id), slow: slow)
     }
 
     private func look(_ option: String) -> OptionButton.Look {
@@ -381,7 +381,7 @@ struct BuildExercise: View {
 
     private func play(slow: Bool) {
         guard let sentence else { return }
-        speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id), slow: slow)
+        speaker.say(sentence.hr, by: model.speaker(for: exercise), recording: content.audioURL(for: sentence.id), slow: slow)
     }
 
     private func check() {
@@ -391,7 +391,7 @@ struct BuildExercise: View {
         model.submit(correct: result.accepted, solution: feedback.solution, typed: built, lines: feedback.lines,
                      result: result)
         if result.accepted {
-            speaker.say(result.closestAnswer, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+            speaker.say(result.closestAnswer, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
         }
     }
 }
@@ -458,7 +458,7 @@ struct TypeExercise: View {
 
     private func play(slow: Bool) {
         guard let sentence else { return }
-        speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id), slow: slow)
+        speaker.say(sentence.hr, by: model.speaker(for: exercise), recording: content.audioURL(for: sentence.id), slow: slow)
     }
 
     private func check() {
@@ -468,7 +468,7 @@ struct TypeExercise: View {
         model.submit(correct: result.accepted, solution: feedback.solution ?? (result.accepted ? nil : result.closestAnswer),
                      typed: text, lines: feedback.lines, result: result)
         if result.accepted && !isListening {
-            speaker.say(result.closestAnswer, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+            speaker.say(result.closestAnswer, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
         }
     }
 }
@@ -518,9 +518,9 @@ struct FillExercise: View {
 
     private func play() {
         if model.isShowingFeedback {
-            speaker.say(exercise.acceptedAnswers.first ?? "", recording: content.audioURL(for: exercise.sentence))
+            speaker.say(exercise.acceptedAnswers.first ?? "", by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence))
         } else {
-            speaker.say(prompt.replacingOccurrences(of: Blank.marker, with: "…"))
+            speaker.say(prompt.replacingOccurrences(of: Blank.marker, with: "…"), by: model.speaker(for: exercise))
         }
     }
 
@@ -533,7 +533,7 @@ struct FillExercise: View {
         let feedback = model.feedback(for: result, exercise: exercise)
         model.submit(correct: result.accepted, solution: feedback.solution, typed: typed, lines: feedback.lines, result: result)
         if result.accepted {
-            speaker.say(result.closestAnswer, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+            speaker.say(result.closestAnswer, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
         }
     }
 }
@@ -614,7 +614,7 @@ struct SpeakExercise: View {
                             EnglishBubble(exercise: exercise, text: en, model: model)
                         } else if let sentence {
                             SentenceBubble(exercise: exercise, text: sentence.hr, model: model, english: sentence.en) {
-                                speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id))
+                                speaker.say(sentence.hr, by: model.speaker(for: exercise), recording: content.audioURL(for: sentence.id))
                             }
                         }
                     }
@@ -627,6 +627,7 @@ struct SpeakExercise: View {
                             .buttonStyle(ChunkyButtonStyle(.danger, height: 64))
                         } else {
                             Button {
+                                speaker.stop()  // a sentence still on its way would cut off the microphone
                                 Task { await recognizer.start() }
                             } label: {
                                 Label(recognizer.transcript.isEmpty ? "Tap to speak" : "Say it again", systemImage: "mic.fill")
@@ -691,7 +692,7 @@ struct SpeakExercise: View {
     }
 
     private func playAnswer() {
-        speaker.say(exercise.acceptedAnswers.first ?? "", recording: content.audioURL(for: exercise.sentence), delay: 0.5)
+        speaker.say(exercise.acceptedAnswers.first ?? "", by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.5)
     }
 
     private func check() {
@@ -963,7 +964,7 @@ struct SpotExercise: View {
     }
 
     private func play(_ sentence: String) {
-        speaker.say(sentence, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+        speaker.say(sentence, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
     }
 }
 
