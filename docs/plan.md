@@ -63,3 +63,19 @@ Changed:
 - Behind English words, joined sentences are linked one half at a time. That put 27 sentences right.
 
 Left alone: "still knew" also counts a lucky pick among three. In a review most first questions have you build or write, so the figure is off by a point or so.
+
+### Round 2: the first practice round, and what a reinstall does
+
+- **Learning scientist:** "I counted. In the lessons you build, write or say 67% of the answers, in *Practice: mix it up* only 42%. After five lessons on a chapter, that's a step back."
+- **Learning scientist, again:** "And why does a review ask for *čitam* when I write that ending every day?" The simulation says it hardly does: 7% of the places in reviews go to rules you've written five times or more in the ten days before. Not worth a mechanism of its own.
+- **Developer:** "Reinstall Fleka in the evening, pick the same backup folder, and the first copy overwrites this morning's file with an empty one. The backup would destroy just what it's for. And if a copy fails, only Settings knows."
+- **Learner:** "After a reinstall I see the welcome screens. How do I get my progress back from there?"
+- **Psychologist:** "Gemini can say *wrong* and list no error. *Almost there* with nothing below it is the worst answer of all."
+- **Teacher:** "I want to hear my sentence once it's put right. The 68 joined sentences are fine; one wrong option had an aunt called *he*."
+- **Linguist:** "*profesOrica* and *televIzija* looked doubtful to me, but that's how Easy Croatian's book underlines them, so the cards agree with the course."
+
+Changed:
+
+- In the first practice round, 64% of the answers are now built or written, and every rule of the chapter comes up.
+- A copy with more lessons in it than this iPhone is never overwritten or deleted. Pick a folder with such a copy, and Fleka offers to bring it back. The welcome screen has "I have a backup", and the Me tab says so when a copy fails.
+- The verdict always fits the list of errors, and a tap reads the corrected answer aloud.

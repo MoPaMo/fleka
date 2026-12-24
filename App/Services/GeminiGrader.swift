@@ -32,13 +32,13 @@ enum GeminiGrader {
             Grading.body(answer: text, task: task, chapter: chapter, chat: chat, earlier: earlier, words: words, thinking: thinking)
         }
         do {
-            return try await send(body(thinking: true), key: key)
+            return try await send(body(thinking: true), answer: text, key: key)
         } catch GraderError.server(let detail) where detail.lowercased().contains("thinking") {
-            return try await send(body(thinking: false), key: key)
+            return try await send(body(thinking: false), answer: text, key: key)
         }
     }
 
-    private static func send(_ body: [String: Any], key: String) async throws -> GradeResult {
+    private static func send(_ body: [String: Any], answer: String, key: String) async throws -> GradeResult {
         guard let url = URL(string: "https://generativelanguage.googleapis.com/v1beta/models/\(model):generateContent") else {
             throw GraderError.unreadable
         }
@@ -66,7 +66,7 @@ enum GeminiGrader {
             default: throw GraderError.server(String(detail.prefix(240)))
             }
         }
-        guard let result = Grading.result(from: data) else { throw GraderError.unreadable }
+        guard let result = Grading.result(from: data, answer: answer) else { throw GraderError.unreadable }
         return result
     }
 }

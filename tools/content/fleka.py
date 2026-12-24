@@ -933,7 +933,9 @@ def wrong_meanings(s, others, sid):
     def fair(o):
         """She's healthy isn't a wrong reading of Ana is healthy."""
         rest = re.sub(r"^(She's|He's) ", "", o)
-        return o != en and (rest == o or not re.fullmatch(r"[A-Z]\w+ is " + re.escape(rest), en))
+        # Nor does my aunt sleep because he's tired.
+        mixed = re.search(r"\b(aunt|sister|mom|grandma|Ana|Ivana)\b.* (because|but) he\b|\b(uncle|brother|dad|Ivan|Goran)\b.* (because|but) she\b", o)
+        return o != en and not mixed and (rest == o or not re.fullmatch(r"[A-Z]\w+ is " + re.escape(rest), en))
 
     firsts = dedupe([m for m in s["mean"] + variants(en) if fair(m)])
     near = [o for o in near_meanings(s, others) if fair(o) and o not in firsts]

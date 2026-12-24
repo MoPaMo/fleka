@@ -191,6 +191,7 @@ struct WritingView: View {
 struct GradeCard: View {
     let result: GradeResult
     let typed: String
+    @EnvironmentObject private var speaker: Speaker
 
     var body: some View {
         let accent = result.isCorrect ? Theme.greenText : Theme.redText
@@ -206,7 +207,11 @@ struct GradeCard: View {
                     .foregroundStyle(accent)
             }
             if !result.isCorrect {
-                Text(corrected).font(Theme.font(19, .semibold, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    SpeakerGlyph(size: 20) { speaker.say(result.corrected) }
+                    Text(corrected).font(Theme.font(19, .semibold, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 ForEach(result.errors) { fix in
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(spacing: 6) {

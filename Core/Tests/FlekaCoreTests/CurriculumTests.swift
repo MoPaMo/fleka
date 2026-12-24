@@ -103,6 +103,9 @@ final class CurriculumTests: XCTestCase {
                 }
             case .practice(1):
                 XCTAssertTrue(kinds.isDisjoint(with: [.speak, .say]), "\(lesson.label): speaking comes in the second round")
+                // After the lessons, picking the right one of three would be a step back.
+                XCTAssertGreaterThanOrEqual(lesson.items.filter { $0.bucket >= 2 }.count, 6, "\(lesson.label): too little to build or write")
+                XCTAssertTrue(Set(lesson.chapter.grammarPoints.map(\.id)).isSubset(of: lesson.items.flatMap { $0.points ?? [] }), "\(lesson.label): a rule is missing")
             case .practice:
                 XCTAssertTrue(kinds.contains(.speak), lesson.label)
                 // Reading aloud comes before saying it unaided. EC 1 is all single words.

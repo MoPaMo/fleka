@@ -14,7 +14,7 @@ final class GradingTests: XCTestCase {
         {"corrected": "Volim kavu.", "errors": [{"wrong": "kava", "right": "kavu", "category": "case", "explanation": "volim takes A."}],
          "is_correct": false, "reply": {"en": "Me too! What are you drinking?", "hr": "I ja! Što piješ?", "start": "Pijem"}}
         """
-        let result = try XCTUnwrap(Grading.result(from: reply(json, thought: true)))
+        let result = try XCTUnwrap(Grading.result(from: reply(json, thought: true), answer: "Volim kava."))
         XCTAssertFalse(result.isCorrect)
         XCTAssertEqual(result.errors.map(\.right), ["kavu"])
         XCTAssertEqual(result.reply, .init(hr: "I ja! Što piješ?", en: "Me too! What are you drinking?", start: "Pijem"))
@@ -22,13 +22,25 @@ final class GradingTests: XCTestCase {
 
     func testATaskOnItsOwnHasNoReply() throws {
         let plain = #"{"is_correct": true, "corrected": "Volim kavu.", "errors": []}"#
-        XCTAssertNil(try XCTUnwrap(Grading.result(from: reply(plain))).reply)
+        XCTAssertNil(try XCTUnwrap(Grading.result(from: reply(plain), answer: "Volim kavu.")).reply)
         let empty = #"{"is_correct": true, "corrected": "Volim kavu.", "errors": [], "reply": {"hr": " ", "en": ""}}"#
-        XCTAssertNil(try XCTUnwrap(Grading.result(from: reply(empty))).reply, "an empty bubble")
-        XCTAssertNil(Grading.result(from: Data("oops".utf8)))
-        XCTAssertNil(Grading.result(from: try reply("not json")))
+        XCTAssertNil(try XCTUnwrap(Grading.result(from: reply(empty), answer: "Volim kavu.")).reply, "an empty bubble")
+        XCTAssertNil(Grading.result(from: Data("oops".utf8), answer: ""))
+        XCTAssertNil(Grading.result(from: try reply("not json"), answer: ""))
         XCTAssertFalse(Grading.instructions(chapter: 9, chat: nil, words: ["kava"]).contains("Baka"))
         XCTAssertNil((Grading.schema(nil)["properties"] as? [String: Any])?["reply"])
+    }
+
+    func testTheVerdictFitsTheErrors() throws {
+        func verdict(_ correct: Bool, _ corrected: String, errors: String = "", answer: String) throws -> GradeResult {
+            let json = #"{"is_correct": \#(correct), "corrected": "\#(corrected)", "errors": [\#(errors)]}"#
+            return try XCTUnwrap(Grading.result(from: reply(json), answer: answer))
+        }
+        let fix = #"{"wrong": "kava", "right": "kavu", "category": "case", "explanation": "A."}"#
+        XCTAssertTrue(try verdict(false, "Volim kavu.", answer: "volim kavu").isCorrect, "only a full stop")
+        XCTAssertFalse(try verdict(false, "Volim kavu.", answer: "volim kava").isCorrect, "changed, if without a word on why")
+        XCTAssertFalse(try verdict(true, "Volim kavu.", errors: fix, answer: "volim kava").isCorrect)
+        XCTAssertEqual(try verdict(false, "Volim kavu, pijem kavu.", errors: fix + "," + fix, answer: "volim kava, pijem kava").errors.count, 1)
     }
 
     func testTheChatFitsTheChapter() {

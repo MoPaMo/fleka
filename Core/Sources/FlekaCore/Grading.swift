@@ -161,14 +161,18 @@ public enum Grading {
     }
 
     /// The grade in the service's answer; nil if there is none. What the model thought along the way is left out.
-    public static func result(from data: Data) -> GradeResult? {
+    /// The verdict always fits the list below it: with an error it's wrong, and without one, if nothing changed, it's right.
+    public static func result(from data: Data, answer: String) -> GradeResult? {
         guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let content = (json["candidates"] as? [[String: Any]])?.first?["content"] as? [String: Any],
               let parts = content["parts"] as? [[String: Any]] else { return nil }
         let text = parts.filter { ($0["thought"] as? Bool) != true }.compactMap { $0["text"] as? String }.joined()
-        guard var result = text.data(using: .utf8).flatMap({ try? JSONDecoder().decode(GradeResult.self, from: $0) }) else { return nil }
+        guard let read = text.data(using: .utf8).flatMap({ try? JSONDecoder().decode(GradeResult.self, from: $0) }) else { return nil }
+        var seen: Set<String> = []
+        let errors = read.errors.filter { $0.wrong != $0.right && seen.insert($0.id).inserted }
+        let same = Normalizer.tokens(read.corrected) == Normalizer.tokens(answer)
         // An empty reply is none.
-        if let reply = result.reply, reply.hr.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { result.reply = nil }
-        return result
+        let reply = read.reply.flatMap { $0.hr.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
+        return GradeResult(isCorrect: errors.isEmpty && (read.isCorrect || same), corrected: read.corrected, errors: errors, reply: reply)
     }
 }

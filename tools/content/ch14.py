@@ -138,7 +138,7 @@ CH = chapter(14, [
     X("Pijem crnu kavu.", "I'm drinking black coffee.", "fem-u", pick=("crnu", ["crnu", "crna"]), mean=["I'm drinking red wine."]),
     X("Imam novog prijatelja.", "I have a new friend.", "alive", pick=("novog", ["novog", "novi"]), mean=["I have an old friend."]),
     # Two sentences in one
-    J("Moj brat spava jer je umoran.", "My brother is asleep because he's tired.", "moj", "Moj brat spava.", "Umoran je.", pick=("Moj", ["Moj", "Moja", "Mog"]), mean=["My brother isn't asleep because he's hungry."],
+    J("Moj brat spava jer je umoran.", "My brother is asleep because he's tired.", "moj", "Moj brat spava.", "Umoran je.", pick=("Moj", ["Moj", "Moja", "Mog"]), mean=["My brother isn't asleep because he's hungry.", "My brother is tired because he isn't asleep."],
       note="**je** follows **jer** at once, just like sam: jer **je** umoran."),
     J("Moj pas je mali, ali puno jede.", "My dog is small, but he eats a lot.", "moj", "Moj pas je mali.", "Puno jede.", pick=("mali", ["mali", "mala", "malog"]), alt=["Moj pas je mali, ali jede puno."], mean=["My dog is big, but he doesn't eat a lot."]),
     J("Imam novi auto, ali vozim stari.", "I have a new car, but I drive the old one.", "same", "Imam novi auto.", "Vozim stari.", pick=("novi", ["novi", "novog", "novu"]), mean=["I have an old car, but I drive the new one."]),

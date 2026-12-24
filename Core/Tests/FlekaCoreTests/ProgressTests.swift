@@ -438,4 +438,12 @@ final class ProgressTests: XCTestCase {
         XCTAssertEqual(Journey.stop(chapter: 99).town, "Stop 99")
         XCTAssertEqual(Set(Journey.stops.map(\.town)).count, Journey.stops.count, "no town twice")
     }
+
+    /// The backup never overwrites a copy with more in it: that takes the number of lessons in a file.
+    func testACopyTellsHowMuchItHolds() throws {
+        var progress = CourseProgress()
+        progress.finishLesson(chapterID: "ec01", step: 0, xp: 10, results: [:], now: Date(timeIntervalSince1970: 1_800_000_000))
+        XCTAssertEqual(CourseProgress.lessons(in: try JSONEncoder().encode(progress)), 1)
+        XCTAssertNil(CourseProgress.lessons(in: Data("{}".utf8)))
+    }
 }

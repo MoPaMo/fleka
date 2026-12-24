@@ -159,7 +159,7 @@ struct SettingsView: View {
                 } footer: {
                     Text(backupFolder == nil
                          ? "Your progress is only on this iPhone, and a reinstall deletes it. Pick a folder once, for example in iCloud Drive, and Fleka saves a copy there after every lesson."
-                         : "After a reinstall, import the newest file from this folder. Fleka keeps the last ten days you practised.")
+                         : "After a reinstall, pick this folder again and Fleka offers you the newest copy. The last ten days you practised are kept.")
                 }
 
                 Section("About") {
@@ -190,8 +190,8 @@ struct SettingsView: View {
                 do {
                     try Backup.use(folder)
                     backupFolder = Backup.folder
-                    backupState = "Saving…"
-                    store.backUp { Task { @MainActor in backupState = Self.backupState() } }
+                    backupState = "Looking for a copy…"
+                    Backup.newest { data in Task { @MainActor in found(data) } }
                 } catch {
                     message = "Fleka can't save in that folder. Try another one."
                 }
@@ -205,12 +205,17 @@ struct SettingsView: View {
                 break
             }
         }
-        .alert("Replace your progress?", isPresented: Binding(get: { pendingBackup != nil }, set: { if !$0 { pendingBackup = nil } })) {
-            Button("Replace", role: .destructive) {
+        .alert(store.progress.lessonsDone == 0 ? "Bring your progress back?" : "Replace your progress?",
+               isPresented: Binding(get: { pendingBackup != nil }, set: { if !$0 { pendingBackup = nil } })) {
+            Button(store.progress.lessonsDone == 0 ? "Bring it back" : "Replace", role: store.progress.lessonsDone == 0 ? nil : .destructive) {
                 if let backup = pendingBackup { store.replace(with: backup, chapters: content.allChapters) }
                 pendingBackup = nil
+                saveCopy()
             }
-            Button("Cancel", role: .cancel) { pendingBackup = nil }
+            Button("Cancel", role: .cancel) {
+                pendingBackup = nil
+                saveCopy()
+            }
         } message: {
             if let backup = pendingBackup {
                 Text("The file has \(backup.xp) XP, \(backup.lessonsDone) lessons and \(backup.stamps.count) stamps. Your current progress on this iPhone will be replaced.")
@@ -225,6 +230,22 @@ struct SettingsView: View {
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button("OK", role: .cancel) {}
         }
+    }
+
+    /// The newest copy in a folder you've just picked. If it holds more than this iPhone, you may want it back.
+    private func found(_ data: Data?) {
+        if let data, let copy = try? JSONDecoder().decode(CourseProgress.self, from: data), copy.lessonsDone > store.progress.lessonsDone {
+            backupState = "After the next lesson"
+            pendingBackup = copy
+        } else {
+            saveCopy()
+        }
+    }
+
+    private func saveCopy() {
+        guard Backup.folder != nil else { return }
+        backupState = "Saving…"
+        store.backUp { Task { @MainActor in backupState = Self.backupState() } }
     }
 
     /// When the last copy was made, or why it wasn't.

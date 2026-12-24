@@ -461,6 +461,12 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         return (long.filter(\.knew).count, long.count)
     }
 
+    /// How many lessons a saved copy holds; nil if it isn't one.
+    public static func lessons(in copy: Data) -> Int? {
+        struct Count: Decodable { let lessonsDone: Int }
+        return (try? JSONDecoder().decode(Count.self, from: copy))?.lessonsDone
+    }
+
     /// Kept for callers and tests that book a lesson field by field.
     public mutating func finishLesson(chapterID: String?, step: Int?, xp gained: Int, results: [String: PointResult],
                                       seen: Set<String> = [], introduced: Set<String> = [],

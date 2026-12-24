@@ -28,8 +28,8 @@ struct ProfileView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 26) {
                         header
-                        if progress.lessonsDone >= 10 && Backup.folder == nil && !store.isDemo {
-                            BackupCard { showSettings = true }
+                        if !store.isDemo && (Backup.problem != nil || (Backup.folder == nil && progress.lessonsDone >= 10)) {
+                            BackupCard(problem: Backup.problem) { showSettings = true }
                         }
                         MemoryCard(progress: progress)
                         VStack(alignment: .leading, spacing: 14) {
@@ -200,18 +200,19 @@ struct MemoryCard: View {
     }
 }
 
-/// Shown until there is a backup: a reinstall would take everything with it.
+/// Shown until there is a backup, since a reinstall would take everything with it, and when the last one didn't work.
 struct BackupCard: View {
+    let problem: String?
     let open: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("Your progress is only on this iPhone", systemImage: "externaldrive.badge.exclamationmark")
+            Label(problem == nil ? "Your progress is only on this iPhone" : "The last backup didn't work", systemImage: "externaldrive.badge.exclamationmark")
                 .font(Theme.font(17, .heavy, relativeTo: .headline)).foregroundStyle(Theme.orangeText)
-            Text("If Fleka has to be reinstalled, it's gone. Pick a folder once, and there's a copy after every lesson.")
+            Text(problem ?? "If Fleka has to be reinstalled, it's gone. Pick a folder once, and there's a copy after every lesson.")
                 .font(Theme.font(16, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("Set up the backup", action: open)
+            Button(problem == nil ? "Set up the backup" : "Open the settings", action: open)
                 .buttonStyle(OutlineButtonStyle(text: Theme.orangeText))
         }
         .card(border: Theme.orange.opacity(0.6))

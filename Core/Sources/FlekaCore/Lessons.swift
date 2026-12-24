@@ -280,9 +280,9 @@ public enum LessonPlanner {
             }
             return lesson
         case let .practice(round):
-            // Round 1 covers every rule once and may bring a few new words; round 2 is about writing and speaking: one sentence to
-            // read aloud, then some to say with only the English to go by.
-            var targets = round == 1 ? [2, 3, 3, 4, 0] : [0, 2, 3, 4, 3]
+            // Round 1 covers every rule once and may bring a few new words, and you build or write as much as in the lessons;
+            // round 2 is about writing and speaking: one sentence to read aloud, then some to say with only the English to go by.
+            var targets = round == 1 ? [2, 2, 4, 4, 0] : [0, 2, 3, 4, 3]
             let budget = round == 1 ? 4 : 0
             let pool = playable.filter { round > 1 || $0.stage < 3 }.shuffled(using: &generator).first([.fill, .say])
             var mixedIn: [Exercise] = []
@@ -296,10 +296,13 @@ public enum LessonPlanner {
             var main: [Exercise] = []
             if round == 1 {
                 for point in chapter.grammarPoints where main.count < 9 {
-                    let easy = pool.filter { ($0.points ?? []).contains(point.id) && $0.bucket <= 1 }
-                    if let exercise = picker.best(easy, budget: budget - picker.new.count, avoiding: main.map(\.kind)) {
+                    let own = pool.filter { ($0.points ?? []).contains(point.id) }
+                    // In the way that's still missing most, the easier one first.
+                    for bucket in (0...3).sorted(by: { (targets[$0], -$0) > (targets[$1], -$1) }) {
+                        guard let exercise = picker.best(own, budget: budget - picker.new.count, avoiding: main.map(\.kind), bucket: bucket) else { continue }
                         picker.take(exercise, into: &main)
-                        targets[exercise.bucket] = max(0, targets[exercise.bucket] - 1)
+                        targets[bucket] = max(0, targets[bucket] - 1)
+                        break
                     }
                 }
             }
