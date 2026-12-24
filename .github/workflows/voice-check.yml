@@ -1,51 +1,27 @@
 name: Voice check
 
-# Temporary, on this branch only: does the Swift port of Supertonic speak Croatian?
+# Temporary, on this branch only: where does Microsoft keep ONNX Runtime for iOS now?
 on:
   push:
     branches: [voice-check]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  swift:
-    runs-on: macos-15
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          git ls-remote --tags https://github.com/microsoft/onnxruntime-swift-package-manager | sed 's#.*refs/tags/##' | grep -v '{' | sort -V | tail -5
-          sysctl -n machdep.cpu.brand_string hw.ncpu
-          mkdir -p clips/supertonic-swift
-          cd tools/voicecheck/swift && swift build -c release 2>&1 | grep -E "error|warning: var|Compiling|Build" | tail -30
-          .build/release/Harness ../lines.json "$GITHUB_WORKSPACE/clips/supertonic-swift"
-      - uses: actions/upload-artifact@v4
-        with: { name: clips-supertonic-swift, path: clips/supertonic-swift }
-
-  judge:
-    needs: swift
+  look:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - uses: actions/download-artifact@v4
-        with: { name: clips-supertonic-swift, path: clips }
       - run: |
-          sudo apt-get install -yq ffmpeg > /dev/null
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "transformers<5" faster-whisper soundfile
-          mkdir -p out
-          python3 tools/voicecheck/judge.py supertonic-swift clips 2>&1 | tee out/supertonic-swift.log
-      - env:
-          TOKEN: ${{ github.token }}
-        run: |
-          cd out
-          git init -q -b ci-voice-check
-          git config user.name "fleka-bot"
-          git config user.email "fleka-bot@users.noreply.github.com"
-          git add -A
-          git commit -qm "Voice check $GITHUB_RUN_NUMBER"
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-voice-check
+          gh api repos/microsoft/onnxruntime --jq '"REPO \(.full_name) archived=\(.archived) pushed=\(.pushed_at)"' || true
+          gh api repos/microsoft/onnxruntime/releases/latest --jq '"LATEST \(.tag_name) \(.published_at)", (.assets[] | "ASSET \(.name) \(.size)")' || true
+          gh api 'search/repositories?q=onnxruntime+swift+org:microsoft' --jq '.items[] | "FOUND \(.full_name) \(.pushed_at) archived=\(.archived)"' || true
+          gh api 'orgs/microsoft/repos?per_page=1' > /dev/null || true
+          for v in 1.20.0 1.22.0 1.23.2 1.24.2 1.24.4; do for p in c objc; do
+            curl -sIL -m 20 "https://download.onnxruntime.ai/pod-archive-onnxruntime-$p-$v.zip" | tr -d '\r' | awk -v n="$p $v" '/^HTTP/{s=$2} /^[Cc]ontent-[Ll]ength/{l=$2} END{print "POD", n, s, l}'
+          done; done
+          curl -s "https://cdn.cocoapods.org/all_pods_versions_a_e_9.txt" | head -c 300 | sed 's/^/CDN /' || true
+          curl -s "https://trunk.cocoapods.org/api/v1/pods/onnxruntime-objc" | python3 -c "import json,sys; d=json.load(sys.stdin); print('TRUNK', [v['name'] for v in d['versions']][-8:], [o.get('name') for o in d.get('owners',[])])" || true
+          curl -s "https://trunk.cocoapods.org/api/v1/pods/onnxruntime-c" | python3 -c "import json,sys; d=json.load(sys.stdin); print('TRUNK c', [v['name'] for v in d['versions']][-8:])" || true
