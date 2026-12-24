@@ -58,7 +58,7 @@ def ctc_align(logp, targets, blank):
             k = s // 2
             spans[k][0] = t
             if spans[k][1] is None: spans[k][1] = t
-        s -= back[t, s]
+        s -= int(back[t, s])
     return spans
 
 

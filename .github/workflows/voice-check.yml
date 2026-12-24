@@ -7,63 +7,14 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
-  apple:
-    runs-on: macos-15
-    timeout-minutes: 15
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          say -v '?' | grep -E 'hr_|sl_|sr_' || true
-          cat > voices.swift <<'SWIFT'
-          import AVFoundation
-          for v in AVSpeechSynthesisVoice.speechVoices() where v.language.hasPrefix("hr") { print(v.identifier, v.name, v.quality.rawValue) }
-          SWIFT
-          swift voices.swift || true
-          python3 tools/voicecheck/apple.py
-      - uses: actions/upload-artifact@v4
-        with: { name: clips-apple, path: clips/apple }
-
-  gemini:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 tools/voicecheck/gemini_tts.py
-      - uses: actions/upload-artifact@v4
-        with: { name: clips-gemini, path: clips/gemini }
-
-  supertonic:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          pip install -q supertonic
-          python3 tools/voicecheck/supertonic_tts.py
-      - uses: actions/upload-artifact@v4
-        with: { name: clips-supertonic, path: clips/supertonic }
-
-  elevenlabs:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/upload-artifact@v4
-        with: { name: clips-elevenlabs, path: tools/voicecheck/elevenlabs }
-
   judge:
-    needs: [apple, gemini, supertonic, elevenlabs]
-    if: always()
     strategy:
       fail-fast: false
       matrix:
-        voice: [apple, gemini, supertonic, elevenlabs]
+        voice: [gemini]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     continue-on-error: true
@@ -72,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/download-artifact@v4
-        with: { name: "clips-${{ matrix.voice }}", path: clips }
+        with: { name: "clips-${{ matrix.voice }}", path: clips, run-id: 51659637008, github-token: "${{ github.token }}" }
       - run: |
           sudo apt-get install -yq ffmpeg > /dev/null
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
@@ -94,9 +45,9 @@ jobs:
         run: |
           grep -hE '^(##|stress off|heard wrong)' out/*.log || true
           cd out
-          git init -q -b ci-voice-check
+          git init -q -b ci-voice-check2
           git config user.name "fleka-bot"
           git config user.email "fleka-bot@users.noreply.github.com"
           git add -A
           git commit -qm "Voice check $GITHUB_RUN_NUMBER"
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-voice-check
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-voice-check2
