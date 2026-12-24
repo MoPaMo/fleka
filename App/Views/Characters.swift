@@ -151,6 +151,18 @@ struct SpeakerLine<Content: View>: View {
     }
 }
 
+private struct TypedTextKey: EnvironmentKey {
+    static let defaultValue = ""
+}
+
+extension EnvironmentValues {
+    /// What is in the answer field. Any change to it closes an open word hint.
+    var typedText: String {
+        get { self[TypedTextKey.self] }
+        set { self[TypedTextKey.self] = newValue }
+    }
+}
+
 /// A sentence whose words you can tap: dotted underlines, a bubble with the word and its meaning, and the word spoken.
 /// Croatian or English, it works the same. New words are purple; a blank shows the chosen word.
 struct HintText: View {
@@ -229,6 +241,7 @@ private struct HintWord: View {
     let tapped: () -> Void
     let closed: () -> Void
     @State private var show = false
+    @Environment(\.typedText) private var typedText
 
     var body: some View {
         if words.isEmpty {
@@ -270,6 +283,7 @@ private struct HintWord: View {
                 .presentationCompactAdaptation(.popover)
                 .presentationBackground(Theme.surface)
             }
+            .onChange(of: typedText) { _, _ in show = false }
             .onChange(of: show) { _, isShown in
                 if !isShown { closed() }
             }

@@ -16,21 +16,22 @@ struct RootView: View {
     private var progress: CourseProgress { store.progress }
 
     var body: some View {
-        TabView(selection: $router.tab) {
-            JourneyView()
-                .tag(AppRouter.Tab.journey)
-                .toolbar(.hidden, for: .tabBar)
-            PracticeView()
-                .tag(AppRouter.Tab.practice)
-                .toolbar(.hidden, for: .tabBar)
-            QuestsView()
-                .tag(AppRouter.Tab.quests)
-                .toolbar(.hidden, for: .tabBar)
-            ProfileView()
-                .tag(AppRouter.Tab.me)
-                .toolbar(.hidden, for: .tabBar)
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+        // The bar sits below the tabs: a safeAreaInset on a TabView doesn't reach their scroll views.
+        VStack(spacing: 0) {
+            TabView(selection: $router.tab) {
+                JourneyView()
+                    .tag(AppRouter.Tab.journey)
+                    .toolbar(.hidden, for: .tabBar)
+                PracticeView()
+                    .tag(AppRouter.Tab.practice)
+                    .toolbar(.hidden, for: .tabBar)
+                QuestsView()
+                    .tag(AppRouter.Tab.quests)
+                    .toolbar(.hidden, for: .tabBar)
+                ProfileView()
+                    .tag(AppRouter.Tab.me)
+                    .toolbar(.hidden, for: .tabBar)
+            }
             FlekaTabBar(selection: $router.tab, dots: [
                 .practice: dueCount > 0,
                 .quests: progress.canOpenChest(now: .now),

@@ -449,6 +449,7 @@ struct TypeExercise: View {
                 model.giveUp(solution: isListening ? sentence?.hr : exercise.acceptedAnswers.first)
             }, check: check)
         }
+        .environment(\.typedText, text)  // typing closes a word hint
         .onAppear {
             if isListening { play(slow: false) }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { focused = true }
@@ -509,6 +510,7 @@ struct FillExercise: View {
                 model.giveUp(solution: exercise.acceptedAnswers.first)
             }, check: check)
         }
+        .environment(\.typedText, text)  // typing closes a word hint
         .onAppear {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { focused = true }
         }
@@ -896,6 +898,7 @@ struct SpotExercise: View {
                 model.giveUp(solution: correctSentence, line: correction)
             }, check: check)
         }
+        .environment(\.typedText, text)  // typing closes a word hint
     }
 
     /// Opens a word for correction, with its letters already there. Another tap closes it.

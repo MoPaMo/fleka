@@ -370,7 +370,8 @@ struct FlowLayout: Layout {
                 size = subview.sizeThatFits(ProposedViewSize(width: maxWidth, height: nil))
                 size.width = min(size.width, maxWidth)
             }
-            if x > 0, x + size.width > maxWidth {
+            // Half a point of slack: placing can get a hair less than was measured, and must wrap the same.
+            if x > 0, x + size.width > maxWidth + 0.5 {
                 rows.append([])
                 x = 0
             }
