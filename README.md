@@ -21,7 +21,7 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 - After you've picked a new form, you type it: the sentence has a gap and names the word to start from (*brat* → *bratu*). A wrong ending is a mistake, never a typo; only slips in the rest of the word are forgiven.
 - "Is there a mistake?" wants the wrong word corrected, and about one sentence in four has nothing wrong with it.
 - The app makes two kinds of item itself (`Chapter.withSpokenItems`): a meaning to catch by ear alone, and a sentence to say with only the English on screen. Speaking comes in the second practice round and in reviews.
-- Every lesson warms up with two older items; practice rounds mix in three from earlier chapters. A short story closes the chapter.
+- Every lesson warms up with two older items; practice rounds mix in three from earlier chapters. A short story closes the chapter: you answer questions, pick how a line ends, build one, tap a word, listen before you read, then fill gaps and put events in order (`tools/content/story_tasks.py`).
 - From EC 5 on, every other chapter has a review step on the path: 14 items on the four chapters before it, the shakiest rules first.
 - Every word can be tapped, in Croatian and in English. `tools/content/taps.py` works out which Croatian words stand behind each English one. Words you look up are kept in Practice → Words and can be exported for Anki.
 - Words a picture shows clearly have one (`tools/content/pictures.py`). "Which of these is *pas*?" comes at most once a lesson, or the other way round for a word you already know. It counts for the word, not for the rule.
