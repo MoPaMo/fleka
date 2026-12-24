@@ -8630,7 +8630,11 @@
     "id": "ec03.story1",
     "hr": "Ana, što radiš?",
     "en": "Ana, what are you doing?",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "are you doing",
+     "answer": "radiš"
+    }
    },
    {
     "id": "ec03.story2",
@@ -8646,7 +8650,8 @@
      ],
      "answer": "Luka",
      "explain": "Čekam Luk**u**: Ana is waiting for Luka."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec03.story3",
@@ -8668,12 +8673,34 @@
     "id": "ec03.story4",
     "hr": "Što Fleka radi?",
     "en": "What is Fleka doing?",
-    "who": "ana"
+    "who": "ana",
+    "build": {
+     "tiles": [
+      "ribu",
+      "radi",
+      "radiš",
+      "što",
+      "Fleka"
+     ],
+     "accept": [
+      "što Fleka radi",
+      "što radi Fleka"
+     ]
+    }
    },
    {
     "id": "ec03.story5",
     "hr": "Fleka jede ribu.",
-    "en": "Fleka is eating the fish."
+    "en": "Fleka is eating the fish.",
+    "ending": {
+     "start": "Fleka jede",
+     "answer": "ribu.",
+     "options": [
+      "ribu.",
+      "juhu.",
+      "knjigu."
+     ]
+    }
    },
    {
     "id": "ec03.story6",
@@ -8693,6 +8720,46 @@
    }
   ],
   "scene": "ec03-scene",
-  "ending": "ec03-ending"
+  "ending": "ec03-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Ana čeka",
+     "answer": "Luku",
+     "after": "."
+    },
+    {
+     "before": "Baka traži",
+     "answer": "ribu",
+     "after": "."
+    },
+    {
+     "before": "Ana čita",
+     "answer": "knjigu",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "knjigu",
+    "juhu",
+    "ribu",
+    "večeru",
+    "Luku"
+   ]
+  },
+  "order": {
+   "events": [
+    "Ana čita knjigu.",
+    "Baka traži ribu.",
+    "Fleka jede ribu.",
+    "Baka kuha juhu."
+   ],
+   "shown": [
+    "Baka traži ribu.",
+    "Ana čita knjigu.",
+    "Baka kuha juhu.",
+    "Fleka jede ribu."
+   ]
+  }
  }
 }

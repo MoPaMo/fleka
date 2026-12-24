@@ -11395,7 +11395,22 @@
     "id": "ec10.story1",
     "hr": "Kuća je velika i stara.",
     "en": "The house is big and old.",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "nov",
+      "lijepa",
+      "kuća",
+      "je",
+      "stara",
+      "velika",
+      "i"
+     ],
+     "accept": [
+      "kuća je velika i stara",
+      "kuća je stara i velika"
+     ]
+    }
    },
    {
     "id": "ec10.story2",
@@ -11411,13 +11426,18 @@
      ],
      "answer": "the room",
      "explain": "Soba je jako lijepa."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec10.story3",
     "hr": "Kuća je jako jeftina.",
     "en": "The house is very cheap.",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "cheap",
+     "answer": "jeftina"
+    }
    },
    {
     "id": "ec10.story4",
@@ -11439,7 +11459,16 @@
     "id": "ec10.story5",
     "hr": "Vlak dolazi svaki dan. Točno u ponoć.",
     "en": "A train comes every day. At exactly midnight.",
-    "who": "baka"
+    "who": "baka",
+    "ending": {
+     "start": "Vlak dolazi svaki dan. Točno",
+     "answer": "u ponoć.",
+     "options": [
+      "u sobu.",
+      "u ponoć.",
+      "na stol."
+     ]
+    }
    },
    {
     "id": "ec10.story6",
@@ -11458,6 +11487,46 @@
    }
   ],
   "scene": "ec10-scene",
-  "ending": "ec10-ending"
+  "ending": "ec10-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Kuća je",
+     "answer": "stara",
+     "after": "."
+    },
+    {
+     "before": "Stol je",
+     "answer": "nov",
+     "after": "."
+    },
+    {
+     "before": "Soba je",
+     "answer": "lijepa",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "skupa",
+    "nov",
+    "ponoć",
+    "stara",
+    "lijepa"
+   ]
+  },
+  "order": {
+   "events": [
+    "Soba je jako lijepa!",
+    "Kuća je jako jeftina.",
+    "Vlak dolazi svaki dan.",
+    "Fleka pjeva."
+   ],
+   "shown": [
+    "Vlak dolazi svaki dan.",
+    "Soba je jako lijepa!",
+    "Fleka pjeva.",
+    "Kuća je jako jeftina."
+   ]
+  }
  }
 }

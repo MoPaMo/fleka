@@ -8622,7 +8622,16 @@
     "senses": {
      "je": "je³"
     },
-    "who": "baka"
+    "who": "baka",
+    "ending": {
+     "start": "Tko je jeo",
+     "answer": "moju ribu?",
+     "options": [
+      "mojoj ribi?",
+      "moja riba?",
+      "moju ribu?"
+     ]
+    }
    },
    {
     "id": "ec28.story2",
@@ -8646,7 +8655,22 @@
     "senses": {
      "je": "je³"
     },
-    "who": "baka"
+    "who": "baka",
+    "build": {
+     "tiles": [
+      "koga",
+      "bio",
+      "u",
+      "kuhinji",
+      "tko",
+      "bila",
+      "je"
+     ],
+     "accept": [
+      "tko je bio u kuhinji",
+      "tko je u kuhinji bio"
+     ]
+    }
    },
    {
     "id": "ec28.story4",
@@ -8655,7 +8679,11 @@
     "senses": {
      "to": "to²"
     },
-    "who": "ivana"
+    "who": "ivana",
+    "tap": {
+     "en": "outside",
+     "answer": "vani"
+    }
    },
    {
     "id": "ec28.story5",
@@ -8670,7 +8698,8 @@
      ],
      "answer": "a cat",
      "explain": "There's a cat outside."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec28.story6",
@@ -8694,6 +8723,46 @@
    }
   ],
   "scene": "ec28-scene",
-  "ending": "ec28-ending"
+  "ending": "ec28-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Fleka ne zna što se",
+     "answer": "događa",
+     "after": "."
+    },
+    {
+     "before": "",
+     "answer": "Čija",
+     "after": " je ta mačka?"
+    },
+    {
+     "before": "Tko je bio u",
+     "answer": "kuhinji",
+     "after": "?"
+    }
+   ],
+   "bank": [
+    "kuhinji",
+    "Čija",
+    "događa",
+    "pitamo",
+    "boji"
+   ]
+  },
+  "order": {
+   "events": [
+    "Tko je jeo moju ribu?",
+    "Tko je bio u kuhinji?",
+    "Čija je ta mačka?",
+    "Da ju pitamo?"
+   ],
+   "shown": [
+    "Čija je ta mačka?",
+    "Da ju pitamo?",
+    "Tko je bio u kuhinji?",
+    "Tko je jeo moju ribu?"
+   ]
+  }
  }
 }

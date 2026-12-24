@@ -11994,7 +11994,22 @@
     "id": "ec15.story1",
     "hr": "Gdje je Fleka? Nije u kući.",
     "en": "Where is Fleka? He isn't in the house.",
-    "who": "ana"
+    "who": "ana",
+    "build": {
+     "tiles": [
+      "Fleka",
+      "kući",
+      "je",
+      "kuća",
+      "gdje",
+      "u",
+      "auto",
+      "nije"
+     ],
+     "accept": [
+      "gdje je Fleka nije u kući"
+     ]
+    }
    },
    {
     "id": "ec15.story2",
@@ -12006,7 +12021,11 @@
     "id": "ec15.story3",
     "hr": "Ne, auto je prazan.",
     "en": "No, the car is empty.",
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "empty",
+     "answer": "prazan"
+    }
    },
    {
     "id": "ec15.story4",
@@ -12022,13 +12041,23 @@
      ],
      "answer": "the bag with the lunch",
      "explain": "Ručak je u torbi: lunch is in the bag."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec15.story5",
     "hr": "Vidim Fleku! Na plaži je!",
     "en": "I can see Fleka! He's at the beach!",
-    "who": "ivan"
+    "who": "ivan",
+    "ending": {
+     "start": "Vidim Fleku! Na",
+     "answer": "plaži je!",
+     "options": [
+      "plažu je!",
+      "plaža je!",
+      "plaži je!"
+     ]
+    }
    },
    {
     "id": "ec15.story6",
@@ -12062,6 +12091,46 @@
    }
   ],
   "scene": "ec15-scene",
-  "ending": "ec15-ending"
+  "ending": "ec15-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Fleka nije u",
+     "answer": "kući",
+     "after": "."
+    },
+    {
+     "before": "Ručak je u",
+     "answer": "torbi",
+     "after": "."
+    },
+    {
+     "before": "Fleka sjedi na",
+     "answer": "suncu",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "plažu",
+    "suncu",
+    "torba",
+    "kući",
+    "torbi"
+   ]
+  },
+  "order": {
+   "events": [
+    "Fleka nije u kući.",
+    "Gdje je moja torba?",
+    "Vidim Fleku!",
+    "Idem na plažu!"
+   ],
+   "shown": [
+    "Vidim Fleku!",
+    "Fleka nije u kući.",
+    "Gdje je moja torba?",
+    "Idem na plažu!"
+   ]
+  }
  }
 }

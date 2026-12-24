@@ -11229,7 +11229,11 @@
     "id": "ec29.story1",
     "hr": "Danas dolaze gosti! Kolači su već na stolu.",
     "en": "Guests are coming today! The cakes are already on the table.",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "guests",
+     "answer": "gosti"
+    }
    },
    {
     "id": "ec29.story2",
@@ -11250,13 +11254,28 @@
      ],
      "answer": "the neighbors and their dogs",
      "explain": "**Moji susjedi**, with velik**e** ps**e**."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec29.story4",
     "hr": "Fleka ne voli velike pse.",
     "en": "Fleka doesn't like big dogs.",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "veliki",
+      "velike",
+      "ne",
+      "voli",
+      "Fleka",
+      "pse",
+      "psi"
+     ],
+     "accept": [
+      "Fleka ne voli velike pse"
+     ]
+    }
    },
    {
     "id": "ec29.story5",
@@ -11282,10 +11301,59 @@
    {
     "id": "ec29.story7",
     "hr": "Fleka sada ima nove prijatelje.",
-    "en": "Fleka now has new friends."
+    "en": "Fleka now has new friends.",
+    "ending": {
+     "start": "Fleka sada ima nove",
+     "answer": "prijatelje.",
+     "options": [
+      "prijatelja.",
+      "prijatelji.",
+      "prijatelje."
+     ]
+    }
    }
   ],
   "scene": "ec29-scene",
-  "ending": "ec29-ending"
+  "ending": "ec29-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Danas dolaze",
+     "answer": "gosti",
+     "after": "."
+    },
+    {
+     "before": "Susjedi imaju velike",
+     "answer": "pse",
+     "after": "."
+    },
+    {
+     "before": "Fleka i psi jedu",
+     "answer": "kolače",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "pse",
+    "gosti",
+    "kolači",
+    "kolače",
+    "psi"
+   ]
+  },
+  "order": {
+   "events": [
+    "Danas dolaze gosti!",
+    "Gosti su ovdje!",
+    "A gdje su kolači?",
+    "Fleka sada ima nove prijatelje."
+   ],
+   "shown": [
+    "Danas dolaze gosti!",
+    "Fleka sada ima nove prijatelje.",
+    "A gdje su kolači?",
+    "Gosti su ovdje!"
+   ]
+  }
  }
 }

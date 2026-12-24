@@ -22,6 +22,7 @@ import zlib
 import alternatives
 import pictures
 import taps
+from story_tasks import STORY_TASKS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "content", "chapters")
@@ -894,6 +895,62 @@ def wrong_meanings(s, others, sid):
     return dedupe(firsts[:1] + near)[:2]
 
 
+# Words that keep their capital on a tile.
+PROPER = {"Ana", "Ivan", "Fleka", "Fleku", "Fleki", "Goran", "Gorana", "Marko", "Luka", "Luku", "Split"}
+
+
+def tiles(hr):
+    """The words of a line, without punctuation or the capital that would show which one starts a sentence."""
+    return [t if t in PROPER else t[0].lower() + t[1:] for t in words(hr)]
+
+
+def mixed(items, key):
+    """Shuffled, and never left in the order they came in."""
+    out = shuffled(items, key)
+    return out[1:] + out[:1] if out == list(items) else out
+
+
+def add_story_tasks(story, task, cid):
+    """What you do in a story (story_tasks.py): on some lines, and two things after the last one."""
+    lines = story["lines"]
+    used = [n for n, line in enumerate(lines, 1) if "ask" in line]
+    assert task["listen"] in used, f"{cid} story: listen needs a line with a question"
+    lines[task["listen"] - 1]["listen"] = True
+
+    def free(number, kind):
+        assert number not in used, f"{cid} story: line {number} has a task already ({kind})"
+        used.append(number)
+        return lines[number - 1]
+
+    number, en, word = task["tap"]
+    line = free(number, "tap")
+    assert words(line["hr"]).count(word) == 1, f"{cid} story tap: {word} in {line['hr']}"
+    line["tap"] = {"en": en, "answer": word}
+
+    number, extra, also = task["build"]
+    line = free(number, "build")
+    accept = [tiles(line["hr"])] + [tiles(other) for other in also]
+    assert all({t.lower() for t in a} <= {t.lower() for t in accept[0]} for a in accept), f"{cid} story build"
+    line["build"] = {"tiles": mixed(accept[0] + extra, f"{cid}.build"), "accept": [" ".join(a) for a in accept]}
+
+    number, ending, wrong = task["end"]
+    line = free(number, "end")
+    assert line["hr"].endswith(" " + ending) and ending not in wrong, f"{cid} story end: {line['hr']}"
+    line["ending"] = {"start": line["hr"][:-len(ending)].strip(), "answer": ending,
+                      "options": shuffled([ending, *wrong], f"{cid}.end")}
+
+    text, extra = task["gap"]
+    sentences = []
+    for sentence in re.split(r"(?<=[.?!]) +", text):
+        before, answer, after = re.fullmatch(r"([^\[]*)\[([^\]]+)\]([^\[]*)", sentence).groups()
+        sentences.append({"before": before.strip(), "answer": answer, "after": after.rstrip()})
+    answers = [s["answer"] for s in sentences]
+    assert len(set(answers + extra)) == len(answers + extra), f"{cid} story gap: a word twice in the bank"
+    story["gaps"] = {"sentences": sentences, "bank": mixed(answers + extra, f"{cid}.gap")}
+
+    story["order"] = {"events": task["order"], "shown": mixed(task["order"], f"{cid}.order")}
+
+
 def number_of(cid, hr):
     """The sentence's lasting number within its chapter."""
     known = SENTENCE_IDS.setdefault(cid, {})
@@ -1091,6 +1148,7 @@ def chapter(num, points, tip, sentences, story=None):
         for part in ("scene", "ending"):  # drawn by tools/art/draw_scenes.py
             if os.path.exists(os.path.join(PICTURES, f"{cid}-{part}.png")):
                 out["story"][part] = f"{cid}-{part}"
+        add_story_tasks(out["story"], STORY_TASKS[num], cid)
     return out
 
 

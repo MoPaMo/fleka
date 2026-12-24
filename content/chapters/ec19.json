@@ -11658,7 +11658,11 @@
     "id": "ec19.story1",
     "hr": "Fleka je u mojoj kuhinji!",
     "en": "Fleka is in my kitchen!",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "kitchen",
+     "answer": "kuhinji"
+    }
    },
    {
     "id": "ec19.story2",
@@ -11680,7 +11684,16 @@
     "id": "ec19.story3",
     "hr": "Danas nije moj pas. Danas je tvoj.",
     "en": "He isn't my dog today. Today he's yours.",
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "Danas nije moj pas. Danas je",
+     "answer": "tvoj.",
+     "options": [
+      "tvoja.",
+      "tvoje.",
+      "tvoj."
+     ]
+    }
    },
    {
     "id": "ec19.story4",
@@ -11696,13 +11709,28 @@
      ],
      "answer": "Ana and Ivan",
      "explain": "vaš: she means both of them."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec19.story5",
     "hr": "Naš pas voli bakin kolač!",
     "en": "Our dog loves Grandma's cake!",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "bakin",
+      "baka",
+      "naš",
+      "naša",
+      "pas",
+      "voli",
+      "kolač"
+     ],
+     "accept": [
+      "naš pas voli bakin kolač"
+     ]
+    }
    },
    {
     "id": "ec19.story6",
@@ -11726,6 +11754,46 @@
    }
   ],
   "scene": "ec19-scene",
-  "ending": "ec19-ending"
+  "ending": "ec19-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Fleka je u",
+     "answer": "kuhinji",
+     "after": "."
+    },
+    {
+     "before": "Fleka jede bakin",
+     "answer": "kolač",
+     "after": "."
+    },
+    {
+     "before": "Fleka voli svoju",
+     "answer": "baku",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "baka",
+    "baku",
+    "kolač",
+    "torta",
+    "kuhinji"
+   ]
+  },
+  "order": {
+   "events": [
+    "Fleka je u mojoj kuhinji!",
+    "To je Anin pas.",
+    "Vaš pas jede moj kolač!",
+    "To je i moj pas."
+   ],
+   "shown": [
+    "Fleka je u mojoj kuhinji!",
+    "To je i moj pas.",
+    "To je Anin pas.",
+    "Vaš pas jede moj kolač!"
+   ]
+  }
  }
 }

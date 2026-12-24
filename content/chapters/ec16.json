@@ -9208,12 +9208,25 @@
     "id": "ec16.story3",
     "hr": "Ja dajem baki kolač. Kolač je u torbi.",
     "en": "I'm giving Grandma a cake. The cake is in the bag.",
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "Ja dajem baki kolač. Kolač je u",
+     "answer": "torbi.",
+     "options": [
+      "torbu.",
+      "torba.",
+      "torbi."
+     ]
+    }
    },
    {
     "id": "ec16.story4",
     "hr": "Fleka čeka. Fleka jako voli kolač.",
-    "en": "Fleka is waiting. Fleka loves cake very much."
+    "en": "Fleka is waiting. Fleka loves cake very much.",
+    "tap": {
+     "en": "is waiting",
+     "answer": "čeka"
+    }
    },
    {
     "id": "ec16.story5",
@@ -9229,13 +9242,27 @@
      ],
      "answer": "the book",
      "explain": "Hvala na knjizi: thanks for the book. The cake is missing."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec16.story6",
     "hr": "Torba je prazna. Fleka!",
     "en": "The bag is empty. Fleka!",
-    "who": "ana"
+    "who": "ana",
+    "build": {
+     "tiles": [
+      "Fleka",
+      "prazna",
+      "je",
+      "puna",
+      "torbi",
+      "torba"
+     ],
+     "accept": [
+      "torba je prazna Fleka"
+     ]
+    }
    },
    {
     "id": "ec16.story7",
@@ -9259,6 +9286,46 @@
    }
   ],
   "scene": "ec16-scene",
-  "ending": "ec16-ending"
+  "ending": "ec16-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Ivan daje baki",
+     "answer": "knjigu",
+     "after": "."
+    },
+    {
+     "before": "Kolač je u",
+     "answer": "torbi",
+     "after": "."
+    },
+    {
+     "before": "Baka se smije",
+     "answer": "Fleki",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "Fleka",
+    "knjigu",
+    "baka",
+    "Fleki",
+    "torbi"
+   ]
+  },
+  "order": {
+   "events": [
+    "Danas idemo baki.",
+    "Ja dajem baki knjigu.",
+    "Torba je prazna.",
+    "Baka se smije Fleki."
+   ],
+   "shown": [
+    "Ja dajem baki knjigu.",
+    "Torba je prazna.",
+    "Baka se smije Fleki.",
+    "Danas idemo baki."
+   ]
+  }
  }
 }

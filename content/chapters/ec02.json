@@ -6720,7 +6720,11 @@
    {
     "id": "ec02.story1",
     "hr": "Ana čita. Ivan kuha.",
-    "en": "Ana is reading. Ivan is cooking."
+    "en": "Ana is reading. Ivan is cooking.",
+    "tap": {
+     "en": "is cooking",
+     "answer": "kuha"
+    }
    },
    {
     "id": "ec02.story2",
@@ -6736,12 +6740,25 @@
      ],
      "answer": "reading",
      "explain": "Ja čitam: I'm reading."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec02.story3",
     "hr": "Goran već jede.",
-    "en": "Goran is already eating."
+    "en": "Goran is already eating.",
+    "build": {
+     "tiles": [
+      "Goran",
+      "već",
+      "još",
+      "jede",
+      "spava"
+     ],
+     "accept": [
+      "Goran već jede"
+     ]
+    }
    },
    {
     "id": "ec02.story4",
@@ -6761,7 +6778,16 @@
    {
     "id": "ec02.story5",
     "hr": "Fleka trči. Fleka jede.",
-    "en": "Fleka is running. Fleka is eating."
+    "en": "Fleka is running. Fleka is eating.",
+    "ending": {
+     "start": "Fleka trči.",
+     "answer": "Fleka jede.",
+     "options": [
+      "Fleka kuha.",
+      "Fleka jede.",
+      "Fleka čita."
+     ]
+    }
    },
    {
     "id": "ec02.story6",
@@ -6780,6 +6806,46 @@
    }
   ],
   "scene": "ec02-scene",
-  "ending": "ec02-ending"
+  "ending": "ec02-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Ana",
+     "answer": "čita",
+     "after": "."
+    },
+    {
+     "before": "Marko još",
+     "answer": "spava",
+     "after": "."
+    },
+    {
+     "before": "Goran",
+     "answer": "plače",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "plače",
+    "kuha",
+    "čita",
+    "trči",
+    "spava"
+   ]
+  },
+  "order": {
+   "events": [
+    "Ana čita.",
+    "Goran jede.",
+    "Fleka jede.",
+    "Goran plače."
+   ],
+   "shown": [
+    "Ana čita.",
+    "Fleka jede.",
+    "Goran jede.",
+    "Goran plače."
+   ]
+  }
  }
 }

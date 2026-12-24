@@ -11913,7 +11913,20 @@
     "id": "ec25.story1",
     "hr": "Gdje su moje naočale?",
     "en": "Where are my glasses?",
-    "who": "baka"
+    "who": "baka",
+    "build": {
+     "tiles": [
+      "naočale",
+      "moja",
+      "moje",
+      "gdje",
+      "su",
+      "je"
+     ],
+     "accept": [
+      "gdje su moje naočale"
+     ]
+    }
    },
    {
     "id": "ec25.story2",
@@ -11922,7 +11935,11 @@
     "senses": {
      "su": "su³"
     },
-    "who": "ivan"
+    "who": "ivan",
+    "tap": {
+     "en": "yesterday",
+     "answer": "Jučer"
+    }
    },
    {
     "id": "ec25.story3",
@@ -11937,7 +11954,8 @@
      ],
      "answer": "The door is open.",
      "explain": "Vrata su otvoren**a**: one door, but plural."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec25.story4",
@@ -11984,10 +12002,59 @@
     "en": "Fleka and the cats love each other.",
     "senses": {
      "se": "se²"
+    },
+    "ending": {
+     "start": "Fleka i mačke se",
+     "answer": "vole.",
+     "options": [
+      "volim.",
+      "voli.",
+      "vole."
+     ]
     }
    }
   ],
   "scene": "ec25-scene",
-  "ending": "ec25-ending"
+  "ending": "ec25-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Naočale",
+     "answer": "su",
+     "after": " bile na stolu."
+    },
+    {
+     "before": "Vrata su",
+     "answer": "otvorena",
+     "after": "."
+    },
+    {
+     "before": "Fleka i mačke se",
+     "answer": "vole",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "su",
+    "je",
+    "vole",
+    "voli",
+    "otvorena"
+   ]
+  },
+  "order": {
+   "events": [
+    "Gdje su moje naočale?",
+    "Vrata su otvorena!",
+    "Čije su te mačke?",
+    "Fleka ima moje naočale!"
+   ],
+   "shown": [
+    "Vrata su otvorena!",
+    "Fleka ima moje naočale!",
+    "Gdje su moje naočale?",
+    "Čije su te mačke?"
+   ]
+  }
  }
 }

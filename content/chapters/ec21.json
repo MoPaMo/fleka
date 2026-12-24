@@ -10546,13 +10546,28 @@
      ],
      "answer": "at the beach",
      "explain": "**s** plaž**e**: back from the beach."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec21.story3",
     "hr": "Ne! Dolazi iz moje kuhinje!",
     "en": "No! He's coming from my kitchen!",
-    "who": "baka"
+    "who": "baka",
+    "build": {
+     "tiles": [
+      "kolač",
+      "moja",
+      "iz",
+      "kuhinje",
+      "dolazi",
+      "ne",
+      "moje"
+     ],
+     "accept": [
+      "ne dolazi iz moje kuhinje"
+     ]
+    }
    },
    {
     "id": "ec21.story4",
@@ -10574,13 +10589,26 @@
     "id": "ec21.story5",
     "hr": "Fleka uvijek jede prije ručka.",
     "en": "Fleka always eats before lunch.",
-    "who": "ivan"
+    "who": "ivan",
+    "tap": {
+     "en": "before",
+     "answer": "prije"
+    }
    },
    {
     "id": "ec21.story6",
     "hr": "I poslije ručka.",
     "en": "And after lunch.",
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "I poslije",
+     "answer": "ručka.",
+     "options": [
+      "ručku.",
+      "ručak.",
+      "ručka."
+     ]
+    }
    },
    {
     "id": "ec21.story7",
@@ -10601,6 +10629,46 @@
    }
   ],
   "scene": "ec21-scene",
-  "ending": "ec21-ending"
+  "ending": "ec21-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Fleka dolazi iz",
+     "answer": "kuhinje",
+     "after": "."
+    },
+    {
+     "before": "Baka traži kolač od",
+     "answer": "jabuke",
+     "after": "."
+    },
+    {
+     "before": "Fleka jede od",
+     "answer": "jutra",
+     "after": " do večeri."
+    }
+   ],
+   "bank": [
+    "kuhinje",
+    "ručka",
+    "jutra",
+    "jabuka",
+    "jabuke"
+   ]
+  },
+  "order": {
+   "events": [
+    "Dolazi s plaže.",
+    "Dolazi iz moje kuhinje!",
+    "Gdje je moj kolač od jabuke?",
+    "Fleka jede od jutra do večeri."
+   ],
+   "shown": [
+    "Gdje je moj kolač od jabuke?",
+    "Fleka jede od jutra do večeri.",
+    "Dolazi s plaže.",
+    "Dolazi iz moje kuhinje!"
+   ]
+  }
  }
 }

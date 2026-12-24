@@ -6520,24 +6520,53 @@
      ],
      "answer": "Only with a good jacket.",
      "explain": "Cold, rain and wind."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec08.story3",
     "hr": "Fleka ide van svaki dan.",
     "en": "Fleka goes out every day.",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "svaki",
+      "Fleka",
+      "vani",
+      "ide",
+      "van",
+      "dan",
+      "pada"
+     ],
+     "accept": [
+      "Fleka ide van svaki dan",
+      "Fleka svaki dan ide van"
+     ]
+    }
    },
    {
     "id": "ec08.story4",
     "hr": "Danas ne. Danas je stvarno hladno.",
     "en": "Not today. Today it's really cold.",
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "really",
+     "answer": "stvarno"
+    }
    },
    {
     "id": "ec08.story5",
     "hr": "Fleka otvara prozor.",
-    "en": "Fleka is opening the window."
+    "en": "Fleka is opening the window.",
+    "ending": {
+     "start": "Fleka otvara",
+     "answer": "prozor.",
+     "options": [
+      "vjetar.",
+      "kišu.",
+      "prozor."
+     ]
+    }
    },
    {
     "id": "ec08.story6",
@@ -6572,6 +6601,44 @@
    }
   ],
   "scene": "ec08-scene",
-  "ending": "ec08-ending"
+  "ending": "ec08-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Vani je",
+     "answer": "hladno",
+     "after": "."
+    },
+    {
+     "before": "Pada",
+     "answer": "kiša",
+     "after": "."
+    },
+    {
+     "before": "Fleka otvara",
+     "answer": "prozor",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "toplo",
+    "vjetar",
+    "prozor",
+    "kiša",
+    "hladno"
+   ]
+  },
+  "order": {
+   "events": [
+    "Pada kiša.",
+    "Fleka otvara prozor.",
+    "Unutra više nije toplo."
+   ],
+   "shown": [
+    "Unutra više nije toplo.",
+    "Pada kiša.",
+    "Fleka otvara prozor."
+   ]
+  }
  }
 }

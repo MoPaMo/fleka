@@ -9732,7 +9732,8 @@
      ],
      "answer": "if Fleka has eaten",
      "explain": "**Je li** jeo: did he eat?"
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec26.story3",
@@ -9741,7 +9742,23 @@
     "senses": {
      "jesi": "jesi³"
     },
-    "who": "ana"
+    "who": "ana",
+    "build": {
+     "tiles": [
+      "je",
+      "ga",
+      "ribu",
+      "ne",
+      "mu",
+      "znam",
+      "jesi",
+      "li",
+      "davao"
+     ],
+     "accept": [
+      "ne znam jesi li mu davao ribu"
+     ]
+    }
    },
    {
     "id": "ec26.story4",
@@ -9765,7 +9782,16 @@
     "senses": {
      "je": "je³"
     },
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "Je li mu baka",
+     "answer": "davala kolač?",
+     "options": [
+      "davao kolač?",
+      "davali kolač?",
+      "davala kolač?"
+     ]
+    }
    },
    {
     "id": "ec26.story6",
@@ -9780,7 +9806,11 @@
     "senses": {
      "ti": "ti²"
     },
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "still",
+     "answer": "još"
+    }
    },
    {
     "id": "ec26.story8",
@@ -9789,6 +9819,46 @@
    }
   ],
   "scene": "ec26-scene",
-  "ending": "ec26-ending"
+  "ending": "ec26-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Ivan",
+     "answer": "je",
+     "after": " davao Fleki ribu."
+    },
+    {
+     "before": "Baka je davala Fleki",
+     "answer": "kolač",
+     "after": "."
+    },
+    {
+     "before": "Fleka je uvijek",
+     "answer": "gladan",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "gladan",
+    "jesi",
+    "kolač",
+    "gladna",
+    "je"
+   ]
+  },
+  "order": {
+   "events": [
+    "Fleka, jesi li gladan?",
+    "Jesi li mu davao ribu?",
+    "Je li mu baka davala kolač?",
+    "Fleka je uvijek gladan."
+   ],
+   "shown": [
+    "Je li mu baka davala kolač?",
+    "Fleka je uvijek gladan.",
+    "Jesi li mu davao ribu?",
+    "Fleka, jesi li gladan?"
+   ]
+  }
  }
 }

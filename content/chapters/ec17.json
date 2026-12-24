@@ -9680,13 +9680,23 @@
      ],
      "answer": "the language",
      "explain": "Ne govori njemački: she doesn't speak German."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec17.story3",
     "hr": "Dobro sam! Sjedim u malom restoranu.",
     "en": "I'm fine! I'm sitting in a small restaurant.",
-    "who": "baka"
+    "who": "baka",
+    "ending": {
+     "start": "Dobro sam! Sjedim u malom",
+     "answer": "restoranu.",
+     "options": [
+      "restoranu.",
+      "restoran.",
+      "stolu."
+     ]
+    }
    },
    {
     "id": "ec17.story4",
@@ -9698,7 +9708,11 @@
     "id": "ec17.story5",
     "hr": "Ne znam. Imam sliku!",
     "en": "I don't know. I have a picture!",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "a picture",
+     "answer": "sliku"
+    }
    },
    {
     "id": "ec17.story6",
@@ -9719,7 +9733,20 @@
     "id": "ec17.story7",
     "hr": "Šaljem Fleki sliku.",
     "en": "I'm sending Fleka a picture.",
-    "who": "baka"
+    "who": "baka",
+    "build": {
+     "tiles": [
+      "Fleka",
+      "Fleki",
+      "sliku",
+      "slici",
+      "šaljem"
+     ],
+     "accept": [
+      "šaljem Fleki sliku",
+      "šaljem sliku Fleki"
+     ]
+    }
    },
    {
     "id": "ec17.story8",
@@ -9738,6 +9765,46 @@
    }
   ],
   "scene": "ec17-scene",
-  "ending": "ec17-ending"
+  "ending": "ec17-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Baka je u velikom",
+     "answer": "gradu",
+     "after": "."
+    },
+    {
+     "before": "Baka sjedi u",
+     "answer": "restoranu",
+     "after": "."
+    },
+    {
+     "before": "Na slici je velika",
+     "answer": "riba",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "restoranu",
+    "slici",
+    "riba",
+    "ribu",
+    "gradu"
+   ]
+  },
+  "order": {
+   "events": [
+    "Sjedim u malom restoranu.",
+    "Imam sliku!",
+    "Uskoro je riba na stolu.",
+    "Fleka gleda sliku i plače."
+   ],
+   "shown": [
+    "Fleka gleda sliku i plače.",
+    "Sjedim u malom restoranu.",
+    "Uskoro je riba na stolu.",
+    "Imam sliku!"
+   ]
+  }
  }
 }

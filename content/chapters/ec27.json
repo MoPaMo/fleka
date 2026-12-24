@@ -9256,7 +9256,23 @@
     "id": "ec27.story1",
     "hr": "Fleka ne jede! Boli li ga trbuh?",
     "en": "Fleka isn't eating! Does his stomach hurt?",
-    "who": "baka"
+    "who": "baka",
+    "build": {
+     "tiles": [
+      "zub",
+      "ne",
+      "li",
+      "Fleka",
+      "jede",
+      "trbuh",
+      "ga",
+      "mu",
+      "boli"
+     ],
+     "accept": [
+      "Fleka ne jede boli li ga trbuh"
+     ]
+    }
    },
    {
     "id": "ec27.story2",
@@ -9271,13 +9287,18 @@
      ],
      "answer": "a tooth",
      "explain": "Boli **ga** zub: his tooth hurts."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec27.story3",
     "hr": "Uši su mu hladne, a nos mu je mokar.",
     "en": "His ears are cold, and his nose is wet.",
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "ears",
+     "answer": "Uši"
+    }
    },
    {
     "id": "ec27.story4",
@@ -9322,10 +9343,59 @@
    {
     "id": "ec27.story7",
     "hr": "Sada Fleku stvarno boli trbuh.",
-    "en": "Now Fleka's stomach really hurts."
+    "en": "Now Fleka's stomach really hurts.",
+    "ending": {
+     "start": "Sada Fleku stvarno boli",
+     "answer": "trbuh.",
+     "options": [
+      "trbuh.",
+      "zub.",
+      "nos."
+     ]
+    }
    }
   ],
   "scene": "ec27-scene",
-  "ending": "ec27-ending"
+  "ending": "ec27-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Možda ga boli",
+     "answer": "zub",
+     "after": "."
+    },
+    {
+     "before": "Nos mu je",
+     "answer": "mokar",
+     "after": "."
+    },
+    {
+     "before": "Usta su mu",
+     "answer": "crvena",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "hladne",
+    "mokar",
+    "prljave",
+    "zub",
+    "crvena"
+   ]
+  },
+  "order": {
+   "events": [
+    "Boli li ga trbuh?",
+    "Uši su mu hladne.",
+    "Usta su mu crvena!",
+    "Sada Fleku stvarno boli trbuh."
+   ],
+   "shown": [
+    "Sada Fleku stvarno boli trbuh.",
+    "Boli li ga trbuh?",
+    "Uši su mu hladne.",
+    "Usta su mu crvena!"
+   ]
+  }
  }
 }
