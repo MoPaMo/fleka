@@ -166,7 +166,7 @@ CH = chapter(23, [
     X("Dosta nam je kiše.", "We've had enough of the rain.", "enough", pick=("kiše", ["kiše", "kiša"]), mean=["There's enough rain."], sense=ENOUGH),
     # Two sentences in one
     J("Hladno mi je jer nemam jaknu.", "I'm cold because I don't have a jacket.", "cold", "Hladno mi je.", "Nemam jaknu.", pick=("mi", ["mi", "me", "sam"]), mean=["I'm not cold because I have a jacket."]),
-    J("Ne idem na posao jer mi je loše.", "I'm not going to work because I feel sick.", "bored", "Ne idem na posao.", "Loše mi je.", alt=["Ne idem na posao jer se loše osjećam.", "Ne idem na posao jer se osjećam loše."], pick=("mi", ["mi", "me", "se"]), mean=["I'm going to work, but I feel sick."],
+    J("Ne idem na posao jer mi je loše.", "I'm not going to work because I feel sick.", "bored", "Ne idem na posao.", "Loše mi je.", alt=["Ne idem na posao jer se loše osjećam.", "Ne idem na posao jer se osjećam loše."], pick=("mi", ["mi", "me", "se"]), mean=["I'm going to work, but I feel sick."], sense=SICK,
       note="Both little words follow **jer**: jer **mi je** loše."),
     J("Nedostaješ mi, ali vidimo se sutra.", "I miss you, but see you tomorrow. (to a friend)", "miss", "Nedostaješ mi.", "Vidimo se sutra.", pick=("mi", ["mi", "me", "te"]), mean=["You miss me, but see you tomorrow. (to a friend)"]),
 ], Story("Kako se osjeća Fleka?", "How does Fleka feel?",

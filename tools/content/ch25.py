@@ -167,7 +167,7 @@ CH = chapter(25, [
     # Two sentences in one
     J("Mama i tata rade, a ja spavam.", "Mom and Dad are working, but I'm asleep.", "they", "Mama i tata rade.", "Ja spavam.", pick=("rade", ["rade", "radi", "radim"]), mean=["Mom and Dad are asleep, but I'm working."]),
     J("Ne čitam jer nemam svoje naočale.", "I'm not reading because I don't have my glasses.", "only-pl", "Ne čitam.", "Nemam svoje naočale.", pick=("svoje", ["svoje", "svoj", "svoju"]), alt=["Ne čitam jer nemam naočale.", "Ne čitam jer nemam moje naočale."], mean=["I'm not reading because I don't have my book."]),
-    J("Mačke su gladne jer nema ribe.", "The cats are hungry because there's no fish.", "adj-pl", "Mačke su gladne.", "Nema ribe.", pick=("gladne", ["gladne", "gladna", "gladni"]), mean=["The cats aren't hungry because there's fish."]),
+    J("Mačke su gladne jer nema ribe.", "The cats are hungry because there's no fish.", "adj-pl", "Mačke su gladne.", "Nema ribe.", pick=("gladne", ["gladne", "gladna", "gladni"]), mean=["The cats aren't hungry because there's fish."], sense={"nema": "nema²"}),
 ], Story("Fleka i mačke", "Fleka and the cats",
     L("baka", "Gdje su moje naočale?", "Where are my glasses?"),
     L("ivan", "Jučer su bile na stolu.", "They were on the table yesterday."),

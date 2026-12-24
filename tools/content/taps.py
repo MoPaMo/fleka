@@ -99,7 +99,11 @@ jako: hard, pouring, a lot
 tek: until
 crn: red
 odličan: great, really well
-bojati: afraid
+bojati: afraid, scared
+spavati: is asleep, asleep
+glava: headache
+boljeti: headache
+strašno: awfully
 možda: might
 već: early
 plav: blond

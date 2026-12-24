@@ -268,16 +268,16 @@ public enum LessonPlanner {
                 main += picker.bite(from: pool.filter { $0.part == bite }, slots: slots(bites: bites), budget: budget, earlier: main)
             }
             let spoken = playable.filter { $0.stage == 3 && $0.extra != true && ($0.points ?? []).contains(point.id) }
-            var closing = picker.closing(from: pool, length: spoken.isEmpty ? 3 : 2)
-            if let aloud = picker.aloud(from: spoken, butNot: closing.last?.sentence) { picker.take(aloud, into: &closing) }
+            let closing = picker.closing(from: pool, length: spoken.isEmpty ? 3 : 2)
             let fresh = Set(picker.new)
             let picture = picker.picture(first: fresh, seed: seed)
             lesson = warmup + main + (picture.map { [$0] } ?? []) + closing
-            lesson = familiar(lesson, known: learner.words, vocabulary: vocabulary)
+            lesson = apart(familiar(lesson, known: learner.words, vocabulary: vocabulary))
+            if let aloud = picker.aloud(from: spoken, butNot: lesson.last?.sentence) { picker.take(aloud, into: &lesson) }
             if let match = matchRound(for: main, first: fresh, vocabulary: vocabulary, seed: seed, id: "\(point.id).match") {
                 lesson.append(match)
             }
-            return apart(lesson)
+            return lesson
         case let .practice(round):
             // Round 1 covers every rule once and may bring a few new words; round 2 is about writing and speaking: one sentence to
             // read aloud, then some to say with only the English to go by.
@@ -761,10 +761,11 @@ struct Picker {
     mutating func closing(from pool: [Exercise], length: Int) -> [Exercise] {
         var picked: [Exercise] = []
         for _ in 0..<length {
-            var winner: (exercise: Exercise, score: (Int, Int, Int))?
+            var winner: (exercise: Exercise, score: (Int, Int, Int, Int))?
             for exercise in pool where (exercise.stage == 2 || exercise.type == .build) && !taken.contains(exercise.id) && fits(exercise, budget: 0) {
+                let again = picked.contains { $0.sentence != nil && $0.sentence == exercise.sentence } ? 1 : 0
                 let rare = vocabulary.lemmas(of: exercise).filter { new.contains($0) && (wordCount[$0] ?? 0) < 2 }.count
-                let score = (-rare, picked.filter { $0.kind == exercise.kind }.count, exercise.sentence.flatMap { used[$0] } ?? 0)
+                let score = (again, -rare, picked.filter { $0.kind == exercise.kind }.count, exercise.sentence.flatMap { used[$0] } ?? 0)
                 if let best = winner?.score, !(score < best) { continue }
                 winner = (exercise, score)
             }
