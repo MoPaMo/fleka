@@ -161,22 +161,13 @@ async def live(model, clips):
 
 def main():
     rows = [json.loads(line) for line in open(os.path.join(os.path.dirname(__file__), "requests.jsonl"), encoding="utf-8")]
+    judged = [r for r in rows if r["group"] == "J"]
     with ThreadPoolExecutor(2) as pool:
-        jobs = [pool.submit(run, model, rows) for model in ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite")]
-        try:
-            clips = [(said, pcm(speak(said, "hr-HR-SreckoNeural")[0])) for said in TALK]
-            asyncio.run(live("gemini-3.8-live", clips))
-        except Exception as e:
-            save("live-failed", repr(e)); print("live failed:", repr(e), flush=True)
-        for job in jobs:
+        for job in [pool.submit(run, "gemini-3.1-flash-lite", rows), pool.submit(run, "gemini-3.5-flash-lite", judged)]:
             try:
                 job.result()
             except Exception as e:
                 print("failed:", repr(e), flush=True)
-    try:
-        hearing()
-    except Exception as e:
-        save("hearing-failed", repr(e)); print("failed:", repr(e), flush=True)
 
 
 main()
