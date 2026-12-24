@@ -52,8 +52,9 @@ final class SupertonicEngine {
         numbers = try json("unicode_indexer")
     }
 
-    /// A sentence as a WAV file. The same sentence always sounds the same.
-    func wav(_ text: String, voice name: String, speed: Float = 1, steps: Int = 8) throws -> Data {
+    /// A sentence as a WAV file. The same sentence always sounds the same. A `tone` above 1 makes the voice higher, as if someone
+    /// smaller spoke, and one below 1 deeper: the speech comes out that much slower or faster, and then plays at the right pace.
+    func wav(_ text: String, voice name: String, tone: Float = 1, speed: Float = 1, steps: Int = 8) throws -> Data {
         let room = Self.room, voice = try voice(name)
         let characters = Self.prepared(text).unicodeScalars.map { Int($0.value) }
             .compactMap { $0 < numbers.count && numbers[$0] >= 0 ? numbers[$0] : nil }
@@ -63,7 +64,7 @@ final class SupertonicEngine {
         let letterMask = Self.mask(characters.count)
 
         let guess = try Self.run(timer, ["text_ids": letters, "text_mask": letterMask, "style_dp": voice.pace], gives: "duration")
-        let rate = config.ae.sample_rate, samples = Int(max((guess.scalars.first ?? 0) / speed, 0.2) * Float(rate))
+        let rate = config.ae.sample_rate, samples = Int(max((guess.scalars.first ?? 0) / speed, 0.2) * tone * Float(rate))
         let frame = config.ae.base_chunk_size * config.ttl.chunk_compress_factor, frames = (samples + frame - 1) / frame
         guard frames <= room else { throw Problem.tooLong }
         let read = try Self.run(reader, ["text_ids": letters, "text_mask": letterMask, "style_ttl": voice.style], gives: "text_emb")
@@ -82,7 +83,7 @@ final class SupertonicEngine {
         let all = speech.scalars
         let used = MLShapedArray<Float>(scalars: (0..<depth).flatMap { all[($0 * room)..<($0 * room + frames)] }, shape: [1, depth, frames])
         let wave = try Self.run(vocoder, ["latent": MLFeatureValue(shapedArray: used)], gives: "wav")
-        return Self.file(wave.scalars.prefix(samples), rate: rate)
+        return Self.file(wave.scalars.prefix(samples), rate: Int(Float(rate) * tone))
     }
 
     private func voice(_ name: String) throws -> (style: MLFeatureValue, pace: MLFeatureValue) {
