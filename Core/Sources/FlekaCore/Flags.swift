@@ -94,7 +94,7 @@ extension CourseProgress {
             let before = record.outcomes.count
             record.outcomes.removeAll { $0.result != .right && $0.sentence == sentence && (flag.hidesSentence || $0.mode == mode) }
             guard record.outcomes.count < before else { continue }
-            if !record.showsPattern {
+            if !record.showsPattern(key) {
                 record.weakSince = nil
                 record.errorModes = Set(record.misses.map(\.mode))
             }
