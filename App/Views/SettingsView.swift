@@ -11,6 +11,7 @@ struct SettingsView: View {
     @AppStorage(Settings.speaking) private var speaking = true
     @AppStorage(Settings.listening) private var listening = true
     @AppStorage(Settings.german) private var german = true
+    @AppStorage(Settings.storyPictures) private var storyPictures = false
     @AppStorage(Settings.remindersOn) private var remindersOn = false
     @State private var reminderTime = Settings.reminderDate
     @State private var showChecks = false
@@ -75,6 +76,14 @@ struct SettingsView: View {
                     Text("Lessons")
                 } footer: {
                     Text("In a lesson, “Can't listen now” and “Can't speak now” pause those exercises for an hour instead.")
+                }
+
+                Section {
+                    Toggle("Pictures in stories", isOn: $storyPictures)
+                } header: {
+                    Text("Stories (trial)")
+                } footer: {
+                    Text("One picture before a story and one after its last question. They can give away some of what happens.")
                 }
 
                 SupertonicSection()
