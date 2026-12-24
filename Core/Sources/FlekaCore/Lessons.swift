@@ -58,6 +58,7 @@ public struct Vocabulary: Sendable {
     }
 
     public func entry(_ token: String) -> Word? { entries[token.lowercased()] }
+    func word(lemma: String) -> Word? { byLemma[lemma] }
 
     /// The word or fixed phrase each token belongs to; nil for unknown ones. `senses` are the ones that mean something else here.
     public func lookup(_ tokens: [String], senses: [String: String]? = nil) -> [Word?] {

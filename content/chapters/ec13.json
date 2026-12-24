@@ -43,8 +43,8 @@
      "question": {
       "prompt": "*I can't see you.*",
       "options": [
-       "Ne vidim te.",
-       "Ne te vidim."
+       "Ne te vidim.",
+       "Ne vidim te."
       ],
       "answer": "Ne vidim te.",
       "explain": "ne vidim counts as one, so te comes right after it."
@@ -67,8 +67,8 @@
      "question": {
       "prompt": "*Dad drives us to school.*",
       "options": [
-       "Tata nas vozi u školu.",
-       "Tata vas vozi u školu."
+       "Tata vas vozi u školu.",
+       "Tata nas vozi u školu."
       ],
       "answer": "Tata nas vozi u školu.",
       "explain": "nas is us, vas is you."
@@ -185,8 +185,8 @@
      "question": {
       "prompt": "You usually leave out *ja*. Why is it here?",
       "options": [
-       "to sound polite",
-       "sam can't stand first"
+       "sam can't stand first",
+       "to sound polite"
       ],
       "answer": "sam can't stand first",
       "explain": "sam, si and je go second, so something has to come before them: Ja sam student. Student sam works too."
@@ -294,7 +294,7 @@
   {
    "id": "ec13.agree",
    "title": "A hungry man, a hungry woman",
-   "rule": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e.",
+   "rule": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan.",
    "teach": [
     {
      "text": [
@@ -338,8 +338,8 @@
      "question": {
       "prompt": "Ana and Ivan are tired. They say:",
       "options": [
-       "Umorne smo.",
-       "Umorni smo."
+       "Umorni smo.",
+       "Umorne smo."
       ],
       "answer": "Umorni smo.",
       "explain": "One man is enough for -i."
@@ -353,16 +353,42 @@
      "question": {
       "prompt": "You tell your professor he looks tired: ___ ste.",
       "options": [
-       "Umorni",
-       "Umoran"
+       "Umoran",
+       "Umorni"
       ],
       "answer": "Umorni",
       "explain": "Polite ste always takes the plural -i."
      },
      "bite": 2
+    },
+    {
+     "text": [
+      "And *why*? **jer** is *because*. It counts as the first word, so **sam** comes right after it:"
+     ],
+     "table": [
+      [
+       "Žedna sam.",
+       "Pijem vodu **jer sam** žedna."
+      ],
+      [
+       "Umoran je.",
+       "Ivan ne radi **jer je** umoran."
+      ]
+     ],
+     "question": {
+      "prompt": "*I'm eating because I'm hungry.*",
+      "options": [
+       "Jedem jer sam gladan.",
+       "Jedem jer gladan sam."
+      ],
+      "answer": "Jedem jer sam gladan.",
+      "explain": "The little words want the second place, and jer has taken the first: jer **sam** gladan."
+     },
+     "compare": "After *weil*, the verb goes last: weil ich durstig **bin**. After jer, it comes first: jer **sam** žedna.",
+     "bite": 3
     }
    ],
-   "goal": "Say how you feel"
+   "goal": "Say how you feel, and why"
   }
  ],
  "tip": {
@@ -371,7 +397,8 @@
    "Objects: me, te, nas, vas (me, you, us, you). Him or it is ga, her or it ju or je. They go second: Ana me čeka.",
    "It follows the noun's gender: knjiga → ju, auto → ga, pivo → ga.",
    "To be: sam, si, je, smo, ste. Not: nisam, nisi, nije, nismo, niste. What you are keeps its dictionary form: Ivan je student.",
-   "Adjectives agree with the person: Gladan sam (a man), Gladna sam (a woman), Umorni smo, Umorne smo."
+   "Adjectives agree with the person: Gladan sam (a man), Gladna sam (a woman), Umorni smo, Umorne smo.",
+   "jer (because) takes the first place, so little words follow it at once: Pijem vodu jer sam žedna."
   ],
   "table": {
    "head": [
@@ -650,6 +677,18 @@
    "taps": "smo|gladni|||||"
   },
   {
+   "id": "ec13.s54",
+   "hr": "Jedem jer sam gladan.",
+   "en": "I'm eating because I'm hungry. (a man speaking)",
+   "taps": "|jedem|jer|sam|gladan|||"
+  },
+  {
+   "id": "ec13.s55",
+   "hr": "Ivan ne radi jer je umoran.",
+   "en": "Ivan isn't working because he's tired.",
+   "taps": "|ne|radi|jer|je|umoran"
+  },
+  {
    "id": "ec13.s12",
    "hr": "Vozim ga.",
    "en": "I'm driving it. (the car)",
@@ -725,7 +764,7 @@
    "id": "ec13.s51",
    "hr": "Pijem vodu jer sam jako žedna.",
    "en": "I'm drinking water because I'm very thirsty. (a woman speaking)",
-   "taps": "sam|pijem|vodu|jer||jako|žedna|||"
+   "taps": "|pijem|vodu|jer|sam|jako|žedna|||"
   },
   {
    "id": "ec13.s52",
@@ -4541,7 +4580,7 @@
     "I'm hungry. (a man speaking)"
    ],
    "answer": "I'm hungry. (a man speaking)",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4558,7 +4597,7 @@
     "Gladna"
    ],
    "answer": "Gladan",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4574,7 +4613,7 @@
    "answers": [
     "Gladan sam."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4593,7 +4632,7 @@
    "answers": [
     "Gladan sam."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4613,7 +4652,7 @@
     "Gladan sam.",
     "Ja sam gladan."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4631,7 +4670,7 @@
    "answers": [
     "Gladan sam."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4645,7 +4684,7 @@
     "Gladan sam.",
     "Ja sam gladan."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4657,7 +4696,7 @@
    "answers": [
     "Gladan sam."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4669,7 +4708,7 @@
    "answers": [
     "Gladan sam"
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4685,7 +4724,7 @@
     "I'm thirsty. (a woman speaking)"
    ],
    "answer": "I'm hungry. (a woman speaking)",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4701,7 +4740,7 @@
     "Gladan"
    ],
    "answer": "Gladna",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4717,7 +4756,7 @@
    "answers": [
     "Gladna sam."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4736,7 +4775,7 @@
    "answers": [
     "Gladna sam."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4756,7 +4795,7 @@
     "Gladna sam.",
     "Ja sam gladna."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4774,7 +4813,7 @@
    "answers": [
     "Gladna sam."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4788,7 +4827,7 @@
     "Gladna sam.",
     "Ja sam gladna."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4800,7 +4839,7 @@
    "answers": [
     "Gladna sam."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4812,7 +4851,7 @@
    "answers": [
     "Gladna sam"
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4828,7 +4867,7 @@
     "I'm very tired, but I'm not thirsty. (a woman speaking)"
    ],
    "answer": "You're tired. (to a woman)",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4844,7 +4883,7 @@
     "Umorna"
    ],
    "answer": "Umorna",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4860,7 +4899,7 @@
    "answers": [
     "Umorna si."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4879,7 +4918,7 @@
    "answers": [
     "Umorna si."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4899,7 +4938,7 @@
     "Umorna si.",
     "Ti si umorna."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4917,7 +4956,7 @@
    "answers": [
     "Umorna si."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4931,7 +4970,7 @@
     "Umorna si.",
     "Ti si umorna."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4943,7 +4982,7 @@
    "answers": [
     "Umorna si."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4955,7 +4994,7 @@
    "answers": [
     "Umorna si"
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4971,7 +5010,7 @@
     "I'm tired today. (a woman speaking)"
    ],
    "answer": "I'm tired today. (a man speaking)",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -4992,7 +5031,7 @@
     "Danas sam umoran.",
     "Umoran sam danas."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5011,7 +5050,7 @@
    "answers": [
     "Danas sam umoran."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5027,7 +5066,7 @@
     "Ja sam danas umoran.",
     "Ja sam umoran danas."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5039,7 +5078,7 @@
    "answers": [
     "Danas sam umoran."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5051,7 +5090,7 @@
    "answers": [
     "Danas sam umoran"
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5068,7 +5107,7 @@
     "I'm not hungry. (a man speaking)"
    ],
    "answer": "I'm not hungry. (a man speaking)",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5088,7 +5127,7 @@
    "answers": [
     "Nisam gladan."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5107,7 +5146,7 @@
    "answers": [
     "Nisam gladan."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5122,7 +5161,7 @@
     "Nisam gladan.",
     "Ja nisam gladan."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5135,7 +5174,7 @@
    "answers": [
     "Nisam gladan."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5148,7 +5187,7 @@
    "answers": [
     "Nisam gladan"
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5165,7 +5204,7 @@
     "We're tired. (men, or a mixed group)"
    ],
    "answer": "We're tired. (men, or a mixed group)",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5183,7 +5222,7 @@
     "Umoran"
    ],
    "answer": "Umorni",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5200,7 +5239,7 @@
    "answers": [
     "Umorni smo."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5220,7 +5259,7 @@
    "answers": [
     "Umorni smo."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5241,7 +5280,7 @@
     "Umorni smo.",
     "Mi smo umorni."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5260,7 +5299,7 @@
    "answers": [
     "Umorni smo."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5275,7 +5314,7 @@
     "Umorni smo.",
     "Mi smo umorni."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5288,7 +5327,7 @@
    "answers": [
     "Umorni smo."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5301,7 +5340,7 @@
    "answers": [
     "Umorni smo"
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5318,7 +5357,7 @@
     "I'm tired tomorrow. (a man speaking)"
    ],
    "answer": "We're tired. (only women)",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5335,7 +5374,7 @@
     "Umorni"
    ],
    "answer": "Umorne",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5352,7 +5391,7 @@
    "answers": [
     "Umorne smo."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5372,7 +5411,7 @@
    "answers": [
     "Umorne smo."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5393,7 +5432,7 @@
     "Umorne smo.",
     "Mi smo umorne."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5412,7 +5451,7 @@
    "answers": [
     "Umorne smo."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5427,7 +5466,7 @@
     "Umorne smo.",
     "Mi smo umorne."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5440,7 +5479,7 @@
    "answers": [
     "Umorne smo."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5453,7 +5492,7 @@
    "answers": [
     "Umorne smo"
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5470,7 +5509,7 @@
     "We're hungry."
    ],
    "answer": "You're hungry. (polite)",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5488,7 +5527,7 @@
     "Gladna"
    ],
    "answer": "Gladni",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5505,7 +5544,7 @@
    "answers": [
     "Gladni ste."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5525,7 +5564,7 @@
    "answers": [
     "Gladni ste."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5546,7 +5585,7 @@
     "Gladni ste.",
     "Vi ste gladni."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5565,7 +5604,7 @@
    "answers": [
     "Gladni ste."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5580,7 +5619,7 @@
     "Gladni ste.",
     "Vi ste gladni."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5593,7 +5632,7 @@
    "answers": [
     "Gladni ste."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5606,7 +5645,7 @@
    "answers": [
     "Gladni ste"
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5623,7 +5662,7 @@
     "We're thirsty. (only women)"
    ],
    "answer": "We're hungry. (men, or a mixed group)",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5641,7 +5680,7 @@
     "Gladni"
    ],
    "answer": "Gladni",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5658,7 +5697,7 @@
    "answers": [
     "Gladni smo."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5678,7 +5717,7 @@
    "answers": [
     "Gladni smo."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5698,7 +5737,7 @@
    "answers": [
     "Gladni smo."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5717,7 +5756,7 @@
    "answers": [
     "Gladni smo."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5732,7 +5771,7 @@
     "Gladni smo.",
     "Mi smo gladni."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5745,7 +5784,7 @@
    "answers": [
     "Gladni smo."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -5758,7 +5797,335 @@
    "answers": [
     "Gladni smo"
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s54",
+   "bite": 3,
+   "id": "ec13.s54.meaning",
+   "kind": "meaning",
+   "prompt": "Jedem jer sam gladan.",
+   "options": [
+    "I'm eating because I'm hungry. (a man speaking)",
+    "I'm eating because I'm thirsty. (a man speaking)",
+    "I'm hungry, but I'm not eating. (a man speaking)"
+   ],
+   "answer": "I'm eating because I'm hungry. (a man speaking)",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s54",
+   "bite": 3,
+   "id": "ec13.s54.pick",
+   "kind": "pickForm",
+   "prompt": "Jedem jer ___ gladan.",
+   "en": "I'm eating because I'm hungry. (a man speaking)",
+   "options": [
+    "je",
+    "sam",
+    "si"
+   ],
+   "answer": "sam",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s54",
+   "bite": 3,
+   "id": "ec13.s54.fill",
+   "kind": "fill",
+   "prompt": "Jedem jer ___ gladan.",
+   "en": "I'm eating because I'm hungry. (a man speaking)",
+   "answer": "sam",
+   "answers": [
+    "Jedem jer sam gladan."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s54",
+   "bite": 3,
+   "id": "ec13.s54.spot",
+   "kind": "spot",
+   "prompt": "Jedem jer je gladan.",
+   "en": "I'm eating because I'm hungry. (a man speaking)",
+   "tiles": [
+    "Jedem",
+    "jer",
+    "je",
+    "gladan"
+   ],
+   "answer": "je",
+   "answers": [
+    "Jedem jer sam gladan."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s54",
+   "bite": 3,
+   "id": "ec13.s54.build",
+   "kind": "build",
+   "en": "I'm eating because I'm hungry. (a man speaking)",
+   "tiles": [
+    "gladna",
+    "sam",
+    "Jedem",
+    "ali",
+    "gladan",
+    "jer"
+   ],
+   "answers": [
+    "Jedem jer sam gladan."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s54",
+   "bite": 3,
+   "id": "ec13.s54.hear",
+   "kind": "hear",
+   "tiles": [
+    "ali",
+    "gladna",
+    "Jedem",
+    "sam",
+    "jer",
+    "gladan"
+   ],
+   "answers": [
+    "Jedem jer sam gladan."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s54",
+   "bite": 3,
+   "id": "ec13.s54.translate",
+   "kind": "translate",
+   "en": "I'm eating because I'm hungry. (a man speaking)",
+   "answers": [
+    "Jedem jer sam gladan.",
+    "Jedem jer sam ja gladan.",
+    "Ja jedem jer sam gladan.",
+    "Ja jedem jer sam ja gladan.",
+    "Jedem zato što sam gladan.",
+    "Jedem zato što sam ja gladan.",
+    "Ja jedem zato što sam gladan.",
+    "Ja jedem zato što sam ja gladan."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s54",
+   "bite": 3,
+   "id": "ec13.s54.listen",
+   "kind": "listen",
+   "answers": [
+    "Jedem jer sam gladan."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s54",
+   "bite": 3,
+   "id": "ec13.s54.speak",
+   "kind": "speak",
+   "answers": [
+    "Jedem jer sam gladan"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s55",
+   "bite": 3,
+   "id": "ec13.s55.meaning",
+   "kind": "meaning",
+   "prompt": "Ivan ne radi jer je umoran.",
+   "options": [
+    "I'm tired today because I'm working a lot. (a man speaking)",
+    "Ivan isn't working because he's tired.",
+    "Ivan is tired because he's working."
+   ],
+   "answer": "Ivan isn't working because he's tired.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s55",
+   "bite": 3,
+   "id": "ec13.s55.pick",
+   "kind": "pickForm",
+   "prompt": "Ivan ne radi jer ___ umoran.",
+   "en": "Ivan isn't working because he's tired.",
+   "options": [
+    "se",
+    "sam",
+    "je"
+   ],
+   "answer": "je",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s55",
+   "bite": 3,
+   "id": "ec13.s55.fill",
+   "kind": "fill",
+   "prompt": "Ivan ne radi jer ___ umoran.",
+   "en": "Ivan isn't working because he's tired.",
+   "answer": "je",
+   "answers": [
+    "Ivan ne radi jer je umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s55",
+   "bite": 3,
+   "id": "ec13.s55.spot",
+   "kind": "spot",
+   "prompt": "Ivan ne radi jer sam umoran.",
+   "en": "Ivan isn't working because he's tired.",
+   "tiles": [
+    "Ivan",
+    "ne",
+    "radi",
+    "jer",
+    "sam",
+    "umoran"
+   ],
+   "answer": "sam",
+   "answers": [
+    "Ivan ne radi jer je umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s55",
+   "bite": 3,
+   "id": "ec13.s55.build",
+   "kind": "build",
+   "en": "Ivan isn't working because he's tired.",
+   "tiles": [
+    "umorna",
+    "jer",
+    "je",
+    "radi",
+    "umoran",
+    "ne",
+    "Ivan"
+   ],
+   "answers": [
+    "Ivan ne radi jer je umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s55",
+   "bite": 3,
+   "id": "ec13.s55.hear",
+   "kind": "hear",
+   "tiles": [
+    "umoran",
+    "umorna",
+    "Ivan",
+    "radi",
+    "ne",
+    "jer",
+    "je"
+   ],
+   "answers": [
+    "Ivan ne radi jer je umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s55",
+   "bite": 3,
+   "id": "ec13.s55.translate",
+   "kind": "translate",
+   "en": "Ivan isn't working because he's tired.",
+   "answers": [
+    "Ivan ne radi jer je umoran.",
+    "Ivan ne radi zato što je umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s55",
+   "bite": 3,
+   "id": "ec13.s55.speak",
+   "kind": "speak",
+   "answers": [
+    "Ivan ne radi jer je umoran"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
   },
   {
    "points": [
@@ -6037,7 +6404,7 @@
     "I'm very tired, but I'm not hungry. (a woman speaking)"
    ],
    "answer": "I'm not tired at all. (a woman speaking)",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6060,7 +6427,7 @@
     "Uopće nisam umorna.",
     "Ja uopće nisam umorna."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6081,7 +6448,7 @@
    "answers": [
     "Uopće nisam umorna."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6097,7 +6464,7 @@
     "Uopće nisam umorna.",
     "Ja uopće nisam umorna."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6111,7 +6478,7 @@
    "answers": [
     "Uopće nisam umorna."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6125,7 +6492,7 @@
    "answers": [
     "Uopće nisam umorna"
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6142,7 +6509,7 @@
     "Goran is very hungry."
    ],
    "answer": "Goran is very hungry.",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6163,7 +6530,7 @@
    "answers": [
     "Goran je jako gladan."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6183,7 +6550,7 @@
    "answers": [
     "Goran je jako gladan."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6198,7 +6565,7 @@
     "Goran je jako gladan.",
     "Goran je vrlo gladan."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6211,7 +6578,7 @@
    "answers": [
     "Goran je jako gladan."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6224,7 +6591,7 @@
    "answers": [
     "Goran je jako gladan"
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6714,7 +7081,7 @@
     "We're hungry and thirsty today. (men, or a mixed group)"
    ],
    "answer": "We're hungry and thirsty today. (men, or a mixed group)",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6739,7 +7106,7 @@
     "Gladni smo i žedni danas.",
     "Gladni smo danas i žedni."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6761,7 +7128,7 @@
    "answers": [
     "Danas smo gladni i žedni."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6780,7 +7147,7 @@
     "Mi smo danas gladni i žedni.",
     "Mi smo gladni i žedni danas."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6794,7 +7161,7 @@
    "answers": [
     "Danas smo gladni i žedni."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6808,7 +7175,7 @@
    "answers": [
     "Danas smo gladni i žedni"
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6928,7 +7295,7 @@
     "We're not tired. (men, or a mixed group)"
    ],
    "answer": "We're not tired. (men, or a mixed group)",
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6950,7 +7317,7 @@
    "answers": [
     "Nismo umorni."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6971,7 +7338,7 @@
    "answers": [
     "Nismo umorni."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -6988,7 +7355,7 @@
     "Nismo umorni.",
     "Mi nismo umorni."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -7003,7 +7370,7 @@
    "answers": [
     "Nismo umorni."
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -7018,7 +7385,7 @@
    "answers": [
     "Nismo umorni"
    ],
-   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e."
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
    "points": [
@@ -7223,7 +7590,7 @@
     "ec13.biti"
    ],
    "sentence": "ec13.s51",
-   "extra": true,
+   "bite": 3,
    "note": "Little words follow **jer** at once: jer **sam** žedna.",
    "id": "ec13.s51.meaning",
    "kind": "meaning",
@@ -7242,7 +7609,7 @@
     "ec13.biti"
    ],
    "sentence": "ec13.s51",
-   "extra": true,
+   "bite": 3,
    "note": "Little words follow **jer** at once: jer **sam** žedna.",
    "id": "ec13.s51.pick",
    "kind": "pickForm",
@@ -7261,7 +7628,7 @@
     "ec13.biti"
    ],
    "sentence": "ec13.s51",
-   "extra": true,
+   "bite": 3,
    "note": "Little words follow **jer** at once: jer **sam** žedna.",
    "id": "ec13.s51.fill",
    "kind": "fill",
@@ -7280,7 +7647,7 @@
     "ec13.biti"
    ],
    "sentence": "ec13.s51",
-   "extra": true,
+   "bite": 3,
    "note": "Little words follow **jer** at once: jer **sam** žedna.",
    "id": "ec13.s51.spot",
    "kind": "spot",
@@ -7306,7 +7673,7 @@
     "ec13.biti"
    ],
    "sentence": "ec13.s51",
-   "extra": true,
+   "bite": 3,
    "note": "Little words follow **jer** at once: jer **sam** žedna.",
    "id": "ec13.s51.build",
    "kind": "build",
@@ -7331,7 +7698,7 @@
     "ec13.biti"
    ],
    "sentence": "ec13.s51",
-   "extra": true,
+   "bite": 3,
    "note": "Little words follow **jer** at once: jer **sam** žedna.",
    "id": "ec13.s51.hear",
    "kind": "hear",
@@ -7355,7 +7722,7 @@
     "ec13.biti"
    ],
    "sentence": "ec13.s51",
-   "extra": true,
+   "bite": 3,
    "note": "Little words follow **jer** at once: jer **sam** žedna.",
    "id": "ec13.s51.translate",
    "kind": "translate",
@@ -7386,7 +7753,7 @@
     "ec13.biti"
    ],
    "sentence": "ec13.s51",
-   "extra": true,
+   "bite": 3,
    "note": "Little words follow **jer** at once: jer **sam** žedna.",
    "id": "ec13.s51.speak",
    "kind": "speak",
@@ -8625,14 +8992,14 @@
    "en": "hungry"
   },
   {
-   "form": "uopće nisam",
-   "lemma": "uopće ne",
-   "en": "not at all"
-  },
-  {
    "form": "jer",
    "lemma": "jer",
    "en": "because"
+  },
+  {
+   "form": "uopće nisam",
+   "lemma": "uopće ne",
+   "en": "not at all"
   },
   {
    "form": "radim",
@@ -8659,13 +9026,14 @@
  "writing": [
   {
    "id": "ec13.w1",
-   "task": "Say how you are today: tired, hungry or thirsty.",
+   "task": "How are you today: tired, hungry, thirsty? And why?",
    "hint": [
     "sam",
     "nisam",
+    "jer",
     "gladan or gladna"
    ],
-   "example": "Danas sam umoran. Nisam gladan.",
+   "example": "Danas sam umoran jer puno radim. Nisam gladan.",
    "points": [
     "ec13.biti",
     "ec13.nisam",

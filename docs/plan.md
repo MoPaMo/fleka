@@ -24,9 +24,9 @@ Two decisions follow:
 | 1 | A review is the next step once eight rules are due or one has waited a week, once a day at most. The lesson below it stays open. | `Lessons.swift`, `CourseProgress.swift`, `JourneyView.swift` | Simulation: under 5 shaky rules |
 | 2 | Opening the rule during a question counts as help: the rule comes back sooner. | `LessonModel.swift`, `CourseProgress.swift` | Core test |
 | 3 | A log of every rule you meet again, and one figure on the Me tab: how many you still knew after a week or more. | `CourseProgress.swift`, `ProfileView.swift` | Core test |
-| 4 | Croatian fixes: finished actions (*pojeo*, *ispekla*, *otišao*), "It's cold" in EC 8, right answers that were refused, the hint about second place. | `tools/content`, `AnswerChecker.swift` | All 83 variants from the analysis accepted, as a test |
+| 4 | Croatian fixes: finished actions (*pojeo*, *ispekla*, *otišao*), "It's cold" in EC 8, right answers that were refused, the hint about second place. | `tools/content`, `AnswerChecker.swift` | Of the 83 variants from the analysis, 78 are accepted, as a test. The other five say *pojeo* or *ispekla* for an unfinished action, so there the English changed |
 | 5 | Every lesson ends with one of its sentences said aloud. | `Lessons.swift` | Curriculum test |
-| 6 | A last step in every chapter, "Your turn": say or write something of your own, Gemini corrects it, and Grandma asks back. | `Lessons.swift`, `WritingViews.swift`, `GeminiGrader.swift` | Core tests, app builds |
+| 6 | A last step in every chapter, "Your turn": say or write something of your own, Gemini corrects it, and Grandma asks back. | `Lessons.swift`, `Grading.swift`, `YourTurnView.swift` | Core tests, app builds |
 | 7 | Longer sentences with *ali*, *ili* and *jer* from EC 10 on, two in every practice round. | `tools/content`, `AnswerChecker.swift`, `Lessons.swift` | Every chapter from EC 10 has three or more |
 | 8 | The stress on word cards, where it isn't on the first syllable. | `tools/content`, `LessonParts.swift` | Checked against Easy Croatian |
 | 9 | A backup after every lesson, in a folder you pick once. | `App/Services`, `SettingsView.swift` | App builds |
@@ -44,3 +44,22 @@ Not now: new chapters, because 181 steps are waiting from EC 10 on, and other le
 ## Expert rounds
 
 After the build, six experts go over the result three times: a learning scientist, a psychologist, a linguist, a Croatian teacher, a developer and a learner. Each round looks at real lessons, the diff and the simulation, and ends in changes. Their notes go below.
+
+### Round 1: what the learner has to say
+
+- **Learner:** "In EC 2 Grandma asks me *Što kuhaš?*, and I can't name a dish as an object before EC 3. Later I understand her question and still don't know how to begin."
+- **Teacher:** "She also forgets. Every answer goes to Gemini on its own, so she may ask where I live twice. And nobody tells her which words the learner knows."
+- **Developer:** "All of that sits in the app, where nothing tests it."
+- **Linguist:** "*jer* turns up in practice without a card. It's the one joiner with a rule of its own: it takes the first place, so *sam* follows at once. German speakers will put the verb last."
+- **Learning scientist:** "Tap *I'm* in *I'm eating because I'm hungry* and you get *sam* on the first *I'm*. The help is wrong just where sentences get longer."
+- **Psychologist:** "Asking *why* gives people a reason to use *jer*. *Say two things about yourself* doesn't."
+
+Changed:
+
+- Grandma gets the chat so far and the words you've met, answers your questions, and offers the first words of an answer if you ask for them. One answer up to EC 4, a chat of three from EC 5.
+- What Gemini is asked and how its answer is read moved to `Grading.swift`, with tests.
+- *jer* has its own part in the last lesson of EC 13, with three sentences.
+- Five writing tasks ask for a reason or a *but*.
+- Behind English words, joined sentences are linked one half at a time. That put 27 sentences right.
+
+Left alone: "still knew" also counts a lucky pick among three. In a review most first questions have you build or write, so the figure is off by a point or so.

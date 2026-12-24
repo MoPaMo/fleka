@@ -171,7 +171,7 @@ final class LessonModel: ObservableObject {
     var isShowingFeedback: Bool { if case .feedback = phase { return true }; return false }
     var progress: Double {
         if let story = plan.story { return Double(storyLine) / Double(max(1, story.lines.count)) }
-        if plan.tasks != nil { return Double(written) / Double(Self.ownAnswers) }
+        if plan.tasks != nil { return Double(written) / Double(ownAnswers) }
         return queue.isEmpty ? 1 : Double(index) / Double(queue.count)
     }
     /// Out of the items you answered; skipped and flagged ones don't count.
@@ -182,7 +182,8 @@ final class LessonModel: ObservableObject {
     var isPerfect: Bool { missed.isEmpty && firstTryCorrect > 0 }
     /// Answers of your own so far, in "Your turn".
     @Published private(set) var written = 0
-    static let ownAnswers = 3
+    /// How many make a chat in this chapter.
+    var ownAnswers: Int { Chat.answers(chapter: plan.chapter?.number ?? 1) }
 
     /// A test to jump ahead: no cards, no hints, nothing comes back, and every mistake costs a heart.
     var isTest: Bool { plan.jump != nil }

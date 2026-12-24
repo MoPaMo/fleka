@@ -123,7 +123,7 @@ CH = chapter(13, [
         table=[["sam", "**nisam**"], ["si", "**nisi**"], ["je", "**nije**"], ["smo", "**nismo**"], ["ste", "**niste**"]],
         q=Q("*I'm not a student.*", ["Nisam student.", "Ne sam student."], "Nisam student.", "ni- melts into the verb. And nisam may stand first, so you don't need ja.")),
       goal="Say who you're not"),
-    P("agree", "A hungry man, a hungry woman", "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e.",
+    P("agree", "A hungry man, a hungry woman", "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan.",
       T("Two people say *I'm hungry*. Who is who?",
         table=[["Gladan sam.", "Ivan"], ["Gladn**a** sam.", "Ana"]],
         de="Ich bin hungrig works for both in German.",
@@ -134,7 +134,13 @@ CH = chapter(13, [
         q=Q("Ana and Ivan are tired. They say:", ["Umorni smo.", "Umorne smo."], "Umorni smo.", "One man is enough for -i.")),
       T("To one person, politely, it's the plural too: **Umorni ste.** You're tired.",
         q=Q("You tell your professor he looks tired: ___ ste.", ["Umorni", "Umoran"], "Umorni", "Polite ste always takes the plural -i.")),
-      goal="Say how you feel"),
+      BITE,
+      T("And *why*? **jer** is *because*. It counts as the first word, so **sam** comes right after it:",
+        table=[["Žedna sam.", "Pijem vodu **jer sam** žedna."], ["Umoran je.", "Ivan ne radi **jer je** umoran."]],
+        de="After *weil*, the verb goes last: weil ich durstig **bin**. After jer, it comes first: jer **sam** žedna.",
+        q=Q("*I'm eating because I'm hungry.*", ["Jedem jer sam gladan.", "Jedem jer gladan sam."], "Jedem jer sam gladan.",
+            "The little words want the second place, and jer has taken the first: jer **sam** gladan.")),
+      goal="Say how you feel, and why"),
 ], {
     "title": "Pronouns",
     "paragraphs": [
@@ -142,6 +148,7 @@ CH = chapter(13, [
         "It follows the noun's gender: knjiga → ju, auto → ga, pivo → ga.",
         "To be: sam, si, je, smo, ste. Not: nisam, nisi, nije, nismo, niste. What you are keeps its dictionary form: Ivan je student.",
         "Adjectives agree with the person: Gladan sam (a man), Gladna sam (a woman), Umorni smo, Umorne smo.",
+        "jer (because) takes the first place, so little words follow it at once: Pijem vodu jer sam žedna.",
     ],
     "table": {"head": ["Subject", "Object", "be", "not"], "rows": [
         ["ja", "me", "sam", "nisam"], ["ti", "te", "si", "nisi"], ["on / ona", "ga / ju", "je", "nije"],
@@ -199,6 +206,10 @@ CH = chapter(13, [
     S("Gladni ste.", "You're hungry. (polite)", "agree", bite=2, pick=("Gladni", ["Gladni", "Gladan", "Gladna"]), mean=["We're hungry."], wrong=["Gladan", "smo"]),
     S("Gladni smo.", "We're hungry. (men, or a mixed group)", "agree", bite=2, pick=("Gladni", ["Gladni", "Gladne", "Gladan"]), mean=["We're hungry. (only women)"],
       wrong=["Gladne", "ste"]),
+    J("Jedem jer sam gladan.", "I'm eating because I'm hungry. (a man speaking)", "agree biti", "Jedem.", "Gladan sam.", extra=False, bite=3,
+      pick=("sam", ["sam", "je", "si"]), wrong=["gladna", "ali"], mean=["I'm hungry, but I'm not eating. (a man speaking)"]),
+    J("Ivan ne radi jer je umoran.", "Ivan isn't working because he's tired.", "agree biti", "Ivan ne radi.", "Umoran je.", extra=False, bite=3,
+      pick=("je", ["je", "sam", "se"]), wrong=["umorna"], mean=["Ivan is tired because he's working."]),
     # Practice
     X("Vozim ga.", "I'm driving it. (the car)", "ga-ju", bite=2, pick=("ga", ["ga", "ju"]), wrong=["ju", "Vozi"], why="auto is masculine, so *it* is ga."),
     X("Ana je profesorica.", "Ana is a teacher.", "biti", mean=["Ana is a student."], wrong=["profesoricu"]),
@@ -216,7 +227,7 @@ CH = chapter(13, [
     # Two sentences in one
     J("Danas sam umoran jer puno radim.", "I'm tired today because I'm working a lot. (a man speaking)", "agree biti", "Danas sam umoran.", "Puno radim.", pick=("umoran", ["umoran", "umorna"]), alt=["Danas sam umoran jer radim puno.", "Umoran sam danas jer puno radim."], mean=["I'm tired today because I'm hungry. (a man speaking)"],
       note="**jer** is *because*, without a comma."),
-    J("Pijem vodu jer sam jako žedna.", "I'm drinking water because I'm very thirsty. (a woman speaking)", "agree biti", "Pijem vodu.", "Jako sam žedna.", pick=("žedna", ["žedna", "žedan"]), mean=["I'm drinking water because I'm very tired. (a woman speaking)"],
+    J("Pijem vodu jer sam jako žedna.", "I'm drinking water because I'm very thirsty. (a woman speaking)", "agree biti", "Pijem vodu.", "Jako sam žedna.", extra=False, bite=3, pick=("žedna", ["žedna", "žedan"]), mean=["I'm drinking water because I'm very tired. (a woman speaking)"],
       note="Little words follow **jer** at once: jer **sam** žedna."),
     J("Jako sam umorna, ali nisam gladna.", "I'm very tired, but I'm not hungry. (a woman speaking)", "agree nisam", "Jako sam umorna.", "Nisam gladna.", pick=("nisam", ["nisam", "nije", "ne"]), mean=["I'm very hungry, but I'm not tired. (a woman speaking)"]),
     J("Ana me čeka, ali ne vidim ju.", "Ana is waiting for me, but I can't see her.", "ga-ju me-te", "Ana me čeka.", "Ne vidim ju.", pick=("ju", ["ju", "ona", "ga"]), mean=["Ana is waiting for me, but she can't see me."]),

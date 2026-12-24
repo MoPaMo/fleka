@@ -673,11 +673,11 @@ JOIN_WHY = {"ali": "**ali** is *but*, with a comma in front.",
 JOIN_TWINS = {"ali": ("ali", "a"), "a": ("a", "ali"), "jer": ("jer", "zato što"), "ili": ("ili",)}
 
 
-def J(hr, en, points, *parts, why=None, speak=None, **kw):
-    """Two sentences in one, joined by ali, a, jer or ili, for practice and reviews. parts are the two on their own: every way
-    to say them counts here too."""
+def J(hr, en, points, *parts, why=None, speak=None, extra=True, **kw):
+    """Two sentences in one, joined by ali, a, jer or ili, for practice and reviews, or for a lesson if extra is off. parts are
+    the two on their own: every way to say them counts here too."""
     word = next(w for w in words(hr.lower()) if w in JOIN_WHY)
-    s = X(hr, en, points, why=why or JOIN_WHY[word], speak=len(words(hr)) <= 8 if speak is None else speak, **kw)
+    s = S(hr, en, points, why=why or JOIN_WHY[word], speak=len(words(hr)) <= 8 if speak is None else speak, extra=extra, **kw)
     s["parts"] = (word, *parts)
     return s
 
@@ -1178,16 +1178,15 @@ def add_taps(chapters):
     for ch in chapters:
         for s in ch["sentences"]:
             tokens = [s.get("senses", {}).get(t.lower(), t.lower()) for t in words(s["hr"])]
-            found, i = {}, 0
+            found, i = [], 0
             while i < len(tokens):
                 size = next((n for n in range(min(longest, len(tokens) - i), 0, -1) if " ".join(tokens[i:i + n]) in entries), None)
                 if size:
                     w = entries[" ".join(tokens[i:i + size])]
                     if w["en"] != "a name":
-                        found.setdefault(w["lemma"], (w["form"], w["lemma"], w["en"]))
+                        found.append((w["form"], w["lemma"], w["en"]))
                 i += size or 1
-            # The helper last, so that "was" goes to bila first: Ana je bila.
-            behind, left = taps.link(s["en"], sorted(found.values(), key=lambda w: w[1] == "past³"))
+            behind, left = taps.link_joined(s["en"], found)
             UNLINKED.setdefault(ch["id"], []).extend((s["hr"], s["en"], w[0]) for w in left)
             if any(behind):
                 s["taps"] = "|".join("+".join(forms) for forms in behind)

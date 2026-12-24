@@ -17,6 +17,7 @@ struct YourTurnView: View {
     @State private var checking = false
     @State private var failure: String?
     @State private var showExample = false
+    @State private var showStart = false
 
     /// One answer of yours, what was wrong with it, and what Grandma said to it.
     private struct Turn: Identifiable {
@@ -26,7 +27,7 @@ struct YourTurnView: View {
         let reply: StoryLine?
     }
 
-    private var isOver: Bool { showExample || turns.count >= LessonModel.ownAnswers }
+    private var isOver: Bool { showExample || turns.count >= model.ownAnswers }
     private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     var body: some View {
@@ -43,7 +44,10 @@ struct YourTurnView: View {
                                 StoryLineView(line: reply, isCurrent: turn.id == turns.count - 1, model: model)
                             }
                         }
-                        if !isOver { AnswerField(text: $text, spoken: $spoken, enabled: !checking) }
+                        if !isOver {
+                            if let start = turns.last?.result.reply?.start, !start.isEmpty { self.start(start) }
+                            AnswerField(text: $text, spoken: $spoken, enabled: !checking)
+                        }
                         if checking { ReadingLine() }
                         if let failure {
                             Label(failure, systemImage: "exclamationmark.triangle.fill")
@@ -88,6 +92,21 @@ struct YourTurnView: View {
         }
     }
 
+    /// The first words of an answer, if you don't know how to begin.
+    @ViewBuilder private func start(_ words: String) -> some View {
+        if showStart {
+            HintChips(hints: [words.trimmingCharacters(in: CharacterSet(charactersIn: " .…")) + " …"])
+        } else {
+            Button("Give me a start") {
+                Haptics.tap()
+                withAnimation(.easeOut(duration: 0.1)) { showStart = true }
+            }
+            .font(Theme.font(15, .bold, relativeTo: .subheadline))
+            .foregroundStyle(Theme.blueText)
+            .disabled(checking)
+        }
+    }
+
     private var buttons: some View {
         VStack(spacing: 12) {
             if isOver {
@@ -119,14 +138,16 @@ struct YourTurnView: View {
     private func check() async {
         guard let task else { return }
         let answer = trimmed
-        // You answer the chapter's task first, then Grandma.
-        let question = turns.last?.reply.map { "Answer Grandma: \($0.hr)" } ?? task.task
+        let earlier = turns.compactMap { turn in turn.reply.map { Chat.Exchange(you: turn.result.corrected, grandma: $0.hr) } }
         checking = true
         failure = nil
         defer { checking = false }
         do {
-            let result = try await GeminiGrader.grade(answer, task: question, chapter: chapter.number,
-                                                      chat: turns.count == LessonModel.ownAnswers - 1 ? .lastWord : .question)
+            // You answer the chapter's task first, then Grandma.
+            let result = try await GeminiGrader.grade(answer, task: earlier.isEmpty ? task.task : "Answer Grandma's last question.",
+                                                      chapter: chapter.number,
+                                                      chat: Chat.after(answer: turns.count + 1, chapter: chapter.number), earlier: earlier,
+                                                      words: Grading.words(store.progress.seenWords, vocabulary: model.vocabulary))
             let reply = result.reply.map { StoryLine(id: "reply\(turns.count)", hr: $0.hr, en: $0.en, who: "baka") }
             turns.append(Turn(id: turns.count, text: answer, result: result, reply: reply))
             model.addOwnAnswer(xp: result.isCorrect ? 5 : 3, spoken: spoken)
@@ -134,6 +155,7 @@ struct YourTurnView: View {
             store.markWritingDone(task.id)
             text = ""
             spoken = false
+            showStart = false
             SoundFX.shared.play(result.isCorrect ? .correct : .wrong)
             if result.isCorrect { Haptics.success() }
             AccessibilityNotification.Announcement(result.isCorrect ? "Correct" : "\(result.errors.count) things to fix").post()
@@ -165,7 +187,8 @@ struct YourTurnView: View {
         guard ProcessInfo.processInfo.arguments.contains("-turnDemo"), turns.isEmpty else { return }
         let result = GradeResult(isCorrect: false, corrected: "Živim u Berlinu. Sada sam u kuhinji.",
                                  errors: [.init(wrong: "kuhinja", right: "kuhinji", category: "case",
-                                                explanation: "Where you are takes the form in -i: u kuhinji.")])
+                                                explanation: "Where you are takes the form in -i: u kuhinji.")],
+                                 reply: .init(hr: "Ah, Berlin! Što kuhaš danas?", en: "Ah, Berlin! What are you cooking today?", start: "Danas kuham"))
         turns = [Turn(id: 0, text: "Živim u Berlinu. Sada sam u kuhinja.", result: result,
                       reply: StoryLine(id: "reply0", hr: "Ah, Berlin! Što kuhaš danas?", en: "Ah, Berlin! What are you cooking today?", who: "baka"))]
     }

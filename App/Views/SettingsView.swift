@@ -101,9 +101,9 @@ struct SettingsView: View {
                         .disabled(keyText.trimmingCharacters(in: .whitespacesAndNewlines).count < 20)
                     }
                 } header: {
-                    Text("Writing feedback")
+                    Text("Writing and talking")
                 } footer: {
-                    Text("Writing tasks are checked by Gemini 3.1 Flash-Lite on Google's free tier. Create a key in Google AI Studio. The key is kept in this iPhone's Keychain and never leaves it except to call Gemini; what you write is sent to Google for checking.")
+                    Text("Gemini 3.1 Flash-Lite checks what you write and speaks for Grandma, on Google's free tier. Create a key in Google AI Studio. The key is kept in this iPhone's Keychain and never leaves it except to call Gemini; your answers are sent to Google, with the list of words you've met.")
                 }
 
                 Section {
