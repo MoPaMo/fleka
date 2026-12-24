@@ -1,27 +1,74 @@
 name: Voice check
 
-# Temporary, on this branch only: where does Microsoft keep ONNX Runtime for iOS now?
+# Temporary, on this branch only: does the Swift code for Supertonic speak Croatian?
 on:
   push:
     branches: [voice-check]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  look:
-    runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ github.token }}
+  swift:
+    runs-on: macos-15
+    timeout-minutes: 40
     steps:
+      - uses: actions/checkout@v4
+      - name: Model files
+        run: |
+          cat > files.py <<'PY'
+          import hashlib, json, os, sys, urllib.request
+          repo = "FluidInference/supertonic-3-coreml"
+          get = lambda u: urllib.request.urlopen(u, timeout=120).read()
+          info = json.loads(get(f"https://huggingface.co/api/models/{repo}")); rev = info["sha"]
+          print("REV", rev, info.get("lastModified"), (info.get("cardData") or {}).get("license"))
+          tree, url = [], f"https://huggingface.co/api/models/{repo}/tree/{rev}?recursive=1&limit=1000"
+          while url:
+              r = urllib.request.urlopen(url, timeout=120); tree += json.loads(r.read())
+              link = r.headers.get("Link", ""); url = link.split("<")[1].split(">")[0] if 'rel="next"' in link else None
+          want = ("DurationPredictor_v2.mlmodelc/", "TextEncoder_v2.mlmodelc/", "Vocoder.mlmodelc/", "VectorEstimatorVariants/VectorEstimator_v2_L128_int8.mlmodelc/")
+          single = ("tts.json", "unicode_indexer.json", "voice_styles/F1.json", "voice_styles/M1.json")
+          for f in sorted(t["path"] for t in tree if t["type"] == "file"):
+              if f.startswith(want) or f in single:
+                  data = get(f"https://huggingface.co/{repo}/resolve/{rev}/{f}"); path = os.path.join("model", f)
+                  os.makedirs(os.path.dirname(path), exist_ok=True); open(path, "wb").write(data)
+                  print("FILE", f, len(data), hashlib.sha256(data).hexdigest())
+          print("TOP", sorted({t["path"].split("/")[0] for t in tree}))
+          for m in want:
+              meta = json.load(open(os.path.join("model", m, "metadata.json")))[0]
+              print("IO", m, [(i["name"], i.get("dataType"), i.get("shape")) for i in meta["inputSchema"]], "->", [(i["name"], i.get("dataType"), i.get("shape")) for i in meta["outputSchema"]], meta.get("availability"))
+          PY
+          python3 files.py
       - run: |
-          gh api repos/microsoft/onnxruntime --jq '"REPO \(.full_name) archived=\(.archived) pushed=\(.pushed_at)"' || true
-          gh api repos/microsoft/onnxruntime/releases/latest --jq '"LATEST \(.tag_name) \(.published_at)", (.assets[] | "ASSET \(.name) \(.size)")' || true
-          gh api 'search/repositories?q=onnxruntime+swift+org:microsoft' --jq '.items[] | "FOUND \(.full_name) \(.pushed_at) archived=\(.archived)"' || true
-          gh api 'orgs/microsoft/repos?per_page=1' > /dev/null || true
-          for v in 1.20.0 1.22.0 1.23.2 1.24.2 1.24.4; do for p in c objc; do
-            curl -sIL -m 20 "https://download.onnxruntime.ai/pod-archive-onnxruntime-$p-$v.zip" | tr -d '\r' | awk -v n="$p $v" '/^HTTP/{s=$2} /^[Cc]ontent-[Ll]ength/{l=$2} END{print "POD", n, s, l}'
-          done; done
-          curl -s "https://cdn.cocoapods.org/all_pods_versions_a_e_9.txt" | head -c 300 | sed 's/^/CDN /' || true
-          curl -s "https://trunk.cocoapods.org/api/v1/pods/onnxruntime-objc" | python3 -c "import json,sys; d=json.load(sys.stdin); print('TRUNK', [v['name'] for v in d['versions']][-8:], [o.get('name') for o in d.get('owners',[])])" || true
-          curl -s "https://trunk.cocoapods.org/api/v1/pods/onnxruntime-c" | python3 -c "import json,sys; d=json.load(sys.stdin); print('TRUNK c', [v['name'] for v in d['versions']][-8:])" || true
+          mkdir -p clips/supertonic-swift
+          cd tools/voicecheck/swift && swift build -c release 2>&1 | grep -E "error|warning: (var|unused)|Build" | tail -30
+          .build/release/Harness ../lines.json "$GITHUB_WORKSPACE/clips/supertonic-swift" "$GITHUB_WORKSPACE/model"
+      - uses: actions/upload-artifact@v4
+        with: { name: clips-supertonic-swift, path: clips/supertonic-swift }
+
+  judge:
+    needs: swift
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: clips-supertonic-swift, path: clips }
+      - run: |
+          sudo apt-get install -yq ffmpeg > /dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers<5" faster-whisper soundfile
+          mkdir -p out
+          python3 tools/voicecheck/judge.py supertonic-swift clips 2>&1 | tee out/supertonic-swift.log
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          git init -q -b ci-voice-check
+          git config user.name "fleka-bot"
+          git config user.email "fleka-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "Voice check $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-voice-check

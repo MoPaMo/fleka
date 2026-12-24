@@ -1,11 +1,12 @@
+import CoreML
 import Foundation
-import OnnxRuntimeBindings
 
-/// Runs Supertonic 3, a speech model by Supertone that is small enough for a phone. Four networks work one after the other: one
-/// guesses how long the sentence takes, one reads the text, one turns noise into speech in a few steps, and one makes it audible.
-/// After the Swift example in github.com/supertone-oss-archive/supertonic (MIT licence).
+/// Runs Supertonic 3, a speech model by Supertone that is small enough for a phone, in the Core ML version by FluidInference, so
+/// the Neural Engine does the work. Four networks follow one another: one guesses how long the sentence takes, one reads the text,
+/// one turns noise into speech in a few steps, and one makes it audible.
+/// Follows the Swift example by Supertone (© 2025 Supertone Inc., MIT licence).
 final class SupertonicEngine {
-    enum Problem: Error { case noResult }
+    enum Problem: Error { case tooLong, noResult(String) }
 
     private struct Config: Decodable {
         struct Sound: Decodable { let sample_rate, base_chunk_size: Int }
@@ -22,74 +23,75 @@ final class SupertonicEngine {
         let style_ttl, style_dp: Part
     }
 
+    /// The models have a fixed size: 128 characters, and 128 frames of 70 milliseconds. What's left over is masked out.
+    private static let room = 128
+
     private let folder: URL
-    private let environment: ORTEnv
-    private let timer, reader, speaker, vocoder: ORTSession
+    private let timer, reader, speaker, vocoder: MLModel
     private let config: Config
     /// The model's number for each Unicode character, or -1 if it doesn't know it.
-    private let numbers: [Int64]
-    private var voices: [String: (style: ORTValue, pace: ORTValue)] = [:]
+    private let numbers: [Int32]
+    private var voices: [String: (style: MLFeatureValue, pace: MLFeatureValue)] = [:]
 
-    /// `folder` holds the files as they are laid out on Hugging Face: onnx/ and voice_styles/.
-    init(folder: URL, threads: Int32 = 4) throws {
-        let environment = try ORTEnv(loggingLevel: .warning)
-        let options = try ORTSessionOptions()
-        try options.setIntraOpNumThreads(threads)
-        func network(_ name: String) throws -> ORTSession {
-            try ORTSession(env: environment, modelPath: folder.appendingPathComponent("onnx/\(name).onnx").path, sessionOptions: options)
+    /// `folder` holds the files as they are laid out on Hugging Face.
+    init(folder: URL, units: MLComputeUnits = .cpuAndNeuralEngine) throws {
+        let setup = MLModelConfiguration()
+        setup.computeUnits = units
+        func model(_ name: String) throws -> MLModel {
+            try MLModel(contentsOf: folder.appendingPathComponent(name + ".mlmodelc", isDirectory: true), configuration: setup)
         }
         func json<T: Decodable>(_ name: String) throws -> T {
-            try JSONDecoder().decode(T.self, from: Data(contentsOf: folder.appendingPathComponent("onnx/\(name).json")))
+            try JSONDecoder().decode(T.self, from: Data(contentsOf: folder.appendingPathComponent(name + ".json")))
         }
         self.folder = folder
-        self.environment = environment
-        timer = try network("duration_predictor")
-        reader = try network("text_encoder")
-        speaker = try network("vector_estimator")
-        vocoder = try network("vocoder")
+        timer = try model("DurationPredictor_v2")
+        reader = try model("TextEncoder_v2")
+        speaker = try model("VectorEstimatorVariants/VectorEstimator_v2_L128_int8")
+        vocoder = try model("Vocoder")
         config = try json("tts")
         numbers = try json("unicode_indexer")
     }
 
     /// A sentence as a WAV file. The same sentence always sounds the same.
     func wav(_ text: String, voice name: String, speed: Float = 1, steps: Int = 8) throws -> Data {
-        let voice = try voice(name)
+        let room = Self.room, voice = try voice(name)
         let characters = Self.prepared(text).unicodeScalars.map { Int($0.value) }
             .compactMap { $0 < numbers.count && numbers[$0] >= 0 ? numbers[$0] : nil }
-        let letters = try Self.tensor(characters, .int64, [1, characters.count])
-        let letterMask = try Self.ones(characters.count)
+        guard characters.count <= room else { throw Problem.tooLong }
+        let letters = MLFeatureValue(shapedArray: MLShapedArray(scalars: characters + Array(repeating: 0, count: room - characters.count),
+                                                                shape: [1, room]))
+        let letterMask = Self.mask(characters.count)
 
-        let guess = try timer.run(withInputs: ["text_ids": letters, "style_dp": voice.pace, "text_mask": letterMask],
-                                  outputNames: ["duration"], runOptions: nil)
-        let seconds = min(max((try Self.floats(guess["duration"]).first ?? 0) / speed, 0.2), 30)
-        let read = try reader.run(withInputs: ["text_ids": letters, "style_ttl": voice.style, "text_mask": letterMask],
-                                  outputNames: ["text_emb"], runOptions: nil)
-        guard let meaning = read["text_emb"] else { throw Problem.noResult }
+        let guess = try Self.run(timer, ["text_ids": letters, "text_mask": letterMask, "style_dp": voice.pace], gives: "duration")
+        let rate = config.ae.sample_rate, samples = Int(max((guess.scalars.first ?? 0) / speed, 0.2) * Float(rate))
+        let frame = config.ae.base_chunk_size * config.ttl.chunk_compress_factor, frames = (samples + frame - 1) / frame
+        guard frames <= room else { throw Problem.tooLong }
+        let read = try Self.run(reader, ["text_ids": letters, "text_mask": letterMask, "style_ttl": voice.style], gives: "text_emb")
 
-        let rate = config.ae.sample_rate, samples = Int(seconds * Float(rate))
-        let frame = config.ae.base_chunk_size * config.ttl.chunk_compress_factor
-        let frames = (samples + frame - 1) / frame, depth = config.ttl.latent_dim * config.ttl.chunk_compress_factor
+        let depth = config.ttl.latent_dim * config.ttl.chunk_compress_factor, meaning = MLFeatureValue(shapedArray: read)
         var noise = Noise(name + text)
-        var speech = try Self.tensor((0..<depth * frames).map { _ in noise.next() }, .float, [1, depth, frames])
-        let speechMask = try Self.ones(frames), last = try Self.tensor([Float(steps)], .float, [1])
+        var speech = MLShapedArray<Float>(scalars: (0..<depth * room).map { $0 % room < frames ? noise.next() : 0 }, shape: [1, depth, room])
+        let speechMask = Self.mask(frames), last = Self.number(steps)
         for step in 0..<steps {
-            let cleaner = try speaker.run(withInputs: [
-                "noisy_latent": speech, "text_emb": meaning, "style_ttl": voice.style, "latent_mask": speechMask, "text_mask": letterMask,
-                "current_step": Self.tensor([Float(step)], .float, [1]), "total_step": last,
-            ], outputNames: ["denoised_latent"], runOptions: nil)
-            guard let next = cleaner["denoised_latent"] else { throw Problem.noResult }
-            speech = next
+            speech = try Self.run(speaker, [
+                "noisy_latent": MLFeatureValue(shapedArray: speech), "latent_mask": speechMask, "text_emb": meaning, "text_mask": letterMask,
+                "style_ttl": voice.style, "current_step": Self.number(step), "total_step": last,
+            ], gives: "denoised_latent")
         }
-        let wave = try vocoder.run(withInputs: ["latent": speech], outputNames: ["wav_tts"], runOptions: nil)
-        return Self.file(try Self.floats(wave["wav_tts"]).prefix(samples), rate: rate)
+        // The last model takes any length.
+        let all = speech.scalars
+        let used = MLShapedArray<Float>(scalars: (0..<depth).flatMap { all[($0 * room)..<($0 * room + frames)] }, shape: [1, depth, frames])
+        let wave = try Self.run(vocoder, ["latent": MLFeatureValue(shapedArray: used)], gives: "wav")
+        return Self.file(wave.scalars.prefix(samples), rate: rate)
     }
 
-    private func voice(_ name: String) throws -> (style: ORTValue, pace: ORTValue) {
+    private func voice(_ name: String) throws -> (style: MLFeatureValue, pace: MLFeatureValue) {
         if let known = voices[name] { return known }
-        let file = folder.appendingPathComponent("voice_styles/\(name).json")
-        let style = try JSONDecoder().decode(Style.self, from: Data(contentsOf: file))
-        func tensor(_ part: Style.Part) throws -> ORTValue { try Self.tensor(part.data.flatMap { $0.flatMap { $0 } }, .float, part.dims) }
-        let voice = (style: try tensor(style.style_ttl), pace: try tensor(style.style_dp))
+        let style = try JSONDecoder().decode(Style.self, from: Data(contentsOf: folder.appendingPathComponent("voice_styles/\(name).json")))
+        func value(_ part: Style.Part) -> MLFeatureValue {
+            MLFeatureValue(shapedArray: MLShapedArray(scalars: part.data.flatMap { $0.flatMap { $0 } }, shape: part.dims))
+        }
+        let voice = (style: value(style.style_ttl), pace: value(style.style_dp))
         voices[name] = voice
         return voice
     }
@@ -109,19 +111,19 @@ final class SupertonicEngine {
 
     // MARK: - Numbers in and out
 
-    private static func tensor<T>(_ values: [T], _ type: ORTTensorElementDataType, _ shape: [Int]) throws -> ORTValue {
-        let data = values.withUnsafeBytes { NSMutableData(data: Data($0)) }
-        return try ORTValue(tensorData: data, elementType: type, shape: shape.map { NSNumber(value: $0) })
+    private static func run(_ model: MLModel, _ inputs: [String: MLFeatureValue], gives name: String) throws -> MLShapedArray<Float> {
+        let answer = try model.prediction(from: MLDictionaryFeatureProvider(dictionary: inputs))
+        guard let array = answer.featureValue(for: name)?.multiArrayValue else { throw Problem.noResult(name) }
+        return MLShapedArray<Float>(converting: array)
     }
 
-    /// The model reads several texts at once, and masks tell it where the shorter ones end. With one text, all of it counts.
-    private static func ones(_ count: Int) throws -> ORTValue {
-        try tensor([Float](repeating: 1, count: count), .float, [1, 1, count])
+    /// 1 for what counts, 0 for what's left over.
+    private static func mask(_ count: Int) -> MLFeatureValue {
+        MLFeatureValue(shapedArray: MLShapedArray<Float>(scalars: (0..<room).map { $0 < count ? 1 : 0 }, shape: [1, 1, room]))
     }
 
-    private static func floats(_ value: ORTValue?) throws -> [Float] {
-        guard let value else { throw Problem.noResult }
-        return (try value.tensorData() as Data).withUnsafeBytes { Array($0.bindMemory(to: Float.self)) }
+    private static func number(_ value: Int) -> MLFeatureValue {
+        MLFeatureValue(shapedArray: MLShapedArray<Float>(scalars: [Float(value)], shape: [1]))
     }
 
     /// 16 bits, mono.
