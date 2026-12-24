@@ -23,7 +23,8 @@ final class Speaker: NSObject, ObservableObject {
         NotificationCenter.default.addObserver(self, selector: #selector(saveMemory),
                                                name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
         supertonic.keepAwake = { UIApplication.shared.isIdleTimerDisabled = $0 }
-        if usesSupertonic { supertonic.warmUp() }
+        // Also fetches what an update of the app has added.
+        if Settings.flag(Settings.supertonic, default: false) { supertonic.start() }
     }
 
     private var usesSupertonic: Bool { Settings.flag(Settings.supertonic, default: false) && supertonic.state == .ready }
@@ -52,7 +53,7 @@ final class Speaker: NSObject, ObservableObject {
 
     @objc private func saveMemory() { supertonic.unload() }
 
-    /// `cast` is who says it on screen: Supertonic has a voice for women and one for men. `delay` leaves room for a sound effect
+    /// `cast` is who says it on screen: with Supertonic, everyone has a voice of their own. `delay` leaves room for a sound effect
     /// first, e.g. the "correct" chime.
     func say(_ text: String, by cast: Cast? = nil, recording: URL? = nil, slow: Bool = false, delay: TimeInterval = 0) {
         stop()
@@ -82,7 +83,7 @@ final class Speaker: NSObject, ObservableObject {
     private func sayWithSupertonic(_ text: String, by cast: Cast?, slow: Bool, delay: TimeInterval) {
         let start = Date(), mine = turn
         Task {
-            let wav = try? await supertonic.wav(text, byMan: cast.map { !$0.isWoman } ?? false)
+            let wav = try? await supertonic.wav(text, by: cast?.voice ?? .narrator)
             guard mine == turn else { return }
             let left = max(0, delay + start.timeIntervalSinceNow)
             guard let wav, let player = try? AVAudioPlayer(data: wav) else { return sayWithPhone(text, slow: slow, delay: left) }

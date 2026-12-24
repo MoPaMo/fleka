@@ -1,4 +1,5 @@
 import CryptoKit
+import FlekaCore
 import Foundation
 
 /// The Supertonic voice on this iPhone, a trial: its one download from Hugging Face, and the sentences it has read lately.
@@ -36,13 +37,18 @@ final class SupertonicVoice: ObservableObject {
         File(path: "tts.json", size: 8_253, sha256: "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09"),
         File(path: "unicode_indexer.json", size: 277_676, sha256: "9bf7346e43883a81f8645c81224f786d43c5b57f3641f6e7671a7d6c493cb24f"),
         File(path: "voice_styles/F1.json", size: 292_046, sha256: "bbdec6ee00231c2c742ad05483df5334cab3b52fda3ba38e6a07059c4563dbc2"),
+        File(path: "voice_styles/F2.json", size: 292_423, sha256: "7c722c6a72707b1a77f035d67f0d1351ba187738e06f7683e8c72b1df3477fc6"),
+        File(path: "voice_styles/F3.json", size: 290_794, sha256: "12f6ef2573baa2defa1128069cb59f203e3ab67c92af77b42df8a0e3a2f7c6ab"),
+        File(path: "voice_styles/F4.json", size: 291_808, sha256: "c2fa764c1225a76dfc3e2c73e8aa4f70d9ee48793860eb34c295fff01c2e032b"),
+        File(path: "voice_styles/F5.json", size: 291_479, sha256: "45966e73316415626cf41a7d1c6f3b4c70dbc1ba2bee5c1978ef0ce33244fc8d"),
         File(path: "voice_styles/M1.json", size: 291_748, sha256: "e35604687f5d23694b8e91593a93eec0e4eca6c0b02bb8ed69139ab2ea6b0a5b"),
+        File(path: "voice_styles/M2.json", size: 292_055, sha256: "b76cbf62bac707c710cf0ae5aba5e31eea1a6339a9734bfae33ab98499534a50"),
+        File(path: "voice_styles/M3.json", size: 290_198, sha256: "ea1ac35ccb91b0d7ecad533a2fbd0eec10c91513d8951e3b25fbba99954e159b"),
+        File(path: "voice_styles/M4.json", size: 291_522, sha256: "ca8eefad4fcd989c9379032ff3e50738adc547eeb5e221b82593a6d7b3bac303"),
+        File(path: "voice_styles/M5.json", size: 291_469, sha256: "dd22b92740314321f8ae11c5e87f8dd60d060f15dd3a632b5adf77f471f77af2"),
     ]
     private static let bytes = files.reduce(0) { $0 + $1.size }
     static var megabytes: Int { bytes / 1_000_000 }
-
-    /// The model by itself speaks faster than the iPhone's voice, too fast for learning.
-    private static let speed: Float = 0.85
 
     @Published private(set) var state = State.missing
     /// Called with true while a download runs, so the app can keep the screen on: iOS stops downloads when it locks.
@@ -100,7 +106,7 @@ final class SupertonicVoice: ObservableObject {
                 state = .downloading(Double(done) / Double(Self.bytes))
             }
             state = .preparing
-            _ = try await worker.wav("Dobar dan!", voice: "F1", speed: Self.speed)
+            _ = try await worker.wav("Dobar dan!", by: .narrator)
             state = .ready
         } catch {
             state = Task.isCancelled ? .missing : .failed(error.localizedDescription)
@@ -154,16 +160,18 @@ final class SupertonicVoice: ObservableObject {
     func unload() { worker.unload() }
 
     /// A sentence as a WAV file. A newer call makes the ones still waiting fail.
-    func wav(_ text: String, byMan: Bool) async throws -> Data {
-        let voice = byMan ? "M1" : "F1", key = "\(voice) \(text)" as NSString
+    func wav(_ text: String, by voice: CastVoice) async throws -> Data {
+        let key = "\(voice) \(text)" as NSString
         if let known = spoken.object(forKey: key) { return known as Data }
-        let wav = try await worker.wav(text, voice: voice, speed: Self.speed)
+        let wav = try await worker.wav(text, by: voice)
         spoken.setObject(wav as NSData, forKey: key, cost: wav.count)
         return wav
     }
 
     /// Keeps the model on a queue of its own, one sentence at a time.
     private final class Worker: @unchecked Sendable {
+        /// The model by itself speaks faster than the iPhone's voice, too fast for learning.
+        private static let speed: Float = 0.85
         private let folder: URL
         private let queue = DispatchQueue(label: "com.mopamo.fleka.supertonic", qos: .userInitiated)
         private var engine: SupertonicEngine?
@@ -183,12 +191,12 @@ final class SupertonicVoice: ObservableObject {
 
         func unload() { queue.async { self.engine = nil } }
 
-        func wav(_ text: String, voice: String, speed: Float) async throws -> Data {
+        func wav(_ text: String, by voice: CastVoice) async throws -> Data {
             let turn = lock.withLock { newest += 1; return newest }
             return try await withCheckedThrowingContinuation { answer in
                 queue.async {
                     guard self.lock.withLock({ self.newest == turn }) else { return answer.resume(throwing: CancellationError()) }
-                    answer.resume(with: Result { try self.loaded().wav(text, voice: voice, speed: speed) })
+                    answer.resume(with: Result { try self.loaded().wav(text, voice: voice.name, tone: voice.tone, speed: Self.speed * voice.pace) })
                 }
             }
         }
