@@ -6,6 +6,7 @@ from a few blocks with a silhouette and a colour of their own; and a pose with s
 colour is allowed where two parts of the same colour would run together. The icons follow the same rules.
 
 Usage: python3 -I tools/art/draw_fleka.py <assets.xcassets dir>
+       python3 -I tools/art/draw_fleka.py --widgets Widgets/Assets.xcassets
 Writes one image per frame: CastAna, CastAnaBlink, CastAnaTalk and so on for each of CAST_DRAW and CAST_FRAMES, Fleka's
 FLEKA_IMAGES, and the ICONS; also LaunchMascot, the LaunchBackground colour, and AppIcon.appiconset/AppIcon-1024.png.
 Core/Sources/FlekaCore/Cast.swift plays the frames; its tests check that every frame it asks for is drawn.
@@ -1046,6 +1047,15 @@ FLEKA_FRAMES = {
     "cheer2": dict(jump=4, lift=12, tilt=0, tail=2, eyes="shut", mouth="tongue", arms=1),
     "love": dict(tail=1, lift=8, tilt=-6, eyes="shut", blush=1.35),
     "love2": dict(tail=2, lift=3, tilt=1, eyes="shut", blush=1.35),
+    # Faces for the Home Screen widgets, where only his head and paws show.
+    "w_calm": dict(lift=8, tilt=-5, mouth="grin"),
+    "w_beg": dict(lift=-6, tilt=12, eyes="beg"),
+    "w_worried": dict(lift=-18, tilt=3, eyes="worried", mouth="oops"),
+    "w_howl": dict(lift=-26, tilt=-15, eyes="squeeze", mouth="howl"),
+    "w_done": dict(lift=24, tilt=5, eyes="shut", mouth="tongue", blush=1.3),
+    "w_frozen": dict(lift=-12, tilt=0, eyes="wide", mouth="chatter"),
+    "w_asleep": dict(lift=-12, tilt=14, eyes="blink"),
+    "w_read": dict(lift=10, tilt=-7, mouth="grin", glasses=True),
 }
 
 
@@ -1090,6 +1100,19 @@ def fleka_head(ctx, frame, cap=True):
     elif look == "blink":
         blink_eye(ctx, *near, rgb=WHITE, width=17)
         blink_eye(ctx, *far, rgb=F_BLACK, width=17)
+    elif look == "squeeze":  # screwed shut: > <
+        for (x, y, r), side, rgb in ((near, 1, WHITE), (far, -1, F_BLACK)):
+            curve_to = [(x - 34 * side, y - 30), (x + 30 * side, y), (x - 34 * side, y + 30)]
+            limb(ctx, rgb, 19, *curve_to)
+    elif look in ("beg", "worried", "wide"):
+        for (x, y, r), side in ((near, -1), (far, 1)):
+            if look == "beg":  # huge wet eyes, two glints
+                eye(ctx, x, y, r * 1.14, (0.02, -0.04), pupil=1.62)
+                disc(ctx, WHITE, x - 14, y + 20, 9)
+            else:
+                eye(ctx, x, y, r, (0.0, -0.22 if look == "worried" else 0.04), pupil=1.2 if look == "worried" else 0.72)
+            if look != "wide":  # brows raised in the middle
+                brow(ctx, WHITE if side < 0 else F_BLACK, x + side * 36, y - 82, x - side * 34, y - 110, 19)
     else:
         where = {"up": (0.3, -0.3), "away": (-0.32, 0.04)}.get(look, (0.12, 0.06))
         for x, y, r in (near, far):
@@ -1113,6 +1136,14 @@ def fleka_head(ctx, frame, cap=True):
         curve(ctx, F_BLACK, 12, (468, 562), (484, 542, 500, 580, 518, 560), (532, 544, 546, 566, 558, 560))
     elif mouth == "hmm":
         hmm(ctx, 516, 556, 34, F_BLACK, 12)
+    elif mouth == "howl":
+        oh(ctx, 512, 564, 58)
+    elif mouth == "chatter":
+        rrect(ctx, 462, 532, 100, 46, 18)
+        fill(ctx, MOUTH)
+        rrect(ctx, 470, 538, 84, 34, 10)
+        fill(ctx, WHITE)
+        limb(ctx, MOUTH, 6, (470, 555), (491, 547), (512, 561), (533, 547), (554, 555))
     else:  # the puppy's w
         pill(ctx, F_BLACK, 512, 506, 512, 532, 11)
         curve(ctx, F_BLACK, 11, (464, 534), (480, 562, 506, 558, 512, 534), (518, 558, 544, 562, 560, 534))
@@ -1121,6 +1152,15 @@ def fleka_head(ctx, frame, cap=True):
     k = f.get("blush", 1)
     disc(ctx, F_BLUSH if k == 1 else F_PINK, 318, 504, 36 * k, 22 * k)
     disc(ctx, F_BLUSH if k == 1 else F_PINK, 706, 504, 36 * k, 22 * k)
+    if f.get("glasses"):  # round reading glasses, gold so they show on the black patch and on the white
+        for x, y, r in (near, far):
+            ellipse(ctx, x, y + 2, 88, 88)
+            ctx.set_source_rgba(1, 1, 1, 0.16)
+            ctx.fill_preserve()
+            stroke(ctx, GOLD, 18)
+        curve(ctx, GOLD, 16, (500, 388), (506, 372, 518, 372, 524, 388))
+        pill(ctx, GOLD, 332, 392, 268, 368, 16)
+        pill(ctx, GOLD, 692, 392, 756, 368, 16)
     if cap:
         captain_cap(ctx)
 
@@ -1498,6 +1538,89 @@ ICONS = {"TabJourney": (icon_lighthouse, 40), "TabPractice": (icon_dumbbell, 40)
          "Chest": (icon_chest, 150), "ChestAjar": (icon_chest_ajar, 150), "ChestOpen": (icon_chest_open, 150)}
 
 
+# ---------------------------------------------------------------- widgets (1024 x 620, the bottom edge is the widget's)
+#
+# Fleka peeks over the bottom of the widget. Each mood is one picture; StreakWidget.Mood picks it.
+
+WIDGET_IMAGES = {"WidgetCalm": "w_calm", "WidgetNudge": "w_beg", "WidgetUrgent": "w_worried", "WidgetLast": "w_howl",
+                 "WidgetDone": "w_done", "WidgetFrozen": "w_frozen", "WidgetAsleep": "w_asleep", "WidgetRead": "w_read"}
+ICE, ICE_EDGE = hex_rgb(0xBDEBFF), hex_rgb(0xF2FCFF)
+
+
+def edge_paw(ctx, x, y, degrees=0.0):
+    """A paw hooked over the edge, with a grey rim so it shows against his white head."""
+    with turned(ctx, x, y, degrees):
+        disc(ctx, F_SHADE, x, y, 82, 70)
+        disc(ctx, F_WHITE, x, y + 4, 70, 60)
+        for dx in (-24, 24):
+            pill(ctx, F_SHADE, x + dx, y - 26, x + dx, y + 8, 11)
+
+
+def draw_widget(ctx, frame):
+    f = FLEKA_FRAMES[frame]
+    with turned(ctx, dy=8):
+        with turned(ctx, 512, 600, f["tilt"]):
+            fleka_head(ctx, frame)
+    if frame == "w_beg":  # both paws together under his chin
+        edge_paw(ctx, 430, 596, 8)
+        edge_paw(ctx, 594, 596, -8)
+    elif frame == "w_done":  # both paws up
+        edge_paw(ctx, 148, 430, -30)
+        edge_paw(ctx, 876, 430, 30)
+        for x, y, r in ((92, 150, 50), (930, 110, 62), (60, 560, 30), (962, 570, 34)):
+            sparkle(ctx, x, y, r)
+    elif frame != "w_asleep":
+        edge_paw(ctx, 268, 594, 6)
+        edge_paw(ctx, 756, 594, -6)
+    if frame == "w_worried":
+        drop(ctx, 884, 190, 56)
+    elif frame == "w_howl":  # a crescent moon and his howl
+        ctx.arc(116, 138, 70, math.radians(62), math.radians(298))
+        ctx.curve_to(96, 104, 96, 172, 149, 200)
+        ctx.close_path()
+        fill(ctx, GOLD)
+        for r in (46, 92):
+            ctx.arc(866, 300, r, math.radians(-52), math.radians(16))
+            stroke(ctx, WHITE, 18, 0.85)
+    elif frame == "w_asleep":
+        for x, y, s in ((820, 252, 46), (890, 160, 62), (936, 40, 80)):
+            snore(ctx, x, y, s, WHITE)
+        edge_paw(ctx, 300, 600, 14)
+        edge_paw(ctx, 724, 600, -4)
+    elif frame == "w_frozen":  # stuck in a block of ice
+        rrect(ctx, 150, 26, 724, 640, 70)
+        ctx.set_source_rgba(*ICE, 0.34)
+        ctx.fill_preserve()
+        stroke(ctx, ICE_EDGE, 16, 0.9)
+        pill(ctx, ICE_EDGE, 196, 118, 262, 66, 24)
+        pill(ctx, ICE_EDGE, 196, 206, 232, 176, 24)
+        for x, y, r in ((74, 190, 46), (952, 330, 40), (70, 470, 28)):
+            for i in range(3):
+                a = math.radians(60 * i + 15)
+                pill(ctx, ICE_EDGE, x - r * math.cos(a), y - r * math.sin(a), x + r * math.cos(a), y + r * math.sin(a), 13)
+
+
+def render_widget(path, frame, width=540):
+    height = width * 620 // 1024
+    surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, width, height)
+    ctx = cairo.Context(surface)
+    ctx.scale(width / 1024, height / 620)
+    draw_widget(ctx, frame)
+    surface.write_to_png(path)
+
+
+def widgets(assets):
+    """The widget extension has a catalog of its own, so it doesn't carry the whole app's art."""
+    os.makedirs(assets, exist_ok=True)
+    for name, frame in WIDGET_IMAGES.items():
+        imageset(assets, name, lambda path, scale, frame=frame: render_widget(path, frame), scales=(None,))
+    imageset(assets, "WidgetFlame", lambda path, scale: render_square(
+        path, None, icon_flame, None, None, 40 * scale, canvas=200), scales=(3,))
+    with open(os.path.join(assets, "Contents.json"), "w") as f:
+        json.dump({"info": {"author": "xcode", "version": 1}}, f, indent=2)
+    print("drew", ", ".join(list(WIDGET_IMAGES) + ["WidgetFlame"]))
+
+
 # ---------------------------------------------------------------- output
 
 def render_cast(path, draw, frame, width_pt, scale):
@@ -1566,6 +1689,9 @@ def imageset(assets, name, draw_file, scales=(3,)):
 
 
 def main():
+    if sys.argv[1] == "--widgets":
+        widgets(sys.argv[2])
+        return
     assets = sys.argv[1]
     icon_dir = os.path.join(assets, "AppIcon.appiconset")
     os.makedirs(icon_dir, exist_ok=True)

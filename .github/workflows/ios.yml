@@ -6,6 +6,9 @@ on:
     paths:
       - "App/**"
       - "Core/**"
+      - "Shared/**"
+      - "Widgets/**"
+      - "Support/**"
       - "project.yml"
   workflow_dispatch:
     inputs:
@@ -56,6 +59,16 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build > build-device.log 2>&1 || (grep -E "error:" build-device.log | head -80; exit 1)
           test -d build/Build/Products/Release-iphoneos/Fleka.app
+
+      # AltStore reads which app group the app and its widgets want from their signatures, then signs them again
+      # with your Apple ID. An unsigned build would leave the widgets without your streak.
+      - name: Embed entitlements (ad-hoc signature)
+        run: |
+          APP=build/Build/Products/Release-iphoneos/Fleka.app
+          for bundle in "$APP/PlugIns/FlekaWidgets.appex" "$APP"; do
+            codesign --force --sign - --entitlements Support/Fleka.entitlements "$bundle"
+            codesign -d --entitlements - "$bundle" 2>/dev/null | grep -q group.com.mopamo.fleka
+          done
 
       - name: Package .ipa
         run: |

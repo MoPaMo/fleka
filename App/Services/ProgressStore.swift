@@ -1,5 +1,6 @@
 import Foundation
 import FlekaCore
+import WidgetKit
 
 /// What a lesson session plays: its exercises, plus the chapters that own their sentences and word forms.
 struct LessonPlan: Identifiable {
@@ -223,6 +224,8 @@ final class ProgressStore: ObservableObject {
             _ = progress.claimAchievements()
             save()
         }
+        // Widgets added before an update, or before this launch, get today's numbers.
+        shareWithWidgets()
     }
 
     // MARK: - Lessons and activities
@@ -393,6 +396,21 @@ final class ProgressStore: ObservableObject {
         if let data = try? JSONEncoder().encode(progress) {
             try? data.write(to: url, options: .atomic)
         }
+        shareWithWidgets()
+    }
+
+    /// Hands the widgets your streak and has them redraw.
+    private func shareWithWidgets() {
+        guard !demo else { return }
+        WidgetShare.write(StreakSnapshot(progress))
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    /// Hands the learning widgets words and questions out of what you've covered. Called as you leave the app.
+    func shareDeck(_ chapters: [Chapter], vocabulary: Vocabulary) {
+        guard !demo, !chapters.isEmpty else { return }
+        WidgetShare.write(WidgetDeck(progress, chapters: chapters, vocabulary: vocabulary, now: .now))
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     // MARK: - Demo

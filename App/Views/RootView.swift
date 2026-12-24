@@ -57,6 +57,8 @@ struct RootView: View {
                 Haptics.prepare()
                 refreshReminders()
                 checkCourse()
+            } else if phase == .background {
+                shareDeck()
             }
         }
         // A new course waits until the lesson or game is over.
@@ -86,6 +88,10 @@ struct RootView: View {
         Task { await content.checkForUpdate() }
     }
 
+    private func shareDeck() {
+        store.shareDeck(content.chapters, vocabulary: content.vocabulary)
+    }
+
     private func useNewCourse() {
         guard content.pending != nil, router.lesson == nil, router.game == nil, !showOnboarding else { return }
         content.usePending()
@@ -101,6 +107,7 @@ struct RootView: View {
         store.upgrade(for: content.allChapters)
         content.hide(store.progress.flags)
         store.backfillStamps(chapters: content.chapters)
+        shareDeck()
         let arguments = ProcessInfo.processInfo.arguments
         func value(after flag: String) -> String? {
             guard let i = arguments.firstIndex(of: flag), i + 1 < arguments.count else { return nil }
