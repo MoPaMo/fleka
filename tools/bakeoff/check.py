@@ -26,26 +26,28 @@ def call(path, body=None, tries=3, limit=240):
     return None, 0, "gave up"
 
 
-names, token = [], ""
-while True:
-    page, _, err = call("models?pageSize=200" + (f"&pageToken={token}" if token else ""))
-    if not page: names.append("error " + str(err)); break
-    names += [m["name"][7:] + " | " + ",".join(m.get("supportedGenerationMethods", [])) for m in page.get("models", [])]
-    token = page.get("nextPageToken", "")
-    if not token: break
-open(OUT + "/models.txt", "w").write("\n".join(names))
+from concurrent.futures import ThreadPoolExecutor
 
-sheet = open(os.path.join(os.path.dirname(__file__), "sentences.txt"), encoding="utf-8").read()
-wanted = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-4-helium", "gemini-3.8-flash", "gemma-4-31b-it", "gemma-4-26b-a4b-it"]
-for model in wanted:
-    generation = {"temperature": 0.1, "maxOutputTokens": 30000}
-    if model.startswith("gemini"): generation["thinkingConfig"] = {"thinkingLevel": "low"}
-    data, seconds, err = call(f"models/{model}:generateContent", {"contents": [{"role": "user", "parts": [{"text": sheet}]}], "generationConfig": generation}, tries=2 if model.startswith("gemma") else 3)
-    text = ""
-    if data:
-        parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-        text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-    json.dump({"model": model, "seconds": seconds, "error": err, "usage": (data or {}).get("usageMetadata"), "text": text},
-              open(f"{OUT}/sheet-{model}.json", "w"), ensure_ascii=False, indent=1)
-    print(model, seconds, err or "ok", len(text), flush=True)
-    time.sleep(5)
+rows = [json.loads(l) for l in open(os.path.join(os.path.dirname(__file__), "requests.jsonl"), encoding="utf-8")]
+
+
+def run(model):
+    out = []
+    for row in [r for r in rows if r["model"] == model]:
+        data, seconds, err = call(f"models/{model}:generateContent", row["body"], limit=90)
+        item = {"id": row["id"], "note": row["note"], "seconds": seconds, "error": err}
+        if data:
+            try:
+                parts = data["candidates"][0]["content"]["parts"]
+                item["answer"] = json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
+            except Exception as e:
+                item["error"] = repr(e)
+        out.append(item)
+        json.dump(out, open(f"{OUT}/single-{model}.json", "w"), ensure_ascii=False, indent=1)
+        print(model, row["id"], seconds, (err or "ok")[:300], flush=True)
+        if err and "429" in err: break
+        time.sleep(4.2)
+
+
+with ThreadPoolExecutor(2) as pool:
+    list(pool.map(run, ["gemini-3.1-flash-lite", "gemini-4-hydrogen"]))
