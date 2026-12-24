@@ -57,6 +57,7 @@ final class LessonModel: ObservableObject {
     private let analyzer: ErrorAnalyzer
     private var shownAt = Date()
     private var usedHint = false
+    private var openedRule = false
     /// Words you tapped, and the sentence each was in.
     private var lookups: [String: String] = [:]
     /// Sentences practised here, and those whose note you've read.
@@ -119,7 +120,7 @@ final class LessonModel: ObservableObject {
         }
         queue = playable
         total = plan.story?.questions ?? playable.count
-        if playable.isEmpty && plan.story == nil { phase = .finished }
+        if playable.isEmpty && plan.story == nil && plan.tasks == nil { phase = .finished }
         showsReminder = plan.spotKey != nil && !playable.isEmpty && !arguments.contains("-noTip")
         if arguments.contains("-finishNow"), total > 0 {
             xp = 14
@@ -170,6 +171,7 @@ final class LessonModel: ObservableObject {
     var isShowingFeedback: Bool { if case .feedback = phase { return true }; return false }
     var progress: Double {
         if let story = plan.story { return Double(storyLine) / Double(max(1, story.lines.count)) }
+        if plan.tasks != nil { return Double(written) / Double(Self.ownAnswers) }
         return queue.isEmpty ? 1 : Double(index) / Double(queue.count)
     }
     /// Out of the items you answered; skipped and flagged ones don't count.
@@ -178,6 +180,9 @@ final class LessonModel: ObservableObject {
         return answered == 0 ? 1 : Double(firstTryCorrect) / Double(answered)
     }
     var isPerfect: Bool { missed.isEmpty && firstTryCorrect > 0 }
+    /// Answers of your own so far, in "Your turn".
+    @Published private(set) var written = 0
+    static let ownAnswers = 3
 
     /// A test to jump ahead: no cards, no hints, nothing comes back, and every mistake costs a heart.
     var isTest: Bool { plan.jump != nil }
@@ -196,7 +201,6 @@ final class LessonModel: ObservableObject {
         }
         return (solid, shaky)
     }
-    var perfectBonus: Int { isPerfect ? 5 : 0 }
     /// Words met for the first time in this lesson, shown in purple.
     var newWords: Set<String> { seenNow.subtracting(knownWords) }
 
@@ -272,6 +276,11 @@ final class LessonModel: ObservableObject {
         for word in words where !word.isName { lookups[word.lemma] = current?.sentence ?? "" }
     }
 
+    /// You opened the rule while the question was still open: a right answer now doesn't show that you remembered it.
+    func openRule() {
+        if !isShowingFeedback { openedRule = true }
+    }
+
     /// The words you may tap, or nil for all of them. A test is about the rules, so it only explains words you had never met.
     func tappable(in exercise: Exercise) -> Set<String>? {
         isTest ? Set(words(for: exercise).map(\.lemma).filter { !knownWords.contains($0) }) : nil
@@ -304,6 +313,7 @@ final class LessonModel: ObservableObject {
             // Cap the time, so a phone left on the table doesn't count as thinking.
             var attempt = Attempt(exercise: exercise, right: correct, seconds: min(300, Int(Date().timeIntervalSince(shownAt))),
                                   hint: usedHint)
+            attempt.openedRule = openedRule
             if correct {
                 attempt.findings = analyzer.slips(in: result)
                 attempt.tested = analyzer.tested(exercise)
@@ -390,6 +400,17 @@ final class LessonModel: ObservableObject {
         }
     }
 
+    // MARK: - Your turn
+
+    /// Books an answer of your own.
+    func addOwnAnswer(xp earned: Int, spoken said: Bool) {
+        written += 1
+        xp += earned
+        if said { spoken += 1 }
+    }
+
+    func finishYourTurn() { phase = .finished }
+
     // MARK: - Flags
 
     private var wasRight: Bool { if case let .feedback(feedback) = phase { return feedback.correct }; return true }
@@ -429,6 +450,7 @@ final class LessonModel: ObservableObject {
         index += 1
         shownAt = Date()
         usedHint = false
+        openedRule = false
         phase = isOver ? .finished : .answering
     }
 
@@ -444,6 +466,7 @@ final class LessonModel: ObservableObject {
         index += 1
         shownAt = Date()
         usedHint = false
+        openedRule = false
         phase = isOver ? .finished : .answering
     }
 
@@ -454,7 +477,7 @@ final class LessonModel: ObservableObject {
         let failed = isTest && !testPassed
         let counted = failed ? attempts.filter { Set($0.exercise.points ?? []).isSubset(of: knownPoints) } : attempts
         let wrong = failed ? missed.intersection(counted.map(\.exercise.id)) : missed
-        var summary = LessonSummary(chapterID: plan.chapterID, step: plan.step, xp: xp + perfectBonus,
+        var summary = LessonSummary(chapterID: plan.chapterID, step: plan.step, xp: xp,
                       results: Blame.results(counted),
                       seen: failed ? [] : seenNow, introduced: introducedNow, bestCombo: bestCombo, accuracy: accuracy,
                       isReview: plan.kind != .lesson || plan.reviewed != nil, spoken: spoken, missed: isStory ? [] : wrong, correct: isStory ? [] : rightFirstTime,
@@ -462,6 +485,8 @@ final class LessonModel: ObservableObject {
         summary.attempts = counted
         summary.sentences = practised
         summary.lookups = lookups
+        summary.repeatsDue = plan.kind == .review
+        summary.written = written
         return summary
     }
 

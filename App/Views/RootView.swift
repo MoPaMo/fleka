@@ -139,9 +139,10 @@ struct RootView: View {
         if arguments.contains("-screenshotLesson") {
             let wanted = value(after: "-screenshotChapter").flatMap(Int.init) ?? 3
             if let chapter = content.chapters.first(where: { $0.number == wanted }) {
-                // -screenshotStep takes a number, or "story" for the last step.
-                let last = LessonPlanner.steps(for: chapter).count - 1
-                let step = value(after: "-screenshotStep").map { $0 == "story" ? last : Int($0) ?? 0 } ?? 0
+                // -screenshotStep takes a number, "story", or "last" for your turn.
+                let steps = LessonPlanner.steps(for: chapter)
+                let story = steps.firstIndex(where: \.isStory) ?? 0
+                let step = value(after: "-screenshotStep").map { $0 == "story" ? story : $0 == "last" ? steps.count - 1 : Int($0) ?? 0 } ?? 0
                 router.lesson = .lesson(chapter, step: step, in: content.chapters, progress: store.progress,
                                         vocabulary: content.vocabulary, seed: 1)
             }

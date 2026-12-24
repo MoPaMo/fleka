@@ -10,12 +10,19 @@ struct GradeResult: Decodable, Equatable {
         let explanation: String
     }
 
+    struct Reply: Decodable, Equatable {
+        let hr: String
+        let en: String
+    }
+
     let isCorrect: Bool
     let corrected: String
     let errors: [Fix]
+    /// What Grandma says back, in a chat.
+    var reply: Reply? = nil
 
     enum CodingKeys: String, CodingKey {
-        case isCorrect = "is_correct", corrected, errors
+        case isCorrect = "is_correct", corrected, errors, reply
     }
 }
 
@@ -40,26 +47,29 @@ enum GeminiGrader {
     static let model = "gemini-3.1-flash-lite"
     static let keyAccount = "gemini-api-key"
 
+    /// In "Your turn", Grandma answers: with a question, or with a last word. A writing task on its own gets no reply.
+    enum Chat { case question, lastWord }
+
     static var hasKey: Bool { !(Keychain.read(account: keyAccount) ?? "").isEmpty }
 
-    static func grade(_ text: String, task: String, chapter: Int) async throws -> GradeResult {
+    static func grade(_ text: String, task: String, chapter: Int, chat: Chat? = nil) async throws -> GradeResult {
         guard let key = Keychain.read(account: keyAccount), !key.isEmpty else { throw GraderError.noKey }
         do {
-            return try await send(text, task: task, chapter: chapter, key: key, thinking: true)
+            return try await send(text, task: task, chapter: chapter, chat: chat, key: key, thinking: true)
         } catch GraderError.server(let detail) where detail.lowercased().contains("thinking") {
-            return try await send(text, task: task, chapter: chapter, key: key, thinking: false)
+            return try await send(text, task: task, chapter: chapter, chat: chat, key: key, thinking: false)
         }
     }
 
-    private static func send(_ text: String, task: String, chapter: Int, key: String, thinking: Bool) async throws -> GradeResult {
+    private static func send(_ text: String, task: String, chapter: Int, chat: Chat?, key: String, thinking: Bool) async throws -> GradeResult {
         var generation: [String: Any] = [
             "temperature": 0.1,
             "responseMimeType": "application/json",
-            "responseSchema": schema,
+            "responseSchema": schema(chat),
         ]
         if thinking { generation["thinkingConfig"] = ["thinkingLevel": "low"] }
         let body: [String: Any] = [
-            "systemInstruction": ["parts": [["text": instructions(chapter: chapter)]]],
+            "systemInstruction": ["parts": [["text": instructions(chapter: chapter, chat: chat)]]],
             "contents": [["role": "user", "parts": [["text": "Task: \(task)\nLearner's answer: \(text)"]]]],
             "generationConfig": generation,
         ]
@@ -99,7 +109,7 @@ enum GeminiGrader {
         return result
     }
 
-    private static func instructions(chapter: Int) -> String {
+    private static func instructions(chapter: Int, chat: Chat?) -> String {
         """
         You are a meticulous, friendly Croatian teacher checking a short answer (one to three sentences) \
         written by an adult learner. The learner follows the free course Easy Croatian (EC) and has finished \
@@ -116,9 +126,30 @@ enum GeminiGrader {
         explanation in English of at most 20 words that names the rule in EC terms. EC case names: N, A, G, DL, I, V. \
         Example: "volim takes A: kava -> kavu". Give ec_chapter only if you know which EC chapter teaches the rule.
         5. corrected = the full corrected answer, changing as little as possible.
+        6. The answer may have been dictated: ignore punctuation and capital letters.\(chat.map { "\n" + reply($0, chapter: chapter) } ?? "")
 
         Return only JSON that matches the response schema.
         """
+    }
+
+    /// Rule 7: the learner talks to Grandma, who has to stay within what they know.
+    private static func reply(_ chat: Chat, chapter: Int) -> String {
+        let ask = switch chat {
+        case .question: "React to what they said, then ask one short question about it that they can answer at their level."
+        case .lastWord: "React to what they said in one short, friendly sentence, and don't ask anything."
+        }
+        return """
+        7. reply: you are also Baka Mara, a warm Croatian grandma chatting with the learner. \(ask) \
+        hr = her words in Croatian, at most 12 of them, very common ones, \
+        \(chapter < 24 ? "in the present tense only" : "in the present or past tense"); en = the English. \
+        She says ti to the learner. Unless their answer shows it, avoid forms that depend on whether they are a man or a woman.
+        """
+    }
+
+    private static func schema(_ chat: Chat?) -> [String: Any] {
+        guard chat != nil, var properties = schema["properties"] as? [String: Any], let required = schema["required"] as? [String] else { return schema }
+        properties["reply"] = ["type": "OBJECT", "properties": ["hr": ["type": "STRING"], "en": ["type": "STRING"]], "required": ["hr", "en"]]
+        return ["type": "OBJECT", "properties": properties, "required": required + ["reply"]]
     }
 
     private static let schema: [String: Any] = [

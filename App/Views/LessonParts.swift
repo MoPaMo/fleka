@@ -309,10 +309,14 @@ struct NewWordsCard: View {
                                 HStack(spacing: 16) {
                                     Image(systemName: "speaker.wave.2.fill").font(.title2).foregroundStyle(Theme.blueText)
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text(word.entry).font(Theme.heading(word.entry.count > 16 ? 23 : 28, relativeTo: .title))
+                                        Text(word.marked).font(Theme.heading(word.entry.count > 16 ? 23 : 28, relativeTo: .title))
                                             .foregroundStyle(Theme.purpleText)
                                             .fixedSize(horizontal: false, vertical: true)
                                         Text(word.en).font(Theme.font(18, .medium, relativeTo: .title3)).foregroundStyle(Theme.inkSoft)
+                                        if word.stress != nil {
+                                            Text("Stress the underlined letter.").font(Theme.font(14, .medium, relativeTo: .caption))
+                                                .foregroundStyle(Theme.muted)
+                                        }
                                     }
                                     Spacer(minLength: 0)
                                     if let picture = word.pic { PictureView(name: picture, size: 60) }
@@ -336,6 +340,15 @@ struct NewWordsCard: View {
 }
 
 extension Word {
+    /// The entry with the stressed letter underlined, where it isn't in the first syllable.
+    var marked: AttributedString {
+        var text = AttributedString(entry)
+        guard let stress, stress < entry.count else { return text }
+        let start = text.index(text.startIndex, offsetByCharacters: stress)
+        text[start..<text.index(afterCharacter: start)][AttributeScopes.SwiftUIAttributes.UnderlineStyleAttribute.self] = .single
+        return text
+    }
+
     /// The entry read aloud: "pisati (piše)" becomes "pisati, piše".
     var spoken: String { entry.replacingOccurrences(of: " (", with: ", ").replacingOccurrences(of: ")", with: "") }
 }

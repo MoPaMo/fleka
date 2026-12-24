@@ -39,6 +39,11 @@ struct LessonPlan: Identifiable {
         if case let .story(story)? = pathStep { return story }
         return nil
     }
+    /// What to say or write, if this step is your turn.
+    var tasks: [WritingPrompt]? {
+        if case let .yourTurn(tasks)? = pathStep { return tasks }
+        return nil
+    }
     /// The chapters this step repeats, if it is a review on the path.
     var reviewed: ClosedRange<Int>? {
         if case let .review(range)? = pathStep { return range }
@@ -171,6 +176,8 @@ final class ProgressStore: ObservableObject {
         /// Weak spots this lesson fixed, and ones it brought to light.
         var fixedSpots: [String] = []
         var foundSpots: [String] = []
+        /// Rules you still knew after a week or more.
+        var kept: [Recall] = []
 
         var leveledUp: Bool { levelAfter.number > levelBefore.number }
     }
@@ -238,7 +245,7 @@ final class ProgressStore: ObservableObject {
         let practisedBefore = progress.practisedToday(now: .now)
         let questsBefore = progress.quests(now: .now)
         let weakBefore = progress.weakSpots().map(\.key)
-        progress.finish(model.summary, now: .now)
+        let kept = progress.finish(model.summary, now: .now)
         if let jump = model.plan.jump, let target = model.plan.target, model.testPassed {
             progress.jump(to: target, step: jump.step, in: model.plan.chapters, now: .now)
         }
@@ -246,6 +253,7 @@ final class ProgressStore: ObservableObject {
         let unlocks = progress.claimAchievements()
         let monthly = progress.claimMonthlyBadge(now: .now)
         save()
+        backUp()
         let after = model.plan.chapterID.map { progress.level($0) } ?? 0
         let newStamp = Set(progress.stamps.keys).subtracting(stampsBefore).first
         // A passed test stamps every town on the way: no single one to celebrate.
@@ -262,14 +270,15 @@ final class ProgressStore: ObservableObject {
                            stampChapter: model.plan.chapter?.number ?? 3,
                            unlocks: [AchievementUnlock(achievementID: "perfect", title: "Flawless", icon: "sparkles", tier: 2,
                                                        detail: "Finish 10 lessons without a mistake")],
-                           monthly: nil)
+                           monthly: nil,
+                           kept: [Recall(day: CourseProgress.day(.now, .current), point: "ec05.no-change", gap: 16, knew: true, mode: .type)])
         }
         return Outcome(stepUnlocked: after > before, streakExtended: !practisedBefore, streak: progress.streak,
                        todayXP: today.xp, goal: progress.dailyGoal, quests: progress.quests(now: .now),
                        questsBefore: questsBefore, chestReady: progress.canOpenChest(now: .now), levelBefore: levelBefore,
                        levelAfter: progress.playerLevel, stampChapter: stampChapter, unlocks: unlocks, monthly: monthly,
                        fixedSpots: weakBefore.filter { !weakAfter.contains($0) },
-                       foundSpots: weakAfter.filter { !weakBefore.contains($0) })
+                       foundSpots: weakAfter.filter { !weakBefore.contains($0) }, kept: kept)
     }
 
     /// Files what Gemini found in a writing task, so it counts towards weak spots.
@@ -291,6 +300,7 @@ final class ProgressStore: ObservableObject {
         let unlocks = progress.claimAchievements()
         let monthly = progress.claimMonthlyBadge(now: .now)
         save()
+        backUp()
         let best = progress.counter(bestKey)
         return ActivityOutcome(xp: xp, best: best, newBest: activity != .writing && score > bestBefore && score > 0,
                                streakExtended: !practisedBefore, streak: progress.streak, levelBefore: levelBefore,
@@ -359,19 +369,30 @@ final class ProgressStore: ObservableObject {
 
     // MARK: - Backup
 
-    /// A copy of your progress for the share sheet.
-    func exportFile() -> URL? {
+    private var today: String { CourseProgress.day(.now, .current) }
+
+    private func exportData() -> Data? {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        guard let data = try? encoder.encode(progress) else { return nil }
-        let name = "Fleka progress \(CourseProgress.day(.now, .current)).json"
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        return try? encoder.encode(progress)
+    }
+
+    /// A copy of your progress for the share sheet.
+    func exportFile() -> URL? {
+        guard let data = exportData() else { return nil }
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(Backup.fileName(today))
         do {
             try data.write(to: file, options: .atomic)
             return file
         } catch {
             return nil
         }
+    }
+
+    /// Copies your progress to the backup folder, if you have picked one.
+    func backUp(done: (@Sendable () -> Void)? = nil) {
+        guard !demo, Backup.folder != nil, let data = exportData() else { return }
+        Backup.save(data, day: today, done: done)
     }
 
     /// Reads a progress file picked in Files, without applying it.

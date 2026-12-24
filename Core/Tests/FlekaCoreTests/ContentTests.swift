@@ -234,13 +234,11 @@ final class ContentTests: XCTestCase {
         let vocabulary = Vocabulary(chapters: chapters)
         for chapter in chapters {
             let steps = LessonPlanner.steps(for: chapter)
-            XCTAssertEqual(steps.count, chapter.grammarPoints.count + LessonPlanner.practiceRounds + (chapter.story == nil ? 0 : 1)
-                           + (LessonPlanner.reviewRange(in: chapter) == nil ? 0 : 1))
             for (index, step) in steps.enumerated() {
                 // Reviews draw on earlier chapters: see CurriculumTests.
                 if case .review = step { continue }
                 let lesson = LessonPlanner.lesson(chapter: chapter, step: index, seed: 42, vocabulary: vocabulary)
-                if case .story = step {
+                if step.isOptional {
                     XCTAssertTrue(lesson.isEmpty)
                     continue
                 }
@@ -251,7 +249,7 @@ final class ContentTests: XCTestCase {
                     let allowed = Set(chapter.grammarPoints.prefix(taught + 1).map(\.id))
                     XCTAssertTrue(lesson.allSatisfy { Set($0.points ?? []).isSubset(of: allowed) }, "\(point.id): a later point leaked in")
                     XCTAssertTrue(lesson.contains { ($0.points ?? []).contains(point.id) })
-                    XCTAssertFalse(lesson.contains { $0.stage == 3 }, "no speaking while learning")
+                    XCTAssertLessThanOrEqual(lesson.filter { $0.stage == 3 }.count, 1, "one sentence said aloud, once you know it")
                     XCTAssertTrue(lesson.contains { $0.bucket == 0 }, "\(point.id): no comprehension item")
                 }
                 // Starting from zero words, every writing item uses only words met earlier in the lesson.

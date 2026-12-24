@@ -72,14 +72,13 @@ struct WritingView: View {
     let chapter: Chapter
     @EnvironmentObject var store: ProgressStore
     @EnvironmentObject var content: ContentStore
-    @EnvironmentObject var speaker: Speaker
     @State private var text = ""
+    @State private var spoken = false
     @State private var checking = false
     @State private var result: GradeResult?
     @State private var failure: String?
     @State private var showExample = false
     @State private var earned: Int?
-    @FocusState private var focused: Bool
 
     var body: some View {
         ScrollView {
@@ -94,34 +93,17 @@ struct WritingView: View {
                             .foregroundStyle(Theme.ink)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    if let hints = prompt.hint, !hints.isEmpty {
-                        FlowLayout(spacing: 8) {
-                            ForEach(hints, id: \.self) { hint in
-                                Text(hint)
-                                    .font(Theme.font(15, .bold, relativeTo: .subheadline))
-                                    .padding(.horizontal, 12).padding(.vertical, 7)
-                                    .background(Capsule().fill(Theme.blueTint))
-                                    .foregroundStyle(Theme.blueText)
-                            }
-                        }
-                    }
+                    if let hints = prompt.hint, !hints.isEmpty { HintChips(hints: hints) }
                 }
-                editor
-                if checking {
-                    HStack(spacing: 10) {
-                        ProgressView()
-                        Text("Fleka is reading your answer…").font(Theme.font(16, .semibold, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
-                    }
-                }
+                AnswerField(text: $text, spoken: $spoken, enabled: result == nil && !checking)
+                if checking { ReadingLine() }
                 if let failure {
                     Label(failure, systemImage: "exclamationmark.triangle.fill")
                         .font(Theme.font(16, .semibold, relativeTo: .subheadline))
                         .foregroundStyle(Theme.redText)
                 }
                 if let result { GradeCard(result: result, typed: text) }
-                if showExample || result != nil || failure != nil {
-                    exampleCard
-                }
+                if showExample || result != nil || failure != nil { ExampleCard(example: prompt.example) }
                 if let earned {
                     Label("+\(earned) XP", systemImage: "bolt.fill")
                         .font(Theme.font(18, .heavy, relativeTo: .headline)).foregroundStyle(Theme.goldText)
@@ -141,7 +123,6 @@ struct WritingView: View {
                         result = nil
                         failure = nil
                         showExample = false
-                        focused = true
                     }
                     .buttonStyle(OutlineButtonStyle(text: Theme.blueText))
                 } else if GeminiGrader.hasKey {
@@ -170,42 +151,7 @@ struct WritingView: View {
 
     private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
-    private var editor: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            TextField("Write in Croatian", text: $text, axis: .vertical)
-                .font(Theme.font(19, .medium, relativeTo: .title3))
-                .foregroundStyle(Theme.ink)
-                .textInputAutocapitalization(.sentences)
-                .autocorrectionDisabled()
-                .focused($focused)
-                .lineLimit(3...8)
-                .padding(16)
-                .frame(minHeight: 120, alignment: .topLeading)
-                .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.surface))
-                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(focused ? Theme.blue : Theme.line, lineWidth: 2))
-                .disabled(result != nil || checking)
-            DiacriticKeys { letter in text.append(letter) }
-                .disabled(result != nil || checking)
-        }
-    }
-
-    private var exampleCard: some View {
-        Button {
-            speaker.say(prompt.example)
-        } label: {
-            VStack(alignment: .leading, spacing: 6) {
-                Label("One way to say it", systemImage: "speaker.wave.2.fill")
-                    .capsLabel(Theme.blueText, size: 13)
-                Text(prompt.example).font(Theme.font(19, .bold, relativeTo: .title3)).foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.leading)
-            }
-            .card()
-        }
-        .buttonStyle(.plain)
-    }
-
     private func check() async {
-        focused = false
         checking = true
         failure = nil
         defer { checking = false }
@@ -227,7 +173,6 @@ struct WritingView: View {
     }
 
     private func compare() {
-        focused = false
         showExample = true
         book(xp: 2)
     }
