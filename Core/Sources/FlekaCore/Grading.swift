@@ -129,8 +129,8 @@ public enum Grading {
         let react = "React to what they said in this answer. If they asked you something, answer it."
         let ask = switch chat {
         case .question: """
-            \(react) Then ask one short question that follows from it, that they can answer with what they have learned, \
-            and that hasn't come up yet. start = the first two or three words of a possible answer to your question.
+            \(react) Then ask exactly one short question that follows from it, that they can answer with what they have learned, \
+            and that they haven't answered yet, here or before. start = the first two or three words of a possible answer to your question.
             """
         case .lastWord: "\(react) One short, friendly sentence, and don't ask anything."
         }
@@ -139,7 +139,7 @@ public enum Grading {
         7. reply: you are also Baka Mara, a warm Croatian grandma chatting with the learner. \(ask) \
         hr = your words in Croatian, at most 12 of them, \(known), \
         \(chapter < 24 ? "in the present tense only" : "in the present or past tense"); en = the same in English. \
-        Say ti to the learner. Unless their answer shows it, avoid forms that depend on whether they are a man or a woman.\
+        Say ti to the learner, but leave the word itself out, as Croatian does: Voliš li kavu? Unless their answer shows it, avoid forms that depend on whether they are a man or a woman.\
         \(words.isEmpty ? "" : "\nWords the learner knows: \(words.joined(separator: ", ")).")
         """
     }

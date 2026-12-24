@@ -28,7 +28,7 @@ struct ExplainButton: View {
     }
 }
 
-/// What Gemini says about your mistake. The examples below it come from the course.
+/// What Gemini says about your mistake. The rule and the examples below it come from the course.
 struct ExplainSheet: View {
     let mistake: Mistake
     @ObservedObject var model: LessonModel
@@ -47,12 +47,16 @@ struct ExplainSheet: View {
                     answers
                     if let explanation {
                         SpeakerLine(cast: .fleka, height: 120) {
-                            Text(rich(explanation.why, style: .body))
+                            Text(rich(explanation.alsoRight ? ExplainSheet.alsoRight : explanation.why, style: .body))
                                 .font(Theme.font(17, .medium, relativeTo: .body)).foregroundStyle(Theme.ink)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
-                        if explanation.alsoRight { contest(explanation) } else { sameRule }
-                        source(explanation)
+                        if explanation.alsoRight {
+                            contest
+                        } else {
+                            rule
+                            source
+                        }
                     } else if let failure {
                         Label(failure, systemImage: "exclamationmark.triangle.fill")
                             .font(Theme.font(16, .semibold, relativeTo: .subheadline)).foregroundStyle(Theme.redText)
@@ -86,8 +90,8 @@ struct ExplainSheet: View {
 
     private var answers: some View {
         VStack(alignment: .leading, spacing: 10) {
-            if let answer = mistake.answer { row("Your answer", answer, Theme.redText) }
-            row(mistake.answer == nil ? "The answer" : "Right", mistake.right[0], Theme.greenText)
+            if let answer = mistake.answer { row("Your answer", answer, explanation?.alsoRight == true ? Theme.inkSoft : Theme.redText) }
+            row(mistake.answer == nil ? "The answer" : explanation?.alsoRight == true ? "Fleka's answer" : "Right", mistake.right[0], Theme.greenText)
         }
         .card()
     }
@@ -101,14 +105,16 @@ struct ExplainSheet: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// Gemini thinks that you were right: then the question shouldn't count against you.
-    @ViewBuilder private func contest(_ explanation: Explanation) -> some View {
+    private static let alsoRight = "Gemini thinks that your answer is right, too. It just isn't on my list. What do you think?"
+
+    /// Then the question shouldn't count against you. Gemini can be wrong, so you decide.
+    @ViewBuilder private var contest: some View {
         if model.isCurrentFlagged {
             Text(FlagButton.thanks).font(Theme.font(16, .bold, relativeTo: .subheadline)).foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
         } else if model.canContest {
             Button("My answer should count") {
-                guard let flag = model.flagCurrent(.answer, note: "Gemini agrees: \(explanation.why)") else { return }
+                guard let flag = model.flagCurrent(.answer, note: "Gemini thinks so, too.") else { return }
                 store.add(flag: flag)
                 content.hide(store.progress.flags)
                 Haptics.success()
@@ -117,26 +123,30 @@ struct ExplainSheet: View {
         }
     }
 
-    @ViewBuilder private var sameRule: some View {
+    /// The rule in the course's words, and two of its sentences.
+    @ViewBuilder private var rule: some View {
         let examples = model.sameRule
-        if !examples.isEmpty {
+        if let rule = mistake.rule {
             VStack(alignment: .leading, spacing: 8) {
-                Text("The same rule").capsLabel(Theme.inkSoft, size: 13)
-                VStack(spacing: 0) {
-                    ForEach(examples) { example in
-                        ExampleRow(sentence: example)
-                        if example != examples.last { Divider().overlay(Theme.line) }
+                Text("The rule").capsLabel(Theme.inkSoft, size: 13)
+                Text(rich(rule, style: .body)).font(Theme.font(17, .medium, relativeTo: .body)).foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                if !examples.isEmpty {
+                    VStack(spacing: 0) {
+                        ForEach(examples) { example in
+                            ExampleRow(sentence: example)
+                            if example != examples.last { Divider().overlay(Theme.line) }
+                        }
                     }
+                    .card(padding: 4)
                 }
-                .card(padding: 4)
             }
         }
     }
 
-    private func source(_ explanation: Explanation) -> some View {
+    private var source: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(mistake.answer == nil || explanation.alsoRight ? "Written by Gemini, so it can be wrong."
-                 : "Gemini wrote the explanation, so it can be wrong. The right answer comes from the course.")
+            Text("Gemini wrote the explanation, so it can be wrong. The right answer and the rule come from the course.")
                 .foregroundStyle(Theme.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
             ReportLink(reported: reported) { reporting = true }
@@ -148,14 +158,15 @@ struct ExplainSheet: View {
         if let known = model.explanation(for: mistake) { return explanation = known }
         failure = nil
         if ProcessInfo.processInfo.arguments.contains("-explainDemo") {
-            return explanation = Explanation(alsoRight: false, why: "**Jabuka** is the one who does something, so your sentence has the apple eating. "
+            return explanation = Explanation(why: "**Jabuka** is the one who does something, so your sentence has the apple eating. "
                                              + "What gets eaten ends in **-u**: jabuk**u**. Ask yourself *whom or what?*")
         }
         do {
             let answer = try await GeminiGrader.explain(mistake)
             model.keep(answer, for: mistake)
             explanation = answer
-            AccessibilityNotification.Announcement(answer.why.replacingOccurrences(of: "*", with: "")).post()
+            AccessibilityNotification.Announcement(answer.alsoRight ? ExplainSheet.alsoRight
+                                                   : answer.why.replacingOccurrences(of: "*", with: "")).post()
         } catch is CancellationError {
             return
         } catch {

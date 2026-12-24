@@ -37,10 +37,17 @@ enum GeminiGrader {
     }
 
     static func explain(_ mistake: Mistake) async throws -> Explanation {
-        let german = Settings.flag(Settings.german)
-        let data = try await ask { Explaining.body(mistake, german: german, thinking: $0) }
-        guard let explanation = Explaining.result(from: data) else { throw GraderError.unreadable }
-        return explanation
+        async let isRight = isRight(mistake)
+        async let explained = ask { Explaining.body(mistake, thinking: $0) }
+        if await isRight { return Explanation(alsoRight: true, why: "") }
+        guard let why = Explaining.why(from: try await explained) else { throw GraderError.unreadable }
+        return Explanation(why: why)
+    }
+
+    /// Whether your answer would have been right too. No answer from Gemini is no.
+    private static func isRight(_ mistake: Mistake) async -> Bool {
+        guard mistake.couldBeRight, let data = try? await ask({ Explaining.judgeBody(mistake, thinking: $0) }) else { return false }
+        return Explaining.isRight(mistake, from: data)
     }
 
     /// The answer of the first model there is. `body` makes the request, with or without thinking.

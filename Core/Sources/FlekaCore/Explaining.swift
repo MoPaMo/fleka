@@ -16,6 +16,10 @@ public struct Mistake: Equatable, Hashable, Identifiable, Sendable {
     /// What Fleka has already said about it.
     public let notes: [String]
     public let chapter: Int
+    /// You put the Croatian together yourself, so there may be more right answers than Fleka knows.
+    public let couldBeRight: Bool
+    /// The question was what a Croatian sentence means.
+    let isAboutMeaning: Bool
 
     /// Nil where there is nothing to explain: pairs and pictures are about knowing a word, and what the microphone heard
     /// may not be what you said.
@@ -47,10 +51,14 @@ public struct Mistake: Equatable, Hashable, Identifiable, Sendable {
         self.shown = shown
         self.answer = answer?.trimmingCharacters(in: .whitespacesAndNewlines)
         self.right = Array(right.prefix(6))
+        couldBeRight = answer != nil && [.translate, .build, .fill].contains(exercise.type)
+        isAboutMeaning = [.meaning, .heard, .ask].contains(exercise.type)
         // What it means is the question there, or the answer.
-        let asksMeaning = [.meaning, .heard].contains(exercise.type)
-        english = asksMeaning ? nil : exercise.en ?? sentence?.en
-        let rule = point.map { point in [point.title, point.rule].compactMap { $0 }.joined(separator: ". ") }
+        english = [.meaning, .heard].contains(exercise.type) ? nil : exercise.en ?? sentence?.en
+        // "Who or what? Ask koga for people", but "Your own: svoj. If it belongs to".
+        let rule = point.map { point in
+            [point.title, point.rule].compactMap { $0 }.joined(separator: point.title.last?.isPunctuation == true ? " " : ". ")
+        }
         self.rule = rule
         self.notes = notes.filter { note in !(rule?.contains(note) ?? false) }
         self.chapter = chapter
@@ -58,31 +66,31 @@ public struct Mistake: Equatable, Hashable, Identifiable, Sendable {
 }
 
 /// What Gemini says about a mistake.
-public struct Explanation: Decodable, Equatable, Sendable {
-    /// Your answer is right as well; Fleka only didn't have it on its list.
+public struct Explanation: Equatable, Sendable {
+    /// Gemini finds nothing wrong with your answer: Fleka only didn't have it on its list.
     public let alsoRight: Bool
-    /// In English, with the Croatian words in **bold**.
+    /// What's wrong with it, in English, with the Croatian words in **bold**.
     public let why: String
 
-    enum CodingKeys: String, CodingKey { case verdict, why }
-
-    public init(alsoRight: Bool, why: String) { (self.alsoRight, self.why) = (alsoRight, why) }
-
-    public init(from decoder: Decoder) throws {
-        let box = try decoder.container(keyedBy: CodingKeys.self)
-        alsoRight = try box.decode(String.self, forKey: .verdict) == "also_right"
-        why = try box.decode(String.self, forKey: .why).trimmingCharacters(in: .whitespacesAndNewlines)
-    }
+    public init(alsoRight: Bool = false, why: String) { (self.alsoRight, self.why) = (alsoRight, why) }
 }
 
-/// "Explain my mistake": what Gemini is asked, and how its answer is read. It explains in English and quotes Croatian that is
-/// already there. New Croatian to learn from comes from the course.
+/// "Explain my mistake": what Gemini is asked, and how its answers are read. It explains in English and quotes Croatian that is
+/// already there. Rules, new Croatian to learn from and comparisons with German come from the course: in a test in December 2026,
+/// what Gemini said about the sentence itself held up, but not its rules of thumb and its German.
 public enum Explaining {
-    public static func body(_ mistake: Mistake, german: Bool = false, thinking: Bool = true) -> [String: Any] {
-        Grading.request(system: instructions(chapter: mistake.chapter, german: german), user: message(mistake), schema: [
-            "type": "OBJECT",
-            "properties": ["verdict": ["type": "STRING", "enum": ["wrong", "also_right"]], "why": ["type": "STRING"]],
-            "required": ["verdict", "why"],
+    /// Asks what's wrong with an answer.
+    public static func body(_ mistake: Mistake, thinking: Bool = true) -> [String: Any] {
+        Grading.request(system: instructions(mistake), user: message(mistake), schema: [
+            "type": "OBJECT", "properties": ["why": ["type": "STRING"]], "required": ["why"],
+        ], thinking: thinking)
+    }
+
+    /// Asks if an answer is right after all, without a word about Fleka's own. Told that an answer is wrong, Gemini finds a
+    /// reason even where there is none: in the test, it let only 8 of 27 right answers count.
+    public static func judgeBody(_ mistake: Mistake, thinking: Bool = true) -> [String: Any] {
+        Grading.request(system: judge, user: "English: \(mistake.english ?? "")\nCroatian: \(mistake.answer ?? "")", schema: [
+            "type": "OBJECT", "properties": ["corrected": ["type": "STRING"], "right": ["type": "BOOLEAN"]], "required": ["corrected", "right"],
         ], thinking: thinking)
     }
 
@@ -98,30 +106,62 @@ public enum Explaining {
         return lines.joined(separator: "\n")
     }
 
-    static func instructions(chapter: Int, german: Bool) -> String {
-        """
-        You are a meticulous teacher of Croatian. An adult learner got a question wrong in an app that follows the free course \
-        Easy Croatian (EC), and asks why. They have finished EC chapters 1 to \(chapter).
+    static func instructions(_ mistake: Mistake) -> String {
+        let answered = mistake.answer != nil
+        let task = !answered ? "how the right answer is put together."
+            : mistake.isAboutMeaning ? "what in the Croatian gives the right answer away, and why it isn't theirs."
+            : "what doesn't work in their answer or what it says instead, and how the right one differs."
+        return """
+        You are a meticulous teacher of Croatian. An adult learner \(answered ? "answered" : "couldn't answer") a question in an app that \
+        follows the free course Easy Croatian (EC)\(answered ? ", the app marked it wrong, and they ask why" : " and wants it explained"). \
+        They have finished EC chapters 1 to \(mistake.chapter).
 
-        1. First decide whether their answer is wrong at all. The app only knows the answers on its list. If theirs is correct, \
-        natural standard Croatian and says the same as the English, verdict = "also_right", and why says what makes it right in one \
-        sentence. Punctuation and capital letters don't matter. In doubt, verdict = "wrong".
-        2. Otherwise verdict = "wrong", and why explains it in at most 45 words of plain English: what their answer says, or what \
-        doesn't work in it, then how the right one differs and how to tell next time. Explain the mistake they made, even if it isn't \
-        about the rule practised. With several, take the one that matters most.
-        3. The right answer and the rule are correct. Never contradict them, and don't repeat what the app has said.
-        4. Put Croatian words in **bold**. Only quote Croatian from the question and the answers, or forms you are certain of.
-        5. Say it in everyday words: object, ending, feminine, *where* or *where to*. No case names. No praise, no apology.\
-        \(german ? "\n6. The learner speaks German. Compare with German if that makes it clearer, and only then." : "")
+        why = at most 40 words of plain English: \(task)
+        - Explain the mistake they made, even if it isn't about the rule. With several, take the one that matters most.
+        - Stay with this sentence. The app shows the rule next to your explanation, so give no rule or tip of your own (*always*, \
+        *all nouns*, *use it for ...*) and no other examples.
+        - The right answer and the rule are correct: never contradict them, and don't repeat what the app has said.
+        - Claim only what you are certain of. Never say that something can't be said if a Croatian might say it.
+        - Put Croatian words in **bold**. Only quote Croatian from the question and the answers, or forms you are certain of.
+        - Everyday words only: object, ending, feminine, *where*, *to whom*, *of*. No names of cases. Compare with no other language. \
+        No praise, no apology.
 
         Return only JSON that matches the response schema.
         """
     }
 
+    static let judge = """
+    You are a native speaker of Croatian and read what learners write. You get what they want to say, in English, and their sentence.
+
+    1. corrected = their sentence, changed only as far as it has to be. Copy it unchanged if a Croatian could say it like that and \
+    means what the English means.
+    2. right = true if you left it unchanged.
+    - These are fine: everyday speech, another word or phrase for the same thing, another word order that Croatians use, a long pronoun \
+    for emphasis, a question asked by tone of voice, *je* left out after *me*, *te* or *se*. Don't improve the style.
+    - These are not: a wrong ending or gender, a missing word, a wrong preposition, a little word such as *se*, *sam*, *me* or *li* in the \
+    wrong place.
+    - It has to fit the English, and what stands there in brackets: who speaks, who is spoken to, what *it* is.
+    - Ignore punctuation, capital letters and missing hooks (c for č or ć).
+
+    Return only JSON that matches the response schema.
+    """
+
+    private struct Why: Decodable { let why: String }
+    private struct Verdict: Decodable { let corrected: String, right: Bool }
+
     /// The explanation in the service's answer; nil if there is none.
-    public static func result(from data: Data) -> Explanation? {
-        guard let text = Grading.text(from: data), let read = try? JSONDecoder().decode(Explanation.self, from: Data(text.utf8)),
-              !read.why.isEmpty else { return nil }
-        return read
+    public static func why(from data: Data) -> String? {
+        let why = read(Why.self, from: data)?.why.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return why.isEmpty ? nil : why
+    }
+
+    /// Right only if it also left your answer as it was.
+    public static func isRight(_ mistake: Mistake, from data: Data) -> Bool {
+        guard mistake.couldBeRight, let answer = mistake.answer, let verdict = read(Verdict.self, from: data) else { return false }
+        return verdict.right && Normalizer.folded(verdict.corrected) == Normalizer.folded(answer)
+    }
+
+    private static func read<Answer: Decodable>(_ type: Answer.Type, from data: Data) -> Answer? {
+        Grading.text(from: data).flatMap { try? JSONDecoder().decode(type, from: Data($0.utf8)) }
     }
 }

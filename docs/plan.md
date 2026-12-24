@@ -96,3 +96,28 @@ Changed:
 - The course accepts 4,154 translations instead of 3,045: *tu* for *ovdje*, *u četiri sata*, *jednu čašu*, *hoćemo*, *stanujem*, *onaj* for *that*, *Tvoja je kosa mokra*, *Čeka me Ana*, *Ana me čekala*. A fresh sample of 44 right answers was the measure: today's app takes 21 of them, the branch took 30, and 37 once the last gaps were closed.
 - *naš* and *vaš* may stand anywhere, but together with their noun. The two wrong answers are gone.
 - A look back on the path counts as the day's review, so there are never two in a row.
+
+## After the rounds: explanations, and what Gemini can do in Croatian
+
+24 December 2026.
+
+- **Explain my mistake** stands under a wrong answer, if there's a Gemini key. Gemini says what's wrong with your sentence. The rule and two examples below it come from the course.
+- At the same time, a second question asks if your answer is right after all, without a word about what Fleka said. If Gemini thinks so, you decide whether it should count.
+- **Wrong explanations can be reported:** with the flag under an answer, with one on every teaching card, and with a link under everything Gemini explains. They go to Settings → Flagged items, word for word. The question stays in practice, and your answer counts.
+
+The app's own requests, sent to both models. Claude read and judged the answers, no native speaker did.
+
+| | 3.1 Flash-Lite, in use | 3.5 Flash-Lite, next in line |
+| --- | --- | --- |
+| Explanations of 39 new mistakes that hold up | 38 | not tried |
+| Wrong answers it would let count, of 56 | 1 | 3 |
+| Right answers Fleka didn't know that it recognises, of 27 | 20 | 26 |
+| Spoken mistakes it writes down as said, of 14 (a clear computer voice) | 14 | 11 |
+| Grandma's replies that are right and make sense, of 16 | 16 | 10 |
+
+- Told that an answer is wrong, 3.1 found a reason even where there was none: it recognised 8 of the 27 right answers. That's why the second question doesn't say so.
+- Left free, it made up rules (*školi* for going to school) and compared with German that doesn't exist. Both are ruled out in the prompt now.
+- A spoken chat with Gemini 3.8 Live: Grandma answered in about a second and put 5 of 5 mistakes right in passing. But she took *cura* for *kći*, one sentence in seven was broken, and the transcript of what she heard was mostly Italian or Spanish. A list of mistakes after the talk would have to come from a recording.
+- Stories written from the words you know: 2 clear mistakes and several clumsy lines in 18 sentences. Not good enough to learn from unchecked.
+- Google may switch off 3.1 Flash-Lite from 7 May 2027. Fleka then takes the next model by itself, but Grandma gets worse. Before that, a new comparison is due.
+- The test also found *do podne* marked as a mistake in EC 21. It counts now, and so do *mobitel*, *Hvala ti na ...*, *najmanje* and *To je tvoj pas?*

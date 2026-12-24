@@ -46,19 +46,38 @@ final class ExplainingTests: XCTestCase {
         XCTAssertTrue(text.contains("Also accepted: Jedem zato što sam gladan.") || text.contains("| Jedem zato što sam gladan."))
         XCTAssertEqual(text.components(separatedBy: rule).count, 2, "the rule once, though Fleka has said it")
         XCTAssertTrue(text.hasSuffix("The app has said: **sam** comes right after **jer**."))
+        for point in Self.chapters.flatMap(\.grammarPoints) {
+            let item = try XCTUnwrap(Self.chapters.flatMap(\.exercises).first { $0.type == .translate })
+            let rule = Mistake(exercise: item, sentence: nil, answer: "x", point: point, notes: [], chapter: 1)?.rule ?? ""
+            XCTAssertNil(rule.range(of: #"[?!]\."#, options: .regularExpression), rule)
+        }
         XCTAssertTrue(Explaining.message(try XCTUnwrap(self.mistake("ec13.s54.translate", nil))).contains("The learner didn't know."))
-        XCTAssertTrue(Explaining.instructions(chapter: 13, german: true).contains("German"))
-        XCTAssertFalse(Explaining.instructions(chapter: 13, german: false).contains("German"))
     }
 
-    func testAnExplanationIsRead() throws {
-        func read(_ json: String) throws -> Explanation? {
-            Explaining.result(from: try JSONSerialization.data(withJSONObject: ["candidates": [["content": ["parts": [["text": json]]]]]]))
+    /// Whether an answer is right after all is asked apart, and Gemini doesn't hear that Fleka said no.
+    func testGeminiJudgesWithoutKnowingWhatFlekaSaid() throws {
+        let mistake = try XCTUnwrap(mistake("ec13.s54.translate", "Jedem jer gladan sam."))
+        XCTAssertTrue(mistake.couldBeRight)
+        XCTAssertFalse(try XCTUnwrap(self.mistake("ec13.s54.translate", nil)).couldBeRight, "you said you didn't know")
+        XCTAssertFalse(try XCTUnwrap(self.mistake("ec13.s54.pick", "je")).couldBeRight, "only one of the options fits")
+        let question = String(data: try JSONSerialization.data(withJSONObject: Explaining.judgeBody(mistake)), encoding: .utf8) ?? ""
+        XCTAssertTrue(question.contains("Jedem jer gladan sam."))
+        XCTAssertFalse(question.contains("Jedem jer sam gladan."))
+        XCTAssertTrue(Explaining.instructions(mistake).contains("chapters 1 to 13"))
+    }
+
+    func testGeminisAnswersAreRead() throws {
+        func answer(_ json: String) throws -> Data {
+            try JSONSerialization.data(withJSONObject: ["candidates": [["content": ["parts": [["text": json]]]]]])
         }
-        XCTAssertEqual(try read(#"{"verdict": "wrong", "why": " **jer** takes the first place. "}"#),
-                       Explanation(alsoRight: false, why: "**jer** takes the first place."))
-        XCTAssertEqual(try read(#"{"verdict": "also_right", "why": "It says the same."}"#)?.alsoRight, true)
-        XCTAssertNil(try read(#"{"verdict": "wrong", "why": ""}"#))
-        XCTAssertNil(try read("oops"))
+        XCTAssertEqual(Explaining.why(from: try answer(#"{"why": " **jer** takes the first place. "}"#)), "**jer** takes the first place.")
+        XCTAssertNil(Explaining.why(from: try answer(#"{"why": ""}"#)))
+        XCTAssertNil(Explaining.why(from: try answer("oops")))
+
+        let mistake = try XCTUnwrap(mistake("ec13.s54.translate", "Gladan sam pa jedem"))
+        XCTAssertTrue(Explaining.isRight(mistake, from: try answer(#"{"corrected": "Gladan sam, pa jedem.", "right": true}"#)))
+        XCTAssertFalse(Explaining.isRight(mistake, from: try answer(#"{"corrected": "Jedem jer sam gladan.", "right": true}"#)), "it changed something")
+        XCTAssertFalse(Explaining.isRight(mistake, from: try answer(#"{"corrected": "Gladan sam pa jedem", "right": false}"#)))
+        XCTAssertFalse(Explaining.isRight(mistake, from: try answer("oops")))
     }
 }
