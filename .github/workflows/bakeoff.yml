@@ -21,7 +21,9 @@ jobs:
       - name: Run the bake-off
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 -I tools/bakeoff/run_bakeoff.py --models "$MODELS" --out out
+        run: |
+          pip install -q websockets edge-tts
+          python3 tools/bakeoff/check.py out
       - name: Report to the ci-bakeoff branch
         if: always()
         env:
@@ -29,9 +31,9 @@ jobs:
         run: |
           mkdir -p out
           cd out
-          git init -q -b ci-bakeoff
+          git init -q -b ci-gemini-check
           git config user.name "fleka-bot"
           git config user.email "fleka-bot@users.noreply.github.com"
           git add -A
           git commit -qm "Bake-off $GITHUB_RUN_NUMBER" --allow-empty
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-bakeoff
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-gemini-check
