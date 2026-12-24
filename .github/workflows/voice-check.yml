@@ -15,16 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p clips/supertonic-swift
+          mkdir -p clips
           cd tools/voicecheck/swift && swift build -c release 2>&1 | grep -E "error|warning: (var|unused)|Build" | tail -30
-          .build/release/Harness ../lines.json "$GITHUB_WORKSPACE/clips/supertonic-swift"
+          .build/release/Harness ../lines.json "$GITHUB_WORKSPACE/clips"
       - uses: actions/upload-artifact@v4
-        with: { name: clips-supertonic-swift, path: clips/supertonic-swift }
+        with: { name: clips-supertonic-swift, path: clips }
 
   judge:
     needs: swift
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      matrix: { speed: ["0.9", "0.85", "0.8"] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,14 +38,4 @@ jobs:
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q "transformers<5" faster-whisper soundfile
           mkdir -p out
-          python3 tools/voicecheck/judge.py supertonic-swift clips 2>&1 | tee out/supertonic-swift.log
-      - env:
-          TOKEN: ${{ github.token }}
-        run: |
-          cd out
-          git init -q -b ci-voice-check
-          git config user.name "fleka-bot"
-          git config user.email "fleka-bot@users.noreply.github.com"
-          git add -A
-          git commit -qm "Voice check $GITHUB_RUN_NUMBER"
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-voice-check
+          python3 tools/voicecheck/judge.py supertonic-${{ matrix.speed }} clips/supertonic-${{ matrix.speed }}

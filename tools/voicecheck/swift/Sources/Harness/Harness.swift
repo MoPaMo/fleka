@@ -23,18 +23,15 @@ struct Line: Decodable { let id, sex, text: String }
         print("CHECK downloaded:", voice.state, String(format: "%.0f s,", -began.timeIntervalSinceNow), reports, "progress reports, awake", awake)
         guard voice.state == .ready else { exit(1) }
         print("CHECK a new start:", SupertonicVoice().state, "backed up:", (try root.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup ?? false) ? "no" : "yes")
-        for (name, units) in [("cpu", MLComputeUnits.cpuOnly), ("cpu+ne", .cpuAndNeuralEngine)] {
-            var t = Date()
-            let engine = try SupertonicEngine(folder: root, units: units)
-            print(String(format: "CHECK %@ load %.2f s", name, -t.timeIntervalSinceNow))
-            var times: [Double] = [], sound = 0.0
+        let reader = try SupertonicEngine(folder: root)
+        for speed in ["0.9", "0.85", "0.8"] {
+            let folder = out.appendingPathComponent("supertonic-\(speed)"); var sound = 0.0
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             for line in lines {
-                t = Date()
-                let wav = try engine.wav(line.text, voice: line.sex == "f" ? "F1" : "M1")
-                times.append(-t.timeIntervalSinceNow); sound += Double(wav.count - 44) / 88_200
-                if name == "cpu+ne" { try wav.write(to: out.appendingPathComponent(line.id + ".wav")) }
+                let wav = try reader.wav(line.text, voice: line.sex == "f" ? "F1" : "M1", speed: Float(speed)!)
+                sound += Double(wav.count - 44) / 88_200; try wav.write(to: folder.appendingPathComponent(line.id + ".wav"))
             }
-            print(String(format: "CHECK %@ first %.2f median %.2f max %.2f s, %.1f x real time", name, times[0], times.sorted()[times.count / 2], times.max()!, sound / times.reduce(0, +)))
+            print(String(format: "CHECK speed %@: %.1f s for %d lines", speed, sound, lines.count))
         }
         let engine = try SupertonicEngine(folder: root)
         let once = try engine.wav("Kuća je nova", voice: "F1"), twice = try engine.wav("Kuća je nova", voice: "F1")
@@ -43,13 +40,11 @@ struct Line: Decodable { let id, sex, text: String }
             do { print("CHECK", text.prefix(30), "->", SupertonicEngine.prepared(text).precomposedStringWithCanonicalMapping.prefix(50), try engine.wav(text, voice: "F1").count) }
             catch { print("CHECK", text.prefix(30), "->", error) }
         }
-        var t = Date(); let normal = try await voice.wav(lines[1].text, byMan: false, slow: false).count
-        let made = -t.timeIntervalSinceNow; t = Date(); _ = try await voice.wav(lines[1].text, byMan: false, slow: false)
+        var t = Date(); _ = try await voice.wav(lines[1].text, byMan: false)
+        let made = -t.timeIntervalSinceNow; t = Date(); _ = try await voice.wav(lines[1].text, byMan: false)
         print(String(format: "CHECK made in %.2f s, again from the cache in %.4f s", made, -t.timeIntervalSinceNow))
-        let slow = try await voice.wav(lines[1].text, byMan: false, slow: true).count
-        print("CHECK slowly it takes", String(format: "%.2f", Double(slow) / Double(normal)), "times as long")
         let race = await withTaskGroup(of: Bool.self) { group in
-            for n in 0..<5 { group.addTask { (try? await voice.wav("Ovo je broj \(n).", byMan: false, slow: false)) != nil } }
+            for n in 0..<5 { group.addTask { (try? await voice.wav("Ovo je broj \(n).", byMan: false)) != nil } }
             return await group.reduce(into: 0) { $0 += $1 ? 1 : 0 }
         }
         print("CHECK of 5 sentences at once,", race, "read")
