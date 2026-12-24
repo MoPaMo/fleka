@@ -89,9 +89,9 @@ struct PictureExercise: View {
 
     private func answer(_ option: String) {
         guard selected == nil, !model.isShowingFeedback else { return }
-        withAnimation(.easeOut(duration: 0.15)) { selected = option }
+        withAnimation(.easeOut(duration: 0.1)) { selected = option }
         if isNaming { speaker.say(option) }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { check() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { check() }
     }
 
     private func look(_ option: String) -> OptionButton.Look {

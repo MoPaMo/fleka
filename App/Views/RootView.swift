@@ -185,7 +185,7 @@ struct FlekaTabBar: View {
                 let selected = selection == item.tab
                 Button {
                     if selection != item.tab {
-                        withAnimation(.spring(response: 0.3, dampingFraction: 0.55)) { selection = item.tab }
+                        withAnimation(.spring(response: 0.2, dampingFraction: 0.65)) { selection = item.tab }
                         Haptics.select()
                     }
                 } label: {

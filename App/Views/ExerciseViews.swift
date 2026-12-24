@@ -167,8 +167,8 @@ struct ChoiceExercise: View {
     /// One tap answers: the word drops into the gap, then it's checked.
     private func answer(_ option: String) {
         guard selected == nil, !model.isShowingFeedback else { return }
-        withAnimation(.spring(response: 0.25, dampingFraction: 0.8)) { selected = option }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { check() }
+        withAnimation(.spring(response: 0.16, dampingFraction: 0.85)) { selected = option }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.16) { check() }
     }
 
     private var hasNewWord: Bool {
@@ -267,8 +267,8 @@ struct MeaningExercise: View {
     /// One tap answers.
     private func answer(_ option: String) {
         guard selected == nil, !model.isShowingFeedback else { return }
-        withAnimation(.easeOut(duration: 0.15)) { selected = option }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { check() }
+        withAnimation(.easeOut(duration: 0.1)) { selected = option }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { check() }
     }
 
     private var hasNewWord: Bool {
@@ -329,8 +329,8 @@ struct BuildExercise: View {
                             let used = picked.contains(index)
                             Button {
                                 picked.append(index)
-                                SoundFX.shared.play(.tap)
                                 Haptics.tap()
+                                SoundFX.shared.play(.tap)
                             } label: {
                                 WordTile(text: tiles[index], hidden: used)
                             }
@@ -359,8 +359,8 @@ struct BuildExercise: View {
             ForEach(picked, id: \.self) { index in
                 Button {
                     picked.removeAll { $0 == index }
-                    SoundFX.shared.play(.tap)
                     Haptics.tap()
+                    SoundFX.shared.play(.tap)
                 } label: {
                     WordTile(text: tiles[index])
                 }
@@ -785,8 +785,8 @@ struct MatchExercise: View {
     private func tapLeft(_ word: String) {
         pickedLeft = word
         Haptics.tap()
-        speaker.say(word)
         tryMatch()
+        DispatchQueue.main.async { speaker.say(word) }
     }
 
     private func tapRight(_ meaning: String) {
@@ -801,7 +801,7 @@ struct MatchExercise: View {
         pickedLeft = nil
         pickedRight = nil
         if pairs.contains(where: { $0[0] == word && $0[1] == meaning }) {
-            withAnimation(.easeOut(duration: 0.2)) {
+            withAnimation(.easeOut(duration: 0.12)) {
                 matched.insert(word)
                 matched.insert(meaning)
             }

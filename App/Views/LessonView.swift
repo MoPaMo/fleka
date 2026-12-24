@@ -29,10 +29,10 @@ struct LessonView: View {
                     }
             }
         }
-        .animation(.spring(response: 0.35, dampingFraction: 0.85), value: model.index)
-        .animation(.easeInOut(duration: 0.25), value: model.shownBites)
-        .animation(.easeInOut(duration: 0.25), value: model.seenNow)
-        .animation(.easeInOut(duration: 0.25), value: model.showsReminder)
+        .animation(.spring(response: 0.24, dampingFraction: 0.9), value: model.index)
+        .animation(.easeOut(duration: 0.16), value: model.shownBites)
+        .animation(.easeOut(duration: 0.16), value: model.seenNow)
+        .animation(.easeOut(duration: 0.16), value: model.showsReminder)
         .animation(.spring(response: 0.4, dampingFraction: 0.6), value: model.comboBanner)
         .background(Theme.bg.ignoresSafeArea())
         .onAppear { Haptics.prepare() }
@@ -246,7 +246,7 @@ struct CheckBar: View {
         .overlay(alignment: .top) {
             if !model.isShowingFeedback { Rectangle().fill(Theme.line).frame(height: 2) }
         }
-        .animation(.spring(response: 0.3, dampingFraction: 0.8), value: model.phase)
+        .animation(.spring(response: 0.2, dampingFraction: 0.85), value: model.phase)
         .onChange(of: model.phase) { _, phase in
             if case let .feedback(feedback) = phase {
                 let answer = feedback.solution.map { String($0.characters) } ?? ""

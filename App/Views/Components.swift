@@ -66,7 +66,7 @@ struct ChunkyButtonStyle: ButtonStyle {
                         .shadow(color: isEnabled ? edge : .clear, radius: 0, x: 0, y: pressed ? 0 : 4)
                 )
                 .offset(y: pressed ? 4 : 0)
-                .animation(.spring(response: 0.18, dampingFraction: 0.7), value: pressed)
+                .animation(.spring(response: 0.1, dampingFraction: 0.8), value: pressed)
                 .onChange(of: configuration.isPressed) { _, down in
                     if down && isEnabled { Haptics.press() }
                 }
@@ -95,11 +95,19 @@ struct OutlineButtonStyle: ButtonStyle {
             )
             .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.line, lineWidth: 2))
             .offset(y: pressed ? 4 : 0)
-            .animation(.spring(response: 0.18, dampingFraction: 0.7), value: pressed)
+            .animation(.spring(response: 0.1, dampingFraction: 0.8), value: pressed)
             .onChange(of: configuration.isPressed) { _, down in
                 if down { Haptics.tap() }
             }
     }
+}
+
+/// Shows something at once, without the system's opening animation: for bubbles that answer a tap.
+@MainActor
+func withoutAnimation(_ change: () -> Void) {
+    var transaction = Transaction(animation: nil)
+    transaction.disablesAnimations = true
+    withTransaction(transaction, change)
 }
 
 /// A card or tile that sinks a little when pressed, for rows that carry their own styling.
@@ -108,7 +116,7 @@ struct PressableStyle: ButtonStyle {
         configuration.label
             .offset(y: configuration.isPressed ? 2 : 0)
             .scaleEffect(configuration.isPressed ? 0.985 : 1)
-            .animation(.spring(response: 0.18, dampingFraction: 0.7), value: configuration.isPressed)
+            .animation(.spring(response: 0.1, dampingFraction: 0.8), value: configuration.isPressed)
     }
 }
 

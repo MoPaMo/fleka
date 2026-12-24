@@ -51,7 +51,7 @@ struct StoryView: View {
                 .onChange(of: answers) { _, _ in scroll(proxy) }
             }
             Button(isLast ? "Finish" : "Continue") {
-                withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) { model.nextStoryLine() }
+                withAnimation(.spring(response: 0.26, dampingFraction: 0.9)) { model.nextStoryLine() }
             }
             .buttonStyle(ChunkyButtonStyle())
             .disabled(waiting)
@@ -126,7 +126,7 @@ struct StoryLineView: View {
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 Button("English") {
-                    withAnimation(.easeOut(duration: 0.15)) { showEnglish = true }
+                    withAnimation(.easeOut(duration: 0.1)) { showEnglish = true }
                     Haptics.tap()
                 }
                 .font(Theme.font(14, .bold, relativeTo: .footnote))
@@ -150,7 +150,7 @@ struct StoryQuestion: View {
                 .fixedSize(horizontal: false, vertical: true)
             ForEach(question.options, id: \.self) { option in
                 OptionButton(text: option, look: look(option)) {
-                    if picked == nil { withAnimation(.easeOut(duration: 0.2)) { answer(option) } }
+                    if picked == nil { withAnimation(.easeOut(duration: 0.12)) { answer(option) } }
                 }
                 .accessibilityHint("Answers right away")
             }

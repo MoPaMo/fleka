@@ -16,6 +16,9 @@ enum Haptics {
         let sharpness: Float
     }
 
+    /// Turns every knock down (or up) together.
+    private static let strength: Float = 0.7
+
     private static let supported = CHHapticEngine.capabilitiesForHardware().supportsHaptics
     private static var engine: CHHapticEngine?
     private static var running = false
@@ -66,7 +69,7 @@ enum Haptics {
             CHHapticEvent(
                 eventType: .hapticTransient,
                 parameters: [
-                    CHHapticEventParameter(parameterID: .hapticIntensity, value: knock.intensity),
+                    CHHapticEventParameter(parameterID: .hapticIntensity, value: knock.intensity * strength),
                     CHHapticEventParameter(parameterID: .hapticSharpness, value: knock.sharpness),
                 ],
                 relativeTime: knock.at

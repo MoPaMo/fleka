@@ -129,7 +129,7 @@ struct JourneyView: View {
         proxy.scrollTo(target.chapter.id, anchor: .top)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
             if animated {
-                withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) { proxy.scrollTo(target.node, anchor: .center) }
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) { proxy.scrollTo(target.node, anchor: .center) }
             } else {
                 proxy.scrollTo(target.node, anchor: .center)
             }
@@ -177,17 +177,19 @@ struct JourneyView: View {
                     .background(alignment: Self.zigzag(index) > 0 ? .leading : .trailing) {
                         if index == 2 || (index == 6 && steps.count > 7) {
                             // Face the path: characters on the right look left.
-                            CharacterView(cast: Self.cast(for: chapter, index: index), silhouette: !unlocked,
+                            let cast = Self.cast(for: chapter, index: index)
+                            CharacterView(cast: cast, silhouette: !unlocked,
                                           mirrored: Self.zigzag(index) <= 0, idle: true)
-                                .characterFrame(Self.cast(for: chapter, index: index), height: 176)
+                                // Fleka is a dog, so he comes up to the others' waist or so.
+                                .characterFrame(cast, height: cast == .fleka ? 128 : 176)
                                 .padding(.horizontal, 30)
                         }
                     }
                     .id(id)
                 }
                 Button {
-                    SoundFX.shared.play(.tap)
                     Haptics.tap()
+                    SoundFX.shared.play(.tap)
                     stampChapter = chapter
                 } label: {
                     StampView(stop: stop, chapter: chapter.number, unit: unit, date: progress.stamps[chapter.id],
@@ -433,9 +435,9 @@ struct StepButton: View {
 
     var body: some View {
         Button {
-            SoundFX.shared.play(.tap)
             Haptics.tap()
-            showCard = true
+            SoundFX.shared.play(.tap)
+            withoutAnimation { showCard = true }
         } label: {
             ZStack {
                 if isCurrent {

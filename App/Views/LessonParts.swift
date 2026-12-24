@@ -80,8 +80,8 @@ struct TeachView: View {
                 .onChange(of: picked) { _, now in
                     guard now != nil else { return }
                     // The explanation opens below the answers: bring it into view.
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
-                        withAnimation(.easeInOut(duration: 0.3)) { proxy.scrollTo("check", anchor: .bottom) }
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                        withAnimation(.easeOut(duration: 0.2)) { proxy.scrollTo("check", anchor: .bottom) }
                     }
                 }
             }
@@ -93,7 +93,7 @@ struct TeachView: View {
         .background(Theme.bg.ignoresSafeArea())
         .id(page)
         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
-        .animation(.easeInOut(duration: 0.25), value: page)
+        .animation(.easeOut(duration: 0.16), value: page)
         .onAppear {
             // CI screenshots: -teachPage N opens card N, -teachAnswer answers its question.
             let arguments = ProcessInfo.processInfo.arguments
@@ -265,7 +265,7 @@ struct QuickCheck: View {
             }
         }
         .card(border: Theme.purple.opacity(0.6))
-        .animation(.easeInOut(duration: 0.2), value: picked)
+        .animation(.easeOut(duration: 0.12), value: picked)
     }
 
     private var options: some View {

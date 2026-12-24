@@ -238,9 +238,10 @@ private struct HintWord: View {
                 .padding(.bottom, 4)
         } else {
             Button {
-                show = true
                 Haptics.tap()
-                tapped()
+                withoutAnimation { show = true }
+                // The bubble first, then the voice, which takes a moment to start.
+                DispatchQueue.main.async(execute: tapped)
             } label: {
                 Text(token)
                     .font(Theme.font(size, isNew ? .bold : .medium, relativeTo: .title3))

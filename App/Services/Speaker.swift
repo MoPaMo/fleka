@@ -1,4 +1,5 @@
 import AVFoundation
+import UIKit
 
 /// Speaks Croatian with the best iOS Croatian voice on the device, offline.
 /// A bundled recording plays instead if a sentence ever ships with one.
@@ -12,7 +13,13 @@ final class Speaker: NSObject, ObservableObject {
     override init() {
         super.init()
         synthesizer.delegate = self
+        // A better voice may have been installed in the meantime.
+        NotificationCenter.default.addObserver(self, selector: #selector(forgetVoice),
+                                               name: UIApplication.willEnterForegroundNotification, object: nil)
     }
+
+    /// The voice in use. Listing the installed ones takes a moment, too long for every tap on a word.
+    private var voice: AVSpeechSynthesisVoice?
 
     /// The highest-quality Croatian voice installed: premium, then enhanced, then the default one.
     var croatianVoice: AVSpeechSynthesisVoice? {
@@ -31,6 +38,8 @@ final class Speaker: NSObject, ObservableObject {
         }
     }
 
+    @objc private func forgetVoice() { voice = nil }
+
     /// `delay` leaves room for a sound effect first, e.g. the "correct" chime.
     func say(_ text: String, recording: URL? = nil, slow: Bool = false, delay: TimeInterval = 0) {
         stop()
@@ -42,7 +51,8 @@ final class Speaker: NSObject, ObservableObject {
             player.play(atTime: player.deviceCurrentTime + delay)
             return
         }
-        guard let voice = croatianVoice else { return }  // never read Croatian with an English voice
+        if voice == nil { voice = croatianVoice }
+        guard let voice else { return }  // never read Croatian with an English voice
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = voice
         let factor: Float = slow ? 0.7 : 0.95
@@ -60,7 +70,9 @@ final class Speaker: NSObject, ObservableObject {
 
     private func activatePlayback() {
         let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        if session.category != .playback || session.mode != .spokenAudio {
+            try? session.setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        }
         try? session.setActive(true)
     }
 }

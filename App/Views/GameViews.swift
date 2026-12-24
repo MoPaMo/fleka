@@ -176,7 +176,7 @@ struct SpeedRoundView: View {
             }
             .allowsHitTesting(!busy)
         }
-        .animation(.easeOut(duration: 0.2), value: index)
+        .animation(.easeOut(duration: 0.13), value: index)
         .animation(.spring(response: 0.3, dampingFraction: 0.7), value: streak)
     }
 
@@ -198,7 +198,7 @@ struct SpeedRoundView: View {
                 missed.append(LessonModel.MissedItem(id: item.id + "#\(index)", question: item.en ?? "", answer: answer))
             }
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + (correct ? 0.25 : 0.9)) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + (correct ? 0.16 : 0.9)) {
             guard playing else { return }
             picked = nil
             busy = false
@@ -420,7 +420,7 @@ struct GenderSortView: View {
                 .allowsHitTesting(feedback == nil)
             }
         }
-        .animation(.easeInOut(duration: 0.2), value: index)
+        .animation(.easeOut(duration: 0.13), value: index)
     }
 
     private var cardFill: Color {
@@ -457,7 +457,7 @@ struct GenderSortView: View {
             SoundFX.shared.play(.correct)
             Haptics.tap()
             speaker.say(word.lemma)
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { advance() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { advance() }
         } else {
             feedback = (false, right)
             missed.append(LessonModel.MissedItem(id: word.lemma, question: "\(word.lemma) (\(word.en))",
