@@ -72,7 +72,7 @@ struct StoryView: View {
 
     private func say(_ line: StoryLine?) {
         guard let line else { return }
-        speaker.say(line.hr, delay: 0.25)
+        speaker.say(line.hr, by: Cast(who: line.who), delay: 0.25)
     }
 
     /// Keeps the newest line in view: once as it slides in, and again when the layout has settled.
@@ -115,10 +115,10 @@ struct StoryLineView: View {
     private var words: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .top, spacing: 6) {
-                SpeakerGlyph(size: 20) { speaker.say(line.hr) }
+                SpeakerGlyph(size: 20) { speaker.say(line.hr, by: cast) }
                 HintText(text: line.hr, senses: line.senses, vocabulary: model.vocabulary, newWords: model.newWords) { spoken, words in
                     model.lookUp(words)
-                    speaker.say(spoken)
+                    speaker.say(spoken, by: cast)
                 }
             }
             if showEnglish {

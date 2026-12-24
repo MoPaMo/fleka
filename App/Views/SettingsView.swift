@@ -77,6 +77,8 @@ struct SettingsView: View {
                     Text("In a lesson, “Can't listen now” and “Can't speak now” pause those exercises for an hour instead.")
                 }
 
+                SupertonicSection()
+
                 Section {
                     if hasKey {
                         Label("Gemini key saved on this iPhone", systemImage: "checkmark.seal.fill")

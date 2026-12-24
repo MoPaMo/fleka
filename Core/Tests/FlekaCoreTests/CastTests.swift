@@ -82,6 +82,7 @@ final class CastTests: XCTestCase {
         XCTAssertEqual(Cast(who: "ivana"), .ivana)
         XCTAssertNil(Cast(who: nil))
         XCTAssertNil(Cast(who: "nobody"))
+        XCTAssertEqual(Cast.allCases.filter(\.isWoman), [.ana, .baka, .ivana])
     }
 
     private func loops(_ cast: Cast) -> [SpriteLoop] {

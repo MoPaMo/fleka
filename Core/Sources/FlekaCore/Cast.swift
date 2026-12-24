@@ -41,6 +41,9 @@ public enum Cast: String, CaseIterable, Sendable {
     private static let women: Set<Cast> = [.ana, .baka, .ivana]
     private static let men: Set<Cast> = [.ivan, .goran, .luka]
 
+    /// For voices that come in two kinds. Fleka is a he.
+    public var isWoman: Bool { Self.women.contains(self) }
+
     /// Who says a sentence: someone it suits. A woman says "Spavala sam", Goran says "Zovem se Goran", and nobody talks about
     /// themselves by name. The English tells, because it says which of them is meant.
     public static func speaker(of sentence: Sentence) -> Cast {
