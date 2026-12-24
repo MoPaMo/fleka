@@ -1,0 +1,70 @@
+[
+ {
+  "id": "G1",
+  "note": "EC 5: Write whom you love or know: two people and one animal. -> Volim mamu. Poznajem Gorana. Imam pas.",
+  "seconds": 33.1,
+  "error": null,
+  "answer": {
+   "is_correct": false,
+   "corrected": "Volim mamu. Poznajem Gorana. Imam psa.",
+   "errors": [
+    {
+     "wrong": "pas",
+     "right": "psa",
+     "category": "case",
+     "explanation": "imati takes A, and pas is animate: pas -> psa",
+     "ec_chapter": null
+    }
+   ],
+   "reply": {
+    "hr": "Lijepo! Što pas jede?",
+    "en": "Nice! What does the dog eat?",
+    "start": "Pas jede"
+   }
+  }
+ },
+ {
+  "id": "G2",
+  "note": "EC 7: Describe your morning: waking up, washing and getting dressed. -> Budim se. Perem se. Oblačim se.",
+  "seconds": 72.9,
+  "error": null,
+  "answer": {
+   "is_correct": true,
+   "corrected": "Budim se. Perem se. Oblačim se.",
+   "errors": [],
+   "reply": {
+    "hr": "Lijepo! Piješ li kavu?",
+    "en": "Nice! Do you drink coffee?",
+    "start": "Pijem kavu"
+   }
+  }
+ },
+ {
+  "id": "G3",
+  "note": "EC 8: Describe today's weather in two or three short sentences. -> Danas je hladno i pada snijeg.",
+  "seconds": 33.5,
+  "error": null,
+  "answer": {
+   "is_correct": true,
+   "corrected": "Danas je hladno i pada snijeg.",
+   "errors": [],
+   "reply": {
+    "hr": "Jako je hladno! Voliš li snijeg?",
+    "en": "It is very cold! Do you like snow?",
+    "start": "Da, volim"
+   }
+  }
+ },
+ {
+  "id": "G4",
+  "note": "EC 9: Write what day it is today and what you're doing on Saturday. -> Danas je četvrtak. U subotu idem na koncert.",
+  "seconds": 0,
+  "error": "TimeoutError('The read operation timed out')"
+ },
+ {
+  "id": "G5",
+  "note": "EC 10: What's good about your home, and what isn't? -> Stan je mali, ali soba je velika.",
+  "seconds": 0,
+  "error": "TimeoutError('The read operation timed out')"
+ }
+]
