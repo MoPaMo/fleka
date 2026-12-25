@@ -75,7 +75,7 @@ CH = chapter(7, [
         table=[["Ana **se** budi.", "Ana is waking up."], ["Ana budi Goran**a**.", "Ana is waking Goran up."]],
         q=Q("*Ana oblači Gorana.* Who's getting dressed?", ["Goran", "Ana"], "Goran", "Goran**a** is the object: she dresses him. *Ana se oblači* would be Ana herself.")),
       goal="Describe your morning"),
-    P("second", "se goes second", "se takes the second place: Ana se pere. Danas se brijem.",
+    P("second", "se goes second", "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se.",
       T("**se** has a fixed place. It always goes **second**, right after the first word, whatever that is:",
         table=[["Ana **se** pere.", "Ana is washing."], ["Brijem **se**.", "I'm shaving."], ["Danas **se** brijem.", "I'm shaving today."]],
         de="mich and sich can come late: Heute rasiere ich **mich**. se can't.",
@@ -112,7 +112,7 @@ CH = chapter(7, [
     "title": "Verbs with se",
     "paragraphs": [
         "Some verbs always need an object: to wash, shave, wake, dress, return. If you do it to yourself, the object is se.",
-        "se goes second in the sentence: Ana se pere. Ne brijem se.",
+        "se goes second in the sentence: Ana se pere. ne and its verb count as one word: Ne brijem se.",
         "With se some verbs change their meaning: zvati se (be called), zabavljati se (have fun), vraćati se (come back).",
         "Things that happen by themselves take se too: Juha se kuha.",
     ],

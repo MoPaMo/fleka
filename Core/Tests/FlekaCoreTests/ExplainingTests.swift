@@ -66,15 +66,29 @@ final class ExplainingTests: XCTestCase {
         XCTAssertTrue(Explaining.instructions(mistake).contains("chapters 1 to 13"))
     }
 
+    func testGeminiIsToldTheOneWordThatDiffers() throws {
+        let picked = try XCTUnwrap(mistake("ec14.s12.pick", "smeđog"))
+        XCTAssertTrue(Explaining.message(picked).contains("Only one word differs: theirs is smeđog, Right has smeđeg."))
+        let typed = try XCTUnwrap(mistake("ec13.s54.translate", "Jedem jer gladan sam."))
+        XCTAssertFalse(Explaining.message(typed).contains("Only one word differs"), "two words changed places")
+    }
+
+    func testAPickedFormIsNeverCalledRight() throws {
+        let picked = try XCTUnwrap(mistake("ec14.s12.pick", "smeđog"))
+        let wrong = try answer(#"{"why": "Your answer **smeđeg konja** is actually correct. The app likely marked it wrong due to a technical error."}"#)
+        XCTAssertNil(Explaining.why(from: wrong, for: picked))
+        let fine = try answer(#"{"why": "After **đ** the ending is **-eg**, so **smeđeg** is right here and **smeđog** isn't."}"#)
+        XCTAssertNotNil(Explaining.why(from: fine, for: picked))
+    }
+
     func testGeminisAnswersAreRead() throws {
         func answer(_ json: String) throws -> Data {
             try JSONSerialization.data(withJSONObject: ["candidates": [["content": ["parts": [["text": json]]]]]])
         }
-        XCTAssertEqual(Explaining.why(from: try answer(#"{"why": " **jer** takes the first place. "}"#)), "**jer** takes the first place.")
-        XCTAssertNil(Explaining.why(from: try answer(#"{"why": ""}"#)))
-        XCTAssertNil(Explaining.why(from: try answer("oops")))
-
         let mistake = try XCTUnwrap(mistake("ec13.s54.translate", "Gladan sam pa jedem"))
+        XCTAssertEqual(Explaining.why(from: try answer(#"{"why": " **jer** takes the first place. "}"#), for: mistake), "**jer** takes the first place.")
+        XCTAssertNil(Explaining.why(from: try answer(#"{"why": ""}"#), for: mistake))
+        XCTAssertNil(Explaining.why(from: try answer("oops"), for: mistake))
         XCTAssertTrue(Explaining.isRight(mistake, from: try answer(#"{"corrected": "Gladan sam, pa jedem.", "right": true}"#)))
         XCTAssertFalse(Explaining.isRight(mistake, from: try answer(#"{"corrected": "Jedem jer sam gladan.", "right": true}"#)), "it changed something")
         XCTAssertFalse(Explaining.isRight(mistake, from: try answer(#"{"corrected": "Gladan sam pa jedem", "right": false}"#)))

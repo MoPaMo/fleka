@@ -367,8 +367,8 @@ final class LessonModel: ObservableObject {
         let title = correct ? Theme.praise(combo: combo) : "Not quite"
         let shown = solution.map { highlight($0, against: typed) }
         var lines = lines
-        // A remark about the sentence itself, once.
-        if let note = exercise.note, noted.insert(exercise.sentence ?? exercise.id).inserted { lines.append(note) }
+        // A remark about the sentence itself: once, and again under every wrong answer to it.
+        if let note = exercise.note, noted.insert(exercise.sentence ?? exercise.id).inserted || !correct { lines.append(note) }
         phase = .feedback(Feedback(correct: correct, title: title, solution: shown, lines: lines))
     }
 
