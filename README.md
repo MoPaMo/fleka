@@ -42,6 +42,10 @@ The app ships with a course and looks for a newer one on the `course` branch. `c
 - The grammar points of a published chapter must keep their ids and order, since progress is saved as a number of steps. The app refuses a pack that changes them; ship that with an app update. A new kind of step goes at the end of a chapter.
 - If old apps can't read new content, raise `PACK_FORMAT` in `tools/content/fleka.py` and `ContentPack.supportedFormat` together.
 
+## Cyrillic
+
+Practice → Cyrillic teaches the thirty Serbian letters in five groups (`Cyrillic.swift` in FlekaCore): meet them, pick the Latin letter, type course words back into Latin, build words from tiles. The words keep their Croatian spelling. It doesn't touch the path.
+
 ## CI
 
 | Workflow | Runs | Result |

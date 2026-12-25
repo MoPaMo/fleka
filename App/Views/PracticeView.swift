@@ -6,6 +6,7 @@ struct PracticeView: View {
     @EnvironmentObject var content: ContentStore
     @EnvironmentObject var store: ProgressStore
     @EnvironmentObject var router: AppRouter
+    @State private var showCyrillic = false
     @State private var showWriting = ProcessInfo.processInfo.arguments.contains("-screenshotWriting")
     @State private var showGuidebook = ProcessInfo.processInfo.arguments.contains("-showGuidebook")
     @State private var showAllGrammar = false
@@ -71,6 +72,10 @@ struct PracticeView: View {
                                 color: Theme.purple, edge: Theme.purpleEdge) {
                         showWriting = true
                     }
+                    PracticeRow(title: "Cyrillic", subtitle: cyrillicSubtitle, symbol: "character.bubble.fill",
+                                color: Theme.blue, edge: Theme.blueEdge) {
+                        showCyrillic = true
+                    }
 
                     SectionTitle(text: "Games").padding(.top, 14)
                     PracticeRow(title: "Speed round", subtitle: speedSubtitle, symbol: "stopwatch.fill",
@@ -107,6 +112,7 @@ struct PracticeView: View {
         }
         .background(Theme.bg.ignoresSafeArea())
         .sheet(isPresented: $showWriting) { WritingListView() }
+        .sheet(isPresented: $showCyrillic) { CyrillicListView() }
         .sheet(item: $shownSpot) { spot in
             if let info = SpotInfo(key: spot.key, chapters: chapters) {
                 WeakSpotSheet(spot: spot, info: info, errors: progress.errors(for: spot.key), sentence: { id in
@@ -144,6 +150,11 @@ struct PracticeView: View {
         .alert(notice ?? "", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })) {
             Button("OK", role: .cancel) {}
         }
+    }
+
+    private var cyrillicSubtitle: String {
+        let done = Cyrillic.groups.filter { store.isCyrillicDone($0.id) }.count
+        return done == 0 ? "Read Serbian letters" : "\(done) of \(Cyrillic.groups.count) letter groups"
     }
 
     private var speedSubtitle: String {

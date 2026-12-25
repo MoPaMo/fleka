@@ -302,7 +302,7 @@ final class ProgressStore: ObservableObject {
         save()
         backUp()
         let best = progress.counter(bestKey)
-        return ActivityOutcome(xp: xp, best: best, newBest: activity != .writing && score > bestBefore && score > 0,
+        return ActivityOutcome(xp: xp, best: best, newBest: (activity == .speed || activity == .sort) && score > bestBefore && score > 0,
                                streakExtended: !practisedBefore, streak: progress.streak, levelBefore: levelBefore,
                                levelAfter: progress.playerLevel, unlocks: unlocks, monthly: monthly)
     }
@@ -323,6 +323,13 @@ final class ProgressStore: ObservableObject {
 
     func markWritingDone(_ id: String) {
         progress.counters["w:" + id] = 1
+        save()
+    }
+
+    func isCyrillicDone(_ group: Int) -> Bool { progress.counters["cyr:\(group)"] != nil }
+
+    func markCyrillicDone(_ group: Int) {
+        progress.counters["cyr:\(group)"] = 1
         save()
     }
 
