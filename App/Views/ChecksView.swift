@@ -20,10 +20,10 @@ struct ChecksView: View {
                             .foregroundStyle(Theme.redText)
                     }
                     Button("Play “Dobar dan, ja sam Fleka.”") {
-                        speaker.say("Dobar dan, ja sam Fleka.")
+                        speaker.say("Dobar dan, ja sam Fleka.", by: .fleka)
                     }
                     Button("Play it slowly") {
-                        speaker.say("Dobar dan, ja sam Fleka.", slow: true)
+                        speaker.say("Dobar dan, ja sam Fleka.", by: .fleka, slow: true)
                     }
                 }
                 Section("Speech recognition (needs internet)") {
