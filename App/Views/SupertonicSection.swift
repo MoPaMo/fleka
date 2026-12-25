@@ -34,7 +34,7 @@ struct SupertonicSection: View {
         } header: {
             Text("Voice (trial)")
         } footer: {
-            Text("A more natural voice that runs on this iPhone. It needs one download of \(SupertonicVoice.megabytes) MB; keep Fleka open meanwhile. After that it works offline. With the switch off, or until it's ready, you hear the iPhone's voice.")
+            Text("More natural voices that run on this iPhone, a different one for every character. They need one download of \(SupertonicVoice.megabytes) MB; keep Fleka open meanwhile. After that they work offline. With the switch off, or until they're ready, you hear the iPhone's voice.")
         }
     }
 }
