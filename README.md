@@ -17,6 +17,7 @@ A personal, Duolingo-style iPhone course for Croatian that follows [Easy Croatia
 Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build.py` turns it into the JSON the app ships.
 
 - A grammar point comes in bites: a card or two with a question, then practice on just that, then the next bite.
+- A card gives the rule first, then examples, then the question. Cases go by their names in Easy Croatian (nominative, accusative, DL, genitive), and each new case gets one card with all its endings.
 - A lesson brings six new words at most, and you only ever write words you've met.
 - After you've picked a new form, you type it: the sentence has a gap and names the word to start from (*brat* → *bratu*). A wrong ending is a mistake, never a typo; only slips in the rest of the word are forgiven.
 - "Is there a mistake?" wants the wrong word corrected, and about one sentence in four has nothing wrong with it.

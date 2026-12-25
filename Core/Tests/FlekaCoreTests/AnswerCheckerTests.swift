@@ -53,7 +53,7 @@ final class AnswerCheckerTests: XCTestCase {
         XCTAssertEqual(r.wrongWordIndices, [1])
         XCTAssertEqual(r.diagnoses.first?.typedTags, "N sg")
         XCTAssertEqual(r.diagnoses.first?.expectedTags, "A sg")
-        XCTAssertEqual(r.diagnoses.first?.message, "**kava** is the dictionary form. You need the object form: **kavu**.")
+        XCTAssertEqual(r.diagnoses.first?.message, "**kava** is the dictionary form. You need the accusative: **kavu**.")
     }
 
     func testOneLetterOffFromAnotherFormIsNotATypo() {
@@ -72,7 +72,7 @@ final class AnswerCheckerTests: XCTestCase {
         let lexicon = FormLexicon(["šalica": [["šalica", "N sg"], ["šalicu", "A sg"]]])
         let r = AnswerChecker.check("Trazim salica", accepted: ["Tražim šalicu."], lexicon: lexicon)
         XCTAssertFalse(r.accepted)
-        XCTAssertEqual(r.diagnoses.first?.message, "**salica** is the dictionary form. You need the object form: **šalicu**.")
+        XCTAssertEqual(r.diagnoses.first?.message, "**salica** is the dictionary form. You need the accusative: **šalicu**.")
         XCTAssertTrue(AnswerChecker.check("Trazim salicu", accepted: ["Tražim šalicu."], lexicon: lexicon).accepted)
     }
 
@@ -128,7 +128,7 @@ final class AnswerCheckerTests: XCTestCase {
     func testLocationInsteadOfDestinationIsDiagnosed() {
         let r = AnswerChecker.check("Idem u Zagrebu", accepted: ["Idem u Zagreb."], lexicon: lexicon)
         XCTAssertFalse(r.accepted)
-        XCTAssertEqual(r.diagnoses.first?.message, "**Zagrebu** is the form for *where* and *to whom*. You need the dictionary form: **Zagreb**.")
+        XCTAssertEqual(r.diagnoses.first?.message, "**Zagrebu** is the dative/locative (DL). You need the dictionary form: **Zagreb**.")
     }
 
     func testClausesComparisonsAndNumbersKeepTheirOrder() {

@@ -13,7 +13,7 @@
    "teach": [
     {
      "text": [
-      "-a becomes -u. And nouns that don't end in -a?"
+      "In the accusative, -a becomes -u. **Things** that end in a consonant are easier: they don't change at all. As an object, the word looks just like in the dictionary:"
      ],
      "table": [
       [
@@ -45,7 +45,7 @@
     },
     {
      "text": [
-      "Nouns in **-o** and **-e** stay too:"
+      "Nouns in **-o** and **-e** don't change either:"
      ],
      "table": [
       [
@@ -62,8 +62,8 @@
      "question": {
       "prompt": "Which one changes as an object?",
       "options": [
-       "voda",
-       "mlijeko"
+       "mlijeko",
+       "voda"
       ],
       "answer": "voda",
       "explain": "Only -a changes: Pijem vod**u**, but Pijem mlijeko."
@@ -81,7 +81,7 @@
    "teach": [
     {
      "text": [
-      "Now it matters whether something is alive:"
+      "If a noun ends in a consonant, Croatian wants to know if it's **alive**. Things stay the same. People and animals add **-a** in the accusative:"
      ],
      "table": [
       [
@@ -108,13 +108,13 @@
        "Goran"
       ],
       "answer": "Gorana",
-      "explain": "People and animals that end in a consonant add -a as the object."
+      "explain": "Goran is a person, and his name ends in a consonant. So he adds an -a: Goran**a**."
      },
      "compare": "Ich sehe **den** Film, **den** Bruder: German treats both alike. Croatian asks: is it alive?"
     },
     {
      "text": [
-      "That makes one pair tricky. **Ivan** is a man, **Ivana** a woman:"
+      "Careful with **Ivan** (a man) and **Ivana** (a woman). Each follows its own rule: Ivan adds -a, Ivana swaps her -a for -u. So *Ivana* is either her name, or Ivan as the object:"
      ],
      "table": [
       [
@@ -129,11 +129,49 @@
      "question": {
       "prompt": "*Josip poznaje Ivana.* Who does Josip know?",
       "options": [
-       "Ivana, a woman",
-       "Ivan, a man"
+       "Ivan, a man",
+       "Ivana, a woman"
       ],
       "answer": "Ivan, a man",
       "explain": "As an object, Ivan becomes Ivan**a**. The woman would be Ivan**u**."
+     },
+     "bite": 2
+    },
+    {
+     "text": [
+      "That's the whole accusative for a single thing. Only two kinds of nouns change:"
+     ],
+     "title": "All the accusative endings",
+     "table": [
+      [
+       "ends in -a",
+       "**-u**",
+       "kava → kav**u**"
+      ],
+      [
+       "alive, in a consonant",
+       "add **-a**",
+       "brat → brat**a**"
+      ],
+      [
+       "a thing in a consonant",
+       "–",
+       "film"
+      ],
+      [
+       "ends in -o or -e",
+       "–",
+       "pivo"
+      ]
+     ],
+     "question": {
+      "prompt": "Which two are both objects?",
+      "options": [
+       "voda, konj",
+       "vodu, konja"
+      ],
+      "answer": "vodu, konja",
+      "explain": "vod**a** takes -u. konj is alive and ends in a consonant, so it adds -a."
      },
      "bite": 2
     }
@@ -147,7 +185,7 @@
    "teach": [
     {
      "text": [
-      "Some nouns have an **a** that's only there while nothing follows. Add an ending, and it drops out:"
+      "In some nouns, the **a** before the last letter is only there while nothing follows. Add an ending, and that a drops out:"
      ],
      "table": [
       [
@@ -175,7 +213,7 @@
     },
     {
      "text": [
-      "Men's names in **-o** swap it for **-a**. Short names like **Ante** take **-u**, as if they ended in -a:"
+      "Men's names in **-o** swap it for **-a**. A few short names like **Ante** take **-u**, as if they ended in -a:"
      ],
      "table": [
       [
@@ -205,11 +243,11 @@
   {
    "id": "ec05.koga-sto",
    "title": "Who or what?",
-   "rule": "Ask koga for people and animals, što for things. The answer keeps the object form.",
+   "rule": "Ask koga for people and animals, što for things. The answer stays in the accusative.",
    "teach": [
     {
      "text": [
-      "To ask about the object, start with **koga** for someone, **što** for something:"
+      "To ask about the object, start with **koga** for people and animals, and with **što** for things. The rest stays as it is:"
      ],
      "table": [
       [
@@ -224,8 +262,8 @@
      "question": {
       "prompt": "___ Ana traži? Psa.",
       "options": [
-       "Što",
-       "Koga"
+       "Koga",
+       "Što"
       ],
       "answer": "Koga",
       "explain": "A dog is alive, so the question is koga: *wen*, not *was*."
@@ -234,7 +272,7 @@
     },
     {
      "text": [
-      "A one-word answer keeps the object form: **Koga čekaš? Anu.** And **Ne znam** is *I don't know*."
+      "A one-word answer is still the object, so it stays in the accusative: **Koga čekaš? Anu.** And if you have no idea, say **Ne znam**, *I don't know*."
      ],
      "question": {
       "prompt": "*Koga Ivan čeka?* You say: ___.",
@@ -4139,7 +4177,7 @@
     "Who is waiting for Goran?"
    ],
    "answer": "Who is Goran waiting for?",
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4155,7 +4193,7 @@
     "Brat."
    ],
    "answer": "Brata.",
-   "explain": "The answer keeps the object form."
+   "explain": "The answer stays in the accusative."
   },
   {
    "points": [
@@ -4171,7 +4209,7 @@
     "Koga"
    ],
    "answer": "Koga",
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4186,7 +4224,7 @@
    "answers": [
     "Koga Goran čeka?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4206,7 +4244,7 @@
    "answers": [
     "Koga Goran čeka?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4226,7 +4264,7 @@
    "answers": [
     "Koga Goran čeka?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4245,7 +4283,7 @@
    "answers": [
     "Koga Goran čeka?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4258,7 +4296,7 @@
    "answers": [
     "Koga Goran čeka?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4270,7 +4308,7 @@
    "answers": [
     "Koga Goran čeka?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4282,7 +4320,7 @@
    "answers": [
     "Koga Goran čeka"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4298,7 +4336,7 @@
     "Who is Ana looking for?"
    ],
    "answer": "What is Ana watching?",
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4330,7 +4368,7 @@
     "Što"
    ],
    "answer": "Što",
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4346,7 +4384,7 @@
     "Što Ana gleda?",
     "Šta Ana gleda?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4367,7 +4405,7 @@
     "Što Ana gleda?",
     "Šta Ana gleda?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4387,7 +4425,7 @@
    "answers": [
     "Što Ana gleda?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4406,7 +4444,7 @@
    "answers": [
     "Što Ana gleda?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4420,7 +4458,7 @@
     "Što Ana gleda?",
     "Šta Ana gleda?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4432,7 +4470,7 @@
    "answers": [
     "Što Ana gleda?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4444,7 +4482,7 @@
    "answers": [
     "Što Ana gleda"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4460,7 +4498,7 @@
     "Who is Ana looking for?"
    ],
    "answer": "Who is Ana looking for?",
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4476,7 +4514,7 @@
     "Marka."
    ],
    "answer": "Marka.",
-   "explain": "The answer keeps the object form: Marko → Marka."
+   "explain": "The answer stays in the accusative: Marko → Marka."
   },
   {
    "points": [
@@ -4492,7 +4530,7 @@
     "Što"
    ],
    "answer": "Koga",
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4507,7 +4545,7 @@
    "answers": [
     "Koga Ana traži?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4527,7 +4565,7 @@
    "answers": [
     "Koga Ana traži?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4547,7 +4585,7 @@
    "answers": [
     "Koga Ana traži?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4566,7 +4604,7 @@
    "answers": [
     "Koga Ana traži?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4579,7 +4617,7 @@
    "answers": [
     "Koga Ana traži?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4591,7 +4629,7 @@
    "answers": [
     "Koga Ana traži?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4603,7 +4641,7 @@
    "answers": [
     "Koga Ana traži"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4620,7 +4658,7 @@
     "Who are you listening to?"
    ],
    "answer": "Who are you waiting for?",
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4637,7 +4675,7 @@
     "Ivana."
    ],
    "answer": "Ivanu.",
-   "explain": "The answer keeps the object form."
+   "explain": "The answer stays in the accusative."
   },
   {
    "points": [
@@ -4654,7 +4692,7 @@
     "Što"
    ],
    "answer": "Koga",
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4670,7 +4708,7 @@
    "answers": [
     "Koga čekaš?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4690,7 +4728,7 @@
    "answers": [
     "Koga čekaš?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4710,7 +4748,7 @@
    "answers": [
     "Koga čekaš?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4729,7 +4767,7 @@
    "answers": [
     "Koga čekaš?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4743,7 +4781,7 @@
    "answers": [
     "Koga čekaš?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4756,7 +4794,7 @@
    "answers": [
     "Koga čekaš?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4769,7 +4807,7 @@
    "answers": [
     "Koga čekaš"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4786,7 +4824,7 @@
     "I don't know."
    ],
    "answer": "I don't know.",
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4806,7 +4844,7 @@
    "answers": [
     "Ne znam."
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4825,7 +4863,7 @@
    "answers": [
     "Ne znam."
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4840,7 +4878,7 @@
     "Ne znam.",
     "Ja ne znam."
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4853,7 +4891,7 @@
    "answers": [
     "Ne znam."
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4866,7 +4904,7 @@
    "answers": [
     "Ne znam"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4883,7 +4921,7 @@
     "What is Ivan drinking?"
    ],
    "answer": "What is Ivan drinking?",
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4921,7 +4959,7 @@
    "answers": [
     "Što Ivan pije?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4941,7 +4979,7 @@
    "answers": [
     "Što Ivan pije?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4956,7 +4994,7 @@
     "Što Ivan pije?",
     "Šta Ivan pije?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4969,7 +5007,7 @@
    "answers": [
     "Što Ivan pije?"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -4982,7 +5020,7 @@
    "answers": [
     "Što Ivan pije"
    ],
-   "explain": "Ask koga for people and animals, što for things. The answer keeps the object form."
+   "explain": "Ask koga for people and animals, što for things. The answer stays in the accusative."
   },
   {
    "points": [
@@ -7086,7 +7124,7 @@
     "Goran is looking for Ana."
    ],
    "answer": "Ana is waiting for Goran.",
-   "explain": "Goran**a** is the object form: Ana waits for Goran."
+   "explain": "Goran**a** is the accusative: Ana waits for Goran."
   },
   {
    "points": [
@@ -7125,7 +7163,7 @@
     "Ana čeka Gorana.",
     "Gorana čeka Ana."
    ],
-   "explain": "Goran**a** is the object form: Ana waits for Goran."
+   "explain": "Goran**a** is the accusative: Ana waits for Goran."
   },
   {
    "points": [
@@ -7145,7 +7183,7 @@
    "answers": [
     "Gorana čeka Ana."
    ],
-   "explain": "Goran**a** is the object form: Ana waits for Goran."
+   "explain": "Goran**a** is the accusative: Ana waits for Goran."
   },
   {
    "points": [
@@ -7160,7 +7198,7 @@
     "Ana čeka Gorana.",
     "Gorana čeka Ana."
    ],
-   "explain": "Goran**a** is the object form: Ana waits for Goran."
+   "explain": "Goran**a** is the accusative: Ana waits for Goran."
   },
   {
    "points": [
@@ -7173,7 +7211,7 @@
    "answers": [
     "Gorana čeka Ana."
    ],
-   "explain": "Goran**a** is the object form: Ana waits for Goran."
+   "explain": "Goran**a** is the accusative: Ana waits for Goran."
   },
   {
    "points": [
@@ -7190,7 +7228,7 @@
     "The dog is waiting for Ivan."
    ],
    "answer": "Ivan is waiting for the dog.",
-   "explain": "**Psa** is the object form: Ivan is the one waiting."
+   "explain": "**Psa** is the accusative: Ivan is the one waiting."
   },
   {
    "points": [
@@ -7207,7 +7245,7 @@
     "Ivan"
    ],
    "answer": "Ivan",
-   "explain": "**psa** is the object form of pas."
+   "explain": "**psa** is the accusative of pas."
   },
   {
    "points": [
@@ -7229,7 +7267,7 @@
     "Ivan čeka psa.",
     "Psa čeka Ivan."
    ],
-   "explain": "**Psa** is the object form: Ivan is the one waiting."
+   "explain": "**Psa** is the accusative: Ivan is the one waiting."
   },
   {
    "points": [
@@ -7249,7 +7287,7 @@
    "answers": [
     "Psa čeka Ivan."
    ],
-   "explain": "**Psa** is the object form: Ivan is the one waiting."
+   "explain": "**Psa** is the accusative: Ivan is the one waiting."
   },
   {
    "points": [
@@ -7264,7 +7302,7 @@
     "Ivan čeka psa.",
     "Psa čeka Ivan."
    ],
-   "explain": "**Psa** is the object form: Ivan is the one waiting."
+   "explain": "**Psa** is the accusative: Ivan is the one waiting."
   },
   {
    "points": [
@@ -7277,7 +7315,7 @@
    "answers": [
     "Psa čeka Ivan."
    ],
-   "explain": "**Psa** is the object form: Ivan is the one waiting."
+   "explain": "**Psa** is the accusative: Ivan is the one waiting."
   }
  ],
  "forms": {
@@ -8393,7 +8431,7 @@
       "Baku."
      ],
      "answer": "Baku.",
-     "explain": "Fleka čeka bak**u**: the answer keeps the object form."
+     "explain": "Fleka čeka bak**u**: the answer stays in the accusative."
     },
     "listen": true
    },
