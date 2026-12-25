@@ -15,6 +15,7 @@ struct TeachView: View {
     @State private var picked: String?
     @AppStorage(Settings.german) private var german = true
     @EnvironmentObject private var store: ProgressStore
+    @EnvironmentObject private var content: ContentStore
     @State private var reporting = false
 
     private var cards: [TeachCard] { bite?.cards ?? point.teach ?? [] }
@@ -76,6 +77,9 @@ struct TeachView: View {
                         }
                         if let question = card.question {
                             QuickCheck(question: question, picked: $picked).id("check")
+                        }
+                        if isLast, picked != nil || card.question == nil || isReview {
+                            GrammarLinks(topics: Array(content.grammar.topics(for: point.id).suffix(3)))
                         }
                     }
                     .padding(20)

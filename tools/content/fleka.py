@@ -1280,13 +1280,13 @@ def add_taps(chapters):
                 s["taps"] = "|".join("+".join(forms) for forms in behind)
 
 
-PACK_FORMAT = 2  # as in ContentPack.swift: raise both when old apps can't read the new content
+PACK_FORMAT = 3  # as in ContentPack.swift: raise both when old apps can't read the new content
 
 
 def write_pack():
     """content/pack.json: what the app downloads. The version goes up whenever a file changes."""
     files = {}
-    for folder, end in (("chapters", ".json"), ("pictures", ".png")):
+    for folder, end in (("chapters", ".json"), ("grammar", ".json"), ("pictures", ".png")):
         for name in sorted(os.listdir(os.path.join(ROOT, "content", folder))):
             if name.endswith(end):
                 with open(os.path.join(ROOT, "content", folder, name), "rb") as f:

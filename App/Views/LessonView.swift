@@ -637,6 +637,7 @@ struct TipView: View {
                         }
                         .card(padding: 4)
                     }
+                    GrammarLinks(topics: content.grammar.topics(for: chapter.id))
                 }
                 .padding(24)
             }

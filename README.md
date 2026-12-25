@@ -34,6 +34,16 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 - A chapter opens once the one before it is practised. Jumping ahead takes a test on everything in between, with a few hearts.
 - `tools/check/cards.py` finds words that no card has explained, `tools/check/order.py` forms that come before their lesson, `tools/check/dictionary.py` checks every word and form against open Croatian dictionaries, and `CurriculumTests` walks through the whole course as a learner would.
 
+## The grammar book
+
+Practice → Grammar tables holds every declension, conjugation and rule on 20 pages, apart from the chapters. It's written in `tools/content/grammar.py` and comes with the course, so new tables need no app update.
+
+- A cell ending in `@35` comes in EC 35 and stays grey until you open that chapter.
+- "Test me" covers a table: say the form, then tap to check.
+- Lesson cards and chapter tips link to the pages that list their grammar point (`points`).
+- The case order is N, A, G, DL, I, V: masculine A looks like N for things and like G for men and animals.
+- `python3 tools/check/tables.py` checks the noun forms against two dictionaries and the spelling of the rest.
+
 ## New chapters without an app update
 
 The app ships with a course and looks for a newer one on the `course` branch. `content/pack.json` lists every chapter and picture with its SHA-256; `build.py` raises its version whenever something changes.

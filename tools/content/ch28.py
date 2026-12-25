@@ -78,7 +78,7 @@ CH = chapter(28, [
         "što has a form like kome too, čemu. You'll mostly see it after o, u and na, later in the course.",
     ],
     "table": {"head": ["", "person", "thing"], "rows": [
-        ["N: who does it", "tko", "što"], ["A: whom, what", "koga", "što"], ["DL: to whom", "kome", "čemu"], ["G: of, from", "koga", "čega"]]},
+        ["N: who does it", "tko", "što"], ["A: whom, what", "koga", "što"], ["G: of, from", "koga", "čega"], ["DL: to whom", "kome", "čemu"]]},
     "examples": ["Tko je bio ovdje?", "Od koga je to pismo?", "Čega se bojiš?", "Što da kuham?"],
 }, [
     S("Tko je bio ovdje?", "Who was here?", "who-did", pick=("bio", ["bio", "bila", "bilo"]), mean=["Who is here?"]),
