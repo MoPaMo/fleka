@@ -1,5 +1,5 @@
 """EC 17: adjectives with where and to whom (-oj, -om), my, countries in -ska, and languages."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, adjectives_get_dl, chapter, decoys, means, noun_a, noun_thing, phrases, show, verbs)
+from fleka import (J, LEX, BITE, L, P, Q, S, Story, T, X, adjectives_get_dl, chapter, decoys, means, noun_a, noun_thing, phrases, show, verbs)
 
 adjectives_get_dl()
 LEX["moj"] = [["moj", "masc"], ["moja", "fem"], ["moje", "neut"], ["moju", "fem A"], ["mog", "A, male person or animal"],
@@ -182,6 +182,10 @@ CH = chapter(17, [
     X("Moja teta živi u Njemačkoj.", "My aunt lives in Germany.", "countries", pick=("Njemačkoj", ["Njemačkoj", "Njemačku"]), mean=["My aunt is going to Germany."]),
     X("U mojoj kuhinji nije toplo.", "It isn't warm in my kitchen.", "mom", pick=("mojoj", ["mojoj", "moju"]), alt=["Nije toplo u mojoj kuhinji."],
       mean=["It isn't cold in my kitchen."]),
+    # Two sentences in one
+    J("Govorim njemački, ali ne govorim dobro hrvatski.", "I speak German, but I don't speak Croatian well.", "languages", "Govorim njemački.", "Ne govorim dobro hrvatski.", pick=("ali", ["ali", "jer"]), mean=["I speak Croatian, but I don't speak German well."]),
+    J("Učim hrvatski jer moja baka živi u Hrvatskoj.", "I'm learning Croatian because my grandma lives in Croatia.", "languages countries", "Učim hrvatski.", "Moja baka živi u Hrvatskoj.", pick=("Hrvatskoj", ["Hrvatskoj", "Hrvatsku", "Hrvatska"]), mean=["I'm learning Croatian because I'm going to Croatia."]),
+    J("Živim u velikom gradu, ali radim u malom selu.", "I live in a big city, but I work in a small village.", "om", "Živim u velikom gradu.", "Radim u malom selu.", pick=("malom", ["malom", "maloj", "malo"]), speak=False, mean=["I work in a big city, but I live in a small village."]),
 ], Story("Baka u Njemačkoj", "Grandma in Germany",
     L("ana", "Baka je u Njemačkoj, u velikom gradu.", "Grandma is in Germany, in a big city."),
     L("ivan", "Baka ne govori njemački!", "Grandma doesn't speak German!",

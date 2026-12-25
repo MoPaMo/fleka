@@ -21,6 +21,7 @@ import zlib
 
 import alternatives
 import pictures
+import stress
 import taps
 from story_tasks import STORY_TASKS
 
@@ -455,7 +456,7 @@ def tiles_for(s, toks):
 
 # Little words to type without a hint: the English says which one is missing.
 LITTLE = set("""na u za od do iz s sa kod prije se ga ju me te nas vas mi ti mu joj nam vam im ih je su sam si smo ste nije nisam nisi
-nismo niste nisu jesam jesi jesmo jeste jesu li da tko što koga kome čega gdje kamo odakle dokad kada koliko kakvo njegov svoj""".split())
+nismo niste nisu jesam jesi jesmo jeste jesu li da ali ili jer tko što koga kome čega gdje kamo odakle dokad kada koliko kakvo njegov svoj""".split())
 PRONOUNS = {"ja", "ti", "on", "ona", "mi", "vi", "oni"}
 
 
@@ -508,6 +509,8 @@ def word_entry(toks, phrase):
         entry.update(en=FORM_MEANING[token.lower()], show=token.lower())
     elif shown(lemma):
         entry["show"] = shown(lemma)
+    if lemma.lower() in stress.STRESSED and entry.get("show", lemma).startswith(lemma):
+        entry["stress"] = stress.STRESSED[lemma.lower()]
     # Only common nouns get a gender: names and places stay out of the gender game.
     if lemma in GENDER and lemma[0].islower() and MEANING[lemma] != "a name":
         entry["g"] = GENDER[lemma]
@@ -532,6 +535,12 @@ def without_li(hr, toks):
     if len(toks) < 2 or toks[1] != "li":
         return []
     first, rest = toks[0].lower(), hr.split(" li", 1)[1].lstrip()
+    # What follows may change places: Je li se Fleka bojao? Je li se bojao Fleka?
+    at = next((i for i in range(2, len(toks)) if toks[i].lower() not in CLITICS), len(toks))
+    pair = toks[at:]
+    apart = len(pair) == 2 and describes(pair[0]) and not str(tag_of(pair[1])).startswith("past")  # ovaj vlak, but dugo čekali
+    turned = [] if len(pair) != 2 or apart or pair[0].lower() in PREPOSITIONS or pair[0] in ("ne", "još", "tako") or str(tag_of(pair[1])).startswith("G") else [
+        " ".join([*toks[:at], *reversed(pair)]) + hr[-1]]
     out = [] if first == "je" else [f"{toks[0]} {rest}".replace(" ?", "?")]
     little = []
     while rest and rest.split()[0].lower() in CLITICS:
@@ -543,7 +552,7 @@ def without_li(hr, toks):
         front = [SHORT[first], *little]
     else:
         front = [*little, first]
-    return out + [" ".join(["Da li", *front, rest]).replace(" ?", "?")]
+    return turned + out + [" ".join(["Da li", *front, rest]).replace(" ?", "?")]
 
 
 def with_pronoun(hr, toks):
@@ -552,6 +561,9 @@ def with_pronoun(hr, toks):
         return None
     first = lex_entry(toks[0])
     if not first or first[1] not in PRONOUN or toks[0].lower() in ("ja", "ti", "mi", "vi"):
+        return None
+    # Two little words stay together: other_orders knows Ja ti ju dajem.
+    if len(toks) > 2 and {t.lower() for t in toks[1:3]} <= CLITICS:
         return None
     pronoun = PRONOUN[first[1]]
     verb_word = toks[0][0].lower() + toks[0][1:]
@@ -569,7 +581,8 @@ AUX = {"sam": "Ja", "si": "Ti", "smo": "Mi", "ste": "Vi"}
 def with_past_pronoun(toks, hr):
     """Spavala sam. -> Ja sam spavala. And Spavala je. -> Ona je spavala. Or None."""
     first = lex_entry(toks[0])
-    if not first or not first[1].startswith("past") or len(toks) < 2:
+    # With another little word, as in Čekao sam te, other_orders knows where that goes.
+    if not first or not first[1].startswith("past") or len(toks) < 2 or toks[2:] and toks[2] in CLITICS:
         return None
     who = AUX.get(toks[1]) or ({SHE: "Ona", HE: "On"}.get(first[1]) if toks[1] == "je" else None)
     if not who:
@@ -580,7 +593,19 @@ def with_past_pronoun(toks, hr):
 
 PREPOSITIONS = {"u", "na", "kod", "zbog", "iz", "s", "sa", "od", "do", "prije", "poslije", "za"}
 # When and where: these can stand at either end of a sentence.
-WHEN_WHERE = {"danas", "sutra", "jučer", "sinoć", "večeras", "uskoro", "često", "ponekad", "ovdje", "tamo", "vani", "unutra"}
+WHEN_WHERE = {"danas", "sutra", "jučer", "sinoć", "jutros", "večeras", "uskoro", "često", "ponekad", "ovdje", "tamo", "vani", "unutra"}
+WHEN_PHRASES = [("svaki", "dan"), ("cijeli", "dan")]
+
+
+def is_name(token):
+    """Ana, Zagreb: written with a capital anywhere, unlike the first word of a sentence."""
+    return (lemma_of(token) or "")[:1].isupper()
+
+
+def describes(token):
+    """Moj, ovaj, nova, Anin, dva: a word that belongs to the noun after it, though a little word may come between them."""
+    hit = lex_entry(token)
+    return token.lower() in ("dva", "dvije", "tri", "četiri") or bool(hit) and hit[2][0][1] == MASC
 
 
 def other_orders(hr, en, toks, sense):
@@ -594,7 +619,7 @@ def other_orders(hr, en, toks, sense):
     start = next((i for i, t in enumerate(low) if i and t in little), len(low))
     end = next((i for i in range(start, len(low)) if low[i] not in little), len(low))
     front, cluster, rest = toks[:start], toks[start:end], toks[end:]
-    if (lemma_of(front[0]) or front[0])[0].islower():
+    if not is_name(front[0]):
         front = [front[0].lower(), *front[1:]]
 
     def text(*parts):
@@ -610,14 +635,25 @@ def other_orders(hr, en, toks, sense):
     else:
         who = []
     said = [text(w, *cluster, *front, *rest) for w in who if len(who) == 1 or w in ("Oni", "One")]
+    # "Second" can also mean after the first word of a group: Moja je sestra mala, dva su psa spavala.
+    # Star vlak je spor has no such twin: Star je vlak spor would say that it's old.
+    split = [text(front[0], *cluster, *front[1:], *rest)] if cluster and len(front) == 2 and describes(front[0]) and front[0] != "star" else []
     if not rest or not (front[0] in PREPOSITIONS or front[0] in WHEN_WHERE and len(front) == 1):
         # A when or where from the middle may go first: Ana je jučer radila. -> Jučer je Ana radila.
-        when = next((t for t in rest if t in WHEN_WHERE), None) if cluster else None
-        return [text(when, *cluster, *front, *(t for t in rest if t != when))] if when else [], said
+        when = next(([t] for t in rest if t in WHEN_WHERE), None)
+        when = when or next((list(p) for p in WHEN_PHRASES if any(tuple(rest[i:i + 2]) == p for i in range(len(rest)))), None)
+        # The verb may go first, if that's all there is: Ana me čeka. -> Čeka me Ana.
+        verb = rest[1:] if rest[:1] == ["ne"] else rest
+        someone = is_name(front[-1]) or not str(tag_of(front[-1])).startswith(("None", "pres", "past"))
+        if cluster and len(verb) == 1 and someone and str(tag_of(verb[0])).startswith(("pres", "past")):
+            split.append(text(*rest, *cluster, *front))
+        if not cluster or not when:
+            return split, said
+        return [text(*when, *cluster, *front, *(t for t in rest if t not in when)), *split], said
     said += [text(w, *cluster, *rest, *front) for w in who if len(who) == 1 or w in ("Oni", "One")]
     # Another word takes the first place, with whatever it can't leave: ne brijem, kod Ivana, tri dana.
     size = len(rest) if rest[0] in PREPOSITIONS else 2 if rest[0] in ("ne", "dva", "dvije", "tri", "četiri") else 1
-    return [text(*rest[:size], *cluster, *rest[size:], *front)], said
+    return dedupe([text(*rest[:size], *cluster, *rest[size:], *front), text(*rest[:size], *cluster, *front, *rest[size:])] + split), said
 
 
 def is_pres1(token):
@@ -638,14 +674,61 @@ def S(hr, en, points, pick=None, chip=None, wrong=(), alt=(), why=None, speak=No
     bite = the bite of the first point it needs; extra = only for practice and reviews, not for the first lesson;
     note = one line about the sentence, shown the first time you answer it;
     plain = the everyday order of a sentence that's turned around on purpose: that's the answer shown for its English."""
+    ALTS.setdefault(hr, []).extend(alt)
     return dict(hr=hr, en=en, points=points.split() if isinstance(points, str) else list(points), pick=pick, chip=chip,
                 wrong=list(wrong), alt=list(alt), why=why, speak=speak, mean=list(mean or []), listen=listen,
-                bite=bite, extra=extra, note=note, ask=list(ask), sense=sense, plain=plain)
+                bite=bite, extra=extra, note=note, ask=list(ask), sense=sense, plain=plain, parts=None)
 
 
 def X(*args, **kw):
     """A sentence for practice and reviews only: known words in a new combination."""
     return S(*args, extra=True, **kw)
+
+
+# The alternatives given with each sentence, for longer ones made of it.
+ALTS = {}
+JOIN_WHY = {"ali": "**ali** is *but*, with a comma in front.",
+            "a": "**a** compares two people or things, with a comma in front. Little words never follow it at once.",
+            "jer": "**jer** is *because*. Little words follow it at once: jer **sam** umoran.",
+            "ili": "**ili** is *or*."}
+# What does the job as well: for but, ali and a; for because, jer and zato što.
+JOIN_TWINS = {"ali": ("ali", "a"), "a": ("a", "ali"), "jer": ("jer", "zato što"), "ili": ("ili",)}
+
+
+def J(hr, en, points, *parts, why=None, speak=None, extra=True, **kw):
+    """Two sentences in one, joined by ali, a, jer or ili, for practice and reviews, or for a lesson if extra is off. parts are
+    the two on their own: every way to say them counts here too."""
+    word = next(w for w in words(hr.lower()) if w in JOIN_WHY)
+    s = S(hr, en, points, why=why or JOIN_WHY[word], speak=len(words(hr)) <= 8 if speak is None else speak, extra=extra, **kw)
+    s["parts"] = (word, *parts)
+    return s
+
+
+def after_joiner(word, sentence):
+    """A sentence as it goes on after another. Little words follow jer at once, jer sam umoran, and may follow ali. After a,
+    nothing moves."""
+    toks = words(sentence)
+    if not (lemma_of(toks[0]) or "")[:1].isupper():  # unless it's a name
+        toks[0] = toks[0].lower()
+    start = next((i for i, t in enumerate(toks) if i and t in CLITICS), None)
+    if start is None or word == "a":
+        return [" ".join(toks)]
+    end = next((i for i in range(start, len(toks)) if toks[i] not in CLITICS), len(toks))
+    moved = " ".join(toks[start:end] + toks[:start] + toks[end:])
+    return [moved] if word in ("jer", "zato što") else [moved, " ".join(toks)]
+
+
+def joined(num, s):
+    """Every accepted way to say a joined sentence: each version of the first part with each of the second."""
+    word, *parts = s["parts"]
+    if not parts:
+        return alternatives.wider(alternatives.swaps(dedupe([s["hr"]] + s["alt"]), tag_of), s["en"])
+    first, second = ([v for v in accepted(num, hr, en, ALTS.get(hr, []))[1] if "," not in v]
+                     for hr, en in zip(parts, re.split(r"\b(?:but|because|or)\b", s["en"], maxsplit=1)))
+    out = [f"{a[:-1]}{',' if w in ('ali', 'a') else ''} {w} {b}{s['hr'][-1]}"
+           for w in JOIN_TWINS[word] for a in first for v in second for b in after_joiner(w, v)]
+    assert s["hr"] in out, f"{s['hr']}: the parts give {out[:4]}"
+    return alternatives.wider(alternatives.swaps(dedupe([s["hr"]] + out + s["alt"]), tag_of), s["en"])
 
 
 def Q(prompt, options, answer, explain, en=None):
@@ -873,7 +956,9 @@ def wrong_meanings(s, others, sid):
     def fair(o):
         """She's healthy isn't a wrong reading of Ana is healthy."""
         rest = re.sub(r"^(She's|He's) ", "", o)
-        return o != en and (rest == o or not re.fullmatch(r"[A-Z]\w+ is " + re.escape(rest), en))
+        # Nor does my aunt sleep because he's tired.
+        mixed = re.search(r"\b(aunt|sister|mom|grandma|Ana|Ivana)\b.* (because|but) he\b|\b(uncle|brother|dad|Ivan|Goran)\b.* (because|but) she\b", o)
+        return o != en and not mixed and (rest == o or not re.fullmatch(r"[A-Z]\w+ is " + re.escape(rest), en))
 
     firsts = dedupe([m for m in s["mean"] + variants(en) if fair(m)])
     near = [o for o in near_meanings(s, others) if fair(o) and o not in firsts]
@@ -959,6 +1044,23 @@ def number_of(cid, hr):
     return known[hr]
 
 
+def tag_of(word):
+    return (lex_entry(word) or (None, None, None))[1]
+
+
+def accepted(num, hr, en, alt=(), plain=None, sense=None):
+    """(with the same words, all): the right answers to a sentence."""
+    toks, sense = words(hr), senses_in(num, hr, sense)
+    same_words, with_subject = other_orders(hr, en, toks, sense)
+    others = [*alt, *alternatives.ALSO.get(hr, [])]
+    answers = dedupe([plain or hr, hr, *others, *same_words])
+    more = [v for v in (with_pronoun(hr, toks), with_past_pronoun(toks, hr)) if v] + with_subject
+    # The other ways to say it have other orders, too.
+    more += [v for other in others if "-" not in other for orders in other_orders(other, en, words(other), {}) for v in orders]
+    translations = alternatives.wider(alternatives.extra(hr, answers + more, tag_of), en)
+    return answers, dedupe(translations + without_li(hr, toks))
+
+
 def chapter(num, points, tip, sentences, story=None):
     meta = EC_INDEX[num]
     cid = f"ec{num:02d}"
@@ -1023,13 +1125,12 @@ def chapter(num, points, tip, sentences, story=None):
             assert word in options and len(set(options)) == len(options), s
             exercises.append({**base, "id": f"{sid}.pick", "kind": "pickForm", "prompt": blank(s["hr"], word),
                               "en": s["en"], "options": shuffled(options, sid + "p"), "answer": word, "explain": why})
-        same_words, with_subject = other_orders(s["hr"], s["en"], toks, sense)
         assert not s["plain"] or sorted(words(s["plain"].lower())) == sorted(words(s["hr"].lower())), f"{sid}: plain has other words"
-        answers = dedupe([s["plain"] or s["hr"], s["hr"]] + s["alt"] + alternatives.ALSO.get(s["hr"], []) + same_words)
-        translations = list(answers)
-        translations += [v for v in (with_pronoun(s["hr"], toks), with_past_pronoun(toks, s["hr"])) if v] + with_subject
-        translations = alternatives.extra(s["hr"], translations, lambda w: (lex_entry(w) or (None, None, None))[1])
-        translations = dedupe(translations + without_li(s["hr"], toks))
+        if s["parts"]:
+            translations = joined(num, s)
+            answers = [t for t in translations if sorted(words(t.lower())) == sorted(words(s["hr"].lower()))]
+        else:
+            answers, translations = accepted(num, s["hr"], s["en"], s["alt"], s["plain"], s["sense"])
 
         def with_other(word):
             """The sentence, and the accepted ones that differ only in this word: mog brata, mojeg brata."""
@@ -1165,16 +1266,15 @@ def add_taps(chapters):
     for ch in chapters:
         for s in ch["sentences"]:
             tokens = [s.get("senses", {}).get(t.lower(), t.lower()) for t in words(s["hr"])]
-            found, i = {}, 0
+            found, i = [], 0
             while i < len(tokens):
                 size = next((n for n in range(min(longest, len(tokens) - i), 0, -1) if " ".join(tokens[i:i + n]) in entries), None)
                 if size:
                     w = entries[" ".join(tokens[i:i + size])]
                     if w["en"] != "a name":
-                        found.setdefault(w["lemma"], (w["form"], w["lemma"], w["en"]))
+                        found.append((w["form"], w["lemma"], w["en"]))
                 i += size or 1
-            # The helper last, so that "was" goes to bila first: Ana je bila.
-            behind, left = taps.link(s["en"], sorted(found.values(), key=lambda w: w[1] == "past³"))
+            behind, left = taps.link_joined(s["en"], found)
             UNLINKED.setdefault(ch["id"], []).extend((s["hr"], s["en"], w[0]) for w in left)
             if any(behind):
                 s["taps"] = "|".join("+".join(forms) for forms in behind)

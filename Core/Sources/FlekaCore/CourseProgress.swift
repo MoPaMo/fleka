@@ -38,6 +38,10 @@ public struct LessonSummary: Sendable, Equatable {
     public var sentences: Set<String> = []
     /// Words you tapped to see what they mean, and the sentence each was in.
     public var lookups: [String: String] = [:]
+    /// The review of the rules that are due, or a look back on the path. A workout isn't one.
+    public var repeatsDue = false
+    /// Answers of your own, from "Your turn".
+    public var written = 0
 
     public init(chapterID: String? = nil, step: Int? = nil, xp: Int = 0, results: [String: PointResult] = [:],
                 seen: Set<String> = [], introduced: Set<String> = [], bestCombo: Int = 0, accuracy: Double = 1,
@@ -58,6 +62,31 @@ public struct LessonSummary: Sendable, Equatable {
         self.perfect = perfect
         self.chapterSteps = chapterSteps
     }
+}
+
+/// A rule you met again a day or more later, and whether you still knew it: the first question on it, without its card.
+public struct Recall: Codable, Sendable, Equatable {
+    public let day: String
+    public let point: String
+    /// Days since you had last met it.
+    public let gap: Int
+    public let knew: Bool
+    /// How it was asked: picking a form leaves room for a lucky guess, typing doesn't.
+    public let mode: PracticeMode
+    /// How long the memory should have lasted, in days: with enough of these, the intervals can be checked against your own memory.
+    public let stability: Double?
+
+    public init(day: String, point: String, gap: Int, knew: Bool, mode: PracticeMode, stability: Double? = nil) {
+        self.day = day
+        self.point = point
+        self.gap = gap
+        self.knew = knew
+        self.mode = mode
+        self.stability = stability.map { ($0 * 10).rounded() / 10 }
+    }
+
+    // Short names: there will be thousands of these in the file.
+    enum CodingKeys: String, CodingKey { case day = "d", point = "p", gap = "g", knew = "k", mode = "m", stability = "s" }
 }
 
 /// One day's activity, for the daily goal and quests.
@@ -158,6 +187,10 @@ public struct CourseProgress: Codable, Sendable, Equatable {
     public var lookups: [String: WordLookup] = [:]
     /// Items you flagged as wrong; they stay out of practice until an update fixes them.
     public var flags: [ItemFlag] = []
+    /// The day of your last review of what was due.
+    public var lastReviewDay: String?
+    /// Every rule you met again, oldest first: what the schedule can be checked against.
+    public var recalls: [Recall] = []
 
     public init() {}
 
@@ -189,6 +222,8 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         flags = (try? c.decodeIfPresent([ItemFlag].self, forKey: .flags)) ?? []
         spots = (try? c.decodeIfPresent([String: SpotRecord].self, forKey: .spots)) ?? [:]
         lookups = (try? c.decodeIfPresent([String: WordLookup].self, forKey: .lookups)) ?? [:]
+        lastReviewDay = try? c.decodeIfPresent(String.self, forKey: .lastReviewDay)
+        recalls = (try? c.decodeIfPresent([Recall].self, forKey: .recalls)) ?? []
         if version < 2 {
             // Old levels counted three rounds per chapter; steps now go per grammar point.
             levels = [:]
@@ -210,9 +245,9 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         level(chapter.id) >= LessonPlanner.steps(for: chapter).count
     }
 
-    /// Everything but the story is done.
+    /// Everything but the story and your turn is done.
     public func isPractised(_ chapter: Chapter) -> Bool {
-        level(chapter.id) >= LessonPlanner.steps(for: chapter).count - (chapter.story == nil ? 0 : 1)
+        level(chapter.id) >= LessonPlanner.steps(for: chapter).filter { !$0.isOptional }.count
     }
 
     // MARK: - Jumping ahead
@@ -232,7 +267,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
                 case let .learn(point): learned.append(point)
                 case .practice: practice = true
                 case let .review(range): reviews.append(range)
-                case .story: break
+                case .story, .yourTurn: break
                 }
             }
             // A practice round goes over the whole chapter, so skipping one takes all of it.
@@ -250,15 +285,24 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         counters["jumps", default: 0] += 1
     }
 
-    /// The chapter and step to do next. A story you left out doesn't call you back once a later town is under way.
+    /// The chapter and step to do next. A story or your turn, if you left it out, doesn't call you back once a later town is
+    /// under way.
     public func next(in chapters: [Chapter]) -> (chapter: Chapter, step: Int)? {
         let open = chapters.indices.filter { isUnlocked(chapters[$0], in: chapters) && !isDone(chapters[$0]) }
         let furthest = chapters.lastIndex { level($0.id) > 0 } ?? 0
-        func onlyStoryLeft(_ index: Int) -> Bool {
-            chapters[index].story != nil && level(chapters[index].id) == LessonPlanner.steps(for: chapters[index]).count - 1
-        }
-        guard let index = open.first(where: { !(onlyStoryLeft($0) && $0 < furthest) }) ?? open.first else { return nil }
+        guard let index = open.first(where: { !(isPractised(chapters[$0]) && $0 < furthest) }) ?? open.first else { return nil }
         return (chapters[index], level(chapters[index].id))
+    }
+
+    /// Whether a review comes before the next step: once enough rules are due to fill one, or when a rule has waited for a week.
+    /// Once every chapter is practised, any rule will do. Once a day at most, so there is always time for something new, and never
+    /// right before the path looks back anyway.
+    public func reviewIsNext(in chapters: [Chapter], now: Date, calendar: Calendar = .current) -> Bool {
+        guard lastReviewDay != CourseProgress.day(now, calendar) else { return false }
+        if let next = next(in: chapters), case .review? = LessonPlanner.steps(for: next.chapter).dropFirst(next.step).first { return false }
+        let due = LessonPlanner.duePoints(chapters: chapters, memory: memory, now: now)
+        guard let oldest = due.first.flatMap({ memory[$0]?.due }) else { return false }
+        return due.count >= LessonPlanner.reviewRules || now.timeIntervalSince(oldest) >= 7 * 86_400 || chapters.allSatisfy(isPractised)
     }
 
     // MARK: - Updates to the course
@@ -326,10 +370,18 @@ public struct CourseProgress: Codable, Sendable, Equatable {
 
     // MARK: - Lessons
 
+    static let recallLimit = 3000
+    /// From this many days on, a rule you still know earns extra XP and is worth a word at the end of the lesson.
+    public static let longGap = 7
+
+    /// Two XP for each rule you still knew after a week or more, up to ten.
+    public static func bonus(for kept: [Recall]) -> Int { min(10, 2 * kept.count) }
+
     /// Books a finished lesson: XP, streak, step, words, intros, mistakes, day stats and FSRS memory.
-    public mutating func finish(_ summary: LessonSummary, now: Date, calendar: Calendar = .current, fsrs: FSRS = FSRS()) {
+    /// Returns the rules you still knew after a week or more.
+    @discardableResult
+    public mutating func finish(_ summary: LessonSummary, now: Date, calendar: Calendar = .current, fsrs: FSRS = FSRS()) -> [Recall] {
         bookDay(now: now, calendar: calendar)
-        xp += summary.xp
         lessonsDone += 1
         seenWords.formUnion(summary.seen)
         seenSentences.formUnion(summary.sentences)
@@ -346,6 +398,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         counters["fixed", default: 0] += summary.correct.filter { mistakes[$0] != nil }.count
         if summary.perfect { counters["perfect", default: 0] += 1 }
         counters["spoken", default: 0] += summary.spoken
+        if summary.written > 0 { counters["written", default: 0] += summary.written }
         counters["bestCombo"] = max(counter("bestCombo"), summary.bestCombo)
         if summary.isReview { counters["reviews", default: 0] += 1 }
         let hour = calendar.component(.hour, from: now)
@@ -363,14 +416,29 @@ public struct CourseProgress: Codable, Sendable, Equatable {
             book(attempts: summary.attempts, now: now, calendar: calendar)
         }
         bookWords(summary, today: today)
-        for (point, result) in results where result.total > 0 {
-            let rating = Rating(accuracy: result.accuracy)
+        if summary.repeatsDue { lastReviewDay = today }
+        let firstTries = Blame.firstTries(summary.attempts)
+        let helped = Blame.helped(summary.attempts)
+        var kept: [Recall] = []
+        for (point, result) in results.sorted(by: { $0.key < $1.key }) where result.total > 0 {
+            var rating = Rating(accuracy: result.accuracy)
+            // With its card open, you didn't recall the rule on your own.
+            if helped.contains(point), rating == .good || rating == .easy { rating = .hard }
             if let state = memory[point] {
+                let last = CourseProgress.day(state.lastReview, calendar)
+                if let first = firstTries[point], let gap = CourseProgress.daysSince(last, now: now, calendar: calendar), gap >= 1 {
+                    let recall = Recall(day: today, point: point, gap: gap, knew: first.knew, mode: first.mode, stability: state.stability)
+                    recalls.append(recall)
+                    if recall.knew, gap >= CourseProgress.longGap { kept.append(recall) }
+                }
                 memory[point] = fsrs.next(state, rating, now: now)
             } else {
                 memory[point] = fsrs.first(rating, now: now)
             }
         }
+        if recalls.count > CourseProgress.recallLimit { recalls.removeFirst(recalls.count - CourseProgress.recallLimit) }
+        let gained = summary.xp + CourseProgress.bonus(for: kept)
+        xp += gained
         for id in summary.correct { mistakes.removeValue(forKey: id) }
         for id in summary.missed { mistakes[id] = now }
         if mistakes.count > 60 {
@@ -379,7 +447,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
             }
         }
         var stats = days[today] ?? DayStats()
-        stats.xp += summary.xp
+        stats.xp += gained
         stats.lessons += 1
         stats.bestCombo = max(stats.bestCombo, summary.bestCombo)
         if summary.accuracy >= 0.9 { stats.goodLessons += 1 }
@@ -388,6 +456,20 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         stats.spoken += summary.spoken
         days[today] = stats
         pruneDays(now: now, calendar: calendar)
+        return kept
+    }
+
+    /// Of the rules you met again after a week or more in the last two months, how many you still knew.
+    public func lasting(now: Date, calendar: Calendar = .current) -> (knew: Int, of: Int) {
+        let first = calendar.date(byAdding: .day, value: -60, to: now).map { CourseProgress.day($0, calendar) } ?? ""
+        let long = recalls.filter { $0.gap >= CourseProgress.longGap && $0.day >= first }
+        return (long.filter(\.knew).count, long.count)
+    }
+
+    /// How many lessons a saved copy holds; nil if it isn't one.
+    public static func lessons(in copy: Data) -> Int? {
+        struct Count: Decodable { let lessonsDone: Int }
+        return (try? JSONDecoder().decode(Count.self, from: copy))?.lessonsDone
     }
 
     /// Kept for callers and tests that book a lesson field by field.

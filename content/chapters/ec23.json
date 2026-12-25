@@ -756,6 +756,34 @@
     "dosta": "dosta²"
    },
    "taps": "nam||dosta²|||kiše"
+  },
+  {
+   "id": "ec23.s50",
+   "hr": "Hladno mi je jer nemam jaknu.",
+   "en": "I'm cold because I don't have a jacket.",
+   "senses": {
+    "mi": "mi²"
+   },
+   "taps": "mi²+je|hladno|jer||nemam|nemam||jaknu"
+  },
+  {
+   "id": "ec23.s51",
+   "hr": "Ne idem na posao jer mi je loše.",
+   "en": "I'm not going to work because I feel sick.",
+   "senses": {
+    "loše": "loše²",
+    "mi": "mi²"
+   },
+   "taps": "|ne|idem|na|posao|jer|mi²||loše²"
+  },
+  {
+   "id": "ec23.s52",
+   "hr": "Nedostaješ mi, ali vidimo se sutra.",
+   "en": "I miss you, but see you tomorrow. (to a friend)",
+   "senses": {
+    "mi": "mi²"
+   },
+   "taps": "mi²|nedostaješ||ali|vidimo se|vidimo se|sutra|||"
   }
  ],
  "exercises": [
@@ -1435,7 +1463,8 @@
     "Hladno"
    ],
    "answers": [
-    "Hladno mi je."
+    "Hladno mi je.",
+    "Zima mi je."
    ],
    "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
   },
@@ -1469,7 +1498,8 @@
    "kind": "translate",
    "en": "I'm cold.",
    "answers": [
-    "Hladno mi je."
+    "Hladno mi je.",
+    "Zima mi je."
    ],
    "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
   },
@@ -2380,7 +2410,8 @@
    "en": "We're having fun.",
    "answers": [
     "Zabavno nam je.",
-    "Zabavljamo se."
+    "Zabavljamo se.",
+    "Mi se zabavljamo."
    ],
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
@@ -2898,7 +2929,8 @@
    "hint": "loš",
    "answer": "Loše",
    "answers": [
-    "Loše mi je."
+    "Loše mi je.",
+    "Muka mi je."
    ],
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
@@ -2919,7 +2951,8 @@
    ],
    "answer": "Loš",
    "answers": [
-    "Loše mi je."
+    "Loše mi je.",
+    "Muka mi je."
    ],
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
@@ -2940,7 +2973,10 @@
     "nije"
    ],
    "answers": [
-    "Loše mi je."
+    "Loše mi je.",
+    "Osjećam se loše.",
+    "Loše se osjećam.",
+    "Muka mi je."
    ],
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
@@ -2974,7 +3010,12 @@
    "kind": "translate",
    "en": "I feel sick.",
    "answers": [
-    "Loše mi je."
+    "Loše mi je.",
+    "Osjećam se loše.",
+    "Loše se osjećam.",
+    "Muka mi je.",
+    "Ja se osjećam loše.",
+    "Ja se loše osjećam."
    ],
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
@@ -3094,7 +3135,10 @@
     "Ana"
    ],
    "answers": [
-    "Ani je loše."
+    "Ani je loše.",
+    "Ana se osjeća loše.",
+    "Ana se loše osjeća.",
+    "Ani je muka."
    ],
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
@@ -3128,7 +3172,10 @@
    "kind": "translate",
    "en": "Ana feels sick.",
    "answers": [
-    "Ani je loše."
+    "Ani je loše.",
+    "Ana se osjeća loše.",
+    "Ana se loše osjeća.",
+    "Ani je muka."
    ],
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
@@ -3716,7 +3763,8 @@
    "answers": [
     "Osjećam se dobro.",
     "Dobro se osjećam.",
-    "Ja se osjećam dobro."
+    "Ja se osjećam dobro.",
+    "Ja se dobro osjećam."
    ],
    "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
   },
@@ -4908,7 +4956,10 @@
    "answers": [
     "Treba mi novi telefon.",
     "Trebam novi telefon.",
-    "Ja trebam novi telefon."
+    "Ja trebam novi telefon.",
+    "Treba mi novi mobitel.",
+    "Trebam novi mobitel.",
+    "Ja trebam novi mobitel."
    ],
    "explain": "Treba mi čaša also means I need a glass. The glass is the subject and stays in the nominative."
   },
@@ -5392,9 +5443,9 @@
    "kind": "meaning",
    "prompt": "Nedostaješ mi.",
    "options": [
-    "How are things for you in Zagreb? (to a friend)",
+    "I miss you, but see you tomorrow. (to a friend)",
     "I miss you. (to a friend)",
-    "How are things for you in Split? (to a friend)"
+    "I miss you, but see you today. (to a friend)"
    ],
    "answer": "I miss you. (to a friend)",
    "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
@@ -6250,7 +6301,8 @@
    "en": "There's too much sugar in the coffee.",
    "answers": [
     "Previše je šećera u kavi.",
-    "U kavi je previše šećera."
+    "U kavi je previše šećera.",
+    "Previše je u kavi šećera."
    ],
    "explain": "dosta is enough, previše too much. Both take the genitive: dosta kave, previše šećera. Dosta mi je means I've had enough."
   },
@@ -6973,7 +7025,8 @@
    ],
    "answers": [
     "Na plaži im nikad nije dosadno.",
-    "Nikad im nije dosadno na plaži."
+    "Nikad im nije dosadno na plaži.",
+    "Nikad im na plaži nije dosadno."
    ],
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
@@ -7011,8 +7064,10 @@
    "answers": [
     "Na plaži im nikad nije dosadno.",
     "Nikad im nije dosadno na plaži.",
+    "Nikad im na plaži nije dosadno.",
     "Na plaži im nikada nije dosadno.",
-    "Nikada im nije dosadno na plaži."
+    "Nikada im nije dosadno na plaži.",
+    "Nikada im na plaži nije dosadno."
    ],
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
@@ -7269,7 +7324,9 @@
    "answers": [
     "Danas se osjećam loše.",
     "Osjećam se loše danas.",
-    "Loše se danas osjećam."
+    "Loše se danas osjećam.",
+    "Danas se loše osjećam.",
+    "Osjećam se danas loše."
    ],
    "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
   },
@@ -7306,8 +7363,14 @@
     "Danas se osjećam loše.",
     "Osjećam se loše danas.",
     "Loše se danas osjećam.",
+    "Danas se loše osjećam.",
+    "Osjećam se danas loše.",
     "Ja se danas osjećam loše.",
-    "Ja se osjećam loše danas."
+    "Ja se osjećam loše danas.",
+    "Ja se loše danas osjećam.",
+    "Loše se osjećam danas.",
+    "Ja se danas loše osjećam.",
+    "Ja se loše osjećam danas."
    ],
    "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
   },
@@ -7748,7 +7811,10 @@
     "i"
    ],
    "answers": [
-    "Baka je bolesna i loše joj je."
+    "Baka je bolesna i loše joj je.",
+    "Baka je bolesna i osjeća se loše.",
+    "Baka je bolesna i loše se osjeća.",
+    "Baka je bolesna i muka joj je."
    ],
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
@@ -7787,7 +7853,10 @@
    "kind": "translate",
    "en": "Grandma is ill and feels sick.",
    "answers": [
-    "Baka je bolesna i loše joj je."
+    "Baka je bolesna i loše joj je.",
+    "Baka je bolesna i osjeća se loše.",
+    "Baka je bolesna i loše se osjeća.",
+    "Baka je bolesna i muka joj je."
    ],
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
@@ -7945,6 +8014,495 @@
     "Dosta nam je kiše"
    ],
    "explain": "dosta is enough, previše too much. Both take the genitive: dosta kave, previše šećera. Dosta mi je means I've had enough."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s50",
+   "extra": true,
+   "id": "ec23.s50.meaning",
+   "kind": "meaning",
+   "prompt": "Hladno mi je jer nemam jaknu.",
+   "options": [
+    "I'm cold because I don't have a jacket.",
+    "I'm not cold because I have a jacket.",
+    "She's cold because I don't have a jacket."
+   ],
+   "answer": "I'm cold because I don't have a jacket.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s50",
+   "extra": true,
+   "id": "ec23.s50.pick",
+   "kind": "pickForm",
+   "prompt": "Hladno ___ je jer nemam jaknu.",
+   "en": "I'm cold because I don't have a jacket.",
+   "options": [
+    "mi",
+    "sam",
+    "me"
+   ],
+   "answer": "mi",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s50",
+   "extra": true,
+   "id": "ec23.s50.fill",
+   "kind": "fill",
+   "prompt": "Hladno ___ je jer nemam jaknu.",
+   "en": "I'm cold because I don't have a jacket.",
+   "answer": "mi",
+   "answers": [
+    "Hladno mi je jer nemam jaknu."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s50",
+   "extra": true,
+   "id": "ec23.s50.spot",
+   "kind": "spot",
+   "prompt": "Hladno me je jer nemam jaknu.",
+   "en": "I'm cold because I don't have a jacket.",
+   "tiles": [
+    "Hladno",
+    "me",
+    "je",
+    "jer",
+    "nemam",
+    "jaknu"
+   ],
+   "answer": "me",
+   "answers": [
+    "Hladno mi je jer nemam jaknu."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s50",
+   "extra": true,
+   "id": "ec23.s50.build",
+   "kind": "build",
+   "en": "I'm cold because I don't have a jacket.",
+   "tiles": [
+    "je",
+    "jer",
+    "me",
+    "mi",
+    "Hladno",
+    "nemam",
+    "jaknu"
+   ],
+   "answers": [
+    "Hladno mi je jer nemam jaknu."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s50",
+   "extra": true,
+   "id": "ec23.s50.hear",
+   "kind": "hear",
+   "tiles": [
+    "Hladno",
+    "nemam",
+    "jer",
+    "je",
+    "me",
+    "mi",
+    "jaknu"
+   ],
+   "answers": [
+    "Hladno mi je jer nemam jaknu."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s50",
+   "extra": true,
+   "id": "ec23.s50.translate",
+   "kind": "translate",
+   "en": "I'm cold because I don't have a jacket.",
+   "answers": [
+    "Hladno mi je jer nemam jaknu.",
+    "Hladno mi je jer ja nemam jaknu.",
+    "Zima mi je jer nemam jaknu.",
+    "Zima mi je jer ja nemam jaknu.",
+    "Hladno mi je zato što nemam jaknu.",
+    "Hladno mi je zato što ja nemam jaknu.",
+    "Zima mi je zato što nemam jaknu.",
+    "Zima mi je zato što ja nemam jaknu."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s50",
+   "extra": true,
+   "id": "ec23.s50.speak",
+   "kind": "speak",
+   "answers": [
+    "Hladno mi je jer nemam jaknu"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s51",
+   "extra": true,
+   "note": "Both little words follow **jer**: jer **mi je** loše.",
+   "id": "ec23.s51.meaning",
+   "kind": "meaning",
+   "prompt": "Ne idem na posao jer mi je loše.",
+   "options": [
+    "I'm not going to work because I feel sick.",
+    "She's going to work, but I feel sick.",
+    "I'm going to work, but I feel sick."
+   ],
+   "answer": "I'm not going to work because I feel sick.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s51",
+   "extra": true,
+   "note": "Both little words follow **jer**: jer **mi je** loše.",
+   "id": "ec23.s51.pick",
+   "kind": "pickForm",
+   "prompt": "Ne idem na posao jer ___ je loše.",
+   "en": "I'm not going to work because I feel sick.",
+   "options": [
+    "me",
+    "se",
+    "mi"
+   ],
+   "answer": "mi",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s51",
+   "extra": true,
+   "note": "Both little words follow **jer**: jer **mi je** loše.",
+   "id": "ec23.s51.fill",
+   "kind": "fill",
+   "prompt": "Ne idem na posao jer ___ je loše.",
+   "en": "I'm not going to work because I feel sick.",
+   "answer": "mi",
+   "answers": [
+    "Ne idem na posao jer mi je loše."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s51",
+   "extra": true,
+   "note": "Both little words follow **jer**: jer **mi je** loše.",
+   "id": "ec23.s51.spot",
+   "kind": "spot",
+   "prompt": "Ne idem na posao jer me je loše.",
+   "en": "I'm not going to work because I feel sick.",
+   "tiles": [
+    "Ne",
+    "idem",
+    "na",
+    "posao",
+    "jer",
+    "me",
+    "je",
+    "loše"
+   ],
+   "answer": "me",
+   "answers": [
+    "Ne idem na posao jer mi je loše."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s51",
+   "extra": true,
+   "note": "Both little words follow **jer**: jer **mi je** loše.",
+   "id": "ec23.s51.build",
+   "kind": "build",
+   "en": "I'm not going to work because I feel sick.",
+   "tiles": [
+    "Ne",
+    "loše",
+    "je",
+    "posao",
+    "na",
+    "mi",
+    "idem",
+    "me",
+    "jer"
+   ],
+   "answers": [
+    "Ne idem na posao jer mi je loše."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s51",
+   "extra": true,
+   "note": "Both little words follow **jer**: jer **mi je** loše.",
+   "id": "ec23.s51.translate",
+   "kind": "translate",
+   "en": "I'm not going to work because I feel sick.",
+   "answers": [
+    "Ne idem na posao jer mi je loše.",
+    "Ne idem na posao jer se osjećam loše.",
+    "Ne idem na posao jer se loše osjećam.",
+    "Ne idem na posao jer mi je muka.",
+    "Ne idem na posao jer se ja osjećam loše.",
+    "Ne idem na posao jer se ja loše osjećam.",
+    "Ja ne idem na posao jer mi je loše.",
+    "Ja ne idem na posao jer se osjećam loše.",
+    "Ja ne idem na posao jer se loše osjećam.",
+    "Ja ne idem na posao jer mi je muka.",
+    "Ja ne idem na posao jer se ja osjećam loše.",
+    "Ja ne idem na posao jer se ja loše osjećam.",
+    "Ne idem na posao zato što mi je loše.",
+    "Ne idem na posao zato što se osjećam loše.",
+    "Ne idem na posao zato što se loše osjećam.",
+    "Ne idem na posao zato što mi je muka.",
+    "Ne idem na posao zato što se ja osjećam loše.",
+    "Ne idem na posao zato što se ja loše osjećam.",
+    "Ja ne idem na posao zato što mi je loše.",
+    "Ja ne idem na posao zato što se osjećam loše.",
+    "Ja ne idem na posao zato što se loše osjećam.",
+    "Ja ne idem na posao zato što mi je muka.",
+    "Ja ne idem na posao zato što se ja osjećam loše.",
+    "Ja ne idem na posao zato što se ja loše osjećam."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s51",
+   "extra": true,
+   "note": "Both little words follow **jer**: jer **mi je** loše.",
+   "id": "ec23.s51.speak",
+   "kind": "speak",
+   "answers": [
+    "Ne idem na posao jer mi je loše"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s52",
+   "extra": true,
+   "id": "ec23.s52.meaning",
+   "kind": "meaning",
+   "prompt": "Nedostaješ mi, ali vidimo se sutra.",
+   "options": [
+    "I miss you, but see you tomorrow. (to a friend)",
+    "I miss you. (to a friend)",
+    "You miss me, but see you tomorrow. (to a friend)"
+   ],
+   "answer": "I miss you, but see you tomorrow. (to a friend)",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s52",
+   "extra": true,
+   "id": "ec23.s52.pick",
+   "kind": "pickForm",
+   "prompt": "Nedostaješ ___, ali vidimo se sutra.",
+   "en": "I miss you, but see you tomorrow. (to a friend)",
+   "options": [
+    "me",
+    "mi",
+    "te"
+   ],
+   "answer": "mi",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s52",
+   "extra": true,
+   "id": "ec23.s52.fill",
+   "kind": "fill",
+   "prompt": "Nedostaješ ___, ali vidimo se sutra.",
+   "en": "I miss you, but see you tomorrow. (to a friend)",
+   "answer": "mi",
+   "answers": [
+    "Nedostaješ mi, ali vidimo se sutra."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s52",
+   "extra": true,
+   "id": "ec23.s52.spot",
+   "kind": "spot",
+   "prompt": "Nedostaješ me, ali vidimo se sutra.",
+   "en": "I miss you, but see you tomorrow. (to a friend)",
+   "tiles": [
+    "Nedostaješ",
+    "me",
+    "ali",
+    "vidimo",
+    "se",
+    "sutra"
+   ],
+   "answer": "me",
+   "answers": [
+    "Nedostaješ mi, ali vidimo se sutra."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s52",
+   "extra": true,
+   "id": "ec23.s52.build",
+   "kind": "build",
+   "en": "I miss you, but see you tomorrow. (to a friend)",
+   "tiles": [
+    "sutra",
+    "mi",
+    "vidimo",
+    "se",
+    "ali",
+    "me",
+    "Nedostaješ"
+   ],
+   "answers": [
+    "Nedostaješ mi, ali vidimo se sutra.",
+    "Nedostaješ mi, ali se vidimo sutra.",
+    "Nedostaješ mi, ali se sutra vidimo.",
+    "Nedostaješ mi, ali sutra se vidimo."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s52",
+   "extra": true,
+   "id": "ec23.s52.hear",
+   "kind": "hear",
+   "tiles": [
+    "sutra",
+    "Nedostaješ",
+    "se",
+    "ali",
+    "mi",
+    "vidimo",
+    "me"
+   ],
+   "answers": [
+    "Nedostaješ mi, ali vidimo se sutra."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s52",
+   "extra": true,
+   "id": "ec23.s52.translate",
+   "kind": "translate",
+   "en": "I miss you, but see you tomorrow. (to a friend)",
+   "answers": [
+    "Nedostaješ mi, ali vidimo se sutra.",
+    "Nedostaješ mi, ali se vidimo sutra.",
+    "Nedostaješ mi, ali se sutra vidimo.",
+    "Nedostaješ mi, ali sutra se vidimo.",
+    "Nedostaješ mi, ali se mi vidimo sutra.",
+    "Nedostaješ mi, ali mi se vidimo sutra.",
+    "Fališ mi, ali se vidimo sutra.",
+    "Fališ mi, ali vidimo se sutra.",
+    "Fališ mi, ali se sutra vidimo.",
+    "Fališ mi, ali sutra se vidimo.",
+    "Fališ mi, ali se mi vidimo sutra.",
+    "Fališ mi, ali mi se vidimo sutra.",
+    "Ti mi nedostaješ, ali se vidimo sutra.",
+    "Ti mi nedostaješ, ali vidimo se sutra.",
+    "Ti mi nedostaješ, ali se sutra vidimo.",
+    "Ti mi nedostaješ, ali sutra se vidimo.",
+    "Ti mi nedostaješ, ali se mi vidimo sutra.",
+    "Ti mi nedostaješ, ali mi se vidimo sutra.",
+    "Nedostaješ mi, a vidimo se sutra.",
+    "Nedostaješ mi, a sutra se vidimo.",
+    "Nedostaješ mi, a mi se vidimo sutra.",
+    "Fališ mi, a vidimo se sutra.",
+    "Fališ mi, a sutra se vidimo.",
+    "Fališ mi, a mi se vidimo sutra.",
+    "Ti mi nedostaješ, a vidimo se sutra.",
+    "Ti mi nedostaješ, a sutra se vidimo.",
+    "Ti mi nedostaješ, a mi se vidimo sutra."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s52",
+   "extra": true,
+   "id": "ec23.s52.speak",
+   "kind": "speak",
+   "answers": [
+    "Nedostaješ mi ali vidimo se sutra"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
@@ -8108,6 +8666,32 @@
     "pres-2pl"
    ]
   ],
+  "nemati": [
+   [
+    "nemati",
+    "inf"
+   ],
+   [
+    "nema",
+    "pres-3"
+   ],
+   [
+    "nemam",
+    "pres-1"
+   ],
+   [
+    "nemamo",
+    "pres-1pl"
+   ],
+   [
+    "nemaš",
+    "pres-2"
+   ],
+   [
+    "nemate",
+    "pres-2pl"
+   ]
+  ],
   "more": [
    [
     "more",
@@ -8204,6 +8788,32 @@
    [
     "Ivanu",
     "DL sg"
+   ]
+  ],
+  "vidjeti": [
+   [
+    "vidjeti",
+    "inf"
+   ],
+   [
+    "vidi",
+    "pres-3"
+   ],
+   [
+    "vidim",
+    "pres-1"
+   ],
+   [
+    "vidimo",
+    "pres-1pl"
+   ],
+   [
+    "vidiš",
+    "pres-2"
+   ],
+   [
+    "vidite",
+    "pres-2pl"
    ]
   ],
   "plaža": [
@@ -8802,6 +9412,24 @@
     "DL sg"
    ]
   ],
+  "jakna": [
+   [
+    "jakna",
+    "N sg"
+   ],
+   [
+    "jaknu",
+    "A sg"
+   ],
+   [
+    "jakne",
+    "G sg"
+   ],
+   [
+    "jakni",
+    "DL sg"
+   ]
+  ],
   "ovaj": [
    [
     "ovaj",
@@ -9151,13 +9779,15 @@
    "form": "nedostaješ",
    "lemma": "nedostajati",
    "en": "to be missing",
-   "show": "nedostajati (nedostaje)"
+   "show": "nedostajati (nedostaje)",
+   "stress": 3
   },
   {
    "form": "nedostaje",
    "lemma": "nedostajati",
    "en": "to be missing",
-   "show": "nedostajati (nedostaje)"
+   "show": "nedostajati (nedostaje)",
+   "stress": 3
   },
   {
    "form": "dosta²",
@@ -9202,12 +9832,13 @@
  "writing": [
   {
    "id": "ec23.w1",
-   "task": "How do you feel right now? Write two things.",
+   "task": "How do you feel right now, and why?",
    "hint": [
     "mi je",
-    "Osjećam se"
+    "Osjećam se",
+    "jer"
    ],
-   "example": "Hladno mi je. Osjećam se dobro.",
+   "example": "Hladno mi je jer nemam jaknu. Osjećam se dobro.",
    "points": [
     "ec23.cold",
     "ec23.bored",

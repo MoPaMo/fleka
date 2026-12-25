@@ -1,5 +1,5 @@
 """EC 20: the genitive: a glass of wine, kod, zbog, bojati se, and my sister's car."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, adjectives_get_g, chapter, decoys, means, noun_a, noun_thing, show, verbs)
+from fleka import (J, LEX, BITE, L, P, Q, S, Story, T, X, adjectives_get_g, chapter, decoys, means, noun_a, noun_thing, show, verbs)
 
 adjectives_get_g()
 LEX["moj"] = [["moj", "masc"], ["moja", "fem"], ["moje", "neut, or fem G"], ["moju", "fem A"], ["mog", "A, male person or animal, or G"],
@@ -194,6 +194,10 @@ CH = chapter(20, [
     X("Auto je kod mog brata.", "My brother has the car.", "whose kod", bite=2, pick=("mog", ["mog", "mom", "moj"]), mean=["The car belongs to my brother."]),
     X("Šalicu čaja, molim Vas.", "A cup of tea, please. (polite)", "of", bite=2, pick=("čaja", ["čaja", "čaj", "čaju"]), mean=["A cup of coffee, please. (polite)"],
       alt=["Molim Vas šalicu čaja.", "Šalicu čaja, molim."]),
+    # Two sentences in one
+    J("Ne idem zubaru jer se jako bojim.", "I'm not going to the dentist because I'm very scared.", "because", "Ne idem zubaru.", "Jako se bojim.", pick=("se", ["se", "sam", "ga"]), alt=["Ne idem kod zubara jer se jako bojim."], mean=["I'm going to the dentist, but I'm very scared."]),
+    J("Naš pas je velik, ali se boji vode.", "Our dog is big, but he's afraid of water.", "because", "Naš pas je velik.", "Boji se vode.", pick=("vode", ["vode", "vodu", "voda"]), mean=["Our dog is small, but he's not afraid of water."]),
+    J("Kod kuće smo jer jako pada snijeg.", "We're at home because it's snowing hard.", "kod", "Kod kuće smo.", "Jako pada snijeg.", pick=("kuće", ["kuće", "kuću", "kuća"]), alt=["Doma smo jer jako pada snijeg."], mean=["We're not at home because it's snowing hard."]),
 ], Story("Fleka kod zubara", "Fleka at the dentist's",
     L("ana", "Fleka danas ide kod zubara.", "Fleka is going to the dentist today."),
     L("ivan", "Fleka se boji zubara!", "Fleka is afraid of the dentist!",

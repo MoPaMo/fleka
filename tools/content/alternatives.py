@@ -6,6 +6,7 @@ are already accepted; this module adds what they don't cover:
 
 - ALSO: hand-written alternatives, mostly the other places a little word like se or je can go.
 - SWAPS: words with an equally good twin (kad for kada), applied to every accepted answer.
+- wider(): what else says the same English: tu for here, at four or at four o'clock, a glass or one glass.
 - subject(): the same sentence with its pronoun said (Sutra idem -> Ja sutra idem).
 """
 import re
@@ -36,7 +37,6 @@ ALSO = {
     "Tražim psa.": ["Tražim mog psa."],
     "Ne poznajem Krunu.": ["Ne poznajem Kruna."],
     "Goran ide van.": ["Goran izlazi."],
-    "Goran ide na nogomet.": ["Goran ide na utakmicu."],
     "Sljedeći tjedan putujemo na Brač.": ["Idući tjedan putujemo na Brač.", "Sljedećeg tjedna putujemo na Brač."],
     # EC 7: the place of se
     "Ne brijem se.": ["Ja se ne brijem."],
@@ -55,6 +55,8 @@ ALSO = {
     "Jako puše vjetar.": ["Puše jak vjetar."],
     "Danas je hladno.": ["Hladno je danas."],
     "Danas je lijepo, idemo na plažu.": ["Lijepo je danas, idemo na plažu."],
+    "Sunčano je.": ["Sja sunce.", "Sunce sja."],
+    "Danas je sunčano.": ["Sunčano je danas.", "Danas sja sunce.", "Sunce danas sja."],
     "Danas je oblačno.": ["Oblačno je danas."],
     "Danas je jako hladno.": ["Jako je hladno danas."],
     "Malo je hladno.": ["Pomalo je hladno."],
@@ -102,7 +104,7 @@ ALSO = {
     "Kolači su slatki.": ["Torte su slatke."],
     "Baka peče kolače.": ["Baka peče torte."],
     "Ovi kolači su dobri.": ["Ove torte su dobre.", "Ove su torte dobre."],
-    "Fleka je jeo tri kolača.": ["Fleka je jeo tri torte."],
+    "Fleka jede tri kolača.": ["Fleka jede tri torte."],
     # EC 12
     "Pivo, molim Vas.": ["Jedno pivo, molim Vas.", "Pivo, molim.", "Jedno pivo, molim.", "Molim Vas pivo.", "Molim Vas jedno pivo.",
                          "Molim jedno pivo."],
@@ -145,7 +147,11 @@ ALSO = {
     "Gladni ste.": ["Vi ste gladni."],
     "Uopće nisam umorna.": ["Ja uopće nisam umorna."],
     "Dobro sam.": ["Ja sam dobro."],
+    "Ne vidim ju.": ["Ne vidim je."],
+    "Puno radim.": ["Mnogo radim."],
+    "Puno radi.": ["Mnogo radi."],
     # EC 14
+    "Puno jede.": ["Mnogo jede."],
     "Moje pivo je hladno.": ["Moje je pivo hladno."],
     "Ana je moja cura.": ["Ana je moja djevojka."],
     "Marko je moj dečko.": ["Marko je moj momak."],
@@ -157,7 +163,10 @@ ALSO = {
     "Vraćam Ani knjigu.": ["Vraćam knjigu Ani."],
     "Šaljem sestri poruku.": ["Šaljem mojoj sestri poruku."],
     "Pišem pismo profesoru.": ["Pišem pismo svom profesoru.", "Pišem pismo mom profesoru."],
-    # EC 18
+    # EC 18-19
+    "Preskupa je.": ["Previše je skupa."],
+    "Gdje je moj telefon?": ["Gdje mi je telefon?"],
+    "Kako se zove tvoj pas?": ["Kako se tvoj pas zove?", "Kako ti se zove pas?"],
     "To sam ja.": ["Ja sam."],
     "To smo mi.": ["Mi smo."],
     "Goran želi onu crvenu jaknu.": ["Goran bi želio onu crvenu jaknu.", "Goran bi htio onu crvenu jaknu."],
@@ -174,6 +183,33 @@ ALSO = {
     "Pas moje sestre voli ribu.": ["Sestrin pas voli ribu."],
     "Pas mog susjeda uvijek pjeva.": ["Susjedov pas uvijek pjeva."],
     "To je auto mog prijatelja.": ["To je prijateljev auto."],
+    # EC 23
+    "Danas se osjećam loše.": ["Danas se loše osjećam."],
+    "Goran ide na nogomet.": ["Goran ide na utakmicu.", "Goran ide na nogometnu utakmicu."],
+    "Vlak dolazi tek u osam.": ["Vlak ne dolazi do osam."],
+    "Vidimo se sutra!": ["Do sutra!"],
+    "Mama, to sam ja!": ["Mama, ja sam!"],
+    # To Ana's place, as in EC 16: Idem zubaru.
+    "Idemo u Aninu kuću.": ["Idemo Ani.", "Idemo k Ani.", "Idemo kod Ane.", "Idemo Ani kući."],
+    "Hvala Vam na pomoći!": ["Hvala Vam za pomoć!", "Hvala Vam na Vašoj pomoći!", "Hvala Vam za Vašu pomoć!"],
+    "Hladno mi je.": ["Zima mi je."],
+    "Loše mi je.": ["Osjećam se loše.", "Loše se osjećam.", "Muka mi je."],
+    "Ani je loše.": ["Ana se osjeća loše.", "Ana se loše osjeća.", "Ani je muka."],
+    "Baka je bolesna i loše joj je.": ["Baka je bolesna i osjeća se loše.", "Baka je bolesna i loše se osjeća.", "Baka je bolesna i muka joj je."],
+    # Whose pocket it is: the owner as to me.
+    "Ključ je u džepu.": ["Ključ mi je u džepu."],
+    "Ključ je u mojoj torbi.": ["Ključ mi je u torbi."],
+    "Telefon je u mom autu.": ["Telefon mi je u autu."],
+    # EC 22: not being here is also being not here.
+    "Nema ih.": ["Nisu ovdje.", "Oni nisu ovdje."],
+    "Danas je nema.": ["Danas nije ovdje.", "Nije danas ovdje."],
+    "Pas mu pripada.": ["Pas pripada njemu."],
+    # EC 26
+    "Je li to tvoj pas?": ["Je li ono tvoj pas?"],
+    "Je li ovaj vlak za Split?": ["Je li ovo vlak za Split?", "Da li je ovo vlak za Split?", "Je li to vlak za Split?"],
+    "Tko je bio ovdje?": ["Tko je ovdje bio?"],
+    # EC 28: the everyday question for the same thing.
+    "Zbog čega plačeš?": ["Zašto plačeš?"],
     # EC 25-29: te is those here, so it stays in its place.
     "Ne znam te riječi.": ["Ja ne znam te riječi."],
     "Ne poznajem te ljude.": ["Ja ne poznajem te ljude."],
@@ -181,16 +217,75 @@ ALSO = {
 
 # One-word twins. Each pair is tried on every answer that has the first word.
 SWAPS = [("kada", "kad"), ("nikad", "nikada"), ("jako", "vrlo"), ("skoro", "gotovo"), ("stvarno", "zaista"),
-         ("dosta", "prilično"), ("prilično", "dosta"), ("strašno", "užasno"), ("auto", "automobil"),
+         ("dosta", "prilično"), ("prilično", "dosta"), ("strašno", "užasno"), ("auto", "automobil"), ("autu", "automobilu"),
+         ("auta", "automobila"), ("centru", "središtu"),
          ("televiziju", "TV"), ("što", "šta"), ("opet", "ponovno"), ("opet", "ponovo"), ("još", "još uvijek"),
          ("mom", "mojem"), ("mog", "mojeg"), ("tvom", "tvojem"), ("tvog", "tvojeg"), ("svom", "svojem"), ("svog", "svojeg"),
-         ("njezin", "njen"), ("njezina", "njena"), ("njezino", "njeno"), ("njezinu", "njenu"), ("njezinog", "njenog")]
+         ("kome", "komu"), ("njezin", "njen"), ("njezina", "njena"), ("njezino", "njeno"), ("njezinu", "njenu"), ("njezinog", "njenog")]
 # Where a twin would change the meaning or sound wrong.
 KEEP = {("Jako pada.", "jako"), ("Jako pada kiša.", "jako"), ("Jako puše vjetar.", "jako"), ("Vjetar jako puše.", "jako"),
         ("Jako puše.", "jako")}
 
+HOURS = {"jedan": "sat", **dict.fromkeys(("dva", "tri", "četiri"), "sata"),
+         **dict.fromkeys(("pet", "šest", "sedam", "osam", "devet", "deset", "jedanaest", "dvanaest"), "sati")}
+ENGLISH_HOURS = "one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve"
+RESIDE = {"živim": "stanujem", "živiš": "stanuješ", "živi": "stanuje", "živimo": "stanujemo", "živite": "stanujete", "žive": "stanuju"}
+WANT = {"želim": "hoću", "želiš": "hoćeš", "želi": "hoće", "želimo": "hoćemo", "želite": "hoćete", "žele": "hoće"}
+THAT = {"taj": "onaj", "ta": "ona", "to": "ono", "tu": "onu", "tog": "onog", "toj": "onoj", "tom": "onom"}
+WHOSE = {"i": "taj", "a": "ta", "e": "to"}
+FAMILY = "dečko|momak|cura|djevojka|brat|sestra|prijatelj|prijateljica|susjed|susjeda|teta|tata|mama|baka"
+COUNTRIES = "Hrvatskoj|Njemačkoj|Italiji|Austriji|Francuskoj|Engleskoj|Americi"
+# (what the English has to say, the Croatian it can stand for, what does the job as well)
+WIDER = [
+    (r"\bhere\b", r"\bovdje\b", lambda m: "tu"),
+    (rf"\b(at|until|till|around|about|early as) (exactly )?({ENGLISH_HOURS})\b",
+     rf"\b(u|oko|do) ({'|'.join(HOURS)})(?=[.,?!]| se\b)", lambda m: f"{m[0]} {HOURS[m[2].lower()]}"),
+    (r"\blives? (in|on|at)\b", rf"\b({'|'.join(RESIDE)})(?= (u|na) (?!{COUNTRIES}))", lambda m: RESIDE[m[0].lower()]),
+    (r"\btickets? to Split\b", r"\bza Split\b", lambda m: "do Splita"),
+    (r"\barrives?\b", r"\bdolazi\b", lambda m: "stiže"),
+    (r"\b(go|goes|going|coming back)\b.*\bhome\b", r"\bkući\b", lambda m: "doma"),
+    (r"\b(go|goes|going|coming back)\b.*\bhome\b", r"\bdoma\b", lambda m: "kući"),
+    (r"\bat home\b", r"\bdoma\b", lambda m: "kod kuće"),
+    (r"\bat home\b", r"\bkod kuće\b", lambda m: "doma"),
+    (r"\bafter \w", r"\bposlije(?= \w)", lambda m: "nakon"),
+    (r"\ba (glass|cup) of\b", r"(?<!jednu )\b(čašu|šalicu)\b", lambda m: f"jednu {m[0].lower()}"),
+    (r"\bplease\b(?!.*to a friend)", r"(?<=, )molim(?=[.!])", lambda m: "molim Vas"),
+    (r"\bplease\b(?!.*to a friend)", r"^Molim(?! Vas| te)", lambda m: "Molim Vas"),
+    (r"\b(trains?|bus(es)?|ships?) \w+ (going )?to\b", r"\bid(e|u)\b", lambda m: "vozi" if m[1] == "e" else "voze"),
+    (r"^Whose .*\bthat\b", r"^(Čij[aei]) je to (?=\w+\?)", lambda m: f"{m[1]} je {WHOSE[m[1][-1]]} "),
+    # The helper may stay away after me and te: Ana me čekala.
+    (r"", r"\b(me|te) je (?=\w+(o|la|lo)\b)", lambda m: f"{m[1]} "),
+    (r"\bwants?\b", rf"\b({'|'.join(WANT)})\b", lambda m: WANT[m[0].lower()]),
+    (r"\bthat\b(?!.*over there)", rf"\b({'|'.join(THAT)})(?= \w)(?! (radi|sam|smo|ne)\b)", lambda m: THAT[m[0].lower()]),
+    (r"\buntil noon\b", r"\bdo podneva\b", lambda m: "do podne"),
+    (r"\bat least\b", r"\bbar\b", lambda m: "barem"),
+    (r"\bat least\b", r"\bbar\b", lambda m: "najmanje"),
+    (r"\bphone\b", r"\btelefon\b", lambda m: "mobitel"),
+    (r"^Thanks for\b", r"^Hvala (?=na |za )", lambda m: "Hvala ti "),
+    (r"^Thanks for\b(?!.*Mom)", r"^Hvala (?=na |za )", lambda m: "Hvala Vam "),
+    # EC 26: in everyday speech, only the voice goes up.
+    (r"^Is that\b", r"^Je li (to|ono)\b", lambda m: f"{m[1]} je"),
+    (r"\bin (English|German|Croatian)\b", r"\bna (engleskom|njemačkom|hrvatskom)\b", lambda m: f"{m[0]} jeziku"),
+    (r"\bmy\b", rf"\bje moj(?:a|e)? ({FAMILY})(?=\.)", lambda m: f"mi je {m[1]}"),
+    (r"", r"\bju\b(?!.*\bje\b)(?<!\bje ju)", lambda m: "je"),
+]
+
+
+def wider(answers, en):
+    """These answers, and what else says the same English."""
+    out = list(answers)
+    for said, a, b in WIDER:
+        if not re.search(said, en, re.IGNORECASE):
+            continue
+        for text in list(out):
+            new = re.sub(a, lambda m: b(m)[0].upper() + b(m)[1:] if m[0][0].isupper() else b(m), text, count=1, flags=re.IGNORECASE)
+            if new not in out:
+                out.append(new)
+    return out
+
+
 PERSON = {"pres-1": "Ja", "pres-2": "Ti", "pres-1pl": "Mi", "pres-2pl": "Vi"}
-QUESTION = {"što", "šta", "tko", "koga", "kome", "kamo", "gdje", "kada", "kad", "kako", "koliko", "kakvo", "čiji", "čija", "čije"}
+QUESTION = {"što", "šta", "tko", "koga", "kome", "zašto", "kamo", "gdje", "kada", "kad", "kako", "koliko", "kakvo", "čiji", "čija", "čije"}
 SECOND = {"se", "me", "te", "ga", "ju", "je", "nas", "vas", "sam", "si", "smo", "ste", "mi", "ti", "ja", "vi", "on", "ona"}
 FUSED = {"nemam": "Ja", "nemamo": "Mi", "nisam": "Ja", "nismo": "Mi", "znam": "Ja"}
 WORD = re.compile(r"[^\W\d_]+")
@@ -231,8 +326,18 @@ def extra(hr, answers, tag_of):
     for text in list(out):
         if text.startswith("Želim "):
             out += [f"{polite} bih {text[6:]}" for polite in ("Želio", "Željela", "Htio", "Htjela")]
+    return swaps(out, tag_of)
+
+
+def swaps(answers, tag_of):
+    """These answers, and each of them with a word's twin."""
+    out = list(answers)
     for a, b in SWAPS:
         for text in list(out):
+            # Vrlo is only for how something is, jako also for how hard it snows. And zato što stays zato što.
+            after = re.search(r"\bjako(?: (\w+))?", text, re.IGNORECASE) if a == "jako" else None
+            if after and (not after[1] or str(tag_of(after[1])).startswith("pres")) or a == "što" and "zato što" in text.lower():
+                continue
             if (text, a) in KEEP or (a == "još" and re.search(r"\bjoš (jed(an|n)|dv|tri|četiri)", text, re.IGNORECASE)):
                 continue
             new = swap(text, a, b)

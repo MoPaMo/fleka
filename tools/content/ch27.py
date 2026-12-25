@@ -1,5 +1,5 @@
 """EC 27: the body: boli me glava, bole me oči; my hair is wet, Ana has long hair."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, adj, adjectives_get_plural, chapter, decoys, means, new_verbs, noun_a, noun_thing,
+from fleka import (J, LEX, BITE, L, P, Q, S, Story, T, X, adj, adjectives_get_plural, chapter, decoys, means, new_verbs, noun_a, noun_thing,
                    nouns_get_plural, show)
 
 noun_a("glava", "glavu", "glave", "glavi")
@@ -159,6 +159,10 @@ CH = chapter(27, [
     X("Je li te jučer boljela glava?", "Did your head hurt yesterday? (to a friend)", "hurt-past", pick=("te", ["te", "ti"]), mean=["Does your head hurt today? (to a friend)"], alt=["Je li te boljela glava jučer?"]),
     X("Poslije posla me bole leđa.", "After work my back hurts.", "pairs", pick=("posla", ["posla", "posao"]), mean=["After work I feel good."], alt=["Bole me leđa poslije posla.", "Nakon posla me bole leđa."]),
     X("Psu su noge mokre.", "The dog's legs are wet.", "my-hair", pick=("Psu", ["Psu", "Pas"]), mean=["The dog's legs are long."], alt=["Noge su psu mokre."]),
+    # Two sentences in one
+    J("Ne idem na posao jer me boli glava.", "I'm not going to work because I have a headache.", "hurt", "Ne idem na posao.", "Boli me glava.", alt=["Ne idem na posao jer imam glavobolju."], pick=("me", ["me", "mi", "moja"]), mean=["I'm going to work, but I have a headache."]),
+    J("Boljela me je glava, ali sam radio.", "I had a headache, but I worked. (a man speaking)", "hurt-past", "Boljela me je glava.", "Radio sam.", pick=("Boljela", ["Boljela", "Bolio", "Boljelo"]), mean=["I had a headache, so I didn't work. (a man speaking)"]),
+    J("Fleka ima male noge, ali velike uši.", "Fleka has small legs but big ears.", "has-hair", pick=("velike", ["velike", "velika", "veliki"]), alt=["Fleka ima male noge, ali ima velike uši."], mean=["Fleka has big legs but small ears."]),
 ], Story("Što te boli, Fleka?", "What hurts, Fleka?",
     L("baka", "Fleka ne jede! Boli li ga trbuh?", "Fleka isn't eating! Does his stomach hurt?"),
     L("ivan", "Možda ga boli zub.", "Maybe his tooth hurts.",

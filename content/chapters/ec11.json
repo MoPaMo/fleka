@@ -665,6 +665,30 @@
    "hr": "Kosa je crna, majica je bijela.",
    "en": "The hair is black, the T-shirt is white.",
    "taps": "|kosa|je|crna||majica||bijela"
+  },
+  {
+   "id": "ec11.s53",
+   "hr": "Juha je topla, ali pivo je hladno.",
+   "en": "The soup is warm, but the beer is cold.",
+   "taps": "|juha|je|topla|ali||pivo|je|hladno"
+  },
+  {
+   "id": "ec11.s54",
+   "hr": "Goran dobro kuha, ali loše vozi.",
+   "en": "Goran cooks well but drives badly.",
+   "taps": "|kuha|dobro|ali|vozi|loše"
+  },
+  {
+   "id": "ec11.s55",
+   "hr": "Pas je mali, ali jako gladan.",
+   "en": "The dog is small but very hungry.",
+   "taps": "|pas|je|mali|ali|jako|gladan"
+  },
+  {
+   "id": "ec11.s56",
+   "hr": "Ana je umorna, ali puno radi.",
+   "en": "Ana is tired, but she's working a lot.",
+   "taps": "|je|umorna|ali||radi||puno"
   }
  ],
  "exercises": [
@@ -2756,8 +2780,8 @@
    "prompt": "Ana je umorna.",
    "options": [
     "Ana is tired.",
-    "Dad is tired and hungry.",
-    "Dad is tired and thirsty."
+    "Ana is tired, but she's working a lot.",
+    "Ana is tired, but she's working a little."
    ],
    "answer": "Ana is tired.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -7317,6 +7341,618 @@
     "Kosa je crna, a majica je bijela."
    ],
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.meaning",
+   "kind": "meaning",
+   "prompt": "Juha je topla, ali pivo je hladno.",
+   "options": [
+    "The soup is cold, but the beer is cold.",
+    "The soup is cold, but the beer is warm.",
+    "The soup is warm, but the beer is cold."
+   ],
+   "answer": "The soup is warm, but the beer is cold.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.pick",
+   "kind": "pickForm",
+   "prompt": "Juha je ___, ali pivo je hladno.",
+   "en": "The soup is warm, but the beer is cold.",
+   "options": [
+    "topla",
+    "topala",
+    "topao"
+   ],
+   "answer": "topla",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.fill",
+   "kind": "fill",
+   "prompt": "Juha je ___, ali pivo je hladno.",
+   "en": "The soup is warm, but the beer is cold.",
+   "hint": "topao",
+   "answer": "topla",
+   "answers": [
+    "Juha je topla, ali pivo je hladno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.spot",
+   "kind": "spot",
+   "prompt": "Juha je topala, ali pivo je hladno.",
+   "en": "The soup is warm, but the beer is cold.",
+   "tiles": [
+    "Juha",
+    "je",
+    "topala",
+    "ali",
+    "pivo",
+    "je",
+    "hladno"
+   ],
+   "answer": "topala",
+   "answers": [
+    "Juha je topla, ali pivo je hladno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.build",
+   "kind": "build",
+   "en": "The soup is warm, but the beer is cold.",
+   "tiles": [
+    "hladno",
+    "topala",
+    "pivo",
+    "je",
+    "je",
+    "topla",
+    "ali",
+    "Juha"
+   ],
+   "answers": [
+    "Juha je topla, ali pivo je hladno.",
+    "Juha je topla, ali je pivo hladno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.hear",
+   "kind": "hear",
+   "tiles": [
+    "pivo",
+    "Juha",
+    "topala",
+    "topla",
+    "hladno",
+    "je",
+    "je",
+    "ali"
+   ],
+   "answers": [
+    "Juha je topla, ali pivo je hladno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.translate",
+   "kind": "translate",
+   "en": "The soup is warm, but the beer is cold.",
+   "answers": [
+    "Juha je topla, ali pivo je hladno.",
+    "Juha je topla, ali je pivo hladno.",
+    "Juha je topla, a pivo je hladno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.speak",
+   "kind": "speak",
+   "answers": [
+    "Juha je topla ali pivo je hladno"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.meaning",
+   "kind": "meaning",
+   "prompt": "Goran dobro kuha, ali loše vozi.",
+   "options": [
+    "Goran cooks well but drives badly.",
+    "Goran cooks badly but drives well.",
+    "Goran cooks badly but drives badly."
+   ],
+   "answer": "Goran cooks well but drives badly.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.pick",
+   "kind": "pickForm",
+   "prompt": "Goran ___ kuha, ali loše vozi.",
+   "en": "Goran cooks well but drives badly.",
+   "options": [
+    "dobar",
+    "dobro",
+    "dobra"
+   ],
+   "answer": "dobro",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.fill",
+   "kind": "fill",
+   "prompt": "Goran ___ kuha, ali loše vozi.",
+   "en": "Goran cooks well but drives badly.",
+   "hint": "dobar",
+   "answer": "dobro",
+   "answers": [
+    "Goran dobro kuha, ali loše vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.spot",
+   "kind": "spot",
+   "prompt": "Goran dobar kuha, ali loše vozi.",
+   "en": "Goran cooks well but drives badly.",
+   "tiles": [
+    "Goran",
+    "dobar",
+    "kuha",
+    "ali",
+    "loše",
+    "vozi"
+   ],
+   "answer": "dobar",
+   "answers": [
+    "Goran dobro kuha, ali loše vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.build",
+   "kind": "build",
+   "en": "Goran cooks well but drives badly.",
+   "tiles": [
+    "dobro",
+    "vozi",
+    "kuha",
+    "Goran",
+    "dobar",
+    "loše",
+    "ali"
+   ],
+   "answers": [
+    "Goran dobro kuha, ali loše vozi.",
+    "Goran kuha dobro, ali loše vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.hear",
+   "kind": "hear",
+   "tiles": [
+    "vozi",
+    "ali",
+    "loše",
+    "dobar",
+    "kuha",
+    "dobro",
+    "Goran"
+   ],
+   "answers": [
+    "Goran dobro kuha, ali loše vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.translate",
+   "kind": "translate",
+   "en": "Goran cooks well but drives badly.",
+   "answers": [
+    "Goran dobro kuha, ali loše vozi.",
+    "Goran kuha dobro, ali loše vozi.",
+    "Goran dobro kuha, a loše vozi.",
+    "Goran kuha dobro, a loše vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.speak",
+   "kind": "speak",
+   "answers": [
+    "Goran dobro kuha ali loše vozi"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.meaning",
+   "kind": "meaning",
+   "prompt": "Pas je mali, ali jako gladan.",
+   "options": [
+    "The dog is small but very hungry.",
+    "The dog is big but not hungry.",
+    "The cat is big but not hungry."
+   ],
+   "answer": "The dog is small but very hungry.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.pick",
+   "kind": "pickForm",
+   "prompt": "Pas je mali, ali jako ___.",
+   "en": "The dog is small but very hungry.",
+   "options": [
+    "gladn",
+    "gladan",
+    "gladna"
+   ],
+   "answer": "gladan",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.fill",
+   "kind": "fill",
+   "prompt": "Pas je mali, ali jako ___.",
+   "en": "The dog is small but very hungry.",
+   "hint": "gladan",
+   "answer": "gladan",
+   "answers": [
+    "Pas je mali, ali jako gladan."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.spot",
+   "kind": "spot",
+   "prompt": "Pas je mali, ali jako gladna.",
+   "en": "The dog is small but very hungry.",
+   "tiles": [
+    "Pas",
+    "je",
+    "mali",
+    "ali",
+    "jako",
+    "gladna"
+   ],
+   "answer": "gladna",
+   "answers": [
+    "Pas je mali, ali jako gladan."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.build",
+   "kind": "build",
+   "en": "The dog is small but very hungry.",
+   "tiles": [
+    "ali",
+    "mali",
+    "gladan",
+    "Pas",
+    "je",
+    "jako",
+    "gladna"
+   ],
+   "answers": [
+    "Pas je mali, ali jako gladan."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.hear",
+   "kind": "hear",
+   "tiles": [
+    "gladna",
+    "je",
+    "gladan",
+    "mali",
+    "ali",
+    "Pas",
+    "jako"
+   ],
+   "answers": [
+    "Pas je mali, ali jako gladan."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.translate",
+   "kind": "translate",
+   "en": "The dog is small but very hungry.",
+   "answers": [
+    "Pas je mali, ali jako gladan.",
+    "Pas je mali, ali je jako gladan.",
+    "Pas je mali, ali vrlo gladan.",
+    "Pas je mali, ali je vrlo gladan."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.speak",
+   "kind": "speak",
+   "answers": [
+    "Pas je mali ali jako gladan"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.meaning",
+   "kind": "meaning",
+   "prompt": "Ana je umorna, ali puno radi.",
+   "options": [
+    "Ana is tired, but she isn't sleeping.",
+    "Ana is tired, but she's working a lot.",
+    "Ana is tired."
+   ],
+   "answer": "Ana is tired, but she's working a lot.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.pick",
+   "kind": "pickForm",
+   "prompt": "Ana je umorna, ali ___ radi.",
+   "en": "Ana is tired, but she's working a lot.",
+   "options": [
+    "pun",
+    "puna",
+    "puno"
+   ],
+   "answer": "puno",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.fill",
+   "kind": "fill",
+   "prompt": "Ana je umorna, ali ___ radi.",
+   "en": "Ana is tired, but she's working a lot.",
+   "hint": "pun",
+   "answer": "puno",
+   "answers": [
+    "Ana je umorna, ali puno radi.",
+    "Ana je umorna, ali mnogo radi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.spot",
+   "kind": "spot",
+   "prompt": "Ana je umorna, ali puna radi.",
+   "en": "Ana is tired, but she's working a lot.",
+   "tiles": [
+    "Ana",
+    "je",
+    "umorna",
+    "ali",
+    "puna",
+    "radi"
+   ],
+   "answer": "puna",
+   "answers": [
+    "Ana je umorna, ali puno radi.",
+    "Ana je umorna, ali mnogo radi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.build",
+   "kind": "build",
+   "en": "Ana is tired, but she's working a lot.",
+   "tiles": [
+    "je",
+    "radi",
+    "puna",
+    "Ana",
+    "ali",
+    "umorna",
+    "puno"
+   ],
+   "answers": [
+    "Ana je umorna, ali puno radi.",
+    "Ana je umorna, ali radi puno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.hear",
+   "kind": "hear",
+   "tiles": [
+    "umorna",
+    "ali",
+    "puno",
+    "je",
+    "radi",
+    "Ana",
+    "puna"
+   ],
+   "answers": [
+    "Ana je umorna, ali puno radi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.translate",
+   "kind": "translate",
+   "en": "Ana is tired, but she's working a lot.",
+   "answers": [
+    "Ana je umorna, ali puno radi.",
+    "Ana je umorna, ali mnogo radi.",
+    "Ana je umorna, a puno radi.",
+    "Ana je umorna, a mnogo radi.",
+    "Ana je umorna, ali radi puno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana je umorna ali puno radi"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
@@ -8090,6 +8726,28 @@
     "plural (only women)"
    ]
   ],
+  "mali": [
+   [
+    "mali",
+    "masc"
+   ],
+   [
+    "mala",
+    "fem"
+   ],
+   [
+    "malu",
+    "fem A"
+   ],
+   [
+    "malog",
+    "A, male person or animal"
+   ],
+   [
+    "male",
+    "plural (only women)"
+   ]
+  ],
   "jak": [
    [
     "jak",
@@ -8113,6 +8771,62 @@
    ],
    [
     "jake",
+    "plural (only women)"
+   ]
+  ],
+  "pun": [
+   [
+    "pun",
+    "masc"
+   ],
+   [
+    "puna",
+    "fem"
+   ],
+   [
+    "puni",
+    "masc before a noun, or plural (men or mixed)"
+   ],
+   [
+    "punu",
+    "fem A"
+   ],
+   [
+    "punog",
+    "A, male person or animal"
+   ],
+   [
+    "pune",
+    "plural (only women)"
+   ]
+  ],
+  "hladan": [
+   [
+    "hladan",
+    "masc"
+   ],
+   [
+    "hladna",
+    "fem"
+   ],
+   [
+    "hladno",
+    "neut"
+   ],
+   [
+    "hladni",
+    "masc before a noun, or plural (men or mixed)"
+   ],
+   [
+    "hladnu",
+    "fem A"
+   ],
+   [
+    "hladnog",
+    "A, male person or animal"
+   ],
+   [
+    "hladne",
     "plural (only women)"
    ]
   ],

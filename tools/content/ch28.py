@@ -1,5 +1,5 @@
 """EC 28: who, what and what for: tko je, koga, kome, čega; što to; what should I."""
-from fleka import LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, forms, means, new_verbs, senses, show
+from fleka import J, LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, forms, means, new_verbs, senses, show
 
 new_verbs("""
 događati
@@ -84,7 +84,7 @@ CH = chapter(28, [
     S("Tko je bio ovdje?", "Who was here?", "who-did", pick=("bio", ["bio", "bila", "bilo"]), mean=["Who is here?"]),
     S("Tko je pjevao?", "Who was singing?", "who-did", pick=("Tko", ["Tko", "Koga", "Kome"]), mean=["Who is singing?"]),
     S("Tko je čekao Anu?", "Who was waiting for Ana?", "who-did", pick=("čekao", ["čekao", "čekala", "čekalo"]), mean=["Who was Ana waiting for?"]),
-    S("Tko je jeo moj kolač?", "Who ate my cake?", "who-did", pick=("jeo", ["jeo", "jela", "jede"]), mean=["Who is eating my cake?"]),
+    S("Tko je jeo moj kolač?", "Who's been eating my cake?", "who-did", pick=("jeo", ["jeo", "jela", "jede"]), mean=["Who's going to eat my cake?"]),
     S("Što je to bilo?", "What was that?", "who-did", bite=2, pick=("bilo", ["bilo", "bio", "bila"]), mean=["What is that?"]),
     S("Što je bilo na stolu?", "What was on the table?", "who-did", bite=2, pick=("bilo", ["bilo", "bio", "bila"]), mean=["Who was on the table?"]),
     S("Što te je boljelo?", "What was hurting? (to a friend)", "who-did", bite=2, pick=("boljelo", ["boljelo", "boljela", "bolio"]), mean=["What hurts? (to a friend)"]),
@@ -130,14 +130,18 @@ CH = chapter(28, [
     X("Što da ti kuham za ručak?", "What should I cook you for lunch? (to a friend)", "should", pick=("ti", ["ti", "te"]), mean=["What are you cooking me for lunch? (to a friend)"], sense=SHOULD),
     X("Koga da čekamo?", "Who should we wait for?", "should", pick=("Koga", ["Koga", "Tko"]), mean=["Who is waiting for us?"], sense=SHOULD),
     X("Da ti pomažem?", "Should I help you? (to a friend)", "should", bite=2, pick=("ti", ["ti", "te"]), mean=["Yes, I'm helping you. (to a friend)"], alt=["Da ti pomognem?"], wrong=["te", "pomažeš"], sense=SHOULD),
-], Story("Tko je jeo ribu?", "Who ate the fish?",
-    L("baka", "Tko je jeo moju ribu?", "Who ate my fish?"),
+    # Two sentences in one
+    J("Što da kuham, juhu ili ribu?", "What should I cook, soup or fish?", "should", pick=("kuham", ["kuham", "kuhati", "kuha"]), alt=["Što da kuham, ribu ili juhu?", "Što da skuham, juhu ili ribu?"], mean=["What am I cooking, soup or fish?"], sense=SHOULD),
+    J("Da čekamo ili da idemo doma?", "Should we wait or go home?", "should", bite=2, pick=("idemo", ["idemo", "ići", "idem"]), alt=["Da čekamo ili idemo doma?", "Da čekamo ili da idemo kući?", "Da idemo doma ili da čekamo?"], mean=["Are we waiting, or are we at home?"], sense=SHOULD),
+    J("Čega se bojiš, psa ili mačke?", "What are you afraid of, the dog or the cat? (to a friend)", "of-what", pick=("Čega", ["Čega", "Što", "Kome"]), alt=["Čega se bojiš, mačke ili psa?", "Čega se ti bojiš, psa ili mačke?"], mean=["Who is afraid of you, the dog or the cat? (to a friend)"]),
+], Story("Tko je jeo ribu?", "Who's been eating the fish?",
+    L("baka", "Tko je jeo moju ribu?", "Who's been eating my fish?"),
     L("ivan", "Koga pitaš, baka?", "Who are you asking, Grandma?",
       ask=("What does Ivan ask?", ["whom Grandma means", "who the fish is for"], "whom Grandma means", "**Koga** pitaš: whom are you asking?")),
     L("baka", "Tko je bio u kuhinji?", "Who was in the kitchen?"),
     L("ivana", "Što se to događa vani?", "What's happening outside there?", sense=NOW),
     L("ivan", "Mačka! Čija je ta mačka?", "A cat! Whose cat is that?",
-      ask=("Who might have eaten the fish?", ["a cat", "Ivan"], "a cat", "There's a cat outside.")),
+      ask=("Who might have been at the fish?", ["a cat", "Ivan"], "a cat", "There's a cat outside.")),
     L("baka", "Mačka? A čega se Fleka boji?", "A cat? And what is Fleka afraid of?"),
     L("ana", "Da ju pitamo?", "Should we ask her?", sense=SHOULD),
     L(None, "Fleka ne zna što se događa.", "Fleka doesn't know what's happening."),

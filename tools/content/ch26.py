@@ -1,5 +1,5 @@
 """EC 26: yes-or-no questions: li, jesi li, the past, and what people say without li."""
-from fleka import LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, senses
+from fleka import J, LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, senses
 
 LEX["biti"] += [["jesam", "pres-1"], ["jesi", "pres-2"], ["jesmo", "pres-1pl"], ["jeste", "pres-2pl"], ["jesu", "pres-3pl"]]
 means("""
@@ -140,6 +140,10 @@ CH = chapter(26, [
     X("Jesi li ga razumjela?", "Did you understand him? (to a woman)", "past-li", bite=2, pick=("ga", ["ga", "mu"]), mean=["Did he understand you? (to a woman)"]),
     X("Jesu li tvoje hlače nove?", "Are your trousers new? (to a friend)", "jesi-li", pick=("Jesu", ["Jesu", "Je"]), mean=["Are those your trousers? (to a friend)"]),
     X("Hladno ti je?", "Are you cold? (to a friend)", "spoken", pick=("ti", ["ti", "te"]), alt=["Je li ti hladno?"], mean=["Is it cold?"], wrong=["te", "si"]),
+    # Two sentences in one
+    J("Želite li kavu ili čaj?", "Would you like coffee or tea? (polite)", "li", pick=("li", ["li", "ili", "je"]), alt=["Želite li čaj ili kavu?", "Želite kavu ili čaj?", "Da li želite kavu ili čaj?", "Hoćete li kavu ili čaj?", "Biste li željeli kavu ili čaj?", "Biste li kavu ili čaj?"], mean=["Would you like beer or wine? (polite)"]),
+    J("Idemo li na plažu ili u kino?", "Are we going to the beach or to the cinema?", "li", pick=("li", ["li", "ili", "da"]), alt=["Idemo li u kino ili na plažu?", "Idemo na plažu ili u kino?", "Da li idemo na plažu ili u kino?"], mean=["Are we going to the beach or are we at the cinema?"]),
+    J("Je li Ana doma ili na poslu?", "Is Ana at home or at work?", "jesi-li", pick=("Je", ["Je", "Jesi", "Ima"]), alt=["Je li Ana na poslu ili doma?", "Je li Ana kod kuće ili na poslu?", "Da li je Ana doma ili na poslu?"], mean=["Is Ana going home or to work?"]),
 ], Story("Jesi li gladan, Fleka?", "Are you hungry, Fleka?",
     L("ana", "Fleka, jesi li gladan?", "Fleka, are you hungry?"),
     L("ivan", "Je li već jeo?", "Has he eaten already?",

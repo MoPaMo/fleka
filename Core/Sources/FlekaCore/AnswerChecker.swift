@@ -261,11 +261,17 @@ public enum AnswerChecker {
         "je", "sam", "si", "smo", "ste", "su", "se", "mi", "ti", "mu", "joj", "nam", "vam", "im", "me", "te",
         "ga", "ju", "nas", "vas", "ih", "li", "bi", "bih", "bismo", "biste", "cu", "ces", "ce", "cemo", "cete",
     ]
+    /// naš is our and vaš is your: those may stand anywhere, unlike nas and vas.
+    static func isLittle(_ word: String) -> Bool {
+        !["naš", "vaš"].contains(word.lowercased()) && secondPosition.contains(Normalizer.folded(word))
+    }
     /// Words glued to the word after them: ne, prepositions, and kao: Pas pjeva kao vlak isn't Vlak pjeva kao pas.
     static let gluedToNext: Set<String> = [
         "ne", "ni", "u", "na", "za", "oko", "s", "sa", "k", "ka", "kod", "iz", "od", "do", "o", "po", "pri",
         "prema", "bez", "uz", "kroz", "pod", "nad", "pred", "medu", "izmedu", "preko", "osim", "protiv", "zbog", "kao",
     ]
+    /// My and this stay with their noun.
+    static let owners: Set<String> = ["moj", "tvoj", "svoj", "naš", "vaš", "njegov", "njezin", "njihov", "ovaj", "taj", "onaj"]
     /// Question words stay first.
     static let questionWords: Set<String> = [
         "sto", "tko", "koga", "kome", "kamo", "kuda", "gdje", "kada", "kad", "kako", "koliko", "kakav", "kakva",
@@ -278,11 +284,26 @@ public enum AnswerChecker {
         "dvadeset", "trideset", "cetrdeset", "pedeset", "sezdeset", "sedamdeset", "osamdeset", "devedeset",
     ]
 
+    /// Words that join two sentences (folded spelling).
+    static let joiners: Set<String> = ["ali", "ili", "jer", "a"]
+    /// Little words follow these at once: jer sam umoran. After a, they wait for the next word.
+    static let firstWords: Set<String> = ["ali", "ili", "jer"]
+
     /// Croatian word order is free, except for second-position words, words glued to the next one, and question words,
     /// which stay first. Numbers keep their order too, and so do two clauses: Ja čitam, Ana spava isn't Ja spava, Ana čitam.
-    /// The clauses as a whole may change places.
+    /// The clauses as a whole may change places, unless a word like ali or jer joins them.
     static func freeOrderAllowed(typed: [String], expected: [String], answer: String = "", lexicon: FormLexicon = FormLexicon()) -> Bool {
-        if expected.contains(where: { secondPosition.contains($0) }) { return false }
+        // The answer as it is written, since naš and nas look the same without their marks.
+        let written = Normalizer.tokens(answer).count == expected.count ? Normalizer.tokens(answer) : expected
+        if let place = expected.indices.dropFirst().first(where: { joiners.contains(expected[$0]) }) {
+            guard typed.count == expected.count, typed[place] == expected[place] else { return false }
+            return [0..<place, (place + 1)..<expected.count].allSatisfy { part in
+                let mine = Array(typed[part]), theirs = Array(expected[part])
+                return mine == theirs || (mine.sorted() == theirs.sorted()
+                    && freeOrderAllowed(typed: mine, expected: theirs, answer: written[part].joined(separator: " "), lexicon: lexicon))
+            }
+        }
+        if written.contains(where: isLittle) { return false }
         if expected.contains("i"), expected.allSatisfy({ $0 == "i" || numbers.contains($0) }) { return false }
         let verbs = expected.filter { word in lexicon.analyses(typed: word).contains { $0.tags.hasPrefix("pres") } }
         if verbs.count > 1 {
@@ -290,8 +311,12 @@ public enum AnswerChecker {
             return clauses.count == 2 && typed == clauses[1] + clauses[0]
         }
         if let first = expected.first, questionWords.contains(first), typed.first != first { return false }
-        for (index, word) in expected.enumerated() where gluedToNext.contains(word) && index + 1 < expected.count {
+        func isVerb(_ word: String) -> Bool { lexicon.analyses(of: word).contains { $0.tags.hasPrefix("pres") || $0.tags.hasPrefix("past") } }
+        for (index, word) in expected.enumerated() where index + 1 < expected.count {
             let next = expected[index + 1]
+            // Naš vlak dolazi may be Dolazi naš vlak, but not Naš dolazi vlak.
+            let owns = lexicon.analyses(of: written[index]).contains { owners.contains($0.lemma) } && !isVerb(written[index + 1])
+            guard gluedToNext.contains(word) || owns else { continue }
             let kept = typed.indices.contains { j in typed[j] == word && j + 1 < typed.count && typed[j + 1] == next }
             if !kept { return false }
         }
@@ -301,13 +326,18 @@ public enum AnswerChecker {
     /// Why the order matters here, naming the little word in question, unless it already stands second: then ne is in the way.
     static func orderHint(typed yours: [String], answer: String) -> String {
         let words = Normalizer.displayTokens(answer)
-        let isLittle = { (word: String) in secondPosition.contains(Normalizer.folded(word)) }
-        guard let little = words.dropFirst().first(where: isLittle) else { return "Right words, wrong order." }
+        guard let index = words.indices.dropFirst().first(where: { isLittle(words[$0]) }) else { return "Right words, wrong order." }
+        let little = words[index], front = words[..<index]
         let place = yours.firstIndex(of: Normalizer.folded(little))
         if place == 1, yours.first == "ne" {
             return "Right words, wrong order. **ne** and its verb count as one word, so **\(little)** comes after both."
         }
-        return place == 1 ? "Right words, wrong order." : "Right words, wrong order. **\(little)** goes second."
+        if let joiner = front.last, firstWords.contains(Normalizer.folded(joiner)) {
+            return "Right words, wrong order. **\(little)** comes right after **\(joiner)**."
+        }
+        if place == 1 { return "Right words, wrong order." }
+        // "Second" means after the first group: moja sestra, svaki dan.
+        return "Right words, wrong order. **\(little)** " + (index == 1 ? "goes second." : "comes right after **\(front.joined(separator: " "))**.")
     }
 
     // MARK: - Diacritics

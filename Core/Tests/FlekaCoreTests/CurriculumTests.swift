@@ -39,7 +39,7 @@ final class CurriculumTests: XCTestCase {
     func testLessonsBringFewNewWordsAndNoneToWrite() {
         for seed in [1, 2, 3, 4, 5] as [UInt64] {
             for lesson in Self.walk(seed: seed) {
-                if case .story = lesson.step { continue }
+                if lesson.step.isOptional { continue }
                 var known = lesson.learner.words
                 var new: [String] = []
                 for item in lesson.items {
@@ -83,7 +83,7 @@ final class CurriculumTests: XCTestCase {
     }
 
     func testTypingListeningAndSpeakingHaveTheirPlace() {
-        var learned = 0, typed = 0, rounds = 0, said = 0
+        var learned = 0, typed = 0, rounds = 0, said = 0, ended = 0
         for lesson in Self.walk(seed: 4) {
             let kinds = Set(lesson.items.compactMap(\.type))
             XCTAssertLessThanOrEqual(lesson.items.count, 16, "\(lesson.label) is too long")
@@ -92,9 +92,20 @@ final class CurriculumTests: XCTestCase {
                 learned += 1
                 if kinds.contains(.fill) { typed += 1 }
                 XCTAssertFalse(lesson.items.contains { $0.type == .heard && ($0.points ?? []).contains(point.id) }, "\(lesson.label): see it first")
-                XCTAssertTrue(kinds.isDisjoint(with: [.speak, .say]), "\(lesson.label): no speaking while learning")
+                // One sentence said aloud, at the very end: you've just built or written it.
+                let aloud = lesson.items.indices.filter { lesson.items[$0].stage == 3 }
+                XCTAssertLessThanOrEqual(aloud.count, 1, lesson.label)
+                if let last = aloud.first {
+                    ended += 1
+                    XCTAssertTrue(lesson.items[(last + 1)...].allSatisfy { $0.type == .match }, "\(lesson.label): speaking comes last")
+                    XCTAssertTrue(lesson.items[..<last].contains { $0.sentence == lesson.items[last].sentence }, "\(lesson.label): not met before")
+                    XCTAssertNotEqual(lesson.items[last - 1].sentence, lesson.items[last].sentence, "\(lesson.label): just answered")
+                }
             case .practice(1):
                 XCTAssertTrue(kinds.isDisjoint(with: [.speak, .say]), "\(lesson.label): speaking comes in the second round")
+                // After the lessons, picking the right one of three would be a step back.
+                XCTAssertGreaterThanOrEqual(lesson.items.filter { $0.bucket >= 2 }.count, 6, "\(lesson.label): too little to build or write")
+                XCTAssertTrue(Set(lesson.chapter.grammarPoints.map(\.id)).isSubset(of: lesson.items.flatMap { $0.points ?? [] }), "\(lesson.label): a rule is missing")
             case .practice:
                 XCTAssertTrue(kinds.contains(.speak), lesson.label)
                 // Reading aloud comes before saying it unaided. EC 1 is all single words.
@@ -106,9 +117,10 @@ final class CurriculumTests: XCTestCase {
             case .review:
                 XCTAssertTrue(kinds.contains(.say), lesson.label)
                 XCTAssertTrue(kinds.isDisjoint(with: [.speak, .heard]), "\(lesson.label): too easy")
-            case .story: break
+            case .story, .yourTurn: break
             }
         }
+        XCTAssertGreaterThan(Double(ended) / Double(learned), 0.95, "nearly every rule ends with a sentence said aloud")
         XCTAssertGreaterThan(Double(typed) / Double(learned), 0.75, "most rules have a gap to type")
         XCTAssertGreaterThanOrEqual(said, rounds - 1, "every chapter but EC 1")
     }
@@ -116,7 +128,7 @@ final class CurriculumTests: XCTestCase {
     func testOlderRulesComeBack() {
         let lessons = Self.walk(seed: 7)
         for lesson in lessons where lesson.chapter.number >= 3 {
-            if case .story = lesson.step { continue }
+            if lesson.step.isOptional { continue }
             let older = lesson.items.filter { ($0.points ?? []).allSatisfy { !$0.hasPrefix(lesson.chapter.id + ".") } && $0.type != .match }
             XCTAssertGreaterThanOrEqual(older.count, 1, "\(lesson.label): nothing from earlier chapters")
         }
@@ -174,6 +186,17 @@ final class CurriculumTests: XCTestCase {
         }
     }
 
+    func testSentencesGrow() {
+        // From EC 10 on, both practice rounds have two sentences with more to them: with ali, ili or jer, or six words long.
+        for seed in [2, 6] as [UInt64] {
+            for lesson in Self.walk(seed: seed) where lesson.chapter.number >= 10 {
+                guard case .practice = lesson.step else { continue }
+                let own = lesson.items.filter { $0.points?.first?.hasPrefix(lesson.chapter.id + ".") ?? false }
+                XCTAssertGreaterThanOrEqual(own.filter { LessonPlanner.isLong($0, Self.vocabulary) }.count, 2, lesson.label)
+            }
+        }
+    }
+
     func testStoriesUseTheCoursesWords() {
         var known: Set<String> = []
         for chapter in Self.chapters {
@@ -224,8 +247,8 @@ final class CurriculumTests: XCTestCase {
         progress.upgrade(for: Self.chapters)
         XCTAssertEqual(progress.version, CourseProgress.currentVersion)
         XCTAssertEqual(progress.xp, 300)
-        XCTAssertTrue(progress.isDone(Self.chapters[0]), "EC 1 has no story, so it stays finished")
-        XCTAssertEqual(progress.level("ec02"), LessonPlanner.steps(for: Self.chapters[1]).count - 1, "only the story is left")
+        XCTAssertTrue(progress.isPractised(Self.chapters[0]))
+        XCTAssertEqual(progress.level("ec02"), LessonPlanner.steps(for: Self.chapters[1]).count - 2, "only the story and your turn are left")
         let names = try XCTUnwrap(Self.chapters[2].grammarPoints.firstIndex { $0.id == "ec03.names" })
         XCTAssertEqual(progress.level("ec03"), names + 1)
         XCTAssertTrue(progress.introducedPoints.contains("ec03.have-need"), "split off from a point you knew")
@@ -272,14 +295,14 @@ final class CurriculumTests: XCTestCase {
         progress.version = 3
         progress.levels = ["ec11": ec11.grammarPoints.count + 3, "ec13": 2]
         progress.upgrade(for: Self.chapters)
-        XCTAssertTrue(progress.isDone(ec11))
+        XCTAssertEqual(progress.level("ec11"), LessonPlanner.steps(for: ec11).count - 1, "all but your turn")
         XCTAssertEqual(progress.level("ec13"), 2, "the review is still ahead")
         XCTAssertEqual(LessonPlanner.steps(for: ec13)[LessonPlanner.reviewPosition(in: ec13)], .review(9...12))
     }
 
     func testTheStoryIsNextOnceItsChapterIsPractised() {
         var progress = CourseProgress()
-        progress.levels = ["ec01": 6, "ec02": LessonPlanner.steps(for: Self.chapters[1]).count - 1]
+        progress.levels = ["ec01": 6, "ec02": LessonPlanner.steps(for: Self.chapters[1]).count - 2]
         XCTAssertEqual(progress.next(in: Self.chapters)?.chapter.id, "ec02")
         XCTAssertTrue(progress.isUnlocked(Self.chapters[2], in: Self.chapters))
         progress.levels["ec03"] = 1

@@ -53,9 +53,156 @@ final class ProgressTests: XCTestCase {
         XCTAssertFalse(learner.isUnlocked(chapters[1], in: chapters), "practice rounds still open")
         learner.levels[chapters[0].id] = LessonPlanner.steps(for: chapters[0]).count
         XCTAssertTrue(learner.isUnlocked(chapters[1], in: chapters))
-        learner.levels[chapters[1].id] = LessonPlanner.steps(for: chapters[1]).count - 1
-        XCTAssertTrue(learner.isUnlocked(chapters[2], in: chapters), "the story can wait")
+        learner.levels[chapters[1].id] = LessonPlanner.steps(for: chapters[1]).count - 2
+        XCTAssertTrue(learner.isUnlocked(chapters[2], in: chapters), "the story and your turn can wait")
         XCTAssertFalse(learner.isDone(chapters[1]))
+    }
+
+    /// Progress is saved as a number of steps, so the order of a chapter's steps is a promise: a new kind goes at the end.
+    func testStepsKeepTheirPlaces() throws {
+        for chapter in try ContentTests.loadChapters() {
+            var expected = chapter.grammarPoints.map(Step.learn)
+            if chapter.number >= 5 && chapter.number % 2 == 1 {
+                expected.insert(.review((chapter.number - 4)...(chapter.number - 1)), at: (chapter.grammarPoints.count + 1) / 2)
+            }
+            expected += [.practice(1), .practice(2)]
+            if let story = chapter.story { expected.append(.story(story)) }
+            expected.append(.yourTurn(try XCTUnwrap(chapter.writing)))
+            XCTAssertEqual(LessonPlanner.steps(for: chapter), expected, chapter.id)
+        }
+    }
+
+    func testFinishedChaptersStayFinishedWithYourTurn() throws {
+        // Saved by 0.1.69: EC 1 to 3 finished with their stories, EC 4 under way.
+        let chapters = try ContentTests.loadChapters()
+        var progress = CourseProgress()
+        for chapter in chapters.prefix(3) { progress.levels[chapter.id] = LessonPlanner.steps(for: chapter).count - 1 }
+        progress.levels["ec04"] = 2
+        let saved = progress
+        progress.upgrade(for: chapters)
+        XCTAssertEqual(progress, saved, "nothing to convert")
+        XCTAssertTrue(chapters.prefix(3).allSatisfy(progress.isPractised))
+        let next = try XCTUnwrap(progress.next(in: chapters))
+        XCTAssertEqual(next.chapter.id, "ec04", "your turn in EC 1 to 3 is open, but doesn't call you back")
+        XCTAssertEqual(next.step, 2)
+        // At the end of the last chapter you've begun, it is the next step.
+        progress.levels["ec04"] = LessonPlanner.steps(for: chapters[3]).count - 1
+        XCTAssertEqual(progress.next(in: chapters)?.chapter.id, "ec04")
+        XCTAssertTrue(progress.skipped(to: chapters[3], step: LessonPlanner.steps(for: chapters[3]).count - 1, in: chapters).isEmpty, "no test for it")
+    }
+
+    // MARK: - What stays
+
+    private func attempt(_ id: String, _ points: [String], right: Bool, kind: String = "translate", openedRule: Bool = false) -> Attempt {
+        var attempt = Attempt(exercise: Exercise(id: id, kind: kind, points: points), right: right,
+                              findings: right ? [] : [Finding(key: SpotKey.point(points[0]).raw, cause: .form)])
+        attempt.openedRule = openedRule
+        return attempt
+    }
+
+    private func lesson(_ attempts: [Attempt]) -> LessonSummary {
+        var summary = LessonSummary(xp: 10, results: Blame.results(attempts))
+        summary.attempts = attempts
+        return summary
+    }
+
+    func testRulesYouStillKnowAreCounted() {
+        var progress = CourseProgress()
+        XCTAssertTrue(progress.finish(lesson([attempt("1", ["a"], right: true), attempt("2", ["b"], right: true)]), now: day1, calendar: calendar).isEmpty)
+        XCTAssertTrue(progress.recalls.isEmpty, "learned today")
+        // Later the same day says nothing either.
+        progress.finish(lesson([attempt("1", ["a"], right: true)]), now: day1.addingTimeInterval(600), calendar: calendar)
+        XCTAssertTrue(progress.recalls.isEmpty)
+
+        let before = progress.xp, expected = progress.memory["a"]?.stability
+        let kept = progress.finish(lesson([attempt("1", ["a"], right: true), attempt("2", ["b"], right: false), attempt("3", ["b"], right: true)]),
+                                   now: day(9), calendar: calendar)
+        XCTAssertEqual(kept, [Recall(day: CourseProgress.day(day(9), calendar), point: "a", gap: 9, knew: true, mode: .type, stability: expected)])
+        XCTAssertEqual(progress.recalls.map(\.point), ["a", "b"])
+        XCTAssertEqual(progress.recalls.map(\.knew), [true, false], "only the first question on a rule shows what you remembered")
+        XCTAssertEqual(progress.xp - before, 12, "two more for a rule kept over a week")
+        let lasting = progress.lasting(now: day(9), calendar: calendar)
+        XCTAssertEqual([lasting.knew, lasting.of], [1, 2])
+        XCTAssertEqual(progress.lasting(now: day(90), calendar: calendar).of, 0, "the last two months count")
+    }
+
+    func testOpeningTheRuleIsHelp() throws {
+        var alone = CourseProgress(), helped = CourseProgress()
+        for right in [true] {
+            alone.finish(lesson([attempt("1", ["a", "b"], right: right)]), now: day1, calendar: calendar)
+            helped.finish(lesson([attempt("1", ["a", "b"], right: right)]), now: day1, calendar: calendar)
+        }
+        alone.finish(lesson([attempt("1", ["a", "b"], right: true)]), now: day(10), calendar: calendar)
+        let kept = helped.finish(lesson([attempt("1", ["a", "b"], right: true, openedRule: true)]), now: day(10), calendar: calendar)
+        XCTAssertLessThan(try XCTUnwrap(helped.memory["a"]?.due), try XCTUnwrap(alone.memory["a"]?.due), "it comes back sooner")
+        XCTAssertEqual(helped.memory["b"]?.due, alone.memory["b"]?.due, "the card was about the other rule")
+        XCTAssertEqual(kept.map(\.point), ["b"])
+    }
+
+    func testTheBonusForWhatStayedHasALimit() {
+        let kept = (1...9).map { Recall(day: "2026-12-24", point: "p\($0)", gap: 8, knew: true, mode: .choose) }
+        XCTAssertEqual(CourseProgress.bonus(for: []), 0)
+        XCTAssertEqual(CourseProgress.bonus(for: Array(kept.prefix(3))), 6)
+        XCTAssertEqual(CourseProgress.bonus(for: kept), 10)
+    }
+
+    func testRecallsSurviveSavingAndOldFilesHaveNone() throws {
+        var progress = CourseProgress()
+        progress.recalls = [Recall(day: "2026-12-24", point: "ec05.add-a", gap: 12, knew: false, mode: .build)]
+        progress.lastReviewDay = "2026-12-24"
+        XCTAssertEqual(try JSONDecoder().decode(CourseProgress.self, from: JSONEncoder().encode(progress)), progress)
+        let old = try JSONDecoder().decode(CourseProgress.self, from: Data(#"{"version": 4, "xp": 10}"#.utf8))
+        XCTAssertEqual(old.recalls, [])
+        XCTAssertNil(old.lastReviewDay)
+    }
+
+    func testTheReviewComesFirstOnceEnoughIsDue() throws {
+        let chapters = try ContentTests.loadChapters()
+        let rules = chapters.prefix(4).flatMap(\.grammarPoints).map(\.id)
+        func remember(_ count: Int, dueDaysAgo: Double) -> CourseProgress {
+            var progress = CourseProgress()
+            progress.markDone(before: 5, in: chapters, now: day1, calendar: calendar)
+            for id in rules.prefix(count) {
+                progress.memory[id] = MemoryState(stability: 5, difficulty: 5, lastReview: day1, due: day(30).addingTimeInterval(-dueDaysAgo * 86_400), reps: 1, lapses: 0)
+            }
+            return progress
+        }
+        XCTAssertFalse(remember(7, dueDaysAgo: 1).reviewIsNext(in: chapters, now: day(30), calendar: calendar), "too few to stop for")
+        XCTAssertTrue(remember(8, dueDaysAgo: 1).reviewIsNext(in: chapters, now: day(30), calendar: calendar))
+        XCTAssertTrue(remember(1, dueDaysAgo: 8).reviewIsNext(in: chapters, now: day(30), calendar: calendar), "this one has waited for a week")
+        XCTAssertFalse(remember(8, dueDaysAgo: -1).reviewIsNext(in: chapters, now: day(30), calendar: calendar), "not due yet")
+
+        var progress = remember(12, dueDaysAgo: 1)
+        var review = LessonSummary(isReview: true)
+        progress.finish(review, now: day(30), calendar: calendar)
+        XCTAssertTrue(progress.reviewIsNext(in: chapters, now: day(30), calendar: calendar), "a workout isn't the review")
+        review.repeatsDue = true
+        progress.finish(review, now: day(30), calendar: calendar)
+        XCTAssertFalse(progress.reviewIsNext(in: chapters, now: day(30), calendar: calendar), "one a day")
+        XCTAssertTrue(progress.reviewIsNext(in: chapters, now: day(31), calendar: calendar))
+        // With every chapter practised, any rule will do.
+        var finished = remember(1, dueDaysAgo: 1)
+        finished.markDone(before: 99, in: chapters, now: day1, calendar: calendar)
+        XCTAssertTrue(finished.reviewIsNext(in: chapters, now: day(30), calendar: calendar))
+        // Where the path looks back anyway, there's no second review in front of it.
+        let ec11 = try XCTUnwrap(chapters.first { $0.number == 11 })
+        let lookBack = try XCTUnwrap(LessonPlanner.steps(for: ec11).firstIndex { if case .review = $0 { return true } else { return false } })
+        var midway = remember(12, dueDaysAgo: 1)
+        midway.markDone(before: 11, in: chapters, now: day1, calendar: calendar)
+        midway.levels["ec11"] = lookBack
+        XCTAssertFalse(midway.reviewIsNext(in: chapters, now: day(30), calendar: calendar))
+        midway.levels["ec11"] = lookBack + 1
+        XCTAssertTrue(midway.reviewIsNext(in: chapters, now: day(30), calendar: calendar))
+    }
+
+    func testAnswersOfYourOwnCount() {
+        var progress = CourseProgress()
+        var summary = LessonSummary(chapterID: "ec03", step: 7, xp: 13, spoken: 2, chapterSteps: 8)
+        summary.written = 3
+        progress.finish(summary, now: day1, calendar: calendar)
+        XCTAssertEqual(progress.counter("written"), 3)
+        XCTAssertEqual(progress.counter("spoken"), 2)
+        XCTAssertNotNil(progress.stamps["ec03"], "the last step stamps the town")
     }
 
     func testJumpingTakesATestOnEverythingSkipped() throws {
@@ -299,5 +446,13 @@ final class ProgressTests: XCTestCase {
         XCTAssertEqual(Journey.route(chapters: [3]), "Vinkovci")
         XCTAssertEqual(Journey.stop(chapter: 99).town, "Stop 99")
         XCTAssertEqual(Set(Journey.stops.map(\.town)).count, Journey.stops.count, "no town twice")
+    }
+
+    /// The backup never overwrites a copy with more in it: that takes the number of lessons in a file.
+    func testACopyTellsHowMuchItHolds() throws {
+        var progress = CourseProgress()
+        progress.finishLesson(chapterID: "ec01", step: 0, xp: 10, results: [:], now: Date(timeIntervalSince1970: 1_800_000_000))
+        XCTAssertEqual(CourseProgress.lessons(in: try JSONEncoder().encode(progress)), 1)
+        XCTAssertNil(CourseProgress.lessons(in: Data("{}".utf8)))
     }
 }

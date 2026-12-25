@@ -1,5 +1,5 @@
 """EC 16: to whom (-u and -i without a preposition), verbs that take it, hvala na, going to people and home."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, noun_alive, noun_thing, show, verbs)
+from fleka import (J, LEX, BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, noun_alive, noun_thing, show, verbs)
 
 for lemma, g, dl in [("kolač", "kolača", "kolaču"), ("poklon", "poklona", "poklonu")]:
     noun_thing(lemma, g, dl)
@@ -189,6 +189,10 @@ CH = chapter(16, [
       mean=["I'm at the dentist's tomorrow."]),
     X("Hvala na večeri, mama!", "Thanks for supper, Mom!", "thanks", pick=("večeri", ["večeri", "večeru"]), mean=["Good evening, Mom!"], alt=["Hvala za večeru, mama!"]),
     X("Više nisam na poslu, doma sam.", "I'm not at work anymore, I'm at home.", "to-people", bite=2, wrong=["kući"], mean=["I'm still at work, I'm not at home."]),
+    # Two sentences in one
+    J("Idem kući jer sam jako umoran.", "I'm going home because I'm very tired. (a man speaking)", "to-people", "Idem kući.", "Jako sam umoran.", pick=("kući", ["kući", "kuću", "kuća"]), mean=["I'm at home because I'm very tired. (a man speaking)"]),
+    J("Kasno je, ali ne idemo kući.", "It's late, but we're not going home.", "to-people", "Kasno je.", "Ne idemo kući.", pick=("ali", ["ali", "jer"]), alt=["Kasno je, ali ne idemo doma."], mean=["It's late, but we're not at home."]),
+    J("Pomažem mami jer je jako umorna.", "I'm helping Mom because she's very tired.", "verbs-to", "Pomažem mami.", "Jako je umorna.", pick=("mami", ["mami", "mamu", "mama"]), mean=["Mom is helping me because I'm very tired."]),
 ], Story("Rođendan", "The birthday",
     L("ana", "Danas idemo baki. Baka ima rođendan!", "We're going to Grandma's today. It's Grandma's birthday!"),
     L("ivan", "Ja dajem baki knjigu.", "I'm giving Grandma a book.",

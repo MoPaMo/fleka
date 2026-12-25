@@ -14,6 +14,8 @@ struct TeachView: View {
     @State private var page = 0
     @State private var picked: String?
     @AppStorage(Settings.german) private var german = true
+    @EnvironmentObject private var store: ProgressStore
+    @State private var reporting = false
 
     private var cards: [TeachCard] { bite?.cards ?? point.teach ?? [] }
     private var isLast: Bool { page >= cards.count - 1 }
@@ -42,6 +44,7 @@ struct TeachView: View {
                                 .accessibilityElement()
                                 .accessibilityLabel("Card \(page + 1) of \(cards.count)")
                             }
+                            flag(for: card)
                         }
                         Text(card.title ?? point.title)
                             .font(Theme.heading(26, relativeTo: .title2))
@@ -104,6 +107,30 @@ struct TeachView: View {
             if arguments.contains("-teachAnswer") {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) { picked = cards[page].question?.answer }
             }
+        }
+    }
+
+    /// Reports a card that's wrong or hard to follow.
+    private func flag(for card: TeachCard) -> some View {
+        let number = (point.teach?.firstIndex(of: card) ?? page) + 1
+        let isReported = store.progress.flags.contains { $0.exercise == "\(point.id).card\(number)" }
+        return Button {
+            Haptics.tap()
+            reporting = true
+        } label: {
+            Image(systemName: isReported ? "flag.fill" : "flag")
+                .font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.muted)
+                .frame(width: 44, height: 44)
+        }
+        .disabled(isReported)
+        .accessibilityLabel(isReported ? "Reported" : "Report a wrong explanation")
+        .sheet(isPresented: $reporting) {
+            FlagSheet(reasons: [.explanation]) { _, note in
+                reporting = false
+                store.add(flag: ItemFlag(card: card, number: number, of: point, note: note, date: .now, version: SettingsView.version))
+                Haptics.success()
+            }
+            .presentationDetents([.medium, .large])
         }
     }
 
@@ -309,10 +336,14 @@ struct NewWordsCard: View {
                                 HStack(spacing: 16) {
                                     Image(systemName: "speaker.wave.2.fill").font(.title2).foregroundStyle(Theme.blueText)
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text(word.entry).font(Theme.heading(word.entry.count > 16 ? 23 : 28, relativeTo: .title))
+                                        Text(word.marked).font(Theme.heading(word.entry.count > 16 ? 23 : 28, relativeTo: .title))
                                             .foregroundStyle(Theme.purpleText)
                                             .fixedSize(horizontal: false, vertical: true)
                                         Text(word.en).font(Theme.font(18, .medium, relativeTo: .title3)).foregroundStyle(Theme.inkSoft)
+                                        if word.stress != nil {
+                                            Text("Stress the underlined letter.").font(Theme.font(14, .medium, relativeTo: .caption))
+                                                .foregroundStyle(Theme.muted)
+                                        }
                                     }
                                     Spacer(minLength: 0)
                                     if let picture = word.pic { PictureView(name: picture, size: 60) }
@@ -336,6 +367,15 @@ struct NewWordsCard: View {
 }
 
 extension Word {
+    /// The entry with the stressed letter underlined, where it isn't in the first syllable.
+    var marked: AttributedString {
+        var text = AttributedString(entry)
+        guard let stress, stress < entry.count else { return text }
+        let start = text.index(text.startIndex, offsetByCharacters: stress)
+        text[start..<text.index(afterCharacter: start)][AttributeScopes.SwiftUIAttributes.UnderlineStyleAttribute.self] = .single
+        return text
+    }
+
     /// The entry read aloud: "pisati (piše)" becomes "pisati, piše".
     var spoken: String { entry.replacingOccurrences(of: " (", with: ", ").replacingOccurrences(of: ")", with: "") }
 }

@@ -1,5 +1,5 @@
 """EC 30: two, three, four: dvije kave, dva piva, dva mala piva; još, bar, čak."""
-from fleka import (BITE, LEX, L, P, Q, S, Story, T, X, chapter, decoys, forms, masculine_plurals, means, noun_a, noun_thing, nouns_get_plural,
+from fleka import (J, BITE, LEX, L, P, Q, S, Story, T, X, chapter, decoys, forms, masculine_plurals, means, noun_a, noun_thing, nouns_get_plural,
                    senses, show)
 
 noun_thing("sat", "sata", "satu")
@@ -131,8 +131,12 @@ CH = chapter(30, [
     X("Radila sam tri dana.", "I worked for three days. (a woman speaking)", "two-m", bite=2, pick=("dana", ["dana", "dani"]), mean=["I'm working for three days. (a woman speaking)"]),
     X("Tvoje dvije knjige su kod Ane.", "Ana has your two books. (to a friend)", "adj-num", pick=("Tvoje", ["Tvoje", "Tvoja"]), alt=["Ana ima tvoje dvije knjige."], mean=["Ana has two books for you. (to a friend)"]),
     X("Dva stara prijatelja se vole.", "Two old friends love each other.", "they-num", pick=("vole", ["vole", "voli"]), mean=["The old man loves his friend."], sense={"se": "se²"}),
-    X("Fleka je jeo tri kolača.", "Fleka ate three cakes.", "two-m", pick=("kolača", ["kolača", "kolači"]), mean=["Fleka is eating three cakes."]),
+    X("Fleka jede tri kolača.", "Fleka is eating three cakes.", "two-m", pick=("kolača", ["kolača", "kolači"]), mean=["Fleka is eating two cakes."]),
     X("Još jednu noć smo ovdje.", "We're here for one more night.", "more", pick=("jednu", ["jednu", "jedna"]), alt=["Ovdje smo još jednu noć."], mean=["We're here for two nights."], sense=MORE),
+    # Two sentences in one
+    J("Imam dva brata, ali nemam sestru.", "I have two brothers, but I don't have a sister.", "two-m", "Imam dva brata.", "Nemam sestru.", pick=("brata", ["brata", "brat", "braću"]), mean=["I have two sisters, but I don't have a brother."]),
+    J("Želite li dvije ili tri kave?", "Would you like two or three coffees? (polite)", "two-f", pick=("kave", ["kave", "kavu", "kava"]), alt=["Želite dvije ili tri kave?", "Da li želite dvije ili tri kave?", "Hoćete li dvije ili tri kave?"], mean=["Would you like two coffees or three beers? (polite)"]),
+    J("Naša dva psa spavaju jer su umorna.", "Our two dogs are asleep because they're tired.", "they-num adj-num", "Naša dva psa spavaju.", "Umorna su.", bite=2, pick=("umorna", ["umorna", "umorni", "umorne"]), mean=["Our two dogs aren't asleep because they're hungry."]),
 ], Story("Dvije kave i jedna torta", "Two coffees and one cake",
     L("goran", "Dobar dan! Želite li kavu?", "Hello! Do you want coffee?"),
     L("ana", "Dobar dan! Dvije kave, molim.", "Hello! Two coffees, please."),

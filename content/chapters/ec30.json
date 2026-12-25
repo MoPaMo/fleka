@@ -600,13 +600,10 @@
    "taps": "dva|stara|prijatelja|vole|se²|se²"
   },
   {
-   "id": "ec30.s41",
-   "hr": "Fleka je jeo tri kolača.",
-   "en": "Fleka ate three cakes.",
-   "senses": {
-    "je": "je³"
-   },
-   "taps": "|jeo|tri|kolača"
+   "id": "ec30.s43",
+   "hr": "Fleka jede tri kolača.",
+   "en": "Fleka is eating three cakes.",
+   "taps": "||jede|tri|kolača"
   },
   {
    "id": "ec30.s42",
@@ -616,6 +613,24 @@
     "još": "još²"
    },
    "taps": "smo|ovdje||jednu|još²|noć"
+  },
+  {
+   "id": "ec30.s44",
+   "hr": "Imam dva brata, ali nemam sestru.",
+   "en": "I have two brothers, but I don't have a sister.",
+   "taps": "|imam|dva|brata|ali||nemam|nemam||sestru"
+  },
+  {
+   "id": "ec30.s45",
+   "hr": "Želite li dvije ili tri kave?",
+   "en": "Would you like two or three coffees? (polite)",
+   "taps": "||želite|dvije|ili|tri|kave|"
+  },
+  {
+   "id": "ec30.s46",
+   "hr": "Naša dva psa spavaju jer su umorna.",
+   "en": "Our two dogs are asleep because they're tired.",
+   "taps": "naša|dva|psa|spavaju|spavaju|jer|su|umorna"
   }
  ],
  "exercises": [
@@ -740,7 +755,8 @@
    "answers": [
     "Dvije kave, molim.",
     "Molim dvije kave.",
-    "Dvije kave, molim Vas."
+    "Dvije kave, molim Vas.",
+    "Molim Vas dvije kave."
    ],
    "explain": "After 2, 3 and 4, nouns stand in the genitive singular: dvije kave, tri mačke, četiri jabuke. With feminine nouns, two is dvije."
   },
@@ -1329,7 +1345,13 @@
    "en": "Three tickets to Split, please.",
    "answers": [
     "Tri karte za Split, molim.",
-    "Molim tri karte za Split."
+    "Molim tri karte za Split.",
+    "Tri karte do Splita, molim.",
+    "Molim tri karte do Splita.",
+    "Tri karte za Split, molim Vas.",
+    "Tri karte do Splita, molim Vas.",
+    "Molim Vas tri karte za Split.",
+    "Molim Vas tri karte do Splita."
    ],
    "explain": "After 2, 3 and 4, nouns stand in the genitive singular: dvije kave, tri mačke, četiri jabuke. With feminine nouns, two is dvije."
   },
@@ -1478,7 +1500,8 @@
    "answers": [
     "Dva piva, molim.",
     "Molim dva piva.",
-    "Dva piva, molim Vas."
+    "Dva piva, molim Vas.",
+    "Molim Vas dva piva."
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -1697,7 +1720,8 @@
    "hint": "auto",
    "answer": "auta",
    "answers": [
-    "Goran ima tri auta."
+    "Goran ima tri auta.",
+    "Goran ima tri automobila."
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -1718,7 +1742,8 @@
    ],
    "answer": "auto",
    "answers": [
-    "Goran ima tri auta."
+    "Goran ima tri auta.",
+    "Goran ima tri automobila."
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -1770,7 +1795,8 @@
    "kind": "translate",
    "en": "Goran has three cars.",
    "answers": [
-    "Goran ima tri auta."
+    "Goran ima tri auta.",
+    "Goran ima tri automobila."
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -2067,7 +2093,8 @@
    "en": "There are two plates on the table.",
    "answers": [
     "Na stolu su dva tanjura.",
-    "Dva tanjura su na stolu."
+    "Dva tanjura su na stolu.",
+    "Dva su tanjura na stolu."
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -2384,7 +2411,10 @@
     "Tu smo tri dana.",
     "Tri dana smo ovdje.",
     "Mi smo ovdje tri dana.",
-    "Mi smo tri dana ovdje."
+    "Mi smo tri dana ovdje.",
+    "Mi smo tu tri dana.",
+    "Tri dana smo tu.",
+    "Mi smo tri dana tu."
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -2689,7 +2719,9 @@
    "en": "Two big coffees, please.",
    "answers": [
     "Dvije velike kave, molim.",
-    "Molim dvije velike kave."
+    "Molim dvije velike kave.",
+    "Dvije velike kave, molim Vas.",
+    "Molim Vas dvije velike kave."
    ],
    "explain": "Adjectives rhyme with the noun: dvije velike kave (-e), dva mala piva (-a)."
   },
@@ -3143,7 +3175,9 @@
    "en": "Two small beers, please.",
    "answers": [
     "Dva mala piva, molim.",
-    "Molim dva mala piva."
+    "Molim dva mala piva.",
+    "Dva mala piva, molim Vas.",
+    "Molim Vas dva mala piva."
    ],
    "explain": "Adjectives rhyme with the noun: dvije velike kave (-e), dva mala piva (-a)."
   },
@@ -3729,7 +3763,9 @@
     "čeka"
    ],
    "answers": [
-    "Dva prijatelja me čekaju."
+    "Dva prijatelja me čekaju.",
+    "Dva me prijatelja čekaju.",
+    "Čekaju me dva prijatelja."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -3761,7 +3797,9 @@
    "kind": "translate",
    "en": "Two friends are waiting for me.",
    "answers": [
-    "Dva prijatelja me čekaju."
+    "Dva prijatelja me čekaju.",
+    "Dva me prijatelja čekaju.",
+    "Čekaju me dva prijatelja."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -3979,7 +4017,8 @@
    "hint": "ići (ide)",
    "answer": "idu",
    "answers": [
-    "Tri vlaka idu u Zagreb."
+    "Tri vlaka idu u Zagreb.",
+    "Tri vlaka voze u Zagreb."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4001,7 +4040,8 @@
    ],
    "answer": "ide",
    "answers": [
-    "Tri vlaka idu u Zagreb."
+    "Tri vlaka idu u Zagreb.",
+    "Tri vlaka voze u Zagreb."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4055,7 +4095,8 @@
    "kind": "translate",
    "en": "Three trains are going to Zagreb.",
    "answers": [
-    "Tri vlaka idu u Zagreb."
+    "Tri vlaka idu u Zagreb.",
+    "Tri vlaka voze u Zagreb."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4128,7 +4169,8 @@
    "hint": "živjeti (živi)",
    "answer": "žive",
    "answers": [
-    "Moja dva brata žive u Splitu."
+    "Moja dva brata žive u Splitu.",
+    "Moja dva brata stanuju u Splitu."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4151,7 +4193,8 @@
    ],
    "answer": "živi",
    "answers": [
-    "Moja dva brata žive u Splitu."
+    "Moja dva brata žive u Splitu.",
+    "Moja dva brata stanuju u Splitu."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4207,7 +4250,8 @@
    "kind": "translate",
    "en": "My two brothers live in Split.",
    "answers": [
-    "Moja dva brata žive u Splitu."
+    "Moja dva brata žive u Splitu.",
+    "Moja dva brata stanuju u Splitu."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4302,7 +4346,9 @@
     "spavala"
    ],
    "answers": [
-    "Dva psa su spavala."
+    "Dva psa su spavala.",
+    "Dva su psa spavala.",
+    "Spavala su dva psa."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4336,7 +4382,9 @@
    "kind": "translate",
    "en": "Two dogs were sleeping.",
    "answers": [
-    "Dva psa su spavala."
+    "Dva psa su spavala.",
+    "Dva su psa spavala.",
+    "Spavala su dva psa."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4457,7 +4505,9 @@
     "plesale"
    ],
    "answers": [
-    "Dvije žene su plesale."
+    "Dvije žene su plesale.",
+    "Dvije su žene plesale.",
+    "Plesale su dvije žene."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4491,7 +4541,9 @@
    "kind": "translate",
    "en": "Two women were dancing.",
    "answers": [
-    "Dvije žene su plesale."
+    "Dvije žene su plesale.",
+    "Dvije su žene plesale.",
+    "Plesale su dvije žene."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4614,7 +4666,9 @@
     "čekala"
    ],
    "answers": [
-    "Dva brata su me čekala."
+    "Dva brata su me čekala.",
+    "Dva su me brata čekala.",
+    "Čekala su me dva brata."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4649,7 +4703,9 @@
    "kind": "translate",
    "en": "Two brothers were waiting for me.",
    "answers": [
-    "Dva brata su me čekala."
+    "Dva brata su me čekala.",
+    "Dva su me brata čekala.",
+    "Čekala su me dva brata."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4769,7 +4825,9 @@
     "su"
    ],
    "answers": [
-    "Tri ptice su pjevale."
+    "Tri ptice su pjevale.",
+    "Tri su ptice pjevale.",
+    "Pjevale su tri ptice."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4803,7 +4861,9 @@
    "kind": "translate",
    "en": "Three birds were singing.",
    "answers": [
-    "Tri ptice su pjevale."
+    "Tri ptice su pjevale.",
+    "Tri su ptice pjevale.",
+    "Pjevale su tri ptice."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -4952,7 +5012,9 @@
    "en": "Two more coffees, please.",
    "answers": [
     "Još dvije kave, molim.",
-    "Molim još dvije kave."
+    "Molim još dvije kave.",
+    "Još dvije kave, molim Vas.",
+    "Molim Vas još dvije kave."
    ],
    "explain": "još before a number means more: još dvije kave. bar is at least, čak is as many as."
   },
@@ -5100,7 +5162,9 @@
    "en": "Three more beers, please!",
    "answers": [
     "Još tri piva, molim!",
-    "Molim još tri piva!"
+    "Molim još tri piva!",
+    "Još tri piva, molim Vas!",
+    "Molim Vas još tri piva!"
    ],
    "explain": "još before a number means more: još dvije kave. bar is at least, čak is as many as."
   },
@@ -5251,7 +5315,9 @@
     "Želio bih još dvije jabuke.",
     "Željela bih još dvije jabuke.",
     "Htio bih još dvije jabuke.",
-    "Htjela bih još dvije jabuke."
+    "Htjela bih još dvije jabuke.",
+    "Hoću još dvije jabuke.",
+    "Ja hoću još dvije jabuke."
    ],
    "explain": "još before a number means more: još dvije kave. bar is at least, čak is as many as."
   },
@@ -5333,7 +5399,8 @@
    "answer": "čak",
    "answers": [
     "Trebam bar dvije čaše.",
-    "Trebam barem dvije čaše."
+    "Trebam barem dvije čaše.",
+    "Trebam najmanje dvije čaše."
    ],
    "explain": "još before a number means more: još dvije kave. bar is at least, čak is as many as."
   },
@@ -5394,7 +5461,11 @@
     "Trebam barem dvije čaše.",
     "Trebaju mi bar dvije čaše.",
     "Ja trebam bar dvije čaše.",
-    "Ja trebam barem dvije čaše."
+    "Ja trebam barem dvije čaše.",
+    "Trebaju mi barem dvije čaše.",
+    "Trebam najmanje dvije čaše.",
+    "Trebaju mi najmanje dvije čaše.",
+    "Ja trebam najmanje dvije čaše."
    ],
    "explain": "još before a number means more: još dvije kave. bar is at least, čak is as many as."
   },
@@ -5535,7 +5606,8 @@
    "kind": "translate",
    "en": "Goran has as many as four cars.",
    "answers": [
-    "Goran ima čak četiri auta."
+    "Goran ima čak četiri auta.",
+    "Goran ima čak četiri automobila."
    ],
    "explain": "još before a number means more: još dvije kave. bar is at least, čak is as many as."
   },
@@ -5620,7 +5692,8 @@
    "answer": "čak",
    "answers": [
     "Čekamo već bar dva sata.",
-    "Čekamo već barem dva sata."
+    "Čekamo već barem dva sata.",
+    "Čekamo već najmanje dva sata."
    ],
    "explain": "još before a number means more: još dvije kave. bar is at least, čak is as many as."
   },
@@ -5687,7 +5760,17 @@
     "Mi čekamo već bar dva sata.",
     "Mi već čekamo bar dva sata.",
     "Mi čekamo bar dva sata.",
-    "Mi čekamo već barem dva sata."
+    "Mi čekamo već barem dva sata.",
+    "Već čekamo barem dva sata.",
+    "Čekamo barem dva sata.",
+    "Mi već čekamo barem dva sata.",
+    "Mi čekamo barem dva sata.",
+    "Čekamo već najmanje dva sata.",
+    "Već čekamo najmanje dva sata.",
+    "Čekamo najmanje dva sata.",
+    "Mi čekamo već najmanje dva sata.",
+    "Mi već čekamo najmanje dva sata.",
+    "Mi čekamo najmanje dva sata."
    ],
    "explain": "još before a number means more: još dvije kave. bar is at least, čak is as many as."
   },
@@ -5979,7 +6062,9 @@
    "en": "Two bottles of water, please.",
    "answers": [
     "Dvije boce vode, molim.",
-    "Molim dvije boce vode."
+    "Molim dvije boce vode.",
+    "Dvije boce vode, molim Vas.",
+    "Molim Vas dvije boce vode."
    ],
    "explain": "After 2, 3 and 4, nouns stand in the genitive singular: dvije kave, tri mačke, četiri jabuke. With feminine nouns, two is dvije."
   },
@@ -6137,7 +6222,9 @@
    "en": "We want two apple juices.",
    "answers": [
     "Želimo dva soka od jabuke.",
-    "Mi želimo dva soka od jabuke."
+    "Mi želimo dva soka od jabuke.",
+    "Hoćemo dva soka od jabuke.",
+    "Mi hoćemo dva soka od jabuke."
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -6559,7 +6646,8 @@
     "prijatelja"
    ],
    "answers": [
-    "Dva stara prijatelja se vole."
+    "Dva stara prijatelja se vole.",
+    "Vole se dva stara prijatelja."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -6594,7 +6682,8 @@
    "kind": "translate",
    "en": "Two old friends love each other.",
    "answers": [
-    "Dva stara prijatelja se vole."
+    "Dva stara prijatelja se vole.",
+    "Vole se dva stara prijatelja."
    ],
    "explain": "Two, three and four of something are several, so the verb is a they-form: Dva psa spavaju. Past: Dva psa su spavala."
   },
@@ -6628,32 +6717,32 @@
    "points": [
     "ec30.two-m"
    ],
-   "sentence": "ec30.s41",
+   "sentence": "ec30.s43",
    "extra": true,
-   "id": "ec30.s41.meaning",
+   "id": "ec30.s43.meaning",
    "kind": "meaning",
-   "prompt": "Fleka je jeo tri kolača.",
+   "prompt": "Fleka jede tri kolača.",
    "options": [
+    "Fleka is cooking two cakes.",
     "Fleka is eating three cakes.",
-    "Fleka is eating seven cakes.",
-    "Fleka ate three cakes."
+    "Fleka is eating two cakes."
    ],
-   "answer": "Fleka ate three cakes.",
+   "answer": "Fleka is eating three cakes.",
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
   {
    "points": [
     "ec30.two-m"
    ],
-   "sentence": "ec30.s41",
+   "sentence": "ec30.s43",
    "extra": true,
-   "id": "ec30.s41.pick",
+   "id": "ec30.s43.pick",
    "kind": "pickForm",
-   "prompt": "Fleka je jeo tri ___.",
-   "en": "Fleka ate three cakes.",
+   "prompt": "Fleka jede tri ___.",
+   "en": "Fleka is eating three cakes.",
    "options": [
-    "kolača",
-    "kolači"
+    "kolači",
+    "kolača"
    ],
    "answer": "kolača",
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
@@ -6662,17 +6751,17 @@
    "points": [
     "ec30.two-m"
    ],
-   "sentence": "ec30.s41",
+   "sentence": "ec30.s43",
    "extra": true,
-   "id": "ec30.s41.fill",
+   "id": "ec30.s43.fill",
    "kind": "fill",
-   "prompt": "Fleka je jeo tri ___.",
-   "en": "Fleka ate three cakes.",
+   "prompt": "Fleka jede tri ___.",
+   "en": "Fleka is eating three cakes.",
    "hint": "kolač",
    "answer": "kolača",
    "answers": [
-    "Fleka je jeo tri kolača.",
-    "Fleka je jeo tri torte."
+    "Fleka jede tri kolača.",
+    "Fleka jede tri torte."
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -6680,23 +6769,22 @@
    "points": [
     "ec30.two-m"
    ],
-   "sentence": "ec30.s41",
+   "sentence": "ec30.s43",
    "extra": true,
-   "id": "ec30.s41.spot",
+   "id": "ec30.s43.spot",
    "kind": "spot",
-   "prompt": "Fleka je jeo tri kolači.",
-   "en": "Fleka ate three cakes.",
+   "prompt": "Fleka jede tri kolači.",
+   "en": "Fleka is eating three cakes.",
    "tiles": [
     "Fleka",
-    "je",
-    "jeo",
+    "jede",
     "tri",
     "kolači"
    ],
    "answer": "kolači",
    "answers": [
-    "Fleka je jeo tri kolača.",
-    "Fleka je jeo tri torte."
+    "Fleka jede tri kolača.",
+    "Fleka jede tri torte."
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -6704,22 +6792,21 @@
    "points": [
     "ec30.two-m"
    ],
-   "sentence": "ec30.s41",
+   "sentence": "ec30.s43",
    "extra": true,
-   "id": "ec30.s41.build",
+   "id": "ec30.s43.build",
    "kind": "build",
-   "en": "Fleka ate three cakes.",
+   "en": "Fleka is eating three cakes.",
    "tiles": [
-    "kolača",
     "tri",
-    "jeo",
-    "kolači",
-    "je",
-    "Fleka"
+    "jede",
+    "kolača",
+    "Fleka",
+    "kolači"
    ],
    "answers": [
-    "Fleka je jeo tri kolača.",
-    "Fleka je jeo tri torte."
+    "Fleka jede tri kolača.",
+    "Fleka jede tri torte."
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -6727,20 +6814,19 @@
    "points": [
     "ec30.two-m"
    ],
-   "sentence": "ec30.s41",
+   "sentence": "ec30.s43",
    "extra": true,
-   "id": "ec30.s41.hear",
+   "id": "ec30.s43.hear",
    "kind": "hear",
    "tiles": [
-    "kolača",
     "tri",
-    "jeo",
+    "jede",
     "Fleka",
     "kolači",
-    "je"
+    "kolača"
    ],
    "answers": [
-    "Fleka je jeo tri kolača."
+    "Fleka jede tri kolača."
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -6748,14 +6834,14 @@
    "points": [
     "ec30.two-m"
    ],
-   "sentence": "ec30.s41",
+   "sentence": "ec30.s43",
    "extra": true,
-   "id": "ec30.s41.translate",
+   "id": "ec30.s43.translate",
    "kind": "translate",
-   "en": "Fleka ate three cakes.",
+   "en": "Fleka is eating three cakes.",
    "answers": [
-    "Fleka je jeo tri kolača.",
-    "Fleka je jeo tri torte."
+    "Fleka jede tri kolača.",
+    "Fleka jede tri torte."
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -6763,12 +6849,12 @@
    "points": [
     "ec30.two-m"
    ],
-   "sentence": "ec30.s41",
+   "sentence": "ec30.s43",
    "extra": true,
-   "id": "ec30.s41.listen",
+   "id": "ec30.s43.listen",
    "kind": "listen",
    "answers": [
-    "Fleka je jeo tri kolača."
+    "Fleka jede tri kolača."
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -6776,12 +6862,12 @@
    "points": [
     "ec30.two-m"
    ],
-   "sentence": "ec30.s41",
+   "sentence": "ec30.s43",
    "extra": true,
-   "id": "ec30.s41.speak",
+   "id": "ec30.s43.speak",
    "kind": "speak",
    "answers": [
-    "Fleka je jeo tri kolača"
+    "Fleka jede tri kolača"
    ],
    "explain": "Masculine and neuter nouns take dva and end in -a: dva piva, dva brata, tri vlaka."
   },
@@ -6915,7 +7001,20 @@
    "answers": [
     "Još jednu noć smo ovdje.",
     "Ovdje smo još jednu noć.",
-    "Mi smo još jednu noć ovdje."
+    "Mi smo još jednu noć ovdje.",
+    "Još smo jednu noć ovdje.",
+    "Još smo ovdje jednu noć.",
+    "Mi smo ovdje još jednu noć.",
+    "Još uvijek smo jednu noć ovdje.",
+    "Još uvijek smo ovdje jednu noć.",
+    "Još jednu noć smo tu.",
+    "Tu smo još jednu noć.",
+    "Mi smo još jednu noć tu.",
+    "Još smo jednu noć tu.",
+    "Još smo tu jednu noć.",
+    "Mi smo tu još jednu noć.",
+    "Još uvijek smo jednu noć tu.",
+    "Još uvijek smo tu jednu noć."
    ],
    "explain": "još before a number means more: još dvije kave. bar is at least, čak is as many as."
   },
@@ -6944,6 +7043,480 @@
     "Još jednu noć smo ovdje"
    ],
    "explain": "još before a number means more: još dvije kave. bar is at least, čak is as many as."
+  },
+  {
+   "points": [
+    "ec30.two-m"
+   ],
+   "sentence": "ec30.s44",
+   "extra": true,
+   "id": "ec30.s44.meaning",
+   "kind": "meaning",
+   "prompt": "Imam dva brata, ali nemam sestru.",
+   "options": [
+    "I have three sisters, but I don't have a brother.",
+    "I have two brothers, but I don't have a sister.",
+    "I have two sisters, but I don't have a brother."
+   ],
+   "answer": "I have two brothers, but I don't have a sister.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec30.two-m"
+   ],
+   "sentence": "ec30.s44",
+   "extra": true,
+   "id": "ec30.s44.pick",
+   "kind": "pickForm",
+   "prompt": "Imam dva ___, ali nemam sestru.",
+   "en": "I have two brothers, but I don't have a sister.",
+   "options": [
+    "brata",
+    "braću",
+    "brat"
+   ],
+   "answer": "brata",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec30.two-m"
+   ],
+   "sentence": "ec30.s44",
+   "extra": true,
+   "id": "ec30.s44.fill",
+   "kind": "fill",
+   "prompt": "Imam dva ___, ali nemam sestru.",
+   "en": "I have two brothers, but I don't have a sister.",
+   "hint": "brat",
+   "answer": "brata",
+   "answers": [
+    "Imam dva brata, ali nemam sestru."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec30.two-m"
+   ],
+   "sentence": "ec30.s44",
+   "extra": true,
+   "id": "ec30.s44.spot",
+   "kind": "spot",
+   "prompt": "Imam dva brat, ali nemam sestru.",
+   "en": "I have two brothers, but I don't have a sister.",
+   "tiles": [
+    "Imam",
+    "dva",
+    "brat",
+    "ali",
+    "nemam",
+    "sestru"
+   ],
+   "answer": "brat",
+   "answers": [
+    "Imam dva brata, ali nemam sestru."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec30.two-m"
+   ],
+   "sentence": "ec30.s44",
+   "extra": true,
+   "id": "ec30.s44.build",
+   "kind": "build",
+   "en": "I have two brothers, but I don't have a sister.",
+   "tiles": [
+    "ali",
+    "nemam",
+    "Imam",
+    "brat",
+    "sestru",
+    "brata",
+    "dva"
+   ],
+   "answers": [
+    "Imam dva brata, ali nemam sestru."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec30.two-m"
+   ],
+   "sentence": "ec30.s44",
+   "extra": true,
+   "id": "ec30.s44.hear",
+   "kind": "hear",
+   "tiles": [
+    "sestru",
+    "dva",
+    "Imam",
+    "brata",
+    "brat",
+    "ali",
+    "nemam"
+   ],
+   "answers": [
+    "Imam dva brata, ali nemam sestru."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec30.two-m"
+   ],
+   "sentence": "ec30.s44",
+   "extra": true,
+   "id": "ec30.s44.translate",
+   "kind": "translate",
+   "en": "I have two brothers, but I don't have a sister.",
+   "answers": [
+    "Imam dva brata, ali nemam sestru.",
+    "Imam dva brata, ali ja nemam sestru.",
+    "Ja imam dva brata, ali nemam sestru.",
+    "Ja imam dva brata, ali ja nemam sestru.",
+    "Imam dva brata, a nemam sestru.",
+    "Imam dva brata, a ja nemam sestru.",
+    "Ja imam dva brata, a nemam sestru.",
+    "Ja imam dva brata, a ja nemam sestru."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec30.two-m"
+   ],
+   "sentence": "ec30.s44",
+   "extra": true,
+   "id": "ec30.s44.speak",
+   "kind": "speak",
+   "answers": [
+    "Imam dva brata ali nemam sestru"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec30.two-f"
+   ],
+   "sentence": "ec30.s45",
+   "extra": true,
+   "id": "ec30.s45.meaning",
+   "kind": "meaning",
+   "prompt": "Želite li dvije ili tri kave?",
+   "options": [
+    "Would you like two coffees or three beers? (polite)",
+    "Would you like two or three coffees? (polite)",
+    "Would you like two coffees or eight beers? (polite)"
+   ],
+   "answer": "Would you like two or three coffees? (polite)",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec30.two-f"
+   ],
+   "sentence": "ec30.s45",
+   "extra": true,
+   "id": "ec30.s45.pick",
+   "kind": "pickForm",
+   "prompt": "Želite li dvije ili tri ___?",
+   "en": "Would you like two or three coffees? (polite)",
+   "options": [
+    "kave",
+    "kava",
+    "kavu"
+   ],
+   "answer": "kave",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec30.two-f"
+   ],
+   "sentence": "ec30.s45",
+   "extra": true,
+   "id": "ec30.s45.fill",
+   "kind": "fill",
+   "prompt": "Želite li dvije ili tri ___?",
+   "en": "Would you like two or three coffees? (polite)",
+   "hint": "kava",
+   "answer": "kave",
+   "answers": [
+    "Želite li dvije ili tri kave?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec30.two-f"
+   ],
+   "sentence": "ec30.s45",
+   "extra": true,
+   "id": "ec30.s45.spot",
+   "kind": "spot",
+   "prompt": "Želite li dvije ili tri kavu?",
+   "en": "Would you like two or three coffees? (polite)",
+   "tiles": [
+    "Želite",
+    "li",
+    "dvije",
+    "ili",
+    "tri",
+    "kavu"
+   ],
+   "answer": "kavu",
+   "answers": [
+    "Želite li dvije ili tri kave?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec30.two-f"
+   ],
+   "sentence": "ec30.s45",
+   "extra": true,
+   "id": "ec30.s45.build",
+   "kind": "build",
+   "en": "Would you like two or three coffees? (polite)",
+   "tiles": [
+    "dvije",
+    "tri",
+    "kave",
+    "kavu",
+    "ili",
+    "li",
+    "Želite"
+   ],
+   "answers": [
+    "Želite li dvije ili tri kave?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec30.two-f"
+   ],
+   "sentence": "ec30.s45",
+   "extra": true,
+   "id": "ec30.s45.hear",
+   "kind": "hear",
+   "tiles": [
+    "kavu",
+    "kave",
+    "tri",
+    "li",
+    "dvije",
+    "ili",
+    "Želite"
+   ],
+   "answers": [
+    "Želite li dvije ili tri kave?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec30.two-f"
+   ],
+   "sentence": "ec30.s45",
+   "extra": true,
+   "id": "ec30.s45.translate",
+   "kind": "translate",
+   "en": "Would you like two or three coffees? (polite)",
+   "answers": [
+    "Želite li dvije ili tri kave?",
+    "Želite dvije ili tri kave?",
+    "Da li želite dvije ili tri kave?",
+    "Hoćete li dvije ili tri kave?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec30.two-f"
+   ],
+   "sentence": "ec30.s45",
+   "extra": true,
+   "id": "ec30.s45.speak",
+   "kind": "speak",
+   "answers": [
+    "Želite li dvije ili tri kave"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec30.they-num",
+    "ec30.adj-num"
+   ],
+   "sentence": "ec30.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec30.s46.meaning",
+   "kind": "meaning",
+   "prompt": "Naša dva psa spavaju jer su umorna.",
+   "options": [
+    "Our four dogs aren't asleep because they're hungry.",
+    "Our two dogs are asleep because they're tired.",
+    "Our two dogs aren't asleep because they're hungry."
+   ],
+   "answer": "Our two dogs are asleep because they're tired.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec30.they-num",
+    "ec30.adj-num"
+   ],
+   "sentence": "ec30.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec30.s46.pick",
+   "kind": "pickForm",
+   "prompt": "Naša dva psa spavaju jer su ___.",
+   "en": "Our two dogs are asleep because they're tired.",
+   "options": [
+    "umorni",
+    "umorna",
+    "umorne"
+   ],
+   "answer": "umorna",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec30.they-num",
+    "ec30.adj-num"
+   ],
+   "sentence": "ec30.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec30.s46.fill",
+   "kind": "fill",
+   "prompt": "Naša dva psa spavaju jer su ___.",
+   "en": "Our two dogs are asleep because they're tired.",
+   "hint": "umoran",
+   "answer": "umorna",
+   "answers": [
+    "Naša dva psa spavaju jer su umorna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec30.they-num",
+    "ec30.adj-num"
+   ],
+   "sentence": "ec30.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec30.s46.spot",
+   "kind": "spot",
+   "prompt": "Naša dva psa spavaju jer su umorni.",
+   "en": "Our two dogs are asleep because they're tired.",
+   "tiles": [
+    "Naša",
+    "dva",
+    "psa",
+    "spavaju",
+    "jer",
+    "su",
+    "umorni"
+   ],
+   "answer": "umorni",
+   "answers": [
+    "Naša dva psa spavaju jer su umorna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec30.they-num",
+    "ec30.adj-num"
+   ],
+   "sentence": "ec30.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec30.s46.build",
+   "kind": "build",
+   "en": "Our two dogs are asleep because they're tired.",
+   "tiles": [
+    "Naša",
+    "jer",
+    "psa",
+    "umorni",
+    "su",
+    "umorna",
+    "dva",
+    "spavaju"
+   ],
+   "answers": [
+    "Naša dva psa spavaju jer su umorna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec30.they-num",
+    "ec30.adj-num"
+   ],
+   "sentence": "ec30.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec30.s46.hear",
+   "kind": "hear",
+   "tiles": [
+    "Naša",
+    "dva",
+    "spavaju",
+    "jer",
+    "su",
+    "psa",
+    "umorni",
+    "umorna"
+   ],
+   "answers": [
+    "Naša dva psa spavaju jer su umorna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec30.they-num",
+    "ec30.adj-num"
+   ],
+   "sentence": "ec30.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec30.s46.translate",
+   "kind": "translate",
+   "en": "Our two dogs are asleep because they're tired.",
+   "answers": [
+    "Naša dva psa spavaju jer su umorna.",
+    "Naša dva psa spavaju zato što su umorna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec30.they-num",
+    "ec30.adj-num"
+   ],
+   "sentence": "ec30.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec30.s46.speak",
+   "kind": "speak",
+   "answers": [
+    "Naša dva psa spavaju jer su umorna"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
   }
  ],
  "forms": {
@@ -7588,6 +8161,36 @@
    ],
    [
     "rade",
+    "pres-3pl"
+   ]
+  ],
+  "nemati": [
+   [
+    "nemati",
+    "inf"
+   ],
+   [
+    "nema",
+    "pres-3"
+   ],
+   [
+    "nemam",
+    "pres-1"
+   ],
+   [
+    "nemamo",
+    "pres-1pl"
+   ],
+   [
+    "nemaš",
+    "pres-2"
+   ],
+   [
+    "nemate",
+    "pres-2pl"
+   ],
+   [
+    "nemaju",
     "pres-3pl"
    ]
   ],
@@ -8251,6 +8854,44 @@
     "masc or neut DL"
    ]
   ],
+  "umoran": [
+   [
+    "umoran",
+    "masc"
+   ],
+   [
+    "umorna",
+    "fem, or neut plural"
+   ],
+   [
+    "umorno",
+    "neut"
+   ],
+   [
+    "umorni",
+    "masc before a noun, or plural (men or mixed)"
+   ],
+   [
+    "umornu",
+    "fem A"
+   ],
+   [
+    "umornog",
+    "A, male person or animal, or G"
+   ],
+   [
+    "umorne",
+    "fem G, or fem plural"
+   ],
+   [
+    "umornoj",
+    "fem DL"
+   ],
+   [
+    "umornom",
+    "masc or neut DL"
+   ]
+  ],
   "karta": [
    [
     "karta",
@@ -8633,6 +9274,40 @@
     "masc before a noun, or plural (men or mixed)"
    ]
   ],
+  "naš": [
+   [
+    "naš",
+    "masc"
+   ],
+   [
+    "naša",
+    "fem, or neut plural"
+   ],
+   [
+    "naše",
+    "neut, fem G, or fem plural"
+   ],
+   [
+    "našu",
+    "fem A"
+   ],
+   [
+    "našeg",
+    "A, male person or animal, or G"
+   ],
+   [
+    "našoj",
+    "fem DL"
+   ],
+   [
+    "našem",
+    "masc or neut DL"
+   ],
+   [
+    "naši",
+    "masc before a noun, or plural (men or mixed)"
+   ]
+  ],
   "ptica": [
    [
     "ptica",
@@ -8801,11 +9476,6 @@
    "lemma": "dan",
    "en": "day",
    "g": "m"
-  },
-  {
-   "form": "male",
-   "lemma": "mali",
-   "en": "small, little"
   },
   {
    "form": "crne",

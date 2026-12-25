@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import FlekaCore
 
 /// First launch: welcome, daily goal, where to start, a reminder, and the voice check.
@@ -14,6 +15,8 @@ struct OnboardingView: View {
     @State private var knowsSome = false
     @State private var startChapter = 1
     @State private var reminderTime = Settings.reminderDate
+    @State private var importing = false
+    @State private var importFailed = false
 
     private let pages = 5
 
@@ -227,6 +230,24 @@ struct OnboardingView: View {
 
     @ViewBuilder private var buttons: some View {
         switch page {
+        case 0:
+            VStack(spacing: 12) {
+                Button("Get started") { page += 1 }
+                    .buttonStyle(ChunkyButtonStyle())
+                Button("I have a backup") { importing = true }
+                    .buttonStyle(OutlineButtonStyle())
+            }
+            .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
+                guard case let .success(file) = result else { return }
+                do {
+                    store.replace(with: try store.readBackup(at: file), chapters: content.allChapters)
+                    onboarded = true
+                    done()
+                } catch {
+                    importFailed = true
+                }
+            }
+            .alert("That file isn't a Fleka progress file.", isPresented: $importFailed) { Button("OK", role: .cancel) {} }
         case 3:
             VStack(spacing: 12) {
                 Button("Remind me") {
@@ -244,7 +265,7 @@ struct OnboardingView: View {
             Button("Start the journey") { finish() }
                 .buttonStyle(ChunkyButtonStyle())
         default:
-            Button(page == 0 ? "Get started" : "Continue") {
+            Button("Continue") {
                 if page == 1 { store.setDailyGoal(goal) }
                 page += 1
             }

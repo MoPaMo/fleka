@@ -648,6 +648,24 @@
    "hr": "Čaj i vodu, molim Vas.",
    "en": "A tea and a water, please. (polite)",
    "taps": "|čaj|i||vodu|molim vas|"
+  },
+  {
+   "id": "ec12.s45",
+   "hr": "Što pijete, kavu ili čaj?",
+   "en": "What are you drinking, coffee or tea? (polite)",
+   "taps": "što|||pijete|kavu|ili|čaj|"
+  },
+  {
+   "id": "ec12.s46",
+   "hr": "Kamo ideš, u Zagreb ili u Split?",
+   "en": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "taps": "kamo|||ideš|u|zagreb|ili|u|split|||"
+  },
+  {
+   "id": "ec12.s48",
+   "hr": "Ana je dobro, a Ivan je umoran.",
+   "en": "Ana is fine, but Ivan is tired.",
+   "taps": "|je|dobro|a||je|umoran"
   }
  ],
  "exercises": [
@@ -1498,6 +1516,7 @@
    ],
    "answers": [
     "Vidimo se sutra!",
+    "Do sutra!",
     "Sutra se vidimo!"
    ],
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
@@ -1533,6 +1552,7 @@
    "en": "See you tomorrow!",
    "answers": [
     "Vidimo se sutra!",
+    "Do sutra!",
     "Sutra se vidimo!",
     "Mi se vidimo sutra!"
    ],
@@ -1860,7 +1880,7 @@
    "prompt": "Kamo idete?",
    "options": [
     "Where are you going? (polite)",
-    "Here you are. (polite)",
+    "Where are you going, to Zagreb or to Split? (to a friend)",
     "Where are you going? (to a friend)"
    ],
    "answer": "Where are you going? (polite)",
@@ -2162,9 +2182,9 @@
    "kind": "meaning",
    "prompt": "Što pijete?",
    "options": [
-    "You're waiting for the train. (polite)",
+    "What are you drinking, coffee or tea? (polite)",
     "What are you drinking? (polite)",
-    "You're listening to the train. (polite)"
+    "What are you drinking, wine or tea? (polite)"
    ],
    "answer": "What are you drinking? (polite)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -4048,7 +4068,11 @@
     "Čašu vode, molim te.",
     "Čašu vode, molim.",
     "Molim te čašu vode.",
-    "Molim čašu vode."
+    "Molim čašu vode.",
+    "Jednu čašu vode, molim te.",
+    "Jednu čašu vode, molim.",
+    "Molim te jednu čašu vode.",
+    "Molim jednu čašu vode."
    ],
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
   },
@@ -4186,7 +4210,13 @@
     "Kartu za Split, molim.",
     "Jednu kartu za Split, molim.",
     "Molim Vas kartu za Split.",
-    "Molim Vas jednu kartu za Split."
+    "Molim Vas jednu kartu za Split.",
+    "Kartu do Splita, molim Vas.",
+    "Jednu kartu do Splita, molim Vas.",
+    "Kartu do Splita, molim.",
+    "Jednu kartu do Splita, molim.",
+    "Molim Vas kartu do Splita.",
+    "Molim Vas jednu kartu do Splita."
    ],
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
   },
@@ -4970,8 +5000,8 @@
    "prompt": "Kamo ideš?",
    "options": [
     "Where are you going? (to a friend)",
-    "You like juice. (to a friend)",
-    "You like coffee. (to a friend)"
+    "Where are you going, to Zadar or to Split? (to a friend)",
+    "Where are you going, to Zagreb or to Split? (to a friend)"
    ],
    "answer": "Where are you going? (to a friend)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -5840,6 +5870,493 @@
     "Čaj i vodu molim Vas"
    ],
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.meaning",
+   "kind": "meaning",
+   "prompt": "Što pijete, kavu ili čaj?",
+   "options": [
+    "What are you drinking, coffee or tea? (polite)",
+    "What are you drinking? (polite)",
+    "What are you drinking, beer or wine? (polite)"
+   ],
+   "answer": "What are you drinking, coffee or tea? (polite)",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.pick",
+   "kind": "pickForm",
+   "prompt": "Što ___, kavu ili čaj?",
+   "en": "What are you drinking, coffee or tea? (polite)",
+   "options": [
+    "pijete",
+    "pije",
+    "piješ"
+   ],
+   "answer": "pijete",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.fill",
+   "kind": "fill",
+   "prompt": "Što ___, kavu ili čaj?",
+   "en": "What are you drinking, coffee or tea? (polite)",
+   "hint": "piti (pije)",
+   "answer": "pijete",
+   "answers": [
+    "Što pijete, kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.spot",
+   "kind": "spot",
+   "prompt": "Što piješ, kavu ili čaj?",
+   "en": "What are you drinking, coffee or tea? (polite)",
+   "tiles": [
+    "Što",
+    "piješ",
+    "kavu",
+    "ili",
+    "čaj"
+   ],
+   "answer": "piješ",
+   "answers": [
+    "Što pijete, kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.build",
+   "kind": "build",
+   "en": "What are you drinking, coffee or tea? (polite)",
+   "tiles": [
+    "ili",
+    "pijete",
+    "piješ",
+    "kavu",
+    "Što",
+    "čaj"
+   ],
+   "answers": [
+    "Što pijete, kavu ili čaj?",
+    "Što pijete, čaj ili kavu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.hear",
+   "kind": "hear",
+   "tiles": [
+    "čaj",
+    "ili",
+    "Što",
+    "kavu",
+    "pijete",
+    "piješ"
+   ],
+   "answers": [
+    "Što pijete, kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.translate",
+   "kind": "translate",
+   "en": "What are you drinking, coffee or tea? (polite)",
+   "answers": [
+    "Što pijete, kavu ili čaj?",
+    "Što pijete, čaj ili kavu?",
+    "Što Vi pijete, kavu ili čaj?",
+    "Šta pijete, kavu ili čaj?",
+    "Šta pijete, čaj ili kavu?",
+    "Šta Vi pijete, kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.listen",
+   "kind": "listen",
+   "answers": [
+    "Što pijete, kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.speak",
+   "kind": "speak",
+   "answers": [
+    "Što pijete kavu ili čaj"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.meaning",
+   "kind": "meaning",
+   "prompt": "Kamo ideš, u Zagreb ili u Split?",
+   "options": [
+    "Where are you going, to Zagreb or to Split? (to a friend)",
+    "Where are you going, to Zadar or to Split? (to a friend)",
+    "Where are you going, to Zadar or to Zagreb? (to a friend)"
+   ],
+   "answer": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.pick",
+   "kind": "pickForm",
+   "prompt": "Kamo ___, u Zagreb ili u Split?",
+   "en": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "options": [
+    "idete",
+    "ide",
+    "ideš"
+   ],
+   "answer": "ideš",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.fill",
+   "kind": "fill",
+   "prompt": "Kamo ___, u Zagreb ili u Split?",
+   "en": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "hint": "ići (ide)",
+   "answer": "ideš",
+   "answers": [
+    "Kamo ideš, u Zagreb ili u Split?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.spot",
+   "kind": "spot",
+   "prompt": "Kamo idete, u Zagreb ili u Split?",
+   "en": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "tiles": [
+    "Kamo",
+    "idete",
+    "u",
+    "Zagreb",
+    "ili",
+    "u",
+    "Split"
+   ],
+   "answer": "idete",
+   "answers": [
+    "Kamo ideš, u Zagreb ili u Split?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.build",
+   "kind": "build",
+   "en": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "tiles": [
+    "u",
+    "u",
+    "ili",
+    "Split",
+    "ideš",
+    "Kamo",
+    "Zagreb",
+    "idete"
+   ],
+   "answers": [
+    "Kamo ideš, u Zagreb ili u Split?",
+    "Kamo ideš, u Split ili u Zagreb?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.hear",
+   "kind": "hear",
+   "tiles": [
+    "ili",
+    "ideš",
+    "Split",
+    "Kamo",
+    "Zagreb",
+    "u",
+    "u",
+    "idete"
+   ],
+   "answers": [
+    "Kamo ideš, u Zagreb ili u Split?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.translate",
+   "kind": "translate",
+   "en": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "answers": [
+    "Kamo ideš, u Zagreb ili u Split?",
+    "Kamo ideš, u Split ili u Zagreb?",
+    "Kamo ideš, u Zagreb ili Split?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.speak",
+   "kind": "speak",
+   "answers": [
+    "Kamo ideš u Zagreb ili u Split"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.meaning",
+   "kind": "meaning",
+   "prompt": "Ana je dobro, a Ivan je umoran.",
+   "options": [
+    "Ivana is fine, but Ivan is tired.",
+    "Ana is tired, but Ivan is fine.",
+    "Ana is fine, but Ivan is tired."
+   ],
+   "answer": "Ana is fine, but Ivan is tired.",
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.pick",
+   "kind": "pickForm",
+   "prompt": "Ana je ___, a Ivan je umoran.",
+   "en": "Ana is fine, but Ivan is tired.",
+   "options": [
+    "dobra",
+    "dobro"
+   ],
+   "answer": "dobro",
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.fill",
+   "kind": "fill",
+   "prompt": "Ana je ___, a Ivan je umoran.",
+   "en": "Ana is fine, but Ivan is tired.",
+   "hint": "dobar",
+   "answer": "dobro",
+   "answers": [
+    "Ana je dobro, a Ivan je umoran."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.spot",
+   "kind": "spot",
+   "prompt": "Ana je dobra, a Ivan je umoran.",
+   "en": "Ana is fine, but Ivan is tired.",
+   "tiles": [
+    "Ana",
+    "je",
+    "dobra",
+    "a",
+    "Ivan",
+    "je",
+    "umoran"
+   ],
+   "answer": "dobra",
+   "answers": [
+    "Ana je dobro, a Ivan je umoran."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.build",
+   "kind": "build",
+   "en": "Ana is fine, but Ivan is tired.",
+   "tiles": [
+    "je",
+    "dobra",
+    "a",
+    "umoran",
+    "je",
+    "Ivan",
+    "Ana",
+    "dobro"
+   ],
+   "answers": [
+    "Ana je dobro, a Ivan je umoran."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.hear",
+   "kind": "hear",
+   "tiles": [
+    "dobro",
+    "a",
+    "umoran",
+    "je",
+    "Ana",
+    "je",
+    "Ivan",
+    "dobra"
+   ],
+   "answers": [
+    "Ana je dobro, a Ivan je umoran."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.translate",
+   "kind": "translate",
+   "en": "Ana is fine, but Ivan is tired.",
+   "answers": [
+    "Ana je dobro, a Ivan je umoran.",
+    "Ana je dobro, ali je Ivan umoran.",
+    "Ana je dobro, ali Ivan je umoran."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana je dobro a Ivan je umoran"
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
   }
  ],
  "forms": {
@@ -6160,6 +6677,20 @@
    ],
    [
     "Hrvatskoj",
+    "DL sg"
+   ]
+  ],
+  "Zagreb": [
+   [
+    "Zagreb",
+    "N/A sg"
+   ],
+   [
+    "Zagreba",
+    "G sg"
+   ],
+   [
+    "Zagrebu",
     "DL sg"
    ]
   ],
@@ -6594,12 +7125,14 @@
   {
    "form": "izgledaš",
    "lemma": "izgledati",
-   "en": "to look, to seem"
+   "en": "to look, to seem",
+   "stress": 4
   },
   {
    "form": "izgledate",
    "lemma": "izgledati",
-   "en": "to look, to seem"
+   "en": "to look, to seem",
+   "stress": 4
   },
   {
    "form": "umorno",
@@ -6710,6 +7243,11 @@
    "lemma": "voljeti",
    "en": "to love, to like",
    "show": "voljeti (voli)"
+  },
+  {
+   "form": "ili",
+   "lemma": "ili",
+   "en": "or"
   },
   {
    "form": "čaj",

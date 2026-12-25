@@ -1,5 +1,5 @@
 """EC 22: to me, to him, to her; them; evo, nema; two little words in a row."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, forms, means, noun_thing, phrases, senses, show, verbs)
+from fleka import (J, LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, forms, means, noun_thing, phrases, senses, show, verbs)
 
 LEX["ja"] += [["mi", "DL"]]
 LEX["ti"] += [["ti", "DL"]]
@@ -194,6 +194,10 @@ CH = chapter(22, [
     X("Nema ga doma.", "He isn't at home.", "nema", bite=2, pick=("ga", ["ga", "mu"]), mean=["She isn't at home."], alt=["Nije doma.", "On nije doma.", "Nema ga kod kuće."], sense=NEMA),
     X("Ne razumijemo ovaj film.", "We don't understand this movie.", "understand", pick=("razumijemo", ["razumijemo", "razumijem"]), mean=["We don't like this movie."]),
     X("Šaljem vam našu novu adresu.", "I'm sending you our new address. (polite)", "to-me", bite=2, pick=("vam", ["vam", "vas"]), mean=["I'm sending you their new address. (polite)"]),
+    # Two sentences in one
+    J("Razumijem hrvatski, ali ga ne govorim dobro.", "I understand Croatian, but I don't speak it well.", "understand", "Razumijem hrvatski.", "Ne govorim ga dobro.", pick=("ga", ["ga", "mu", "ju"]), alt=["Razumijem hrvatski, ali ne govorim dobro.", "Razumijem hrvatski, ali ga ne govorim baš dobro."], mean=["I speak Croatian, but I don't understand it well."]),
+    J("Ne pijem kavu jer nema mlijeka.", "I'm not drinking coffee because there's no milk.", "nema", "Ne pijem kavu.", "Nema mlijeka.", pick=("mlijeka", ["mlijeka", "mlijeko", "mlijeku"]), mean=["I'm not drinking milk because there's no coffee."], sense=NEMA),
+    J("Ivan mi piše, ali ga ne razumijem.", "Ivan writes to me, but I don't understand him.", "understand to-me", "Ivan mi piše.", "Ne razumijem ga.", pick=("mi", ["mi", "me", "ja"]), mean=["I write to Ivan, but he doesn't understand me."]),
 ], Story("Nema kolača", "There's no cake",
     L("ivan", "Baka, imaš kolač?", "Grandma, do you have any cake?"),
     L("baka", "Nema kolača.", "There's no cake.", sense=NEMA,

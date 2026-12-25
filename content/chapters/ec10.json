@@ -813,6 +813,24 @@
    "hr": "Goran je visok, Ana je mala.",
    "en": "Goran is tall, Ana is small.",
    "taps": "|je|visok|||mala"
+  },
+  {
+   "id": "ec10.s68",
+   "hr": "Kuća je stara, ali jako lijepa.",
+   "en": "The house is old but very beautiful.",
+   "taps": "|kuća|je|stara|ali|jako|lijepa"
+  },
+  {
+   "id": "ec10.s69",
+   "hr": "Auto je nov, ali strašno spor.",
+   "en": "The car is new but awfully slow.",
+   "taps": "|auto|je|nov|ali|strašno|spor"
+  },
+  {
+   "id": "ec10.s70",
+   "hr": "Pivo je hladno, ali kava je topla.",
+   "en": "The beer is cold, but the coffee is warm.",
+   "taps": "|pivo|je|hladno|ali||kava|je|topla"
   }
  ],
  "exercises": [
@@ -6341,7 +6359,8 @@
    ],
    "answers": [
     "Stari vlak je spor.",
-    "Star vlak je spor."
+    "Star vlak je spor.",
+    "Stari je vlak spor."
    ],
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
   },
@@ -6374,7 +6393,8 @@
    "en": "The old train is slow.",
    "answers": [
     "Stari vlak je spor.",
-    "Star vlak je spor."
+    "Star vlak je spor.",
+    "Stari je vlak spor."
    ],
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
   },
@@ -9629,6 +9649,498 @@
     "Goran je visok, a Ana je mala."
    ],
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.meaning",
+   "kind": "meaning",
+   "prompt": "Kuća je stara, ali jako lijepa.",
+   "options": [
+    "The house is old.",
+    "The house is new.",
+    "The house is old but very beautiful."
+   ],
+   "answer": "The house is old but very beautiful.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.pick",
+   "kind": "pickForm",
+   "prompt": "Kuća je stara, ali jako ___.",
+   "en": "The house is old but very beautiful.",
+   "options": [
+    "lijepa",
+    "lijepo",
+    "lijep"
+   ],
+   "answer": "lijepa",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.fill",
+   "kind": "fill",
+   "prompt": "Kuća je stara, ali jako ___.",
+   "en": "The house is old but very beautiful.",
+   "hint": "lijep",
+   "answer": "lijepa",
+   "answers": [
+    "Kuća je stara, ali jako lijepa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.spot",
+   "kind": "spot",
+   "prompt": "Kuća je stara, ali jako lijep.",
+   "en": "The house is old but very beautiful.",
+   "tiles": [
+    "Kuća",
+    "je",
+    "stara",
+    "ali",
+    "jako",
+    "lijep"
+   ],
+   "answer": "lijep",
+   "answers": [
+    "Kuća je stara, ali jako lijepa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.build",
+   "kind": "build",
+   "en": "The house is old but very beautiful.",
+   "tiles": [
+    "lijep",
+    "je",
+    "Kuća",
+    "stara",
+    "ali",
+    "lijepa",
+    "jako"
+   ],
+   "answers": [
+    "Kuća je stara, ali jako lijepa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.hear",
+   "kind": "hear",
+   "tiles": [
+    "Kuća",
+    "je",
+    "jako",
+    "stara",
+    "lijepa",
+    "ali",
+    "lijep"
+   ],
+   "answers": [
+    "Kuća je stara, ali jako lijepa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.translate",
+   "kind": "translate",
+   "en": "The house is old but very beautiful.",
+   "answers": [
+    "Kuća je stara, ali jako lijepa.",
+    "Kuća je stara, ali je jako lijepa.",
+    "Kuća je stara, ali vrlo lijepa.",
+    "Kuća je stara, ali je vrlo lijepa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.speak",
+   "kind": "speak",
+   "answers": [
+    "Kuća je stara ali jako lijepa"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.meaning",
+   "kind": "meaning",
+   "prompt": "Auto je nov, ali strašno spor.",
+   "options": [
+    "The car is new but awfully slow.",
+    "The car is old.",
+    "The car is new."
+   ],
+   "answer": "The car is new but awfully slow.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.pick",
+   "kind": "pickForm",
+   "prompt": "Auto je nov, ali strašno ___.",
+   "en": "The car is new but awfully slow.",
+   "options": [
+    "spora",
+    "sporo",
+    "spor"
+   ],
+   "answer": "spor",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.fill",
+   "kind": "fill",
+   "prompt": "Auto je nov, ali strašno ___.",
+   "en": "The car is new but awfully slow.",
+   "hint": "spor",
+   "answer": "spor",
+   "answers": [
+    "Auto je nov, ali strašno spor."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.spot",
+   "kind": "spot",
+   "prompt": "Auto je nov, ali strašno spora.",
+   "en": "The car is new but awfully slow.",
+   "tiles": [
+    "Auto",
+    "je",
+    "nov",
+    "ali",
+    "strašno",
+    "spora"
+   ],
+   "answer": "spora",
+   "answers": [
+    "Auto je nov, ali strašno spor."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.build",
+   "kind": "build",
+   "en": "The car is new but awfully slow.",
+   "tiles": [
+    "spor",
+    "ali",
+    "Auto",
+    "spora",
+    "je",
+    "strašno",
+    "nov"
+   ],
+   "answers": [
+    "Auto je nov, ali strašno spor."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.hear",
+   "kind": "hear",
+   "tiles": [
+    "nov",
+    "strašno",
+    "spora",
+    "ali",
+    "je",
+    "Auto",
+    "spor"
+   ],
+   "answers": [
+    "Auto je nov, ali strašno spor."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.translate",
+   "kind": "translate",
+   "en": "The car is new but awfully slow.",
+   "answers": [
+    "Auto je nov, ali strašno spor.",
+    "Auto je nov, ali je strašno spor.",
+    "Auto je nov, ali užasno spor.",
+    "Auto je nov, ali je užasno spor.",
+    "Automobil je nov, ali strašno spor.",
+    "Automobil je nov, ali je strašno spor.",
+    "Automobil je nov, ali užasno spor.",
+    "Automobil je nov, ali je užasno spor."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.speak",
+   "kind": "speak",
+   "answers": [
+    "Auto je nov ali strašno spor"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.meaning",
+   "kind": "meaning",
+   "prompt": "Pivo je hladno, ali kava je topla.",
+   "options": [
+    "The beer is cold, but the coffee is warm.",
+    "The beer is warm, but the coffee is cold.",
+    "The beer is warm, but the coffee is warm."
+   ],
+   "answer": "The beer is cold, but the coffee is warm.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.pick",
+   "kind": "pickForm",
+   "prompt": "Pivo je ___, ali kava je topla.",
+   "en": "The beer is cold, but the coffee is warm.",
+   "options": [
+    "hladna",
+    "hladno",
+    "hladan"
+   ],
+   "answer": "hladno",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.fill",
+   "kind": "fill",
+   "prompt": "Pivo je ___, ali kava je topla.",
+   "en": "The beer is cold, but the coffee is warm.",
+   "hint": "hladan",
+   "answer": "hladno",
+   "answers": [
+    "Pivo je hladno, ali kava je topla."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.spot",
+   "kind": "spot",
+   "prompt": "Pivo je hladna, ali kava je topla.",
+   "en": "The beer is cold, but the coffee is warm.",
+   "tiles": [
+    "Pivo",
+    "je",
+    "hladna",
+    "ali",
+    "kava",
+    "je",
+    "topla"
+   ],
+   "answer": "hladna",
+   "answers": [
+    "Pivo je hladno, ali kava je topla."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.build",
+   "kind": "build",
+   "en": "The beer is cold, but the coffee is warm.",
+   "tiles": [
+    "je",
+    "Pivo",
+    "je",
+    "kava",
+    "hladno",
+    "topla",
+    "ali",
+    "hladna"
+   ],
+   "answers": [
+    "Pivo je hladno, ali kava je topla.",
+    "Pivo je hladno, ali je kava topla."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.hear",
+   "kind": "hear",
+   "tiles": [
+    "hladna",
+    "topla",
+    "hladno",
+    "kava",
+    "je",
+    "je",
+    "ali",
+    "Pivo"
+   ],
+   "answers": [
+    "Pivo je hladno, ali kava je topla."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.translate",
+   "kind": "translate",
+   "en": "The beer is cold, but the coffee is warm.",
+   "answers": [
+    "Pivo je hladno, ali kava je topla.",
+    "Pivo je hladno, ali je kava topla.",
+    "Pivo je hladno, a kava je topla."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.speak",
+   "kind": "speak",
+   "answers": [
+    "Pivo je hladno ali kava je topla"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
@@ -11153,6 +11665,7 @@
    "form": "obitelj",
    "lemma": "obitelj",
    "en": "family",
+   "stress": 2,
    "g": "f"
   },
   {
@@ -11237,6 +11750,7 @@
    "form": "salata",
    "lemma": "salata",
    "en": "salad, lettuce",
+   "stress": 3,
    "g": "f",
    "pic": "green-salad",
    "group": "food"
@@ -11273,6 +11787,11 @@
    "form": "daleko",
    "lemma": "dalek",
    "en": "far"
+  },
+  {
+   "form": "ali",
+   "lemma": "ali",
+   "en": "but"
   },
   {
    "form": "most",
@@ -11367,13 +11886,14 @@
  "writing": [
   {
    "id": "ec10.w1",
-   "task": "Describe a house and a room in two sentences.",
+   "task": "What's good about your home, and what isn't?",
    "hint": [
     "kuća",
     "soba",
+    "ali",
     "-a for feminine"
    ],
-   "example": "Kuća je stara. Soba je mala i lijepa.",
+   "example": "Kuća je stara, ali lijepa. Soba je mala.",
    "points": [
     "ec10.fem"
    ]

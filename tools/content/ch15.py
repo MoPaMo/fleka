@@ -1,5 +1,5 @@
 """EC 15: where something is (u and na with -u or -i), gdje, and being there instead of going there."""
-from fleka import (BITE, L, P, Q, S, Story, T, X, chapter, decoys, means, names, noun_a, noun_thing, verbs)
+from fleka import (J, BITE, L, P, Q, S, Story, T, X, chapter, decoys, means, names, noun_a, noun_thing, verbs)
 
 for lemma, g, dl in [
     ("džep", "džepa", "džepu"), ("ključ", "ključa", "ključu"), ("telefon", "telefona", "telefonu"), ("odmor", "odmora", "odmoru"),
@@ -206,6 +206,10 @@ CH = chapter(15, [
     X("Još smo na putu.", "We're still on the way.", "go-or-be na-where", pick=("putu", ["putu", "put"]), alt=["Mi smo još na putu."], mean=["We're already on the way."]),
     X("Idem u kuhinju, gladan sam.", "I'm going to the kitchen, I'm hungry. (a man speaking)", "go-or-be", bite=2, pick=("kuhinju", ["kuhinju", "kuhinji"]),
       wrong=["gladna"], mean=["I'm in the kitchen, I'm hungry. (a man speaking)"]),
+    # Two sentences in one
+    J("Ana živi u Zagrebu, ali radi u Rijeci.", "Ana lives in Zagreb, but she works in Rijeka.", "gdje where-i where-u", "Ana živi u Zagrebu.", "Radi u Rijeci.", pick=("Rijeci", ["Rijeci", "Rijeku", "Rijeka"]), mean=["Ana works in Zagreb, but she lives in Rijeka."]),
+    J("Ne idem na koncert jer sam na poslu.", "I'm not going to the concert because I'm at work.", "go-or-be na-where", "Ne idem na koncert.", "Na poslu sam.", pick=("koncert", ["koncert", "koncertu"]), mean=["I'm not at work because I'm going to the concert."]),
+    J("Mama je u kuhinji jer smo gladni.", "Mom is in the kitchen because we're hungry.", "where-i", "Mama je u kuhinji.", "Gladni smo.", pick=("kuhinji", ["kuhinji", "kuhinju", "kuhinja"]), mean=["Mom is in the kitchen because she's hungry."]),
 ], Story("Gdje je Fleka?", "Where is Fleka?",
     L("ana", "Gdje je Fleka? Nije u kući.", "Where is Fleka? He isn't in the house."),
     L("ivan", "Možda je u autu. Voli auto.", "Maybe he's in the car. He loves the car."),

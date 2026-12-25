@@ -55,6 +55,9 @@ enum Theme {
     static let tealEdge = adaptive(light: 0x14A386, dark: 0x1BA88C)
     static let tealText = adaptive(light: 0x0A8570, dark: 0x2CD3B1)
     static let ice = adaptive(light: 0x5ACBFF, dark: 0x84D8FF)
+    /// The review on the path, deep enough for white text.
+    static let review = adaptive(light: 0x0DA58A, dark: 0x0DA58A)
+    static let reviewEdge = adaptive(light: 0x0A8570, dark: 0x0A8570)
 
     /// Dark text for gold and other light fills, in both modes.
     static let onLight = Color(UIColor(hex: 0x2B2B2B))

@@ -626,6 +626,24 @@
    "hr": "Više nisam na poslu, doma sam.",
    "en": "I'm not at work anymore, I'm at home.",
    "taps": "sam|više nisam|na|poslu|više nisam|||doma"
+  },
+  {
+   "id": "ec16.s53",
+   "hr": "Idem kući jer sam jako umoran.",
+   "en": "I'm going home because I'm very tired. (a man speaking)",
+   "taps": "|idem|kući|jer|sam|jako|umoran|||"
+  },
+  {
+   "id": "ec16.s54",
+   "hr": "Kasno je, ali ne idemo kući.",
+   "en": "It's late, but we're not going home.",
+   "taps": "je|kasno|ali||ne|idemo|kući"
+  },
+  {
+   "id": "ec16.s55",
+   "hr": "Pomažem mami jer je jako umorna.",
+   "en": "I'm helping Mom because she's very tired.",
+   "taps": "|pomažem|mami|jer|je|jako|umorna"
   }
  ],
  "exercises": [
@@ -2901,7 +2919,8 @@
     "smije"
    ],
    "answers": [
-    "Goran se smije."
+    "Goran se smije.",
+    "Smije se Goran."
    ],
    "explain": "pomagati, pripadati and smijati se take DL: Pomažem baki. Pas pripada Ani."
   },
@@ -2935,7 +2954,8 @@
    "kind": "translate",
    "en": "Goran is laughing.",
    "answers": [
-    "Goran se smije."
+    "Goran se smije.",
+    "Smije se Goran."
    ],
    "explain": "pomagati, pripadati and smijati se take DL: Pomažem baki. Pas pripada Ani."
   },
@@ -3643,7 +3663,11 @@
    "en": "Thanks for the coffee.",
    "answers": [
     "Hvala na kavi.",
-    "Hvala za kavu."
+    "Hvala za kavu.",
+    "Hvala ti na kavi.",
+    "Hvala ti za kavu.",
+    "Hvala Vam na kavi.",
+    "Hvala Vam za kavu."
    ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
@@ -3789,7 +3813,11 @@
    "en": "Thanks for the help.",
    "answers": [
     "Hvala na pomoći.",
-    "Hvala za pomoć."
+    "Hvala za pomoć.",
+    "Hvala ti na pomoći.",
+    "Hvala ti za pomoć.",
+    "Hvala Vam na pomoći.",
+    "Hvala Vam za pomoć."
    ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
@@ -3935,7 +3963,11 @@
    "en": "Thanks for the present.",
    "answers": [
     "Hvala na poklonu.",
-    "Hvala za poklon."
+    "Hvala za poklon.",
+    "Hvala ti na poklonu.",
+    "Hvala ti za poklon.",
+    "Hvala Vam na poklonu.",
+    "Hvala Vam za poklon."
    ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
@@ -4082,7 +4114,11 @@
    "en": "Thanks for the message.",
    "answers": [
     "Hvala na poruci.",
-    "Hvala za poruku."
+    "Hvala za poruku.",
+    "Hvala ti na poruci.",
+    "Hvala ti za poruku.",
+    "Hvala Vam na poruci.",
+    "Hvala Vam za poruku."
    ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
@@ -4228,7 +4264,11 @@
    "en": "Thanks for lunch.",
    "answers": [
     "Hvala na ručku.",
-    "Hvala za ručak."
+    "Hvala za ručak.",
+    "Hvala ti na ručku.",
+    "Hvala ti za ručak.",
+    "Hvala Vam na ručku.",
+    "Hvala Vam za ručak."
    ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
@@ -5320,7 +5360,8 @@
    "answers": [
     "Doma sam.",
     "Ja sam doma.",
-    "Kod kuće sam."
+    "Kod kuće sam.",
+    "Ja sam kod kuće."
    ],
    "explain": "Going to a person takes DL, without u or na: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
@@ -6793,7 +6834,8 @@
    "kind": "translate",
    "en": "Who are you writing to? (to a friend)",
    "answers": [
-    "Kome pišeš?"
+    "Kome pišeš?",
+    "Komu pišeš?"
    ],
    "explain": "Whoever gets something stands in DL, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
   },
@@ -7894,7 +7936,9 @@
    "en": "Thanks for supper, Mom!",
    "answers": [
     "Hvala na večeri, mama!",
-    "Hvala za večeru, mama!"
+    "Hvala za večeru, mama!",
+    "Hvala ti na večeri, mama!",
+    "Hvala ti za večeru, mama!"
    ],
    "explain": "What you're thankful for takes na: Hvala na kavi. Hvala na pomoći."
   },
@@ -8000,9 +8044,501 @@
    "kind": "translate",
    "en": "I'm not at work anymore, I'm at home.",
    "answers": [
-    "Više nisam na poslu, doma sam."
+    "Više nisam na poslu, doma sam.",
+    "Više nisam na poslu, kod kuće sam."
    ],
    "explain": "Going to a person takes DL, without u or na: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s53",
+   "extra": true,
+   "id": "ec16.s53.meaning",
+   "kind": "meaning",
+   "prompt": "Idem kući jer sam jako umoran.",
+   "options": [
+    "I'm going home because I'm very tired. (a man speaking)",
+    "I'm at home because I'm very tired. (a man speaking)",
+    "I'm going home."
+   ],
+   "answer": "I'm going home because I'm very tired. (a man speaking)",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s53",
+   "extra": true,
+   "id": "ec16.s53.pick",
+   "kind": "pickForm",
+   "prompt": "Idem ___ jer sam jako umoran.",
+   "en": "I'm going home because I'm very tired. (a man speaking)",
+   "options": [
+    "kuća",
+    "kući",
+    "kuću"
+   ],
+   "answer": "kući",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s53",
+   "extra": true,
+   "id": "ec16.s53.fill",
+   "kind": "fill",
+   "prompt": "Idem ___ jer sam jako umoran.",
+   "en": "I'm going home because I'm very tired. (a man speaking)",
+   "hint": "kuća",
+   "answer": "kući",
+   "answers": [
+    "Idem kući jer sam jako umoran.",
+    "Idem doma jer sam jako umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s53",
+   "extra": true,
+   "id": "ec16.s53.spot",
+   "kind": "spot",
+   "prompt": "Idem kuću jer sam jako umoran.",
+   "en": "I'm going home because I'm very tired. (a man speaking)",
+   "tiles": [
+    "Idem",
+    "kuću",
+    "jer",
+    "sam",
+    "jako",
+    "umoran"
+   ],
+   "answer": "kuću",
+   "answers": [
+    "Idem kući jer sam jako umoran.",
+    "Idem doma jer sam jako umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s53",
+   "extra": true,
+   "id": "ec16.s53.build",
+   "kind": "build",
+   "en": "I'm going home because I'm very tired. (a man speaking)",
+   "tiles": [
+    "sam",
+    "jako",
+    "umoran",
+    "kući",
+    "jer",
+    "Idem",
+    "kuću"
+   ],
+   "answers": [
+    "Idem kući jer sam jako umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s53",
+   "extra": true,
+   "id": "ec16.s53.hear",
+   "kind": "hear",
+   "tiles": [
+    "kući",
+    "kuću",
+    "jako",
+    "Idem",
+    "umoran",
+    "jer",
+    "sam"
+   ],
+   "answers": [
+    "Idem kući jer sam jako umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s53",
+   "extra": true,
+   "id": "ec16.s53.translate",
+   "kind": "translate",
+   "en": "I'm going home because I'm very tired. (a man speaking)",
+   "answers": [
+    "Idem kući jer sam jako umoran.",
+    "Idem kući jer sam ja jako umoran.",
+    "Idem kući jer sam ja vrlo umoran.",
+    "Idem doma jer sam jako umoran.",
+    "Idem doma jer sam ja jako umoran.",
+    "Idem doma jer sam ja vrlo umoran.",
+    "Ja idem kući jer sam jako umoran.",
+    "Ja idem kući jer sam ja jako umoran.",
+    "Ja idem kući jer sam ja vrlo umoran.",
+    "Ja idem doma jer sam jako umoran.",
+    "Ja idem doma jer sam ja jako umoran.",
+    "Ja idem doma jer sam ja vrlo umoran.",
+    "Idem kući zato što sam jako umoran.",
+    "Idem kući zato što sam ja jako umoran.",
+    "Idem kući zato što sam ja vrlo umoran.",
+    "Idem doma zato što sam jako umoran.",
+    "Idem doma zato što sam ja jako umoran.",
+    "Idem doma zato što sam ja vrlo umoran.",
+    "Ja idem kući zato što sam jako umoran.",
+    "Ja idem kući zato što sam ja jako umoran.",
+    "Ja idem kući zato što sam ja vrlo umoran.",
+    "Ja idem doma zato što sam jako umoran.",
+    "Ja idem doma zato što sam ja jako umoran.",
+    "Ja idem doma zato što sam ja vrlo umoran.",
+    "Idem kući jer sam vrlo umoran.",
+    "Idem doma jer sam vrlo umoran.",
+    "Ja idem kući jer sam vrlo umoran.",
+    "Ja idem doma jer sam vrlo umoran.",
+    "Idem kući zato što sam vrlo umoran.",
+    "Idem doma zato što sam vrlo umoran.",
+    "Ja idem kući zato što sam vrlo umoran.",
+    "Ja idem doma zato što sam vrlo umoran."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s53",
+   "extra": true,
+   "id": "ec16.s53.speak",
+   "kind": "speak",
+   "answers": [
+    "Idem kući jer sam jako umoran"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s54",
+   "extra": true,
+   "id": "ec16.s54.meaning",
+   "kind": "meaning",
+   "prompt": "Kasno je, ali ne idemo kući.",
+   "options": [
+    "It's late, but we're not at home.",
+    "It's early, but we're not at home.",
+    "It's late, but we're not going home."
+   ],
+   "answer": "It's late, but we're not going home.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s54",
+   "extra": true,
+   "id": "ec16.s54.pick",
+   "kind": "pickForm",
+   "prompt": "Kasno je, ___ ne idemo kući.",
+   "en": "It's late, but we're not going home.",
+   "options": [
+    "ali",
+    "jer"
+   ],
+   "answer": "ali",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s54",
+   "extra": true,
+   "id": "ec16.s54.fill",
+   "kind": "fill",
+   "prompt": "Kasno je, ___ ne idemo kući.",
+   "en": "It's late, but we're not going home.",
+   "answer": "ali",
+   "answers": [
+    "Kasno je, ali ne idemo kući.",
+    "Kasno je, a ne idemo kući."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s54",
+   "extra": true,
+   "id": "ec16.s54.spot",
+   "kind": "spot",
+   "prompt": "Kasno je, jer ne idemo kući.",
+   "en": "It's late, but we're not going home.",
+   "tiles": [
+    "Kasno",
+    "je",
+    "jer",
+    "ne",
+    "idemo",
+    "kući"
+   ],
+   "answer": "jer",
+   "answers": [
+    "Kasno je, ali ne idemo kući.",
+    "Kasno je, a ne idemo kući."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s54",
+   "extra": true,
+   "id": "ec16.s54.build",
+   "kind": "build",
+   "en": "It's late, but we're not going home.",
+   "tiles": [
+    "idemo",
+    "ali",
+    "jer",
+    "kući",
+    "Kasno",
+    "ne",
+    "je"
+   ],
+   "answers": [
+    "Kasno je, ali ne idemo kući."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s54",
+   "extra": true,
+   "id": "ec16.s54.hear",
+   "kind": "hear",
+   "tiles": [
+    "ne",
+    "kući",
+    "je",
+    "jer",
+    "idemo",
+    "ali",
+    "Kasno"
+   ],
+   "answers": [
+    "Kasno je, ali ne idemo kući."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s54",
+   "extra": true,
+   "id": "ec16.s54.translate",
+   "kind": "translate",
+   "en": "It's late, but we're not going home.",
+   "answers": [
+    "Kasno je, ali ne idemo kući.",
+    "Kasno je, ali mi ne idemo kući.",
+    "Kasno je, ali ne idemo doma.",
+    "Kasno je, ali mi ne idemo doma.",
+    "Kasno je, a ne idemo kući.",
+    "Kasno je, a mi ne idemo kući.",
+    "Kasno je, a ne idemo doma.",
+    "Kasno je, a mi ne idemo doma."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec16.to-people"
+   ],
+   "sentence": "ec16.s54",
+   "extra": true,
+   "id": "ec16.s54.speak",
+   "kind": "speak",
+   "answers": [
+    "Kasno je ali ne idemo kući"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s55",
+   "extra": true,
+   "id": "ec16.s55.meaning",
+   "kind": "meaning",
+   "prompt": "Pomažem mami jer je jako umorna.",
+   "options": [
+    "Dad is helping me because I'm very tired.",
+    "I'm helping Mom because she's very tired.",
+    "Mom is helping me because I'm very tired."
+   ],
+   "answer": "I'm helping Mom because she's very tired.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s55",
+   "extra": true,
+   "id": "ec16.s55.pick",
+   "kind": "pickForm",
+   "prompt": "Pomažem ___ jer je jako umorna.",
+   "en": "I'm helping Mom because she's very tired.",
+   "options": [
+    "mama",
+    "mami",
+    "mamu"
+   ],
+   "answer": "mami",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s55",
+   "extra": true,
+   "id": "ec16.s55.fill",
+   "kind": "fill",
+   "prompt": "Pomažem ___ jer je jako umorna.",
+   "en": "I'm helping Mom because she's very tired.",
+   "hint": "mama",
+   "answer": "mami",
+   "answers": [
+    "Pomažem mami jer je jako umorna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s55",
+   "extra": true,
+   "id": "ec16.s55.spot",
+   "kind": "spot",
+   "prompt": "Pomažem mamu jer je jako umorna.",
+   "en": "I'm helping Mom because she's very tired.",
+   "tiles": [
+    "Pomažem",
+    "mamu",
+    "jer",
+    "je",
+    "jako",
+    "umorna"
+   ],
+   "answer": "mamu",
+   "answers": [
+    "Pomažem mami jer je jako umorna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s55",
+   "extra": true,
+   "id": "ec16.s55.build",
+   "kind": "build",
+   "en": "I'm helping Mom because she's very tired.",
+   "tiles": [
+    "je",
+    "mami",
+    "jer",
+    "Pomažem",
+    "mamu",
+    "umorna",
+    "jako"
+   ],
+   "answers": [
+    "Pomažem mami jer je jako umorna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s55",
+   "extra": true,
+   "id": "ec16.s55.hear",
+   "kind": "hear",
+   "tiles": [
+    "je",
+    "Pomažem",
+    "umorna",
+    "jako",
+    "jer",
+    "mamu",
+    "mami"
+   ],
+   "answers": [
+    "Pomažem mami jer je jako umorna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s55",
+   "extra": true,
+   "id": "ec16.s55.translate",
+   "kind": "translate",
+   "en": "I'm helping Mom because she's very tired.",
+   "answers": [
+    "Pomažem mami jer je jako umorna.",
+    "Ja pomažem mami jer je jako umorna.",
+    "Pomažem mami zato što je jako umorna.",
+    "Ja pomažem mami zato što je jako umorna.",
+    "Pomažem mami jer je vrlo umorna.",
+    "Ja pomažem mami jer je vrlo umorna.",
+    "Pomažem mami zato što je vrlo umorna.",
+    "Ja pomažem mami zato što je vrlo umorna."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec16.verbs-to"
+   ],
+   "sentence": "ec16.s55",
+   "extra": true,
+   "id": "ec16.s55.speak",
+   "kind": "speak",
+   "answers": [
+    "Pomažem mami jer je jako umorna"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
   }
  ],
  "forms": {
@@ -8586,6 +9122,36 @@
     "DL sg"
    ]
   ],
+  "umoran": [
+   [
+    "umoran",
+    "masc"
+   ],
+   [
+    "umorna",
+    "fem"
+   ],
+   [
+    "umorno",
+    "neut"
+   ],
+   [
+    "umorni",
+    "masc before a noun, or plural (men or mixed)"
+   ],
+   [
+    "umornu",
+    "fem A"
+   ],
+   [
+    "umornog",
+    "A, male person or animal"
+   ],
+   [
+    "umorne",
+    "plural (only women)"
+   ]
+  ],
   "biti": [
    [
     "biti",
@@ -9002,13 +9568,15 @@
    "form": "pomaže",
    "lemma": "pomagati",
    "en": "to help",
-   "show": "pomagati (pomaže)"
+   "show": "pomagati (pomaže)",
+   "stress": 3
   },
   {
    "form": "pomažem",
    "lemma": "pomagati",
    "en": "to help",
-   "show": "pomagati (pomaže)"
+   "show": "pomagati (pomaže)",
+   "stress": 3
   },
   {
    "form": "pripada",

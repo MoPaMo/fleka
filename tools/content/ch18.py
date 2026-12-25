@@ -1,5 +1,5 @@
 """EC 18: that's ..., this and that, another one, I'd like, and tonight."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, phrases, show, verbs)
+from fleka import (J, LEX, BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, phrases, show, verbs)
 
 noun_a("jakna", "jaknu", "jakne", "jakni")
 for lemma, stem in [("ovaj", "ov"), ("taj", "t"), ("onaj", "on")]:
@@ -178,6 +178,10 @@ CH = chapter(18, [
       mean=["This cat sleeps on that table."]),
     X("Tko je na ovoj slici?", "Who's in this picture?", "ovu", bite=2, pick=("ovoj", ["ovoj", "ovu", "ovom"]), mean=["What's in that picture?"], wrong=["Što"]),
     X("Večeras želim pizzu.", "I'd like a pizza tonight.", "tonight ovu", mean=["I'd like soup tonight."], wrong=["pizza"], alt=["Želim večeras pizzu."]),
+    # Two sentences in one
+    J("Želim ovu jaknu, ali je preskupa.", "I want this jacket, but it's too expensive.", "ovu", "Želim ovu jaknu.", "Preskupa je.", pick=("ovu", ["ovu", "ova", "ovo"]), mean=["I want this jacket because it's cheap."]),
+    J("Večeras ne idemo van jer pada kiša.", "We're not going out tonight because it's raining.", "tonight", "Večeras ne idemo van.", "Pada kiša.", pick=("jer", ["jer", "ali", "ili"]), alt=["Ne idemo van večeras jer pada kiša.", "Večeras ne izlazimo jer pada kiša."], mean=["We're going out tonight, but it's raining."]),
+    J("Što želiš, ovu majicu ili onu?", "What do you want, this T-shirt or that one? (to a friend)", "ovu", pick=("onu", ["onu", "ona", "onaj"]), mean=["What do you want, this T-shirt or this jacket? (to a friend)"]),
 ], Story("Tko je to?", "Who's that?",
     L("baka", "Tko je to?", "Who's that?"),
     L("ana", "To sam ja, Ana! I Ivan.", "It's me, Ana! And Ivan."),
