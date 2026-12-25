@@ -77,7 +77,7 @@ CH = chapter(18, [
         q=Q("A car at the far end of the street:", ["onaj auto", "ovaj auto"], "onaj auto", "Far from you and me: onaj. For the feminine, it's ona.")),
       goal="Point things out"),
     P("ovu", "I'd like this one: ovu, ovog", "In the accusative and DL, they change like adjectives: ovu kavu, ovog psa, u ovoj kući. željeti (želi) is to want: Želim ovu majicu.",
-      T("**željeti (želi)** is *would like*. What you'd like is the object, so *this* takes the endings of the accusative: **-u** for feminine, **-og** for someone alive, and no change for things:",
+      T("**željeti (želi)** is *would like*. What you'd like is the object, so *this* takes the endings of the accusative: **-u** for feminine, **-og** for a man or an animal, and no change for things:",
         table=[["ov**a** majica", "Želim ov**u** majic**u**."], ["ov**aj** pas", "Vidim ov**og** ps**a**."], ["ov**aj** film", "Gledam ov**aj** film."]],
         q=Q("Želim ___ jaknu. (*jakna* is a jacket.)", ["ovu", "ova"], "ovu", "What you'd like is the object: ov**u** jakn**u**, like crven**u** jabuk**u**.", en="I'd like this jacket.")),
       BITE,

@@ -42,7 +42,7 @@ CH = chapter(28, [
         de="**wer, wen, wem**: tko, koga, kome.",
         q=Q("The answer will be *Goranu*. What's the question?", ["Kome pomažeš?", "Koga pomažeš?"], "Kome pomažeš?", "You help *to* someone: kome? Goran**u**.")),
       BITE,
-      T("**koga** is also the genitive, so you need it after kod, od and zbog. The small word always goes first. It can't wait until the end, as in *Who is it from?*",
+      T("**koga** is also the genitive, so you need it after kod, od and zbog. They always stand right before it. English can leave them until the end, as in *Who is it from?* Croatian can't:",
         table=[["**Od koga** je pismo?", "Who is the letter from?"], ["**Za koga** je kava?", "Who is the coffee for?"]],
         q=Q("*Whose place are you sleeping at?* ___ koga spavaš?", ["Kod", "U"], "Kod", "At someone's place: kod. Kod **koga**? Kod Ane.")),
       goal="Ask to whom"),

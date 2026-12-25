@@ -40,7 +40,7 @@ psa > zubara
 """)
 
 CH = chapter(20, [
-    P("of", "A glass of wine: of is an ending", "of is an ending, the genitive. Nouns in -a take -e, masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći.",
+    P("of", "A glass of wine: of is an ending", "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći.",
       T("The **genitive** (G) is a new case. Its first job is *of*, as in a glass *of* water. Croatian has no word for it, the ending does the job. Nouns in **-a** change to **-e**:",
         table=[["voda", "čaša vod**e**", "a glass of water"], ["kava", "šalica kav**e**", "a cup of coffee"],
                ["ulica", "kraj ulic**e**", "the end of the street"]],
@@ -52,7 +52,8 @@ CH = chapter(20, [
         table=[["vino", "čaša vin**a**", "a glass of wine"], ["film", "kraj film**a**", "the end of the movie"], ["telefon", "broj telefon**a**", "a phone number"]],
         q=Q("*centar* is the centre, *grad* a city. *The city centre*: centar ___.", ["grada", "grad"], "grada", "The centre *of* the city: grad**a**.")),
       T("That's the whole genitive for a single thing. Only feminine nouns without -a are different. They add **-i**, as they do in DL:",
-        table=[["ends in -a", "**-e**", "kava → kav**e**"], ["masculine", "add **-a**", "film → film**a**"], ["neuter", "**-a**", "vino → vin**a**"], ["feminine without -a", "add **-i**", "noć → noć**i**"]],
+        table=[["ends in -a", "**-e**", "kava → kav**e**"], ["other masculine", "add **-a**", "film → film**a**"],
+               ["neuter", "**-a**", "vino → vin**a**"], ["feminine without -a", "add **-i**", "noć → noć**i**"]],
         title="All the genitive endings",
         q=Q("*the end of love*: kraj ___. (ljubav)", ["ljubavi", "ljubava"], "ljubavi", "ljubav is feminine without -a, so it adds an -i.")),
       goal="Order a glass of wine"),

@@ -58,7 +58,7 @@ CH = chapter(15, [
       T("Two letters change before this -i. **k** becomes **c**, and **g** becomes **z**:",
         table=[["Rijeka", "u Rije**ci**"], ["Amerika", "u Ameri**ci**"], ["knjiga", "u knji**zi**"]],
         q=Q("*slika* is a picture. In the picture: na ___.", ["slici", "sliki"], "slici", "-ka becomes -ci, and -ga becomes -zi.")),
-      T("That's all of DL for a single thing. Feminine nouns take **-i**, also those without an -a, and all the others take **-u**:",
+      T("That's all of DL for a single thing. Nouns in **-a** and all other feminine nouns take **-i**. The rest take **-u**:",
         table=[["ends in -a", "**-i**", "škola → škol**i**"], ["feminine without -a", "add **-i**", "ljubav → ljubav**i**"], ["ends in a consonant", "add **-u**", "Zagreb → Zagreb**u**"], ["ends in -o or -e", "**-u**", "kino → kin**u**"]],
         title="All the DL endings",
         q=Q("*obitelj* is feminine without -a. *In the family*: u ___.", ["obitelji", "obitelju"], "obitelji", "All feminine nouns end in -i in DL, with or without an -a.")),
