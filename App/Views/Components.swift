@@ -762,29 +762,3 @@ struct LevelBadge: View {
         .accessibilityLabel("Level \(level.number), \(level.titleEn), \(level.toNext) XP to the next level")
     }
 }
-
-/// A stat in an outlined tile: icon, number and label.
-struct StatTile: View {
-    let icon: String
-    let value: String
-    let label: String
-    var color: Color = Theme.blueText
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 10) {
-            Image(systemName: icon)
-                .font(.title3.weight(.heavy))
-                .foregroundStyle(color)
-                .frame(width: 26)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(value).font(Theme.heading(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
-                    .lineLimit(1).minimumScaleFactor(0.7)
-                Text(label).font(Theme.font(14, .semibold, relativeTo: .caption)).foregroundStyle(Theme.inkSoft)
-                    .lineLimit(1).minimumScaleFactor(0.8)
-            }
-            Spacer(minLength: 0)
-        }
-        .card(padding: 12)
-        .accessibilityElement(children: .combine)
-    }
-}

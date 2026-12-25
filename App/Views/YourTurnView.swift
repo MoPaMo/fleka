@@ -1,7 +1,7 @@
 import SwiftUI
 import FlekaCore
 
-/// The last step of a chapter: you say or write something of your own. With a Gemini key it becomes a short chat, in which
+/// The last step of a chapter, and the writing tasks in Practice: you say or write something of your own. With a Gemini key it becomes a short chat, in which
 /// every answer is checked and Grandma asks back. Without one, you compare with an example.
 struct YourTurnView: View {
     let tasks: [WritingPrompt]
@@ -18,6 +18,8 @@ struct YourTurnView: View {
     @State private var failure: String?
     @State private var showExample = false
     @State private var showStart = false
+    /// You're having another go at your last answer, which has been counted already.
+    @State private var retrying = false
 
     /// One answer of yours, what was wrong with it, and what Grandma said to it.
     private struct Turn: Identifiable {
@@ -28,6 +30,10 @@ struct YourTurnView: View {
     }
 
     private var isOver: Bool { showExample || turns.count >= model.ownAnswers }
+    /// Until you start on the next answer, you can put the last one right.
+    private var canRetry: Bool {
+        !checking && (showExample || (trimmed.isEmpty && turns.last.map { !$0.result.isCorrect } ?? false))
+    }
     private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     var body: some View {
@@ -48,6 +54,7 @@ struct YourTurnView: View {
                             if let start = turns.last?.result.reply?.start, !start.isEmpty { self.start(start) }
                             AnswerField(text: $text, spoken: $spoken, enabled: !checking)
                         }
+                        if canRetry { textButton("Try again", action: retry) }
                         if checking { ReadingLine() }
                         if let failure {
                             Label(failure, systemImage: "exclamationmark.triangle.fill")
@@ -97,14 +104,19 @@ struct YourTurnView: View {
         if showStart {
             HintChips(hints: [words.trimmingCharacters(in: CharacterSet(charactersIn: " .…")) + " …"])
         } else {
-            Button("Give me a start") {
-                Haptics.tap()
-                withAnimation(.easeOut(duration: 0.1)) { showStart = true }
-            }
-            .font(Theme.font(15, .bold, relativeTo: .subheadline))
-            .foregroundStyle(Theme.blueText)
-            .disabled(checking)
+            textButton("Give me a start") { withAnimation(.easeOut(duration: 0.1)) { showStart = true } }
+                .disabled(checking)
         }
+    }
+
+    private func textButton(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(title) {
+            Haptics.tap()
+            action()
+        }
+        .font(Theme.font(15, .bold, relativeTo: .subheadline))
+        .foregroundStyle(Theme.blueText)
+        .frame(minHeight: 44)
     }
 
     private var buttons: some View {
@@ -116,7 +128,7 @@ struct YourTurnView: View {
                 Button("Check") { Task { await check() } }
                     .buttonStyle(ChunkyButtonStyle())
                     .disabled(trimmed.isEmpty || checking)
-                if !turns.isEmpty {
+                if !turns.isEmpty || retrying {
                     Button("Enough for today") { model.finishYourTurn() }
                         .buttonStyle(OutlineButtonStyle(text: Theme.inkSoft))
                         .disabled(checking)
@@ -150,7 +162,7 @@ struct YourTurnView: View {
                                                       words: Grading.words(store.progress.seenWords, vocabulary: model.vocabulary))
             let reply = result.reply.map { StoryLine(id: "reply\(turns.count)", hr: $0.hr, en: $0.en, who: "baka") }
             turns.append(Turn(id: turns.count, text: answer, result: result, reply: reply))
-            model.addOwnAnswer(xp: result.isCorrect ? 5 : 3, spoken: spoken)
+            count(xp: result.isCorrect ? 5 : 3)
             store.fileWriting(result.errors, prompt: task.id, analyzer: content.analyzer)
             store.markWritingDone(task.id)
             text = ""
@@ -169,8 +181,23 @@ struct YourTurnView: View {
         guard let task else { return }
         failure = nil
         showExample = true
-        model.addOwnAnswer(xp: 2, spoken: spoken)
+        count(xp: 2)
         store.markWritingDone(task.id)
+    }
+
+    /// XP for a new answer, not for another go at the same one.
+    private func count(xp: Int) {
+        if !retrying { model.addOwnAnswer(xp: xp, spoken: spoken) }
+        retrying = false
+    }
+
+    /// Takes your last answer back into the field, and what Grandma said to it off the screen.
+    private func retry() {
+        speaker.stop()
+        failure = nil
+        showStart = false
+        retrying = true
+        if showExample { showExample = false } else if let last = turns.popLast() { text = last.text }
     }
 
     /// Keeps the newest answer in view, once as it comes in and again when the layout has settled.

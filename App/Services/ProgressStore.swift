@@ -4,7 +4,7 @@ import WidgetKit
 
 /// What a lesson session plays: its exercises, plus the chapters that own their sentences and word forms.
 struct LessonPlan: Identifiable {
-    enum Kind { case lesson, review, mistakes, practice, test }
+    enum Kind { case lesson, review, practice, test }
 
     /// Where a passed test takes you, and how many mistakes end it.
     struct Jump: Equatable {
@@ -26,6 +26,8 @@ struct LessonPlan: Identifiable {
     var spotKey: String? = nil
     /// Set for a test: the locked step it opens.
     var jump: Jump? = nil
+    /// A writing task picked in Practice.
+    var prompt: WritingPrompt? = nil
 
     /// The chapter this step belongs to, and the step itself.
     var chapter: Chapter? { chapterID.flatMap { id in chapters.first { $0.id == id } } }
@@ -39,8 +41,9 @@ struct LessonPlan: Identifiable {
         if case let .story(story)? = pathStep { return story }
         return nil
     }
-    /// What to say or write, if this step is your turn.
+    /// What to say or write, if this is your turn.
     var tasks: [WritingPrompt]? {
+        if let prompt { return [prompt] }
         if case let .yourTurn(tasks)? = pathStep { return tasks }
         return nil
     }
@@ -89,7 +92,8 @@ struct LessonPlan: Identifiable {
     }
 
     static func review(_ chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary) -> LessonPlan? {
-        let exercises = LessonPlanner.review(chapters: chapters, memory: progress.memory, now: .now,
+        let exercises = LessonPlanner.review(chapters: chapters, memory: progress.memory,
+                                             mistakes: earlierMistakes(chapters, progress: progress), now: .now,
                                              seed: .random(in: 0...UInt64.max), learner: Learner(progress),
                                              vocabulary: vocabulary, speaking: speaking)
         guard !playable(exercises).isEmpty else { return nil }
@@ -97,12 +101,15 @@ struct LessonPlan: Identifiable {
                           chapterID: nil, step: nil)
     }
 
-    static func mistakes(_ chapters: [Chapter], progress: CourseProgress) -> LessonPlan? {
-        let exercises = LessonPlanner.mistakes(chapters: chapters, mistakes: progress.mistakes, seed: .random(in: 0...UInt64.max))
-            .filter { speaking || $0.stage < 3 }
-        guard !playable(exercises).isEmpty else { return nil }
-        return LessonPlan(kind: .mistakes, title: "Fix your mistakes", exercises: playable(exercises), chapters: chapters,
-                          chapterID: nil, step: nil)
+    /// The mistakes that come back in the next review.
+    static func earlierMistakes(_ chapters: [Chapter], progress: CourseProgress) -> [Exercise] {
+        LessonPlanner.earlierMistakes(chapters: chapters, progress: progress, now: .now, speaking: speaking, listening: Settings.listeningAllowed)
+    }
+
+    /// One writing task as a chat with Grandma. It's no step of the path, which stays where it is.
+    static func writing(_ prompt: WritingPrompt, in chapter: Chapter, chapters: [Chapter]) -> LessonPlan {
+        LessonPlan(kind: .practice, title: "Write", exercises: [], chapters: chapters.filter { $0.number <= chapter.number },
+                   chapterID: chapter.id, step: nil, prompt: prompt)
     }
 
     static func practice(_ kind: PracticeKind, chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary) -> LessonPlan? {
@@ -172,7 +179,6 @@ final class ProgressStore: ObservableObject {
         /// The chapter whose town stamp you just collected.
         let stampChapter: Int?
         let unlocks: [AchievementUnlock]
-        let monthly: MonthlyChallenge?
         /// Weak spots this lesson fixed, and ones it brought to light.
         var fixedSpots: [String] = []
         var foundSpots: [String] = []
@@ -182,7 +188,7 @@ final class ProgressStore: ObservableObject {
         var leveledUp: Bool { levelAfter.number > levelBefore.number }
     }
 
-    /// What the result screen shows after a mini-game or a writing task.
+    /// What the result screen shows after a mini-game.
     struct ActivityOutcome {
         let xp: Int
         let best: Int
@@ -192,7 +198,6 @@ final class ProgressStore: ObservableObject {
         let levelBefore: PlayerLevel
         let levelAfter: PlayerLevel
         let unlocks: [AchievementUnlock]
-        let monthly: MonthlyChallenge?
     }
 
     @Published private(set) var progress: CourseProgress
@@ -251,7 +256,6 @@ final class ProgressStore: ObservableObject {
         }
         let weakAfter = progress.weakSpots().map(\.key)
         let unlocks = progress.claimAchievements()
-        let monthly = progress.claimMonthlyBadge(now: .now)
         save()
         backUp()
         let after = model.plan.chapterID.map { progress.level($0) } ?? 0
@@ -270,13 +274,12 @@ final class ProgressStore: ObservableObject {
                            stampChapter: model.plan.chapter?.number ?? 3,
                            unlocks: [AchievementUnlock(achievementID: "perfect", title: "Flawless", icon: "sparkles", tier: 2,
                                                        detail: "Finish 10 lessons without a mistake")],
-                           monthly: nil,
                            kept: [Recall(day: CourseProgress.day(.now, .current), point: "ec05.no-change", gap: 16, knew: true, mode: .type)])
         }
         return Outcome(stepUnlocked: after > before, streakExtended: !practisedBefore, streak: progress.streak,
                        todayXP: today.xp, goal: progress.dailyGoal, quests: progress.quests(now: .now),
                        questsBefore: questsBefore, chestReady: progress.canOpenChest(now: .now), levelBefore: levelBefore,
-                       levelAfter: progress.playerLevel, stampChapter: stampChapter, unlocks: unlocks, monthly: monthly,
+                       levelAfter: progress.playerLevel, stampChapter: stampChapter, unlocks: unlocks,
                        fixedSpots: weakBefore.filter { !weakAfter.contains($0) },
                        foundSpots: weakAfter.filter { !weakBefore.contains($0) }, kept: kept)
     }
@@ -290,7 +293,7 @@ final class ProgressStore: ObservableObject {
         save()
     }
 
-    /// Books a mini-game or writing task: XP, streak, daily goal, bests and badges.
+    /// Books a mini-game or a round of Cyrillic: XP, streak, daily goal, bests and badges.
     func finishActivity(_ activity: Activity, score: Int, xp: Int) -> ActivityOutcome {
         let levelBefore = progress.playerLevel
         let practisedBefore = progress.practisedToday(now: .now)
@@ -298,13 +301,12 @@ final class ProgressStore: ObservableObject {
         let bestBefore = progress.counter(bestKey)
         progress.finishActivity(activity, score: score, xp: xp, now: .now)
         let unlocks = progress.claimAchievements()
-        let monthly = progress.claimMonthlyBadge(now: .now)
         save()
         backUp()
         let best = progress.counter(bestKey)
         return ActivityOutcome(xp: xp, best: best, newBest: (activity == .speed || activity == .sort) && score > bestBefore && score > 0,
                                streakExtended: !practisedBefore, streak: progress.streak, levelBefore: levelBefore,
-                               levelAfter: progress.playerLevel, unlocks: unlocks, monthly: monthly)
+                               levelAfter: progress.playerLevel, unlocks: unlocks)
     }
 
     // MARK: - Flags
@@ -498,7 +500,6 @@ final class ProgressStore: ObservableObject {
         demo.frozenDays = [CourseProgress.day(daysAgo(10), calendar)]
         demo.counters = ["perfect": 6, "spoken": 48, "bestCombo": 14, "reviews": 9, "fixed": 23,
                          "speedBest": 17, "speedRounds": 4, "sorted": 64, "sortBest": 18, "written": 3, "early": 1]
-        demo.monthlyBadges = ["2026-11"]
         if ProcessInfo.processInfo.arguments.contains("-demoFlags") {
             for (id, reason, note, typed) in [("ec05.s22.translate", ItemFlag.Reason.croatian, "Does anyone say this?", "Ana vidi magarca."),
                                               ("ec07.s26.translate", .answer, "", "Sutra dolazim natrag.")] {

@@ -9,7 +9,7 @@ struct JourneyView: View {
     @EnvironmentObject var router: AppRouter
     @State private var tipChapter: Chapter?
     @State private var stampChapter: Chapter?
-    @State private var showGuidebook = false
+    @State private var showGrammar = false
     @State private var currentY: CGFloat?
     @State private var viewport: CGFloat = 600
 
@@ -50,7 +50,7 @@ struct JourneyView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            JourneyTopBar(chapter: current?.chapter.number ?? chapters.last?.number ?? 1) { showGuidebook = true }
+            JourneyTopBar(chapter: current?.chapter.number ?? chapters.last?.number ?? 1) { showGrammar = true }
             if !content.news.isEmpty {
                 NewsCard(chapters: content.news) { withAnimation { content.news = [] } }
             }
@@ -64,7 +64,7 @@ struct JourneyView: View {
                                         .id(chapter.id)
                                 }
                             } header: {
-                                UnitBanner(unit: unit.id, name: unit.name, chapters: unit.chapters) { showGuidebook = true }
+                                UnitBanner(unit: unit.id, name: unit.name, chapters: unit.chapters) { showGrammar = true }
                                     .padding(.horizontal, 16)
                                     .padding(.top, 8)
                                     .padding(.bottom, 12)
@@ -125,7 +125,7 @@ struct JourneyView: View {
             })
             .presentationDetents([.medium])
         }
-        .sheet(isPresented: $showGuidebook) { GuidebookView(chapters: chapters) }
+        .sheet(isPresented: $showGrammar) { GrammarBookView(section: .chapters) }
     }
 
     /// Scrolls to the chapter first (so it's loaded), then centres the step.
@@ -277,7 +277,7 @@ struct CurrentNodeY: PreferenceKey {
 
 struct JourneyTopBar: View {
     let chapter: Int
-    let openGuidebook: () -> Void
+    let openGrammar: () -> Void
     @EnvironmentObject var store: ProgressStore
     @EnvironmentObject var router: AppRouter
 
@@ -287,14 +287,14 @@ struct JourneyTopBar: View {
         let streak = progress.currentStreak(now: .now)
         let practised = progress.practisedToday(now: .now)
         HStack(spacing: 0) {
-            Button(action: openGuidebook) {
+            Button(action: openGrammar) {
                 HStack(spacing: 8) {
                     Image("FlagHR").resizable().scaledToFit().frame(width: 34, height: 34)
                     Text("EC \(chapter)").foregroundStyle(Theme.inkSoft)
                 }
             }
             .frame(maxWidth: .infinity)
-            .accessibilityLabel("Croatian, chapter \(chapter). Opens the guidebook")
+            .accessibilityLabel("Croatian, chapter \(chapter). Opens the grammar")
             Button { router.tab = .quests } label: {
                 HStack(spacing: 5) {
                     Image("Flame")
@@ -345,12 +345,12 @@ struct JourneyTopBar: View {
 
 // MARK: - Banner and dividers
 
-/// "UNIT 2 · EC 10–19 / Zagreb → Rab", in the unit's colour, with the guidebook on the right.
+/// "UNIT 2 · EC 10–19 / Zagreb → Rab", in the unit's colour, with the grammar on the right.
 struct UnitBanner: View {
     let unit: Int
     let name: String
     let chapters: [Chapter]
-    let guidebook: () -> Void
+    let grammar: () -> Void
 
     var body: some View {
         let numbers = chapters.map(\.number)
@@ -370,14 +370,14 @@ struct UnitBanner: View {
             .padding(.vertical, 14)
             .frame(maxWidth: .infinity, alignment: .leading)
             Rectangle().fill(Color.black.opacity(0.16)).frame(width: 2)
-            Button(action: guidebook) {
+            Button(action: grammar) {
                 Image(systemName: "list.bullet.rectangle.portrait.fill")
                     .font(.system(size: 26, weight: .bold))
                     .foregroundStyle(.white)
                     .frame(width: 70)
                     .frame(maxHeight: .infinity)
             }
-            .accessibilityLabel("Guidebook for unit \(unit)")
+            .accessibilityLabel("Grammar for unit \(unit)")
         }
         .fixedSize(horizontal: false, vertical: true)
         .background(

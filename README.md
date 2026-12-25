@@ -22,7 +22,7 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 - After you've picked a new form, you type it: the sentence has a gap and names the word to start from (*brat* → *bratu*). A wrong ending is a mistake, never a typo; only slips in the rest of the word are forgiven.
 - "Is there a mistake?" wants the wrong word corrected, and about one sentence in four has nothing wrong with it.
 - The app makes two kinds of item itself (`Chapter.withSpokenItems`): a meaning to catch by ear alone, and a sentence to say with only the English on screen. Every lesson ends with one of its sentences said aloud; more speaking comes in the second practice round and in reviews.
- Then it's your turn: you say or write something of your own, Gemini checks it, and Grandma asks back. The next chapter opens without these two.
+ Then it's your turn: you say or write something of your own, Gemini checks it, and Grandma asks back. Practice → Write opens the same chat for any task. The next chapter opens without these two.
 - Under a wrong answer, "Explain my mistake" asks Gemini what's wrong with it (`Explaining.swift`); the rule and the examples below come from the course. Wrong explanations can be reported, Fleka's as well as Gemini's: they go to Settings → Flagged items (`Flags.swift`).
 - Rules that are due come first on the path: once eight are, or one has waited for a week, a review of eight rules is the next step, once a day at most (`CourseProgress.reviewIsNext`). Opening a rule's card before you answer counts as help. `CourseProgress.recalls` logs whether you still knew each rule you met again.
 - Longer sentences are two shorter ones joined by *ali*, *a*, *jer* or *ili* (`J` in `tools/content/fleka.py`), and every way to say the parts counts. From EC 10 on, a practice round has two at least.
@@ -33,10 +33,11 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 - A word can have a second meaning (`senses` in `tools/content/ch22.py`): a tap on *mi* says "we" in one sentence and "to me" in another.
 - A chapter opens once the one before it is practised. Jumping ahead takes a test on everything in between, with a few hearts.
 - `tools/check/cards.py` finds words that no card has explained, `tools/check/order.py` forms that come before their lesson, `tools/check/dictionary.py` checks every word and form against open Croatian dictionaries, and `CurriculumTests` walks through the whole course as a learner would.
+- A review takes on up to eight due rules. Up to four of your mistakes from earlier days come with it, in place of second questions on the same rules (`LessonPlanner.review`).
 
-## The grammar book
+## The grammar page
 
-Practice → Grammar tables holds every declension, conjugation and rule on 20 pages, apart from the chapters. It's written in `tools/content/grammar.py` and comes with the course, so new tables need no app update.
+Practice → Grammar has three parts: the rules you've learned, weakest first; every table by topic; every card by chapter. The path opens it at the chapters. The tables hold every declension, conjugation and rule on 20 pages. They're written in `tools/content/grammar.py` and come with the course, so new tables need no app update.
 
 - A cell ending in `@35` comes in EC 35 and stays grey until you open that chapter.
 - "Test me" covers a table: say the form, then tap to check.

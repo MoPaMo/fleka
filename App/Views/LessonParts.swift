@@ -2,7 +2,7 @@ import SwiftUI
 import FlekaCore
 
 /// Teaching cards: a pattern to look at, a question, the rule in plain words. A lesson shows one bite's cards
-/// at a time; opened from the light bulb or the guidebook, it shows them all.
+/// at a time; opened from the light bulb or the grammar page, it shows them all.
 struct TeachView: View {
     let point: GrammarPoint
     /// The cards of this bite; nil shows every card.

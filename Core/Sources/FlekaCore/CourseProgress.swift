@@ -98,7 +98,7 @@ public struct DayStats: Codable, Sendable, Equatable {
     public var reviews = 0
     public var newPoints = 0
     public var spoken = 0
-    /// Mini-games and writing tasks.
+    /// Mini-games.
     public var games = 0
 
     public init() {}
@@ -177,7 +177,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
     public var stamps: [String: String] = [:]
     /// Days a streak freeze covered.
     public var frozenDays: Set<String> = []
-    /// Months whose challenge you finished, as "2026-12".
+    /// Months whose challenge you finished, as "2026-12". There is no such challenge any more; the badges stay on file.
     public var monthlyBadges: Set<String> = []
     /// Your wrong answers with their causes, oldest first.
     public var errorLog: [ErrorEntry] = []
@@ -450,7 +450,8 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         stats.xp += gained
         stats.lessons += 1
         stats.bestCombo = max(stats.bestCombo, summary.bestCombo)
-        if summary.accuracy >= 0.9 { stats.goodLessons += 1 }
+        // Your own sentences aren't scored.
+        if summary.accuracy >= 0.9, summary.written == 0 { stats.goodLessons += 1 }
         if summary.isReview { stats.reviews += 1 }
         stats.newPoints += newPoints
         stats.spoken += summary.spoken
@@ -509,7 +510,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         bestStreak = max(bestStreak, streak)
     }
 
-    /// Keeps about a year of days for the streak calendar and the monthly challenge.
+    /// Keeps about a year of days for the streak and the activity chart.
     mutating func pruneDays(now: Date, calendar: Calendar) {
         if days.count > 400 {
             for key in days.keys.sorted().prefix(days.count - 370) { days.removeValue(forKey: key) }
@@ -532,7 +533,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
             Quest(id: "lessons2", title: "Finish 2 lessons", target: 2, progress: stats.lessons),
             Quest(id: "combo8", title: "Get 8 right in a row", target: 8, progress: stats.bestCombo),
             Quest(id: "good", title: "Score 90% or more in a lesson", target: 1, progress: stats.goodLessons),
-            Quest(id: "review", title: "Do a review or fix your mistakes", target: 1, progress: stats.reviews),
+            Quest(id: "review", title: "Do a review", target: 1, progress: stats.reviews),
             Quest(id: "speak", title: "Say 3 sentences out loud", target: 3, progress: stats.spoken),
             Quest(id: "new", title: "Learn a new grammar point", target: 1, progress: stats.newPoints),
             Quest(id: "lessons3", title: "Finish 3 lessons", target: 3, progress: stats.lessons),

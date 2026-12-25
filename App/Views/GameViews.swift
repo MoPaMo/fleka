@@ -542,7 +542,6 @@ struct GameResultView: View {
                             LevelUpCard(level: outcome.levelAfter)
                         }
                         if !outcome.unlocks.isEmpty { UnlockList(unlocks: outcome.unlocks) }
-                        if let monthly = outcome.monthly { MonthlyBadgeCard(challenge: monthly) }
                     } else {
                         Text("Answer at least one to count it for your streak.")
                             .font(Theme.font(16, .semibold, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)

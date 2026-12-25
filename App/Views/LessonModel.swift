@@ -533,7 +533,7 @@ final class LessonModel: ObservableObject {
         var summary = LessonSummary(chapterID: plan.chapterID, step: plan.step, xp: xp,
                       results: Blame.results(counted),
                       seen: failed ? [] : seenNow, introduced: introducedNow, bestCombo: bestCombo, accuracy: accuracy,
-                      isReview: plan.kind != .lesson || plan.reviewed != nil, spoken: spoken, missed: isStory ? [] : wrong, correct: isStory ? [] : rightFirstTime,
+                      isReview: (plan.kind != .lesson && plan.tasks == nil) || plan.reviewed != nil, spoken: spoken, missed: isStory ? [] : wrong, correct: isStory ? [] : rightFirstTime,
                       perfect: isPerfect, chapterSteps: plan.chapterSteps)
         summary.attempts = counted
         summary.sentences = practised
