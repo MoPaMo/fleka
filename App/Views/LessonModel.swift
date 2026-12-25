@@ -175,7 +175,7 @@ final class LessonModel: ObservableObject {
     }
     var isShowingFeedback: Bool { if case .feedback = phase { return true }; return false }
     var progress: Double {
-        if let story = plan.story { return Double(storyLine) / Double(max(1, story.lines.count)) }
+        if let story = plan.story { return Double(storyLine) / Double(max(1, story.steps)) }
         if plan.tasks != nil { return Double(written) / Double(ownAnswers) }
         return queue.isEmpty ? 1 : Double(index) / Double(queue.count)
     }
@@ -382,26 +382,26 @@ final class LessonModel: ObservableObject {
             seenNow.formUnion(vocabulary.lemmas(in: line.hr, senses: line.senses))
         }
         storyLine += 1
-        if storyLine >= story.lines.count {
+        if storyLine >= story.steps {
             xp += 5
             phase = .finished
         }
     }
 
-    /// Books the answer to a question in the story.
-    func answerStory(_ line: StoryLine, picked: String) {
-        guard let ask = line.ask, !rightFirstTime.contains(line.id), !missed.contains(line.id) else { return }
-        if picked == ask.answer {
+    /// Books the answer to something you did in the story; only the first answer counts.
+    func answerStory(_ id: String, right: Bool) {
+        guard !rightFirstTime.contains(id), !missed.contains(id) else { return }
+        if right {
             combo += 1
             bestCombo = max(bestCombo, combo)
             xp += 2
             firstTryCorrect += 1
-            rightFirstTime.insert(line.id)
+            rightFirstTime.insert(id)
             SoundFX.shared.play(.correct)
             Haptics.success()
         } else {
             combo = 0
-            missed.insert(line.id)
+            missed.insert(id)
             SoundFX.shared.play(.wrong)
             Haptics.error()
         }

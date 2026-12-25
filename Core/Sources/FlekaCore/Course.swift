@@ -144,20 +144,47 @@ public struct Word: Codable, Sendable, Equatable, Hashable {
     }
 }
 
-/// A few lines with Fleka, Ana, Ivan and Grandma, and a question here and there.
+/// A few lines with Fleka, Ana, Ivan and Grandma, a question here and there, and a picture before and after.
 public struct Story: Codable, Sendable, Equatable {
     public let title: String
     public let en: String
     public let lines: [StoryLine]
+    /// The picture of where it starts. It gives none of the answers away.
+    public var scene: String? = nil
+    /// The picture of how it turned out, for after the last question.
+    public var ending: String? = nil
+    /// The two things to do after the last line.
+    public var gaps: StoryGaps? = nil
+    public var order: StoryOrder? = nil
 
-    public var questions: Int { lines.filter { $0.ask != nil }.count }
+    /// Screens of the story: its lines, then the tasks after them.
+    public var steps: Int { lines.count + (gaps == nil ? 0 : 1) + (order == nil ? 0 : 1) }
+    /// Everything you answer, on a line or after the last one.
+    public var questions: Int { lines.filter(\.hasTask).count + steps - lines.count }
+}
+
+/// Sentences with one word missing each, and the words to fill them from.
+public struct StoryGaps: Codable, Sendable, Equatable {
+    public struct Sentence: Codable, Sendable, Equatable {
+        public let before: String
+        public let answer: String
+        public let after: String
+    }
+    public let sentences: [Sentence]
+    public let bank: [String]
+}
+
+/// Things the story said, to put back in its order.
+public struct StoryOrder: Codable, Sendable, Equatable {
+    public let events: [String]
+    public let shown: [String]
 }
 
 public struct StoryLine: Codable, Sendable, Equatable, Identifiable {
     public let id: String
     public let hr: String
     public let en: String
-    /// ana, ivan, baka, fleka, goran, ivana or luka; nil is the narrator.
+    /// ana, ivan, baka, fleka, goran, ivana, luka, marko, petra, djed, maja, mama, tata, josip or nika; nil is the narrator.
     public let who: String?
     /// A question about what you've just read.
     public let ask: TeachQuestion?
@@ -171,6 +198,38 @@ public struct StoryLine: Codable, Sendable, Equatable, Identifiable {
         self.en = en
         self.who = who
         ask = nil
+    }
+    /// At most one of these or `ask`: each line has one thing to do, if any.
+    public var tap: Tap? = nil
+    public var build: Build? = nil
+    public var ending: Ending? = nil
+    /// The question's line is heard first and read once you've answered.
+    public var listen: Bool? = nil
+
+    public var hasTask: Bool { ask != nil || tap != nil || build != nil || ending != nil }
+
+    /// "Tap the word that means …".
+    public struct Tap: Codable, Sendable, Equatable {
+        public let en: String
+        public let answer: String
+    }
+
+    /// Put the line together from tiles; `accept` is every right order, words joined by spaces.
+    public struct Build: Codable, Sendable, Equatable {
+        public let tiles: [String]
+        public let accept: [String]
+
+        public func accepts(_ words: [String]) -> Bool {
+            let given = words.joined(separator: " ").lowercased()
+            return accept.contains { $0.lowercased() == given }
+        }
+    }
+
+    /// How does the line end?
+    public struct Ending: Codable, Sendable, Equatable {
+        public let start: String
+        public let answer: String
+        public let options: [String]
     }
 }
 

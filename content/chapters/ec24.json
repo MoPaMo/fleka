@@ -13,7 +13,8 @@
    "teach": [
     {
      "text": [
-      "Croatian has one past tense for *slept*, *was sleeping* and *has slept*. It comes in two parts:"
+      "The past has **two parts**. The first is a helper, **je**. The second is the verb without its -ti, plus an ending. For a woman, that's **-la**.",
+      "There's only one past for *slept*, *was sleeping* and *has slept*:"
      ],
      "table": [
       [
@@ -23,6 +24,10 @@
       [
        "Ana **je** spava**la**.",
        "Ana slept."
+      ],
+      [
+       "Ana **je** pjeva**la**.",
+       "Ana was singing."
       ]
      ],
      "question": {
@@ -39,7 +44,7 @@
     },
     {
      "text": [
-      "That was Ana. For a man, it's **-o**:"
+      "The verb copies the person, like an adjective. For a man, the ending is **-o**:"
      ],
      "table": [
       [
@@ -65,7 +70,7 @@
     },
     {
      "text": [
-      "**je** goes second as always. With **jučer** (yesterday) in front: **Jučer je** Ana radila."
+      "The helper **je** goes second, as always. The other part can stand further back: **Jučer je** Ana radila. Ana worked yesterday."
      ],
      "question": {
       "prompt": "*Radila je.* Who worked?",
@@ -88,7 +93,7 @@
    "teach": [
     {
      "text": [
-      "The helpers are old friends: **sam, si, je, smo, ste**. And the verb gives away who is speaking:"
+      "For *I* and *you*, the helper changes. You know the forms from *to be*: **sam, si, smo, ste**. The verb still copies the person. A man says **-o** about himself, a woman **-la**:"
      ],
      "table": [
       [
@@ -115,7 +120,7 @@
     },
     {
      "text": [
-      "Several people get **-li**, and only women **-le**. It's the same as in Gladn**i** smo, gladn**e** smo:"
+      "For several people, the verb ends in **-li**. If they're all women, it's **-le**. You know that choice from Gladn**i** smo and Gladn**e** smo:"
      ],
      "table": [
       [
@@ -143,7 +148,7 @@
     },
     {
      "text": [
-      "The helper for *they* is **su**: Ana i Ivan **su** plesali."
+      "The helper for *they* is **su**: Ana i Ivan **su** plesali. Ana and Ivan danced."
      ],
      "question": {
       "prompt": "Goran i Luka ___ čekali.",
@@ -167,7 +172,7 @@
    "teach": [
     {
      "text": [
-      "**biti** is perfectly regular: **bio, bila**. Verbs in **-jeti** only surprise you with him:"
+      "Most verbs just swap -ti for the ending, and so does **biti**. Verbs in **-jeti** are different for a man, where they end in **-io**. And **jesti** loses its -s-:"
      ],
      "table": [
       [
@@ -203,7 +208,7 @@
     },
     {
      "text": [
-      "The most common one is also the oddest: **ići** becomes **išao, išla**. Verbs in -ći like an extra **-a-** for him:"
+      "Verbs in **-ći** have no -ti to take off, so learn their past as a pair. For a man, there's an extra **-a-** before the -o:"
      ],
      "table": [
       [
@@ -238,7 +243,7 @@
    "teach": [
     {
      "text": [
-      "*Not* melts into the helper. You know the result:"
+      "For *not*, only the helper changes: sam becomes **nisam**, je becomes **nije**. The verb stays as it is:"
      ],
      "table": [
       [
@@ -266,7 +271,7 @@
     },
     {
      "text": [
-      "With **nikad**, you still need the *not*: Nikad **nisam** bio u Zagrebu."
+      "**nikad** still needs a *not* after it. In the past, that's the helper: Nikad **nisam** bio u Zagrebu."
      ],
      "question": {
       "prompt": "A woman has never been to Split: Nikad nisam ___ u Splitu.",
@@ -289,7 +294,7 @@
    "teach": [
     {
      "text": [
-      "When little words meet, the helper goes first:"
+      "The helper goes second, and so do te, im and the other little words. When they meet, **sam, si, smo, ste** and **su** go first:"
      ],
      "table": [
       [
@@ -313,7 +318,7 @@
     },
     {
      "text": [
-      "Only **je** is modest and lets the others pass. You've seen that in Hladno **mi je**:"
+      "**je** does the opposite and goes **last**, after me, te, ga or joj. You've seen that in Hladno **mi je**:"
      ],
      "table": [
       [
@@ -338,7 +343,7 @@
     },
     {
      "text": [
-      "And next to **se**, je gives up altogether: Goran **se** brijao. No je at all!"
+      "After **se**, the helper je drops out: Goran **se** brijao. Goran was shaving. That only happens to je. With sam it stays: Brijao **sam se**."
      ],
      "question": {
       "prompt": "*Ana was afraid of the dog.*",
@@ -361,7 +366,7 @@
    "teach": [
     {
      "text": [
-      "**Hladno je** has no he or she. In the past, it takes the neuter **bilo**:"
+      "**Hladno je** has no subject, so there's nobody to copy. The past then takes the neuter ending, **bilo**:"
      ],
      "table": [
       [
@@ -389,7 +394,7 @@
     },
     {
      "text": [
-      "But if there's a noun, the verb copies it: **Kiša je padala.** It was raining, *the rain fell*."
+      "If there's a noun as the subject, the verb copies that noun. *kiša* is feminine: **Kiša je padala.** It was raining."
      ],
      "question": {
       "prompt": "*snijeg* is masculine. Snijeg je ___.",
@@ -404,7 +409,7 @@
     },
     {
      "text": [
-      "**Nema** has its own past: **nije bilo**, with the same of-form after it."
+      "The past of **nema** is **nije bilo**. It never changes, and what was missing stands in the genitive, as before:"
      ],
      "table": [
       [
@@ -12500,7 +12505,11 @@
     "senses": {
      "nije": "nije³"
     },
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "last night",
+     "answer": "Sinoć"
+    }
    },
    {
     "id": "ec24.story2",
@@ -12518,7 +12527,8 @@
      ],
      "answer": "Ivan and Ana",
      "explain": "čeka**li smo**: we."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec24.story3",
@@ -12527,7 +12537,23 @@
     "senses": {
      "je": "je³"
     },
-    "who": "baka"
+    "who": "baka",
+    "build": {
+     "tiles": [
+      "u",
+      "Fleka",
+      "bila",
+      "ribu",
+      "spavao",
+      "kuhinji",
+      "mojoj",
+      "je"
+     ],
+     "accept": [
+      "Fleka je spavao u mojoj kuhinji",
+      "Fleka je u mojoj kuhinji spavao"
+     ]
+    }
    },
    {
     "id": "ec24.story4",
@@ -12536,7 +12562,16 @@
     "senses": {
      "je": "je³"
     },
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "Što je",
+     "answer": "radio?",
+     "options": [
+      "radili?",
+      "radila?",
+      "radio?"
+     ]
+    }
    },
    {
     "id": "ec24.story5",
@@ -12582,6 +12617,46 @@
      "nije": "nije³"
     }
    }
-  ]
+  ],
+  "scene": "ec24-scene",
+  "ending": "ec24-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Fleka nije",
+     "answer": "bio",
+     "after": " doma."
+    },
+    {
+     "before": "Fleka je",
+     "answer": "jeo",
+     "after": " ribu."
+    },
+    {
+     "before": "Fleka se nije",
+     "answer": "bojao",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "jeo",
+    "bojao",
+    "bila",
+    "radio",
+    "bio"
+   ]
+  },
+  "order": {
+   "events": [
+    "Čekali smo ga do ponoći!",
+    "Što je radio?",
+    "Bilo nam je hladno, a on je jeo ribu!"
+   ],
+   "shown": [
+    "Bilo nam je hladno, a on je jeo ribu!",
+    "Čekali smo ga do ponoći!",
+    "Što je radio?"
+   ]
+  }
  }
 }

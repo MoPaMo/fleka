@@ -17,6 +17,7 @@ struct FlekaApp: App {
             RootView()
                 .environmentObject(content)
                 .environmentObject(speaker)
+                .environmentObject(speaker.supertonic)
                 .environmentObject(store)
                 .environmentObject(router)
                 .tint(Theme.blue)

@@ -82,7 +82,7 @@ public enum AnswerFlag: Sendable, Equatable {
     case wordOrder(expected: String)
 }
 
-/// The right word in the wrong form: "kava is the dictionary form. You need the object form: kavu."
+/// The right word in the wrong form: "kava is the dictionary form. You need the accusative: kavu."
 public struct Diagnosis: Sendable, Equatable {
     public let typed: String
     public let typedTags: String
@@ -100,17 +100,17 @@ public struct Diagnosis: Sendable, Equatable {
     static func name(_ tags: String) -> String { names[tags] ?? tags }
 
     static let names: [String: String] = [
-        "N sg": "the dictionary form", "N/A sg": "the dictionary form", "A sg": "the object form", "A/G sg": "the form in -a",
-        "DL sg": "the form for *where* and *to whom*", "G sg": "the *of* form",
+        "N sg": "the dictionary form", "N/A sg": "the dictionary form", "A sg": "the accusative", "A/G sg": "the form in -a",
+        "DL sg": "the dative/locative (DL)", "G sg": "the genitive",
         "inf": "the dictionary form", "pres-1": "the *I* form", "pres-2": "the *you* form for a friend", "pres-3": "the *he/she* form",
         "pres-1pl": "the *we* form", "pres-2pl": "the polite *you* form", "pres-3pl": "the *they* form",
         "masc": "masculine", "fem": "feminine", "neut": "neuter", "neut, or plural (only women)": "neuter",
-        "masc before a noun, or plural (men or mixed)": "the form with -i", "fem A": "the feminine object form",
-        "A, male person or animal": "the object form for someone alive", "plural (only women)": "the form for several women",
+        "masc before a noun, or plural (men or mixed)": "the form with -i", "fem A": "the feminine accusative",
+        "A, male person or animal": "the accusative for someone alive", "plural (only women)": "the form for several women",
         "fem DL": "the form with -oj", "masc or neut DL": "the form with -om", "fem G": "the form with -e",
         "fem G, or plural (only women)": "the form with -e", "neut, or fem G": "the form with -e",
         "neut, fem G, or plural (only women)": "the form with -e", "A, male person or animal, or G": "the form with -og",
-        "N": "the form for whoever does it", "A": "the object form", "DL": "the form for *to whom*",
+        "N": "the nominative", "A": "the accusative", "DL": "the dative/locative (DL)",
         "N/A pl": "the form for several", "fem G, or fem plural": "the form with -e", "neut, fem G, or fem plural": "the form with -e",
         "fem, or neut plural": "the form with -a", "past, he": "the past of a man", "past, she": "the past of a woman",
         "past, it": "the past of *it*", "past, men or mixed": "the past of several people", "past, women": "the past of several women",

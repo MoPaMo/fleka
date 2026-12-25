@@ -13,7 +13,8 @@
    "teach": [
     {
      "text": [
-      "*velik* is big, *nov* is new. What happens to them here?"
+      "Every noun has a **gender**: feminine, neuter or masculine. Its last letter tells you which. Nouns in **-a** are feminine.",
+      "An adjective copies the gender. With a feminine noun, it ends in **-a** too. *velik* is big, *nov* is new:"
      ],
      "table": [
       [
@@ -25,6 +26,11 @@
        "sob**a**",
        "Soba je velik**a**.",
        "The room is big."
+      ],
+      [
+       "majic**a**",
+       "Majica je nov**a**.",
+       "The T-shirt is new."
       ]
      ],
      "question": {
@@ -41,7 +47,7 @@
     },
     {
      "text": [
-      "With people, the ending even tells you who it is:"
+      "It works for people too. The ending already shows that it's a woman, so you leave out *she*:"
      ],
      "table": [
       [
@@ -74,7 +80,7 @@
    "teach": [
     {
      "text": [
-      "Now with nouns in **-o** and **-e**:"
+      "Nouns in **-o** and **-e** are **neuter**. The adjective ends in **-o** with both of them:"
      ],
      "table": [
       [
@@ -102,7 +108,7 @@
     },
     {
      "text": [
-      "**svjež** is fresh. After a letter like **ž**, that -o turns into **-e**. The others are č, ć, š, đ and j:"
+      "If an adjective ends in **č, ć, š, ž, đ** or **j**, its neuter form takes **-e** instead of -o. **svjež**, fresh, is one of them:"
      ],
      "examples": [
       "ec10.s16"
@@ -121,7 +127,7 @@
     },
     {
      "text": [
-      "On signs, you'll see neuter adjectives all by themselves:"
+      "Signs often have just one word, a neuter adjective. The *this is* before it is left out:"
      ],
      "examples": [
       "ec10.s20",
@@ -148,7 +154,7 @@
    "teach": [
     {
      "text": [
-      "The last group is the easiest:"
+      "Nouns that end in a **consonant** are **masculine**. After *je*, their adjective has **no ending**, so it looks just like in the dictionary:"
      ],
      "table": [
       [
@@ -175,7 +181,7 @@
     },
     {
      "text": [
-      "Same with people: **Visok je.** He's tall. And **tata** ends in -a, but he's a man, so: Tata je zdrav."
+      "It's the same with men: **Visok je.** He's tall. **tata** ends in -a, but he's a man, so his adjective has no ending either: Tata je zdrav."
      ],
      "examples": [
       "ec10.s28",
@@ -194,7 +200,7 @@
     },
     {
      "text": [
-      "**auto** is a rebel: it ends in -o but is masculine. Auto je **nov**."
+      "**auto** is an exception. It ends in -o, but it's masculine, so its adjective has no ending: Auto je **nov**."
      ],
      "examples": [
       "ec10.s30"
@@ -222,7 +228,7 @@
    "teach": [
     {
      "text": [
-      "Something is odd here. What?"
+      "A few nouns end in a consonant but are **feminine**. The noun doesn't show it, only the adjective does, with its **-a**. The most common are noć, obitelj, večer (evening), ljubav (love) and riječ (word):"
      ],
      "table": [
       [
@@ -237,13 +243,13 @@
       ]
      ],
      "question": {
-      "prompt": "Which gender is *noć*?",
+      "prompt": "*The word is new.* Riječ je ___.",
       "options": [
-       "masculine",
-       "feminine"
+       "nov",
+       "nova"
       ],
-      "answer": "feminine",
-      "explain": "It ends in a consonant but is feminine; the adjective gives it away. Others are večer (evening), ljubav (love) and riječ (word)."
+      "answer": "nova",
+      "explain": "riječ is one of the feminine nouns without -a, so the adjective gets its -a."
      },
      "compare": "**die** Nacht, **die** Liebe, **die** Familie: for these, German is a good guide."
     }
@@ -257,7 +263,7 @@
    "teach": [
     {
      "text": [
-      "Move the adjective in front of the noun:"
+      "An adjective can also stand **before** its noun, as in *a new car*. Feminine and neuter keep the endings you know. Only the masculine changes: it usually adds **-i**:"
      ],
      "table": [
       [
@@ -286,7 +292,7 @@
     },
     {
      "text": [
-      "You'll also see it without -i, as in *nov auto*. That isn't wrong, just less common. And **mali** has its -i everywhere: Stol je mali."
+      "You'll also hear it without the -i, as in *nov auto*. That isn't wrong, just less common. **mali** (small) is special, because it always has its -i: Stol je mali."
      ],
      "question": {
       "prompt": "*my little brother*",
@@ -308,7 +314,7 @@
    "teach": [
     {
      "text": [
-      "**jako** you know. Here are two more, and none of them care about gender:"
+      "Words for *how much* stand right before the adjective and **never change**. Only the adjective copies the noun. You know **jako**, very. **dosta** is *quite*, **strašno** is *terribly*:"
      ],
      "table": [
       [
@@ -332,7 +338,7 @@
     },
     {
      "text": [
-      "*Too* is **pre-** again, as in prevruće:"
+      "*Too* is **pre-** again, as in prevruće. It's glued to the front, and the ending still copies the noun:"
      ],
      "table": [
       [
@@ -11915,7 +11921,22 @@
     "id": "ec10.story1",
     "hr": "Kuća je velika i stara.",
     "en": "The house is big and old.",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "nov",
+      "lijepa",
+      "kuća",
+      "je",
+      "stara",
+      "velika",
+      "i"
+     ],
+     "accept": [
+      "kuća je velika i stara",
+      "kuća je stara i velika"
+     ]
+    }
    },
    {
     "id": "ec10.story2",
@@ -11931,13 +11952,18 @@
      ],
      "answer": "the room",
      "explain": "Soba je jako lijepa."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec10.story3",
     "hr": "Kuća je jako jeftina.",
     "en": "The house is very cheap.",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "cheap",
+     "answer": "jeftina"
+    }
    },
    {
     "id": "ec10.story4",
@@ -11959,7 +11985,16 @@
     "id": "ec10.story5",
     "hr": "Vlak dolazi svaki dan. Točno u ponoć.",
     "en": "A train comes every day. At exactly midnight.",
-    "who": "baka"
+    "who": "baka",
+    "ending": {
+     "start": "Vlak dolazi svaki dan. Točno",
+     "answer": "u ponoć.",
+     "options": [
+      "u sobu.",
+      "u ponoć.",
+      "na stol."
+     ]
+    }
    },
    {
     "id": "ec10.story6",
@@ -11976,6 +12011,48 @@
      "explain": "He sings along with the train."
     }
    }
-  ]
+  ],
+  "scene": "ec10-scene",
+  "ending": "ec10-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Kuća je",
+     "answer": "stara",
+     "after": "."
+    },
+    {
+     "before": "Stol je",
+     "answer": "nov",
+     "after": "."
+    },
+    {
+     "before": "Soba je",
+     "answer": "lijepa",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "skupa",
+    "nov",
+    "ponoć",
+    "stara",
+    "lijepa"
+   ]
+  },
+  "order": {
+   "events": [
+    "Soba je jako lijepa!",
+    "Kuća je jako jeftina.",
+    "Vlak dolazi svaki dan.",
+    "Fleka pjeva."
+   ],
+   "shown": [
+    "Vlak dolazi svaki dan.",
+    "Soba je jako lijepa!",
+    "Fleka pjeva.",
+    "Kuća je jako jeftina."
+   ]
+  }
  }
 }

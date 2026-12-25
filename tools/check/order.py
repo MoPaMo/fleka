@@ -30,6 +30,32 @@ LEMMAS = {"tvoj": "ec19.your-our", "vaš": "ec19.your-our", "naš": "ec19.your-o
 FINE = {("Jednu kavu, molim Vas.", "jednu"), ("Dobar dan! Jednu kavu, molim Vas.", "jednu")}
 
 
+def story_tasks(c):
+    """The Croatian you write or pick in a story after its lines: gap sentences with their bank, and the events."""
+    story, out = c.get("story", {}), []
+    if "gaps" in story:
+        for i, s in enumerate(story["gaps"]["sentences"]):
+            out.append({"id": f"{c['id']}.gap{i + 1}", "hr": f"{s['before']} {s['answer']}{s['after']}"})
+        out.append({"id": f"{c['id']}.bank", "hr": ", ".join(story["gaps"]["bank"])})
+    for i, event in enumerate(story.get("order", {}).get("events", [])):
+        out.append({"id": f"{c['id']}.order{i + 1}", "hr": event})
+    for line in story.get("lines", []):
+        if "build" in line:
+            out.append({"id": line["id"] + ".tiles", "hr": ", ".join(line["build"]["tiles"])})
+    return out
+
+
+def unmet(chapters):
+    """Story task words that no sentence or story line has shown by that chapter."""
+    met, problems = set(), []
+    for c in chapters:
+        for s in c["sentences"] + c.get("story", {}).get("lines", []):
+            met.update(t.lower() for t in WORD.findall(s["hr"]))
+        for s in story_tasks(c):
+            problems += [f"{s['id']}: '{t}' hasn't turned up yet" for t in WORD.findall(s["hr"]) if t.lower() not in met]
+    return problems
+
+
 def main():
     chapters = []
     for path in sorted(glob.glob(os.path.join(ROOT, "content", "chapters", "ec*.json"))):
@@ -55,7 +81,7 @@ def main():
         for e in c["exercises"]:
             have[e["sentence"]] = max(order[p] for p in e["points"])
         last = max(order[p["id"]] for p in c["grammarPoints"])
-        for s in c["sentences"] + c.get("story", {}).get("lines", []):
+        for s in c["sentences"] + c.get("story", {}).get("lines", []) + story_tasks(c):
             tokens, i = [t.lower() for t in WORD.findall(s["hr"])], 0
             while i < len(tokens):
                 size = next((n for n in range(4, 1, -1) if tuple(tokens[i:i + n]) in phrases), 0)
@@ -67,6 +93,7 @@ def main():
                 if needed > have.get(s["id"], last):
                     point = next(p for p, k in order.items() if k == needed)
                     problems.append(f"{s['id']} {s['hr']}: '{token}' is taught in {point}")
+    problems += unmet(chapters)
     for p in problems:
         print("::error::" + p if os.environ.get("CI") else p)
     print(f"{len(problems)} forms used before their lesson")

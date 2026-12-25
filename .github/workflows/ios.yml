@@ -60,6 +60,14 @@ jobs:
             build > build-device.log 2>&1 || (grep -E "error:" build-device.log | head -80; exit 1)
           test -d build/Build/Products/Release-iphoneos/Fleka.app
 
+      # iOS refuses an icon the Info.plist doesn't list, and you'd only find out by tapping it in Settings.
+      - name: Every icon in Settings is in the app
+        run: |
+          PLIST=build/Build/Products/Release-iphoneos/Fleka.app/Info.plist
+          for icon in $(grep -oE '"AppIcon[A-Za-z]+"' App/Views/IconPicker.swift | tr -d '"'); do
+            /usr/libexec/PlistBuddy -c "Print :CFBundleIcons:CFBundleAlternateIcons:$icon:CFBundleIconName" "$PLIST"
+          done
+
       # AltStore reads which app group the app and its widgets want from their signatures, then signs them again
       # with your Apple ID. An unsigned build would leave the widgets without your streak.
       - name: Embed entitlements (ad-hoc signature)

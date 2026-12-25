@@ -13,7 +13,7 @@
    "teach": [
     {
      "text": [
-      "Hello depends on the time of day:"
+      "The greeting depends on the time of day. *Good* is **dobar**, and like every adjective, it copies the word after it:"
      ],
      "table": [
       [
@@ -42,7 +42,7 @@
     },
     {
      "text": [
-      "And when you leave:"
+      "When you leave, it depends on who you're talking to. **Bok** is for friends, **Do viđenja** for everyone else:"
      ],
      "table": [
       [
@@ -84,7 +84,7 @@
    "teach": [
     {
      "text": [
-      "**ti** is for a friend, **vi** for several people, and for anyone you'd be polite to. The verb shows which:"
+      "Croatian has two words for *you*. **ti** is for one friend, and its verb ends in **-š**. **vi** is for several people, or for one person you're polite to. Its verb ends in **-te**:"
      ],
      "table": [
       [
@@ -112,7 +112,7 @@
     },
     {
      "text": [
-      "Like ja, the words ti and vi mostly stay out: **Kamo ideš?** is enough."
+      "Like ja, the words ti and vi mostly stay out, since the ending already shows them: **Kamo ideš?** is enough."
      ],
      "question": {
       "prompt": "*Kamo idete?* Who could you be asking?",
@@ -134,7 +134,7 @@
    "teach": [
     {
      "text": [
-      "You need two new forms of *to be*:"
+      "For *How are you?* you need the *you* forms of *to be*. They're **si** for a friend and **ste** to be polite:"
      ],
      "table": [
       [
@@ -185,7 +185,7 @@
    "teach": [
     {
      "text": [
-      "You already have the answer: **Zovem se** … And the question?"
+      "You know the answer, **Zovem se** … The question has the same verb with an ending for *you*, -š or -te. **kako** is *how*, so you ask: *How do you call yourself?*"
      ],
      "table": [
       [
@@ -236,7 +236,7 @@
    "teach": [
     {
      "text": [
-      "In a café, you name what you want. In which form?"
+      "In a café, you just name what you want. You leave out *I want*, but it's still the object, so it stands in the accusative:"
      ],
      "examples": [
       "ec12.s29",
@@ -256,7 +256,7 @@
     },
     {
      "text": [
-      "*Please* is **molim te** to a friend and **molim Vas** to everyone else."
+      "*Please* comes after it. It's **molim te** to a friend and **molim Vas** to everyone else."
      ],
      "question": {
       "prompt": "You order from a waiter.",
@@ -270,7 +270,7 @@
     },
     {
      "text": [
-      "The waiter brings it: **Izvolite!** You say: **Hvala!** or **Hvala lijepo!**"
+      "When you hand something over, you say **izvolite**, or **izvoli** to a friend. The other person says **Hvala!** or **Hvala lijepo!**"
      ],
      "table": [
       [
@@ -304,7 +304,7 @@
    "teach": [
     {
      "text": [
-      "Croatian has a wish for every occasion:"
+      "Croatian has a set phrase for each of these moments. Learn it as a whole:"
      ],
      "table": [
       [
@@ -7316,13 +7316,30 @@
     "id": "ec12.story3",
     "hr": "Čašu vode, molim Vas.",
     "en": "A glass of water, please.",
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "a glass",
+     "answer": "Čašu"
+    }
    },
    {
     "id": "ec12.story4",
     "hr": "Bok, Ana! Kako si?",
     "en": "Hi, Ana! How are you?",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "si",
+      "bok",
+      "Ana",
+      "dan",
+      "hvala",
+      "kako"
+     ],
+     "accept": [
+      "bok Ana kako si"
+     ]
+    }
    },
    {
     "id": "ec12.story5",
@@ -7337,7 +7354,8 @@
      ],
      "answer": "Yes, they say ti.",
      "explain": "Kako si? is what you ask a friend."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec12.story6",
@@ -7349,7 +7367,16 @@
     "id": "ec12.story7",
     "hr": "Još trebam kavu.",
     "en": "I still need my coffee.",
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "Još trebam",
+     "answer": "kavu.",
+     "options": [
+      "dan.",
+      "psa.",
+      "kavu."
+     ]
+    }
    },
    {
     "id": "ec12.story8",
@@ -7366,6 +7393,48 @@
      "explain": "Fleka took her coffee, so only the glass of water is left."
     }
    }
-  ]
+  ],
+  "scene": "ec12-scene",
+  "ending": "ec12-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Jednu",
+     "answer": "kavu",
+     "after": ", molim Vas."
+    },
+    {
+     "before": "",
+     "answer": "Čašu",
+     "after": " vode, molim Vas."
+    },
+    {
+     "before": "Izgledaš",
+     "answer": "umorno",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "hvala",
+    "dobro",
+    "Čašu",
+    "umorno",
+    "kavu"
+   ]
+  },
+  "order": {
+   "events": [
+    "Jednu kavu, molim Vas.",
+    "Čašu vode, molim Vas.",
+    "Bok, Ana! Kako si?",
+    "Fleka pije kavu."
+   ],
+   "shown": [
+    "Čašu vode, molim Vas.",
+    "Bok, Ana! Kako si?",
+    "Fleka pije kavu.",
+    "Jednu kavu, molim Vas."
+   ]
+  }
  }
 }

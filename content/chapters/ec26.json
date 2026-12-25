@@ -13,7 +13,7 @@
    "teach": [
     {
      "text": [
-      "English needs *do* for a question. Croatian moves the verb to the front and adds the little word **li**:"
+      "For a yes-or-no question, put the verb first and the little word **li** right after it. The rest stays as it is, and there's no *do* as in English:"
      ],
      "table": [
       [
@@ -38,7 +38,7 @@
     },
     {
      "text": [
-      "**li** takes the second place, so the other little words line up behind it: Razumijete **li me**?"
+      "**li** goes second. If there are other little words, they come after it: Razumijete **li me**? Do you understand me?"
      ],
      "question": {
       "prompt": "*Do you see him?* Vidiš ___?",
@@ -52,7 +52,7 @@
     },
     {
      "text": [
-      "**Da** is yes, **ne** is no. Croatians love to answer with the verb itself:"
+      "**Da** is yes, **ne** is no. Most people add the verb, or answer with just the verb:"
      ],
      "table": [
       [
@@ -79,7 +79,7 @@
     },
     {
      "text": [
-      "You know **nema**, there isn't any. **ima** is the opposite, there is: **Ima li kruha?** Is there any bread?"
+      "**ima** can also mean *there is*. It's the opposite of nema, and here too the genitive follows: **Ima li kruha?** Is there any bread?"
      ],
      "question": {
       "prompt": "In a shop: *Ima li mlijeka?*",
@@ -102,7 +102,7 @@
    "teach": [
     {
      "text": [
-      "**si** and **ste** are too short to stand first. In front, they get a **je-**:"
+      "In a question the verb comes first. But short forms like **si** and **ste** can't stand first, so they grow. They get a **je-** in front:"
      ],
      "table": [
       [
@@ -148,7 +148,7 @@
     },
     {
      "text": [
-      "The long forms are also the short answers: **Da, jesam.** Yes, I am. **Ne, nisam.** No, I'm not."
+      "Short answers need the long forms too, because there the verb stands alone: **Da, jesam.** Yes, I am. The *not* forms stay the same: **Ne, nisam.** No, I'm not."
      ],
      "question": {
       "prompt": "*Jeste li gladni?* You and Ana are. You say:",
@@ -171,7 +171,7 @@
    "teach": [
     {
      "text": [
-      "The past already has a helper: Spavao **si**. So the helper goes to the front, and the other verb stays put:"
+      "In the past, it's the helper that goes to the front, in its long form. The other part of the verb stays where it is:"
      ],
      "table": [
       [
@@ -195,7 +195,7 @@
     },
     {
      "text": [
-      "The little words follow after li, in the order you know:"
+      "Other little words come right after li, in the order you know:"
      ],
      "table": [
       [
@@ -220,7 +220,7 @@
     },
     {
      "text": [
-      "Next to **se**, the je used to disappear: Fleka **se** bojao. In a question it comes back: **Je li se** Fleka bojao?"
+      "In a sentence with **se**, the je drops out: Fleka **se** bojao. In a question it comes back, because something has to stand before li: **Je li se** Fleka bojao?"
      ],
      "question": {
       "prompt": "*Was Goran shaving?*",
@@ -10297,7 +10297,8 @@
      ],
      "answer": "if Fleka has eaten",
      "explain": "**Je li** jeo: did he eat?"
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec26.story3",
@@ -10306,7 +10307,23 @@
     "senses": {
      "jesi": "jesi³"
     },
-    "who": "ana"
+    "who": "ana",
+    "build": {
+     "tiles": [
+      "je",
+      "ga",
+      "ribu",
+      "ne",
+      "mu",
+      "znam",
+      "jesi",
+      "li",
+      "davao"
+     ],
+     "accept": [
+      "ne znam jesi li mu davao ribu"
+     ]
+    }
    },
    {
     "id": "ec26.story4",
@@ -10330,7 +10347,16 @@
     "senses": {
      "je": "je³"
     },
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "Je li mu baka",
+     "answer": "davala kolač?",
+     "options": [
+      "davao kolač?",
+      "davali kolač?",
+      "davala kolač?"
+     ]
+    }
    },
    {
     "id": "ec26.story6",
@@ -10345,13 +10371,59 @@
     "senses": {
      "ti": "ti²"
     },
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "still",
+     "answer": "još"
+    }
    },
    {
     "id": "ec26.story8",
     "hr": "Fleka je uvijek gladan.",
     "en": "Fleka is always hungry."
    }
-  ]
+  ],
+  "scene": "ec26-scene",
+  "ending": "ec26-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Ivan",
+     "answer": "je",
+     "after": " davao Fleki ribu."
+    },
+    {
+     "before": "Baka je davala Fleki",
+     "answer": "kolač",
+     "after": "."
+    },
+    {
+     "before": "Fleka je uvijek",
+     "answer": "gladan",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "gladan",
+    "jesi",
+    "kolač",
+    "gladna",
+    "je"
+   ]
+  },
+  "order": {
+   "events": [
+    "Fleka, jesi li gladan?",
+    "Jesi li mu davao ribu?",
+    "Je li mu baka davala kolač?",
+    "Fleka je uvijek gladan."
+   ],
+   "shown": [
+    "Je li mu baka davala kolač?",
+    "Fleka je uvijek gladan.",
+    "Jesi li mu davao ribu?",
+    "Fleka, jesi li gladan?"
+   ]
+  }
  }
 }

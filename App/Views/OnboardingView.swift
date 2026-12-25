@@ -197,7 +197,7 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 16) {
             SpeakerLine(cast: .fleka, height: 140) {
                 HStack(spacing: 6) {
-                    SpeakerGlyph(size: 22) { speaker.say("Dobar dan! Ja sam Fleka.") }
+                    SpeakerGlyph(size: 22) { speaker.say("Dobar dan! Ja sam Fleka.", by: .fleka) }
                         .accessibilityLabel("Play")
                     Text("Dobar dan! Ja sam Fleka.")
                         .font(Theme.font(19, .bold, relativeTo: .title3))
@@ -207,7 +207,7 @@ struct OnboardingView: View {
             Text("Fleka speaks with your iPhone's Croatian voice, offline.")
                 .font(Theme.font(16, .medium, relativeTo: .body)).foregroundStyle(Theme.inkSoft)
             Button {
-                speaker.say("Dobar dan! Ja sam Fleka.")
+                speaker.say("Dobar dan! Ja sam Fleka.", by: .fleka)
             } label: {
                 Label("Play", systemImage: "speaker.wave.2.fill")
             }
