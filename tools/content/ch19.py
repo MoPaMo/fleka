@@ -70,7 +70,7 @@ CH = chapter(19, [
         q=Q("___ baka kuha juhu.", ["Naša", "Naš"], "Naša", "baka is feminine: naša. After š, the neuter ends in -e: naše.", en="Our grandma is cooking soup.")),
       goal="Talk about home"),
     P("his-her", "His, her, their", "njegov is his, njezin her, njihov their. The ending goes with the thing, not the owner: njegova sestra, njezin brat.",
-      T("Look at the owner first: **njegov** is *his*, **njezin** is *her*. Then look at the thing, because the ending copies that. It's no ending for pas, and **-a** for kuća:",
+      T("Look at the owner first: **njegov** is *his*, **njezin** is *her*. Then look at the thing, because the ending copies that. With pas there's no ending, with kuća it's **-a**:",
         table=[["Goran", "**njegov** pas", "**njegova** kuća"], ["Ana", "**njezin** pas", "**njezina** kuća"]],
         de="**sein** Hund, **seine** Tür; **ihr** Hund, **ihre** Tür. The word tells you the owner, the ending goes with the thing.",
         q=Q("Ivan has a sister. ___ sestra radi u Splitu.", ["Njegova", "Njezina"], "Njegova", "The owner is a man, so njegov-. sestra is feminine, so -a.",

@@ -83,7 +83,7 @@ CH = chapter(13, [
         de="me is **mich**, te is **dich**.",
         q=Q("Where do me and te stand?", ["second, like se", "at the end, like in English"], "second, like se",
             "All the little words want the second place: Ana **se** budi, Ana **me** čeka.")),
-      T("If the verb comes first, me and te follow right after it: **Volim te.** I love you. **ne** and its verb still count as one word, so te comes after both: Ne vidim **te**.",
+      T("If the verb comes first, me and te follow right after it: **Volim te.** I love you. **ne** and its verb still count as one word, so te comes after both: Ne čekam **te**.",
         q=Q("*I can't see you.*", ["Ne vidim te.", "Ne te vidim."], "Ne vidim te.", "ne vidim counts as one, so te comes right after it.")),
       BITE,
       T("*Us* is **nas**. *You* is **vas** when you're talking to several people, or politely to one:",

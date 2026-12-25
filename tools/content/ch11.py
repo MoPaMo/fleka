@@ -110,7 +110,7 @@ CH = chapter(11, [
     P("how", "How: slowly, well, badly", "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes.",
       T("To say **how** someone does something, use the adjective's neuter form, in **-o** or **-e**. It belongs to the verb, not to a noun, so it never changes:",
         table=[["Vlak je **spor**.", "The train is slow."], ["Ivan vozi **sporo**.", "Ivan drives slowly."]],
-        de="Er fährt **langsam**: German uses the bare adjective. Croatian uses the -o form.",
+        de="Er fährt **langsam**: German uses the adjective without an ending. Croatian uses the -o form.",
         q=Q("*Ana sings well.* Ana pjeva ___.", ["dobro", "dobra"], "dobro", "*How* someone does it is always the -o form, even for Ana.")),
       BITE,
       T("**puno** is *a lot*, **malo** is *a little*. They say how much you do something, and stand before the verb:", examples=["Ivan puno radi.", "Malo spavam."],

@@ -107,7 +107,7 @@ CH = chapter(6, [
     P("na-event", "Going to do something: na", "Whatever you go to do or see takes na: na kavu, na posao, na koncert.",
       T("**na** is also for what you go to *do* or *see*, like a coffee, your work or a concert. These aren't places, but things that go on:",
         table=[["na kav**u**", "for a coffee"], ["na posao", "to work"], ["na koncert", "to a concert"]],
-        q=Q("*lunch* is ručak. Idem ___ ručak.", ["na", "u"], "na", "They're things you do. Whatever you go to do or see takes na.", en="I'm going to lunch.")),
+        q=Q("*lunch* is ručak. Idem ___ ručak.", ["na", "u"], "na", "Lunch is something you go to do, not a place. So it takes **na**.", en="I'm going to lunch.")),
       BITE,
       T("So ask yourself what it is. Something going on takes **na**, and a building usually takes **u**. A few buildings still want na, like *na kolodvor* (to the station):",
         table=[["u restoran", "a building"], ["na ručak", "a meal"], ["u kino", "a building"], ["na sastanak", "a meeting"]],

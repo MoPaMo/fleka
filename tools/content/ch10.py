@@ -87,7 +87,7 @@ otvoreno: zatvoreno
 
 CH = chapter(10, [
     P("fem", "Feminine: the adjective gets -a", "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova.",
-      T("Every noun has a **gender**: feminine, neuter or masculine. Its last letter tells you which. Nouns in **-a** are feminine.",
+      T("Every noun has a **gender**: feminine, neuter or masculine. Its last letter usually tells you which. Nouns in **-a** are feminine.",
         "An adjective copies the gender. With a feminine noun, it ends in **-a** too. *velik* is big, *nov* is new:",
         table=[["kuć**a**", "Kuća je nov**a**.", "The house is new."], ["sob**a**", "Soba je velik**a**.", "The room is big."],
                ["majic**a**", "Majica je nov**a**.", "The T-shirt is new."]],
@@ -116,7 +116,7 @@ CH = chapter(10, [
       T("Nouns that end in a **consonant** are **masculine**. After *je*, their adjective has **no ending**, so it looks just like in the dictionary:",
         table=[["stol", "Stol je velik.", "The table is big."], ["vlak", "Vlak je spor.", "The train is slow."]],
         q=Q("*most* is a bridge. Most je ___.", ["nov", "nova"], "nov",
-            "Nouns in a consonant are masculine, and the adjective stays bare, as in the dictionary.", en="The bridge is new.")),
+            "Nouns in a consonant are masculine, so the adjective has no ending: nov.", en="The bridge is new.")),
       BITE,
       T("It's the same with men: **Visok je.** He's tall. **tata** ends in -a, but he's a man, so his adjective has no ending either: Tata je zdrav.",
         examples=["Visok je.", "Tata je zdrav."],
