@@ -34,6 +34,10 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 - A chapter opens once the one before it is practised. Jumping ahead takes a test on everything in between, with a few hearts.
 - `tools/check/cards.py` finds words that no card has explained, `tools/check/order.py` forms that come before their lesson, `tools/check/dictionary.py` checks every word and form against open Croatian dictionaries, and `CurriculumTests` walks through the whole course as a learner would.
 
+## Cyrillic
+
+Practice → Cyrillic teaches the thirty Serbian letters in five groups (`Cyrillic.swift` in FlekaCore): meet them, pick the Latin letter, type course words back into Latin, build words from tiles. The words keep their Croatian spelling. It doesn't touch the path.
+
 ## New chapters without an app update
 
 The app ships with a course and looks for a newer one on the `course` branch. `content/pack.json` lists every chapter and picture with its SHA-256; `build.py` raises its version whenever something changes.
