@@ -6,7 +6,7 @@ događati
 pitati
 """)
 means("""
-čega: what (of-form)
+čega: what (genitive)
 događati: to happen
 pitati: to ask
 """)
@@ -27,58 +27,58 @@ NOW = {"to": "to²"}
 SHOULD = {"da": "da²"}
 
 CH = chapter(28, [
-    P("who-did", "Who was here? Tko je bio ovdje?", "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?",
-      T("When you ask **tko**, you don't know if it was a man or a woman. Croatian plays it simple and always takes the *he* form:",
+    P("who-did", "Who was here? Tko je bio ovdje?", "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?",
+      T("When you ask **tko**, you don't know yet if it was a man or a woman. The verb always takes the ending for a man, **-o**, even if everybody expects a woman:",
         table=[["**Ana** je pjeva**la**.", "Ana was singing."], ["**Tko** je pjeva**o**?", "Who was singing?"]],
         q=Q("You hear that a woman was here. You ask: Tko je ___ ovdje?", ["bio", "bila"], "bio", "tko takes bio, whoever it was.", en="Who was here?")),
       BITE,
-      T("**što** is an *it*, so the verb ends in **-lo**: Što je **bilo** na stolu?",
+      T("**što** is neuter, so with *what* the verb ends in **-lo**:",
         table=[["Što **je**?", "What is it?"], ["Što je **bilo**?", "What was it?"]],
         q=Q("*What hurt?* Što te je ___?", ["boljelo", "bolio"], "boljelo", "što is neuter: boljel**o**.", en="What was hurting? (to a friend)")),
       goal="Ask who did it"),
     P("whom", "Whom, to whom, from whom", "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane.",
-      T("**tko** changes like any noun. You've met all three forms, so here they are side by side:",
+      T("**tko** changes its case like a noun, and it takes the case of the answer. That's **tko** for the nominative, **koga** for the accusative and **kome** for DL:",
         table=[["**Tko** čeka?", "Ana.", "who"], ["**Koga** čekaš?", "Anu.", "whom"], ["**Kome** pišeš?", "Ani.", "to whom"]],
         de="**wer, wen, wem**: tko, koga, kome.",
         q=Q("The answer will be *Goranu*. What's the question?", ["Kome pomažeš?", "Koga pomažeš?"], "Kome pomažeš?", "You help *to* someone: kome? Goran**u**.")),
       BITE,
-      T("With kod, od, za and zbog, the little word goes first and **koga** follows. No splitting as in *Who is it from?*",
+      T("**koga** is also the genitive, so you need it after kod, od and zbog. The small word always goes first. It can't wait until the end, as in *Who is it from?*",
         table=[["**Od koga** je pismo?", "Who is the letter from?"], ["**Za koga** je kava?", "Who is the coffee for?"]],
         q=Q("*Whose place are you sleeping at?* ___ koga spavaš?", ["Kod", "U"], "Kod", "At someone's place: kod. Kod **koga**? Kod Ane.")),
       goal="Ask to whom"),
-    P("of-what", "What are you afraid of? čega", "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?",
-      T("After od, zbog and bojati se you need the of-form. For people that's koga, for things it's **čega**:",
+    P("of-what", "What are you afraid of? čega", "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?",
+      T("The genitive of što is **čega**. Use it with everything that takes the genitive, like od, zbog and bojati se. For people, it's koga:",
         table=[["Bojim se ps**a**.", "**Čega** se bojiš?", "What are you afraid of?"], ["Stol je od drv**a**.", "**Od čega** je stol?", "What is the table made of?"]],
-        q=Q("Someone is crying. *Because of what?*", ["Zbog čega?", "Zbog što?"], "Zbog čega?", "zbog takes the of-form: zbog **čega**. It's a common way to ask why.")),
+        q=Q("Someone is crying. *Because of what?*", ["Zbog čega?", "Zbog što?"], "Zbog čega?", "zbog takes the genitive: zbog **čega**. It's a common way to ask why.")),
       goal="Ask what and why"),
     P("now", "What are you doing there? što to", "A little to after the question word means there, right now: Što to radiš? And Što se događa? is what's going on?",
-      T("You see someone fiddling with something. Add **to** right after the question word:",
+      T("*Što radiš?* can also mean *What do you do for a living?* If you mean **right now**, add **to** right after the question word:",
         table=[["Što radiš?", "What are you doing?"], ["Što **to** radiš?", "What are you doing there?"]],
         q=Q("You hear a voice through the wall. *Who's singing there?*", ["Tko to pjeva?", "Tko pjeva to?"], "Tko to pjeva?", "to follows the question word at once.")),
       BITE,
-      T("If you have no idea what's going on: **Što se događa?** The verb is **događati se**, to happen.",
+      T("**događati se** is *to happen*, always with se. If you have no idea what's going on, ask **Što se događa?**",
         q=Q("*What's happening outside?* Što ___ događa vani?", ["se", "to"], "se", "It never goes without se: događati **se**.")),
       goal="Ask what's going on"),
     P("should", "What should I cook? što da", "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?",
-      T("You can't decide. Put **da** after the question word, then the verb as usual:",
+      T("To ask for advice, put **da** right after the question word. The verb stays in the present. It's like *should* in English:",
         table=[["Što kuham?", "What am I cooking?"], ["Što **da** kuham?", "What should I cook?"]],
         q=Q("*Where should we go?*", ["Kamo da idemo?", "Kamo idemo?"], "Kamo da idemo?", "Without da, you'd ask where you are going. With it, you ask for advice.")),
       BITE,
-      T("For yes or no, start with **da**: **Da dolazim sutra?** Should I come tomorrow? This da has nothing to do with *yes*.",
+      T("For a yes-or-no question, **da** comes first: **Da dolazim sutra?** Should I come tomorrow? This da doesn't mean *yes* here, it only asks for advice.",
         q=Q("*Da kuham kavu?*", ["Should I make coffee?", "Yes, I'm making coffee."], "Should I make coffee?", "No comma after da, and a question mark: should I?")),
       goal="Ask for advice"),
 ], {
     "title": "Who and what",
     "paragraphs": [
         "The question word has the form of the answer: Koga čekaš? Anu. Kome pišeš? Ani.",
-        "In the past, tko takes the he-form (Tko je pjevao?) and što the it-form (Što je bilo?).",
+        "In the past, tko takes the masculine form (Tko je pjevao?) and što the neuter one (Što je bilo?).",
         "Prepositions go in front: Od koga je pismo? Od čega je stol?",
         "to after the question word means right now: Što to radiš?",
         "da asks for advice: Što da radim? Da čekamo?",
         "što has a form like kome too, čemu. You'll mostly see it after o, u and na, later in the course.",
     ],
     "table": {"head": ["", "person", "thing"], "rows": [
-        ["who does it", "tko", "što"], ["whom, what", "koga", "što"], ["to whom", "kome", "čemu"], ["of, from", "koga", "čega"]]},
+        ["N: who does it", "tko", "što"], ["A: whom, what", "koga", "što"], ["DL: to whom", "kome", "čemu"], ["G: of, from", "koga", "čega"]]},
     "examples": ["Tko je bio ovdje?", "Od koga je to pismo?", "Čega se bojiš?", "Što da kuham?"],
 }, [
     S("Tko je bio ovdje?", "Who was here?", "who-did", pick=("bio", ["bio", "bila", "bilo"]), mean=["Who is here?"]),
