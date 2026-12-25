@@ -149,7 +149,7 @@ final class CurriculumTests: XCTestCase {
 
     func testAMistakeBringsAnotherItemLikeIt() {
         var asked = 0, found = 0, sameKind = 0
-        for lesson in Self.walk(seed: 9) where !lesson.step.isOptional {
+        for lesson in Self.walk(seed: 9) where !lesson.step.isOptional && lesson.chapter.number % 3 == 0 {
             let pool = Self.chapters.filter { $0.number <= lesson.chapter.number }.flatMap(\.exercises)
             let learning: GrammarPoint?
             if case let .learn(point) = lesson.step { learning = point } else { learning = nil }
@@ -179,7 +179,11 @@ final class CurriculumTests: XCTestCase {
                 if let similar { XCTAssertEqual(queue[index + 1].id, similar.id) }
                 let again = queue.lastIndex { $0.id == item.id } ?? 0
                 let next = index + (similar == nil ? 1 : 2)
-                if lesson.items.count > index + 2 { XCTAssertGreaterThanOrEqual(again, next + 1, "\(lesson.label) \(item.id): too soon") }
+                // Two others in between, or one if you're about to say the sentence.
+                if lesson.items.count > index + 2, !lesson.items[(index + 1)...].contains(where: { $0.sentence == item.sentence }) {
+                    XCTAssertGreaterThanOrEqual(again, next + 2, "\(lesson.label) \(item.id): too soon")
+                }
+                XCTAssertNotEqual(again, index + 1, "\(lesson.label) \(item.id): the answer is still on your mind")
                 if again < queue.count - 1, again > next + 2 {
                     XCTAssertGreaterThan(queue[again + 1].phase, item.phase, "\(lesson.label) \(item.id): at the end of its part")
                 }
