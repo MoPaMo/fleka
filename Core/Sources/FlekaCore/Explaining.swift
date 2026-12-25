@@ -123,8 +123,8 @@ public enum Explaining {
         - The right answer and the rule are correct: never contradict them, and don't repeat what the app has said.
         - Claim only what you are certain of. Never say that something can't be said if a Croatian might say it.
         - Put Croatian words in **bold**. Only quote Croatian from the question and the answers, or forms you are certain of.
-        - Everyday words only: object, ending, feminine, *where*, *to whom*, *of*. No names of cases. Compare with no other language. \
-        No praise, no apology.
+        - Everyday words: object, ending, feminine, *where*, *to whom*, *of*. Name a case as the course does (nominative, accusative, \
+        genitive, DL, instrumental, vocative) and say what it does here. Compare with no other language. No praise, no apology.
 
         Return only JSON that matches the response schema.
         """

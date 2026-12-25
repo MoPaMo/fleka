@@ -115,8 +115,8 @@ public enum Grading {
         3. Missing diacritics (c for č or ć, z for ž, s for š, dj for đ) are errors with category "spelling". \
         Confusing č and ć is also "spelling".
         4. For each error give the exact wrong words copied from the input, their replacement, one category, and an \
-        explanation in English of at most 20 words that names the rule in EC terms. EC case names: N, A, G, DL, I, V. \
-        Example: "volim takes A: kava -> kavu". Give ec_chapter only if you know which EC chapter teaches the rule.
+        explanation in English of at most 20 words that names the rule in EC terms. Name cases as the course does: \
+        nominative, accusative, genitive, DL, instrumental, vocative. Example: "volim takes the accusative: kava -> kavu". Give ec_chapter only if you know which EC chapter teaches the rule.
         5. corrected = the full corrected answer, changing as little as possible.
         6. The answer may have been dictated: ignore punctuation and capital letters.\(chat.map { "\n" + reply($0, chapter: chapter, words: words) } ?? "")
 

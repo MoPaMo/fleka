@@ -41,7 +41,7 @@ struct YourTurnView: View {
                             OwnAnswer(text: turn.text)
                             if let task { GradeCard(result: turn.result, typed: turn.text, task: task) }
                             if let reply = turn.reply {
-                                StoryLineView(line: reply, isCurrent: turn.id == turns.count - 1, model: model)
+                                StoryLineView(line: reply, isCurrent: turn.id == turns.count - 1, done: true, model: model)
                             }
                         }
                         if !isOver {
@@ -159,7 +159,7 @@ struct YourTurnView: View {
             SoundFX.shared.play(result.isCorrect ? .correct : .wrong)
             if result.isCorrect { Haptics.success() }
             AccessibilityNotification.Announcement(result.isCorrect ? "Correct" : "\(result.errors.count) things to fix").post()
-            if let reply { speaker.say(reply.hr, delay: 0.8) }
+            if let reply { speaker.say(reply.hr, by: .baka, delay: 0.8) }
         } catch {
             failure = (error as? GraderError)?.errorDescription ?? error.localizedDescription
         }
@@ -187,7 +187,7 @@ struct YourTurnView: View {
         guard ProcessInfo.processInfo.arguments.contains("-turnDemo"), turns.isEmpty else { return }
         let result = GradeResult(isCorrect: false, corrected: "Živim u Berlinu. Sada sam u kuhinji.",
                                  errors: [.init(wrong: "kuhinja", right: "kuhinji", category: "case",
-                                                explanation: "Where you are takes the form in -i: u kuhinji.")],
+                                                explanation: "Where you are takes DL: u kuhinji.")],
                                  reply: .init(hr: "Ah, Berlin! Što kuhaš danas?", en: "Ah, Berlin! What are you cooking today?", start: "Danas kuham"))
         turns = [Turn(id: 0, text: "Živim u Berlinu. Sada sam u kuhinja.", result: result,
                       reply: StoryLine(id: "reply0", hr: "Ah, Berlin! Što kuhaš danas?", en: "Ah, Berlin! What are you cooking today?", who: "baka"))]
