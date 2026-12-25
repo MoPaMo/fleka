@@ -13,6 +13,11 @@ final class ExplainingTests: XCTestCase {
                        point: chapter.grammarPoints.first { $0.id == item.points?.first }, notes: notes, chapter: chapter.number)
     }
 
+    /// Gemini's reply as the service sends it.
+    private func answer(_ json: String) throws -> Data {
+        try JSONSerialization.data(withJSONObject: ["candidates": [["content": ["parts": [["text": json]]]]]])
+    }
+
     func testAnAnswerIsAlwaysAWholeSentence() throws {
         let typed = try XCTUnwrap(mistake("ec13.s54.translate", " Jedem jer gladan sam. "))
         XCTAssertEqual(typed.answer, "Jedem jer gladan sam.")
@@ -82,9 +87,6 @@ final class ExplainingTests: XCTestCase {
     }
 
     func testGeminisAnswersAreRead() throws {
-        func answer(_ json: String) throws -> Data {
-            try JSONSerialization.data(withJSONObject: ["candidates": [["content": ["parts": [["text": json]]]]]])
-        }
         let mistake = try XCTUnwrap(mistake("ec13.s54.translate", "Gladan sam pa jedem"))
         XCTAssertEqual(Explaining.why(from: try answer(#"{"why": " **jer** takes the first place. "}"#), for: mistake), "**jer** takes the first place.")
         XCTAssertNil(Explaining.why(from: try answer(#"{"why": ""}"#), for: mistake))
