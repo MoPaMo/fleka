@@ -9,7 +9,7 @@ A personal, Duolingo-style iPhone course for Croatian that follows [Easy Croatia
 - **Core logic:** `Core/` is a Swift package (answer checking, diacritics, form diagnosis, speech scoring, FSRS-6). Its tests run on Linux in CI.
 - **Content:** `content/chapters/*.json`, one file per EC chapter (1 to 30 so far). `content/ec-index.json` lists all EC chapters.
 - **Audio:** the iOS Croatian voice, offline, at the best quality installed on the phone. A trial in Settings swaps it for Supertonic 3, a speech model that runs on the phone after a download of 136 MB (`SupertonicVoice.swift`, `SupertonicEngine.swift`). `tools/tts/generate_audio.py` can still record sentences with ElevenLabs (`content/audio/config.json`, off), should recordings ever come back.
-- **Art:** `python3 -I tools/art/draw_fleka.py App/Resources/Assets.xcassets` draws Fleka, the cast and the icons (and, with `--widgets Widgets/Assets.xcassets`, the widget poses), one image per frame (`CAST_FRAMES`, `FLEKA_FRAMES`). `Cast.swift` in FlekaCore says when each frame shows, and who says which sentence: someone it suits.
+- **Art:** `python3 -I tools/art/draw_fleka.py App/Resources/Assets.xcassets` draws Fleka, the cast, the icons and the app icons you choose from in Settings (and, with `--widgets Widgets/Assets.xcassets`, the widget poses), one image per frame (`CAST_FRAMES`, `FLEKA_FRAMES`). `python3 -I tools/art/draw_scenes.py content/pictures` draws two pictures per story, transparent and without rooms: how it starts, which must not answer the story's questions, and how it ended, which shows after the last one. They are on trial: a switch in Settings, off at first. `Cast.swift` in FlekaCore says when each frame shows, and who says which sentence: someone it suits.
 - **Grading model:** `tools/bakeoff/` compares Gemini models on 40 Croatian learner sentences.
 
 ## How a chapter teaches
@@ -21,7 +21,7 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 - After you've picked a new form, you type it: the sentence has a gap and names the word to start from (*brat* → *bratu*). A wrong ending is a mistake, never a typo; only slips in the rest of the word are forgiven.
 - "Is there a mistake?" wants the wrong word corrected, and about one sentence in four has nothing wrong with it.
 - The app makes two kinds of item itself (`Chapter.withSpokenItems`): a meaning to catch by ear alone, and a sentence to say with only the English on screen. Speaking comes in the second practice round and in reviews.
-- Every lesson warms up with two older items; practice rounds mix in three from earlier chapters. A short story closes the chapter.
+- Every lesson warms up with two older items; practice rounds mix in three from earlier chapters. A short story closes the chapter: you answer questions, pick how a line ends, build one, tap a word, listen before you read, then fill gaps and put events in order (`tools/content/story_tasks.py`).
 - From EC 5 on, every other chapter has a review step on the path: 14 items on the four chapters before it, the shakiest rules first.
 - Every word can be tapped, in Croatian and in English. `tools/content/taps.py` works out which Croatian words stand behind each English one. Words you look up are kept in Practice → Words and can be exported for Anki.
 - Words a picture shows clearly have one (`tools/content/pictures.py`). "Which of these is *pas*?" comes at most once a lesson, or the other way round for a word you already know. It counts for the word, not for the rule.

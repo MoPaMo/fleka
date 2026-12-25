@@ -9403,7 +9403,11 @@
     "id": "ec06.story1",
     "hr": "Kamo ideš?",
     "en": "Where are you going?",
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "where to",
+     "answer": "Kamo"
+    }
    },
    {
     "id": "ec06.story2",
@@ -9424,7 +9428,25 @@
     "id": "ec06.story3",
     "hr": "Ja danas idem na posao.",
     "en": "I'm going to work today.",
-    "who": "ana"
+    "who": "ana",
+    "build": {
+     "tiles": [
+      "plažu",
+      "na",
+      "idemo",
+      "ja",
+      "posao",
+      "danas",
+      "idem"
+     ],
+     "accept": [
+      "ja danas idem na posao",
+      "danas ja idem na posao",
+      "ja idem danas na posao",
+      "danas idem na posao",
+      "idem danas na posao"
+     ]
+    }
    },
    {
     "id": "ec06.story4",
@@ -9440,7 +9462,8 @@
      ],
      "answer": "Ivan and Fleka",
      "explain": "Fleka i ja idemo: Fleka and I, so *we*."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec06.story5",
@@ -9452,7 +9475,16 @@
     "id": "ec06.story6",
     "hr": "U kino? Fleka, čekamo vlak!",
     "en": "To the cinema? Fleka, we're waiting for the train!",
-    "who": "ivan"
+    "who": "ivan",
+    "ending": {
+     "start": "U kino? Fleka, čekamo",
+     "answer": "vlak!",
+     "options": [
+      "posao!",
+      "vlak!",
+      "kokice!"
+     ]
+    }
    },
    {
     "id": "ec06.story7",
@@ -9469,6 +9501,46 @@
      "explain": "Fleka voli kokice: he loves popcorn."
     }
    }
-  ]
+  ],
+  "scene": "ec06-scene",
+  "ending": "ec06-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Ana ide na",
+     "answer": "posao",
+     "after": "."
+    },
+    {
+     "before": "Ivan ide na",
+     "answer": "more",
+     "after": "."
+    },
+    {
+     "before": "Fleka ide u",
+     "answer": "kino",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "vlak",
+    "posao",
+    "more",
+    "kino",
+    "kokice"
+   ]
+  },
+  "order": {
+   "events": [
+    "Ivan ide na more.",
+    "Fleka ide u kino.",
+    "Fleka ne čeka vlak."
+   ],
+   "shown": [
+    "Fleka ne čeka vlak.",
+    "Fleka ide u kino.",
+    "Ivan ide na more."
+   ]
+  }
  }
 }

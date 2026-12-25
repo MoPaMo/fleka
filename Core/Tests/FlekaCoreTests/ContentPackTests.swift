@@ -132,6 +132,13 @@ final class ContentPackTests: XCTestCase {
         for name in Set(words.compactMap(\.pic)) {
             XCTAssertNotNil(shipped.pack.files["pictures/\(name).png"], "no picture \(name)")
         }
+        for chapter in chapters {
+            guard let story = chapter.story else { continue }
+            for name in [story.scene, story.ending] {
+                let name = try XCTUnwrap(name, "\(chapter.id) has no pictures")
+                XCTAssertNotNil(shipped.pack.files["pictures/\(name).png"], "no picture \(name)")
+            }
+        }
     }
 
     func testAPictureQuestionIsAboutOneWord() throws {

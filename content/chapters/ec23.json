@@ -9239,7 +9239,16 @@
     "senses": {
      "loše": "loše²"
     },
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "Fleka ne jede. Loše",
+     "answer": "mu je?",
+     "options": [
+      "on je?",
+      "mu je?",
+      "ga je?"
+     ]
+    }
    },
    {
     "id": "ec23.story2",
@@ -9260,7 +9269,11 @@
     "id": "ec23.story3",
     "hr": "Ne! Previše je kolača u psu!",
     "en": "No! There's too much cake in that dog!",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "too much",
+     "answer": "Previše"
+    }
    },
    {
     "id": "ec23.story4",
@@ -9275,13 +9288,29 @@
      ],
      "answer": "Fleka misses Luka.",
      "explain": "**mu** nedostaje: *to him*, so Fleka is the sad one."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec23.story5",
     "hr": "Evo me, Fleka! Kako se osjećaš?",
     "en": "Here I am, Fleka! How do you feel?",
-    "who": "luka"
+    "who": "luka",
+    "build": {
+     "tiles": [
+      "me",
+      "Fleka",
+      "osjeća",
+      "kako",
+      "osjećaš",
+      "ga",
+      "evo",
+      "se"
+     ],
+     "accept": [
+      "evo me Fleka kako se osjećaš"
+     ]
+    }
    },
    {
     "id": "ec23.story6",
@@ -9303,6 +9332,48 @@
      "explain": "As always."
     }
    }
-  ]
+  ],
+  "scene": "ec23-scene",
+  "ending": "ec23-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Možda",
+     "answer": "mu",
+     "after": " je hladno."
+    },
+    {
+     "before": "Možda mu nedostaje",
+     "answer": "Luka",
+     "after": "."
+    },
+    {
+     "before": "Fleka se osjeća",
+     "answer": "odlično",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "mu",
+    "Luka",
+    "ga",
+    "odlično",
+    "Luku"
+   ]
+  },
+  "order": {
+   "events": [
+    "Fleka ne jede.",
+    "Evo me, Fleka!",
+    "Evo ribe, Fleka!",
+    "Fleka se opet osjeća odlično."
+   ],
+   "shown": [
+    "Evo ribe, Fleka!",
+    "Evo me, Fleka!",
+    "Fleka ne jede.",
+    "Fleka se opet osjeća odlično."
+   ]
+  }
  }
 }

@@ -6778,13 +6778,30 @@
     "id": "ec12.story3",
     "hr": "Čašu vode, molim Vas.",
     "en": "A glass of water, please.",
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "a glass",
+     "answer": "Čašu"
+    }
    },
    {
     "id": "ec12.story4",
     "hr": "Bok, Ana! Kako si?",
     "en": "Hi, Ana! How are you?",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "si",
+      "bok",
+      "Ana",
+      "dan",
+      "hvala",
+      "kako"
+     ],
+     "accept": [
+      "bok Ana kako si"
+     ]
+    }
    },
    {
     "id": "ec12.story5",
@@ -6799,7 +6816,8 @@
      ],
      "answer": "Yes, they say ti.",
      "explain": "Kako si? is what you ask a friend."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec12.story6",
@@ -6811,7 +6829,16 @@
     "id": "ec12.story7",
     "hr": "Još trebam kavu.",
     "en": "I still need my coffee.",
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "Još trebam",
+     "answer": "kavu.",
+     "options": [
+      "dan.",
+      "psa.",
+      "kavu."
+     ]
+    }
    },
    {
     "id": "ec12.story8",
@@ -6828,6 +6855,48 @@
      "explain": "Fleka took her coffee, so only the glass of water is left."
     }
    }
-  ]
+  ],
+  "scene": "ec12-scene",
+  "ending": "ec12-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Jednu",
+     "answer": "kavu",
+     "after": ", molim Vas."
+    },
+    {
+     "before": "",
+     "answer": "Čašu",
+     "after": " vode, molim Vas."
+    },
+    {
+     "before": "Izgledaš",
+     "answer": "umorno",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "hvala",
+    "dobro",
+    "Čašu",
+    "umorno",
+    "kavu"
+   ]
+  },
+  "order": {
+   "events": [
+    "Jednu kavu, molim Vas.",
+    "Čašu vode, molim Vas.",
+    "Bok, Ana! Kako si?",
+    "Fleka pije kavu."
+   ],
+   "shown": [
+    "Čašu vode, molim Vas.",
+    "Bok, Ana! Kako si?",
+    "Fleka pije kavu.",
+    "Jednu kavu, molim Vas."
+   ]
+  }
  }
 }

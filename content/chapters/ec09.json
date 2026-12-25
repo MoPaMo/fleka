@@ -7798,12 +7798,25 @@
     "id": "ec09.story4",
     "hr": "Fleka traži kruh. Fleka, vlak dolazi točno u sedam!",
     "en": "Fleka is looking for bread. Fleka, the train comes at exactly seven!",
-    "who": "ivan"
+    "who": "ivan",
+    "tap": {
+     "en": "exactly",
+     "answer": "točno"
+    }
    },
    {
     "id": "ec09.story5",
     "hr": "Vlak dolazi. Vlak odlazi.",
-    "en": "The train arrives. The train leaves."
+    "en": "The train arrives. The train leaves.",
+    "ending": {
+     "start": "Vlak dolazi. Vlak",
+     "answer": "odlazi.",
+     "options": [
+      "spava.",
+      "odlazi.",
+      "jede."
+     ]
+    }
    },
    {
     "id": "ec09.story6",
@@ -7825,7 +7838,22 @@
     "id": "ec09.story7",
     "hr": "Kada dolazi vlak za Split?",
     "en": "When does the train to Split come?",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "kada",
+      "subotu",
+      "dolazi",
+      "za",
+      "vlak",
+      "Split",
+      "sati"
+     ],
+     "accept": [
+      "kada dolazi vlak za Split",
+      "kada vlak za Split dolazi"
+     ]
+    }
    },
    {
     "id": "ec09.story8",
@@ -7841,8 +7869,51 @@
      ],
      "answer": "until Saturday",
      "explain": "tek u subotu: not until Saturday."
-    }
+    },
+    "listen": true
    }
-  ]
+  ],
+  "scene": "ec09-scene",
+  "ending": "ec09-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Vlak dolazi u",
+     "answer": "sedam",
+     "after": "."
+    },
+    {
+     "before": "Fleka traži",
+     "answer": "kruh",
+     "after": "."
+    },
+    {
+     "before": "Fleka putuje u",
+     "answer": "Split",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "Split",
+    "sati",
+    "sedam",
+    "subotu",
+    "kruh"
+   ]
+  },
+  "order": {
+   "events": [
+    "Fleka traži kruh.",
+    "Vlak dolazi.",
+    "Vlak odlazi.",
+    "Fleka putuje u Split."
+   ],
+   "shown": [
+    "Fleka traži kruh.",
+    "Fleka putuje u Split.",
+    "Vlak dolazi.",
+    "Vlak odlazi."
+   ]
+  }
  }
 }

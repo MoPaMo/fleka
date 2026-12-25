@@ -11626,7 +11626,11 @@
     "senses": {
      "nije": "nije³"
     },
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "last night",
+     "answer": "Sinoć"
+    }
    },
    {
     "id": "ec24.story2",
@@ -11644,7 +11648,8 @@
      ],
      "answer": "Ivan and Ana",
      "explain": "čeka**li smo**: we."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec24.story3",
@@ -11653,7 +11658,23 @@
     "senses": {
      "je": "je³"
     },
-    "who": "baka"
+    "who": "baka",
+    "build": {
+     "tiles": [
+      "u",
+      "Fleka",
+      "bila",
+      "ribu",
+      "spavao",
+      "kuhinji",
+      "mojoj",
+      "je"
+     ],
+     "accept": [
+      "Fleka je spavao u mojoj kuhinji",
+      "Fleka je u mojoj kuhinji spavao"
+     ]
+    }
    },
    {
     "id": "ec24.story4",
@@ -11662,7 +11683,16 @@
     "senses": {
      "je": "je³"
     },
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "Što je",
+     "answer": "radio?",
+     "options": [
+      "radili?",
+      "radila?",
+      "radio?"
+     ]
+    }
    },
    {
     "id": "ec24.story5",
@@ -11708,6 +11738,46 @@
      "nije": "nije³"
     }
    }
-  ]
+  ],
+  "scene": "ec24-scene",
+  "ending": "ec24-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Fleka nije",
+     "answer": "bio",
+     "after": " doma."
+    },
+    {
+     "before": "Fleka je",
+     "answer": "jeo",
+     "after": " ribu."
+    },
+    {
+     "before": "Fleka se nije",
+     "answer": "bojao",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "jeo",
+    "bojao",
+    "bila",
+    "radio",
+    "bio"
+   ]
+  },
+  "order": {
+   "events": [
+    "Čekali smo ga do ponoći!",
+    "Što je radio?",
+    "Bilo nam je hladno, a on je jeo ribu!"
+   ],
+   "shown": [
+    "Bilo nam je hladno, a on je jeo ribu!",
+    "Čekali smo ga do ponoći!",
+    "Što je radio?"
+   ]
+  }
  }
 }

@@ -9082,13 +9082,29 @@
      ],
      "answer": "a big dog",
      "explain": "ovaj veliki pas: this big dog."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec18.story4",
     "hr": "To nije pas. To je Goran.",
     "en": "That's not a dog. That's Goran.",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "Goran",
+      "pas",
+      "to",
+      "to",
+      "ovaj",
+      "je",
+      "sam",
+      "nije"
+     ],
+     "accept": [
+      "to nije pas to je Goran"
+     ]
+    }
    },
    {
     "id": "ec18.story5",
@@ -9109,7 +9125,11 @@
     "id": "ec18.story6",
     "hr": "Večeras loše vidim. A tko spava na mom stolu?",
     "en": "I can't see well tonight. And who's sleeping on my table?",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "tonight",
+     "answer": "Večeras"
+    }
    },
    {
     "id": "ec18.story7",
@@ -9121,7 +9141,16 @@
     "id": "ec18.story8",
     "hr": "Fleka! Želiš još jednu ribu?",
     "en": "Fleka! Would you like one more fish?",
-    "who": "baka"
+    "who": "baka",
+    "ending": {
+     "start": "Fleka! Želiš još jednu",
+     "answer": "ribu?",
+     "options": [
+      "ribi?",
+      "riba?",
+      "ribu?"
+     ]
+    }
    },
    {
     "id": "ec18.story9",
@@ -9137,6 +9166,48 @@
      "explain": "još jednu: *one more*, so he's had one before."
     }
    }
-  ]
+  ],
+  "scene": "ec18-scene",
+  "ending": "ec18-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Goran ima novu",
+     "answer": "jaknu",
+     "after": "."
+    },
+    {
+     "before": "Fleka spava na",
+     "answer": "stolu",
+     "after": "."
+    },
+    {
+     "before": "Fleka želi još jednu",
+     "answer": "ribu",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "ribu",
+    "stolu",
+    "novu",
+    "jaknu",
+    "stol"
+   ]
+  },
+  "order": {
+   "events": [
+    "To sam ja, Ana!",
+    "To nije pas.",
+    "To je Fleka.",
+    "Želiš još jednu ribu?"
+   ],
+   "shown": [
+    "To je Fleka.",
+    "Želiš još jednu ribu?",
+    "To sam ja, Ana!",
+    "To nije pas."
+   ]
+  }
  }
 }

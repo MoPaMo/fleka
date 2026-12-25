@@ -10530,7 +10530,11 @@
    {
     "id": "ec20.story3",
     "hr": "Fleka traži pomoć kod bake.",
-    "en": "Fleka is looking for help at Grandma's."
+    "en": "Fleka is looking for help at Grandma's.",
+    "tap": {
+     "en": "help",
+     "answer": "pomoć"
+    }
    },
    {
     "id": "ec20.story4",
@@ -10546,18 +10550,41 @@
      ],
      "answer": "because of the cake",
      "explain": "zbog kolača: because of the cake."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec20.story5",
     "hr": "Fleka je kod zubara. Zubar se boji Fleke.",
-    "en": "Fleka is at the dentist's. The dentist is afraid of Fleka."
+    "en": "Fleka is at the dentist's. The dentist is afraid of Fleka.",
+    "ending": {
+     "start": "Fleka je kod zubara. Zubar se boji",
+     "answer": "Fleke.",
+     "options": [
+      "Fleku.",
+      "Fleke.",
+      "Fleka."
+     ]
+    }
    },
    {
     "id": "ec20.story6",
     "hr": "Fleka je dobar pas!",
     "en": "Fleka is a good dog!",
-    "who": "ana"
+    "who": "ana",
+    "build": {
+     "tiles": [
+      "zubar",
+      "dobra",
+      "Fleka",
+      "pas",
+      "je",
+      "dobar"
+     ],
+     "accept": [
+      "Fleka je dobar pas"
+     ]
+    }
    },
    {
     "id": "ec20.story7",
@@ -10573,6 +10600,48 @@
      "explain": "traži kolač: he's looking for cake again."
     }
    }
-  ]
+  ],
+  "scene": "ec20-scene",
+  "ending": "ec20-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Fleka ide kod",
+     "answer": "zubara",
+     "after": "."
+    },
+    {
+     "before": "Fleka traži pomoć kod",
+     "answer": "bake",
+     "after": "."
+    },
+    {
+     "before": "Večeras je Fleka kod",
+     "answer": "kuće",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "bake",
+    "zubara",
+    "baka",
+    "kuće",
+    "zubar"
+   ]
+  },
+  "order": {
+   "events": [
+    "Fleka se boji zubara!",
+    "Fleka traži pomoć kod bake.",
+    "Zubar se boji Fleke.",
+    "Fleka traži kolač."
+   ],
+   "shown": [
+    "Fleka traži pomoć kod bake.",
+    "Fleka traži kolač.",
+    "Fleka se boji zubara!",
+    "Zubar se boji Fleke."
+   ]
+  }
  }
 }

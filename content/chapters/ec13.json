@@ -7900,13 +7900,26 @@
     "id": "ec13.story1",
     "hr": "Umorna sam i gladna sam.",
     "en": "I'm tired and I'm hungry.",
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "Umorna sam i",
+     "answer": "gladna sam.",
+     "options": [
+      "gladna sam.",
+      "gladna si.",
+      "gladan sam."
+     ]
+    }
    },
    {
     "id": "ec13.story2",
     "hr": "Ja sam gladan i žedan.",
     "en": "I'm hungry and thirsty.",
-    "who": "ivan"
+    "who": "ivan",
+    "tap": {
+     "en": "thirsty",
+     "answer": "žedan"
+    }
    },
    {
     "id": "ec13.story3",
@@ -7922,7 +7935,8 @@
      ],
      "answer": "Ana and Ivan",
      "explain": "vas is *you*, for more than one person."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec13.story4",
@@ -7934,7 +7948,21 @@
     "id": "ec13.story5",
     "hr": "Ne znam. Ne vidim ga.",
     "en": "I don't know. I can't see him.",
-    "who": "ana"
+    "who": "ana",
+    "build": {
+     "tiles": [
+      "ga",
+      "ne",
+      "vidi",
+      "ju",
+      "znam",
+      "vidim",
+      "ne"
+     ],
+     "accept": [
+      "ne znam ne vidim ga"
+     ]
+    }
    },
    {
     "id": "ec13.story6",
@@ -7957,6 +7985,48 @@
      "explain": "**ju** stands for a feminine word: riba."
     }
    }
-  ]
+  ],
+  "scene": "ec13-scene",
+  "ending": "ec13-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Ana je",
+     "answer": "umorna",
+     "after": "."
+    },
+    {
+     "before": "Ivan je",
+     "answer": "žedan",
+     "after": "."
+    },
+    {
+     "before": "Fleka jede",
+     "answer": "ribu",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "gotov",
+    "umorna",
+    "ručak",
+    "ribu",
+    "žedan"
+   ]
+  },
+  "order": {
+   "events": [
+    "Ručak je gotov!",
+    "Ne vidim ga.",
+    "Ja ga vidim.",
+    "Fleka ju jede."
+   ],
+   "shown": [
+    "Ne vidim ga.",
+    "Fleka ju jede.",
+    "Ja ga vidim.",
+    "Ručak je gotov!"
+   ]
+  }
  }
 }
