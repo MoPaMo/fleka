@@ -1,6 +1,6 @@
 import Foundation
 
-/// What a course pack holds: chapters and pictures, each with its fingerprint. Written by tools/content/build.py.
+/// What a course pack holds: chapters, pictures and the grammar book, each with its fingerprint. Written by tools/content/build.py.
 public struct ContentPack: Codable, Sendable, Equatable {
     public struct File: Codable, Sendable, Equatable {
         public let sha256: String
@@ -8,20 +8,20 @@ public struct ContentPack: Codable, Sendable, Equatable {
     }
 
     /// Packs with a higher format need a newer app.
-    public static let supportedFormat = 2
+    public static let supportedFormat = 3
 
     public let format: Int
     /// Goes up with every change.
     public let version: Int
     public let files: [String: File]
 
-    /// Only plain names in the two known folders, and nothing huge: a pack can't write anywhere else.
+    /// Only plain names in the three known folders, and nothing huge: a pack can't write anywhere else.
     var isSafe: Bool {
         files.allSatisfy { path, file in
             let parts = path.split(separator: "/", omittingEmptySubsequences: false).map(String.init)
             guard parts.count == 2, (1...5_000_000).contains(file.size) else { return false }
             let name = parts[1]
-            let end = parts[0] == "chapters" ? ".json" : parts[0] == "pictures" ? ".png" : nil
+            let end = ["chapters": ".json", "pictures": ".png", "grammar": ".json"][parts[0]]
             guard let end, name.hasSuffix(end), name.count > end.count else { return false }
             return name.dropLast(end.count).allSatisfy { $0.isASCII && ($0.isLowercase || $0.isNumber || $0 == "-") }
         }
@@ -44,6 +44,12 @@ public struct ContentFolder: Sendable, Equatable {
     public func file(_ path: String) -> URL { url.appendingPathComponent(path) }
 
     public func picture(_ name: String) -> URL { file("pictures/\(name).png") }
+
+    /// The grammar book; empty if the pack has none.
+    public func grammar() -> GrammarBook {
+        guard pack.files["grammar/book.json"] != nil, let data = try? Data(contentsOf: file("grammar/book.json")) else { return GrammarBook() }
+        return (try? JSONDecoder().decode(GrammarBook.self, from: data)) ?? GrammarBook()
+    }
 
     /// Every chapter in order. Throws if one can't be read or a number is missing.
     public func chapters() throws -> [Chapter] {
@@ -104,7 +110,7 @@ public struct ContentInstaller: Sendable {
         let files = FileManager.default
         let draft = root.appendingPathComponent("draft")
         try? files.removeItem(at: draft)
-        for folder in ["chapters", "pictures"] {
+        for folder in ["chapters", "pictures", "grammar"] {
             try files.createDirectory(at: draft.appendingPathComponent(folder), withIntermediateDirectories: true)
         }
         defer { try? files.removeItem(at: draft) }

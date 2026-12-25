@@ -97,7 +97,7 @@ CH = chapter(20, [
         q=Q("*vrh* is the top. Vrh ___ planine je bijel.", ["ove", "ovu"], "ove", "planina is feminine: -e, -e.", en="The top of this mountain is white.")),
       T("Now you know all four cases for a single thing. A noun has one form for each case, and each case has its jobs:",
         table=[["**kava**", "**film**", "N: who does it"], ["kav**u**", "film", "A: the object, going there"],
-               ["kav**i**", "film**u**", "DL: being there, who gets it"], ["kav**e**", "film**a**", "G: of, kod, zbog"]],
+               ["kav**e**", "film**a**", "G: of, kod, zbog"], ["kav**i**", "film**u**", "DL: being there, who gets it"]],
         title="All four forms", q=Q("Three forms of *baka*, one place. Ana je kod ___.", ["bake", "baki", "baku"], "bake",
                                     "kod takes the genitive, bak**e**. bak**u** is the accusative, and bak**i** is DL.", en="Ana is at Grandma's.")),
       goal="Order some water"),
@@ -111,9 +111,9 @@ CH = chapter(20, [
         "The table shows all four cases side by side. Come back to it whenever you aren't sure which ending you need.",
         "Adjectives: -e for feminine nouns, -og (or -eg) for the others: čaša hladne vode, kraj dobrog filma.",
     ],
-    "table": {"head": ["N: who?", "A: whom, what?", "DL: where, to whom?", "G: of what?"], "rows": [
-        ["kava", "kavu", "kavi", "kave"], ["noć", "noć", "noći", "noći"], ["film", "film", "filmu", "filma"],
-        ["brat", "brata", "bratu", "brata"], ["vino", "vino", "vinu", "vina"]]},
+    "table": {"head": ["N: who?", "A: whom, what?", "G: of what?", "DL: where, to whom?"], "rows": [
+        ["kava", "kavu", "kave", "kavi"], ["noć", "noć", "noći", "noći"], ["film", "film", "filma", "filmu"],
+        ["brat", "brata", "brata", "bratu"], ["vino", "vino", "vina", "vinu"]]},
     "examples": ["Želim čašu vina.", "Ana je kod bake.", "Zbog kiše smo doma.", "Auto moje sestre je crven."],
 }, [
     # of: -e

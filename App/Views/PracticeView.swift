@@ -10,6 +10,7 @@ struct PracticeView: View {
     @State private var showWriting = ProcessInfo.processInfo.arguments.contains("-screenshotWriting")
     @State private var showGuidebook = ProcessInfo.processInfo.arguments.contains("-showGuidebook")
     @State private var showAllGrammar = false
+    @State private var showTables = false
     @State private var showWords = false
     @State private var notice: String?
     @State private var shownSpot: WeakSpot?
@@ -92,6 +93,10 @@ struct PracticeView: View {
                     grammarSection.padding(.top, 14)
 
                     SectionTitle(text: "Collections").padding(.top, 14)
+                    PracticeRow(title: "Grammar tables", subtitle: "Endings, verbs, word order", symbol: "tablecells.fill",
+                                color: Theme.purple, edge: Theme.purpleEdge) {
+                        showTables = true
+                    }
                     PracticeRow(title: "Guidebook", subtitle: "Every rule, chapter by chapter", symbol: "book.fill",
                                 color: Theme.green, edge: Theme.greenEdge) {
                         showGuidebook = true
@@ -141,6 +146,7 @@ struct PracticeView: View {
             }
         }
         .sheet(isPresented: $showGuidebook) { GuidebookView(chapters: chapters) }
+        .sheet(isPresented: $showTables) { GrammarBookView() }
         .sheet(isPresented: $showAllGrammar) {
             GrammarListView(rows: grammarRows) { point in
                 showAllGrammar = false

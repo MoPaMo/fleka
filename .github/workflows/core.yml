@@ -26,7 +26,7 @@ jobs:
       - name: Chapter files match their source in tools/content
         run: |
           python3 tools/content/build.py
-          git diff --exit-code content/chapters content/ids.json content/pack.json
+          git diff --exit-code content/chapters content/grammar content/ids.json content/pack.json
       - name: Teaching cards explain every word they use
         run: python3 tools/check/cards.py
       - name: No form is used before its lesson
@@ -39,6 +39,7 @@ jobs:
         run: |
           pip install -q spylls
           python3 tools/check/dictionary.py
+          python3 tools/check/tables.py
 
   # The app downloads the course from the "course" branch, so nothing gets there before the tests above have passed.
   publish:
@@ -61,7 +62,7 @@ jobs:
           if git fetch -q --depth 1 "$remote" course; then old=$(git show FETCH_HEAD:pack.json | version); fi
           echo "published: $old, here: $new"
           [ "$new" -gt "$old" ] || exit 0
-          mkdir course && cp -R content/chapters content/pictures content/pack.json course/ && cd course
+          mkdir course && cp -R content/chapters content/grammar content/pictures content/pack.json course/ && cd course
           git init -q -b course
           git config user.name "fleka-bot"
           git config user.email "fleka-bot@users.noreply.github.com"

@@ -19,6 +19,8 @@ final class ContentStore: ObservableObject {
     /// Every item, flagged ones included; `chapters` leaves those out.
     private(set) var allChapters: [Chapter] = []
     private(set) var analyzer = ErrorAnalyzer(chapters: [])
+    /// Tables and rules to look things up.
+    private(set) var grammar = GrammarBook()
     private var audioFiles: [String: String] = [:]
     private var folder: ContentFolder?
     private let pictures = NSCache<NSString, UIImage>()
@@ -60,6 +62,7 @@ final class ContentStore: ObservableObject {
     private func use(_ folder: ContentFolder, chapters loaded: [Chapter]) {
         self.folder = folder
         pictures.removeAllObjects()
+        grammar = folder.grammar()
         allChapters = loaded
         chapters = loaded
         vocabulary = Vocabulary(chapters: loaded)
