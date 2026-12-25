@@ -858,8 +858,9 @@
    "kind": "meaning",
    "prompt": "Ana je u Zagrebu.",
    "options": [
+    "Ana lives in Zagreb.",
     "Ana is going to Zagreb.",
-    "Ana is in Rijeka.",
+    "Ana lives going to Zagreb.",
     "Ana is in Zagreb."
    ],
    "answer": "Ana is in Zagreb.",
@@ -1004,8 +1005,8 @@
    "kind": "meaning",
    "prompt": "Ivan je u hotelu.",
    "options": [
-    "Ivan is at the cinema.",
-    "Ivan is at the park.",
+    "Ivan is going to the hotel.",
+    "Ivan is coming from the hotel.",
     "Ivan is at the hotel."
    ],
    "answer": "Ivan is at the hotel.",
@@ -1129,8 +1130,9 @@
    "kind": "meaning",
    "prompt": "Baka sjedi u parku.",
    "options": [
-    "Grandma is sitting in the hospital.",
+    "Mom is standing in the park.",
     "Grandma is sitting in the park.",
+    "Mom is sitting in the park.",
     "Grandma is standing in the park."
    ],
    "answer": "Grandma is sitting in the park.",
@@ -1275,7 +1277,7 @@
    "kind": "meaning",
    "prompt": "Goran radi u restoranu.",
    "options": [
-    "Goran works in Rijeka.",
+    "Goran is eating in a restaurant.",
     "Goran is going to a restaurant.",
     "Goran works in a restaurant."
    ],
@@ -1421,9 +1423,10 @@
    "kind": "meaning",
    "prompt": "Ključ je u džepu.",
    "options": [
-    "My key is in the car.",
+    "The key is in my bag.",
+    "The phone is in my pocket.",
     "The key is in my pocket.",
-    "The phone is in my pocket."
+    "The phone is in my bag."
    ],
    "answer": "The key is in my pocket.",
    "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
@@ -1573,9 +1576,10 @@
    "kind": "meaning",
    "prompt": "Ivan je u kinu.",
    "options": [
-    "Ivan is going to the cinema.",
+    "Ivan is at the park.",
+    "Ivan is going to the park.",
     "Ivan is at the cinema.",
-    "Ivan is going to the park."
+    "Ivan is going to the cinema."
    ],
    "answer": "Ivan is at the cinema.",
    "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
@@ -1729,8 +1733,9 @@
    "prompt": "Ana pliva u moru.",
    "options": [
     "Ana is swimming in the sea.",
-    "Ana is running in the sea.",
-    "Ana is swimming in the lake."
+    "Ana is swimming in the lake.",
+    "Ana is running in the lake.",
+    "Ana is running in the sea."
    ],
    "answer": "Ana is swimming in the sea.",
    "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
@@ -1884,8 +1889,9 @@
    "prompt": "Riba je u jezeru.",
    "options": [
     "The fish is in the lake.",
-    "Ana lives in Zadar.",
-    "Ana lives in Zagreb."
+    "The fish is in the sea.",
+    "The dog is in the lake.",
+    "The dog is in the sea."
    ],
    "answer": "The fish is in the lake.",
    "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
@@ -2038,9 +2044,9 @@
    "kind": "meaning",
    "prompt": "Fleka spava u autu.",
    "options": [
-    "The cat is studying on the table.",
+    "Fleka is studying in the car.",
     "Fleka is sleeping in the car.",
-    "The cat is sleeping on the table."
+    "Fleka is driving the car."
    ],
    "answer": "Fleka is sleeping in the car.",
    "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
@@ -2195,9 +2201,10 @@
    "kind": "meaning",
    "prompt": "Ana je u školi.",
    "options": [
-    "Ana is going to school.",
+    "Ana is going to the cinema.",
     "Ana is at school.",
-    "Ana is going to the cinema."
+    "Ana is at the cinema.",
+    "Ana is going to school."
    ],
    "answer": "Ana is at school.",
    "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
@@ -2341,9 +2348,10 @@
    "kind": "meaning",
    "prompt": "Mama kuha u kuhinji.",
    "options": [
+    "Mom is eating in the kitchen.",
     "Mom is cooking in the kitchen.",
-    "Mom is eating in the room.",
-    "Mom is cooking in the room."
+    "Mom is cooking in the room.",
+    "Mom is eating in the room."
    ],
    "answer": "Mom is cooking in the kitchen.",
    "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
@@ -2487,9 +2495,10 @@
    "kind": "meaning",
    "prompt": "Ivan spava u sobi.",
    "options": [
-    "Ivan is sleeping in the kitchen.",
+    "Ivan is studying in the kitchen.",
+    "Ivan is studying in his room.",
     "Ivan is sleeping in his room.",
-    "Ivan is studying in his room."
+    "Ivan is sleeping in the kitchen."
    ],
    "answer": "Ivan is sleeping in his room.",
    "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
@@ -2636,7 +2645,8 @@
    "options": [
     "Grandma is in the hospital.",
     "Grandma is going to the hospital.",
-    "Grandma is going to the park."
+    "Grandma is going to the cinema.",
+    "Grandma is in the cinema."
    ],
    "answer": "Grandma is in the hospital.",
    "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
@@ -2779,9 +2789,10 @@
    "kind": "meaning",
    "prompt": "Knjiga je u torbi.",
    "options": [
+    "The key is in the bag.",
     "The book is in the bag.",
-    "The money is in the book.",
-    "The money is in the letter."
+    "The book is on the bag.",
+    "The key is on the bag."
    ],
    "answer": "The book is in the bag.",
    "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
@@ -2907,7 +2918,7 @@
    "options": [
     "Ana is going to America.",
     "Ana is in America.",
-    "Ivana is in America."
+    "Ana is from America."
    ],
    "answer": "Ana is in America.",
    "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
@@ -3060,7 +3071,7 @@
    "kind": "meaning",
    "prompt": "Vlak je u Rijeci.",
    "options": [
-    "The train is going to Zagreb.",
+    "The train is from Rijeka.",
     "The train is in Rijeka.",
     "The train is going to Rijeka."
    ],
@@ -3215,9 +3226,9 @@
    "kind": "meaning",
    "prompt": "Novac je u knjizi.",
    "options": [
-    "Ana is at a birthday party.",
+    "The money is in the letter.",
     "The money is in the book.",
-    "Ana is at a concert."
+    "The money is in the bag."
    ],
    "answer": "The money is in the book.",
    "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
@@ -3370,7 +3381,7 @@
    "kind": "meaning",
    "prompt": "Goran radi u Rijeci.",
    "options": [
-    "Goran is leaving for Split.",
+    "Goran lives in Rijeka.",
     "Goran is leaving for Rijeka.",
     "Goran works in Rijeka."
    ],
@@ -3525,7 +3536,7 @@
    "prompt": "Ana je na moru.",
    "options": [
     "Ana is at the seaside.",
-    "We're at the seaside.",
+    "Ana is at school.",
     "Ana is swimming in the sea."
    ],
    "answer": "Ana is at the seaside.",
@@ -3668,8 +3679,9 @@
    "kind": "meaning",
    "prompt": "Goran spava na plaži.",
    "options": [
-    "Goran is sleeping on the beach.",
+    "Goran is studying on the beach.",
     "Goran is sleeping on the square.",
+    "Goran is sleeping on the beach.",
     "Goran is studying on the square."
    ],
    "answer": "Goran is sleeping on the beach.",
@@ -3814,9 +3826,10 @@
    "kind": "meaning",
    "prompt": "Baka sjedi na trgu.",
    "options": [
-    "Grandma is sitting in the park.",
+    "Grandma is standing in the park.",
+    "Grandma is standing in the square.",
     "Grandma is sitting in the square.",
-    "Grandma is standing in the park."
+    "Grandma is sitting in the park."
    ],
    "answer": "Grandma is sitting in the square.",
    "explain": "Whatever takes na for going there takes na for being there: na moru, na poslu. And na is also on: na stolu."
@@ -3958,9 +3971,10 @@
    "kind": "meaning",
    "prompt": "Mi smo na Krku.",
    "options": [
-    "I'm on the island of Krk.",
+    "We're going to the island of Krk.",
     "We're on the island of Krk.",
-    "We're going to the island of Krk."
+    "I'm on the island of Krk.",
+    "I'm going to the island of Krk."
    ],
    "answer": "We're on the island of Krk.",
    "explain": "Whatever takes na for going there takes na for being there: na moru, na poslu. And na is also on: na stolu."
@@ -4108,9 +4122,10 @@
    "kind": "meaning",
    "prompt": "Tata je na poslu.",
    "options": [
-    "Dad is going to work.",
+    "Mom is at work.",
     "Dad is at work.",
-    "Mom is at work."
+    "Mom is going to work.",
+    "Dad is going to work."
    ],
    "answer": "Dad is at work.",
    "explain": "Whatever takes na for going there takes na for being there: na moru, na poslu. And na is also on: na stolu."
@@ -4263,9 +4278,10 @@
    "kind": "meaning",
    "prompt": "Mama je na sastanku.",
    "options": [
+    "Grandma is at a concert.",
+    "Grandma is in a meeting.",
     "Mom is at a concert.",
-    "Mom is in a meeting.",
-    "Grandma is in a meeting."
+    "Mom is in a meeting."
    ],
    "answer": "Mom is in a meeting.",
    "explain": "Whatever takes na for going there takes na for being there: na moru, na poslu. And na is also on: na stolu."
@@ -4418,8 +4434,8 @@
    "kind": "meaning",
    "prompt": "Ana je na koncertu.",
    "options": [
-    "Ana is in a meeting.",
-    "Ivana is at a concert.",
+    "Ana is going to a concert.",
+    "Ana is coming back from a concert.",
     "Ana is at a concert."
    ],
    "answer": "Ana is at a concert.",
@@ -4551,9 +4567,10 @@
    "kind": "meaning",
    "prompt": "Baka je na odmoru.",
    "options": [
-    "Grandma is at work.",
+    "Dad is on holiday.",
     "Grandma is on holiday.",
-    "Dad is on holiday."
+    "Dad is at work.",
+    "Grandma is at work."
    ],
    "answer": "Grandma is on holiday.",
    "explain": "Whatever takes na for going there takes na for being there: na moru, na poslu. And na is also on: na stolu."
@@ -4712,8 +4729,8 @@
    "kind": "meaning",
    "prompt": "Goran je na putu.",
    "options": [
-    "Goran works in Rijeka.",
-    "Goran works in Zadar.",
+    "Goran is on holiday.",
+    "Goran is at work.",
     "Goran is on a trip."
    ],
    "answer": "Goran is on a trip.",
@@ -4875,7 +4892,7 @@
    "kind": "meaning",
    "prompt": "Juha je na stolu.",
    "options": [
-    "The cat is sleeping on the table.",
+    "The meat is on the table.",
     "The bread is on the table.",
     "The soup is on the table."
    ],
@@ -5031,8 +5048,9 @@
    "prompt": "Mačka spava na stolu.",
    "options": [
     "The cat is sleeping on the table.",
+    "The cat is sleeping in the car.",
     "The cat is studying in the car.",
-    "The cat is sleeping in the car."
+    "The cat is studying on the table."
    ],
    "answer": "The cat is sleeping on the table.",
    "explain": "Whatever takes na for going there takes na for being there: na moru, na poslu. And na is also on: na stolu."
@@ -5185,7 +5203,8 @@
    "options": [
     "The dog is in the picture.",
     "The dog is in the kitchen.",
-    "The cat is in the kitchen."
+    "The cat is in the kitchen.",
+    "The cat is in the picture."
    ],
    "answer": "The dog is in the picture.",
    "explain": "Whatever takes na for going there takes na for being there: na moru, na poslu. And na is also on: na stolu."
@@ -5338,9 +5357,10 @@
    "kind": "meaning",
    "prompt": "Nogomet je na televiziji.",
    "options": [
-    "Football is on the beach.",
+    "The movie is on TV.",
     "Football is on TV.",
-    "The movie is on TV."
+    "Football is on the beach.",
+    "The movie is on the beach."
    ],
    "answer": "Football is on TV.",
    "explain": "Whatever takes na for going there takes na for being there: na moru, na poslu. And na is also on: na stolu."
@@ -5498,9 +5518,10 @@
    "kind": "meaning",
    "prompt": "Mama je na telefonu.",
    "options": [
-    "Mom is on the phone.",
+    "Dad is on the phone.",
     "Mom is on TV.",
-    "Grandma is on TV."
+    "Mom is on the phone.",
+    "Dad is on TV."
    ],
    "answer": "Mom is on the phone.",
    "explain": "Whatever takes na for going there takes na for being there: na moru, na poslu. And na is also on: na stolu."
@@ -5655,7 +5676,7 @@
    "options": [
     "Where is Ivan?",
     "Where is Ivan going?",
-    "Where is the coffee?"
+    "Where does Ivan work?"
    ],
    "answer": "Where is Ivan?",
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
@@ -5812,9 +5833,10 @@
    "kind": "meaning",
    "prompt": "Gdje je moj telefon?",
    "options": [
-    "Where is the coffee?",
-    "Where is my phone?",
-    "Where is the milk?"
+    "Where is my bag?",
+    "Where is your bag?",
+    "Where is your phone?",
+    "Where is my phone?"
    ],
    "answer": "Where is my phone?",
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
@@ -5976,9 +5998,10 @@
    "kind": "meaning",
    "prompt": "Gdje si?",
    "options": [
-    "She's already at the beach.",
+    "Where are you going? (polite)",
+    "Where are you going? (to a friend)",
     "Where are you? (to a friend)",
-    "I'm already at the beach."
+    "Where are you? (polite)"
    ],
    "answer": "Where are you? (to a friend)",
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
@@ -6238,9 +6261,10 @@
    "kind": "meaning",
    "prompt": "Gdje je kava?",
    "options": [
+    "Who has the coffee?",
     "Where is the milk?",
     "Where is the coffee?",
-    "Who has the coffee?"
+    "Who has the milk?"
    ],
    "answer": "Where is the coffee?",
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
@@ -6347,9 +6371,10 @@
    "kind": "meaning",
    "prompt": "Gdje živiš?",
    "options": [
+    "Where do you work? (polite)",
     "Where do you live? (to a friend)",
-    "Where are you? (to a friend)",
-    "Where do you work? (to a friend)"
+    "Where do you work? (to a friend)",
+    "Where do you live? (polite)"
    ],
    "answer": "Where do you live? (to a friend)",
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
@@ -6515,7 +6540,7 @@
    "kind": "meaning",
    "prompt": "Živim u Berlinu.",
    "options": [
-    "We live in Split.",
+    "We live in Berlin.",
     "I live in Berlin.",
     "I'm going to Berlin."
    ],
@@ -6674,7 +6699,7 @@
    "options": [
     "Ana lives in Zagreb.",
     "Ana works in Zagreb.",
-    "Ana works in Zadar."
+    "Ana is in Zagreb."
    ],
    "answer": "Ana lives in Zagreb.",
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
@@ -6827,9 +6852,10 @@
    "kind": "meaning",
    "prompt": "Baka živi na otoku.",
    "options": [
-    "Grandma is travelling to an island.",
+    "Dad is travelling to an island.",
+    "Dad lives on an island.",
     "Grandma lives on an island.",
-    "Mom is travelling to an island."
+    "Grandma is travelling to an island."
    ],
    "answer": "Grandma lives on an island.",
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
@@ -6981,7 +7007,7 @@
    "kind": "meaning",
    "prompt": "Živimo u Splitu.",
    "options": [
-    "We live in Zadar.",
+    "We're going to Split.",
     "I live in Split.",
     "We live in Split."
    ],
@@ -7141,6 +7167,7 @@
    "options": [
     "I'm at school.",
     "I'm going to school.",
+    "She's at school.",
     "She's going to school."
    ],
    "answer": "I'm at school.",
@@ -7285,9 +7312,10 @@
    "kind": "meaning",
    "prompt": "Na poslu sam.",
    "options": [
-    "I'm going to work.",
+    "She's at work.",
     "She's going to work.",
-    "I'm at work."
+    "I'm at work.",
+    "I'm going to work."
    ],
    "answer": "I'm at work.",
    "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
@@ -7431,9 +7459,10 @@
    "kind": "meaning",
    "prompt": "Na moru smo.",
    "options": [
+    "We're at the seaside.",
+    "I'm going to the seaside.",
     "I'm at the seaside.",
-    "We're going to the seaside.",
-    "We're at the seaside."
+    "We're going to the seaside."
    ],
    "answer": "We're at the seaside.",
    "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
@@ -7577,9 +7606,10 @@
    "kind": "meaning",
    "prompt": "U kinu smo.",
    "options": [
+    "I'm going to the cinema.",
     "We're at the cinema.",
-    "I'm at the cinema.",
-    "We're going to the cinema."
+    "We're going to the cinema.",
+    "I'm at the cinema."
    ],
    "answer": "We're at the cinema.",
    "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
@@ -7723,9 +7753,10 @@
    "kind": "meaning",
    "prompt": "Već sam na plaži.",
    "options": [
-    "I'm already at the beach.",
+    "She's still at the beach.",
     "I'm still at the beach.",
-    "She's still at the beach."
+    "I'm already at the beach.",
+    "She's already at the beach."
    ],
    "answer": "I'm already at the beach.",
    "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
@@ -7871,9 +7902,10 @@
    "kind": "meaning",
    "prompt": "Sutra idemo u Rijeku.",
    "options": [
-    "We're in Rijeka tomorrow.",
     "We're going to Rijeka tomorrow.",
-    "I'm in Rijeka tomorrow."
+    "I'm going to Rijeka tomorrow.",
+    "I'm in Rijeka tomorrow.",
+    "We're in Rijeka tomorrow."
    ],
    "answer": "We're going to Rijeka tomorrow.",
    "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
@@ -8029,9 +8061,10 @@
    "kind": "meaning",
    "prompt": "Danas sam u Splitu.",
    "options": [
+    "I'm going to Split today.",
     "She's going to Split today.",
     "I'm in Split today.",
-    "I'm going to Split today."
+    "She's in Split today."
    ],
    "answer": "I'm in Split today.",
    "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
@@ -8190,7 +8223,8 @@
    "options": [
     "Ivan is going to the hospital.",
     "Ivan is going to the park.",
-    "Ivan is in the hospital."
+    "Ivan is in the hospital.",
+    "Ivan is in the park."
    ],
    "answer": "Ivan is going to the hospital.",
    "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
@@ -8344,6 +8378,7 @@
    "options": [
     "Goran doesn't go to work anymore.",
     "Goran doesn't go to work yet.",
+    "Goran isn't at work yet.",
     "Goran isn't at work anymore."
    ],
    "answer": "Goran isn't at work anymore.",
@@ -8500,8 +8535,9 @@
    "prompt": "Tata vozi auto, mama je u autu.",
    "options": [
     "Mom is driving the car, Dad is in the car.",
-    "Dad is driving the car, Mom is in the car.",
-    "Mom is walking the car, Dad is in the car."
+    "Dad is walking the car, Mom is in the car.",
+    "Mom is walking the car, Dad is in the car.",
+    "Dad is driving the car, Mom is in the car."
    ],
    "answer": "Dad is driving the car, Mom is in the car.",
    "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
@@ -8621,9 +8657,10 @@
    "kind": "meaning",
    "prompt": "Pas je u jezeru.",
    "options": [
-    "The dog is at the seaside.",
+    "The cat is in the lake.",
+    "The cat is at the seaside.",
     "The dog is in the lake.",
-    "The cat is in the lake."
+    "The dog is at the seaside."
    ],
    "answer": "The dog is in the lake.",
    "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
@@ -8784,8 +8821,9 @@
    "kind": "meaning",
    "prompt": "Moj ključ je u autu.",
    "options": [
+    "My phone is in the car.",
     "My key is in the bag.",
-    "The key is in my pocket.",
+    "My phone is in the bag.",
     "My key is in the car."
    ],
    "answer": "My key is in the car.",
@@ -8955,9 +8993,10 @@
    "kind": "meaning",
    "prompt": "Goran nije sretan u ljubavi.",
    "options": [
-    "Goran is lucky in love.",
-    "Luka isn't lucky in love.",
-    "Goran isn't lucky in love."
+    "Goran is lucky at work.",
+    "Goran isn't lucky at work.",
+    "Goran isn't lucky in love.",
+    "Goran is lucky in love."
    ],
    "answer": "Goran isn't lucky in love.",
    "explain": "ljubav is feminine without -a. Here it adds -i: u ljubavi."
@@ -9113,8 +9152,9 @@
    "kind": "meaning",
    "prompt": "Moj brat je u Americi.",
    "options": [
-    "My aunt is in America.",
+    "My aunt is going to America.",
     "My brother is going to America.",
+    "My aunt is in America.",
     "My brother is in America."
    ],
    "answer": "My brother is in America.",
@@ -9281,8 +9321,9 @@
    "prompt": "Moj pas nije u kući.",
    "options": [
     "My dog isn't in the car.",
-    "The dog is in the lake.",
-    "My dog isn't in the house."
+    "My dog is in the car.",
+    "My dog isn't in the house.",
+    "My dog is in the house."
    ],
    "answer": "My dog isn't in the house.",
    "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
@@ -9438,9 +9479,10 @@
    "kind": "meaning",
    "prompt": "Goran sjedi na suncu.",
    "options": [
-    "Goran is sitting on the table.",
+    "Goran is standing in the sun.",
     "Goran is standing on the table.",
-    "Goran is sitting in the sun."
+    "Goran is sitting in the sun.",
+    "Goran is sitting on the table."
    ],
    "answer": "Goran is sitting in the sun.",
    "explain": "Croatians sit *on* the sun: na suncu. In the same way: na kiši, in the rain."
@@ -9599,7 +9641,7 @@
    "kind": "meaning",
    "prompt": "Koncert je na trgu.",
    "options": [
-    "Ana is at a concert.",
+    "The concert is in the beach.",
     "The concert is at the beach.",
     "The concert is in the square."
    ],
@@ -9753,7 +9795,7 @@
    "kind": "meaning",
    "prompt": "Kakvo je vrijeme na moru?",
    "options": [
-    "Where is Ivan?",
+    "What's the weather like in the mountains?",
     "What's the sea like?",
     "What's the weather like at the seaside?"
    ],
@@ -9911,8 +9953,8 @@
    "kind": "meaning",
    "prompt": "Gdje živi Ana?",
    "options": [
-    "Where does Ivana live?",
     "Where is Ana going?",
+    "Where does Ana work?",
     "Where does Ana live?"
    ],
    "answer": "Where does Ana live?",
@@ -10036,9 +10078,10 @@
    "kind": "meaning",
    "prompt": "Moja sestra živi u Italiji.",
    "options": [
-    "My brother lives in Italy.",
+    "My sister is travelling to Italy.",
     "My sister lives in Italy.",
-    "My sister is travelling to Italy."
+    "My brother is travelling to Italy.",
+    "My brother lives in Italy."
    ],
    "answer": "My sister lives in Italy.",
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
@@ -10214,6 +10257,7 @@
    "options": [
     "We're still on the way.",
     "We're already on the way.",
+    "I'm still on the way.",
     "I'm already on the way."
    ],
    "answer": "We're still on the way.",
@@ -10379,8 +10423,9 @@
    "kind": "meaning",
    "prompt": "Idem u kuhinju, gladan sam.",
    "options": [
-    "I'm going to the kitchen, I'm hungry. (a man speaking)",
     "I'm in the kitchen, I'm hungry. (a man speaking)",
+    "I'm going to the kitchen, I'm thirsty. (a man speaking)",
+    "I'm going to the kitchen, I'm hungry. (a man speaking)",
     "I'm in the kitchen, I'm thirsty. (a man speaking)"
    ],
    "answer": "I'm going to the kitchen, I'm hungry. (a man speaking)",
@@ -10547,7 +10592,7 @@
    "kind": "meaning",
    "prompt": "Ana živi u Zagrebu, ali radi u Rijeci.",
    "options": [
-    "Ana lives in Split, but she works in Rijeka.",
+    "Ana lives in Zagreb, but she's going to Rijeka.",
     "Ana works in Zagreb, but she lives in Rijeka.",
     "Ana lives in Zagreb, but she works in Rijeka."
    ],
@@ -10694,8 +10739,9 @@
    "prompt": "Ne idem na koncert jer sam na poslu.",
    "options": [
     "I'm not going to the concert because I'm at work.",
-    "She's not at work because I'm going to the concert.",
-    "I'm not at work because I'm going to the concert."
+    "She's not going to the concert because I'm at work.",
+    "I'm not at work because I'm going to the concert.",
+    "She's not at work because I'm going to the concert."
    ],
    "answer": "I'm not going to the concert because I'm at work.",
    "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
@@ -10836,6 +10882,7 @@
    "prompt": "Mama je u kuhinji jer smo gladni.",
    "options": [
     "Mom is in the kitchen because she's thirsty.",
+    "Mom is in the kitchen because we're thirsty.",
     "Mom is in the kitchen because she's hungry.",
     "Mom is in the kitchen because we're hungry."
    ],

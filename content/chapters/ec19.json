@@ -753,9 +753,10 @@
    "kind": "meaning",
    "prompt": "Kako se zove tvoj pas?",
    "options": [
-    "What's your dog's name? (polite)",
-    "I'm waiting for your sister. (to a friend)",
-    "What's your dog's name? (to a friend)"
+    "Where is your dog? (polite)",
+    "What's your dog's name? (to a friend)",
+    "Where is your dog? (to a friend)",
+    "What's your dog's name? (polite)"
    ],
    "answer": "What's your dog's name? (to a friend)",
    "explain": "tvoj is your to a friend, vaš politely or to several people, naš is our. They change like moj; naš and vaš take -e: naše more."
@@ -906,9 +907,10 @@
    "kind": "meaning",
    "prompt": "Gdje je vaš auto?",
    "options": [
-    "Where is your car? (to a friend)",
+    "Where is our car? (polite)",
     "Where is your car? (polite)",
-    "I know your neighbour. (polite)"
+    "Where is our car? (to a friend)",
+    "Where is your car? (to a friend)"
    ],
    "answer": "Where is your car? (polite)",
    "explain": "tvoj is your to a friend, vaš politely or to several people, naš is our. They change like moj; naš and vaš take -e: naše more."
@@ -1054,7 +1056,8 @@
    "prompt": "Tvoja kava je na stolu.",
    "options": [
     "My coffee is on the table.",
-    "My beer is on the table.",
+    "Your wine is on the table. (to a friend)",
+    "My wine is on the table.",
     "Your coffee is on the table. (to a friend)"
    ],
    "answer": "Your coffee is on the table. (to a friend)",
@@ -1205,8 +1208,9 @@
    "prompt": "Vaše pivo je hladno.",
    "options": [
     "Your beer is warm. (polite)",
-    "Your beer is cold. (to a friend)",
-    "Your beer is cold. (polite)"
+    "Your beer is cold. (polite)",
+    "Your beer is warm. (to a friend)",
+    "Your beer is cold. (to a friend)"
    ],
    "answer": "Your beer is cold. (polite)",
    "explain": "tvoj is your to a friend, vaš politely or to several people, naš is our. They change like moj; naš and vaš take -e: naše more."
@@ -1352,9 +1356,10 @@
    "kind": "meaning",
    "prompt": "Vaša kuća je lijepa.",
    "options": [
-    "Your beer is cold. (polite)",
-    "Your house is beautiful. (to a friend)",
-    "Your house is beautiful. (polite)"
+    "Your house is beautiful. (polite)",
+    "Your house is big. (to a friend)",
+    "Your house is big. (polite)",
+    "Your house is beautiful. (to a friend)"
    ],
    "answer": "Your house is beautiful. (polite)",
    "explain": "tvoj is your to a friend, vaš politely or to several people, naš is our. They change like moj; naš and vaš take -e: naše more."
@@ -1501,8 +1506,9 @@
    "prompt": "Tvoj brat je visok.",
    "options": [
     "Your brother is short. (to a friend)",
-    "My brother is tall.",
-    "Your brother is tall. (to a friend)"
+    "Your brother is tall. (to a friend)",
+    "My brother is short.",
+    "My brother is tall."
    ],
    "answer": "Your brother is tall. (to a friend)",
    "explain": "tvoj is your to a friend, vaš politely or to several people, naš is our. They change like moj; naš and vaš take -e: naše more."
@@ -1650,6 +1656,7 @@
    "prompt": "Naša kuća je mala.",
    "options": [
     "Your house is big. (polite)",
+    "Our house is big.",
     "Your house is small. (polite)",
     "Our house is small."
    ],
@@ -1806,9 +1813,10 @@
    "kind": "meaning",
    "prompt": "Naš vlak dolazi.",
    "options": [
+    "Your train is leaving. (polite)",
     "Our train is coming.",
-    "Our train is leaving.",
-    "Your train is coming. (polite)"
+    "Your train is coming. (polite)",
+    "Our train is leaving."
    ],
    "answer": "Our train is coming.",
    "explain": "tvoj is your to a friend, vaš politely or to several people, naš is our. They change like moj; naš and vaš take -e: naše more."
@@ -1962,6 +1970,7 @@
    "options": [
     "Our house is cold.",
     "Our house is warm.",
+    "Our sea is cold.",
     "Our sea is warm."
    ],
    "answer": "Our sea is warm.",
@@ -2117,9 +2126,10 @@
    "kind": "meaning",
    "prompt": "Naš pas voli ribu.",
    "options": [
-    "Your dog loves salad. (polite)",
-    "Your dog loves fish. (polite)",
-    "Our dog loves fish."
+    "Our dog loves soup.",
+    "Our dog loves fish.",
+    "Your dog loves soup. (polite)",
+    "Your dog loves fish. (polite)"
    ],
    "answer": "Our dog loves fish.",
    "explain": "tvoj is your to a friend, vaš politely or to several people, naš is our. They change like moj; naš and vaš take -e: naše more."
@@ -2273,7 +2283,8 @@
    "prompt": "Naša baka živi na otoku.",
    "options": [
     "My grandma lives on an island.",
-    "Our sea is warm.",
+    "My grandma lives at the seaside.",
+    "Our grandma lives at the seaside.",
     "Our grandma lives on an island."
    ],
    "answer": "Our grandma lives on an island.",
@@ -2429,9 +2440,10 @@
    "kind": "meaning",
    "prompt": "Njegova sestra živi u Splitu.",
    "options": [
-    "Her sister lives in Zadar.",
+    "Her sister lives in Split.",
+    "Her brother lives in Split.",
     "His sister lives in Split.",
-    "Her sister lives in Split."
+    "His brother lives in Split."
    ],
    "answer": "His sister lives in Split.",
    "explain": "njegov is his, njezin her, njihov their. The ending goes with the thing, not the owner: njegova sestra, njezin brat."
@@ -2579,9 +2591,10 @@
    "kind": "meaning",
    "prompt": "Njezin brat je glumac.",
    "options": [
+    "His friend is an actor.",
     "Her brother is an actor.",
     "His brother is an actor.",
-    "Her bag is empty."
+    "Her friend is an actor."
    ],
    "answer": "Her brother is an actor.",
    "explain": "njegov is his, njezin her, njihov their. The ending goes with the thing, not the owner: njegova sestra, njezin brat."
@@ -2732,8 +2745,9 @@
    "prompt": "Njegov auto je spor.",
    "options": [
     "His car is slow.",
-    "Her car is fast.",
-    "Her car is slow."
+    "Her car is slow.",
+    "His car is fast.",
+    "Her car is fast."
    ],
    "answer": "His car is slow.",
    "explain": "njegov is his, njezin her, njihov their. The ending goes with the thing, not the owner: njegova sestra, njezin brat."
@@ -2881,9 +2895,10 @@
    "kind": "meaning",
    "prompt": "Njezina torba je prazna.",
    "options": [
+    "His bag is full.",
+    "Her bag is full.",
     "His bag is empty.",
-    "Her bag is empty.",
-    "Her bag is full."
+    "Her bag is empty."
    ],
    "answer": "Her bag is empty.",
    "explain": "njegov is his, njezin her, njihov their. The ending goes with the thing, not the owner: njegova sestra, njezin brat."
@@ -3033,9 +3048,10 @@
    "kind": "meaning",
    "prompt": "Gdje je njegov telefon?",
    "options": [
-    "I'm looking for my phone.",
+    "Where is his bag?",
     "Where is his phone?",
-    "She's looking for my phone."
+    "Where is her bag?",
+    "Where is her phone?"
    ],
    "answer": "Where is his phone?",
    "explain": "njegov is his, njezin her, njihov their. The ending goes with the thing, not the owner: njegova sestra, njezin brat."
@@ -3183,7 +3199,8 @@
    "options": [
     "Their apartment is big.",
     "Her apartment is small.",
-    "Her apartment is big."
+    "Her apartment is big.",
+    "Their apartment is small."
    ],
    "answer": "Their apartment is big.",
    "explain": "njegov is his, njezin her, njihov their. The ending goes with the thing, not the owner: njegova sestra, njezin brat."
@@ -3338,7 +3355,8 @@
    "kind": "meaning",
    "prompt": "Njihova kuća je na moru.",
    "options": [
-    "We're going to Ana's house.",
+    "Her house is in the city.",
+    "Their house is in the city.",
     "Her house is at the seaside.",
     "Their house is at the seaside."
    ],
@@ -3498,9 +3516,10 @@
    "kind": "meaning",
    "prompt": "Njihov pas je jako star.",
    "options": [
+    "Their dog is very new.",
     "His dog is very old.",
-    "Their dog is very old.",
-    "His dog is very new."
+    "His dog is very new.",
+    "Their dog is very old."
    ],
    "answer": "Their dog is very old.",
    "explain": "njegov is his, njezin her, njihov their. The ending goes with the thing, not the owner: njegova sestra, njezin brat."
@@ -3661,7 +3680,8 @@
    "prompt": "Njihova mama radi u bolnici.",
    "options": [
     "Our mom works in a hospital.",
-    "Their house is at the seaside.",
+    "Their mom works in a school.",
+    "Our mom works in a school.",
     "Their mom works in a hospital."
    ],
    "answer": "Their mom works in a hospital.",
@@ -3817,9 +3837,10 @@
    "kind": "meaning",
    "prompt": "Ana voli svog psa.",
    "options": [
-    "Ana is giving her dog some juice. (her own)",
+    "Ana loves her dog. (another woman's)",
+    "Ana is looking for her dog. (another woman's)",
     "Ana loves her dog. (her own)",
-    "Ana is giving her dog some water. (her own)"
+    "Ana is looking for her dog. (her own)"
    ],
    "answer": "Ana loves her dog. (her own)",
    "explain": "If it belongs to whoever is doing something, use svoj: Ana voli svog psa. Njezinog would be another woman's dog."
@@ -3968,7 +3989,8 @@
    "options": [
     "Goran is washing his car. (his own)",
     "Goran is driving his car. (another man's)",
-    "Goran is washing his car. (another man's)"
+    "Goran is washing his car. (another man's)",
+    "Goran is driving his car. (his own)"
    ],
    "answer": "Goran is washing his car. (his own)",
    "explain": "If it belongs to whoever is doing something, use svoj: Ana voli svog psa. Njezinog would be another woman's dog."
@@ -4113,9 +4135,10 @@
    "kind": "meaning",
    "prompt": "Baka traži svoju torbu.",
    "options": [
-    "Grandma is looking for her bag. (her own)",
     "Grandma is looking for her bag. (another woman's)",
-    "Grandma is waiting for her bag. (another woman's)"
+    "Grandma is looking for her bag. (her own)",
+    "Grandma is waiting for her bag. (another woman's)",
+    "Grandma is waiting for her bag. (her own)"
    ],
    "answer": "Grandma is looking for her bag. (her own)",
    "explain": "If it belongs to whoever is doing something, use svoj: Ana voli svog psa. Njezinog would be another woman's dog."
@@ -4259,9 +4282,10 @@
    "kind": "meaning",
    "prompt": "Ivan piše svojoj sestri.",
    "options": [
+    "Ivan is reading to his sister. (another man's)",
     "Ivan is writing to his sister. (another man's)",
-    "Ivan is writing to his sister. (his own)",
-    "Ivan is reading to his sister. (another man's)"
+    "Ivan is reading to his sister. (his own)",
+    "Ivan is writing to his sister. (his own)"
    ],
    "answer": "Ivan is writing to his sister. (his own)",
    "explain": "If it belongs to whoever is doing something, use svoj: Ana voli svog psa. Njezinog would be another woman's dog."
@@ -4405,9 +4429,10 @@
    "kind": "meaning",
    "prompt": "Goran vozi njegov auto.",
    "options": [
+    "Goran is walking his car. (another man's)",
+    "Goran is driving his car. (another man's)",
     "Goran is walking his car. (his own)",
-    "Goran is driving his car. (his own)",
-    "Goran is driving his car. (another man's)"
+    "Goran is driving his car. (his own)"
    ],
    "answer": "Goran is driving his car. (another man's)",
    "explain": "The car belongs to someone else, so not svoj: njegov."
@@ -4551,9 +4576,10 @@
    "kind": "meaning",
    "prompt": "Čekam svoju sestru.",
    "options": [
+    "She's waiting for your sister. (to a friend)",
+    "She's waiting for my sister.",
     "I'm waiting for your sister. (to a friend)",
-    "I'm waiting for my sister.",
-    "I'm looking for your sister. (to a friend)"
+    "I'm waiting for my sister."
    ],
    "answer": "I'm waiting for my sister.",
    "explain": "If it belongs to whoever is doing something, use svoj: Ana voli svog psa. Njezinog would be another woman's dog."
@@ -4714,9 +4740,10 @@
    "kind": "meaning",
    "prompt": "Volim svoj posao.",
    "options": [
-    "Her new apartment is too expensive.",
-    "Her old apartment is too expensive.",
-    "I love my job."
+    "I'm looking for your job. (to a friend)",
+    "I'm looking for my job.",
+    "I love my job.",
+    "I love your job. (to a friend)"
    ],
    "answer": "I love my job.",
    "explain": "If it belongs to whoever is doing something, use svoj: Ana voli svog psa. Njezinog would be another woman's dog."
@@ -4874,9 +4901,10 @@
    "kind": "meaning",
    "prompt": "Tražim svoj telefon.",
    "options": [
+    "She's looking for my phone.",
+    "She's looking for your phone. (to a friend)",
     "I'm looking for your phone. (to a friend)",
-    "I'm looking for my phone.",
-    "I'm waiting for your phone. (to a friend)"
+    "I'm looking for my phone."
    ],
    "answer": "I'm looking for my phone.",
    "explain": "If it belongs to whoever is doing something, use svoj: Ana voli svog psa. Njezinog would be another woman's dog."
@@ -5043,7 +5071,7 @@
    "kind": "meaning",
    "prompt": "Volimo svoj grad.",
    "options": [
-    "It's cold in our city.",
+    "I love my city.",
     "We love our city.",
     "We love your city. (polite)"
    ],
@@ -5204,6 +5232,7 @@
    "options": [
     "Ana and the dog are sleeping.",
     "Ana and the dog are studying.",
+    "Ana's dog is studying.",
     "Ana's dog is sleeping."
    ],
    "answer": "Ana's dog is sleeping.",
@@ -5346,7 +5375,7 @@
    "kind": "meaning",
    "prompt": "Anina sestra živi u Berlinu.",
    "options": [
-    "His sister lives in Split.",
+    "Ana's brother lives in Berlin.",
     "Ana lives in Berlin.",
     "Ana's sister lives in Berlin."
    ],
@@ -5495,9 +5524,10 @@
    "kind": "meaning",
    "prompt": "Bakin kolač je odličan.",
    "options": [
-    "Grandma's house is in a big village.",
-    "Grandma's house is in a small village.",
-    "Grandma's cake is excellent."
+    "Grandma's cake is excellent.",
+    "Grandma's soup is excellent.",
+    "Mom's soup is excellent.",
+    "Mom's cake is excellent."
    ],
    "answer": "Grandma's cake is excellent.",
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
@@ -5648,7 +5678,8 @@
    "options": [
     "Mom's bag is in the car.",
     "Grandma's bag is in the car.",
-    "Her bag is empty."
+    "Mom's key is in the car.",
+    "Grandma's key is in the car."
    ],
    "answer": "Mom's bag is in the car.",
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
@@ -5798,9 +5829,9 @@
    "kind": "meaning",
    "prompt": "Čiji je to pas?",
    "options": [
-    "Ana's dog is sleeping.",
+    "Who is that dog?",
     "Whose dog is that?",
-    "Ana's dog is studying."
+    "Whose cat is that?"
    ],
    "answer": "Whose dog is that?",
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
@@ -5967,8 +5998,9 @@
    "prompt": "Ivanov auto je crven.",
    "options": [
     "Ivan's car is green.",
+    "Ivan's dog is green.",
     "Ivan's car is red.",
-    "Ana's car is red."
+    "Ivan's dog is red."
    ],
    "answer": "Ivan's car is red.",
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
@@ -6125,8 +6157,9 @@
    "prompt": "Goranova kuća je nova.",
    "options": [
     "Goran's house is new.",
-    "Our house is old.",
-    "Our house is new."
+    "Goran's house is old.",
+    "Goran's car is old.",
+    "Goran's car is new."
    ],
    "answer": "Goran's house is new.",
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
@@ -6282,7 +6315,8 @@
    "options": [
     "Marko's dog is very small.",
     "Marko's dog is very big.",
-    "Goran's dog is very big."
+    "Marko's cat is very big.",
+    "Marko's cat is very small."
    ],
    "answer": "Marko's dog is very big.",
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
@@ -6441,9 +6475,10 @@
    "kind": "meaning",
    "prompt": "Bratov stan je mali.",
    "options": [
-    "My brother's apartment is small.",
     "My sister's apartment is small.",
-    "My sister's apartment is big."
+    "My brother's apartment is small.",
+    "My sister's apartment is big.",
+    "My brother's apartment is big."
    ],
    "answer": "My brother's apartment is small.",
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
@@ -6600,8 +6635,8 @@
    "kind": "meaning",
    "prompt": "To je Ivanova jakna.",
    "options": [
-    "That's Ana's jacket.",
-    "Ivan's car is red.",
+    "That's Ivan's T-shirt.",
+    "That's Ivan's bag.",
     "That's Ivan's jacket."
    ],
    "answer": "That's Ivan's jacket.",
@@ -6755,8 +6790,9 @@
    "prompt": "Čekam tvoju sestru.",
    "options": [
     "I'm waiting for my sister.",
-    "I'm waiting for your sister. (to a friend)",
-    "She's waiting for my sister."
+    "I'm looking for your sister. (to a friend)",
+    "I'm looking for my sister.",
+    "I'm waiting for your sister. (to a friend)"
    ],
    "answer": "I'm waiting for your sister. (to a friend)",
    "explain": "Possessives change like adjectives: našu kuću, tvog brata, u našoj kući, u Ivanovom autu."
@@ -6900,8 +6936,9 @@
    "kind": "meaning",
    "prompt": "Poznajem vašeg susjeda.",
    "options": [
-    "Your beer is warm. (polite)",
-    "Your beer is cold. (polite)",
+    "Your neighbour knows me. (to a friend)",
+    "I know your neighbour. (to a friend)",
+    "Your neighbour knows me. (polite)",
     "I know your neighbour. (polite)"
    ],
    "answer": "I know your neighbour. (polite)",
@@ -7046,9 +7083,10 @@
    "kind": "meaning",
    "prompt": "Fleka spava u našoj kući.",
    "options": [
-    "Fleka is sleeping in our house.",
     "Fleka is sleeping in your house. (polite)",
-    "Fleka is studying in our house."
+    "Fleka is sleeping in our house.",
+    "Fleka is studying in our house.",
+    "Fleka is studying in your house. (polite)"
    ],
    "answer": "Fleka is sleeping in our house.",
    "explain": "Possessives change like adjectives: našu kuću, tvog brata, u našoj kući, u Ivanovom autu."
@@ -7195,9 +7233,10 @@
    "kind": "meaning",
    "prompt": "Novac je u Ivanovom autu.",
    "options": [
-    "Ivan's car is red.",
-    "The money is in Ana's car.",
-    "The money is in Ivan's car."
+    "The key is in Ivan's car.",
+    "The money is in Ivan's car.",
+    "The key is in Ivan's bag.",
+    "The money is in Ivan's bag."
    ],
    "answer": "The money is in Ivan's car.",
    "explain": "Possessives change like adjectives: našu kuću, tvog brata, u našoj kući, u Ivanovom autu."
@@ -7344,7 +7383,8 @@
    "kind": "meaning",
    "prompt": "Poznajem Aninog brata.",
    "options": [
-    "Ana knows my aunt.",
+    "I know Ana's sister.",
+    "Ana knows my sister.",
     "Ana knows my brother.",
     "I know Ana's brother."
    ],
@@ -7489,9 +7529,10 @@
    "kind": "meaning",
    "prompt": "Goran radi u tvojoj školi.",
    "options": [
-    "Goran works at our the cinema.",
+    "Goran works at our school.",
     "Goran works at your school. (to a friend)",
-    "Goran works at our school."
+    "Goran works at our the cinema.",
+    "Goran works at your the cinema. (to a friend)"
    ],
    "answer": "Goran works at your school. (to a friend)",
    "explain": "Possessives change like adjectives: našu kuću, tvog brata, u našoj kući, u Ivanovom autu."
@@ -7638,9 +7679,10 @@
    "kind": "meaning",
    "prompt": "U našem gradu je hladno.",
    "options": [
-    "It's cold in our house.",
     "It's warm in our city.",
-    "It's cold in our city."
+    "It's warm in our house.",
+    "It's cold in our city.",
+    "It's cold in our house."
    ],
    "answer": "It's cold in our city.",
    "explain": "Possessives change like adjectives: našu kuću, tvog brata, u našoj kući, u Ivanovom autu."
@@ -7792,8 +7834,9 @@
    "prompt": "Naš susjed uvijek pjeva.",
    "options": [
     "Our neighbour is always singing.",
+    "Your neighbour is always singing. (polite)",
     "Your neighbour is always dancing. (polite)",
-    "Your neighbour is always singing. (polite)"
+    "Our neighbour is always dancing."
    ],
    "answer": "Our neighbour is always singing.",
    "explain": "tvoj is your to a friend, vaš politely or to several people, naš is our. They change like moj; naš and vaš take -e: naše more."
@@ -7955,8 +7998,9 @@
    "prompt": "Njezin novi stan je preskup.",
    "options": [
     "Her new apartment is too expensive.",
+    "His new apartment is too expensive.",
     "Her old apartment is too expensive.",
-    "His new apartment is too expensive."
+    "His old apartment is too expensive."
    ],
    "answer": "Her new apartment is too expensive.",
    "explain": "njegov is his, njezin her, njihov their. The ending goes with the thing, not the owner: njegova sestra, njezin brat."
@@ -8114,9 +8158,10 @@
    "kind": "meaning",
    "prompt": "Goran ne voli svoj posao.",
    "options": [
-    "Goran doesn't like his job. (his own)",
     "Goran doesn't like his job. (another man's)",
-    "Goran is washing his car. (his own)"
+    "Goran doesn't like his job. (his own)",
+    "Goran likes his job. (his own)",
+    "Goran likes his job. (another man's)"
    ],
    "answer": "Goran doesn't like his job. (his own)",
    "explain": "If it belongs to whoever is doing something, use svoj: Ana voli svog psa. Njezinog would be another woman's dog."
@@ -8270,9 +8315,10 @@
    "kind": "meaning",
    "prompt": "Ana daje svom psu vodu.",
    "options": [
-    "Ana is giving her dog some milk. (another woman's)",
-    "Ana is giving her dog some water. (another woman's)",
-    "Ana is giving her dog some water. (her own)"
+    "Ana is giving her dog some water. (her own)",
+    "Ana is giving her dog some juice. (another woman's)",
+    "Ana is giving her dog some juice. (her own)",
+    "Ana is giving her dog some water. (another woman's)"
    ],
    "answer": "Ana is giving her dog some water. (her own)",
    "explain": "If it belongs to whoever is doing something, use svoj: Ana voli svog psa. Njezinog would be another woman's dog."
@@ -8433,7 +8479,7 @@
    "options": [
     "Mom lives in Austria.",
     "Mom's brother lives in Austria.",
-    "Mom's bag is in the car."
+    "Mom's sister lives in Austria."
    ],
    "answer": "Mom's brother lives in Austria.",
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
@@ -8587,9 +8633,9 @@
    "kind": "meaning",
    "prompt": "Bakina kuća je u malom selu.",
    "options": [
-    "Our house is small.",
+    "Grandma's house is in a big city.",
     "Grandma's house is in a small village.",
-    "Our house is big."
+    "Grandma's house is in a big village."
    ],
    "answer": "Grandma's house is in a small village.",
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
@@ -8723,8 +8769,9 @@
    "prompt": "Idemo u Aninu kuću.",
    "options": [
     "We're going to Ana's house.",
+    "I'm in Ana's house.",
     "We're in Ana's house.",
-    "I'm in Ana's house."
+    "I'm going to Ana's house."
    ],
    "answer": "We're going to Ana's house.",
    "explain": "Possessives change like adjectives: našu kuću, tvog brata, u našoj kući, u Ivanovom autu."
@@ -8890,8 +8937,9 @@
    "prompt": "Pomažem tvom bratu.",
    "options": [
     "I'm helping your brother. (to a friend)",
-    "Your brother is short. (to a friend)",
-    "Your brother is tall. (to a friend)"
+    "Your brother is helping me. (polite)",
+    "Your brother is helping me. (to a friend)",
+    "I'm helping your brother. (polite)"
    ],
    "answer": "I'm helping your brother. (to a friend)",
    "explain": "Possessives change like adjectives: našu kuću, tvog brata, u našoj kući, u Ivanovom autu."
@@ -9048,9 +9096,10 @@
    "kind": "meaning",
    "prompt": "Trebam vašu adresu.",
    "options": [
-    "Where is your car? (polite)",
+    "I need your address. (to a friend)",
     "I need your address. (polite)",
-    "I need your address. (to a friend)"
+    "I have your address. (polite)",
+    "I have your address. (to a friend)"
    ],
    "answer": "I need your address. (polite)",
    "explain": "Possessives change like adjectives: našu kuću, tvog brata, u našoj kući, u Ivanovom autu."
@@ -9207,7 +9256,7 @@
    "prompt": "Goranov brat je sličan Goranu.",
    "options": [
     "Goran's brother is like Goran.",
-    "Goran's brother is like Marko.",
+    "Goran's sister is like Goran.",
     "Goran is waiting for his brother."
    ],
    "answer": "Goran's brother is like Goran.",
@@ -9372,9 +9421,10 @@
    "kind": "meaning",
    "prompt": "Njegov auto je spor, ali brzo vozi.",
    "options": [
+    "Her car is slow, but she drives fast.",
     "Her car is fast, but she drives fast.",
     "His car is slow, but he drives fast.",
-    "Her car is slow, but she drives fast."
+    "His car is fast, but he drives fast."
    ],
    "answer": "His car is slow, but he drives fast.",
    "explain": "**ali** is *but*, with a comma in front."
@@ -9531,9 +9581,10 @@
    "kind": "meaning",
    "prompt": "Naš susjed ne spava jer naš pas pjeva.",
    "options": [
-    "Our dog isn't asleep because our neighbour is singing.",
+    "Our neighbour isn't asleep because our dog is dancing.",
+    "Our dog isn't asleep because our neighbour is dancing.",
     "Our neighbour isn't asleep because our dog is singing.",
-    "Our neighbour isn't asleep because our dog is dancing."
+    "Our dog isn't asleep because our neighbour is singing."
    ],
    "answer": "Our neighbour isn't asleep because our dog is singing.",
    "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
@@ -9662,7 +9713,7 @@
    "prompt": "Tvoj brat je visok, a moj je jak.",
    "options": [
     "Your brother is strong, but mine is tall. (to a friend)",
-    "Your brother is weak, but mine is tall. (to a friend)",
+    "Your brother is short, but mine is strong. (to a friend)",
     "Your brother is tall, but mine is strong. (to a friend)"
    ],
    "answer": "Your brother is tall, but mine is strong. (to a friend)",

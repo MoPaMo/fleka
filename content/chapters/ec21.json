@@ -803,8 +803,9 @@
    "kind": "meaning",
    "prompt": "Ana dolazi iz škole.",
    "options": [
-    "Ana is going to school.",
     "Ana is coming from the cinema.",
+    "Ana is going to school.",
+    "Ana is going to the cinema.",
     "Ana is coming from school."
    ],
    "answer": "Ana is coming from school.",
@@ -950,8 +951,8 @@
    "prompt": "Ivan se vraća iz Zagreba.",
    "options": [
     "Ivan is coming back from Zagreb.",
-    "Ivan is going to Zagreb.",
-    "Ivan is coming back from Zadar."
+    "Ivan is going back to Zagreb.",
+    "Ivan is in Zagreb."
    ],
    "answer": "Ivan is coming back from Zagreb.",
    "explain": "iz is from, wherever you went with u: u školu, iz škole. It takes the genitive: iz Splita, iz bolnice."
@@ -1098,9 +1099,10 @@
    "kind": "meaning",
    "prompt": "Baka se vraća iz bolnice.",
    "options": [
-    "Grandma is in hospital.",
+    "Mom is in hospital.",
+    "Mom is coming back from hospital.",
     "Grandma is coming back from hospital.",
-    "Mom is coming back from hospital."
+    "Grandma is in hospital."
    ],
    "answer": "Grandma is coming back from hospital.",
    "explain": "iz is from, wherever you went with u: u školu, iz škole. It takes the genitive: iz Splita, iz bolnice."
@@ -1247,6 +1249,7 @@
    "kind": "meaning",
    "prompt": "Vraćam se iz kina.",
    "options": [
+    "She's coming back from the cinema.",
     "I'm going to the cinema.",
     "She's going to the cinema.",
     "I'm coming back from the cinema."
@@ -1393,8 +1396,9 @@
    "kind": "meaning",
    "prompt": "Mačka dolazi iz kuhinje.",
    "options": [
-    "The cat is coming from the kitchen.",
     "The cat is in the kitchen.",
+    "The cat is coming from the room.",
+    "The cat is coming from the kitchen.",
     "The cat is in the room."
    ],
    "answer": "The cat is coming from the kitchen.",
@@ -1539,7 +1543,7 @@
    "kind": "meaning",
    "prompt": "Vlak dolazi iz Rijeke.",
    "options": [
-    "The train is going to Zagreb.",
+    "The train is in Rijeka.",
     "The train is coming from Rijeka.",
     "The train is going to Rijeka."
    ],
@@ -1686,9 +1690,10 @@
    "kind": "meaning",
    "prompt": "Odakle si?",
    "options": [
-    "Where are you? (to a friend)",
+    "Where are you from? (polite)",
+    "Where are you? (polite)",
     "Where are you from? (to a friend)",
-    "Where are you from? (polite)"
+    "Where are you? (to a friend)"
    ],
    "answer": "Where are you from? (to a friend)",
    "explain": "iz is from, wherever you went with u: u školu, iz škole. It takes the genitive: iz Splita, iz bolnice."
@@ -1853,9 +1858,10 @@
    "kind": "meaning",
    "prompt": "Odakle ste?",
    "options": [
-    "She's from Berlin.",
+    "Where are you going? (polite)",
     "Where are you from? (polite)",
-    "I'm from Berlin."
+    "Where are you going? (to a friend)",
+    "Where are you from? (to a friend)"
    ],
    "answer": "Where are you from? (polite)",
    "explain": "iz is from, wherever you went with u: u školu, iz škole. It takes the genitive: iz Splita, iz bolnice."
@@ -2003,9 +2009,10 @@
    "kind": "meaning",
    "prompt": "Iz Berlina sam.",
    "options": [
+    "She's in Berlin.",
     "I'm from Berlin.",
     "I'm in Berlin.",
-    "She's in Berlin."
+    "She's from Berlin."
    ],
    "answer": "I'm from Berlin.",
    "explain": "iz is from, wherever you went with u: u školu, iz škole. It takes the genitive: iz Splita, iz bolnice."
@@ -2160,7 +2167,7 @@
    "options": [
     "Ana is in Split.",
     "Ana is from Split.",
-    "Ana is from Zadar."
+    "Ana is going to Split."
    ],
    "answer": "Ana is from Split.",
    "explain": "iz is from, wherever you went with u: u školu, iz škole. It takes the genitive: iz Splita, iz bolnice."
@@ -2314,8 +2321,9 @@
    "prompt": "Moj prijatelj je iz Njemačke.",
    "options": [
     "My friend is from Germany.",
-    "She's from Berlin.",
-    "I'm from Berlin."
+    "My friend is in Germany.",
+    "My brother is from Germany.",
+    "My brother is in Germany."
    ],
    "answer": "My friend is from Germany.",
    "explain": "iz is from, wherever you went with u: u školu, iz škole. It takes the genitive: iz Splita, iz bolnice."
@@ -2473,9 +2481,10 @@
    "kind": "meaning",
    "prompt": "Nisam iz Zagreba.",
    "options": [
-    "I'm not in Zagreb.",
+    "She's not in Zagreb.",
+    "I'm not from Zagreb.",
     "She's not from Zagreb.",
-    "I'm not from Zagreb."
+    "I'm not in Zagreb."
    ],
    "answer": "I'm not from Zagreb.",
    "explain": "iz is from, wherever you went with u: u školu, iz škole. It takes the genitive: iz Splita, iz bolnice."
@@ -2628,6 +2637,7 @@
    "options": [
     "Ivan is at work.",
     "Ivan is coming from the dentist's.",
+    "Ivan is at the dentist's.",
     "Ivan is coming from work."
    ],
    "answer": "Ivan is coming from work.",
@@ -2771,9 +2781,10 @@
    "kind": "meaning",
    "prompt": "Vraćam se s plaže.",
    "options": [
+    "I'm going to the beach.",
     "She's going to the beach.",
     "I'm coming back from the beach.",
-    "I'm going to the beach."
+    "She's coming back from the beach."
    ],
    "answer": "I'm coming back from the beach.",
    "explain": "s is from, wherever you went with na: na more, s mora. Before s, z, š and ž it's sa: sa sastanka."
@@ -2919,7 +2930,7 @@
    "prompt": "Goran se vraća s mora.",
    "options": [
     "Goran is coming back from the seaside.",
-    "We're coming back from France.",
+    "Goran is going to the seaside.",
     "Goran is at the seaside."
    ],
    "answer": "Goran is coming back from the seaside.",
@@ -3067,7 +3078,7 @@
    "kind": "meaning",
    "prompt": "Ana dolazi s koncerta.",
    "options": [
-    "Ana is coming from school.",
+    "Ana is at the concert.",
     "Ana is going to the concert.",
     "Ana is coming from the concert."
    ],
@@ -3213,8 +3224,9 @@
    "prompt": "Dolazimo s trga.",
    "options": [
     "We're coming from the square.",
+    "I'm coming from the square.",
     "We're in the square.",
-    "I'm coming from the square."
+    "I'm in the square."
    ],
    "answer": "We're coming from the square.",
    "explain": "s is from, wherever you went with na: na more, s mora. Before s, z, š and ž it's sa: sa sastanka."
@@ -3359,9 +3371,10 @@
    "kind": "meaning",
    "prompt": "Vraćam se sa sastanka.",
    "options": [
+    "She's at a meeting.",
+    "She's coming back from the meeting.",
     "I'm at a meeting.",
-    "I'm coming back from the meeting.",
-    "She's at a meeting."
+    "I'm coming back from the meeting."
    ],
    "answer": "I'm coming back from the meeting.",
    "explain": "s is from, wherever you went with na: na more, s mora. Before s, z, š and ž it's sa: sa sastanka."
@@ -3516,6 +3529,7 @@
    "options": [
     "The dog is sitting on the table.",
     "The cat is sitting on the table.",
+    "The dog is falling off the table.",
     "The cat is falling off the table."
    ],
    "answer": "The cat is falling off the table.",
@@ -3668,7 +3682,7 @@
    "kind": "meaning",
    "prompt": "Marko je s Krka.",
    "options": [
-    "Marko is on Brač.",
+    "Marko is going to Krk.",
     "Marko is on Krk.",
     "Marko is from Krk."
    ],
@@ -3826,8 +3840,8 @@
    "kind": "meaning",
    "prompt": "Luka je s Korčule.",
    "options": [
-    "She's from Berlin.",
-    "I'm from Berlin.",
+    "Luka is going to Korčula.",
+    "Luka is on Korčula.",
     "Luka is from Korčula."
    ],
    "answer": "Luka is from Korčula.",
@@ -3983,8 +3997,9 @@
    "kind": "meaning",
    "prompt": "Baka se vraća s rođendana.",
    "options": [
-    "Grandma is going to a meeting.",
+    "Grandma is going to a concert.",
     "Grandma is going to a birthday party.",
+    "Grandma is coming back from a concert.",
     "Grandma is coming back from a birthday party."
    ],
    "answer": "Grandma is coming back from a birthday party.",
@@ -4140,8 +4155,9 @@
    "kind": "meaning",
    "prompt": "Ivan dolazi od zubara.",
    "options": [
-    "Ivan is coming from work.",
+    "Ivan is at work.",
     "Ivan is at the dentist's.",
+    "Ivan is coming from work.",
     "Ivan is coming from the dentist's."
    ],
    "answer": "Ivan is coming from the dentist's.",
@@ -4286,6 +4302,7 @@
    "prompt": "Vraćam se od bake.",
    "options": [
     "I'm coming back from Grandma's.",
+    "She's coming back from Grandma's.",
     "I'm going to Grandma's.",
     "She's going to Grandma's."
    ],
@@ -4432,9 +4449,10 @@
    "kind": "meaning",
    "prompt": "Imam poruku od Ane.",
    "options": [
-    "I have a message from Ana.",
+    "I have a present from Ana.",
     "I have a message for Ana.",
-    "Ana is from Split."
+    "I have a message from Ana.",
+    "I have a present for Ana."
    ],
    "answer": "I have a message from Ana.",
    "explain": "od is from a person: kod bake, od bake. It also says what something is made of: od drva."
@@ -4579,8 +4597,9 @@
    "kind": "meaning",
    "prompt": "To je poklon od mog brata.",
    "options": [
+    "That's a present from my sister.",
     "That's a present for my brother.",
-    "That's a present for my aunt.",
+    "That's a present for my sister.",
     "That's a present from my brother."
    ],
    "answer": "That's a present from my brother.",
@@ -4713,9 +4732,10 @@
    "kind": "meaning",
    "prompt": "Pijem sok od jabuke.",
    "options": [
+    "I'm drinking apple juice.",
+    "She's eating an apple.",
     "She's drinking apple juice.",
-    "I'm eating an apple.",
-    "I'm drinking apple juice."
+    "I'm eating an apple."
    ],
    "answer": "I'm drinking apple juice.",
    "explain": "od is from a person: kod bake, od bake. It also says what something is made of: od drva."
@@ -4869,9 +4889,10 @@
    "kind": "meaning",
    "prompt": "Naša kuća je od drva.",
    "options": [
-    "Our house is made of stone.",
     "This table is made of wood.",
-    "Our house is made of wood."
+    "This table is made of stone.",
+    "Our house is made of wood.",
+    "Our house is made of stone."
    ],
    "answer": "Our house is made of wood.",
    "explain": "od is from a person: kod bake, od bake. It also says what something is made of: od drva."
@@ -5029,9 +5050,10 @@
    "kind": "meaning",
    "prompt": "Most je od kamena.",
    "options": [
-    "The bridge is made of stone.",
     "The bridge is made of wood.",
-    "We're going as far as the bridge."
+    "The bridge is made of stone.",
+    "The house is made of stone.",
+    "The house is made of wood."
    ],
    "answer": "The bridge is made of stone.",
    "explain": "od is from a person: kod bake, od bake. It also says what something is made of: od drva."
@@ -5185,7 +5207,8 @@
    "options": [
     "This table is made of wood.",
     "Our house is made of wood.",
-    "This table is made of stone."
+    "This table is made of stone.",
+    "Our house is made of stone."
    ],
    "answer": "This table is made of wood.",
    "explain": "od is from a person: kod bake, od bake. It also says what something is made of: od drva."
@@ -5341,9 +5364,10 @@
    "kind": "meaning",
    "prompt": "Vlak vozi od Zagreba do Splita.",
    "options": [
-    "The train goes from Split to Rijeka.",
+    "The bus goes from Zagreb to Split.",
+    "The train goes from Split to Zagreb.",
     "The train goes from Zagreb to Split.",
-    "The train goes from Split to Zagreb."
+    "The bus goes from Split to Zagreb."
    ],
    "answer": "The train goes from Zagreb to Split.",
    "explain": "od ... do ... is from ... to ..., for places and times: od Zagreba do Splita, od osam do četiri. On its own, do is until."
@@ -5622,9 +5646,10 @@
    "kind": "meaning",
    "prompt": "Ana spava do podneva.",
    "options": [
-    "Ivana sleeps until noon.",
-    "Ana sleeps at noon.",
-    "Ana sleeps until noon."
+    "Ana sleeps until noon.",
+    "Ana works until noon.",
+    "Ana works at noon.",
+    "Ana sleeps at noon."
    ],
    "answer": "Ana sleeps until noon.",
    "explain": "od ... do ... is from ... to ..., for places and times: od Zagreba do Splita, od osam do četiri. On its own, do is until."
@@ -5770,9 +5795,10 @@
    "kind": "meaning",
    "prompt": "Goran radi od ponedjeljka do petka.",
    "options": [
-    "Goran works on Monday and Saturday.",
+    "Goran works from Monday to Wednesday.",
+    "Goran works on Monday and Friday.",
     "Goran works from Monday to Friday.",
-    "Goran works on Monday and Friday."
+    "Goran works on Monday and Wednesday."
    ],
    "answer": "Goran works from Monday to Friday.",
    "explain": "od ... do ... is from ... to ..., for places and times: od Zagreba do Splita, od osam do četiri. On its own, do is until."
@@ -5898,9 +5924,10 @@
    "kind": "meaning",
    "prompt": "Idemo do mosta.",
    "options": [
-    "I'm on the bridge.",
+    "We're on the bridge.",
+    "I'm going as far as the bridge.",
     "We're going as far as the bridge.",
-    "We're on the bridge."
+    "I'm on the bridge."
    ],
    "answer": "We're going as far as the bridge.",
    "explain": "od ... do ... is from ... to ..., for places and times: od Zagreba do Splita, od osam do četiri. On its own, do is until."
@@ -6045,9 +6072,10 @@
    "kind": "meaning",
    "prompt": "Dokad danas radiš?",
    "options": [
-    "When are you working tomorrow? (to a friend)",
+    "Until when are you working tomorrow? (to a friend)",
+    "When are you working today? (to a friend)",
     "Until when are you working today? (to a friend)",
-    "When are you working today? (to a friend)"
+    "When are you working tomorrow? (to a friend)"
    ],
    "answer": "Until when are you working today? (to a friend)",
    "explain": "od ... do ... is from ... to ..., for places and times: od Zagreba do Splita, od osam do četiri. On its own, do is until."
@@ -6219,9 +6247,10 @@
    "kind": "meaning",
    "prompt": "Danas radim do pet.",
    "options": [
-    "Today I'm working until five.",
     "Today I'm working at five.",
-    "Tomorrow I'm working until five."
+    "Tomorrow I'm working until five.",
+    "Today I'm working until five.",
+    "Tomorrow I'm working at five."
    ],
    "answer": "Today I'm working until five.",
    "explain": "od ... do ... is from ... to ..., for places and times: od Zagreba do Splita, od osam do četiri. On its own, do is until."
@@ -6381,8 +6410,9 @@
    "kind": "meaning",
    "prompt": "Dokad ste ovdje?",
    "options": [
-    "We're here until Sunday.",
-    "Where are you from? (polite)",
+    "Since when are you here? (to a friend)",
+    "Since when are you here? (polite)",
+    "Until when are you here? (to a friend)",
     "Until when are you here? (polite)"
    ],
    "answer": "Until when are you here? (polite)",
@@ -6535,9 +6565,10 @@
    "kind": "meaning",
    "prompt": "Ovdje smo do nedjelje.",
    "options": [
+    "We're here until Sunday.",
+    "I'm here on Sunday.",
     "I'm here until Sunday.",
-    "We're here on Sunday.",
-    "We're here until Sunday."
+    "We're here on Sunday."
    ],
    "answer": "We're here until Sunday.",
    "explain": "od ... do ... is from ... to ..., for places and times: od Zagreba do Splita, od osam do četiri. On its own, do is until."
@@ -6697,7 +6728,8 @@
    "kind": "meaning",
    "prompt": "Pijem kavu prije posla.",
    "options": [
-    "I drink juice after work.",
+    "I drink tea after work.",
+    "I drink tea before work.",
     "I drink coffee after work.",
     "I drink coffee before work."
    ],
@@ -6848,8 +6880,9 @@
    "prompt": "Poslije ručka spavam.",
    "options": [
     "After lunch I sleep.",
+    "Before lunch I sleep.",
     "After supper I sleep.",
-    "Before lunch I sleep."
+    "Before supper I sleep."
    ],
    "answer": "After lunch I sleep.",
    "explain": "prije (before) and poslije (after) take the genitive: prije posla, poslije ručka. On its own, poslije is later."
@@ -7001,9 +7034,10 @@
    "kind": "meaning",
    "prompt": "Poslije škole idemo na plažu.",
    "options": [
-    "Before school we're going to the beach.",
+    "Before school we're going to the square.",
     "After school we're going to the beach.",
-    "Before school we're going to the square."
+    "After school we're going to the square.",
+    "Before school we're going to the beach."
    ],
    "answer": "After school we're going to the beach.",
    "explain": "prije (before) and poslije (after) take the genitive: prije posla, poslije ručka. On its own, poslije is later."
@@ -7160,8 +7194,9 @@
    "prompt": "Perem se prije večere.",
    "options": [
     "I wash before supper.",
-    "I wash after lunch.",
-    "I wash after supper."
+    "I wash after supper.",
+    "I wash before lunch.",
+    "I wash after lunch."
    ],
    "answer": "I wash before supper.",
    "explain": "prije (before) and poslije (after) take the genitive: prije posla, poslije ručka. On its own, poslije is later."
@@ -7309,9 +7344,10 @@
    "kind": "meaning",
    "prompt": "Poslije idemo u kino.",
    "options": [
-    "Tomorrow we're going to the cinema.",
+    "Tomorrow we're going to the hospital.",
+    "Later we're going to the cinema.",
     "Later we're going to the hospital.",
-    "Later we're going to the cinema."
+    "Tomorrow we're going to the cinema."
    ],
    "answer": "Later we're going to the cinema.",
    "explain": "prije (before) and poslije (after) take the genitive: prije posla, poslije ručka. On its own, poslije is later."
@@ -7453,6 +7489,7 @@
    "options": [
     "I'm coming now.",
     "She's coming now.",
+    "She's coming later.",
     "I'm coming later."
    ],
    "answer": "I'm coming later.",
@@ -7589,9 +7626,10 @@
    "kind": "meaning",
    "prompt": "Što radimo poslije?",
    "options": [
-    "I'm coming later.",
+    "What are we doing today?",
+    "What are you doing today?",
     "What are we doing later?",
-    "What are we doing today?"
+    "What are you doing later?"
    ],
    "answer": "What are we doing later?",
    "explain": "prije (before) and poslije (after) take the genitive: prije posla, poslije ručka. On its own, poslije is later."
@@ -7731,7 +7769,8 @@
    "kind": "meaning",
    "prompt": "Odakle dolazi taj vlak?",
    "options": [
-    "The train is coming from Rijeka.",
+    "Where is that bus coming from?",
+    "Where is that bus going?",
     "Where is that train going?",
     "Where is that train coming from?"
    ],
@@ -7893,9 +7932,10 @@
    "kind": "meaning",
    "prompt": "Vraćamo se iz Francuske.",
    "options": [
-    "We're going to France.",
     "We're coming back from France.",
-    "I'm going to France."
+    "I'm going to France.",
+    "I'm coming back from France.",
+    "We're going to France."
    ],
    "answer": "We're coming back from France.",
    "explain": "iz is from, wherever you went with u: u školu, iz škole. It takes the genitive: iz Splita, iz bolnice."
@@ -8048,9 +8088,10 @@
    "kind": "meaning",
    "prompt": "Vraćam se s planine.",
    "options": [
-    "I'm coming back from the mountain.",
     "I'm on the mountain.",
-    "She's coming back from the mountain."
+    "I'm coming back from the mountain.",
+    "She's coming back from the mountain.",
+    "She's on the mountain."
    ],
    "answer": "I'm coming back from the mountain.",
    "explain": "s is from, wherever you went with na: na more, s mora. Before s, z, š and ž it's sa: sa sastanka."
@@ -8203,6 +8244,7 @@
    "kind": "meaning",
    "prompt": "Ana ima pismo od svoje sestre.",
    "options": [
+    "Ana has a book from her sister. (her own)",
     "Ana has a letter from her sister. (her own)",
     "Ana has a letter for her sister. (her own)",
     "Ana has a book for her sister. (her own)"
@@ -8339,7 +8381,8 @@
    "options": [
     "I need a coffee before the trip.",
     "I need a water after the trip.",
-    "I need a coffee after the trip."
+    "I need a coffee after the trip.",
+    "I need a water before the trip."
    ],
    "answer": "I need a coffee before the trip.",
    "explain": "prije (before) and poslije (after) take the genitive: prije posla, poslije ručka. On its own, poslije is later."
@@ -8495,8 +8538,9 @@
    "prompt": "Zbog snijega vlak vozi do Rijeke.",
    "options": [
     "Because of the snow, the train goes as far as Rijeka.",
-    "Because of the snow, the train goes as far as Zagreb.",
-    "Because of the snow, the train is coming from Rijeka."
+    "Because of the snow, the train is coming from Rijeka.",
+    "Because of the rain, the train is coming from Rijeka.",
+    "Because of the rain, the train goes as far as Rijeka."
    ],
    "answer": "Because of the snow, the train goes as far as Rijeka.",
    "explain": "od ... do ... is from ... to ..., for places and times: od Zagreba do Splita, od osam do četiri. On its own, do is until."
@@ -8627,7 +8671,7 @@
    "kind": "meaning",
    "prompt": "Baka čita od jutra do večeri.",
    "options": [
-    "Grandma reads in the morning.",
+    "Grandma reads until morning.",
     "Grandma reads from morning till evening.",
     "Grandma reads in the evening."
    ],
@@ -8761,9 +8805,10 @@
    "kind": "meaning",
    "prompt": "Goran je kod zubara do tri.",
    "options": [
+    "Goran is at the dentist's until nine.",
     "Goran is at the dentist's until three.",
     "Goran is at the dentist's at three.",
-    "Goran is at the dentist's at one."
+    "Goran is at the dentist's at nine."
    ],
    "answer": "Goran is at the dentist's until three.",
    "explain": "od ... do ... is from ... to ..., for places and times: od Zagreba do Splita, od osam do četiri. On its own, do is until."
@@ -8895,9 +8940,10 @@
    "kind": "meaning",
    "prompt": "Ja sam iz Berlina, a mama je iz Zagreba.",
    "options": [
-    "I'm from Berlin, but my mom is from Zagreb.",
     "She's from Berlin, but my mom is from Zagreb.",
-    "I'm from Zagreb, but my mom is from Berlin."
+    "I'm from Berlin, but my mom is from Zagreb.",
+    "I'm from Zagreb, but my mom is from Berlin.",
+    "She's from Zagreb, but my mom is from Berlin."
    ],
    "answer": "I'm from Berlin, but my mom is from Zagreb.",
    "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
@@ -9020,7 +9066,7 @@
    "kind": "meaning",
    "prompt": "Danas radim do pet, ali sutra ne radim.",
    "options": [
-    "She's not working today, but tomorrow I'm working until five.",
+    "She's working until five today, but I'm not working tomorrow.",
     "I'm not working today, but tomorrow I'm working until five.",
     "I'm working until five today, but I'm not working tomorrow."
    ],
@@ -9183,9 +9229,10 @@
    "kind": "meaning",
    "prompt": "Poslije posla idem kući ili na plažu.",
    "options": [
+    "After work I go home or to the beach.",
+    "Before work I go home or to the square.",
     "After work I go home or to the square.",
-    "Before work I go home or to the beach.",
-    "After work I go home or to the beach."
+    "Before work I go home or to the beach."
    ],
    "answer": "After work I go home or to the beach.",
    "explain": "**ili** is *or*."

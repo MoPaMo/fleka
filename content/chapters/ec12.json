@@ -679,8 +679,8 @@
    "prompt": "Dobro jutro!",
    "options": [
     "Good morning!",
-    "Good evening, how are you? (polite)",
-    "Good morning, how are you? (polite)"
+    "Good night!",
+    "Good evening!"
    ],
    "answer": "Good morning!",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
@@ -822,7 +822,7 @@
    "options": [
     "Good evening!",
     "Hello! (during the day)",
-    "Hello, Ana! (during the day)"
+    "Goodbye!"
    ],
    "answer": "Hello! (during the day)",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
@@ -962,8 +962,8 @@
    "kind": "meaning",
    "prompt": "Dobra večer!",
    "options": [
-    "Good morning, how are you? (polite)",
-    "Good evening, how are you? (polite)",
+    "Good morning!",
+    "Good night!",
     "Good evening!"
    ],
    "answer": "Good evening!",
@@ -1105,7 +1105,7 @@
    "prompt": "Dobar dan, Ana!",
    "options": [
     "Hello, Ana! (during the day)",
-    "Hello! (during the day)",
+    "Goodbye, Ana!",
     "Good evening, Ana!"
    ],
    "answer": "Hello, Ana! (during the day)",
@@ -1199,7 +1199,7 @@
    "options": [
     "Hi, Ana!",
     "Thanks, Ana!",
-    "Hi, Ivana!"
+    "Good night, Ana!"
    ],
    "answer": "Hi, Ana!",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
@@ -1297,9 +1297,8 @@
    "kind": "meaning",
    "prompt": "Do viđenja!",
    "options": [
-    "See you!",
-    "Goodbye!",
-    "You're waiting for the train. (polite)"
+    "Welcome!",
+    "Goodbye!"
    ],
    "answer": "Goodbye!",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
@@ -1396,7 +1395,7 @@
    "prompt": "Laku noć!",
    "options": [
     "Good evening!",
-    "Have a good trip!",
+    "Good morning!",
     "Good night!"
    ],
    "answer": "Good night!",
@@ -1491,9 +1490,9 @@
    "kind": "meaning",
    "prompt": "Vidimo se sutra!",
    "options": [
-    "Bye, see you on Saturday!",
+    "See you on Saturday!",
     "See you tomorrow!",
-    "Bye, see you on Friday!"
+    "See you today!"
    ],
    "answer": "See you tomorrow!",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
@@ -1593,8 +1592,9 @@
    "kind": "meaning",
    "prompt": "Čekaš vlak.",
    "options": [
-    "You're waiting for the train. (polite)",
     "You're looking for the train. (to a friend)",
+    "You're waiting for the train. (polite)",
+    "You're looking for the train. (polite)",
     "You're waiting for the train. (to a friend)"
    ],
    "answer": "You're waiting for the train. (to a friend)",
@@ -1738,7 +1738,7 @@
    "options": [
     "You're listening to the train. (polite)",
     "You're waiting for the train. (polite)",
-    "You're waiting for the train. (to a friend)"
+    "You're looking for the train. (polite)"
    ],
    "answer": "You're waiting for the train. (polite)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -1880,7 +1880,7 @@
    "prompt": "Kamo idete?",
    "options": [
     "Where are you going? (polite)",
-    "Where are you going, to Zagreb or to Split? (to a friend)",
+    "Where are we going?",
     "Where are you going? (to a friend)"
    ],
    "answer": "Where are you going? (polite)",
@@ -2023,9 +2023,10 @@
    "kind": "meaning",
    "prompt": "Što radite?",
    "options": [
+    "What are you drinking? (polite)",
     "What are you doing? (polite)",
     "What are you doing? (to a friend)",
-    "What are you drinking? (polite)"
+    "What are you drinking? (to a friend)"
    ],
    "answer": "What are you doing? (polite)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -2182,9 +2183,10 @@
    "kind": "meaning",
    "prompt": "Što pijete?",
    "options": [
-    "What are you drinking, coffee or tea? (polite)",
+    "What are you doing? (polite)",
+    "What are you doing? (to a friend)",
     "What are you drinking? (polite)",
-    "What are you drinking, wine or tea? (polite)"
+    "What are you drinking? (to a friend)"
    ],
    "answer": "What are you drinking? (polite)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -2310,8 +2312,8 @@
    "prompt": "Izgledaš odlično.",
    "options": [
     "You look great. (to a friend)",
-    "You like coffee. (to a friend)",
-    "You like juice. (to a friend)"
+    "You look tired. (to a friend)",
+    "You like coffee. (to a friend)"
    ],
    "answer": "You look great. (to a friend)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -2452,9 +2454,10 @@
    "kind": "meaning",
    "prompt": "Izgledate umorno.",
    "options": [
+    "You look great. (to a friend)",
+    "You look great. (polite)",
     "You look tired. (to a friend)",
-    "You look tired. (polite)",
-    "How are you? (polite)"
+    "You look tired. (polite)"
    ],
    "answer": "You look tired. (polite)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -2543,9 +2546,10 @@
    "kind": "meaning",
    "prompt": "Kako si?",
    "options": [
-    "You're waiting for the train. (to a friend)",
-    "How are you? (to a friend)",
-    "You're looking for the train. (to a friend)"
+    "And how are you? (to a friend)",
+    "How are you? (polite)",
+    "And how are you? (polite)",
+    "How are you? (to a friend)"
    ],
    "answer": "How are you? (to a friend)",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
@@ -2701,9 +2705,10 @@
    "kind": "meaning",
    "prompt": "Kako ste?",
    "options": [
-    "How are you? (to a friend)",
-    "Good morning, how are you? (polite)",
-    "How are you? (polite)"
+    "Where are you? (to a friend)",
+    "How are you? (polite)",
+    "Where are you? (polite)",
+    "How are you? (to a friend)"
    ],
    "answer": "How are you? (polite)",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
@@ -2842,9 +2847,9 @@
    "kind": "meaning",
    "prompt": "Dobro, hvala.",
    "options": [
-    "I'm fine.",
+    "Good night.",
     "Fine, thanks.",
-    "She's fine."
+    "Good evening."
    ],
    "answer": "Fine, thanks.",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
@@ -2935,8 +2940,9 @@
    "prompt": "A kako si ti?",
    "options": [
     "And how is she?",
-    "And how are you? (to a friend)",
-    "How are you? (to a friend)"
+    "How are you? (to a friend)",
+    "How is she?",
+    "And how are you? (to a friend)"
    ],
    "answer": "And how are you? (to a friend)",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
@@ -3033,8 +3039,9 @@
    "prompt": "Kako je Ana?",
    "options": [
     "How is Ana?",
-    "How are you, Ana?",
-    "Where is Ana?"
+    "Where are you, Ana?",
+    "Where is Ana?",
+    "How are you, Ana?"
    ],
    "answer": "How is Ana?",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
@@ -3142,6 +3149,7 @@
    "options": [
     "I'm tired.",
     "She's tired.",
+    "I'm fine.",
     "She's fine."
    ],
    "answer": "She's fine.",
@@ -3232,6 +3240,7 @@
    "kind": "meaning",
    "prompt": "Kako se zoveš?",
    "options": [
+    "How are you? (polite)",
     "What's your name? (polite)",
     "How are you? (to a friend)",
     "What's your name? (to a friend)"
@@ -3399,7 +3408,8 @@
    "options": [
     "What's your name? (to a friend)",
     "What's your name? (polite)",
-    "My name is Ivana."
+    "How are you? (to a friend)",
+    "How are you? (polite)"
    ],
    "answer": "What's your name? (polite)",
    "explain": "Kako se zoveš? to a friend, Kako se zovete? politely. Then: Drago mi je."
@@ -3547,7 +3557,7 @@
    "prompt": "Zovem se Ivana.",
    "options": [
     "My name is Ivana.",
-    "My name is Ana.",
+    "Her name is Ivana.",
     "I'm calling Ivana."
    ],
    "answer": "My name is Ivana.",
@@ -3697,7 +3707,7 @@
    "kind": "meaning",
    "prompt": "Drago mi je.",
    "options": [
-    "What are you doing? (polite)",
+    "See you.",
     "Nice to meet you.",
     "Enjoy your meal."
    ],
@@ -3789,9 +3799,10 @@
    "kind": "meaning",
    "prompt": "Jednu kavu, molim Vas.",
    "options": [
-    "A coffee, please. (to a friend)",
-    "A juice, please. (to a friend)",
-    "A coffee, please. (polite)"
+    "A beer, please. (to a friend)",
+    "A coffee, please. (polite)",
+    "A beer, please. (polite)",
+    "A coffee, please. (to a friend)"
    ],
    "answer": "A coffee, please. (polite)",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
@@ -3948,9 +3959,10 @@
    "kind": "meaning",
    "prompt": "Čašu vode, molim te.",
    "options": [
+    "A glass of milk, please. (to a friend)",
     "A glass of water, please. (to a friend)",
     "A glass of water, please. (polite)",
-    "A glass of tea, please. (polite)"
+    "A glass of milk, please. (polite)"
    ],
    "answer": "A glass of water, please. (to a friend)",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
@@ -4111,9 +4123,10 @@
    "kind": "meaning",
    "prompt": "Kartu za Split, molim Vas.",
    "options": [
+    "A ticket from Split, please. (to a friend)",
     "A ticket to Split, please. (polite)",
-    "A ticket to Zagreb, please. (polite)",
-    "The train to Split, please. (polite)"
+    "A ticket to Split, please. (to a friend)",
+    "A ticket from Split, please. (polite)"
    ],
    "answer": "A ticket to Split, please. (polite)",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
@@ -4253,9 +4266,10 @@
    "kind": "meaning",
    "prompt": "Pivo, molim Vas.",
    "options": [
+    "A milk, please. (polite)",
     "A beer, please. (polite)",
     "A beer, please. (to a friend)",
-    "A milk, please. (polite)"
+    "A milk, please. (to a friend)"
    ],
    "answer": "A beer, please. (polite)",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
@@ -4360,6 +4374,7 @@
    "options": [
     "Thank you. (polite)",
     "Here you are. (to a friend)",
+    "Thank you. (to a friend)",
     "Here you are. (polite)"
    ],
    "answer": "Here you are. (polite)",
@@ -4417,7 +4432,7 @@
    "options": [
     "Thanks!",
     "Here you are. (to a friend)",
-    "How are you? (to a friend)"
+    "Here you are. (polite)"
    ],
    "answer": "Here you are. (to a friend)",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
@@ -4472,8 +4487,8 @@
    "kind": "meaning",
    "prompt": "Hvala lijepo!",
    "options": [
-    "A glass of wine, please. (to a friend)",
-    "A glass of water, please. (to a friend)",
+    "Here you are!",
+    "Very nice!",
     "Thank you very much!"
    ],
    "answer": "Thank you very much!",
@@ -4578,7 +4593,7 @@
    "prompt": "Dobar tek!",
    "options": [
     "Enjoy your meal!",
-    "What's your name? (to a friend)",
+    "Have a good trip!",
     "Good day!"
    ],
    "answer": "Enjoy your meal!",
@@ -4668,7 +4683,7 @@
    "prompt": "Sretan put!",
    "options": [
     "Have a good trip!",
-    "Good morning!",
+    "Good night!",
     "Enjoy your meal!"
    ],
    "answer": "Have a good trip!",
@@ -4759,8 +4774,7 @@
    "kind": "meaning",
    "prompt": "Dobro došli!",
    "options": [
-    "Bye, see you on Saturday!",
-    "Bye, see you on Friday!",
+    "Goodbye!",
     "Welcome!"
    ],
    "answer": "Welcome!",
@@ -4853,7 +4867,8 @@
    "options": [
     "Welcome to Croatia!",
     "Welcome to Zagreb!",
-    "Goodbye, Croatia!"
+    "Goodbye, Croatia!",
+    "Goodbye, Zagreb!"
    ],
    "answer": "Welcome to Croatia!",
    "explain": "Dobar tek! before a meal, Sretan put! before a trip, Dobro došli! as a welcome."
@@ -5000,8 +5015,9 @@
    "prompt": "Kamo ideš?",
    "options": [
     "Where are you going? (to a friend)",
-    "Where are you going, to Zadar or to Split? (to a friend)",
-    "Where are you going, to Zagreb or to Split? (to a friend)"
+    "Where are you? (to a friend)",
+    "Where are you? (polite)",
+    "Where are you going? (polite)"
    ],
    "answer": "Where are you going? (to a friend)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -5153,8 +5169,8 @@
    "prompt": "Što radiš?",
    "options": [
     "What are you doing? (to a friend)",
-    "You're waiting for the train. (to a friend)",
-    "You're looking for the train. (to a friend)"
+    "What are you doing? (polite)",
+    "What is he doing?"
    ],
    "answer": "What are you doing? (to a friend)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -5252,7 +5268,7 @@
    "kind": "meaning",
    "prompt": "Voliš kavu.",
    "options": [
-    "I like wine.",
+    "You like coffee. (polite)",
     "You like coffee. (to a friend)",
     "I like coffee."
    ],
@@ -5349,9 +5365,10 @@
    "kind": "meaning",
    "prompt": "Ne znam.",
    "options": [
-    "A glass of water, please. (to a friend)",
-    "I know.",
-    "I don't know."
+    "I don't want to.",
+    "I don't know.",
+    "I want to.",
+    "I know."
    ],
    "answer": "I don't know.",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
@@ -5447,9 +5464,10 @@
    "kind": "meaning",
    "prompt": "Dobro jutro, kako ste?",
    "options": [
-    "Good morning, how are you? (polite)",
     "Good evening, how are you? (polite)",
-    "How are you? (polite)"
+    "Good evening, how are you? (to a friend)",
+    "Good morning, how are you? (polite)",
+    "Good morning, how are you? (to a friend)"
    ],
    "answer": "Good morning, how are you? (polite)",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
@@ -5552,7 +5570,7 @@
    "prompt": "Bok, vidimo se u petak!",
    "options": [
     "Bye, see you on Saturday!",
-    "See you tomorrow!",
+    "Bye, see you on Wednesday!",
     "Bye, see you on Friday!"
    ],
    "answer": "Bye, see you on Friday!",
@@ -5656,7 +5674,7 @@
    "kind": "meaning",
    "prompt": "Kako se zove pas?",
    "options": [
-    "What's your name? (polite)",
+    "Where is the dog?",
     "What's the dog's name?",
     "How is the dog?"
    ],
@@ -5771,9 +5789,10 @@
    "kind": "meaning",
    "prompt": "Čaj i vodu, molim Vas.",
    "options": [
-    "A coffee and a water, please. (polite)",
     "A tea and a water, please. (polite)",
-    "A tea and a beer, please. (polite)"
+    "A coffee and a beer, please. (polite)",
+    "A tea and a beer, please. (polite)",
+    "A coffee and a water, please. (polite)"
    ],
    "answer": "A tea and a water, please. (polite)",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
@@ -5883,7 +5902,7 @@
    "prompt": "Što pijete, kavu ili čaj?",
    "options": [
     "What are you drinking, coffee or tea? (polite)",
-    "What are you drinking? (polite)",
+    "What are you drinking, wine or tea? (polite)",
     "What are you drinking, beer or wine? (polite)"
    ],
    "answer": "What are you drinking, coffee or tea? (polite)",
@@ -6054,9 +6073,10 @@
    "kind": "meaning",
    "prompt": "Kamo ideš, u Zagreb ili u Split?",
    "options": [
+    "Where are you going, to Zagreb or to Split? (polite)",
     "Where are you going, to Zagreb or to Split? (to a friend)",
-    "Where are you going, to Zadar or to Split? (to a friend)",
-    "Where are you going, to Zadar or to Zagreb? (to a friend)"
+    "Where do you live, in Zagreb or in Split? (to a friend)",
+    "Where do you live, in Zagreb or in Split? (polite)"
    ],
    "answer": "Where are you going, to Zagreb or to Split? (to a friend)",
    "explain": "**ili** is *or*."
@@ -6209,7 +6229,7 @@
    "kind": "meaning",
    "prompt": "Ana je dobro, a Ivan je umoran.",
    "options": [
-    "Ivana is fine, but Ivan is tired.",
+    "Ana is fine, but Ivan is hungry.",
     "Ana is tired, but Ivan is fine.",
     "Ana is fine, but Ivan is tired."
    ],
