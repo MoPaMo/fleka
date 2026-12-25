@@ -82,7 +82,7 @@ final class FlagTests: XCTestCase {
         XCTAssertFalse(flag.isFixed(in: Self.chapters, lexicon: Self.lexicon))
         XCTAssertTrue(flag.isFixed(in: Self.chapters.filter { $0.id != "ec13" }, lexicon: Self.lexicon))
         XCTAssertEqual(chapter.hiding([flag]), chapter)
-        XCTAssertTrue(CourseProgress.report([flag]).contains("Fleka said: And *why*?"))
+        XCTAssertTrue(CourseProgress.report([flag]).contains("Fleka said: **jer** means *because*."))
     }
 
     func testFlaggingForgetsTheWeakSpotItCaused() throws {
