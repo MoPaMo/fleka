@@ -338,7 +338,7 @@ def senses_in(num, hr, given=None):
     if num >= 22:  # To me, to you: never the first word, unlike we and you.
         out.update({t: t + "²" for t in ("mi", "ti") if t in toks[1:]})
     if num >= 24 and any(tag.startswith("past") for t in toks for fs in LEX.values() for form, tag in fs if form == t):
-        out.update({t: t + "³" for t in toks if t + "³" in SENSES})
+        out.update({t: t + "³" for t in toks if SENSES.get(t + "³", "")[:1] in (("past³",), ("notpast³",))})
     return {t: key for t, key in out.items() if key and t in toks}
 
 

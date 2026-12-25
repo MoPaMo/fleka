@@ -69,12 +69,13 @@ biti: are, am, is, has
 nisam: not, never
 željeti: like
 u: for, on, at, until
-na: for, in, north, south
-kod: at, to, has, have, on
+na: for, in, north, south, bunk, electric
+kod: at, to, has, have, where
 sjever: north
 jug: south
 kiša: raining, rained
-snijeg: snowing
+snijeg: snowing, snows
+pas: dog
 tri: 3:20
 dvadeset: 3:20
 šest: 6:10
@@ -87,8 +88,8 @@ svoj: my, your, his, her, its, our, their
 zvati: name
 dobar: well, fine
 lijepo: beautiful
-padati: raining, snowing, drizzling, pouring, rained
-ne: never
+padati: raining, snowing, drizzling, pouring, rained, snows, rains
+ne: never, not
 kamo: where
 kako: what
 taj: it, this
@@ -175,6 +176,8 @@ kosa: hairbrush
 pasta: toothpaste
 zub: toothbrush, toothpaste
 kat: bunk
+za: glass, glasses, cup, teacup, hairbrush, toothbrush, toothpaste, dog
+a: not
 struja: electric
 raditi: runs
 ići: runs, coming, taking
@@ -206,7 +209,7 @@ njoj: she, her
 nama: we, us
 vama: you
 njima: they, them
-sebe: myself, yourself, himself, herself, itself, me
+sebe: myself, yourself, himself, herself, itself, me, on you
 sebi: myself, yourself, himself, herself
 ni: either, neither, not
 i: and, too
