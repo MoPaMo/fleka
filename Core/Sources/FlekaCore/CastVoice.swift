@@ -4,7 +4,7 @@ public struct CastVoice: Hashable, Sendable {
     public let name: String
     /// Above 1 is higher, as if someone smaller spoke, and below 1 deeper.
     public let tone: Float
-    /// Above 1 is faster. A higher voice needs a little of it: made to speak very slowly, the model says things twice.
+    /// Above 1 is faster. A high voice needs some of it: made to speak too slowly, the model says words twice.
     public let pace: Float
 
     init(_ name: String, tone: Float = 1, pace: Float = 1) {
@@ -22,19 +22,19 @@ public struct CastVoice: Hashable, Sendable {
         "CastAna": CastVoice("F4"),
         "CastIvan": CastVoice("M2", tone: 0.94, pace: 0.95),
         "CastBaka": CastVoice("F5", tone: 0.95),
-        "Fleka": CastVoice("M4", tone: 1.2, pace: 1.06),
-        "CastGoran": CastVoice("M5", tone: 1.12),
-        "CastIvana": CastVoice("F2", tone: 1.15, pace: 1.05),
-        "CastLuka": CastVoice("M1", tone: 1.12),
+        "Fleka": CastVoice("M4", tone: 1.2, pace: 1.13),
+        "CastGoran": CastVoice("M5", tone: 1.12, pace: 1.06),
+        "CastIvana": CastVoice("F1", tone: 1.15, pace: 1.08),
+        "CastLuka": CastVoice("M1", tone: 1.12, pace: 1.06),
 
-        "CastMarko": CastVoice("M3", tone: 1.12),
-        "CastPetra": CastVoice("F1", tone: 1.05),
-        "CastDjed": CastVoice("M1", tone: 0.94, pace: 0.88),
-        "CastMaja": CastVoice("F4", tone: 1.3, pace: 1.15),
+        "CastMarko": CastVoice("M4", tone: 1.06),
+        "CastPetra": CastVoice("F5", tone: 1.1, pace: 1.04),
+        "CastDjed": CastVoice("M1", tone: 0.94, pace: 0.9),
+        "CastMaja": CastVoice("F3", tone: 1.3, pace: 1.22),
         "CastMama": CastVoice("F2", tone: 0.95, pace: 0.95),
         "CastTata": CastVoice("M3", tone: 0.94, pace: 0.92),
         "CastJosip": CastVoice("M4", tone: 0.94),
-        "CastNika": CastVoice("F4", tone: 1.1),
+        "CastNika": CastVoice("F4", tone: 1.1, pace: 1.04),
     ]
 }
 

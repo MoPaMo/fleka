@@ -9,9 +9,9 @@ final class CastVoiceTests: XCTestCase {
         XCTAssertEqual(Set(CastVoice.cast.values).count, CastVoice.cast.count)
     }
 
-    /// Spoken at less than about three quarters of its own speed, Supertonic repeats or drops words.
+    /// Below 80% of its own speed (the app asks for 85%), Supertonic now and then says a word twice.
     func testNobodySpeaksTooSlowly() {
-        for (who, voice) in CastVoice.cast { XCTAssertLessThanOrEqual(voice.tone / voice.pace, 1.14, who) }
+        for (who, voice) in CastVoice.cast { XCTAssertLessThanOrEqual(voice.tone / voice.pace, 1.07, who) }
     }
 
     func testWomenSoundLikeWomen() {
