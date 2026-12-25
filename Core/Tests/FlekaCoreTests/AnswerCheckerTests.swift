@@ -141,6 +141,14 @@ final class AnswerCheckerTests: XCTestCase {
         XCTAssertTrue(accepts("Ivan i Ana pjevaju", "Ana i Ivan pjevaju"))
     }
 
+    func testOnlyAndTooStayWithTheirWord() {
+        func accepts(_ typed: String, _ answer: String) -> Bool { AnswerChecker.check(typed, accepted: [answer]).accepted }
+        XCTAssertFalse(accepts("Samo Goran voli nju", "Goran voli samo nju."), "only Goran loves her")
+        XCTAssertTrue(accepts("Samo nju Goran voli", "Goran voli samo nju."))
+        XCTAssertFalse(accepts("Ja volim i kavu", "I ja volim kavu."), "I like coffee, among other things")
+        XCTAssertTrue(accepts("Kavu volim i ja", "I ja volim kavu."))
+    }
+
     func testSaCountsAsSButNotTheOtherWayRound() {
         XCTAssertTrue(AnswerChecker.check("Vraćam se sa plaže.", accepted: ["Vraćam se s plaže."]).accepted)
         XCTAssertFalse(AnswerChecker.check("Dolazim s sastanka.", accepted: ["Dolazim sa sastanka."]).accepted)
@@ -190,6 +198,8 @@ final class SpeechMatcherTests: XCTestCase {
         XCTAssertEqual(SpeechMatcher.spelled("Imam 2 sestre", like: ["Imam dvije sestre."]), "Imam dvije sestre")
         XCTAssertEqual(SpeechMatcher.spelled("Imam 2 sestre", like: ["Imam sestre."]), "Imam 2 sestre")
         XCTAssertEqual(SpeechMatcher.spelled("35.", like: ["trideset i pet"]), "trideset i pet")
+        XCTAssertEqual(SpeechMatcher.spelled("Dolazimo 5. 8.", like: ["Dolazimo petog osmog."]), "Dolazimo petog osmog")
+        XCTAssertEqual(SpeechMatcher.spelled("Vraćam se 25.", like: ["Vraćam se dvadeset i petog."]), "Vraćam se dvadeset i petog")
     }
 
     func testRecognizerWithoutDiacriticsStillPasses() {

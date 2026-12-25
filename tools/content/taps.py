@@ -70,7 +70,7 @@ nisam: not, never
 željeti: like
 u: for, on, at, until
 na: for, in, north, south
-kod: at, to, has
+kod: at, to, has, have, on
 sjever: north
 jug: south
 kiša: raining, rained
@@ -154,6 +154,70 @@ drvo: wood
 se²: each other, you
 hvala vam: thank you
 hvala ti: thank you
+prvi: first, front, january
+drugi²: second, february
+treći: march
+četvrti: fourth, april
+peti: may
+šesti: june
+sedmi: july
+osmi: august
+mjesec: january, february, march, april, may, june, july, august
+na kraju: end
+poslije: then
+ručni: handbag
+torba: handbag
+šalica: teacup
+čaj: teacup
+četka: hairbrush
+četkica: toothbrush
+kosa: hairbrush
+pasta: toothpaste
+zub: toothbrush, toothpaste
+kat: bunk
+struja: electric
+raditi: runs
+ići: runs, coming, taking
+pripadati: belong
+grad: capital
+zadnji: last, top
+trideset: thirty
+sviđati: like, likes, liked
+voljeti: like
+znati: can, know how
+zanimati: interested
+obožavati: adore
+morski: sea
+splitski: Split
+zagrebački: Zagreb
+glavni: main, capital
+ljubavni: love, romantic
+hrana: food
+njih: they, them
+mene: i, me
+tebe: you, your
+njega: he, him, his
+nju: she, her
+nje: she, her
+meni: i, me
+tebi: you
+njemu: he, him
+njoj: she, her
+nama: we, us
+vama: you
+njima: they, them
+sebe: myself, yourself, himself, herself, itself, me
+sebi: myself, yourself, himself, herself
+ni: either, neither, not
+i: and, too
+čime: what, with
+kim: who
+mnom: me
+tobom: you
+njim: him
+njom: her
+s²: with, to
+rođen: born
 """.strip().splitlines():
     left, right = line.split(":", 1)
     ALSO[left] = [x.strip() for x in right.split(",")]

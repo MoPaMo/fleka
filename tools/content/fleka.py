@@ -244,6 +244,46 @@ def adjectives_get_plural():
         LEX[lemma] = [[form, new.get(tag, tag)] for form, tag in fs]
 
 
+# What later chapters add to nouns and adjectives: EC 35 the forms for with what and with whom. An adjective's -om is the
+# one it already has for where.
+OM, SOFT_OM, IM = "masc or neut DL, or fem I", "fem I", "masc or neut I"
+ADJ_SWAP.update({OM: IM, SOFT_OM: FEM_DL, IM: OM})
+WITH_OM = {"zec", "mjesec", "jež"}  # -om after a soft letter or c, because there's an e before it
+WITH_FORM = {"put": "putem", "dijete": "djetetom"}
+
+
+def nouns_get_with(only=None):
+    """-a becomes -om. All others add -om to what they have before the of-ending, or -em after a soft letter, c or an -e."""
+    for lemma, fs in LEX.items():
+        if fs[0][1] not in ("N sg", "N/A sg") or (only and lemma not in only) or lemma in FEMININE_CONSONANT:
+            continue
+        of = next((form for form, tag in fs if tag in ("G sg", "A/G sg")), "")
+        if lemma in WITH_FORM:
+            form = WITH_FORM[lemma]
+        elif lemma.endswith("a"):
+            form = lemma[:-1] + "om"
+        elif of.endswith("a"):
+            st = of[:-1]
+            soft = st.endswith(SOFT + ("c",)) and lemma not in WITH_OM or lemma.endswith("e")
+            form = st + ("em" if soft else "om")
+        else:
+            continue
+        LEX[lemma] = fs + [[form, "I sg"]]
+
+
+def adjectives_get_with():
+    """-om for feminine nouns, -im for all others."""
+    for lemma, fs in LEX.items():
+        fem = next((form for form, tag in fs if tag in (FEM, "fem, or neut plural")), None)
+        if not fem or not any(tag == FEM_DL for _, tag in fs):
+            continue
+        st = fem[:-1]
+        fs = [[form, OM if form == st + "om" and tag == MASC_DL else tag] for form, tag in fs]
+        if not any(tag == OM for _, tag in fs):
+            fs.append([st + "om", SOFT_OM])
+        LEX[lemma] = fs + [[st + "im", IM]]
+
+
 # MEANING: lemma -> English. FORM_LEMMA: inflected form (lowercase) -> lemma.
 MEANING = {}
 FORM_LEMMA = {}
@@ -299,7 +339,7 @@ def senses_in(num, hr, given=None):
         out.update({t: t + "²" for t in ("mi", "ti") if t in toks[1:]})
     if num >= 24 and any(tag.startswith("past") for t in toks for fs in LEX.values() for form, tag in fs if form == t):
         out.update({t: t + "³" for t in toks if t + "³" in SENSES})
-    return {t: key for t, key in out.items() if key}
+    return {t: key for t, key in out.items() if key and t in toks}
 
 
 def names(*items):
@@ -455,7 +495,8 @@ def tiles_for(s, toks):
 
 # Little words to type without a hint: the English says which one is missing.
 LITTLE = set("""na u za od do iz s sa kod prije se ga ju me te nas vas mi ti mu joj nam vam im ih je su sam si smo ste nije nisam nisi
-nismo niste nisu jesam jesi jesmo jeste jesu li da tko što koga kome čega gdje kamo odakle dokad kada koliko kakvo njegov svoj""".split())
+nismo niste nisu jesam jesi jesmo jeste jesu li da tko što koga kome čega gdje kamo odakle dokad kada koliko kakvo njegov svoj
+bez sebe sebi kim čime i ni""".split())
 PRONOUNS = {"ja", "ti", "on", "ona", "mi", "vi", "oni"}
 
 
@@ -553,6 +594,9 @@ def with_pronoun(hr, toks):
     first = lex_entry(toks[0])
     if not first or first[1] not in PRONOUN or toks[0].lower() in ("ja", "ti", "mi", "vi"):
         return None
+    # Two little words stay together: other_orders knows Ja ti ju dajem.
+    if len(toks) > 2 and {t.lower() for t in toks[1:3]} <= CLITICS:
+        return None
     pronoun = PRONOUN[first[1]]
     verb_word = toks[0][0].lower() + toks[0][1:]
     rest = hr[len(toks[0]):]
@@ -578,7 +622,7 @@ def with_past_pronoun(toks, hr):
     return f"{who} {toks[1]} {toks[0][0].lower() + toks[0][1:]}{rest}"
 
 
-PREPOSITIONS = {"u", "na", "kod", "zbog", "iz", "s", "sa", "od", "do", "prije", "poslije", "za"}
+PREPOSITIONS = {"u", "na", "kod", "zbog", "iz", "s", "sa", "od", "do", "prije", "poslije", "za", "bez"}
 # When and where: these can stand at either end of a sentence.
 WHEN_WHERE = {"danas", "sutra", "jučer", "sinoć", "večeras", "uskoro", "često", "ponekad", "ovdje", "tamo", "vani", "unutra"}
 
@@ -591,7 +635,11 @@ def other_orders(hr, en, toks, sense):
     if re.search("[,?]", hr) or set(low) & {"ja", "vi", "on", "ona", "oni", "one", "to"} or low[0] in ("mi", "ti"):
         return [], []
     little = CLITICS - {t for t, key in sense.items() if key == "te²"}
-    start = next((i for i, t in enumerate(low) if i and t in little), len(low))
+    def stressed(i):
+        """nas and vas are also the long forms: kod nas, i nas, samo vas."""
+        return low[i] in ("nas", "vas") and (low[i - 1] in PREPOSITIONS | {"i", "ni", "samo"} or low[i + 1:i + 2] == ["i"])
+
+    start = next((i for i, t in enumerate(low) if i and t in little and not stressed(i)), len(low))
     end = next((i for i in range(start, len(low)) if low[i] not in little), len(low))
     front, cluster, rest = toks[:start], toks[start:end], toks[end:]
     if (lemma_of(front[0]) or front[0])[0].islower():
@@ -634,12 +682,12 @@ def S(hr, en, points, pick=None, chip=None, wrong=(), alt=(), why=None, speak=No
     """A sentence.
 
     pick=(word, options); chip=(stem, ending, endings); wrong = extra tiles; alt = other accepted translations;
-    mean = wrong English meanings for the comprehension item; ask = [(question, options, answer, explain)].
+    mean = wrong English meanings for the comprehension item (a tuple: these two exactly); ask = [(question, options, answer, explain)].
     bite = the bite of the first point it needs; extra = only for practice and reviews, not for the first lesson;
     note = one line about the sentence, shown the first time you answer it;
     plain = the everyday order of a sentence that's turned around on purpose: that's the answer shown for its English."""
     return dict(hr=hr, en=en, points=points.split() if isinstance(points, str) else list(points), pick=pick, chip=chip,
-                wrong=list(wrong), alt=list(alt), why=why, speak=speak, mean=list(mean or []), listen=listen,
+                wrong=list(wrong), alt=list(alt), why=why, speak=speak, mean=mean if isinstance(mean, tuple) else list(mean or []), listen=listen,
                 bite=bite, extra=extra, note=note, ask=list(ask), sense=sense, plain=plain)
 
 
@@ -791,6 +839,13 @@ KINDS = [
 ]
 
 
+
+
+def kinds(table):
+    """More words of one kind, from this chapter on: 'by train | by bus' lines."""
+    KINDS.extend([x.strip() for x in line.split("|")] for line in table.strip().splitlines())
+
+
 # Only when nothing else fits: the name is in the sentence for all to see.
 NAME_KINDS = [["Ana", "Ivana"], ["Goran", "Marko", "Luka"]]
 
@@ -808,6 +863,8 @@ def kind_swaps(en, kinds=KINDS):
                 continue
             if (item == "leaving" and en[m.end():].startswith(" for")) or (item == "laughing" and en[m.end():].startswith(" at")):
                 continue  # nobody is coming for Rijeka, or crying at Ivan
+            if re.match(" (chocolate|soup|beach|bag|yard|bus|restaurant)", en[m.end():]) and item not in ("coffee", "wine", "beer") and not item.endswith("ing"):
+                continue  # nobody swims at a rabbit beach
             others = [o for o in kind if o != item and not re.search(r"(?<![\w'])" + re.escape(o) + r"(?![\w'])", en)]
             if re.match(r" ([a-z]+ )?[a-z]+s\b", en[m.end():]):
                 others = [o for o in others if o != "one"]  # not "one birds"
@@ -824,7 +881,7 @@ def kind_swaps(en, kinds=KINDS):
 def variants(en):
     """Sentences one change away: another person, one word flipped, one swapped for a neighbour. Most telling first."""
     persons = []
-    if "(" not in en:
+    if "(" not in en and not re.search(r"sel(f|ves)\b", en):
         for prefix, swaps in PERSON_SWAPS:
             if en.startswith(prefix) and prefix != "I ":
                 rest = en[len(prefix):]
@@ -870,6 +927,9 @@ def wrong_meanings(s, others, sid):
     middle" and you can pick it without reading the Croatian. So the middle one is the right one only a third of
     the time; otherwise the second wrong meaning is a change of the first."""
     en = s["en"]
+    if isinstance(s["mean"], tuple):
+        return list(s["mean"])
+
     def fair(o):
         """She's healthy isn't a wrong reading of Ana is healthy."""
         rest = re.sub(r"^(She's|He's) ", "", o)

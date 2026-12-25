@@ -114,6 +114,9 @@ public struct Diagnosis: Sendable, Equatable {
         "N/A pl": "the form for several", "fem G, or fem plural": "the form with -e", "neut, fem G, or fem plural": "the form with -e",
         "fem, or neut plural": "the form with -a", "past, he": "the past of a man", "past, she": "the past of a woman",
         "past, it": "the past of *it*", "past, men or mixed": "the past of several people", "past, women": "the past of several women",
+        "I sg": "the form for *with* and *by*", "masc or neut DL, or fem I": "the form with -om", "fem I": "the form with -om",
+        "masc or neut I": "the form with -im", "long A": "the long object form", "long G": "the long *of* form",
+        "long DL": "the long form for *to whom*", "long I": "the form for *with*",
     ]
 }
 
@@ -261,10 +264,11 @@ public enum AnswerChecker {
         "je", "sam", "si", "smo", "ste", "su", "se", "mi", "ti", "mu", "joj", "nam", "vam", "im", "me", "te",
         "ga", "ju", "nas", "vas", "ih", "li", "bi", "bih", "bismo", "biste", "cu", "ces", "ce", "cemo", "cete",
     ]
-    /// Words glued to the word after them: ne, prepositions, and kao: Pas pjeva kao vlak isn't Vlak pjeva kao pas.
+    /// Words glued to the word after them: ne, prepositions, samo (Goran voli samo nju isn't Samo Goran voli nju), and kao:
+    /// Pas pjeva kao vlak isn't Vlak pjeva kao pas.
     static let gluedToNext: Set<String> = [
         "ne", "ni", "u", "na", "za", "oko", "s", "sa", "k", "ka", "kod", "iz", "od", "do", "o", "po", "pri",
-        "prema", "bez", "uz", "kroz", "pod", "nad", "pred", "medu", "izmedu", "preko", "osim", "protiv", "zbog", "kao",
+        "prema", "bez", "uz", "kroz", "pod", "nad", "pred", "medu", "izmedu", "preko", "osim", "protiv", "zbog", "kao", "samo",
     ]
     /// Question words stay first.
     static let questionWords: Set<String> = [
@@ -290,7 +294,9 @@ public enum AnswerChecker {
             return clauses.count == 2 && typed == clauses[1] + clauses[0]
         }
         if let first = expected.first, questionWords.contains(first), typed.first != first { return false }
-        for (index, word) in expected.enumerated() where gluedToNext.contains(word) && index + 1 < expected.count {
+        for (index, word) in expected.enumerated() where index + 1 < expected.count {
+            // So is an i in front: I ja volim kavu isn't Ja volim i kavu.
+            guard gluedToNext.contains(word) || (index == 0 && word == "i") else { continue }
             let next = expected[index + 1]
             let kept = typed.indices.contains { j in typed[j] == word && j + 1 < typed.count && typed[j + 1] == next }
             if !kept { return false }

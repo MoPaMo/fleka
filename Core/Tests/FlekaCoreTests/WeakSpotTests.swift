@@ -41,6 +41,18 @@ final class WeakSpotTests: XCTestCase {
         XCTAssertEqual(find("Riba je gladana.", for: "Riba je gladna.", points: ["ec11.fleeting"]).map(\.key), ["agree-fem"])
     }
 
+    func testNamesTheCauseForLongPronounsAndWith() {
+        XCTAssertEqual(find("Kolač je za ju.", for: "Kolač je za nju.", points: ["ec34.za-mene"]).map(\.key), ["pron-long"])
+        XCTAssertEqual(find("Večeras smo kod nju.", for: "Večeras smo kod nje.", points: ["ec34.za-mene"]).map(\.key), ["pron-long"])
+        XCTAssertEqual(find("Putujemo vlak.", for: "Putujemo vlakom.", points: ["ec35.by"]).map(\.key), ["with"])
+        XCTAssertEqual(find("Idemo s vas.", for: "Idemo s vama.", points: ["ec35.with-me"]).map(\.key), ["with"])
+        XCTAssertEqual(find("Goran pleše s mojim sestrom.", for: "Goran pleše s mojom sestrom.", points: ["ec35.adj-i"]).map(\.key), ["with"])
+        // The same ending says where in EC 17, and the little s means from in EC 21.
+        XCTAssertEqual(find("Radim u novi hotelu.", for: "Radim u novom hotelu.", points: ["ec17.om"]).map(\.key), ["adj-dl"])
+        XCTAssertEqual(find("Vraćam se iz mora.", for: "Vraćam se s mora.", points: ["ec21.s"]).map(\.key), ["from"])
+        XCTAssertEqual(find("Živim bratom.", for: "Živim s bratom.", points: ["ec35.with"]).map(\.key), ["with"])
+    }
+
     func testAMadeUpFormCountsAgainstTheRuleThatWarnsOfIt() {
         let gladana = find("Ana je gladana.", for: "Ana je gladna.", points: ["ec11.fleeting"])
         XCTAssertEqual(gladana.map(\.key), ["agree-fem"])
