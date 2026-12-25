@@ -38,8 +38,8 @@ loves | hates
 """)
 
 CH = chapter(32, [
-    P("like-it", "I like it: Sviđa mi se", "What you like does the work, and it's to you: Sviđa mi se film. The movie is the subject, as in Nedostaješ mi.",
-      T("Croatian doesn't say *I like the movie*, but *the movie appeals to me*. So you are **mi**, and the movie keeps its dictionary form:",
+    P("like-it", "I like it: Sviđa mi se", "What you like is the subject, and you are mi, ti, joj: Sviđa mi se film. Literally, the movie appeals to me.",
+      T("Croatian doesn't say *I like the movie*, but *the movie appeals to me*. So you are **mi**, as in *Nedostaješ mi*, and the movie keeps its dictionary form:",
         table=[["Sviđa **mi** se film.", "I like the movie."], ["Sviđa **ti** se film.", "You like the movie."], ["Sviđa **joj** se film.", "She likes the movie."]],
         de="**Der Film gefällt mir**: the same idea, plus se.",
         q=Q("*I like this room.* Sviđa mi se ___ soba.", ["ova", "ovu"], "ova", "The room isn't an object here. It does the appealing: ov**a** sob**a**.")),
@@ -55,7 +55,7 @@ CH = chapter(32, [
         q=Q("___ mi se tvoje naočale.", ["Sviđaju", "Sviđa"], "Sviđaju", "naočale are always several: sviđ**aju**.", en="I like your glasses.")),
       BITE,
       T("In the past, the verb copies the thing you liked, as in *Boljela me je glava*:",
-        table=[["Sviđ**ao** mi se film.", "I liked the movie."], ["Sviđa**la** mi se knjiga.", "I liked the book."], ["Sviđa**le** su mi se cipele.", "I liked the shoes."]],
+        table=[["Sviđa**o** mi se film.", "I liked the movie."], ["Sviđa**la** mi se knjiga.", "I liked the book."], ["Sviđa**le** su mi se cipele.", "I liked the shoes."]],
         q=Q("Ivan says: ___ mi se pjesma.", ["Sviđala", "Sviđao"], "Sviđala", "pjesma is feminine: sviđa**la**. That Ivan is a man doesn't matter.", en="I liked the song.")),
       T("With one thing, **je** disappears next to **se**, as always. With several, **su** stays, and stands in front: Sviđale **su mi se**.",
         q=Q("*I liked the pictures.* Sviđale ___ slike.", ["su mi se", "mi se su"], "su mi se", "su goes before all the other little words.")),
@@ -138,9 +138,9 @@ CH = chapter(32, [
     S("Sviđa mi se ova kava.", "I like this coffee. (your first sip)", "like-love", pick=("kava", ["kava", "kavu", "kavi"]), alt=["Ova kava mi se sviđa.", "Ova mi se kava sviđa."], mean=["I drink this coffee every day."]),
     S("Sviđa mi se tvoj novi dečko.", "I like your new boyfriend. (to a friend)", "like-love", pick=("novi", ["novi", "novog", "novom"]), alt=["Tvoj novi dečko mi se sviđa.", "Tvoj mi se novi dečko sviđa."], mean=["I like your old boyfriend. (to a friend)", "Your new boyfriend likes me. (to a friend)"]),
     S("Uvijek sam voljela more.", "I've always loved the sea. (a woman speaking)", "like-love", pick=("voljela", ["voljela", "volio", "sviđala"]), alt=["More sam uvijek voljela."], mean=("I liked it at the seaside. (a woman speaking)", "I like it at the seaside. (a woman speaking)")),
-    S("Ovdje mi se sviđa.", "I like it here.", "like-love", bite=2, pick=("sviđa", ["sviđa", "sviđaju", "sviđam"]), alt=["Sviđa mi se ovdje."], mean=["I'm here already."]),
-    S("Sviđa mi se na moru.", "I like it at the seaside.", "like-love", bite=2, pick=("moru", ["moru", "more", "mora"]), alt=["Na moru mi se sviđa."], mean=["I'm going to the seaside."]),
-    S("Sviđalo mi se u Splitu.", "I liked it in Split.", "like-love", bite=2, pick=("Sviđalo", ["Sviđalo", "Sviđao", "Sviđala"]), alt=["U Splitu mi se sviđalo.", "Svidjelo mi se u Splitu.", "U Splitu mi se svidjelo."], mean=["I lived in Split.", "I like it in Split."]),
+    S("Ovdje mi se sviđa.", "I like it here.", "like-love", bite=2, pick=("sviđa", ["sviđa", "sviđaju", "sviđam"]), alt=["Ovdje mi je lijepo.", "Lijepo mi je ovdje.", "Sviđa mi se ovdje."], mean=["I'm here already."]),
+    S("Sviđa mi se na moru.", "I like it at the seaside.", "like-love", bite=2, pick=("moru", ["moru", "more", "mora"]), alt=["Lijepo mi je na moru.", "Na moru mi je lijepo.", "Na moru mi se sviđa."], mean=["I'm going to the seaside."]),
+    S("Sviđalo mi se u Splitu.", "I liked it in Split.", "like-love", bite=2, pick=("Sviđalo", ["Sviđalo", "Sviđao", "Sviđala"]), alt=["Bilo mi je lijepo u Splitu.", "U Splitu mi je bilo lijepo.", "U Splitu mi se sviđalo.", "Svidjelo mi se u Splitu.", "U Splitu mi se svidjelo."], mean=["I lived in Split.", "I like it in Split."]),
     S("Baki se ovdje ne sviđa.", "Grandma doesn't like it here.", "like-love", bite=2, pick=("Baki", ["Baki", "Baka", "Baku"]), alt=["Baki se ne sviđa ovdje.", "Ovdje se baki ne sviđa."], mean=["Grandma isn't here."]),
     S("Lijepo mi je na moru.", "I'm having a nice time at the seaside.", "like-love", bite=2, pick=("mi", ["mi", "me", "se"]), alt=["Na moru mi je lijepo.", "Dobro se zabavljam na moru."], mean=["The sea is nice."]),
     # Doing

@@ -176,7 +176,7 @@ CH = chapter(31, [
     S("Sjedimo u prvom redu.", "We're sitting in the front row.", "last", pick=("prvom", ["prvom", "prvi", "prvu"]), alt=["U prvom redu sjedimo."], mean=["We're sitting in the last row."]),
     S("Ana sjedi u zadnjem redu.", "Ana is sitting in the last row.", "last", pick=("zadnjem", ["zadnjem", "zadnji", "zadnja"]), alt=["U zadnjem redu sjedi Ana."], mean=["Ana is sitting in the front row."]),
     S("Prvo pijem kavu.", "First, I drink coffee.", "last", bite=2, pick=("Prvo", ["Prvo", "Prvi", "Prva"]), mean=["This is my first coffee."]),
-    S("Prvo radim, a poslije spavam.", "First I work, and then I sleep.", "last", bite=2, pick=("Prvo", ["Prvo", "Prvi", "Jedno"]), alt=["Prvo radim, poslije spavam.", "Prvo radim, a onda spavam.", "Prvo radim, onda spavam.", "Prvo radim i onda spavam."], mean=("First I sleep, and then I work.", "First I eat, and then I work.")),
+    S("Prvo radim, a poslije spavam.", "First I work, and then I sleep.", "last", bite=2, pick=("Prvo", ["Prvo", "Prvi", "Jedno"]), alt=["Prvo radim, a zatim spavam.", "Prvo radim, pa spavam.", "Prvo radim, poslije spavam.", "Prvo radim, a onda spavam.", "Prvo radim, onda spavam.", "Prvo radim i onda spavam."], mean=("First I sleep, and then I work.", "First I eat, and then I work.")),
     S("Na kraju idemo doma.", "In the end, we go home.", "last", bite=2, pick=("idemo", ["idemo", "ide", "idete"]), alt=["Na kraju idemo kući."], mean=["First, we go home.", "In the end, we go out."], sense=END),
     S("Na kraju je Ana plesala.", "In the end, Ana danced.", "last", bite=2, pick=("je", ["je", "su", "sam"]), alt=["Ana je na kraju plesala."], mean=["Ana was the first to dance."], sense=END),
     # Practice
