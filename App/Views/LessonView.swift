@@ -79,6 +79,7 @@ struct LessonView: View {
                 .transition(.opacity)
         } else if let exercise = model.current {
             ExerciseHost(exercise: exercise, model: model)
+                .environment(\.comeback, model.comeback)
                 .id("\(exercise.id)#\(model.index)")
                 .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
                                         removal: .move(edge: .leading).combined(with: .opacity)))

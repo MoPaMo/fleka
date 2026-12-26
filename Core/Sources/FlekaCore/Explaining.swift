@@ -101,9 +101,20 @@ public enum Explaining {
         lines.append(mistake.answer.map { "Learner's answer: \($0)" } ?? "The learner didn't know.")
         lines.append("Right: \(mistake.right[0])")
         if mistake.right.count > 1 { lines.append("Also accepted: \(mistake.right.dropFirst().joined(separator: " | "))") }
+        if let word = swapped(mistake) { lines.append("Only one word differs: theirs is \(word.theirs), Right has \(word.right).") }
         if let rule = mistake.rule { lines.append("Rule practised: \(rule)") }
         if !mistake.notes.isEmpty { lines.append("The app has said: \(mistake.notes.joined(separator: " "))") }
         return lines.joined(separator: "\n")
+    }
+
+    /// The word of yours and the one in Fleka's answer, where the two differ in that word only. Named for Gemini, which once
+    /// read a smeđog as the smeđeg it expected.
+    static func swapped(_ mistake: Mistake) -> (theirs: String, right: String)? {
+        guard !mistake.isAboutMeaning, let answer = mistake.answer else { return nil }
+        let theirs = Normalizer.displayTokens(answer), right = Normalizer.displayTokens(mistake.right[0])
+        guard theirs.count == right.count else { return nil }
+        let apart = theirs.indices.filter { theirs[$0].lowercased() != right[$0].lowercased() }
+        return apart.count == 1 ? (theirs[apart[0]], right[apart[0]]) : nil
     }
 
     static func instructions(_ mistake: Mistake) -> String {
@@ -118,6 +129,7 @@ public enum Explaining {
 
         why = at most 40 words of plain English: \(task)
         - Explain the mistake they made, even if it isn't about the rule. With several, take the one that matters most.
+        - Their answer and the right one may differ by a single letter. Read theirs letter by letter, and quote it exactly as written.
         - Stay with this sentence. The app shows the rule next to your explanation, so give no rule or tip of your own (*always*, \
         *all nouns*, *use it for ...*) and no other examples.
         - The right answer and the rule are correct: never contradict them, and don't repeat what the app has said.
@@ -149,10 +161,18 @@ public enum Explaining {
     private struct Why: Decodable { let why: String }
     private struct Verdict: Decodable { let corrected: String, right: Bool }
 
-    /// The explanation in the service's answer; nil if there is none.
-    public static func why(from data: Data) -> String? {
+    /// The explanation in the service's answer; nil if there is none, or if it calls an answer right that can't be: a form
+    /// you picked is one of Fleka's own wrong ones.
+    public static func why(from data: Data, for mistake: Mistake) -> String? {
         let why = read(Why.self, from: data)?.why.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        return why.isEmpty ? nil : why
+        if why.isEmpty || (!mistake.couldBeRight && mistake.answer != nil && callsItRight(why)) { return nil }
+        return why
+    }
+
+    private static func callsItRight(_ why: String) -> Bool {
+        [#"\b(your|their) answer (\*\*[^*]+\*\* )?(is|was) (actually |indeed |also |in fact )*(correct|right)\b(?!,? but)"#,
+         #"technical error"#]
+            .contains { why.range(of: $0, options: [.regularExpression, .caseInsensitive]) != nil }
     }
 
     /// Right only if it also left your answer as it was.

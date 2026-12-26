@@ -18,6 +18,8 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 
 - A grammar point comes in bites: a card or two with a question, then practice on just that, then the next bite.
 - A card gives the rule first, then examples, then the question. Cases go by their names in Easy Croatian (nominative, accusative, DL, genitive), and each new case gets one card with all its endings.
+- A lesson gets harder as it goes: after each card you understand, pick, then put together or type one word; then the words once more in pairs; then whole sentences from all the bites, heard first, then translated; then one said aloud (`LessonPlanner.lesson`, `Exercise.rank`). Only a new card starts easy again. Practice rounds and reviews are in the same order.
+- After a mistake, an item like it comes next: the same rule, just as hard, another sentence. The missed one returns before the lesson moves on to whole sentences, or at the end if it was one (`Comeback.swift`). At most four such extras a lesson. Getting the extra right doesn't count as knowing the rule, since you've just read it; getting it wrong does count.
 - A lesson brings six new words at most, and you only ever write words you've met.
 - After you've picked a new form, you type it: the sentence has a gap and names the word to start from (*brat* → *bratu*). A wrong ending is a mistake, never a typo; only slips in the rest of the word are forgiven.
 - "Is there a mistake?" wants the wrong word corrected, and about one sentence in four has nothing wrong with it.
