@@ -43,6 +43,16 @@ The app ships with a course and looks for a newer one on the `course` branch. `c
 - The grammar points of a published chapter must keep their ids and order, since progress is saved as a number of steps. The app refuses a pack that changes them; ship that with an app update. A new kind of step goes at the end of a chapter.
 - If old apps can't read new content, raise `PACK_FORMAT` in `tools/content/fleka.py` and `ContentPack.supportedFormat` together.
 
+## Releasing the app
+
+Merging to `main` doesn't build the app. When there's something worth installing, move `build` up to `main`:
+
+```
+git fetch origin && git push origin origin/main:build
+```
+
+That builds once, releases and updates the AltStore feed on `main`. `build` only ever follows `main`: don't commit to it. Lessons don't wait for this, so after raising `PACK_FORMAT`, release right away: older apps get no new lessons until they're updated.
+
 ## Cyrillic
 
 Practice → Cyrillic teaches the thirty Serbian letters in five groups (`Cyrillic.swift` in FlekaCore): meet them, pick the Latin letter, type course words back into Latin, build words from tiles. The words keep their Croatian spelling. It doesn't touch the path.
@@ -51,8 +61,8 @@ Practice → Cyrillic teaches the thirty Serbian letters in five groups (`Cyrill
 
 | Workflow | Runs | Result |
 | --- | --- | --- |
-| Core tests | every push | Swift tests on Linux, Python tools check; on `main`, publishes the course to the `course` branch |
-| iOS build | pushes to `App/`, `Core/` | unsigned `.ipa` as a GitHub release and AltStore feed update; simulator screenshots only when started by hand with a `shots` pattern |
+| Core tests | pushes, except to `build` and docs-only ones | Swift tests on Linux, Python tools check; on `main`, publishes the course to the `course` branch |
+| iOS build | pushes to `build`; by hand on any other branch to check that it compiles | unsigned `.ipa` as a GitHub release and AltStore feed update; simulator screenshots only when started by hand with a `shots` pattern |
 | Grading bake-off | manual | report on the `ci-bakeoff` branch |
 | Audio | manual (off) | recordings committed to `content/audio/` |
 
