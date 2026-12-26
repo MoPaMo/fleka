@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import random
+from difflib import SequenceMatcher
 import re
 from collections import Counter
 import zlib
@@ -23,6 +24,7 @@ import alternatives
 import pictures
 import stress
 import taps
+from meanings import MEANINGS, USED
 from story_tasks import STORY_TASKS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -874,10 +876,6 @@ KINDS = [
 ]
 
 
-# Only when nothing else fits: the name is in the sentence for all to see.
-NAME_KINDS = [["Ana", "Ivana"], ["Goran", "Marko", "Luka"]]
-
-
 def kind_swaps(en, kinds=KINDS):
     """The sentence with one word replaced by a neighbour of its kind, the last such word first."""
     out = []
@@ -920,64 +918,88 @@ def variants(en):
     return [o for o in out if not re.search(r"n't\b.*\bbadly", o)]  # "doesn't see badly" says nothing
 
 
-def near_meanings(s, others):
-    """Other sentences of the chapter, those that share words with this one first, and a swapped name."""
-
-    def content(text):
-        return set(re.findall(r"[a-z']+", text.lower())) - STOP
-
-    mine = content(s["en"])
-
-    def closeness(other):
-        theirs = content(other)
-        return len(mine & theirs) / max(1, len(mine | theirs))
-
-    def shape(text):
-        return (" " in text.strip(), text.strip().endswith("?"))
-
-    alike = [o for o in others if shape(o) == shape(s["en"]) and o != s["en"]]
-    pool = alike if len(alike) >= 2 else [o for o in others if o != s["en"]]
-    near = sorted(pool, key=lambda o: (-closeness(o), zlib.crc32((s["en"] + o).encode("utf-8"))))
-    return [o for o in near if closeness(o) >= 0.34] + kind_swaps(s["en"], NAME_KINDS) + near
+def edits(a, b):
+    """What turns a into b: (start, end, new words), counted in the words of a."""
+    x, y = a.split(), b.split()
+    ops = SequenceMatcher(None, x, y, autojunk=False).get_opcodes()
+    return [(i, j, y[k:m]) for tag, i, j, k, m in ops if tag != "equal"]
 
 
-def changed(a, b):
-    """The words of a that b no longer has, and the ones it has instead."""
-    def count(text):
-        return Counter(w for w in re.findall(r"[a-z'0-9-]+", text.lower()) if w not in ("a", "an"))
-    return set(count(a) - count(b)), set(count(b) - count(a))
+def apart(en, a, b):
+    """Whether a and b change different words of en, so that both changes fit into one sentence."""
+    return all((j <= k or m <= i) and i != k for i, j, _ in edits(en, a) for k, m, _ in edits(en, b))
+
+
+def both(en, a, b):
+    out = en.split()
+    for i, j, new in sorted(edits(en, a) + edits(en, b), reverse=True):
+        out[i:j] = new
+    return " ".join(out)
+
+
+def close(en, other):
+    """A sentence of the chapter that differs in one place, by a word or two."""
+    ops = edits(en, other)
+    return len(ops) == 1 and max(ops[0][1] - ops[0][0], len(ops[0][2])) <= 2 and 2 * (ops[0][1] - ops[0][0]) < len(en.split())
+
+
+def readable(hr, en):
+    """Words of the English you can read off the Croatian: names, and ones like pizza, park or koncert."""
+    def plain(text):
+        return re.findall(r"[a-zčćđšž]+", text.lower().replace("c", "k"))
+
+    out = []
+    for word in re.findall(r"[^\W\d_]+", en):
+        name = word[0].isupper() and word not in ("Mom", "Dad", "Grandma")
+        if len(word) < (3 if name else 4):
+            continue
+        stem = plain(word)[0][:min(4, len(word) - 1) if name else 4]
+        if any(t.startswith(stem) for t in plain(hr)):
+            out.append(word)
+    return out
 
 
 def wrong_meanings(s, others, sid):
-    """Two wrong meanings that don't give the right one away. If both are one change from it, it's the one "in the
-    middle" and you can pick it without reading the Croatian. So the middle one is the right one only a third of
-    the time; otherwise the second wrong meaning is a change of the first."""
+    """Wrong meanings you can only rule out by reading the Croatian. Where two things can change, there are three:
+    one, the other and both, so you need both words. Otherwise two that change the same place. No answer is closer
+    to the others than the rest, and no sentence about something else is ever offered. [] if there's nothing close."""
     en = s["en"]
+    if " " not in en:  # a single word: two other words of the chapter
+        words = [o for o in others if o != en and " " not in o]
+        return sorted(dedupe(words), key=lambda o: zlib.crc32((en + o).encode("utf-8")))[:2]
+    seen = readable(s["hr"], en)
+    key = int(sid[2:4]), s["hr"]
+    written = MEANINGS.get(key)
+    USED.add(key)
+
     def fair(o):
-        """She's healthy isn't a wrong reading of Ana is healthy."""
+        """She's healthy isn't a wrong reading of Ana is healthy. Nor is anything that drops a word you can read off."""
+        if not all(re.search(r"\b" + w.removesuffix("s") + r"s?\b", o, re.I) for w in seen):
+            return False
         rest = re.sub(r"^(She's|He's) ", "", o)
         # Nor does my aunt sleep because he's tired.
         mixed = re.search(r"\b(aunt|sister|mom|grandma|Ana|Ivana)\b.* (because|but) he\b|\b(uncle|brother|dad|Ivan|Goran)\b.* (because|but) she\b", o)
         return o != en and not mixed and (rest == o or not re.fullmatch(r"[A-Z]\w+ is " + re.escape(rest), en))
 
-    firsts = dedupe([m for m in s["mean"] + variants(en) if fair(m)])
-    near = [o for o in near_meanings(s, others) if fair(o) and o not in firsts]
-    turn = zlib.crc32((sid + " turn").encode("utf-8")) % 3
-    # Both one change from the answer, in different places.
-    middle = next(([a, b] for a in firsts for b in firsts
-                   if a != b and not changed(en, a)[0] & changed(en, b)[0]), None)
-    # The second changes the first somewhere else, so it's two changes from the answer.
-    chain = next(([a, b] for a in firsts for b in variants(a)
-                  if fair(b) and b not in firsts and not changed(a, b)[0] & changed(en, a)[1]), None)
-    if turn == 0 and middle:
-        return middle
-    if chain:
-        return chain
-    # Only one thing to change: the pair that looks alike is the two wrong ones a third of the time.
-    pair = next(([o, v] for o in near for v in variants(o) if fair(v) and v != o), None)
-    if pair and (turn == 0 or not firsts):
-        return pair
-    return dedupe(firsts[:1] + near)[:2]
+    def grid(a, b):
+        ab = both(en, a, b) if apart(en, a, b) else None
+        broken = ab and re.search(r"\b([Aa]n?|[Tt]he) (an?|the|my|his|her)\b|\ba [aeio]|\ban [^aeiou]", ab)
+        return [a, b, ab] if ab and not broken and fair(ab) and ab not in (a, b) else None
+
+    own = dedupe([m for m in written or s["mean"] if fair(m)])
+    assert not written or len(own) == 2, f"meanings.py, {s['hr']}: both must be wrong and keep {seen}"
+    firsts = dedupe(own + [m for m in variants(en) if fair(m)] + [o for o in others if fair(o) and close(en, o)])
+    # Two written by hand stay, whatever they change.
+    if len(own) >= 2:
+        return grid(*own[:2]) or own[:2]
+    head = own or firsts
+    four = next((g for a in head for b in firsts if a != b for g in [grid(a, b)] if g), None)
+    if four:
+        return four
+    # One place to change: two that change it, so the three look alike.
+    spot = lambda o: [(i, j) for i, j, _ in edits(en, o)]
+    pair = next(([a, b] for a in head for b in firsts if a != b and spot(a) == spot(b)), None)
+    return pair or (head[:1] + [o for o in firsts if o not in head[:1]])[:2]
 
 
 # Words that keep their capital on a tile.

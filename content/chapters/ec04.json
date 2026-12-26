@@ -629,9 +629,10 @@
    "kind": "meaning",
    "prompt": "Ana ne gleda televiziju.",
    "options": [
+    "Ana isn't looking for the TV.",
     "Ana isn't watching TV.",
-    "Ana rarely watches TV.",
-    "Ana is watching TV."
+    "Ana is watching TV.",
+    "Ana is looking for the TV."
    ],
    "answer": "Ana isn't watching TV.",
    "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
@@ -722,8 +723,9 @@
    "kind": "meaning",
    "prompt": "Ne pijem kavu.",
    "options": [
-    "She's not drinking coffee.",
+    "She's drinking coffee.",
     "I'm drinking coffee.",
+    "She's not drinking coffee.",
     "I'm not drinking coffee."
    ],
    "answer": "I'm not drinking coffee.",
@@ -816,8 +818,9 @@
    "kind": "meaning",
    "prompt": "Ne trebam kavu.",
    "options": [
+    "I don't need juice.",
     "I need coffee.",
-    "I need beer.",
+    "I need juice.",
     "I don't need coffee."
    ],
    "answer": "I don't need coffee.",
@@ -910,9 +913,10 @@
    "kind": "meaning",
    "prompt": "Goran ne pije vodu.",
    "options": [
-    "Goran isn't drinking water.",
     "Goran is drinking water.",
-    "Goran is drinking tea."
+    "Goran isn't drinking milk.",
+    "Goran isn't drinking water.",
+    "Goran is drinking milk."
    ],
    "answer": "Goran isn't drinking water.",
    "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
@@ -1002,8 +1006,9 @@
    "kind": "meaning",
    "prompt": "Ne spavam.",
    "options": [
-    "I'm not sleeping.",
     "I'm sleeping.",
+    "She's not sleeping.",
+    "I'm not sleeping.",
     "She's sleeping."
    ],
    "answer": "I'm not sleeping.",
@@ -1094,6 +1099,7 @@
    "kind": "meaning",
    "prompt": "Tata ne kuha.",
    "options": [
+    "Dad isn't eating.",
     "Dad is cooking.",
     "Dad is eating.",
     "Dad isn't cooking."
@@ -1186,9 +1192,10 @@
    "kind": "meaning",
    "prompt": "Ne čekam Anu.",
    "options": [
+    "She's waiting for Ana.",
     "I'm waiting for Ana.",
-    "I'm not waiting for Ana.",
-    "She's not waiting for Ana."
+    "She's not waiting for Ana.",
+    "I'm not waiting for Ana."
    ],
    "answer": "I'm not waiting for Ana.",
    "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
@@ -1281,8 +1288,9 @@
    "prompt": "Nemam čašu.",
    "options": [
     "I don't have a glass.",
-    "I have a cup.",
-    "I have a glass."
+    "I have a glass.",
+    "I don't have a cup.",
+    "I have a cup."
    ],
    "answer": "I don't have a glass.",
    "explain": "ne + imam melts into nemam, ne + ima into nema."
@@ -1406,6 +1414,7 @@
    "options": [
     "Ivan doesn't have a mug.",
     "Ivan has a mug.",
+    "Ivan has a glass.",
     "Ivan doesn't have a glass."
    ],
    "answer": "Ivan doesn't have a mug.",
@@ -1528,6 +1537,7 @@
    "kind": "meaning",
    "prompt": "Nemam knjigu.",
    "options": [
+    "I don't have a letter.",
     "I have a book.",
     "I have a letter.",
     "I don't have a book."
@@ -1655,7 +1665,8 @@
    "options": [
     "Ana doesn't have a sister.",
     "Ana has a sister.",
-    "Ivana doesn't have a sister."
+    "Ana doesn't have a brother.",
+    "Ana has a brother."
    ],
    "answer": "Ana doesn't have a sister.",
    "explain": "ne + imam melts into nemam, ne + ima into nema."
@@ -1798,9 +1809,10 @@
    "kind": "meaning",
    "prompt": "Nikad ne pijem kavu.",
    "options": [
-    "I always drink tea.",
+    "I always drink coffee.",
     "I never drink coffee.",
-    "I always drink coffee."
+    "I never drink beer.",
+    "I always drink beer."
    ],
    "answer": "I never drink coffee.",
    "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
@@ -1902,9 +1914,10 @@
    "kind": "meaning",
    "prompt": "Marko nikad ne pleše.",
    "options": [
+    "Marko always sings.",
     "Marko never dances.",
-    "Luka never dances.",
-    "Luka always dances."
+    "Marko always dances.",
+    "Marko never sings."
    ],
    "answer": "Marko never dances.",
    "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
@@ -2018,9 +2031,9 @@
    "kind": "meaning",
    "prompt": "Ana nikad ne gleda televiziju.",
    "options": [
-    "Ana rarely watches TV.",
+    "Ana always watches TV.",
     "Ana never watches TV.",
-    "Ana often watches TV."
+    "Ana rarely watches TV."
    ],
    "answer": "Ana never watches TV.",
    "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
@@ -2122,6 +2135,7 @@
    "prompt": "Tata nikad ne kuha.",
    "options": [
     "Mom always cooks.",
+    "Mom never cooks.",
     "Dad always cooks.",
     "Dad never cooks."
    ],
@@ -2221,7 +2235,8 @@
    "prompt": "Skoro nikad ne pijem kavu.",
    "options": [
     "I sometimes drink coffee.",
-    "I sometimes drink water.",
+    "I sometimes drink beer.",
+    "I almost never drink beer.",
     "I almost never drink coffee."
    ],
    "answer": "I almost never drink coffee.",
@@ -2328,9 +2343,10 @@
    "kind": "meaning",
    "prompt": "Goran još ne spava.",
    "options": [
-    "Goran isn't sleeping anymore.",
+    "Goran isn't studying yet.",
     "Goran isn't sleeping yet.",
-    "Goran isn't studying anymore."
+    "Goran isn't studying anymore.",
+    "Goran isn't sleeping anymore."
    ],
    "answer": "Goran isn't sleeping yet.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -2467,9 +2483,10 @@
    "kind": "meaning",
    "prompt": "Goran više ne spava.",
    "options": [
-    "Goran isn't sleeping yet.",
+    "Goran isn't studying anymore.",
     "Goran isn't studying yet.",
-    "Goran isn't sleeping anymore."
+    "Goran isn't sleeping anymore.",
+    "Goran isn't sleeping yet."
    ],
    "answer": "Goran isn't sleeping anymore.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -2605,9 +2622,10 @@
    "kind": "meaning",
    "prompt": "Više ne pijem kavu.",
    "options": [
-    "I don't drink coffee anymore.",
     "I don't drink coffee yet.",
-    "I don't drink water yet."
+    "I don't drink milk yet.",
+    "I don't drink coffee anymore.",
+    "I don't drink milk anymore."
    ],
    "answer": "I don't drink coffee anymore.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -2744,9 +2762,10 @@
    "kind": "meaning",
    "prompt": "Još ne jedem.",
    "options": [
+    "I'm not eating yet.",
+    "She's not eating yet.",
     "She's not eating anymore.",
-    "I'm not eating anymore.",
-    "I'm not eating yet."
+    "I'm not eating anymore."
    ],
    "answer": "I'm not eating yet.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -2886,8 +2905,9 @@
    "prompt": "Goran uopće ne spava.",
    "options": [
     "Goran isn't sleeping yet.",
-    "Goran isn't sleeping at all.",
-    "Goran isn't studying yet."
+    "Goran isn't studying yet.",
+    "Goran isn't studying at all.",
+    "Goran isn't sleeping at all."
    ],
    "answer": "Goran isn't sleeping at all.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -3031,9 +3051,10 @@
    "kind": "meaning",
    "prompt": "Uopće ne pijem kavu.",
    "options": [
+    "I don't drink water anymore.",
+    "I don't drink water at all.",
     "I don't drink coffee anymore.",
-    "I don't drink coffee at all.",
-    "I don't drink water at all."
+    "I don't drink coffee at all."
    ],
    "answer": "I don't drink coffee at all.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -3177,8 +3198,9 @@
    "prompt": "Ana često kuha juhu.",
    "options": [
     "Ana often cooks soup.",
-    "Ana always cooks meat.",
-    "Ana always cooks soup."
+    "Ana often cooks fruit.",
+    "Ana always cooks soup.",
+    "Ana always cooks fruit."
    ],
    "answer": "Ana often cooks soup.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -3305,9 +3327,10 @@
    "kind": "meaning",
    "prompt": "Ana često kuha.",
    "options": [
-    "Ana often cooks soup.",
+    "Ana always cooks.",
+    "Ana always cooks soup.",
     "Ana often cooks.",
-    "Ana always cooks."
+    "Ana often cooks soup."
    ],
    "answer": "Ana often cooks.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -3397,9 +3420,10 @@
    "kind": "meaning",
    "prompt": "Ivana uvijek sluša mamu.",
    "options": [
-    "Ivana often listens to Mom.",
     "Ivana often listens to Dad.",
-    "Ivana always listens to Mom."
+    "Ivana always listens to Dad.",
+    "Ivana always listens to Mom.",
+    "Ivana often listens to Mom."
    ],
    "answer": "Ivana always listens to Mom.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -3526,9 +3550,10 @@
    "kind": "meaning",
    "prompt": "Uvijek pijem vodu.",
    "options": [
+    "I often drink wine.",
     "I always drink water.",
-    "I often drink tea.",
-    "I often drink water."
+    "I often drink water.",
+    "I always drink wine."
    ],
    "answer": "I always drink water.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -3657,7 +3682,7 @@
    "kind": "meaning",
    "prompt": "Ana rijetko gleda televiziju.",
    "options": [
-    "Ana never watches TV.",
+    "Ana often watches TV.",
     "Ana rarely watches TV.",
     "Ana sometimes watches TV."
    ],
@@ -3796,9 +3821,10 @@
    "kind": "meaning",
    "prompt": "Ponekad pijem kavu.",
    "options": [
+    "I sometimes drink water.",
     "I rarely drink coffee.",
-    "I sometimes drink coffee.",
-    "I rarely drink wine."
+    "I rarely drink water.",
+    "I sometimes drink coffee."
    ],
    "answer": "I sometimes drink coffee.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -3935,9 +3961,10 @@
    "kind": "meaning",
    "prompt": "Tata ponekad kuha.",
    "options": [
-    "Mom often cooks.",
+    "Dad often cooks.",
+    "Grandma often cooks.",
     "Dad sometimes cooks.",
-    "Dad often cooks."
+    "Grandma sometimes cooks."
    ],
    "answer": "Dad sometimes cooks.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -4032,9 +4059,10 @@
    "kind": "meaning",
    "prompt": "Goran možda spava.",
    "options": [
+    "Goran might be sleeping.",
     "Goran might be studying.",
-    "Goran is probably sleeping.",
-    "Goran might be sleeping."
+    "Goran is probably studying.",
+    "Goran is probably sleeping."
    ],
    "answer": "Goran might be sleeping.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
@@ -4161,9 +4189,10 @@
    "kind": "meaning",
    "prompt": "Ivan sigurno pije kavu.",
    "options": [
-    "Ivan might be drinking tea.",
+    "Ivan might be drinking coffee.",
     "Ivan is surely drinking coffee.",
-    "Ivan might be drinking coffee."
+    "Ivan might be drinking wine.",
+    "Ivan is surely drinking wine."
    ],
    "answer": "Ivan is surely drinking coffee.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
@@ -4290,9 +4319,10 @@
    "kind": "meaning",
    "prompt": "Ana vjerojatno spava.",
    "options": [
-    "Ana is surely sleeping.",
     "Ana is surely studying.",
-    "Ana is probably sleeping."
+    "Ana is probably studying.",
+    "Ana is probably sleeping.",
+    "Ana is surely sleeping."
    ],
    "answer": "Ana is probably sleeping.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
@@ -4422,7 +4452,7 @@
    "options": [
     "Ana is sleeping again.",
     "Ana is still sleeping.",
-    "Ana is still studying."
+    "Ana is studying again."
    ],
    "answer": "Ana is sleeping again.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
@@ -4562,7 +4592,7 @@
    "kind": "meaning",
    "prompt": "Ivan pije kavu svaki dan.",
    "options": [
-    "Ivan always drinks tea.",
+    "Ivan drinks beer every day.",
     "Ivan drinks coffee every day.",
     "Ivan always drinks coffee."
    ],
@@ -4664,9 +4694,10 @@
    "kind": "meaning",
    "prompt": "Ana kuha svaki dan.",
    "options": [
+    "Ana cooks every night.",
     "Ana cooks every day.",
-    "Ana often cooks.",
-    "Ana rarely cooks."
+    "Ana sings every night.",
+    "Ana sings every day."
    ],
    "answer": "Ana cooks every day.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
@@ -4765,8 +4796,9 @@
    "prompt": "Obično čitam knjigu.",
    "options": [
     "I rarely read a book.",
-    "I usually read a book.",
-    "I rarely read a letter."
+    "I usually read a letter.",
+    "I rarely read a letter.",
+    "I usually read a book."
    ],
    "answer": "I usually read a book.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -4866,7 +4898,7 @@
    "options": [
     "Ivan rarely eats.",
     "Ivan is eating all the time.",
-    "Goran isn't sleeping at all."
+    "Ivan is cooking all the time."
    ],
    "answer": "Ivan is eating all the time.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -4964,6 +4996,7 @@
    "kind": "meaning",
    "prompt": "Goran prvi put čita knjigu.",
    "options": [
+    "Goran is reading a letter for the first time.",
     "Goran is reading a letter again.",
     "Goran is reading a book again.",
     "Goran is reading a book for the first time."
@@ -5065,9 +5098,10 @@
    "kind": "meaning",
    "prompt": "Još ne plivam.",
    "options": [
-    "She's not swimming anymore.",
+    "She's not swimming yet.",
+    "I'm not swimming anymore.",
     "I'm not swimming yet.",
-    "I'm not swimming anymore."
+    "She's not swimming anymore."
    ],
    "answer": "I'm not swimming yet.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -5173,9 +5207,10 @@
    "kind": "meaning",
    "prompt": "Goran više ne plače.",
    "options": [
-    "Goran isn't crying yet.",
+    "Goran isn't laughing yet.",
+    "Goran isn't crying anymore.",
     "Goran isn't laughing anymore.",
-    "Goran isn't crying anymore."
+    "Goran isn't crying yet."
    ],
    "answer": "Goran isn't crying anymore.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -5318,8 +5353,9 @@
    "kind": "meaning",
    "prompt": "Mama nikad ne gleda televiziju.",
    "options": [
-    "Mom never watches TV.",
     "Mom always watches TV.",
+    "Grandma always watches TV.",
+    "Mom never watches TV.",
     "Grandma never watches TV."
    ],
    "answer": "Mom never watches TV.",
@@ -5427,6 +5463,7 @@
    "prompt": "Baka uvijek kuha.",
    "options": [
     "Dad always cooks.",
+    "Dad often cooks.",
     "Grandma often cooks.",
     "Grandma always cooks."
    ],
@@ -5563,9 +5600,10 @@
    "kind": "meaning",
    "prompt": "Sestra često pjeva.",
    "options": [
+    "My sister often sings.",
+    "My aunt often sings.",
     "My aunt rarely sings.",
-    "My sister rarely sings.",
-    "My sister often sings."
+    "My sister rarely sings."
    ],
    "answer": "My sister often sings.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -5701,9 +5739,10 @@
    "kind": "meaning",
    "prompt": "Možda trebam vodu.",
    "options": [
+    "Maybe I need coffee.",
     "Maybe I need water.",
-    "I probably need coffee.",
-    "I probably need water."
+    "I probably need water.",
+    "I probably need coffee."
    ],
    "answer": "Maybe I need water.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
@@ -5841,9 +5880,10 @@
    "kind": "meaning",
    "prompt": "Tata opet čeka sestru.",
    "options": [
-    "Dad is waiting for my aunt again.",
-    "Dad is still waiting for my sister.",
-    "Dad is waiting for my sister again."
+    "Dad is waiting for my sister again.",
+    "Grandma is waiting for my sister again.",
+    "Grandma is still waiting for my sister.",
+    "Dad is still waiting for my sister."
    ],
    "answer": "Dad is waiting for my sister again.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
@@ -5993,9 +6033,10 @@
    "kind": "meaning",
    "prompt": "Nemam šalicu, trebam čašu.",
    "options": [
-    "I have a cup, I need a mug.",
+    "I don't have a cup, I need a mug.",
+    "I have a cup, I need a glass.",
     "I don't have a cup, I need a glass.",
-    "I have a cup, I need a glass."
+    "I have a cup, I need a mug."
    ],
    "answer": "I don't have a cup, I need a glass.",
    "explain": "ne + imam melts into nemam, ne + ima into nema."
@@ -6094,9 +6135,10 @@
    "kind": "meaning",
    "prompt": "Ne slušam mamu.",
    "options": [
+    "I'm not listening to Mom.",
+    "She's listening to Mom.",
     "She's not listening to Mom.",
-    "I'm listening to Mom.",
-    "I'm not listening to Mom."
+    "I'm listening to Mom."
    ],
    "answer": "I'm not listening to Mom.",
    "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."

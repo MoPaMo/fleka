@@ -640,9 +640,10 @@
    "kind": "meaning",
    "prompt": "Ana živi u velikoj kući.",
    "options": [
+    "Ana lives in a big apartment.",
+    "Ana lives in a small apartment.",
     "Ana lives in a small house.",
-    "Ana lives in a big house.",
-    "Ana lives in Croatia."
+    "Ana lives in a big house."
    ],
    "answer": "Ana lives in a big house.",
    "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
@@ -790,9 +791,10 @@
    "kind": "meaning",
    "prompt": "Pas spava u maloj sobi.",
    "options": [
-    "The dog is sleeping in the big room.",
-    "The dog is sleeping in the big drawer.",
-    "The dog is sleeping in the small room."
+    "The dog is sleeping in the small kitchen.",
+    "The dog is sleeping in the big kitchen.",
+    "The dog is sleeping in the small room.",
+    "The dog is sleeping in the big room."
    ],
    "answer": "The dog is sleeping in the small room.",
    "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
@@ -939,9 +941,10 @@
    "kind": "meaning",
    "prompt": "Baka je u toploj kuhinji.",
    "options": [
-    "Grandma is in the cold kitchen.",
+    "Grandma is in the warm drawer.",
     "Grandma is in the warm kitchen.",
-    "Grandma is in the cold drawer."
+    "Grandma is in the cold drawer.",
+    "Grandma is in the cold kitchen."
    ],
    "answer": "Grandma is in the warm kitchen.",
    "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
@@ -1088,7 +1091,8 @@
    "kind": "meaning",
    "prompt": "Novac je u crnoj torbi.",
    "options": [
-    "The key is in my bag.",
+    "The key is in the black bag.",
+    "The key is in the white bag.",
     "The money is in the white bag.",
     "The money is in the black bag."
    ],
@@ -1237,9 +1241,10 @@
    "kind": "meaning",
    "prompt": "Goran spava na praznoj plaži.",
    "options": [
-    "Goran is studying on a long beach.",
+    "Goran is sleeping on a long beach.",
     "Goran is sleeping on an empty beach.",
-    "Goran is sleeping on a long beach."
+    "Goran is studying on a long beach.",
+    "Goran is studying on an empty beach."
    ],
    "answer": "Goran is sleeping on an empty beach.",
    "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
@@ -1387,8 +1392,9 @@
    "prompt": "Ivan radi u staroj školi.",
    "options": [
     "Ivan works in an old the hospital.",
-    "Ivan works in a new school.",
-    "Ivan works in an old school."
+    "Ivan works in an old school.",
+    "Ivan works in a new the hospital.",
+    "Ivan works in a new school."
    ],
    "answer": "Ivan works in an old school.",
    "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
@@ -1513,9 +1519,10 @@
    "kind": "meaning",
    "prompt": "Ivan je u starom hotelu.",
    "options": [
-    "Ivan works in a new school.",
-    "Ivan works in an old school.",
-    "Ivan is at an old hotel."
+    "Ivan works at an old hotel.",
+    "Ivan is at an old hotel.",
+    "Ivan works at a new hotel.",
+    "Ivan is at a new hotel."
    ],
    "answer": "Ivan is at an old hotel.",
    "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
@@ -1663,8 +1670,9 @@
    "prompt": "Živim u velikom gradu.",
    "options": [
     "I live in a big city.",
-    "I live in a small house.",
-    "I live in a big house."
+    "I live in a big house.",
+    "I live in a small city.",
+    "I live in a small house."
    ],
    "answer": "I live in a big city.",
    "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
@@ -1811,9 +1819,10 @@
    "kind": "meaning",
    "prompt": "Baka sjedi na velikom trgu.",
    "options": [
-    "Grandma is sitting in the small square.",
     "Grandma is sitting in the big square.",
-    "Grandma is standing in the small square."
+    "Grandma is standing in the big square.",
+    "Grandma is standing in the small square.",
+    "Grandma is sitting in the small square."
    ],
    "answer": "Grandma is sitting in the big square.",
    "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
@@ -1938,9 +1947,10 @@
    "kind": "meaning",
    "prompt": "Goran pliva u toplom moru.",
    "options": [
-    "Goran is running in the warm sea.",
+    "Goran is swimming in the cold sea.",
     "Goran is swimming in the warm sea.",
-    "Goran is swimming in the cold sea."
+    "Goran is running in the warm sea.",
+    "Goran is running in the cold sea."
    ],
    "answer": "Goran is swimming in the warm sea.",
    "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
@@ -2087,9 +2097,10 @@
    "kind": "meaning",
    "prompt": "Živimo u malom stanu.",
    "options": [
-    "We live in a big apartment.",
-    "I live in a big city, but I work in a small village.",
-    "We live in a small apartment."
+    "I live in a big apartment.",
+    "I live in a small apartment.",
+    "We live in a small apartment.",
+    "We live in a big apartment."
    ],
    "answer": "We live in a small apartment.",
    "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
@@ -2237,9 +2248,10 @@
    "kind": "meaning",
    "prompt": "Fleka spava u smeđem autu.",
    "options": [
-    "Fleka is sleeping in the black car.",
     "Fleka is sleeping in the brown car.",
-    "Fleka is studying in the brown car."
+    "Fleka is studying in the black car.",
+    "Fleka is studying in the brown car.",
+    "Fleka is sleeping in the black car."
    ],
    "answer": "Fleka is sleeping in the brown car.",
    "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
@@ -2396,9 +2408,10 @@
    "kind": "meaning",
    "prompt": "Baka sjedi na svježem zraku.",
    "options": [
-    "Grandma is standing in the warm sun.",
+    "Grandma is sitting in the warm sun.",
+    "Grandma is standing in the fresh air.",
     "Grandma is sitting in the fresh air.",
-    "Grandma is sitting in the warm sun."
+    "Grandma is standing in the warm sun."
    ],
    "answer": "Grandma is sitting in the fresh air.",
    "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
@@ -2554,9 +2567,10 @@
    "kind": "meaning",
    "prompt": "Ana je u lošem hotelu.",
    "options": [
-    "Ivana is at a bad hotel.",
+    "Ana is at a good hotel.",
     "Ana is at a bad hotel.",
-    "Ana is at a good hotel."
+    "Ana works at a bad hotel.",
+    "Ana works at a good hotel."
    ],
    "answer": "Ana is at a bad hotel.",
    "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
@@ -2714,6 +2728,7 @@
    "options": [
     "I'm cooking in the kitchen.",
     "We're cooking in the kitchen.",
+    "I'm cooking in the fresh air.",
     "We're cooking in the fresh air."
    ],
    "answer": "We're cooking in the fresh air.",
@@ -2868,8 +2883,9 @@
    "prompt": "Pas spava u mojoj sobi.",
    "options": [
     "The dog is sleeping in my room.",
+    "The dog is sleeping in my car.",
     "The dog is studying in my car.",
-    "The dog is sleeping in my car."
+    "The dog is studying in my room."
    ],
    "answer": "The dog is sleeping in my room.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -3018,7 +3034,8 @@
    "options": [
     "The key is in my bag.",
     "The key is in my pocket.",
-    "The money is in the black bag."
+    "The key is in your pocket.",
+    "The key is in your bag."
    ],
    "answer": "The key is in my bag.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -3168,7 +3185,7 @@
    "prompt": "Ana pomaže mojoj sestri.",
    "options": [
     "Ana is helping my sister.",
-    "My aunt is helping Ana.",
+    "Ana is helping my brother.",
     "My sister is helping Ana."
    ],
    "answer": "Ana is helping my sister.",
@@ -3315,7 +3332,8 @@
    "options": [
     "Goran is writing to my mom.",
     "My mom is writing to Goran.",
-    "My mom is reading to Goran."
+    "My mom is reading to Goran.",
+    "Goran is reading to my mom."
    ],
    "answer": "Goran is writing to my mom.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -3459,9 +3477,10 @@
    "kind": "meaning",
    "prompt": "Telefon je u mom autu.",
    "options": [
-    "The phone is in my room.",
+    "The phone is in your car.",
     "The phone is in my car.",
-    "Fleka is sleeping in the brown car."
+    "The phone is in your room.",
+    "The phone is in my room."
    ],
    "answer": "The phone is in my car.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -3631,9 +3650,10 @@
    "kind": "meaning",
    "prompt": "Ana piše mom bratu.",
    "options": [
+    "Ana is reading to my brother.",
     "My brother is writing to Ana.",
-    "Ana is writing to my brother.",
-    "My brother is reading to Ana."
+    "My brother is reading to Ana.",
+    "Ana is writing to my brother."
    ],
    "answer": "Ana is writing to my brother.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -3791,6 +3811,7 @@
    "options": [
     "The cat is studying in my room.",
     "The cat is sleeping in my room.",
+    "The cat is studying on my table.",
     "The cat is sleeping on my table."
    ],
    "answer": "The cat is sleeping on my table.",
@@ -3951,7 +3972,7 @@
    "prompt": "Ivan pomaže mom prijatelju.",
    "options": [
     "Ivan is helping my friend.",
-    "Ana is helping my sister.",
+    "Ivan is helping your friend.",
     "My friend is helping Ivan."
    ],
    "answer": "Ivan is helping my friend.",
@@ -4108,9 +4129,10 @@
    "kind": "meaning",
    "prompt": "U mom stanu je toplo.",
    "options": [
+    "It's cold in your apartment.",
     "It's warm in my apartment.",
-    "It isn't warm in my kitchen.",
-    "It isn't cold in my kitchen."
+    "It's cold in my apartment.",
+    "It's warm in your apartment."
    ],
    "answer": "It's warm in my apartment.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -4272,7 +4294,7 @@
    "options": [
     "I live in Germany.",
     "I'm travelling to Germany.",
-    "My aunt lives in Germany."
+    "We live in Germany."
    ],
    "answer": "I live in Germany.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -4416,9 +4438,10 @@
    "kind": "meaning",
    "prompt": "Ana živi u Hrvatskoj.",
    "options": [
-    "Ana is travelling to Croatia.",
-    "Ana lives in a big house.",
-    "Ana lives in Croatia."
+    "Ana is travelling to Germany.",
+    "Ana lives in Germany.",
+    "Ana lives in Croatia.",
+    "Ana is travelling to Croatia."
    ],
    "answer": "Ana lives in Croatia.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -4564,7 +4587,7 @@
    "options": [
     "My sister works in France.",
     "My brother works in France.",
-    "Ana is writing to my brother."
+    "My aunt works in France."
    ],
    "answer": "My brother works in France.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -4712,8 +4735,9 @@
    "prompt": "Baka je u Austriji.",
    "options": [
     "Grandma is in Austria.",
-    "Dad is going to Austria.",
-    "Grandma is going to Austria."
+    "Mom is in Austria.",
+    "Grandma is going to Austria.",
+    "Mom is going to Austria."
    ],
    "answer": "Grandma is in Austria.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -4857,9 +4881,10 @@
    "kind": "meaning",
    "prompt": "U Hrvatskoj je vruće.",
    "options": [
-    "Ana lives in Croatia.",
-    "It's cold in Croatia.",
-    "It's hot in Croatia."
+    "It's hot in Croatia.",
+    "It's cold in Germany.",
+    "It's hot in Germany.",
+    "It's cold in Croatia."
    ],
    "answer": "It's hot in Croatia.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -5006,7 +5031,7 @@
    "options": [
     "The train is in Germany.",
     "The train is going to Germany.",
-    "I live in Germany."
+    "The train is coming from Germany."
    ],
    "answer": "The train is going to Germany.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -5150,9 +5175,9 @@
    "kind": "meaning",
    "prompt": "Učim hrvatski.",
    "options": [
-    "I'm learning Croatian because my grandma lives in Croatia.",
+    "I speak Croatian.",
     "I'm learning Croatian.",
-    "She's learning Croatian because my grandma lives in Croatia."
+    "She's learning Croatian."
    ],
    "answer": "I'm learning Croatian.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -5293,8 +5318,9 @@
    "kind": "meaning",
    "prompt": "Govorim njemački.",
    "options": [
-    "I'm writing a message in German.",
-    "She's writing a message in German.",
+    "I speak Croatian.",
+    "I'm learning German.",
+    "I'm learning Croatian.",
     "I speak German."
    ],
    "answer": "I speak German.",
@@ -5436,9 +5462,9 @@
    "kind": "meaning",
    "prompt": "Ana govori engleski.",
    "options": [
-    "Ana is at a bad hotel.",
+    "Ana is learning English.",
     "Ana speaks English.",
-    "Ana is at a good hotel."
+    "Ana teaches English."
    ],
    "answer": "Ana speaks English.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -5580,9 +5606,10 @@
    "kind": "meaning",
    "prompt": "Goran dobro govori njemački.",
    "options": [
-    "Goran speaks English well.",
+    "Goran speaks German badly.",
     "Goran speaks English badly.",
-    "Goran speaks German well."
+    "Goran speaks German well.",
+    "Goran speaks English well."
    ],
    "answer": "Goran speaks German well.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -5730,9 +5757,10 @@
    "kind": "meaning",
    "prompt": "Kako se to kaže na hrvatskom?",
    "options": [
-    "How do you say that in English?",
+    "How do you write that in English?",
+    "How do you write that in Croatian?",
     "How do you say that in Croatian?",
-    "The song is in Croatian."
+    "How do you say that in English?"
    ],
    "answer": "How do you say that in Croatian?",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -5876,8 +5904,9 @@
    "prompt": "Čitam knjigu na hrvatskom.",
    "options": [
     "I'm reading a book in Croatian.",
-    "She's reading a book in Croatia.",
-    "I'm reading a book in Croatia."
+    "I'm reading a book in Croatia.",
+    "She's reading a book in Croatian.",
+    "She's reading a book in Croatia."
    ],
    "answer": "I'm reading a book in Croatian.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -6033,8 +6062,9 @@
    "prompt": "Film je na engleskom.",
    "options": [
     "The movie is in English.",
-    "The movie is in Croatian.",
-    "Ana speaks English."
+    "The song isn't in English.",
+    "The song is in English.",
+    "The movie isn't in English."
    ],
    "answer": "The movie is in English.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -6187,9 +6217,10 @@
    "kind": "meaning",
    "prompt": "Pišem poruku na njemačkom.",
    "options": [
-    "I'm writing a message in English.",
+    "She's writing a message in German.",
+    "She's writing a message in English.",
     "I'm writing a message in German.",
-    "She's writing a message in English."
+    "I'm writing a message in English."
    ],
    "answer": "I'm writing a message in German.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -6344,9 +6375,10 @@
    "kind": "meaning",
    "prompt": "Pjesma je na hrvatskom.",
    "options": [
-    "She's learning Croatian.",
-    "I'm learning Croatian.",
-    "The song is in Croatian."
+    "The movie is in Croatian.",
+    "The song is in Croatian.",
+    "The movie is in German.",
+    "The song is in German."
    ],
    "answer": "The song is in Croatian.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -6499,9 +6531,10 @@
    "kind": "meaning",
    "prompt": "Idem u staru školu, moj brat je u novoj školi.",
    "options": [
-    "I go to the new school, my brother is at the old school.",
+    "I go to the old school, my sister is at the new school.",
     "I go to the old school, my brother is at the new school.",
-    "I go to the old school, my brother is at the old school."
+    "I go to the new school, my sister is at the old school.",
+    "I go to the new school, my brother is at the old school."
    ],
    "answer": "I go to the old school, my brother is at the new school.",
    "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
@@ -6622,9 +6655,10 @@
    "kind": "meaning",
    "prompt": "Kuća je na velikoj planini.",
    "options": [
-    "The house is in a big city.",
+    "The house is in a small city.",
+    "The house is on a big mountain.",
     "The house is on a small mountain.",
-    "The house is on a big mountain."
+    "The house is in a big city."
    ],
    "answer": "The house is on a big mountain.",
    "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
@@ -6779,8 +6813,9 @@
    "kind": "meaning",
    "prompt": "Baka živi na malom otoku.",
    "options": [
-    "Grandma lives on a small island.",
     "Grandma lives on a big island.",
+    "Grandma lives on a small island.",
+    "Mom lives on a small island.",
     "Mom lives on a big island."
    ],
    "answer": "Grandma lives on a small island.",
@@ -6937,7 +6972,8 @@
    "kind": "meaning",
    "prompt": "Goran daje crnom psu ribu.",
    "options": [
-    "Goran is giving the white dog a fruit.",
+    "Goran is giving the white dog a salad.",
+    "Goran is giving the black dog a salad.",
     "Goran is giving the white dog a fish.",
     "Goran is giving the black dog a fish."
    ],
@@ -7094,9 +7130,10 @@
    "kind": "meaning",
    "prompt": "Goran radi na autobusnom kolodvoru.",
    "options": [
+    "Goran works at the train station.",
     "Goran works at the bus station.",
-    "Marko works at the bus station.",
-    "Goran is waiting at the bus station."
+    "Goran is waiting at the bus station.",
+    "Goran is waiting at the train station."
    ],
    "answer": "Goran works at the bus station.",
    "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
@@ -7197,7 +7234,8 @@
    "options": [
     "It's beautiful in Montenegro.",
     "It's cold in Montenegro.",
-    "The money is in the black bag."
+    "It's cold in Croatia.",
+    "It's beautiful in Croatia."
    ],
    "answer": "It's beautiful in Montenegro.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -7302,9 +7340,10 @@
    "kind": "meaning",
    "prompt": "Ivan uči njemački u školi.",
    "options": [
+    "Ivan is learning German at the cinema.",
+    "Ivan speaks German at the cinema.",
     "Ivan speaks German at school.",
-    "Ivan is learning German at school.",
-    "Ivan speaks German at the cinema."
+    "Ivan is learning German at school."
    ],
    "answer": "Ivan is learning German at school.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -7459,9 +7498,10 @@
    "kind": "meaning",
    "prompt": "Ne govorim dobro hrvatski.",
    "options": [
-    "I speak Croatian badly.",
-    "I speak Croatian well.",
-    "I don't speak Croatian well."
+    "I don't understand Croatian well.",
+    "I don't speak Croatian well.",
+    "I understand Croatian well.",
+    "I speak Croatian well."
    ],
    "answer": "I don't speak Croatian well.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -7561,9 +7601,10 @@
    "kind": "meaning",
    "prompt": "Moja teta živi u Njemačkoj.",
    "options": [
+    "My sister lives in Germany.",
     "My aunt is going to Germany.",
-    "My aunt lives in Germany.",
-    "My sister lives in Germany."
+    "My sister is going to Germany.",
+    "My aunt lives in Germany."
    ],
    "answer": "My aunt lives in Germany.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -7718,9 +7759,10 @@
    "kind": "meaning",
    "prompt": "U mojoj kuhinji nije toplo.",
    "options": [
-    "It isn't cold in my drawer.",
+    "It isn't cold in my kitchen.",
     "It isn't warm in my kitchen.",
-    "It isn't cold in my kitchen."
+    "It isn't cold in my drawer.",
+    "It isn't warm in my drawer."
    ],
    "answer": "It isn't warm in my kitchen.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -7878,8 +7920,8 @@
    "prompt": "Govorim njemački, ali ne govorim dobro hrvatski.",
    "options": [
     "I speak German, but I don't speak Croatian well.",
-    "Goran speaks German badly.",
-    "Goran speaks German well."
+    "I speak German, but I don't speak English well.",
+    "I speak Croatian, but I don't speak German well."
    ],
    "answer": "I speak German, but I don't speak Croatian well.",
    "explain": "**ali** is *but*, with a comma in front."
@@ -8046,8 +8088,9 @@
    "prompt": "Učim hrvatski jer moja baka živi u Hrvatskoj.",
    "options": [
     "I'm learning Croatian because my grandma lives in Croatia.",
-    "I'm learning Croatian.",
-    "I'm learning Croatian because I'm going to Croatia."
+    "I'm learning Croatian because I'm going to Croatia.",
+    "She's learning Croatian because my grandma lives in Croatia.",
+    "She's learning Croatian because I'm going to Croatia."
    ],
    "answer": "I'm learning Croatian because my grandma lives in Croatia.",
    "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
@@ -8185,8 +8228,9 @@
    "prompt": "Živim u velikom gradu, ali radim u malom selu.",
    "options": [
     "I live in a big city, but I work in a small village.",
-    "I live in a small city, but I work in a small village.",
-    "I work in a big city, but I live in a small village."
+    "I work in a small city, but I live in a small village.",
+    "I work in a big city, but I live in a small village.",
+    "I live in a small city, but I work in a small village."
    ],
    "answer": "I live in a big city, but I work in a small village.",
    "explain": "**ali** is *but*, with a comma in front."
