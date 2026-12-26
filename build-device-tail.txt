@@ -1,0 +1,60 @@
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Objects-normal/arm64/Fleka.abi.json /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Objects-normal/arm64/Fleka.swiftsourceinfo (in target 'Fleka' from project 'Fleka')
+    cd /Users/runner/work/fleka/fleka
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Objects-normal/arm64/Fleka.swiftsourceinfo /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Fleka normal (in target 'Fleka' from project 'Fleka')
+    cd /Users/runner/work/fleka/fleka
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -Os -L/Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos -F/Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos -filelist /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Objects-normal/arm64/Fleka.LinkFileList -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Objects-normal/arm64/Fleka_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Objects-normal/arm64/Fleka_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Objects-normal/arm64/Fleka.swiftmodule -Wl,-no_warn_duplicate_libraries -o /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Fleka -Xlinker -add_ast_path -Xlinker /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/FlekaCore.build/Release-iphoneos/FlekaCore.build/Objects-normal/arm64/FlekaCore.swiftmodule
+
+Copy /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/PlugIns/FlekaWidgets.appex /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/FlekaWidgets.appex (in target 'Fleka' from project 'Fleka')
+    cd /Users/runner/work/fleka/fleka
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/FlekaWidgets.appex /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/PlugIns
+
+ProcessInfoPlistFile /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Info.plist /Users/runner/work/fleka/fleka/Support/Info.plist (in target 'Fleka' from project 'Fleka')
+    cd /Users/runner/work/fleka/fleka
+    builtin-infoPlistUtility /Users/runner/work/fleka/fleka/Support/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/PlugIns/FlekaWidgets.appex -requiredArchitecture arm64 -o /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app (in target 'Fleka' from project 'Fleka')
+    cd /Users/runner/work/fleka/fleka
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Fleka --scan-folder /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Frameworks --scan-folder /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/PlugIns --scan-folder /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/SystemExtensions --scan-folder /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Extensions --platform iphoneos --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Fleka' from project 'Fleka')
+    cd /Users/runner/work/fleka/fleka
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Fleka --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.mopamo.fleka --output /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Fleka --dependency-file /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Objects-normal/arm64/Fleka_dependency_info.dat --stringsdata-file /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Objects-normal/arm64/Fleka.SwiftFileList --metadata-file-list /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Fleka.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Fleka.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Objects-normal/arm64/Fleka.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-26 09:14:08.315 appintentsmetadataprocessor[4526:17431] Starting appintentsmetadataprocessor export
+2026-12-26 09:14:08.393 appintentsmetadataprocessor[4526:17431] Extracted no relevant App Intents symbols, skipping writing output
+
+ValidateEmbeddedBinary /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/PlugIns/FlekaWidgets.appex (in target 'Fleka' from project 'Fleka')
+    cd /Users/runner/work/fleka/fleka
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/PlugIns/FlekaWidgets.appex -info-plist-path /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Info.plist
+
+GenerateDSYMFile /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app.dSYM /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Fleka (in target 'Fleka' from project 'Fleka')
+    cd /Users/runner/work/fleka/fleka
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Fleka -o /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app.dSYM
+
+AppIntentsSSUTraining (in target 'Fleka' from project 'Fleka')
+    cd /Users/runner/work/fleka/fleka
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Info.plist --temp-dir-path /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/ssu --bundle-id com.mopamo.fleka --product-path /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app --extracted-metadata-path /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app/Metadata.appintents --metadata-file-list /Users/runner/work/fleka/fleka/build/Build/Intermediates.noindex/Fleka.build/Release-iphoneos/Fleka.build/Fleka.DependencyMetadataFileList --archive-ssu-assets
+2026-12-26 09:14:08.536 appintentsnltrainingprocessor[4531:17442] Parsing options for appintentsnltrainingprocessor
+2026-12-26 09:14:08.538 appintentsnltrainingprocessor[4531:17442] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app (in target 'Fleka' from project 'Fleka')
+    cd /Users/runner/work/fleka/fleka
+    builtin-RegisterExecutionPolicyException /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app
+
+Validate /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app (in target 'Fleka' from project 'Fleka')
+    cd /Users/runner/work/fleka/fleka
+    builtin-validationUtility /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app (in target 'Fleka' from project 'Fleka')
+    cd /Users/runner/work/fleka/fleka
+    /usr/bin/touch -c /Users/runner/work/fleka/fleka/build/Build/Products/Release-iphoneos/Fleka.app
+
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'FlekaWidgets' from project 'Fleka')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'FlekaCore' from project 'FlekaCore')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'Fleka' from project 'Fleka')
+** BUILD SUCCEEDED **
+
