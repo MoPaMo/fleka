@@ -131,6 +131,24 @@
          "en": "I can see your little sister. (three times A)"
         }
        ]
+      },
+      {
+       "text": "**I** on its own says what you use or how you travel. For company, it takes **s**.",
+       "examples": [
+        {
+         "hr": "Pišem olovkom.",
+         "en": "I'm writing with a pencil."
+        },
+        {
+         "hr": "Putujem vlakom.",
+         "en": "I'm travelling by train."
+        },
+        {
+         "hr": "Putujem s Anom.",
+         "en": "I'm travelling with Ana."
+        }
+       ],
+       "ec": 35
       }
      ],
      "points": [
@@ -138,7 +156,10 @@
       "ec05.no-change",
       "ec05.add-a",
       "ec15.go-or-be",
-      "ec20.adj-g"
+      "ec20.adj-g",
+      "ec35.tools",
+      "ec35.by",
+      "ec35.with"
      ],
      "latin": "You know five of them from school. What's missing is the ablative, and its jobs are shared out: *from* the city is G (ex urbe – iz grada), *in* the city is DL (in urbe – u gradu), and *with* or *by* is I (gladio – mačem)."
     },
@@ -458,7 +479,8 @@
       "ec15.where-u",
       "ec20.of",
       "ec25.pl",
-      "ec29.i-e"
+      "ec29.i-e",
+      "ec35.tools"
      ],
      "latin": "These are declensions, just fewer of them. Masculine and neuter nouns go together like *lupus* and *templum*, and the ones in -a are like *aqua*. Neuter N and A are always the same, and end in -a in the plural: templa – sela."
     },
@@ -1122,7 +1144,8 @@
       "ec29.i-e",
       "ec29.ovi",
       "ec29.change",
-      "ec29.people"
+      "ec29.people",
+      "ec35.tools"
      ],
      "latin": "Even the V is the same: lupus – lup**e**, student – student**e**. New is that A looks at whether something is alive. Latin has one A for *lupum* and *murum*."
     },
@@ -1345,7 +1368,8 @@
       "ec15.where-i",
       "ec16.whom",
       "ec20.of",
-      "ec25.pl"
+      "ec25.pl",
+      "ec35.tools"
      ],
      "latin": "In Latin, *aquae* is both *of the water* and *the waters*. Croatian has the same pair: **vode**. Even the A is similar: aqua**m** – vod**u**."
     },
@@ -1755,7 +1779,8 @@
       "ec15.where-u",
       "ec20.of",
       "ec25.pl",
-      "ec25.adj-pl"
+      "ec25.adj-pl",
+      "ec35.tools"
      ],
      "latin": "Some neuter nouns hide a longer stem, as in Latin: *tempus, temporis* – vrijeme, vremena. And *nomen, nominis* – ime, imena."
     }
@@ -2003,6 +2028,24 @@
        ]
       },
       {
+       "text": "A noun in front of another noun becomes an adjective, with **-ski**, **-ni** or **-ji**.",
+       "examples": [
+        {
+         "hr": "školski autobus",
+         "en": "school bus"
+        },
+        {
+         "hr": "noćni vlak",
+         "en": "night train"
+        },
+        {
+         "hr": "riblja juha",
+         "en": "fish soup"
+        }
+       ],
+       "ec": 33
+      },
+      {
        "text": "In books and in the news, you'll see longer forms: **novoga**, **novome**. They mean the same.",
        "examples": []
       }
@@ -2019,7 +2062,12 @@
       "ec17.om",
       "ec20.adj-g",
       "ec25.adj-pl",
-      "ec29.adj-m"
+      "ec29.adj-m",
+      "ec31.ordinals",
+      "ec33.ski",
+      "ec33.ni",
+      "ec33.ji",
+      "ec35.adj-i"
      ],
      "latin": "They agree like *bonus, bona, bonum*. But they don't use the noun's endings. In G it's nov**og** grad**a**, not twice the same as in *novi muri*."
     },
@@ -2391,7 +2439,13 @@
       "ec22.to-me",
       "ec22.to-him",
       "ec22.two",
-      "ec22.evo"
+      "ec22.evo",
+      "ec34.mene",
+      "ec34.za-mene",
+      "ec34.meni",
+      "ec34.i-meni",
+      "ec34.sebe",
+      "ec35.with-me"
      ],
      "latin": "*me, te, se* are the same words in both languages. And *mihi, tibi, sibi* are close to **mi, ti, sebi**."
     },
@@ -2754,7 +2808,8 @@
       "ec19.anin",
       "ec19.change",
       "ec25.adj-pl",
-      "ec29.adj-m"
+      "ec29.adj-m",
+      "ec35.adj-i"
      ],
      "latin": "*ovaj, taj, onaj* are *hic, iste, ille*: here with me, there with you, over there."
     },
@@ -3858,6 +3913,34 @@
         }
        ],
        "ec": 23
+      },
+      {
+       "text": "With *sviđa mi se*, what you like is the subject and you stand in **DL**. With *zanima me*, you stand in **A**.",
+       "examples": [
+        {
+         "hr": "Sviđa mi se film.",
+         "en": "I like the movie."
+        },
+        {
+         "hr": "Zanima me nogomet.",
+         "en": "I'm interested in football."
+        }
+       ],
+       "ec": 32
+      },
+      {
+       "text": "After *voljeti*, *mrziti* and *znati*, what you do stays in the dictionary form.",
+       "examples": [
+        {
+         "hr": "Volim plivati.",
+         "en": "I love swimming."
+        },
+        {
+         "hr": "Ana zna plivati.",
+         "en": "Ana can swim."
+        }
+       ],
+       "ec": 32
       }
      ],
      "points": [
@@ -3871,7 +3954,13 @@
       "ec23.cold",
       "ec23.need",
       "ec23.miss",
-      "ec27.hurt"
+      "ec27.hurt",
+      "ec32.like-it",
+      "ec32.like-many",
+      "ec32.like-love",
+      "ec32.love-doing",
+      "ec32.can",
+      "ec32.interest"
      ],
      "latin": "Don't trust Latin here: *iuvare* takes A, but **pomagati** takes DL, like German *helfen*. *Me miseret* and *mihi placet* will help you with the feelings, though."
     }
@@ -4253,6 +4342,20 @@
        "ec": 21
       },
       {
+       "text": "**za** with A also says what something is for, and **na** with A how it works or is built.",
+       "examples": [
+        {
+         "hr": "čaša za vino",
+         "en": "a wine glass"
+        },
+        {
+         "hr": "auto na struju",
+         "en": "an electric car"
+        }
+       ],
+       "ec": 33
+      },
+      {
        "text": "**s** has two meanings. With G it's *from*, with I it's *with*.",
        "examples": [
         {
@@ -4285,7 +4388,14 @@
       "ec21.s",
       "ec21.od",
       "ec21.od-do",
-      "ec21.before-after"
+      "ec21.before-after",
+      "ec31.floor",
+      "ec31.month",
+      "ec33.za-use",
+      "ec33.na-type",
+      "ec34.za-mene",
+      "ec35.with",
+      "ec35.without"
      ],
      "latin": "*in* and *sub* do just this: *in urbem* – u grad, *in urbe* – u gradu, *sub mensa* – pod stolom. A for the way, another case for the place."
     },
@@ -4810,6 +4920,30 @@
         }
        ],
        "ec": 46
+      },
+      {
+       "text": "**prvi, drugi, treći** and so on are adjectives, and so is **zadnji** (last). From five on, most numbers just add **-i**.",
+       "examples": [
+        {
+         "hr": "prvi vlak, druga kava",
+         "en": "the first train, the second coffee"
+        },
+        {
+         "hr": "pet – peti",
+         "en": "five – fifth"
+        }
+       ],
+       "ec": 31
+      },
+      {
+       "text": "On a date, both parts stand in **G**, without a word for *on*.",
+       "examples": [
+        {
+         "hr": "prvog svibnja",
+         "en": "on the first of May"
+        }
+       ],
+       "ec": 31
       }
      ],
      "points": [
@@ -4821,7 +4955,10 @@
       "ec30.two-m",
       "ec30.adj-num",
       "ec30.they-num",
-      "ec30.more"
+      "ec30.more",
+      "ec31.ordinals",
+      "ec31.date",
+      "ec31.last"
      ],
      "latin": "Latin declines *unus, duo* and *tres*, and then stops. In Croatian, it's the noun that changes."
     }

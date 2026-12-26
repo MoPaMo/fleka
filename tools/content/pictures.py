@@ -8,11 +8,11 @@ Only words a picture shows without doubt. The pictures are Microsoft's Fluent Em
 GROUPS = {
     "animal": """zec=Rabbit face, jež=Hedgehog, konj=Horse face, svinja=Pig face, pas=Dog face, mačka=Cat face, riba=Fish, ptica=Bird""",
     "drink": """kava=Hot beverage, sok=Beverage box, pivo=Beer mug, vino=Wine glass, voda=Droplet""",
-    "food": """jabuka=Red apple, juha=Bowl with spoon, kruh=Bread, pizza=Pizza, kokice=Popcorn, meso=Cut of meat, torta=Shortcake, salata=Green salad""",
-    "ride": """vlak=Locomotive, auto=Automobile, autobus=Bus, brod=Passenger ship""",
+    "food": """jabuka=Red apple, juha=Bowl with spoon, kruh=Bread, pizza=Pizza, kokice=Popcorn, meso=Cut of meat, torta=Shortcake, salata=Green salad, sladoled=Soft ice cream, čokolada=Chocolate bar""",
+    "ride": """vlak=Locomotive, auto=Automobile, autobus=Bus, brod=Passenger ship, avion=Airplane, bicikl=Bicycle""",
     "place": """kuća=House, škola=School, bolnica=Hospital, planina=Snow-capped mountain, hotel=Hotel, grad=Cityscape""",
     "place/water": """plaža=Beach with umbrella, otok=Desert island, more=Water wave""",
-    "thing": """knjiga=Closed book, novac=Money bag, televizija=Television, pismo=Envelope, prozor=Window, ključ=Key, torba=Handbag, slika=Framed picture, telefon=Mobile phone, poklon=Wrapped gift, karta=Ticket, vrata=Door, novine=Newspaper""",
+    "thing": """knjiga=Closed book, novac=Money bag, televizija=Television, pismo=Envelope, prozor=Window, ključ=Key, torba=Handbag, slika=Framed picture, telefon=Mobile phone, poklon=Wrapped gift, karta=Ticket, vrata=Door, novine=Newspaper, krevet=Bed, nož=Kitchen knife, žlica=Spoon""",
     "body": """oči=Eyes, uho=Ear, nos=Nose, zub=Tooth, noga=Leg, ruka=Raised hand, usta=Mouth""",
     "wear": """majica=T-shirt, jakna=Coat, hlače=Jeans, naočale=Glasses, cipela=Mans shoe""",
     "sport": """nogomet=Soccer ball, košarka=Basketball, šah=Chess pawn""",
@@ -26,7 +26,8 @@ ALONE = """magarac=Donkey, mlijeko=Glass of milk, čaj=Teacup without handle, ko
 restoran=Fork and knife with plate, hrast=Deciduous tree, selo=Houses, most=Bridge at night, student=Student, profesor=Man teacher,
 profesorica=Woman teacher, dijete=Child, put=Motorway, poruka=Speech balloon, žena=Woman, brijati=Razor,
 smijati=Face with tears of joy, govoriti=Speaking head, sretan=Grinning face, tužan=Crying face, umoran=Weary face, oblačno=Cloud,
-vruće=Hot face, hladno=Cold face, kamen=Rock, drvo=Wood"""
+vruće=Hot face, hladno=Cold face, kamen=Rock, drvo=Wood,
+igračka=Teddy bear, baterija=Battery, struja=High voltage, četkica=Toothbrush"""
 
 
 def pairs(text):

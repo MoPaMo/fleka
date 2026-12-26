@@ -19,11 +19,13 @@ WORD = re.compile(r"[^\W\d_]+")
 TAGS = [("DL sg", "ec15.where-i"), ("G sg", "ec20.of"), ("pres-2", "ec12.ti-vi"), ("pres-3pl", "ec25.they"), ("fem DL", "ec17.oj"),
         ("masc or neut DL", "ec17.om"), ("fem A", "ec14.fem-u"), ("A, male person or animal", "ec14.alive"), ("masc before", "ec10.before"),
         ("past, men", "ec24.i-did"), ("past, women", "ec24.i-did"), ("past", "ec24.she-he"), ("N/A pl", "ec25.pl"),
-        ("fem G", "ec13.agree"), ("plural (only", "ec13.agree")]
+        ("fem G", "ec13.agree"), ("plural (only", "ec13.agree"), ("inf", "ec32.love-doing"), ("I sg", "ec35.tools"), ("masc or neut I", "ec35.adj-i"),
+        ("fem I", "ec35.adj-i"), ("long A", "ec34.mene"), ("long G", "ec34.za-mene"), ("long DL", "ec34.meni"), ("long I", "ec35.with-me")]
 FORMS = {"sam": "ec13.biti", "smo": "ec13.biti", "si": "ec12.kako", "ste": "ec12.kako", "su": "ec24.i-did", "nisu": "ec24.not",
          "nisam": "ec13.nisam", "nisi": "ec13.nisam", "nismo": "ec13.nisam", "niste": "ec13.nisam", "mu": "ec22.to-him", "joj": "ec22.to-him",
          "im": "ec22.to-him", "ih": "ec22.to-him", "nam": "ec22.to-me", "vam": "ec22.to-me", "hlače": "ec25.only-pl", "naočale": "ec25.only-pl",
-         "vrata": "ec25.only-pl", "novine": "ec25.only-pl"}
+         "vrata": "ec25.only-pl", "novine": "ec25.only-pl", "sebe": "ec34.sebe", "sebi": "ec34.sebe", "bez": "ec35.without", "sama": "ec35.without",
+         "sami": "ec35.without", "kim": "ec35.with", "čime": "ec35.tools"}
 LEMMAS = {"tvoj": "ec19.your-our", "vaš": "ec19.your-our", "naš": "ec19.your-our", "njegov": "ec19.his-her", "njezin": "ec19.his-her",
           "njihov": "ec19.his-her", "svoj": "ec19.svoj", "moj": "ec14.moj", "ovaj": "ec18.ovaj", "onaj": "ec18.ovaj"}
 # Explained where they stand: the card says why it's jednu.

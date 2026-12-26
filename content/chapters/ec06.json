@@ -731,7 +731,8 @@
    "prompt": "Idem u kino.",
    "options": [
     "She's going to the cinema.",
-    "She's going to the park.",
+    "I'm going to the hospital.",
+    "She's going to the hospital.",
     "I'm going to the cinema."
    ],
    "answer": "I'm going to the cinema.",
@@ -875,7 +876,7 @@
    "prompt": "Goran ide u školu.",
    "options": [
     "Goran is going to school.",
-    "I'm going to school.",
+    "Goran is going to the hospital.",
     "Goran is going to the cinema."
    ],
    "answer": "Goran is going to school.",
@@ -1021,7 +1022,7 @@
    "options": [
     "Goran is going to the hospital.",
     "Goran is going to the park.",
-    "Goran is going out."
+    "Goran is going to the cinema."
    ],
    "answer": "Goran is going to the hospital.",
    "explain": "To go somewhere, use u and the accusative: Idem u kino. Idem u školu."
@@ -1145,7 +1146,7 @@
    "options": [
     "I'm going to Zagreb.",
     "She's going to Zagreb.",
-    "I'm going to Split."
+    "We're going to Zagreb."
    ],
    "answer": "I'm going to Zagreb.",
    "explain": "To go somewhere, use u and the accusative: Idem u kino. Idem u školu."
@@ -1289,8 +1290,8 @@
    "prompt": "Ana ide u Zagreb.",
    "options": [
     "Ana is going to Zagreb.",
-    "I'm going to Zagreb.",
-    "Ana is going to Rijeka."
+    "Ana lives in Zagreb.",
+    "Ana is coming from Zagreb."
    ],
    "answer": "Ana is going to Zagreb.",
    "explain": "To go somewhere, use u and the accusative: Idem u kino. Idem u školu."
@@ -1436,7 +1437,8 @@
    "options": [
     "Mom is going to the hospital.",
     "Mom is going to the cinema.",
-    "Grandma is going to the cinema."
+    "Dad is going to the cinema.",
+    "Dad is going to the hospital."
    ],
    "answer": "Mom is going to the hospital.",
    "explain": "To go somewhere, use u and the accusative: Idem u kino. Idem u školu."
@@ -1579,7 +1581,8 @@
    "kind": "meaning",
    "prompt": "Idem u školu.",
    "options": [
-    "She's going to the cinema.",
+    "I'm going to the hospital.",
+    "She's going to the hospital.",
     "She's going to school.",
     "I'm going to school."
    ],
@@ -1705,7 +1708,7 @@
    "kind": "meaning",
    "prompt": "Ana dolazi u Zagreb.",
    "options": [
-    "Ana is coming to Zadar.",
+    "Ana is leaving to Zagreb.",
     "Ana is coming to Zagreb.",
     "Ana is leaving for Zagreb."
    ],
@@ -1843,8 +1846,8 @@
    "prompt": "Goran odlazi u Split.",
    "options": [
     "Goran is leaving for Split.",
-    "Goran is leaving for Zagreb.",
-    "Goran is coming to Split."
+    "Goran lives in Split.",
+    "Goran is coming back from Split."
    ],
    "answer": "Goran is leaving for Split.",
    "explain": "dolaziti, odlaziti and putovati (putuje) take u and the accusative too."
@@ -1978,7 +1981,7 @@
    "kind": "meaning",
    "prompt": "Ivan dolazi.",
    "options": [
-    "We're coming soon.",
+    "Ivan is waiting.",
     "Ivan is leaving.",
     "Ivan is coming."
    ],
@@ -2119,9 +2122,10 @@
    "kind": "meaning",
    "prompt": "Uskoro odlazim.",
    "options": [
-    "She's coming soon.",
+    "I'm coming soon.",
+    "She's leaving soon.",
     "I'm leaving soon.",
-    "I'm coming soon."
+    "She's coming soon."
    ],
    "answer": "I'm leaving soon.",
    "explain": "dolaziti, odlaziti and putovati (putuje) take u and the accusative too."
@@ -2213,7 +2217,8 @@
    "kind": "meaning",
    "prompt": "Putujem u Split.",
    "options": [
-    "She's travelling to Rijeka.",
+    "I'm travelling to Split tomorrow.",
+    "She's travelling to Split tomorrow.",
     "She's travelling to Split.",
     "I'm travelling to Split."
    ],
@@ -2377,9 +2382,10 @@
    "kind": "meaning",
    "prompt": "Ivan putuje u Hrvatsku.",
    "options": [
+    "Ivan is travelling to America.",
     "Ivan is travelling to Croatia.",
-    "We're travelling south.",
-    "I'm travelling south."
+    "Ivan lives in Croatia.",
+    "Ivan lives in America."
    ],
    "answer": "Ivan is travelling to Croatia.",
    "explain": "dolaziti, odlaziti and putovati (putuje) take u and the accusative too."
@@ -2541,9 +2547,10 @@
    "kind": "meaning",
    "prompt": "Ana putuje u Hrvatsku.",
    "options": [
+    "Ana lives in Croatia.",
+    "Ana is travelling to Germany.",
     "Ana is travelling to Croatia.",
-    "Ana is travelling to the island of Krk.",
-    "Ana is travelling to the island of Brač."
+    "Ana lives in Germany."
    ],
    "answer": "Ana is travelling to Croatia.",
    "explain": "dolaziti, odlaziti and putovati (putuje) take u and the accusative too."
@@ -2680,8 +2687,8 @@
    "prompt": "Ana putuje na Krk.",
    "options": [
     "Ana is travelling to the island of Krk.",
-    "Ana is travelling to the island of Brač.",
-    "Ana is travelling to Croatia."
+    "Ana is travelling from the island of Krk.",
+    "Ana lives on the island of Krk."
    ],
    "answer": "Ana is travelling to the island of Krk.",
    "explain": "Islands, the sea, beaches, mountains and squares take na instead of u: Idem na more."
@@ -2823,9 +2830,10 @@
    "kind": "meaning",
    "prompt": "Ivan ide na plažu.",
    "options": [
-    "Ivan is going to the square.",
-    "We're going to the beach.",
-    "Ivan is going to the beach."
+    "Ivan is on the square.",
+    "Ivan is going to the beach.",
+    "Ivan is on the beach.",
+    "Ivan is going to the square."
    ],
    "answer": "Ivan is going to the beach.",
    "explain": "Islands, the sea, beaches, mountains and squares take na instead of u: Idem na more."
@@ -2968,9 +2976,10 @@
    "kind": "meaning",
    "prompt": "Idem na plažu.",
    "options": [
-    "She's going to the square.",
+    "She's going to the beach.",
+    "I'm going to the square.",
     "I'm going to the beach.",
-    "She's going to the beach."
+    "She's going to the square."
    ],
    "answer": "I'm going to the beach.",
    "explain": "Islands, the sea, beaches, mountains and squares take na instead of u: Idem na more."
@@ -3114,8 +3123,9 @@
    "prompt": "Idem na more.",
    "options": [
     "I'm going to the seaside.",
-    "I'm going to the beach.",
-    "We're going to the beach."
+    "She's going to the cinema.",
+    "She's going to the seaside.",
+    "I'm going to the cinema."
    ],
    "answer": "I'm going to the seaside.",
    "explain": "Islands, the sea, beaches, mountains and squares take na instead of u: Idem na more."
@@ -3267,8 +3277,8 @@
    "prompt": "Goran ide na trg.",
    "options": [
     "Goran is going to the square.",
-    "Goran is going to a birthday party.",
-    "Goran is going to a concert."
+    "Goran is going to the hospital.",
+    "Goran is going to the beach."
    ],
    "answer": "Goran is going to the square.",
    "explain": "Islands, the sea, beaches, mountains and squares take na instead of u: Idem na more."
@@ -3419,7 +3429,8 @@
    "kind": "meaning",
    "prompt": "Idem na planinu.",
    "options": [
-    "We're going to the seaside.",
+    "I'm going to the cinema.",
+    "She's going to the cinema.",
     "She's going to the mountain.",
     "I'm going to the mountain."
    ],
@@ -3575,6 +3586,7 @@
    "options": [
     "Ana is driving south.",
     "Ana is walking south.",
+    "Ana is walking north.",
     "Ana is driving north."
    ],
    "answer": "Ana is driving north.",
@@ -3725,9 +3737,10 @@
    "kind": "meaning",
    "prompt": "Idem na kavu.",
    "options": [
-    "I'm going for a coffee.",
     "I'm drinking coffee.",
-    "She's drinking coffee."
+    "I'm going for a coffee.",
+    "She's drinking coffee.",
+    "She's going for a coffee."
    ],
    "answer": "I'm going for a coffee.",
    "explain": "Whatever you go to do or see takes na: na kavu, na posao, na koncert."
@@ -3869,9 +3882,10 @@
    "kind": "meaning",
    "prompt": "Ana ide na posao.",
    "options": [
-    "Ana is going to Zagreb.",
-    "Ana is going to Rijeka.",
-    "Ana is going to work."
+    "Ana is at work.",
+    "Ana is at school.",
+    "Ana is going to work.",
+    "Ana is going to school."
    ],
    "answer": "Ana is going to work.",
    "explain": "Whatever you go to do or see takes na: na kavu, na posao, na koncert."
@@ -4015,8 +4029,8 @@
    "prompt": "Goran ide na koncert.",
    "options": [
     "Goran is going to a concert.",
-    "Goran is going to the park.",
-    "Goran is going to the hospital."
+    "Goran is waiting for a concert.",
+    "Goran is coming back from a concert."
    ],
    "answer": "Goran is going to a concert.",
    "explain": "Whatever you go to do or see takes na: na kavu, na posao, na koncert."
@@ -4106,9 +4120,10 @@
    "kind": "meaning",
    "prompt": "Idem na ručak.",
    "options": [
-    "She's going to lunch.",
+    "She's going to supper.",
+    "I'm going to lunch.",
     "I'm going to supper.",
-    "I'm going to lunch."
+    "She's going to lunch."
    ],
    "answer": "I'm going to lunch.",
    "explain": "Whatever you go to do or see takes na: na kavu, na posao, na koncert."
@@ -4252,9 +4267,9 @@
    "kind": "meaning",
    "prompt": "Ivana ide u restoran.",
    "options": [
-    "I'm going to the beach.",
+    "Ivana is at a restaurant.",
     "Ivana is going to a restaurant.",
-    "She's going to the beach."
+    "Ivana is coming back from a restaurant."
    ],
    "answer": "Ivana is going to a restaurant.",
    "explain": "A restaurant is a building you walk into: u."
@@ -4413,9 +4428,10 @@
    "kind": "meaning",
    "prompt": "Idem na sastanak.",
    "options": [
-    "She's going to a meeting.",
     "She's going to a birthday party.",
-    "I'm going to a meeting."
+    "I'm going to a birthday party.",
+    "I'm going to a meeting.",
+    "She's going to a meeting."
    ],
    "answer": "I'm going to a meeting.",
    "explain": "Whatever you go to do or see takes na: na kavu, na posao, na koncert."
@@ -4566,8 +4582,8 @@
    "kind": "meaning",
    "prompt": "Goran ide na nogomet.",
    "options": [
-    "Goran is going to the square.",
-    "Goran is going to the beach.",
+    "Goran is going to a concert.",
+    "Goran is going to a basketball game.",
     "Goran is going to a football game."
    ],
    "answer": "Goran is going to a football game.",
@@ -4668,9 +4684,10 @@
    "kind": "meaning",
    "prompt": "Idemo na plažu.",
    "options": [
-    "I'm going to the square.",
+    "I'm going to the beach.",
     "We're going to the beach.",
-    "I'm going to the beach."
+    "We're going to the square.",
+    "I'm going to the square."
    ],
    "answer": "We're going to the beach.",
    "explain": "For we, add -mo to the he/she form: ide → idemo."
@@ -4824,8 +4841,9 @@
    "prompt": "Idemo u kino.",
    "options": [
     "I'm going to the hospital.",
+    "I'm going to the cinema.",
     "We're going to the cinema.",
-    "I'm going to the cinema."
+    "We're going to the hospital."
    ],
    "answer": "We're going to the cinema.",
    "explain": "For we, add -mo to the he/she form: ide → idemo."
@@ -4978,7 +4996,7 @@
    "prompt": "Putujemo u Zagreb.",
    "options": [
     "We're travelling to Zagreb.",
-    "I'm travelling to Split.",
+    "She's travelling to Zagreb.",
     "I'm travelling to Zagreb."
    ],
    "answer": "We're travelling to Zagreb.",
@@ -5110,9 +5128,10 @@
    "kind": "meaning",
    "prompt": "Čekamo vlak.",
    "options": [
-    "I'm waiting for the train.",
+    "I'm listening to the train.",
+    "We're listening to the train.",
     "We're waiting for the train.",
-    "We're listening to the train."
+    "I'm waiting for the train."
    ],
    "answer": "We're waiting for the train.",
    "explain": "For we, add -mo to the he/she form: ide → idemo."
@@ -5253,8 +5272,9 @@
    "kind": "meaning",
    "prompt": "Uskoro dolazimo.",
    "options": [
-    "We're coming soon.",
     "We're leaving soon.",
+    "I'm coming soon.",
+    "We're coming soon.",
     "I'm leaving soon."
    ],
    "answer": "We're coming soon.",
@@ -5395,9 +5415,10 @@
    "kind": "meaning",
    "prompt": "Kuhamo ručak.",
    "options": [
-    "We're cooking supper.",
+    "I'm cooking lunch.",
     "We're cooking lunch.",
-    "I'm cooking lunch."
+    "We're cooking supper.",
+    "I'm cooking supper."
    ],
    "answer": "We're cooking lunch.",
    "explain": "For we, add -mo to the he/she form: ide → idemo."
@@ -5538,8 +5559,8 @@
    "kind": "meaning",
    "prompt": "Kamo Ana ide?",
    "options": [
-    "Where are you going?",
-    "Where is Ivana going?",
+    "Where is Ana?",
+    "Where does Ana live?",
     "Where is Ana going?"
    ],
    "answer": "Where is Ana going?",
@@ -5701,7 +5722,7 @@
    "kind": "meaning",
    "prompt": "Kamo ideš?",
    "options": [
-    "Where is Ana going?",
+    "Where are you travelling?",
     "What are you doing?",
     "Where are you going?"
    ],
@@ -5865,7 +5886,8 @@
    "options": [
     "I'm going to a meeting tomorrow.",
     "She's going to a meeting tomorrow.",
-    "I'm going to a meeting today."
+    "I'm going to a meeting today.",
+    "She's going to a meeting today."
    ],
    "answer": "I'm going to a meeting tomorrow.",
    "explain": "kamo asks where to. Words like danas and sutra often start the sentence."
@@ -6011,6 +6033,7 @@
    "prompt": "Danas idemo u kino.",
    "options": [
     "We're going to the cinema tomorrow.",
+    "I'm going to the cinema today.",
     "I'm going to the cinema tomorrow.",
     "We're going to the cinema today."
    ],
@@ -6163,9 +6186,10 @@
    "kind": "meaning",
    "prompt": "Sutra putujem u Split.",
    "options": [
-    "I'm travelling to Split today.",
     "She's travelling to Split today.",
-    "I'm travelling to Split tomorrow."
+    "I'm travelling to Split tomorrow.",
+    "She's travelling to Split tomorrow.",
+    "I'm travelling to Split today."
    ],
    "answer": "I'm travelling to Split tomorrow.",
    "explain": "kamo asks where to. Words like danas and sutra often start the sentence."
@@ -6268,7 +6292,7 @@
    "prompt": "Idem u park.",
    "options": [
     "I'm going to the park.",
-    "She's going to the cinema.",
+    "We're going to the park.",
     "She's going to the park."
    ],
    "answer": "I'm going to the park.",
@@ -6367,9 +6391,9 @@
    "kind": "meaning",
    "prompt": "Ana odlazi u Ameriku.",
    "options": [
-    "I'm leaving for America.",
+    "Ana lives in America.",
     "Ana is leaving for America.",
-    "We're leaving for America."
+    "Ana is coming from America."
    ],
    "answer": "Ana is leaving for America.",
    "explain": "dolaziti, odlaziti and putovati (putuje) take u and the accusative too."
@@ -6531,8 +6555,8 @@
    "prompt": "Odlazim na Korčulu.",
    "options": [
     "I'm leaving for the island of Korčula.",
-    "I'm leaving soon.",
-    "She's leaving for the island of Korčula."
+    "I'm coming back from the island of Korčula.",
+    "I'm on the island of Korčula."
    ],
    "answer": "I'm leaving for the island of Korčula.",
    "explain": "Islands, the sea, beaches, mountains and squares take na instead of u: Idem na more."
@@ -6671,8 +6695,8 @@
    "prompt": "Ivana putuje na Hvar.",
    "options": [
     "Ivana is travelling to the island of Hvar.",
-    "Ana is travelling to the island of Hvar.",
-    "Ana is travelling to the island of Brač."
+    "Ivana is on the island of Hvar.",
+    "Ivana lives on the island of Hvar."
    ],
    "answer": "Ivana is travelling to the island of Hvar.",
    "explain": "Islands, the sea, beaches, mountains and squares take na instead of u: Idem na more."
@@ -6769,9 +6793,10 @@
    "kind": "meaning",
    "prompt": "Ivan odlazi na pivo.",
    "options": [
-    "Ivan is drinking beer.",
     "Ivan is leaving for a beer.",
-    "Ivan is leaving for a tea."
+    "Ivan is leaving for a tea.",
+    "Ivan is drinking tea.",
+    "Ivan is drinking beer."
    ],
    "answer": "Ivan is leaving for a beer.",
    "explain": "Whatever you go to do or see takes na: na kavu, na posao, na koncert."
@@ -6873,7 +6898,7 @@
    "prompt": "Ana ide na rođendan.",
    "options": [
     "Ana is going to a meeting.",
-    "Ana is going to Zagreb.",
+    "Ana is going to a concert.",
     "Ana is going to a birthday party."
    ],
    "answer": "Ana is going to a birthday party.",
@@ -6971,9 +6996,10 @@
    "kind": "meaning",
    "prompt": "Idemo na more.",
    "options": [
-    "I'm going to the park.",
+    "I'm going to the seaside.",
+    "I'm going to the beach.",
     "We're going to the seaside.",
-    "I'm going to the seaside."
+    "We're going to the beach."
    ],
    "answer": "We're going to the seaside.",
    "explain": "For we, add -mo to the he/she form: ide → idemo."
@@ -7136,7 +7162,7 @@
    "prompt": "Putujemo na Lošinj.",
    "options": [
     "I'm travelling to the island of Lošinj.",
-    "Ana is travelling to the island of Krk.",
+    "She's travelling to the island of Lošinj.",
     "We're travelling to the island of Lošinj."
    ],
    "answer": "We're travelling to the island of Lošinj.",
@@ -7278,7 +7304,7 @@
    "prompt": "Odlazimo u Ameriku.",
    "options": [
     "I'm leaving for America.",
-    "Ana is leaving for America.",
+    "She's leaving for America.",
     "We're leaving for America."
    ],
    "answer": "We're leaving for America.",
@@ -7442,6 +7468,7 @@
    "prompt": "Putujemo na jug.",
    "options": [
     "We're travelling south.",
+    "We're travelling north.",
     "I'm travelling south.",
     "I'm travelling north."
    ],
@@ -7549,7 +7576,7 @@
    "options": [
     "Ana is leaving soon.",
     "Ana is coming here soon.",
-    "We're coming soon."
+    "Ana is leaving here soon."
    ],
    "answer": "Ana is coming here soon.",
    "explain": "kamo asks where to. Words like danas and sutra often start the sentence."
@@ -7655,9 +7682,9 @@
    "kind": "meaning",
    "prompt": "Goran ide van.",
    "options": [
-    "Goran is going to the cinema.",
+    "Goran is going to school.",
     "Goran is going out.",
-    "Goran is going to school."
+    "Goran is going home."
    ],
    "answer": "Goran is going out.",
    "explain": "kamo asks where to. Words like danas and sutra often start the sentence."
@@ -7758,9 +7785,10 @@
    "kind": "meaning",
    "prompt": "Sljedeći tjedan putujemo na Brač.",
    "options": [
+    "I'm travelling to the island of Brač next month.",
     "We're travelling to the island of Brač next week.",
-    "We're travelling to the island of Hvar next week.",
-    "I'm travelling to the island of Brač next week."
+    "I'm travelling to the island of Brač next week.",
+    "We're travelling to the island of Brač next month."
    ],
    "answer": "We're travelling to the island of Brač next week.",
    "explain": "kamo asks where to. Words like danas and sutra often start the sentence."
@@ -7882,9 +7910,10 @@
    "kind": "meaning",
    "prompt": "Sestra danas ide na koncert.",
    "options": [
-    "My sister is going to a birthday party tomorrow.",
+    "My sister is going to a concert tomorrow.",
+    "My brother is going to a concert today.",
     "My sister is going to a concert today.",
-    "My sister is going to a concert tomorrow."
+    "My brother is going to a concert tomorrow."
    ],
    "answer": "My sister is going to a concert today.",
    "explain": "kamo asks where to. Words like danas and sutra often start the sentence."
@@ -8156,8 +8185,8 @@
    "kind": "meaning",
    "prompt": "Gledamo film.",
    "options": [
-    "I'm going to a meeting.",
-    "She's going to a meeting.",
+    "I'm watching a movie.",
+    "She's watching a movie.",
     "We're watching a movie."
    ],
    "answer": "We're watching a movie.",
@@ -8309,6 +8338,7 @@
    "kind": "meaning",
    "prompt": "Ne idemo na plažu.",
    "options": [
+    "I'm not going to the beach.",
     "We're going to the beach.",
     "I'm going to the beach.",
     "We're not going to the beach."

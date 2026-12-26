@@ -37,7 +37,7 @@ WORD = re.compile(r"[^\W\d_]+")
 # Our tag -> the UniMorph features that prove it. Every group needs one match.
 NOUN = {"N sg": [["N;NOM;SG"]], "A sg": [["N;ACC;SG"]], "G sg": [["N;GEN;SG"]],
         "DL sg": [["N;DAT;SG", "N;ESS;SG", "N;LOC;SG"]],
-        "N/A sg": [["N;NOM;SG"], ["N;ACC;SG"]], "N/A pl": [["N;NOM;PL"], ["N;ACC;PL"]],
+        "I sg": [["N;INS;SG"]], "N/A sg": [["N;NOM;SG"], ["N;ACC;SG"]], "N/A pl": [["N;NOM;PL"], ["N;ACC;PL"]],
         "the form for several": [["N;NOM;PL"]], "the form for several, as the object": [["N;ACC;PL"]], "A/G sg": [["N;ACC;SG", "N;GEN;SG"]]}
 VERB = {"inf": None, "pres-1": [["V;PRS;1;SG"]], "pres-2": [["V;PRS;2;SG"]], "pres-3": [["V;PRS;3;SG"]],
         "pres-1pl": [["V;PRS;1;PL"]], "pres-2pl": [["V;PRS;2;PL"]], "pres-3pl": [["V;PRS;3;PL"]],
@@ -52,11 +52,14 @@ ADJ = {"masc": r"ADJ;.*MASC.*NOM.*SG|ADJ;.*NOM.*MASC.*SG", "fem": r"ADJ;.*FEM.*N
        "plural (only women)": r"ADJ;.*FEM.*NOM.*PL|ADJ;.*NOM.*FEM.*PL",
        "fem G": r"ADJ;.*FEM.*GEN.*SG|ADJ;.*GEN.*FEM.*SG",
        "fem DL": r"ADJ;.*FEM.*(DAT|LOC|ESS).*SG|ADJ;.*(DAT|LOC|ESS).*FEM.*SG",
-       "masc or neut DL": r"ADJ;.*(MASC|NEUT).*(DAT|LOC|ESS).*SG|ADJ;.*(DAT|LOC|ESS).*(MASC|NEUT).*SG"}
+       "masc or neut DL": r"ADJ;.*(MASC|NEUT).*(DAT|LOC|ESS).*SG|ADJ;.*(DAT|LOC|ESS).*(MASC|NEUT).*SG",
+       "fem I": r"ADJ;.*FEM.*INS.*SG|ADJ;.*INS.*FEM.*SG",
+       "masc or neut I": r"ADJ;.*(MASC|NEUT).*INS.*SG|ADJ;.*INS.*(MASC|NEUT).*SG"}
 # From EC 20 on, three endings are also the genitive; the dictionaries list the same form either way.
 SAME = {"fem G, or plural (only women)": "plural (only women)", "neut, fem G, or plural (only women)": "neut, or plural (only women)",
         "A, male person or animal, or G": "A, male person or animal", "neut, or fem G": "neut",
         # From EC 25 on, two of them also stand for several things.
+        "masc or neut DL, or fem I": "fem I",
         "fem G, or fem plural": "plural (only women)", "neut, fem G, or fem plural": "neut, or plural (only women)", "fem, or neut plural": "fem"}
 
 
@@ -88,7 +91,7 @@ def plain(text):
 # Apertium's tags for the same forms, as sets that must all be present.
 APERTIUM = {"the form for several": ["n|np", "pl", "nom"], "the form for several, as the object": ["n|np", "pl", "acc"],
             "N sg": ["n|np", "sg", "nom"], "A sg": ["n|np", "sg", "acc"], "G sg": ["n|np", "sg", "gen"],
-            "DL sg": ["n|np", "sg", "dat|loc"], "A/G sg": ["n|np", "sg", "acc|gen"],
+            "DL sg": ["n|np", "sg", "dat|loc"], "I sg": ["n|np", "sg", "ins"], "A/G sg": ["n|np", "sg", "acc|gen"],
             "pres-1": ["pres", "p1", "sg"], "pres-2": ["pres", "p2", "sg"], "pres-3": ["pres", "p3", "sg"],
             "pres-1pl": ["pres", "p1", "pl"], "pres-2pl": ["pres", "p2", "pl"], "pres-3pl": ["pres", "p3", "pl"], "inf": ["inf"],
             "past, he": ["lp", "m|ma|mi", "sg"], "past, she": ["lp", "f", "sg"], "past, it": ["lp", "nt", "sg"],
@@ -99,7 +102,8 @@ APERTIUM = {"the form for several": ["n|np", "pl", "nom"], "the form for several
             "fem A": ["adj|det|prn|num", "f", "sg", "acc"], "A, male person or animal": ["adj|det|prn|num", "m|ma", "sg", "acc|gen"],
             "plural (only women)": ["adj|det|prn|num", "f", "pl", "nom"], "N": ["prn", "nom"], "A": ["prn", "acc"], "DL": ["prn", "dat"],
             "fem G": ["adj|det|prn|num", "f", "sg", "gen"],
-            "fem DL": ["adj|det|prn|num", "f", "sg", "dat|loc"], "masc or neut DL": ["adj|det|prn|num", "m|ma|mi|nt", "sg", "dat|loc"]}
+            "fem DL": ["adj|det|prn|num", "f", "sg", "dat|loc"], "masc or neut DL": ["adj|det|prn|num", "m|ma|mi|nt", "sg", "dat|loc"],
+            "fem I": ["adj|det|prn|num", "f", "sg", "ins"], "masc or neut I": ["adj|det|prn|num", "m|ma|mi|nt", "sg", "ins"]}
 
 
 class Apertium:

@@ -2,7 +2,16 @@ name: Core tests
 
 on:
   push:
+    # ios.yml runs the Swift tests itself before a release.
+    branches-ignore: [build]
+    paths-ignore: ["docs/**", "**.md", "altstore/**"]
   pull_request:
+    paths-ignore: ["docs/**", "**.md", "altstore/**"]
+
+# A newer push to a branch replaces the run for the older one. Runs on main finish.
+concurrency:
+  group: core-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   swift:

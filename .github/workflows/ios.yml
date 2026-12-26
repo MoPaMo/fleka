@@ -1,15 +1,11 @@
 name: iOS build
 
+# Releases come from the "build" branch only, so merging to main doesn't start a Mac.
+# Release what is on main:  git fetch origin && git push origin origin/main:build
+# No path filter: a push there is on purpose, and GitHub only compares the first 300 changed files.
 on:
   push:
-    branches: [main]
-    paths:
-      - "App/**"
-      - "Core/**"
-      - "Shared/**"
-      - "Widgets/**"
-      - "Support/**"
-      - "project.yml"
+    branches: [build]
   workflow_dispatch:
     inputs:
       shots:
@@ -86,13 +82,16 @@ jobs:
           ls -la Fleka.ipa
 
       - name: Release and AltStore feed
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/build'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="build-$BUILD_NUMBER"
           NOTES="$(git log -1 --pretty=%s)"
           gh release create "$TAG" Fleka.ipa --title "Fleka $VERSION" --notes "$NOTES" --target "$GITHUB_SHA"
+          # The feed lives on main, where AltStore reads it, and main may be ahead of build.
+          git fetch -q origin main
+          git checkout -qf -B main FETCH_HEAD
           python3 -I tools/altstore/make_source.py --source altstore/source.json --version "$VERSION" \
             --build "$BUILD_NUMBER" --ipa Fleka.ipa \
             --url "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Fleka.ipa" \
@@ -100,7 +99,7 @@ jobs:
           git config user.name "fleka-bot"
           git config user.email "fleka-bot@users.noreply.github.com"
           git add altstore/source.json
-          git commit -m "AltStore feed: $VERSION [skip ci]"
+          git commit -m "AltStore feed: $VERSION"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
 
       # Screenshots are off unless someone asks for them by hand: each screen takes about 14 seconds.

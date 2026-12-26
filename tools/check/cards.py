@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 WORD = re.compile(r"[\wčćđšžČĆĐŠŽ]+")
 # Tokens that are English on the cards, or forms so short that they are quoted as endings.
 ENGLISH = set("""a i on to me more do pet most put sat sam za se je po ja mi ti vi si u na o san tek dance brave dug
-grad fast spot pas sir mom tata mama baka one""".split()) - {"tata", "mama", "baka", "pas"}
+grad fast spot pas sir mom tata mama baka one red""".split()) - {"tata", "mama", "baka", "pas"}
 
 
 NUMBERS = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine",
@@ -41,7 +41,7 @@ def words_of(text):
 
 
 # Letters and pieces of words that only look like a later word.
-PIECES = {*((f"ec{n:02d}", "s") for n in range(1, 21)), ("ec01", "li"), ("ec18", "da"), ("ec24", "li"), ("ec25", "li"), ("ec06", "od"), ("ec06", "do")}
+PIECES = {*((f"ec{n:02d}", "s") for n in range(1, 21)), ("ec01", "li"), ("ec18", "da"), ("ec24", "li"), ("ec25", "li"), ("ec06", "od"), ("ec06", "do"), ("ec13", "ni"), ("ec33", "ni")}
 
 
 def main():

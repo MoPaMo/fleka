@@ -114,6 +114,9 @@ public struct Diagnosis: Sendable, Equatable {
         "N/A pl": "the form for several", "fem G, or fem plural": "the form with -e", "neut, fem G, or fem plural": "the form with -e",
         "fem, or neut plural": "the form with -a", "past, he": "the past of a man", "past, she": "the past of a woman",
         "past, it": "the past of *it*", "past, men or mixed": "the past of several people", "past, women": "the past of several women",
+        "I sg": "the instrumental", "masc or neut DL, or fem I": "the form with -om", "fem I": "the form with -om",
+        "masc or neut I": "the form with -im", "long A": "the long accusative", "long G": "the long genitive",
+        "long DL": "the long dative/locative (DL)", "long I": "the instrumental",
     ]
 }
 
@@ -265,10 +268,11 @@ public enum AnswerChecker {
     static func isLittle(_ word: String) -> Bool {
         !["naš", "vaš"].contains(word.lowercased()) && secondPosition.contains(Normalizer.folded(word))
     }
-    /// Words glued to the word after them: ne, prepositions, and kao: Pas pjeva kao vlak isn't Vlak pjeva kao pas.
+    /// Words glued to the word after them: ne, prepositions, samo (Goran voli samo nju isn't Samo Goran voli nju), and kao:
+    /// Pas pjeva kao vlak isn't Vlak pjeva kao pas.
     static let gluedToNext: Set<String> = [
         "ne", "ni", "u", "na", "za", "oko", "s", "sa", "k", "ka", "kod", "iz", "od", "do", "o", "po", "pri",
-        "prema", "bez", "uz", "kroz", "pod", "nad", "pred", "medu", "izmedu", "preko", "osim", "protiv", "zbog", "kao",
+        "prema", "bez", "uz", "kroz", "pod", "nad", "pred", "medu", "izmedu", "preko", "osim", "protiv", "zbog", "kao", "samo",
     ]
     /// My and this stay with their noun.
     static let owners: Set<String> = ["moj", "tvoj", "svoj", "naš", "vaš", "njegov", "njezin", "njihov", "ovaj", "taj", "onaj"]
@@ -316,7 +320,8 @@ public enum AnswerChecker {
             let next = expected[index + 1]
             // Naš vlak dolazi may be Dolazi naš vlak, but not Naš dolazi vlak.
             let owns = lexicon.analyses(of: written[index]).contains { owners.contains($0.lemma) } && !isVerb(written[index + 1])
-            guard gluedToNext.contains(word) || owns else { continue }
+            // So is an i in front: I ja volim kavu isn't Ja volim i kavu.
+            guard gluedToNext.contains(word) || owns || (index == 0 && word == "i") else { continue }
             let kept = typed.indices.contains { j in typed[j] == word && j + 1 < typed.count && typed[j + 1] == next }
             if !kept { return false }
         }

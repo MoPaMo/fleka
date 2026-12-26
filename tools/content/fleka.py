@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import random
+from difflib import SequenceMatcher
 import re
 from collections import Counter
 import zlib
@@ -23,6 +24,7 @@ import alternatives
 import pictures
 import stress
 import taps
+from meanings import MEANINGS, USED
 from story_tasks import STORY_TASKS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -245,6 +247,46 @@ def adjectives_get_plural():
         LEX[lemma] = [[form, new.get(tag, tag)] for form, tag in fs]
 
 
+# What later chapters add to nouns and adjectives: EC 35 the forms for with what and with whom. An adjective's -om is the
+# one it already has for where.
+OM, SOFT_OM, IM = "masc or neut DL, or fem I", "fem I", "masc or neut I"
+ADJ_SWAP.update({OM: IM, SOFT_OM: FEM_DL, IM: OM})
+WITH_OM = {"zec", "mjesec", "jež"}  # -om after a soft letter or c, because there's an e before it
+WITH_FORM = {"put": "putem", "dijete": "djetetom"}
+
+
+def nouns_get_with(only=None):
+    """-a becomes -om. All others add -om to what they have before the of-ending, or -em after a soft letter, c or an -e."""
+    for lemma, fs in LEX.items():
+        if fs[0][1] not in ("N sg", "N/A sg") or (only and lemma not in only) or lemma in FEMININE_CONSONANT:
+            continue
+        of = next((form for form, tag in fs if tag in ("G sg", "A/G sg")), "")
+        if lemma in WITH_FORM:
+            form = WITH_FORM[lemma]
+        elif lemma.endswith("a"):
+            form = lemma[:-1] + "om"
+        elif of.endswith("a"):
+            st = of[:-1]
+            soft = st.endswith(SOFT + ("c",)) and lemma not in WITH_OM or lemma.endswith("e")
+            form = st + ("em" if soft else "om")
+        else:
+            continue
+        LEX[lemma] = fs + [[form, "I sg"]]
+
+
+def adjectives_get_with():
+    """-om for feminine nouns, -im for all others."""
+    for lemma, fs in LEX.items():
+        fem = next((form for form, tag in fs if tag in (FEM, "fem, or neut plural")), None)
+        if not fem or not any(tag == FEM_DL for _, tag in fs):
+            continue
+        st = fem[:-1]
+        fs = [[form, OM if form == st + "om" and tag == MASC_DL else tag] for form, tag in fs]
+        if not any(tag == OM for _, tag in fs):
+            fs.append([st + "om", SOFT_OM])
+        LEX[lemma] = fs + [[st + "im", IM]]
+
+
 # MEANING: lemma -> English. FORM_LEMMA: inflected form (lowercase) -> lemma.
 MEANING = {}
 FORM_LEMMA = {}
@@ -299,8 +341,8 @@ def senses_in(num, hr, given=None):
     if num >= 22:  # To me, to you: never the first word, unlike we and you.
         out.update({t: t + "²" for t in ("mi", "ti") if t in toks[1:]})
     if num >= 24 and any(tag.startswith("past") for t in toks for fs in LEX.values() for form, tag in fs if form == t):
-        out.update({t: t + "³" for t in toks if t + "³" in SENSES})
-    return {t: key for t, key in out.items() if key}
+        out.update({t: t + "³" for t in toks if SENSES.get(t + "³", "")[:1] in (("past³",), ("notpast³",))})
+    return {t: key for t, key in out.items() if key and t in toks}
 
 
 def names(*items):
@@ -456,7 +498,8 @@ def tiles_for(s, toks):
 
 # Little words to type without a hint: the English says which one is missing.
 LITTLE = set("""na u za od do iz s sa kod prije se ga ju me te nas vas mi ti mu joj nam vam im ih je su sam si smo ste nije nisam nisi
-nismo niste nisu jesam jesi jesmo jeste jesu li da ali ili jer tko što koga kome čega gdje kamo odakle dokad kada koliko kakvo njegov svoj""".split())
+nismo niste nisu jesam jesi jesmo jeste jesu li da ali ili jer tko što koga kome čega gdje kamo odakle dokad kada koliko kakvo njegov svoj
+bez sebe sebi kim čime i ni""".split())
 PRONOUNS = {"ja", "ti", "on", "ona", "mi", "vi", "oni"}
 
 
@@ -591,7 +634,7 @@ def with_past_pronoun(toks, hr):
     return f"{who} {toks[1]} {toks[0][0].lower() + toks[0][1:]}{rest}"
 
 
-PREPOSITIONS = {"u", "na", "kod", "zbog", "iz", "s", "sa", "od", "do", "prije", "poslije", "za"}
+PREPOSITIONS = {"u", "na", "kod", "zbog", "iz", "s", "sa", "od", "do", "prije", "poslije", "za", "bez"}
 # When and where: these can stand at either end of a sentence.
 WHEN_WHERE = {"danas", "sutra", "jučer", "sinoć", "jutros", "večeras", "uskoro", "često", "ponekad", "ovdje", "tamo", "vani", "unutra"}
 WHEN_PHRASES = [("svaki", "dan"), ("cijeli", "dan")]
@@ -616,7 +659,11 @@ def other_orders(hr, en, toks, sense):
     if re.search("[,?]", hr) or set(low) & {"ja", "vi", "on", "ona", "oni", "one", "to"} or low[0] in ("mi", "ti"):
         return [], []
     little = CLITICS - {t for t, key in sense.items() if key == "te²"}
-    start = next((i for i, t in enumerate(low) if i and t in little), len(low))
+    def stressed(i):
+        """nas and vas are also the long forms: kod nas, i nas, samo vas."""
+        return low[i] in ("nas", "vas") and (low[i - 1] in PREPOSITIONS | {"i", "ni", "samo"} or low[i + 1:i + 2] == ["i"])
+
+    start = next((i for i, t in enumerate(low) if i and t in little and not stressed(i)), len(low))
     end = next((i for i in range(start, len(low)) if low[i] not in little), len(low))
     front, cluster, rest = toks[:start], toks[start:end], toks[end:]
     if not is_name(front[0]):
@@ -670,13 +717,13 @@ def S(hr, en, points, pick=None, chip=None, wrong=(), alt=(), why=None, speak=No
     """A sentence.
 
     pick=(word, options); chip=(stem, ending, endings); wrong = extra tiles; alt = other accepted translations;
-    mean = wrong English meanings for the comprehension item; ask = [(question, options, answer, explain)].
+    mean = wrong English meanings for the comprehension item (a tuple: these two exactly); ask = [(question, options, answer, explain)].
     bite = the bite of the first point it needs; extra = only for practice and reviews, not for the first lesson;
-    note = one line about the sentence, shown the first time you answer it;
+    note = one line about the sentence, shown the first time you answer it and under wrong answers;
     plain = the everyday order of a sentence that's turned around on purpose: that's the answer shown for its English."""
     ALTS.setdefault(hr, []).extend(alt)
     return dict(hr=hr, en=en, points=points.split() if isinstance(points, str) else list(points), pick=pick, chip=chip,
-                wrong=list(wrong), alt=list(alt), why=why, speak=speak, mean=list(mean or []), listen=listen,
+                wrong=list(wrong), alt=list(alt), why=why, speak=speak, mean=mean if isinstance(mean, tuple) else list(mean or []), listen=listen,
                 bite=bite, extra=extra, note=note, ask=list(ask), sense=sense, plain=plain, parts=None)
 
 
@@ -874,8 +921,9 @@ KINDS = [
 ]
 
 
-# Only when nothing else fits: the name is in the sentence for all to see.
-NAME_KINDS = [["Ana", "Ivana"], ["Goran", "Marko", "Luka"]]
+def kinds(table):
+    """More words of one kind, from this chapter on: 'by train | by bus' lines."""
+    KINDS.extend([x.strip() for x in line.split("|")] for line in table.strip().splitlines())
 
 
 def kind_swaps(en, kinds=KINDS):
@@ -891,6 +939,8 @@ def kind_swaps(en, kinds=KINDS):
                 continue
             if (item == "leaving" and en[m.end():].startswith(" for")) or (item == "laughing" and en[m.end():].startswith(" at")):
                 continue  # nobody is coming for Rijeka, or crying at Ivan
+            if re.match(" (chocolate|soup|beach|bag|yard|bus|restaurant)", en[m.end():]) and item not in ("coffee", "wine", "beer") and not item.endswith("ing"):
+                continue  # nobody swims at a rabbit beach
             others = [o for o in kind if o != item and not re.search(r"(?<![\w'])" + re.escape(o) + r"(?![\w'])", en)]
             if re.match(r" ([a-z]+ )?[a-z]+s\b", en[m.end():]):
                 others = [o for o in others if o != "one"]  # not "one birds"
@@ -907,7 +957,7 @@ def kind_swaps(en, kinds=KINDS):
 def variants(en):
     """Sentences one change away: another person, one word flipped, one swapped for a neighbour. Most telling first."""
     persons = []
-    if "(" not in en:
+    if "(" not in en and not re.search(r"sel(f|ves)\b", en):
         for prefix, swaps in PERSON_SWAPS:
             if en.startswith(prefix) and prefix != "I ":
                 rest = en[len(prefix):]
@@ -920,64 +970,90 @@ def variants(en):
     return [o for o in out if not re.search(r"n't\b.*\bbadly", o)]  # "doesn't see badly" says nothing
 
 
-def near_meanings(s, others):
-    """Other sentences of the chapter, those that share words with this one first, and a swapped name."""
-
-    def content(text):
-        return set(re.findall(r"[a-z']+", text.lower())) - STOP
-
-    mine = content(s["en"])
-
-    def closeness(other):
-        theirs = content(other)
-        return len(mine & theirs) / max(1, len(mine | theirs))
-
-    def shape(text):
-        return (" " in text.strip(), text.strip().endswith("?"))
-
-    alike = [o for o in others if shape(o) == shape(s["en"]) and o != s["en"]]
-    pool = alike if len(alike) >= 2 else [o for o in others if o != s["en"]]
-    near = sorted(pool, key=lambda o: (-closeness(o), zlib.crc32((s["en"] + o).encode("utf-8"))))
-    return [o for o in near if closeness(o) >= 0.34] + kind_swaps(s["en"], NAME_KINDS) + near
+def edits(a, b):
+    """What turns a into b: (start, end, new words), counted in the words of a."""
+    x, y = a.split(), b.split()
+    ops = SequenceMatcher(None, x, y, autojunk=False).get_opcodes()
+    return [(i, j, y[k:m]) for tag, i, j, k, m in ops if tag != "equal"]
 
 
-def changed(a, b):
-    """The words of a that b no longer has, and the ones it has instead."""
-    def count(text):
-        return Counter(w for w in re.findall(r"[a-z'0-9-]+", text.lower()) if w not in ("a", "an"))
-    return set(count(a) - count(b)), set(count(b) - count(a))
+def apart(en, a, b):
+    """Whether a and b change different words of en, so that both changes fit into one sentence."""
+    return all((j <= k or m <= i) and i != k for i, j, _ in edits(en, a) for k, m, _ in edits(en, b))
+
+
+def both(en, a, b):
+    out = en.split()
+    for i, j, new in sorted(edits(en, a) + edits(en, b), reverse=True):
+        out[i:j] = new
+    return " ".join(out)
+
+
+def close(en, other):
+    """A sentence of the chapter that differs in one place, by a word or two."""
+    ops = edits(en, other)
+    return len(ops) == 1 and max(ops[0][1] - ops[0][0], len(ops[0][2])) <= 2 and 2 * (ops[0][1] - ops[0][0]) < len(en.split())
+
+
+def readable(hr, en):
+    """Words of the English you can read off the Croatian: names, and ones like pizza, park or koncert."""
+    def plain(text):
+        return re.findall(r"[a-zčćđšž]+", text.lower().replace("c", "k"))
+
+    out = []
+    for word in re.findall(r"[^\W\d_]+", en):
+        name = word[0].isupper() and word not in ("Mom", "Dad", "Grandma")
+        if len(word) < (3 if name else 4):
+            continue
+        stem = plain(word)[0][:min(4, len(word) - 1) if name else 4]
+        if any(t.startswith(stem) for t in plain(hr)):
+            out.append(word)
+    return out
 
 
 def wrong_meanings(s, others, sid):
-    """Two wrong meanings that don't give the right one away. If both are one change from it, it's the one "in the
-    middle" and you can pick it without reading the Croatian. So the middle one is the right one only a third of
-    the time; otherwise the second wrong meaning is a change of the first."""
+    """Wrong meanings you can only rule out by reading the Croatian. Where two things can change, there are three:
+    one, the other and both, so you need both words. Otherwise two that change the same place. No answer is closer
+    to the others than the rest, and no sentence about something else is ever offered. [] if there's nothing close."""
     en = s["en"]
+    if " " not in en:  # a single word: two other words of the chapter
+        words = [o for o in others if o != en and " " not in o]
+        return sorted(dedupe(words), key=lambda o: zlib.crc32((en + o).encode("utf-8")))[:2]
+    seen = readable(s["hr"], en)
+    key = int(sid[2:4]), s["hr"]
+    written = MEANINGS.get(key)
+    USED.add(key)
+    if isinstance(s["mean"], tuple) and not written:  # set in the chapter: these two exactly
+        return list(s["mean"])
+
     def fair(o):
-        """She's healthy isn't a wrong reading of Ana is healthy."""
+        """She's healthy isn't a wrong reading of Ana is healthy. Nor is anything that drops a word you can read off."""
+        if not all(re.search(r"\b" + w.removesuffix("s") + r"s?\b", o, re.I) for w in seen):
+            return False
         rest = re.sub(r"^(She's|He's) ", "", o)
         # Nor does my aunt sleep because he's tired.
         mixed = re.search(r"\b(aunt|sister|mom|grandma|Ana|Ivana)\b.* (because|but) he\b|\b(uncle|brother|dad|Ivan|Goran)\b.* (because|but) she\b", o)
         return o != en and not mixed and (rest == o or not re.fullmatch(r"[A-Z]\w+ is " + re.escape(rest), en))
 
-    firsts = dedupe([m for m in s["mean"] + variants(en) if fair(m)])
-    near = [o for o in near_meanings(s, others) if fair(o) and o not in firsts]
-    turn = zlib.crc32((sid + " turn").encode("utf-8")) % 3
-    # Both one change from the answer, in different places.
-    middle = next(([a, b] for a in firsts for b in firsts
-                   if a != b and not changed(en, a)[0] & changed(en, b)[0]), None)
-    # The second changes the first somewhere else, so it's two changes from the answer.
-    chain = next(([a, b] for a in firsts for b in variants(a)
-                  if fair(b) and b not in firsts and not changed(a, b)[0] & changed(en, a)[1]), None)
-    if turn == 0 and middle:
-        return middle
-    if chain:
-        return chain
-    # Only one thing to change: the pair that looks alike is the two wrong ones a third of the time.
-    pair = next(([o, v] for o in near for v in variants(o) if fair(v) and v != o), None)
-    if pair and (turn == 0 or not firsts):
-        return pair
-    return dedupe(firsts[:1] + near)[:2]
+    def grid(a, b):
+        ab = both(en, a, b) if apart(en, a, b) else None
+        broken = ab and re.search(r"\b([Aa]n?|[Tt]he) (an?|the|my|his|her)\b|\ba [aeio]|\ban [^aeiou]", ab)
+        return [a, b, ab] if ab and not broken and fair(ab) and ab not in (a, b) else None
+
+    own = dedupe([m for m in written or s["mean"] if fair(m)])
+    assert not written or len(own) == 2, f"meanings.py, {s['hr']}: both must be wrong and keep {seen}"
+    firsts = dedupe(own + [m for m in variants(en) if fair(m)] + [o for o in others if fair(o) and close(en, o)])
+    # Two written by hand stay, whatever they change.
+    if len(own) >= 2:
+        return grid(*own[:2]) or own[:2]
+    head = own or firsts
+    four = next((g for a in head for b in firsts if a != b for g in [grid(a, b)] if g), None)
+    if four:
+        return four
+    # One place to change: two that change it, so the three look alike.
+    spot = lambda o: [(i, j) for i, j, _ in edits(en, o)]
+    pair = next(([a, b] for a in head for b in firsts if a != b and spot(a) == spot(b)), None)
+    return pair or (head[:1] + [o for o in firsts if o not in head[:1]])[:2]
 
 
 # Words that keep their capital on a tile.

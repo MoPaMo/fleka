@@ -1,14 +1,20 @@
 import SwiftUI
 import FlekaCore
 
-/// "What does this mean?", with a NEW WORD tag when the sentence brings a word you just met.
+/// "What does this mean?", with a NEW WORD tag when the sentence brings a word you just met, or a tag that says that a mistake
+/// brought this question.
 struct ExerciseTitle: View {
     let title: String
     var isNew = false
+    @Environment(\.comeback) private var comeback
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            if isNew { Tag(text: "New word") }
+            switch comeback {
+            case .similar?: Tag(text: "One more like it", symbol: "arrow.turn.down.right", color: Theme.orangeText)
+            case .again?: Tag(text: "Once more", symbol: "arrow.counterclockwise", color: Theme.orangeText)
+            case nil: if isNew { Tag(text: "New word") }
+            }
             Text(title)
                 .font(Theme.heading(26, relativeTo: .title2))
                 .foregroundStyle(Theme.ink)
@@ -16,6 +22,18 @@ struct ExerciseTitle: View {
                 .accessibilityAddTraits(.isHeader)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+private struct ComebackKey: EnvironmentKey {
+    static let defaultValue: Comeback? = nil
+}
+
+extension EnvironmentValues {
+    /// Why the exercise on screen is there, if a mistake brought it.
+    var comeback: Comeback? {
+        get { self[ComebackKey.self] }
+        set { self[ComebackKey.self] = newValue }
     }
 }
 

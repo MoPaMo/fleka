@@ -67,7 +67,7 @@
   {
    "id": "ec07.second",
    "title": "se goes second",
-   "rule": "se takes the second place: Ana se pere. Danas se brijem.",
+   "rule": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se.",
    "teach": [
     {
      "text": [
@@ -257,7 +257,7 @@
   "title": "Verbs with se",
   "paragraphs": [
    "Some verbs always need an object: to wash, shave, wake, dress, return. If you do it to yourself, the object is se.",
-   "se goes second in the sentence: Ana se pere. Ne brijem se.",
+   "se goes second in the sentence: Ana se pere. ne and its verb count as one word: Ne brijem se.",
    "With se some verbs change their meaning: zvati se (be called), zabavljati se (have fun), vraćati se (come back).",
    "Things that happen by themselves take se too: Juha se kuha."
   ],
@@ -608,8 +608,9 @@
    "kind": "meaning",
    "prompt": "Ana pere majicu.",
    "options": [
-    "I'm washing.",
-    "She's washing.",
+    "Ana is putting on a T-shirt.",
+    "Ana is washing herself.",
+    "Ana is putting on herself.",
     "Ana is washing a T-shirt."
    ],
    "answer": "Ana is washing a T-shirt.",
@@ -752,7 +753,7 @@
    "kind": "meaning",
    "prompt": "Ana se pere.",
    "options": [
-    "Ivana is washing herself.",
+    "Ana is waking up.",
     "Ana is washing a T-shirt.",
     "Ana is washing herself."
    ],
@@ -846,9 +847,10 @@
    "kind": "meaning",
    "prompt": "Brijem se.",
    "options": [
-    "I'm shaving.",
+    "She's washing.",
     "I'm washing.",
-    "She's washing."
+    "I'm shaving.",
+    "She's shaving."
    ],
    "answer": "I'm shaving.",
    "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
@@ -989,9 +991,10 @@
    "kind": "meaning",
    "prompt": "Goran se brije.",
    "options": [
+    "Goran isn't playing.",
     "Goran is shaving.",
-    "I'm not shaving.",
-    "She's not shaving."
+    "Goran isn't shaving.",
+    "Goran is playing."
    ],
    "answer": "Goran is shaving.",
    "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
@@ -1085,6 +1088,7 @@
    "options": [
     "I'm shaving.",
     "She's shaving.",
+    "She's washing.",
     "I'm washing."
    ],
    "answer": "I'm washing.",
@@ -1211,7 +1215,7 @@
    "prompt": "Ivan pere auto.",
    "options": [
     "Ivan is washing the car.",
-    "I'm washing.",
+    "Ivan is washing a T-shirt.",
     "Ivan is washing himself."
    ],
    "answer": "Ivan is washing the car.",
@@ -1304,7 +1308,7 @@
    "kind": "meaning",
    "prompt": "Ana se budi.",
    "options": [
-    "I'm waking up.",
+    "Ana is getting dressed.",
     "Ana is waking up.",
     "Ana is waking Goran up."
    ],
@@ -1405,7 +1409,7 @@
    "prompt": "Ana budi Gorana.",
    "options": [
     "Ana is waking Goran up.",
-    "Ana is waking up.",
+    "Ana is dressing Goran.",
     "Goran is waking Ana up."
    ],
    "answer": "Ana is waking Goran up.",
@@ -1559,7 +1563,7 @@
    "options": [
     "I'm waking up.",
     "She's waking up.",
-    "Ana is waking up."
+    "We're waking up."
    ],
    "answer": "I'm waking up.",
    "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
@@ -1711,7 +1715,7 @@
    "options": [
     "Ana is dressing Goran.",
     "Ana is getting dressed.",
-    "Ivana is getting dressed."
+    "Ana is waking up."
    ],
    "answer": "Ana is getting dressed.",
    "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
@@ -1809,6 +1813,7 @@
    "kind": "meaning",
    "prompt": "Ana oblači Gorana.",
    "options": [
+    "Goran is entertaining Ana.",
     "Ana is entertaining Goran.",
     "Goran is dressing Ana.",
     "Ana is dressing Goran."
@@ -1925,8 +1930,8 @@
    "prompt": "Ana oblači majicu.",
    "options": [
     "Ana is putting on a T-shirt.",
-    "Ana rarely washes.",
-    "Ana often washes."
+    "Ana is washing a T-shirt.",
+    "Ana is getting dressed."
    ],
    "answer": "Ana is putting on a T-shirt.",
    "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
@@ -2023,11 +2028,12 @@
    "prompt": "Danas se brijem.",
    "options": [
     "She's shaving today.",
+    "I'm shaving tomorrow.",
     "She's shaving tomorrow.",
     "I'm shaving today."
    ],
    "answer": "I'm shaving today.",
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2044,7 +2050,7 @@
     "me"
    ],
    "answer": "se",
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2060,7 +2066,7 @@
    "answers": [
     "Danas se brijem."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2081,7 +2087,7 @@
    "answers": [
     "Danas se brijem."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2105,7 +2111,7 @@
     "Ja se danas brijem.",
     "Ja se brijem danas."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2125,7 +2131,7 @@
    "answers": [
     "Danas se brijem."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2142,7 +2148,7 @@
     "Ja se danas brijem.",
     "Ja se brijem danas."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2155,7 +2161,7 @@
    "answers": [
     "Danas se brijem."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2168,7 +2174,7 @@
    "answers": [
     "Danas se brijem"
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2180,12 +2186,13 @@
    "kind": "meaning",
    "prompt": "Ivan se budi.",
    "options": [
-    "Ivan is washing.",
+    "Ivan isn't washing.",
     "Ivan is waking up.",
-    "Ivan isn't waking up."
+    "Ivan isn't waking up.",
+    "Ivan is washing."
    ],
    "answer": "Ivan is waking up.",
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2207,7 +2214,7 @@
     "Ivan se budi.",
     "Budi se Ivan."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2227,7 +2234,7 @@
    "answers": [
     "Ivan se budi."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2242,7 +2249,7 @@
     "Ivan se budi.",
     "Budi se Ivan."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2255,7 +2262,7 @@
    "answers": [
     "Ivan se budi."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2268,7 +2275,7 @@
    "answers": [
     "Ivan se budi"
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2280,12 +2287,13 @@
    "kind": "meaning",
    "prompt": "Ana se često pere.",
    "options": [
-    "Ana often washes.",
     "Ana rarely washes.",
-    "Ivana often washes."
+    "Ana often gets dressed.",
+    "Ana often washes.",
+    "Ana rarely gets dressed."
    ],
    "answer": "Ana often washes.",
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2308,7 +2316,7 @@
     "Ana se pere često.",
     "Često se Ana pere."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2328,7 +2336,7 @@
    "answers": [
     "Ana se često pere."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2344,7 +2352,7 @@
     "Ana se pere često.",
     "Često se Ana pere."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2357,7 +2365,7 @@
    "answers": [
     "Ana se često pere."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2370,7 +2378,7 @@
    "answers": [
     "Ana se često pere"
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2383,9 +2391,10 @@
    "kind": "meaning",
    "prompt": "Sutra se vraćam.",
    "options": [
+    "She's coming back tomorrow.",
     "She's coming back today.",
     "I'm coming back tomorrow.",
-    "She's coming back tomorrow."
+    "I'm coming back today."
    ],
    "answer": "I'm coming back tomorrow.",
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
@@ -2494,11 +2503,12 @@
    "prompt": "Ne brijem se.",
    "options": [
     "I'm shaving.",
-    "I'm not shaving.",
-    "She's not shaving."
+    "She's not shaving.",
+    "She's shaving.",
+    "I'm not shaving."
    ],
    "answer": "I'm not shaving.",
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2521,7 +2531,7 @@
     "Ne brijem se.",
     "Ja se ne brijem."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2542,7 +2552,7 @@
    "answers": [
     "Ne brijem se."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2558,7 +2568,7 @@
     "Ne brijem se.",
     "Ja se ne brijem."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2572,7 +2582,7 @@
    "answers": [
     "Ne brijem se."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2586,7 +2596,7 @@
    "answers": [
     "Ne brijem se"
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2599,12 +2609,13 @@
    "kind": "meaning",
    "prompt": "Goran se ne brije.",
    "options": [
-    "I'm shaving.",
+    "Goran is shaving.",
+    "Goran isn't washing.",
     "Goran isn't shaving.",
-    "Goran is shaving."
+    "Goran is washing."
    ],
    "answer": "Goran isn't shaving.",
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2627,7 +2638,7 @@
     "Goran se ne brije.",
     "Ne brije se Goran."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2648,7 +2659,7 @@
    "answers": [
     "Goran se ne brije."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2664,7 +2675,7 @@
     "Goran se ne brije.",
     "Ne brije se Goran."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2678,7 +2689,7 @@
    "answers": [
     "Goran se ne brije."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2692,7 +2703,7 @@
    "answers": [
     "Goran se ne brije"
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2705,12 +2716,13 @@
    "kind": "meaning",
    "prompt": "Ivan se ne budi.",
    "options": [
-    "Ivan isn't waking up.",
+    "Ivan is waking up.",
     "Ivan isn't waking Ana up.",
-    "Ivan is waking up."
+    "Ivan isn't waking up.",
+    "Ivan is waking Ana up."
    ],
    "answer": "Ivan isn't waking up.",
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2733,7 +2745,7 @@
     "Ivan se ne budi.",
     "Ne budi se Ivan."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2754,7 +2766,7 @@
    "answers": [
     "Ivan se ne budi."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2770,7 +2782,7 @@
     "Ivan se ne budi.",
     "Ne budi se Ivan."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2784,7 +2796,7 @@
    "answers": [
     "Ivan se ne budi."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2798,7 +2810,7 @@
    "answers": [
     "Ivan se ne budi"
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2811,12 +2823,12 @@
    "kind": "meaning",
    "prompt": "Skoro nikad se ne brijem.",
    "options": [
-    "Ivan is going back to Split.",
+    "I almost always shave.",
     "I almost never shave.",
-    "Ivan is going back to Zagreb."
+    "I always shave."
    ],
    "answer": "I almost never shave.",
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2841,7 +2853,7 @@
     "Skoro se nikad ne brijem.",
     "Ja se skoro nikad ne brijem."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2863,7 +2875,7 @@
    "answers": [
     "Skoro nikad se ne brijem."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2889,7 +2901,7 @@
     "Gotovo se nikada ne brijem.",
     "Ja se gotovo nikada ne brijem."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2903,7 +2915,7 @@
    "answers": [
     "Skoro nikad se ne brijem."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2917,7 +2929,7 @@
    "answers": [
     "Skoro nikad se ne brijem"
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -2928,7 +2940,7 @@
    "kind": "meaning",
    "prompt": "Zovem se Goran.",
    "options": [
-    "My name is Luka.",
+    "My name isn't Goran.",
     "I'm calling Goran.",
     "My name is Goran."
    ],
@@ -3027,8 +3039,8 @@
    "kind": "meaning",
    "prompt": "Zovem Ivana.",
    "options": [
-    "Ivan is going back to Zagreb.",
-    "Ivan is going back to Split.",
+    "My name is Ivan.",
+    "She's calling Ivan.",
     "I'm calling Ivan."
    ],
    "answer": "I'm calling Ivan.",
@@ -3170,7 +3182,7 @@
    "kind": "meaning",
    "prompt": "Ona se zove Ivana.",
    "options": [
-    "Her name is Ana.",
+    "His name is Ivana.",
     "She's calling Ivana.",
     "Her name is Ivana."
    ],
@@ -3275,7 +3287,7 @@
    "kind": "meaning",
    "prompt": "Zovem se Ana.",
    "options": [
-    "My name is Ivana.",
+    "Her name is Ana.",
     "I'm calling Ana.",
     "My name is Ana."
    ],
@@ -3426,7 +3438,7 @@
    "prompt": "Ana se vraća.",
    "options": [
     "Ana is returning a book.",
-    "I'm coming back tomorrow.",
+    "Ana is leaving.",
     "Ana is coming back."
    ],
    "answer": "Ana is coming back.",
@@ -3525,9 +3537,9 @@
    "kind": "meaning",
    "prompt": "Ana vraća knjigu.",
    "options": [
-    "Ivana is returning a book.",
+    "Ana is coming back.",
     "Ana is returning a book.",
-    "Ivana is returning a letter."
+    "Ana is returning a letter."
    ],
    "answer": "Ana is returning a book.",
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
@@ -3625,7 +3637,7 @@
    "options": [
     "Ana is entertaining Goran.",
     "Ana is having fun.",
-    "We're having fun."
+    "Ana is getting dressed."
    ],
    "answer": "Ana is having fun.",
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
@@ -3724,9 +3736,10 @@
    "kind": "meaning",
    "prompt": "Uskoro se vraćam.",
    "options": [
+    "She's leaving soon.",
     "I'm coming back soon.",
     "I'm leaving soon.",
-    "She's leaving soon."
+    "She's coming back soon."
    ],
    "answer": "I'm coming back soon.",
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
@@ -3831,9 +3844,9 @@
    "kind": "meaning",
    "prompt": "Zabavljamo se.",
    "options": [
-    "She's not having fun.",
+    "She's having fun.",
     "We're having fun.",
-    "I'm not having fun."
+    "I'm having fun."
    ],
    "answer": "We're having fun.",
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
@@ -3983,7 +3996,7 @@
    "kind": "meaning",
    "prompt": "Juha se kuha.",
    "options": [
-    "Ana is cooking meat.",
+    "The soup is eating.",
     "The soup is cooking.",
     "Ana is cooking soup."
    ],
@@ -4078,8 +4091,8 @@
    "prompt": "Prozor se otvara.",
    "options": [
     "The window is opening.",
-    "The pizza is roasting.",
-    "The meat is roasting."
+    "The window is closing.",
+    "Goran is opening the window."
    ],
    "answer": "The window is opening.",
    "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
@@ -4172,8 +4185,8 @@
    "prompt": "Goran otvara prozor.",
    "options": [
     "Goran is opening the window.",
-    "Marko is opening the window.",
-    "The window is opening."
+    "Goran is washing the window.",
+    "Goran is closing the window."
    ],
    "answer": "Goran is opening the window.",
    "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
@@ -4264,7 +4277,7 @@
    "prompt": "Kava se kuha.",
    "options": [
     "The coffee is brewing.",
-    "I'm making juice.",
+    "The beer is brewing.",
     "I'm making coffee."
    ],
    "answer": "The coffee is brewing.",
@@ -4357,7 +4370,7 @@
    "kind": "meaning",
    "prompt": "Meso se peče.",
    "options": [
-    "We're roasting a fish.",
+    "The pizza is roasting.",
     "The meat is roasting.",
     "The soup is cooking."
    ],
@@ -4451,9 +4464,10 @@
    "kind": "meaning",
    "prompt": "Ana igra šah.",
    "options": [
-    "Ana plays football.",
-    "Ivana plays chess.",
-    "Ana plays chess."
+    "Ana is watching chess.",
+    "Ana is watching football.",
+    "Ana plays chess.",
+    "Ana plays football."
    ],
    "answer": "Ana plays chess.",
    "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
@@ -4596,8 +4610,9 @@
    "prompt": "Ivan igra košarku.",
    "options": [
     "Ivan plays basketball.",
-    "I'm calling Ivan.",
-    "Ivan plays football."
+    "Ivan is watching basketball.",
+    "Ivan plays football.",
+    "Ivan is watching football."
    ],
    "answer": "Ivan plays basketball.",
    "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
@@ -4719,9 +4734,9 @@
    "kind": "meaning",
    "prompt": "Goran se igra.",
    "options": [
-    "We're playing.",
+    "Goran is shaving.",
     "Goran is playing.",
-    "I'm playing."
+    "Goran plays chess."
    ],
    "answer": "Goran is playing.",
    "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
@@ -4813,9 +4828,10 @@
    "kind": "meaning",
    "prompt": "Igram nogomet.",
    "options": [
-    "Ana is putting on a T-shirt.",
+    "I'm watching football.",
     "I play football.",
-    "I'm watching football."
+    "I'm watching basketball.",
+    "I play basketball."
    ],
    "answer": "I play football.",
    "explain": "igrati takes a game: Igram šah. Without one, it's igrati se: Goran se igra."
@@ -4904,8 +4920,8 @@
    "kind": "meaning",
    "prompt": "Igramo šah.",
    "options": [
-    "She's playing.",
-    "I'm playing.",
+    "She's playing chess.",
+    "I'm playing chess.",
     "We're playing chess."
    ],
    "answer": "We're playing chess.",
@@ -5048,9 +5064,10 @@
    "kind": "meaning",
    "prompt": "Ne zabavljam se.",
    "options": [
-    "I'm having fun.",
+    "She's having fun.",
+    "She's not having fun.",
     "I'm not having fun.",
-    "She's not having fun."
+    "I'm having fun."
    ],
    "answer": "I'm not having fun.",
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
@@ -5154,9 +5171,10 @@
    "kind": "meaning",
    "prompt": "Ana zabavlja Gorana.",
    "options": [
-    "Ana is having fun.",
+    "Ana is dressing Goran.",
     "Ana is entertaining Goran.",
-    "Ana is dressing Goran."
+    "Goran is dressing Ana.",
+    "Goran is entertaining Ana."
    ],
    "answer": "Ana is entertaining Goran.",
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
@@ -5257,9 +5275,10 @@
    "kind": "meaning",
    "prompt": "Juha se hladi.",
    "options": [
-    "The fish is cooking.",
+    "The soup is cooking.",
+    "The bread is cooking.",
     "The soup is cooling.",
-    "The soup is cooking."
+    "The bread is cooling."
    ],
    "answer": "The soup is cooling.",
    "explain": "If something happens on its own, add se: Juha se kuha. Prozor se otvara."
@@ -5357,8 +5376,8 @@
    "kind": "meaning",
    "prompt": "Igram se.",
    "options": [
-    "I'm playing chess.",
-    "We're playing chess.",
+    "She's playing.",
+    "I play football.",
     "I'm playing."
    ],
    "answer": "I'm playing.",
@@ -5456,12 +5475,13 @@
    "kind": "meaning",
    "prompt": "Danas se ne brijem.",
    "options": [
+    "She's not shaving today.",
+    "She's shaving today.",
     "I'm shaving today.",
-    "I'm not shaving today.",
-    "She's not shaving today."
+    "I'm not shaving today."
    ],
    "answer": "I'm not shaving today.",
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -5485,7 +5505,7 @@
     "Danas se ne brijem.",
     "Ne brijem se danas."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -5507,7 +5527,7 @@
    "answers": [
     "Danas se ne brijem."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -5526,7 +5546,7 @@
     "Ja se danas ne brijem.",
     "Ja se ne brijem danas."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -5541,7 +5561,7 @@
    "answers": [
     "Danas se ne brijem."
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -5556,7 +5576,7 @@
    "answers": [
     "Danas se ne brijem"
    ],
-   "explain": "se takes the second place: Ana se pere. Danas se brijem."
+   "explain": "se takes the second place: Ana se pere. ne and its verb count as one word: Ne brijem se."
   },
   {
    "points": [
@@ -5734,9 +5754,10 @@
    "kind": "meaning",
    "prompt": "Kada se vraćaš?",
    "options": [
-    "When are you coming back?",
     "When are you leaving?",
-    "I'm coming back tomorrow."
+    "Why are you coming back?",
+    "When are you coming back?",
+    "Why are you leaving?"
    ],
    "answer": "When are you coming back?",
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
@@ -5866,7 +5887,7 @@
    "options": [
     "What's your name?",
     "How are you?",
-    "My name is Goran."
+    "What's her name?"
    ],
    "answer": "What's your name?",
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."
@@ -5990,8 +6011,9 @@
    "prompt": "Tata pere auto svaki dan.",
    "options": [
     "Grandma washes the car every day.",
-    "Dad washes every day.",
-    "Dad washes the car every day."
+    "Dad washes the car every day.",
+    "Grandma washes every day.",
+    "Dad washes every day."
    ],
    "answer": "Dad washes the car every day.",
    "explain": "Washing, shaving, waking or dressing yourself needs se: Brijem se."
@@ -6090,7 +6112,7 @@
    "kind": "meaning",
    "prompt": "Pečemo ribu.",
    "options": [
-    "The bread is roasting.",
+    "I'm roasting a fish.",
     "We're roasting a fish.",
     "The fish is roasting."
    ],
@@ -6243,9 +6265,9 @@
    "kind": "meaning",
    "prompt": "Ivan se vraća u Zagreb.",
    "options": [
-    "Ivan is going back to Split.",
+    "Ivan is leaving Zagreb.",
     "Ivan is going back to Zagreb.",
-    "Ivan is leaving for Zagreb."
+    "Ivan is coming back from Zagreb."
    ],
    "answer": "Ivan is going back to Zagreb.",
    "explain": "With se, some verbs change their meaning: zvati se (be called), vraćati se (come back), zabavljati se (have fun)."

@@ -296,13 +296,14 @@ final class ContentTests: XCTestCase {
         }
     }
 
-    func testLearnStepsCloseWithAMatchRound() throws {
+    func testWordsAreMatchedBeforeYouWriteThem() throws {
         let chapters = try loadChapters()
         let vocabulary = Vocabulary(chapters: chapters)
         let chapter = try XCTUnwrap(chapters.first { $0.number == 3 })
         let lesson = LessonPlanner.lesson(chapter: chapter, step: 0, seed: 3, vocabulary: vocabulary)
-        let match = try XCTUnwrap(lesson.last)
-        XCTAssertEqual(match.type, .match)
+        let match = try XCTUnwrap(lesson.first { $0.type == .match })
+        let written = try XCTUnwrap(lesson.firstIndex { $0.phase > 0 })
+        XCTAssertLessThan(try XCTUnwrap(lesson.firstIndex(of: match)), written)
         let pairs = try XCTUnwrap(match.pairs)
         XCTAssertTrue((4...5).contains(pairs.count))
         XCTAssertEqual(Set(pairs.map { $0[1] }).count, pairs.count, "meanings are unique")

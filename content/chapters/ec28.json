@@ -684,8 +684,9 @@
    "prompt": "Tko je bio ovdje?",
    "options": [
     "Who was singing?",
-    "Who is here?",
-    "Who was here?"
+    "Who was here?",
+    "Who is singing?",
+    "Who is here?"
    ],
    "answer": "Who was here?",
    "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
@@ -833,9 +834,10 @@
    "kind": "meaning",
    "prompt": "Tko je pjevao?",
    "options": [
+    "Who was singing?",
+    "Who is dancing?",
     "Who was dancing?",
-    "Who is singing?",
-    "Who was singing?"
+    "Who is singing?"
    ],
    "answer": "Who was singing?",
    "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
@@ -1124,8 +1126,8 @@
    "prompt": "Tko je jeo moj kolač?",
    "options": [
     "Who's been eating my cake?",
-    "Who's singing there?",
-    "Who's dancing there?"
+    "Who's going to eat my cake?",
+    "Who's been cooking my cake?"
    ],
    "answer": "Who's been eating my cake?",
    "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
@@ -1275,9 +1277,10 @@
    "kind": "meaning",
    "prompt": "Što je to bilo?",
    "options": [
+    "What is happening yesterday?",
     "What was that?",
-    "Who was singing?",
-    "Who was dancing?"
+    "What is that?",
+    "What was happening yesterday?"
    ],
    "answer": "What was that?",
    "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
@@ -1434,7 +1437,8 @@
    "prompt": "Što je bilo na stolu?",
    "options": [
     "Who was on the table?",
-    "What was that?",
+    "Who was under the table?",
+    "What was under the table?",
     "What was on the table?"
    ],
    "answer": "What was on the table?",
@@ -1592,9 +1596,9 @@
    "kind": "meaning",
    "prompt": "Što te je boljelo?",
    "options": [
-    "What are you laughing about? (to a friend)",
+    "What were you doing? (to a friend)",
     "What was hurting? (to a friend)",
-    "What are you crying about? (to a friend)"
+    "What hurts? (to a friend)"
    ],
    "answer": "What was hurting? (to a friend)",
    "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
@@ -1750,7 +1754,8 @@
    "prompt": "Koga si čekala?",
    "options": [
     "Who was waiting for you? (to a woman)",
-    "Who were you listening to? (to a woman)",
+    "Who was looking for you? (to a woman)",
+    "Who were you looking for? (to a woman)",
     "Who were you waiting for? (to a woman)"
    ],
    "answer": "Who were you waiting for? (to a woman)",
@@ -1910,7 +1915,7 @@
    "prompt": "Koga je Ana vidjela?",
    "options": [
     "Who did Ana see?",
-    "Who did Ivana see?",
+    "Who did Ana call?",
     "Who saw Ana?"
    ],
    "answer": "Who did Ana see?",
@@ -2056,8 +2061,8 @@
    "prompt": "Tko je vidio Anu?",
    "options": [
     "Who saw Ana?",
-    "Who was listening to Ana?",
-    "Who was waiting for Ana?"
+    "Who called Ana?",
+    "Who did Ana see?"
    ],
    "answer": "Who saw Ana?",
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
@@ -2210,7 +2215,7 @@
    "options": [
     "Who wrote to you? (to a man)",
     "Who did you write to? (to a man)",
-    "Who are you helping? (to a friend)"
+    "Who did you call? (to a man)"
    ],
    "answer": "Who did you write to? (to a man)",
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
@@ -2356,7 +2361,7 @@
    "prompt": "Kome pomažeš?",
    "options": [
     "Who are you helping? (to a friend)",
-    "Who was helping you? (to a friend)",
+    "Who are you waiting for? (to a friend)",
     "Who is helping you? (to a friend)"
    ],
    "answer": "Who are you helping? (to a friend)",
@@ -2502,6 +2507,7 @@
    "options": [
     "Who is that letter from?",
     "Who is that letter for?",
+    "Who is this message for?",
     "Who is this message from?"
    ],
    "answer": "Who is that letter from?",
@@ -2815,9 +2821,10 @@
    "kind": "meaning",
    "prompt": "Kod koga spavaš?",
    "options": [
-    "Who is sleeping at your place? (to a friend)",
     "Whose place are you studying at? (to a friend)",
-    "Whose place are you sleeping at? (to a friend)"
+    "Who is studying at your place? (to a friend)",
+    "Whose place are you sleeping at? (to a friend)",
+    "Who is sleeping at your place? (to a friend)"
    ],
    "answer": "Whose place are you sleeping at? (to a friend)",
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
@@ -2968,7 +2975,7 @@
    "kind": "meaning",
    "prompt": "Kod koga je moj ključ?",
    "options": [
-    "Who is this present for?",
+    "Who has my phone?",
     "Who has my key?",
     "Who is my key for?"
    ],
@@ -3126,7 +3133,7 @@
    "kind": "meaning",
    "prompt": "Čega se bojiš?",
    "options": [
-    "What are you afraid of, the dog or the cat? (to a friend)",
+    "What are you crying about? (to a friend)",
     "Who is afraid of you? (to a friend)",
     "What are you afraid of? (to a friend)"
    ],
@@ -3270,9 +3277,10 @@
    "kind": "meaning",
    "prompt": "Od čega je ova juha?",
    "options": [
-    "What is this soup made of?",
     "Who is this soup from?",
-    "Who is this salad from?"
+    "Who is this meat from?",
+    "What is this soup made of?",
+    "What is this meat made of?"
    ],
    "answer": "What is this soup made of?",
    "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
@@ -3418,9 +3426,10 @@
    "kind": "meaning",
    "prompt": "Od čega je taj stol?",
    "options": [
-    "What was that?",
-    "Who is that table for?",
-    "What is that table made of?"
+    "What is this soup made of?",
+    "What is that table made of?",
+    "Who is this soup for?",
+    "Who is that table for?"
    ],
    "answer": "What is that table made of?",
    "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
@@ -3567,9 +3576,10 @@
    "kind": "meaning",
    "prompt": "Zbog čega plačeš?",
    "options": [
-    "Who are you crying for? (to a friend)",
+    "What are you laughing about? (to a friend)",
     "Who are you laughing for? (to a friend)",
-    "What are you crying about? (to a friend)"
+    "What are you crying about? (to a friend)",
+    "Who are you crying for? (to a friend)"
    ],
    "answer": "What are you crying about? (to a friend)",
    "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
@@ -3714,7 +3724,7 @@
    "prompt": "Što to radiš?",
    "options": [
     "What do you do? (to a friend)",
-    "What are you reading there? (to a friend)",
+    "What are you afraid of? (to a friend)",
     "What are you doing there? (to a friend)"
    ],
    "answer": "What are you doing there? (to a friend)",
@@ -3861,9 +3871,10 @@
    "kind": "meaning",
    "prompt": "Tko to pjeva?",
    "options": [
-    "What is he singing there?",
     "What is he dancing there?",
-    "Who's singing there?"
+    "Who's singing there?",
+    "Who's dancing there?",
+    "What is he singing there?"
    ],
    "answer": "Who's singing there?",
    "explain": "A little to after the question word means there, right now: Što to radiš? And Što se događa? is what's going on?"
@@ -4009,7 +4020,7 @@
    "options": [
     "What did you read there? (to a man)",
     "What are you reading there? (to a friend)",
-    "What are you doing there? (to a friend)"
+    "What are you writing there? (to a friend)"
    ],
    "answer": "What are you reading there? (to a friend)",
    "explain": "A little to after the question word means there, right now: Što to radiš? And Što se događa? is what's going on?"
@@ -4158,7 +4169,7 @@
    "prompt": "Što to pas jede?",
    "options": [
     "Who is feeding the dog there?",
-    "What's happening?",
+    "What's the dog cooking there?",
     "What's the dog eating there?"
    ],
    "answer": "What's the dog eating there?",
@@ -4312,7 +4323,7 @@
    "options": [
     "What was happening?",
     "What's happening?",
-    "What's happening outside?"
+    "Who is coming?"
    ],
    "answer": "What's happening?",
    "explain": "A little to after the question word means there, right now: Što to radiš? And Što se događa? is what's going on?"
@@ -4464,9 +4475,10 @@
    "kind": "meaning",
    "prompt": "Što se ovdje događa?",
    "options": [
-    "What's happening here?",
     "Who's here?",
-    "What's happening?"
+    "Who's outside?",
+    "What's happening here?",
+    "What's happening outside?"
    ],
    "answer": "What's happening here?",
    "explain": "A little to after the question word means there, right now: Što to radiš? And Što se događa? is what's going on?"
@@ -4630,7 +4642,7 @@
    "options": [
     "What was happening yesterday?",
     "What's happening tomorrow?",
-    "What was that?"
+    "What was happening last night?"
    ],
    "answer": "What was happening yesterday?",
    "explain": "A little to after the question word means there, right now: Što to radiš? And Što se događa? is what's going on?"
@@ -4940,9 +4952,10 @@
    "kind": "meaning",
    "prompt": "Kamo da idemo?",
    "options": [
+    "When should we go?",
+    "Where are we going?",
     "Where should we go?",
-    "Should I come tomorrow?",
-    "Should I come today?"
+    "When are we going?"
    ],
    "answer": "Where should we go?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
@@ -5085,8 +5098,8 @@
    "prompt": "Što da radim?",
    "options": [
     "What should I do?",
-    "What should I cook, soup or fish?",
-    "What should I cook, fruit or fish?"
+    "What am I doing?",
+    "What should I cook?"
    ],
    "answer": "What should I do?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
@@ -5232,7 +5245,7 @@
    "options": [
     "Who should I ask?",
     "Who is asking me?",
-    "Who should we wait for?"
+    "Who should I wait for?"
    ],
    "answer": "Who should I ask?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
@@ -5536,8 +5549,8 @@
    "prompt": "Da čekamo?",
    "options": [
     "Should we wait?",
-    "Should I make beer?",
-    "Should I make coffee?"
+    "Should we go?",
+    "Yes, we're waiting."
    ],
    "answer": "Should we wait?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
@@ -5689,7 +5702,7 @@
    "prompt": "Da kuham kavu?",
    "options": [
     "Yes, I'm making coffee.",
-    "Yes, I'm making water.",
+    "Should I make beer?",
     "Should I make coffee?"
    ],
    "answer": "Should I make coffee?",
@@ -5845,8 +5858,8 @@
    "kind": "meaning",
    "prompt": "Tko ti je pomagao?",
    "options": [
-    "What are you crying about? (to a friend)",
-    "What are you laughing about? (to a friend)",
+    "Who were you helping? (to a man)",
+    "Who is helping you? (to a friend)",
     "Who was helping you? (to a friend)"
    ],
    "answer": "Who was helping you? (to a friend)",
@@ -6000,7 +6013,7 @@
    "options": [
     "Who didn't sleep?",
     "Who isn't sleeping?",
-    "Who saw Ana?"
+    "Who didn't work?"
    ],
    "answer": "Who didn't sleep?",
    "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
@@ -6152,8 +6165,9 @@
    "kind": "meaning",
    "prompt": "Od koga je ova poruka?",
    "options": [
+    "Who is that letter from?",
     "Who is this message for?",
-    "Who is this present for?",
+    "Who is that letter for?",
     "Who is this message from?"
    ],
    "answer": "Who is this message from?",
@@ -6316,7 +6330,7 @@
    "kind": "meaning",
    "prompt": "Kome šalješ to pismo?",
    "options": [
-    "Who are you helping? (to a friend)",
+    "Who are you writing that letter to? (to a friend)",
     "Who is sending you that letter? (to a friend)",
     "Who are you sending that letter to? (to a friend)"
    ],
@@ -6475,7 +6489,7 @@
    "prompt": "Čega se Fleka boji?",
    "options": [
     "What is Fleka afraid of?",
-    "What was on the table?",
+    "What does Fleka like?",
     "Who is afraid of Fleka?"
    ],
    "answer": "What is Fleka afraid of?",
@@ -6630,8 +6644,9 @@
    "kind": "meaning",
    "prompt": "Što se događa vani?",
    "options": [
-    "What's the dog cooking there?",
-    "What's the dog eating there?",
+    "What's happening here?",
+    "Who's here?",
+    "Who's outside?",
     "What's happening outside?"
    ],
    "answer": "What's happening outside?",
@@ -6778,8 +6793,9 @@
    "kind": "meaning",
    "prompt": "Što da ti kuham za ručak?",
    "options": [
-    "What should I cook you for supper? (to a friend)",
+    "What are you cooking me for supper? (to a friend)",
     "What are you cooking me for lunch? (to a friend)",
+    "What should I cook you for supper? (to a friend)",
     "What should I cook you for lunch? (to a friend)"
    ],
    "answer": "What should I cook you for lunch? (to a friend)",
@@ -6914,7 +6930,7 @@
    "options": [
     "Who should we wait for?",
     "Who is waiting for us?",
-    "Should we wait?"
+    "Who should we call?"
    ],
    "answer": "Who should we wait for?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
@@ -7065,7 +7081,7 @@
    "kind": "meaning",
    "prompt": "Da ti pomažem?",
    "options": [
-    "What should I cook you for lunch? (to a friend)",
+    "Can you help me? (to a friend)",
     "Yes, I'm helping you. (to a friend)",
     "Should I help you? (to a friend)"
    ],
@@ -7227,9 +7243,10 @@
    "kind": "meaning",
    "prompt": "Što da kuham, juhu ili ribu?",
    "options": [
-    "What am I cooking, soup or fish?",
+    "What am I cooking, fruit or fish?",
     "What should I cook, soup or fish?",
-    "What should I cook, fruit or fish?"
+    "What should I cook, fruit or fish?",
+    "What am I cooking, soup or fish?"
    ],
    "answer": "What should I cook, soup or fish?",
    "explain": "**ili** is *or*."
@@ -7384,8 +7401,8 @@
    "kind": "meaning",
    "prompt": "Da čekamo ili da idemo doma?",
    "options": [
-    "What should I cook, soup or fish?",
-    "What should I cook, fruit or fish?",
+    "Are we waiting, or are we at home?",
+    "Should we eat or go home?",
     "Should we wait or go home?"
    ],
    "answer": "Should we wait or go home?",
@@ -7545,9 +7562,9 @@
    "kind": "meaning",
    "prompt": "Čega se bojiš, psa ili mačke?",
    "options": [
-    "What are you crying about? (to a friend)",
+    "Who is afraid of you, the dog or the cat? (to a friend)",
     "What are you afraid of, the dog or the cat? (to a friend)",
-    "What are you laughing about? (to a friend)"
+    "Who do you like, the dog or the cat? (to a friend)"
    ],
    "answer": "What are you afraid of, the dog or the cat? (to a friend)",
    "explain": "**ili** is *or*."
