@@ -844,7 +844,7 @@
    "options": [
     "Ana is singing for Ivan.",
     "Ana and Ivan are singing.",
-    "Ana is dancing for Ivan."
+    "Ana and Ivan are dancing."
    ],
    "answer": "Ana and Ivan are singing.",
    "explain": "For they, -a becomes -aju, -i becomes -e, and -e becomes -u: pjevaju, rade, piju."
@@ -988,9 +988,10 @@
    "kind": "meaning",
    "prompt": "Mama i tata gledaju televiziju.",
    "options": [
+    "Mom and Dad are watching TV.",
     "Grandma and Dad are watching TV.",
-    "Mom is watching TV.",
-    "Mom and Dad are watching TV."
+    "Grandma is watching TV.",
+    "Mom is watching TV."
    ],
    "answer": "Mom and Dad are watching TV.",
    "explain": "For they, -a becomes -aju, -i becomes -e, and -e becomes -u: pjevaju, rade, piju."
@@ -1139,8 +1140,9 @@
    "prompt": "Čekaju nas.",
    "options": [
     "They're waiting for us.",
-    "We're listening to them.",
-    "We're waiting for them."
+    "We're waiting for them.",
+    "They're looking for us.",
+    "We're looking for them."
    ],
    "answer": "They're waiting for us.",
    "explain": "For they, -a becomes -aju, -i becomes -e, and -e becomes -u: pjevaju, rade, piju."
@@ -1282,7 +1284,8 @@
    "kind": "meaning",
    "prompt": "Goran i Luka igraju nogomet.",
    "options": [
-    "Marko and Luka are playing football.",
+    "Goran and Luka are playing basketball.",
+    "Goran and Luka are watching basketball.",
     "Goran and Luka are watching football.",
     "Goran and Luka are playing football."
    ],
@@ -1431,9 +1434,10 @@
    "kind": "meaning",
    "prompt": "Imaju novi auto.",
    "options": [
-    "They have a new car.",
     "He has a new car.",
-    "He has an old car."
+    "They have a new car.",
+    "He has an old car.",
+    "They have an old car."
    ],
    "answer": "They have a new car.",
    "explain": "For they, -a becomes -aju, -i becomes -e, and -e becomes -u: pjevaju, rade, piju."
@@ -1583,7 +1587,8 @@
    "kind": "meaning",
    "prompt": "Ne poznaju Anu.",
    "options": [
-    "They don't know each other.",
+    "They don't see Ana.",
+    "Ana doesn't see them.",
     "Ana doesn't know them.",
     "They don't know Ana."
    ],
@@ -1739,9 +1744,10 @@
    "kind": "meaning",
    "prompt": "Mama i tata rade.",
    "options": [
-    "Mom and Dad are sleeping.",
     "Mom and Dad are working.",
-    "Grandma and Dad are sleeping."
+    "Grandma and Dad are sleeping.",
+    "Grandma and Dad are working.",
+    "Mom and Dad are sleeping."
    ],
    "answer": "Mom and Dad are working.",
    "explain": "For they, -a becomes -aju, -i becomes -e, and -e becomes -u: pjevaju, rade, piju."
@@ -1895,7 +1901,7 @@
    "prompt": "Ana i Ivan uče njemački.",
    "options": [
     "Ana and Ivan speak German.",
-    "I miss Ana and Ivan.",
+    "Ana and Ivan are singing.",
     "Ana and Ivan are learning German."
    ],
    "answer": "Ana and Ivan are learning German.",
@@ -2053,8 +2059,9 @@
    "prompt": "Uvijek piju kavu.",
    "options": [
     "They always drink coffee.",
-    "We always drink beer.",
-    "We always drink coffee."
+    "They always drink beer.",
+    "We always drink coffee.",
+    "We always drink beer."
    ],
    "answer": "They always drink coffee.",
    "explain": "For they, -a becomes -aju, -i becomes -e, and -e becomes -u: pjevaju, rade, piju."
@@ -2210,6 +2217,7 @@
    "options": [
     "We're going to the beach today.",
     "We're going to the beach tomorrow.",
+    "They're going to the beach tomorrow.",
     "They're going to the beach today."
    ],
    "answer": "They're going to the beach today.",
@@ -2369,8 +2377,8 @@
    "kind": "meaning",
    "prompt": "Žive u Njemačkoj.",
    "options": [
-    "They always drink beer.",
-    "They always drink coffee.",
+    "They work in Germany.",
+    "She lives in Germany.",
     "They live in Germany."
    ],
    "answer": "They live in Germany.",
@@ -2525,9 +2533,10 @@
    "kind": "meaning",
    "prompt": "Volim jabuke.",
    "options": [
+    "She likes apples.",
     "I like apples.",
-    "The apples are red.",
-    "I like this apple."
+    "I like this apple.",
+    "She likes this apple."
    ],
    "answer": "I like apples.",
    "explain": "In the plural, feminine and neuter nouns look like their genitive: jabuke, noći, sela, pisma."
@@ -2668,9 +2677,10 @@
    "kind": "meaning",
    "prompt": "Mačke spavaju.",
    "options": [
-    "The cat is sleeping.",
+    "The cat is studying.",
+    "The cats are studying.",
     "The cats are sleeping.",
-    "The cat is studying."
+    "The cat is sleeping."
    ],
    "answer": "The cats are sleeping.",
    "explain": "In the plural, feminine and neuter nouns look like their genitive: jabuke, noći, sela, pisma."
@@ -2810,7 +2820,7 @@
    "kind": "meaning",
    "prompt": "Ana čita knjige.",
    "options": [
-    "Ivana reads books.",
+    "Ana writes books.",
     "Ana is reading a book.",
     "Ana reads books."
    ],
@@ -2956,8 +2966,9 @@
    "prompt": "Žene plešu.",
    "options": [
     "The woman is dancing.",
-    "The women are dancing.",
-    "The woman is singing."
+    "The women are singing.",
+    "The woman is singing.",
+    "The women are dancing."
    ],
    "answer": "The women are dancing.",
    "explain": "In the plural, feminine and neuter nouns look like their genitive: jabuke, noći, sela, pisma."
@@ -3097,9 +3108,10 @@
    "kind": "meaning",
    "prompt": "Trebam karte za koncert.",
    "options": [
-    "I need new trousers.",
-    "I need a ticket for the concert.",
-    "I need tickets for the concert."
+    "I need tickets for the concert.",
+    "I have a ticket for the concert.",
+    "I have tickets for the concert.",
+    "I need a ticket for the concert."
    ],
    "answer": "I need tickets for the concert.",
    "explain": "In the plural, feminine and neuter nouns look like their genitive: jabuke, noći, sela, pisma."
@@ -3248,8 +3260,8 @@
    "prompt": "Ana piše pisma.",
    "options": [
     "Ana writes letters.",
-    "Ana and Ivan are singing.",
-    "Ana and Ivan are dancing."
+    "Ana is writing a letter.",
+    "Ana reads letters."
    ],
    "answer": "Ana writes letters.",
    "explain": "In the plural, feminine and neuter nouns look like their genitive: jabuke, noći, sela, pisma."
@@ -3401,9 +3413,10 @@
    "kind": "meaning",
    "prompt": "To su pisma od bake.",
    "options": [
+    "That's a letter from Dad.",
     "That's a letter from Grandma.",
-    "Those are letters from Grandma.",
-    "Those are letters from Dad."
+    "Those are letters from Dad.",
+    "Those are letters from Grandma."
    ],
    "answer": "Those are letters from Grandma.",
    "explain": "In the plural, feminine and neuter nouns look like their genitive: jabuke, noći, sela, pisma."
@@ -3561,8 +3574,8 @@
    "prompt": "Vidim jezera.",
    "options": [
     "I can see the lakes.",
-    "See you tomorrow!",
-    "See you today!"
+    "I can see the lake.",
+    "I can see the islands."
    ],
    "answer": "I can see the lakes.",
    "explain": "In the plural, feminine and neuter nouns look like their genitive: jabuke, noći, sela, pisma."
@@ -3712,7 +3725,7 @@
    "kind": "meaning",
    "prompt": "Ne razumijem pitanja.",
    "options": [
-    "They don't understand me.",
+    "I don't understand the words.",
     "I don't understand the questions.",
     "I don't understand the question."
    ],
@@ -3867,7 +3880,7 @@
    "kind": "meaning",
    "prompt": "Ne znam te riječi.",
    "options": [
-    "They don't know Ana.",
+    "I don't know those people.",
     "I don't know those words.",
     "I don't know that word."
    ],
@@ -4022,9 +4035,10 @@
    "kind": "meaning",
    "prompt": "Jabuke su crvene.",
    "options": [
-    "The apple is red.",
     "The apple is green.",
-    "The apples are red."
+    "The apples are red.",
+    "The apples are green.",
+    "The apple is red."
    ],
    "answer": "The apples are red.",
    "explain": "Adjectives copy the noun: -e for several feminine things (jabuke su crvene), -a for several neuter ones (jezera su duboka)."
@@ -4167,9 +4181,10 @@
    "kind": "meaning",
    "prompt": "Noći su duge.",
    "options": [
-    "The night is long.",
+    "The night is short.",
     "The nights are short.",
-    "The nights are long."
+    "The nights are long.",
+    "The night is long."
    ],
    "answer": "The nights are long.",
    "explain": "Adjectives copy the noun: -e for several feminine things (jabuke su crvene), -a for several neuter ones (jezera su duboka)."
@@ -4312,9 +4327,10 @@
    "kind": "meaning",
    "prompt": "Naše mačke su gladne.",
    "options": [
-    "Our cat is thirsty.",
+    "Our cat is hungry.",
     "Our cats are hungry.",
-    "Our cat is hungry."
+    "Our cats are thirsty.",
+    "Our cat is thirsty."
    ],
    "answer": "Our cats are hungry.",
    "explain": "Adjectives copy the noun: -e for several feminine things (jabuke su crvene), -a for several neuter ones (jezera su duboka)."
@@ -4460,9 +4476,10 @@
    "kind": "meaning",
    "prompt": "Učim nove riječi.",
    "options": [
+    "She's learning new words.",
     "I'm learning new words.",
-    "She's learning a new word.",
-    "I'm learning a new word."
+    "I'm learning a new word.",
+    "She's learning a new word."
    ],
    "answer": "I'm learning new words.",
    "explain": "Adjectives copy the noun: -e for several feminine things (jabuke su crvene), -a for several neuter ones (jezera su duboka)."
@@ -4606,7 +4623,7 @@
    "kind": "meaning",
    "prompt": "Čije su ove cipele?",
    "options": [
-    "When will we see each other?",
+    "Whose is this shoe?",
     "Where are my shoes?",
     "Whose are these shoes?"
    ],
@@ -4754,6 +4771,7 @@
    "prompt": "Jezera su duboka.",
    "options": [
     "The lake is deep.",
+    "The lake is shallow.",
     "The lakes are shallow.",
     "The lakes are deep."
    ],
@@ -4908,8 +4926,9 @@
    "prompt": "Sela su mala.",
    "options": [
     "The village is small.",
-    "The villages are small.",
-    "The villages are big."
+    "The villages are big.",
+    "The village is big.",
+    "The villages are small."
    ],
    "answer": "The villages are small.",
    "explain": "Adjectives copy the noun: -e for several feminine things (jabuke su crvene), -a for several neuter ones (jezera su duboka)."
@@ -5062,8 +5081,8 @@
    "prompt": "Ova pitanja su teška.",
    "options": [
     "These questions are difficult.",
-    "These trousers are too expensive.",
-    "These trousers are too cheap."
+    "This question is difficult.",
+    "These words are difficult."
    ],
    "answer": "These questions are difficult.",
    "explain": "Adjectives copy the noun: -e for several feminine things (jabuke su crvene), -a for several neuter ones (jezera su duboka)."
@@ -5220,6 +5239,7 @@
    "options": [
     "Your letter is short. (to a friend)",
     "Your letter is long. (to a friend)",
+    "Your letters are long. (to a friend)",
     "Your letters are short. (to a friend)"
    ],
    "answer": "Your letters are short. (to a friend)",
@@ -5376,7 +5396,7 @@
    "options": [
     "Whose glasses are these?",
     "Where are my glasses?",
-    "When will we see each other?"
+    "Where is my glass?"
    ],
    "answer": "Where are my glasses?",
    "explain": "hlače, naočale, vrata and novine are always plural: Gdje su moje naočale? Vrata su otvorena."
@@ -5667,9 +5687,10 @@
    "kind": "meaning",
    "prompt": "Tata čita novine.",
    "options": [
-    "Dad is writing the newspaper.",
+    "Dad is reading a book.",
+    "Dad is writing a book.",
     "Dad is reading the newspaper.",
-    "Dad is reading a book."
+    "Dad is writing the newspaper."
    ],
    "answer": "Dad is reading the newspaper.",
    "explain": "hlače, naočale, vrata and novine are always plural: Gdje su moje naočale? Vrata su otvorena."
@@ -5796,9 +5817,10 @@
    "kind": "meaning",
    "prompt": "Vrata su otvorena.",
    "options": [
-    "The door was closed.",
+    "The door was open.",
+    "The door is closed.",
     "The door is open.",
-    "The door was open."
+    "The door was closed."
    ],
    "answer": "The door is open.",
    "explain": "hlače, naočale, vrata and novine are always plural: Gdje su moje naočale? Vrata su otvorena."
@@ -5942,8 +5964,8 @@
    "prompt": "Ove hlače su preskupe.",
    "options": [
     "These trousers are too expensive.",
-    "I need new trousers.",
-    "I need old trousers."
+    "These trousers are too short.",
+    "These trousers are too cheap."
    ],
    "answer": "These trousers are too expensive.",
    "explain": "hlače, naočale, vrata and novine are always plural: Gdje su moje naočale? Vrata su otvorena."
@@ -6089,7 +6111,8 @@
    "kind": "meaning",
    "prompt": "Vrata su zatvorena.",
    "options": [
-    "The door was closed last night.",
+    "The window is open.",
+    "The window is closed.",
     "The door is open.",
     "The door is closed."
    ],
@@ -6234,8 +6257,9 @@
    "prompt": "Ptice su pjevale.",
    "options": [
     "The birds are singing.",
-    "The birds were singing.",
-    "The birds are dancing."
+    "The birds were dancing.",
+    "The birds are dancing.",
+    "The birds were singing."
    ],
    "answer": "The birds were singing.",
    "explain": "In the past, things copy the noun like adjectives do: Ptice su pjevale. Vrata su bila otvorena. With several people, se can be each other."
@@ -6380,9 +6404,10 @@
    "kind": "meaning",
    "prompt": "Mačke su spavale na stolu.",
    "options": [
-    "The cats were sleeping on the table.",
     "The cat was studying on the table.",
-    "The cat was sleeping on the table."
+    "The cats were sleeping on the table.",
+    "The cat was sleeping on the table.",
+    "The cats were studying on the table."
    ],
    "answer": "The cats were sleeping on the table.",
    "explain": "In the past, things copy the noun like adjectives do: Ptice su pjevale. Vrata su bila otvorena. With several people, se can be each other."
@@ -6529,9 +6554,10 @@
    "kind": "meaning",
    "prompt": "Cipele su bile skupe.",
    "options": [
-    "The shoes are expensive.",
+    "The shoes are cheap.",
+    "The shoes were expensive.",
     "The shoes were cheap.",
-    "The shoes were expensive."
+    "The shoes are expensive."
    ],
    "answer": "The shoes were expensive.",
    "explain": "In the past, things copy the noun like adjectives do: Ptice su pjevale. Vrata su bila otvorena. With several people, se can be each other."
@@ -6675,9 +6701,10 @@
    "kind": "meaning",
    "prompt": "Vrata su bila otvorena.",
    "options": [
+    "The door is open.",
     "The door is closed.",
     "The door was open.",
-    "The door is open."
+    "The door was closed."
    ],
    "answer": "The door was open.",
    "explain": "In the past, things copy the noun like adjectives do: Ptice su pjevale. Vrata su bila otvorena. With several people, se can be each other."
@@ -6821,9 +6848,10 @@
    "kind": "meaning",
    "prompt": "Jezera su bila hladna.",
    "options": [
+    "The lakes were warm.",
     "The lakes were cold.",
-    "The lakes are warm.",
-    "The lakes are cold."
+    "The lakes are cold.",
+    "The lakes are warm."
    ],
    "answer": "The lakes were cold.",
    "explain": "In the past, things copy the noun like adjectives do: Ptice su pjevale. Vrata su bila otvorena. With several people, se can be each other."
@@ -6968,9 +6996,9 @@
    "kind": "meaning",
    "prompt": "Ana i Ivan se vole.",
    "options": [
-    "Ana and Ivan are singing.",
+    "Ana loves Ivan's sister.",
     "Ana and Ivan love each other.",
-    "Ana and Ivan are dancing."
+    "Ana and Ivan love me."
    ],
    "answer": "Ana and Ivan love each other.",
    "explain": "In the past, things copy the noun like adjectives do: Ptice su pjevale. Vrata su bila otvorena. With several people, se can be each other."
@@ -7128,8 +7156,8 @@
    "kind": "meaning",
    "prompt": "Ne poznaju se.",
    "options": [
-    "Goran and Luka know each other badly.",
-    "Goran and Luka know each other well.",
+    "They don't know Ana.",
+    "They don't know him.",
     "They don't know each other."
    ],
    "answer": "They don't know each other.",
@@ -7284,7 +7312,7 @@
    "prompt": "Vidimo se sutra!",
    "options": [
     "See you tomorrow!",
-    "I can see the lakes.",
+    "See you today!",
     "See you tonight!"
    ],
    "answer": "See you tomorrow!",
@@ -7441,9 +7469,10 @@
    "kind": "meaning",
    "prompt": "Kada se vidimo?",
    "options": [
-    "When will we see each other?",
+    "Where will they see us?",
     "When will they see us?",
-    "Whose are these shoes?"
+    "When will we see each other?",
+    "Where will we see each other?"
    ],
    "answer": "When will we see each other?",
    "explain": "In the past, things copy the noun like adjectives do: Ptice su pjevale. Vrata su bila otvorena. With several people, se can be each other."
@@ -7599,7 +7628,7 @@
    "options": [
     "Goran and Luka are good friends of ours.",
     "Goran and Luka know each other well.",
-    "They don't know each other."
+    "Goran and Luka know each other badly."
    ],
    "answer": "Goran and Luka know each other well.",
    "explain": "In the past, things copy the noun like adjectives do: Ptice su pjevale. Vrata su bila otvorena. With several people, se can be each other."
@@ -7735,9 +7764,10 @@
    "kind": "meaning",
    "prompt": "Moje naočale su bile u torbi.",
    "options": [
+    "My glasses were on the bag.",
     "My glasses were in the bag.",
     "My glasses are in the bag.",
-    "The shoes were expensive."
+    "My glasses are on the bag."
    ],
    "answer": "My glasses were in the bag.",
    "explain": "In the past, things copy the noun like adjectives do: Ptice su pjevale. Vrata su bila otvorena. With several people, se can be each other."
@@ -7873,7 +7903,7 @@
    "prompt": "Ne razumiju me.",
    "options": [
     "I don't understand them.",
-    "I don't understand the questions.",
+    "They don't understand us.",
     "They don't understand me."
    ],
    "answer": "They don't understand me.",
@@ -8036,8 +8066,9 @@
    "prompt": "Anine cipele su crvene.",
    "options": [
     "Ana's shoes are red.",
-    "Ana's bag is green.",
-    "Ana's bag is red."
+    "Ana's shoes are green.",
+    "Ana's bag is red.",
+    "Ana's bag is green."
    ],
    "answer": "Ana's shoes are red.",
    "explain": "Adjectives copy the noun: -e for several feminine things (jabuke su crvene), -a for several neuter ones (jezera su duboka)."
@@ -8191,8 +8222,8 @@
    "prompt": "Nedostaju mi Ana i Ivan.",
    "options": [
     "I miss Ana and Ivan.",
-    "Ana and Ivan are singing.",
-    "Ana and Ivan are dancing."
+    "Ana and Ivan miss me.",
+    "I'm looking for Ana and Ivan."
    ],
    "answer": "I miss Ana and Ivan.",
    "explain": "For they, -a becomes -aju, -i becomes -e, and -e becomes -u: pjevaju, rade, piju."
@@ -8354,8 +8385,8 @@
    "prompt": "Ptice pjevaju od jutra do večeri.",
    "options": [
     "The birds sing from morning till evening.",
-    "The birds sing until morning.",
-    "The birds sing from evening till evening."
+    "The bird sings in the evening.",
+    "The birds sing until morning."
    ],
    "answer": "The birds sing from morning till evening.",
    "explain": "In the plural, feminine and neuter nouns look like their genitive: jabuke, noći, sela, pisma."
@@ -8487,9 +8518,9 @@
    "kind": "meaning",
    "prompt": "Goran i Luka se vraćaju s posla.",
    "options": [
-    "Goran and Luka know each other well.",
+    "Goran and Luka are going to work.",
     "Goran and Luka are coming back from work.",
-    "Goran and Luka know each other badly."
+    "Goran and Luka are at work."
    ],
    "answer": "Goran and Luka are coming back from work.",
    "explain": "For they, -a becomes -aju, -i becomes -e, and -e becomes -u: pjevaju, rade, piju."
@@ -8624,8 +8655,9 @@
    "kind": "meaning",
    "prompt": "Sinoć su vrata bila zatvorena.",
    "options": [
+    "The window was closed last night.",
     "The door was open last night.",
-    "The door is closed.",
+    "The window was open last night.",
     "The door was closed last night."
    ],
    "answer": "The door was closed last night.",
@@ -8786,9 +8818,10 @@
    "kind": "meaning",
    "prompt": "Naša jezera su lijepa.",
    "options": [
-    "The lakes are deep.",
-    "Our lake is beautiful.",
-    "Our lakes are beautiful."
+    "Your lakes are beautiful. (polite)",
+    "Our lakes are beautiful.",
+    "Your lake is beautiful. (polite)",
+    "Our lake is beautiful."
    ],
    "answer": "Our lakes are beautiful.",
    "explain": "Adjectives copy the noun: -e for several feminine things (jabuke su crvene), -a for several neuter ones (jezera su duboka)."
@@ -8950,9 +8983,10 @@
    "kind": "meaning",
    "prompt": "Mama i tata rade, a ja spavam.",
    "options": [
-    "Mom and Dad are asleep, but I'm working.",
+    "Grandma and Dad are working, but I'm asleep.",
     "Grandma and Dad are asleep, but I'm working.",
-    "Mom and Dad are working, but I'm asleep."
+    "Mom and Dad are working, but I'm asleep.",
+    "Mom and Dad are asleep, but I'm working."
    ],
    "answer": "Mom and Dad are working, but I'm asleep.",
    "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
@@ -9102,9 +9136,10 @@
    "kind": "meaning",
    "prompt": "Ne čitam jer nemam svoje naočale.",
    "options": [
-    "She's not reading because I don't have my book.",
+    "I'm not reading because I don't have my book.",
+    "She's not reading because I don't have my glasses.",
     "I'm not reading because I don't have my glasses.",
-    "I'm not reading because I don't have my book."
+    "She's not reading because I don't have my book."
    ],
    "answer": "I'm not reading because I don't have my glasses.",
    "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
@@ -9263,6 +9298,7 @@
    "options": [
     "The cats aren't thirsty because there's fish.",
     "The cats aren't hungry because there's fish.",
+    "The cats are thirsty because there's no fish.",
     "The cats are hungry because there's no fish."
    ],
    "answer": "The cats are hungry because there's no fish.",

@@ -610,9 +610,9 @@
    "kind": "meaning",
    "prompt": "Ana čita.",
    "options": [
-    "I'm reading.",
+    "Ana is writing.",
     "Ana is reading.",
-    "Ana is writing."
+    "Ana is eating."
    ],
    "answer": "Ana is reading.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
@@ -752,9 +752,9 @@
    "kind": "meaning",
    "prompt": "Marko kuha.",
    "options": [
-    "Marko is eating.",
+    "Marko is sleeping.",
     "Marko is cooking.",
-    "I'm cooking."
+    "Marko is eating."
    ],
    "answer": "Marko is cooking.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
@@ -875,7 +875,7 @@
    "kind": "meaning",
    "prompt": "Ivana spava.",
    "options": [
-    "I'm sleeping.",
+    "Ivana is swimming.",
     "Ivana is sleeping.",
     "Ivana is studying."
    ],
@@ -1017,7 +1017,7 @@
    "kind": "meaning",
    "prompt": "Goran uči.",
    "options": [
-    "Goran is still studying.",
+    "Goran is crying.",
     "Goran is studying.",
     "Goran is sleeping."
    ],
@@ -1163,8 +1163,8 @@
    "kind": "meaning",
    "prompt": "Marko spava.",
    "options": [
-    "I'm studying.",
-    "I'm sleeping.",
+    "Marko is cooking.",
+    "Marko is studying.",
     "Marko is sleeping."
    ],
    "answer": "Marko is sleeping.",
@@ -1287,9 +1287,10 @@
    "kind": "meaning",
    "prompt": "On spava.",
    "options": [
-    "He's studying.",
+    "She's sleeping.",
+    "She's studying.",
     "He's sleeping.",
-    "She's sleeping."
+    "He's studying."
    ],
    "answer": "He's sleeping.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
@@ -1420,9 +1421,10 @@
    "kind": "meaning",
    "prompt": "Ona čita.",
    "options": [
+    "He's writing.",
     "He's reading.",
-    "She's reading.",
-    "He's writing."
+    "She's writing.",
+    "She's reading."
    ],
    "answer": "She's reading.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
@@ -1555,9 +1557,10 @@
    "kind": "meaning",
    "prompt": "On kuha.",
    "options": [
+    "He's cooking.",
+    "He's eating.",
     "She's eating.",
-    "She's cooking.",
-    "He's cooking."
+    "She's cooking."
    ],
    "answer": "He's cooking.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
@@ -1653,8 +1656,9 @@
    "kind": "meaning",
    "prompt": "Ona uči.",
    "options": [
-    "She's studying.",
     "He's studying.",
+    "She's sleeping.",
+    "She's studying.",
     "He's sleeping."
    ],
    "answer": "She's studying.",
@@ -1750,9 +1754,10 @@
    "kind": "meaning",
    "prompt": "Čitam.",
    "options": [
-    "She's writing.",
+    "She's reading.",
     "I'm reading.",
-    "She's reading."
+    "I'm writing.",
+    "She's writing."
    ],
    "answer": "I'm reading.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -1821,8 +1826,9 @@
    "kind": "meaning",
    "prompt": "Kuham.",
    "options": [
-    "I'm cooking.",
+    "I'm eating.",
     "She's cooking.",
+    "I'm cooking.",
     "She's eating."
    ],
    "answer": "I'm cooking.",
@@ -1893,7 +1899,8 @@
    "options": [
     "I'm studying.",
     "She's sleeping.",
-    "She's studying."
+    "She's studying.",
+    "I'm sleeping."
    ],
    "answer": "I'm studying.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -1965,7 +1972,8 @@
    "options": [
     "I'm sleeping.",
     "She's sleeping.",
-    "I'm studying."
+    "I'm studying.",
+    "She's studying."
    ],
    "answer": "I'm sleeping.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -2033,9 +2041,9 @@
    "kind": "meaning",
    "prompt": "Marko pjeva.",
    "options": [
-    "I'm singing.",
+    "Marko is dancing.",
     "Marko is singing.",
-    "Marko is dancing."
+    "Marko is cooking."
    ],
    "answer": "Marko is singing.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -2156,9 +2164,10 @@
    "kind": "meaning",
    "prompt": "Pjevam.",
    "options": [
+    "I'm dancing.",
     "I'm singing.",
     "She's singing.",
-    "I'm dancing."
+    "She's dancing."
    ],
    "answer": "I'm singing.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -2227,9 +2236,9 @@
    "kind": "meaning",
    "prompt": "Ivana pliva.",
    "options": [
-    "I'm running.",
+    "Ivana is sleeping.",
     "Ivana is swimming.",
-    "I'm swimming."
+    "Ivana is running."
    ],
    "answer": "Ivana is swimming.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -2369,9 +2378,10 @@
    "kind": "meaning",
    "prompt": "Plivam.",
    "options": [
+    "I'm swimming.",
+    "She's running.",
     "I'm running.",
-    "She's swimming.",
-    "I'm swimming."
+    "She's swimming."
    ],
    "answer": "I'm swimming.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -2442,7 +2452,7 @@
    "options": [
     "I'm reading, Ana is sleeping.",
     "Ana is reading, I'm sleeping.",
-    "Ana is reading, I'm studying."
+    "She's reading, Ana is sleeping."
    ],
    "answer": "I'm reading, Ana is sleeping.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -2541,7 +2551,7 @@
    "prompt": "Ja kuham, Marko uči.",
    "options": [
     "Marko is cooking, I'm studying.",
-    "Marko is cooking, I'm sleeping.",
+    "She's cooking, Marko is studying.",
     "I'm cooking, Marko is studying."
    ],
    "answer": "I'm cooking, Marko is studying.",
@@ -2643,7 +2653,8 @@
    "options": [
     "I'm singing, he's sleeping.",
     "He's singing, I'm sleeping.",
-    "I'm singing, I'm sleeping."
+    "I'm singing, he's studying.",
+    "He's singing, I'm studying."
    ],
    "answer": "I'm singing, he's sleeping.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -2746,7 +2757,7 @@
    "prompt": "Ana jede.",
    "options": [
     "Ana is eating.",
-    "I'm eating.",
+    "Ana is reading.",
     "Ana is cooking."
    ],
    "answer": "Ana is eating.",
@@ -2887,9 +2898,9 @@
    "kind": "meaning",
    "prompt": "Marko piše.",
    "options": [
-    "I'm writing.",
+    "Marko is reading.",
     "Marko is writing.",
-    "I'm reading."
+    "Marko is cooking."
    ],
    "answer": "Marko is writing.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
@@ -3029,7 +3040,7 @@
    "kind": "meaning",
    "prompt": "On pije.",
    "options": [
-    "I'm studying.",
+    "We're drinking.",
     "He's drinking.",
     "I'm drinking."
    ],
@@ -3175,6 +3186,7 @@
    "prompt": "Jedem.",
    "options": [
     "I'm cooking.",
+    "She's cooking.",
     "She's eating.",
     "I'm eating."
    ],
@@ -3251,8 +3263,9 @@
    "prompt": "Pišem.",
    "options": [
     "I'm writing.",
+    "She's writing.",
     "I'm reading.",
-    "She's writing."
+    "She's reading."
    ],
    "answer": "I'm writing.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
@@ -3328,7 +3341,7 @@
    "options": [
     "I'm drinking.",
     "We're drinking.",
-    "He's drinking."
+    "She's drinking."
    ],
    "answer": "I'm drinking.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
@@ -3401,9 +3414,10 @@
    "kind": "meaning",
    "prompt": "Ona jede.",
    "options": [
+    "She's cooking.",
     "He's eating.",
-    "She's eating.",
-    "He's cooking."
+    "He's cooking.",
+    "She's eating."
    ],
    "answer": "She's eating.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
@@ -3495,7 +3509,7 @@
    "prompt": "Ivana pleše.",
    "options": [
     "Ivana is singing.",
-    "I'm dancing.",
+    "Ivana is sleeping.",
     "Ivana is dancing."
    ],
    "answer": "Ivana is dancing.",
@@ -3645,8 +3659,8 @@
    "kind": "meaning",
    "prompt": "Goran plače.",
    "options": [
-    "Goran is still laughing.",
-    "Goran is still crying.",
+    "Goran is studying.",
+    "Goran is laughing.",
     "Goran is crying."
    ],
    "answer": "Goran is crying.",
@@ -3797,9 +3811,10 @@
    "kind": "meaning",
    "prompt": "Plešem.",
    "options": [
-    "She's dancing.",
+    "I'm singing.",
     "She's singing.",
-    "I'm dancing."
+    "I'm dancing.",
+    "She's dancing."
    ],
    "answer": "I'm dancing.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
@@ -3879,8 +3894,9 @@
    "prompt": "Trčim.",
    "options": [
     "I'm running.",
+    "She's running.",
     "She's swimming.",
-    "She's running."
+    "I'm swimming."
    ],
    "answer": "I'm running.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
@@ -3959,8 +3975,9 @@
    "prompt": "On plače.",
    "options": [
     "He's crying.",
-    "She's laughing.",
-    "She's crying."
+    "He's laughing.",
+    "She's crying.",
+    "She's laughing."
    ],
    "answer": "He's crying.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
@@ -4057,6 +4074,7 @@
    "prompt": "Ona trči.",
    "options": [
     "She's running.",
+    "I'm swimming.",
     "I'm running.",
     "She's swimming."
    ],
@@ -4208,9 +4226,10 @@
    "kind": "meaning",
    "prompt": "Ana već spava.",
    "options": [
+    "Ana is already studying.",
     "Ana is already sleeping.",
-    "Ana is still studying.",
-    "Ana is still sleeping."
+    "Ana is still sleeping.",
+    "Ana is still studying."
    ],
    "answer": "Ana is already sleeping.",
    "explain": "još is still, već is already. Both go right before the verb."
@@ -4337,6 +4356,7 @@
    "prompt": "Goran još plače.",
    "options": [
     "Goran is already crying.",
+    "Goran is still laughing.",
     "Goran is already laughing.",
     "Goran is still crying."
    ],
@@ -4470,6 +4490,7 @@
    "options": [
     "She's already sleeping.",
     "I'm already sleeping.",
+    "She's still sleeping.",
     "I'm still sleeping."
    ],
    "answer": "I'm still sleeping.",
@@ -4608,9 +4629,10 @@
    "kind": "meaning",
    "prompt": "Ona već trči.",
    "options": [
-    "She's still running.",
     "I'm still running.",
-    "She's already running."
+    "She's already running.",
+    "I'm already running.",
+    "She's still running."
    ],
    "answer": "She's already running.",
    "explain": "još is still, već is already. Both go right before the verb."
@@ -4702,9 +4724,10 @@
    "kind": "meaning",
    "prompt": "Marko još kuha.",
    "options": [
+    "Marko is still eating.",
+    "Marko is already eating.",
     "Marko is already cooking.",
-    "Marko is still cooking.",
-    "Marko is already eating."
+    "Marko is still cooking."
    ],
    "answer": "Marko is still cooking.",
    "explain": "još is still, već is already. Both go right before the verb."
@@ -4833,6 +4856,7 @@
    "prompt": "Već jedem.",
    "options": [
     "She's still eating.",
+    "She's already eating.",
     "I'm still eating.",
     "I'm already eating."
    ],
@@ -4929,9 +4953,10 @@
    "kind": "meaning",
    "prompt": "Goran još uči.",
    "options": [
+    "Goran is still sleeping.",
     "Goran is still studying.",
-    "Goran is already sleeping.",
-    "Goran is already studying."
+    "Goran is already studying.",
+    "Goran is already sleeping."
    ],
    "answer": "Goran is still studying.",
    "explain": "još is still, već is already. Both go right before the verb."
@@ -5023,9 +5048,10 @@
    "kind": "meaning",
    "prompt": "Ana već sjedi.",
    "options": [
-    "Ana is already sitting.",
     "Ana is still standing.",
-    "Ana is still sitting."
+    "Ana is already sitting.",
+    "Ana is still sitting.",
+    "Ana is already standing."
    ],
    "answer": "Ana is already sitting.",
    "explain": "još is still, već is already. Both go right before the verb."
@@ -5123,9 +5149,10 @@
    "kind": "meaning",
    "prompt": "Ana još uvijek pleše.",
    "options": [
+    "Ana is still singing.",
     "Ana is already dancing.",
-    "Ana is still dancing.",
-    "Ana is already singing."
+    "Ana is already singing.",
+    "Ana is still dancing."
    ],
    "answer": "Ana is still dancing.",
    "explain": "još is still, već is already. Both go right before the verb."
@@ -5235,9 +5262,10 @@
    "kind": "meaning",
    "prompt": "Još pišem.",
    "options": [
-    "I'm already writing.",
+    "She's still writing.",
     "She's already writing.",
-    "I'm still writing."
+    "I'm still writing.",
+    "I'm already writing."
    ],
    "answer": "I'm still writing.",
    "explain": "još is still, već is already. Both go right before the verb."
@@ -5340,9 +5368,10 @@
    "kind": "meaning",
    "prompt": "Ivana već pjeva.",
    "options": [
-    "Ivana is still singing.",
+    "Ivana is still dancing.",
+    "Ivana is already singing.",
     "Ivana is already dancing.",
-    "Ivana is already singing."
+    "Ivana is still singing."
    ],
    "answer": "Ivana is already singing.",
    "explain": "još is still, već is already. Both go right before the verb."
@@ -5438,7 +5467,7 @@
    "kind": "meaning",
    "prompt": "Goran zijeva.",
    "options": [
-    "Luka is yawning.",
+    "Goran is studying.",
     "Goran is smiling.",
     "Goran is yawning."
    ],
@@ -5590,7 +5619,7 @@
    "prompt": "Goran vozi.",
    "options": [
     "Goran is walking.",
-    "I'm driving.",
+    "Goran is studying.",
     "Goran is driving."
    ],
    "answer": "Goran is driving.",
@@ -5740,9 +5769,10 @@
    "kind": "meaning",
    "prompt": "Vozim.",
    "options": [
-    "She's driving.",
     "I'm driving.",
-    "I'm walking."
+    "She's walking.",
+    "I'm walking.",
+    "She's driving."
    ],
    "answer": "I'm driving.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -5816,7 +5846,7 @@
    "kind": "meaning",
    "prompt": "Ana sjedi.",
    "options": [
-    "Ana is already sitting.",
+    "Ana is reading.",
     "Ana is standing.",
     "Ana is sitting."
    ],
@@ -5948,9 +5978,10 @@
    "kind": "meaning",
    "prompt": "On zijeva, ona spava.",
    "options": [
+    "He's yawning, she's studying.",
     "She's yawning, he's sleeping.",
-    "He's yawning, she's sleeping.",
-    "I'm yawning, she's sleeping."
+    "She's yawning, he's studying.",
+    "He's yawning, she's sleeping."
    ],
    "answer": "He's yawning, she's sleeping.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."

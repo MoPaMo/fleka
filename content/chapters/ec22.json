@@ -927,9 +927,10 @@
    "kind": "meaning",
    "prompt": "Ana mi piše.",
    "options": [
-    "Ana is waiting for me.",
+    "Ana is waiting for us.",
+    "Ana is writing to me.",
     "Ana is writing to us.",
-    "Ana is writing to me."
+    "Ana is waiting for me."
    ],
    "answer": "Ana is writing to me.",
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
@@ -1073,9 +1074,10 @@
    "kind": "meaning",
    "prompt": "Pišem ti.",
    "options": [
+    "I'm reading to you. (to a friend)",
     "You're writing to me. (to a friend)",
-    "I'm writing to you. (to a friend)",
-    "You're reading to me. (to a friend)"
+    "You're reading to me. (to a friend)",
+    "I'm writing to you. (to a friend)"
    ],
    "answer": "I'm writing to you. (to a friend)",
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
@@ -1215,8 +1217,8 @@
    "kind": "meaning",
    "prompt": "Ivan mi pomaže.",
    "options": [
-    "Ivan writes to us, but I don't understand him.",
-    "Ivan writes to me, but I don't understand him.",
+    "Ivan is helping us.",
+    "I'm helping Ivan.",
     "Ivan is helping me."
    ],
    "answer": "Ivan is helping me.",
@@ -1361,8 +1363,9 @@
    "kind": "meaning",
    "prompt": "Ana ti daje ključ.",
    "options": [
-    "Today I'm not giving it to you. (the key, to a friend)",
+    "Ana is giving me the money.",
     "Ana is giving me the key.",
+    "Ana is giving you the money. (to a friend)",
     "Ana is giving you the key. (to a friend)"
    ],
    "answer": "Ana is giving you the key. (to a friend)",
@@ -1507,8 +1510,9 @@
    "prompt": "Ti mi uvijek pomažeš.",
    "options": [
     "You always help me. (to a friend)",
+    "I always help you. (to a friend)",
     "I never help you. (to a friend)",
-    "I always help you. (to a friend)"
+    "You never help me. (to a friend)"
    ],
    "answer": "You always help me. (to a friend)",
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
@@ -1654,9 +1658,10 @@
    "kind": "meaning",
    "prompt": "Baka nam peče kolač.",
    "options": [
-    "Grandma is baking me a cake.",
     "Grandma is baking me a salad.",
-    "Grandma is baking us a cake."
+    "Grandma is baking us a cake.",
+    "Grandma is baking us a salad.",
+    "Grandma is baking me a cake."
    ],
    "answer": "Grandma is baking us a cake.",
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
@@ -1811,8 +1816,9 @@
    "prompt": "Pomažem vam.",
    "options": [
     "I'm helping you. (polite)",
-    "We're helping them.",
-    "You're helping me. (polite)"
+    "You're helping me. (polite)",
+    "I'm helping you. (to a friend)",
+    "You're helping me. (to a friend)"
    ],
    "answer": "I'm helping you. (polite)",
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
@@ -1961,9 +1967,10 @@
    "kind": "meaning",
    "prompt": "Tata nam pjeva pjesmu.",
    "options": [
-    "Dad is dancing you a song. (polite)",
+    "Dad is singing you a song. (polite)",
     "Dad is singing us a song.",
-    "Dad is singing you a song. (polite)"
+    "Dad is dancing us a song.",
+    "Dad is dancing you a song. (polite)"
    ],
    "answer": "Dad is singing us a song.",
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
@@ -2115,9 +2122,10 @@
    "kind": "meaning",
    "prompt": "Hvala Vam na pomoći!",
    "options": [
-    "Thank you for the coffee! (to a friend)",
-    "Thank you for your help! (polite)",
-    "Thank you for the juice! (to a friend)"
+    "Thank you for your present! (to a friend)",
+    "Thank you for your present! (polite)",
+    "Thank you for your help! (to a friend)",
+    "Thank you for your help! (polite)"
    ],
    "answer": "Thank you for your help! (polite)",
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
@@ -2275,9 +2283,10 @@
    "kind": "meaning",
    "prompt": "Hvala ti na kavi!",
    "options": [
-    "Thank you for the coffee! (polite)",
+    "Thank you for the juice! (polite)",
     "Thank you for the coffee! (to a friend)",
-    "Thank you for the juice! (polite)"
+    "Thank you for the juice! (to a friend)",
+    "Thank you for the coffee! (polite)"
    ],
    "answer": "Thank you for the coffee! (to a friend)",
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
@@ -2430,8 +2439,9 @@
    "prompt": "Ivan joj piše.",
    "options": [
     "Ivan is writing to her.",
-    "Ivan is reading to her.",
-    "Ivan is writing to him."
+    "Ivan is writing to him.",
+    "Ivan is reading to him.",
+    "Ivan is reading to her."
    ],
    "answer": "Ivan is writing to her.",
    "explain": "In DL, him is mu, her is joj, them is im. They go second too: Ivan joj piše."
@@ -2575,7 +2585,8 @@
    "kind": "meaning",
    "prompt": "Ana mu pomaže.",
    "options": [
-    "Ivana is helping him.",
+    "Ana is waiting for him.",
+    "Ana is waiting for her.",
     "Ana is helping her.",
     "Ana is helping him."
    ],
@@ -2721,9 +2732,10 @@
    "kind": "meaning",
    "prompt": "Dajem joj knjigu.",
    "options": [
+    "She's giving me a book.",
     "She's giving me a letter.",
     "I'm giving her a book.",
-    "She's giving me a book."
+    "I'm giving her a letter."
    ],
    "answer": "I'm giving her a book.",
    "explain": "In DL, him is mu, her is joj, them is im. They go second too: Ivan joj piše."
@@ -2867,8 +2879,9 @@
    "prompt": "Pas mu pripada.",
    "options": [
     "The cat belongs to her.",
+    "The dog belongs to her.",
     "The dog belongs to him.",
-    "The dog belongs to her."
+    "The cat belongs to him."
    ],
    "answer": "The dog belongs to him.",
    "explain": "In DL, him is mu, her is joj, them is im. They go second too: Ivan joj piše."
@@ -3015,8 +3028,9 @@
    "prompt": "Goran joj šalje poruku.",
    "options": [
     "Goran is sending her a message.",
-    "Ivan is writing to him.",
-    "Ivan is writing to her."
+    "Goran is sending him a present.",
+    "Goran is sending him a message.",
+    "Goran is sending her a present."
    ],
    "answer": "Goran is sending her a message.",
    "explain": "In DL, him is mu, her is joj, them is im. They go second too: Ivan joj piše."
@@ -3162,7 +3176,7 @@
    "options": [
     "I can see them.",
     "I can see him.",
-    "We're helping them."
+    "They can see me."
    ],
    "answer": "I can see them.",
    "explain": "In DL, him is mu, her is joj, them is im. They go second too: Ivan joj piše."
@@ -3312,8 +3326,9 @@
    "prompt": "Ana ih čeka.",
    "options": [
     "Ana is listening to him.",
+    "Ana is waiting for him.",
     "Ana is waiting for them.",
-    "Ana is waiting for him."
+    "Ana is listening to them."
    ],
    "answer": "Ana is waiting for them.",
    "explain": "In DL, him is mu, her is joj, them is im. They go second too: Ivan joj piše."
@@ -3468,6 +3483,7 @@
    "options": [
     "I'm helping her.",
     "We're helping her.",
+    "I'm helping them.",
     "We're helping them."
    ],
    "answer": "We're helping them.",
@@ -3618,7 +3634,7 @@
    "prompt": "Ne poznajem ih.",
    "options": [
     "I don't know them.",
-    "I don't understand.",
+    "They don't know me.",
     "I don't know her."
    ],
    "answer": "I don't know them.",
@@ -3771,9 +3787,10 @@
    "kind": "meaning",
    "prompt": "Baka im daje kolač.",
    "options": [
-    "Grandma is giving him some cake.",
+    "Mom is giving him some cake.",
     "Mom is giving them some cake.",
-    "Grandma is giving them some cake."
+    "Grandma is giving them some cake.",
+    "Grandma is giving him some cake."
    ],
    "answer": "Grandma is giving them some cake.",
    "explain": "In DL, him is mu, her is joj, them is im. They go second too: Ivan joj piše."
@@ -3927,8 +3944,9 @@
    "prompt": "Šaljem ti ga.",
    "options": [
     "I'm sending it to you. (the present, to a friend)",
-    "I'm giving it to you. (the book, to a friend)",
-    "You're sending it to me. (the present, to a friend)"
+    "You're giving it to me. (the present, to a friend)",
+    "You're sending it to me. (the present, to a friend)",
+    "I'm giving it to you. (the present, to a friend)"
    ],
    "answer": "I'm sending it to you. (the present, to a friend)",
    "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
@@ -4073,7 +4091,7 @@
    "options": [
     "I'm giving it to Ana. (the present)",
     "Ana is giving it to me. (the present)",
-    "Ivana is giving it to me. (the present)"
+    "Ana is giving it to us. (the present)"
    ],
    "answer": "Ana is giving it to me. (the present)",
    "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
@@ -4218,9 +4236,10 @@
    "kind": "meaning",
    "prompt": "Dajem ti ju.",
    "options": [
-    "You're giving it to me. (the letter, to a friend)",
+    "You're giving it to me. (the book, to a friend)",
+    "I'm giving it to you. (the letter, to a friend)",
     "I'm giving it to you. (the book, to a friend)",
-    "You're giving it to me. (the book, to a friend)"
+    "You're giving it to me. (the letter, to a friend)"
    ],
    "answer": "I'm giving it to you. (the book, to a friend)",
    "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
@@ -4368,9 +4387,10 @@
    "kind": "meaning",
    "prompt": "Ivan joj ga čita.",
    "options": [
+    "Ivan is reading it to her. (the letter)",
     "Ivan is reading it to her. (the book)",
-    "Ivan is reading it to him. (the letter)",
-    "Ivan is reading it to her. (the letter)"
+    "Ivan is reading it to him. (the book)",
+    "Ivan is reading it to him. (the letter)"
    ],
    "answer": "Ivan is reading it to her. (the letter)",
    "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
@@ -4515,8 +4535,9 @@
    "kind": "meaning",
    "prompt": "Baka nam ih daje.",
    "options": [
-    "Mom is giving them to you. (polite)",
+    "Dad is giving them to you. (polite)",
     "Grandma is giving them to you. (polite)",
+    "Dad is giving them to us.",
     "Grandma is giving them to us."
    ],
    "answer": "Grandma is giving them to us.",
@@ -4662,9 +4683,10 @@
    "kind": "meaning",
    "prompt": "Evo kave!",
    "options": [
+    "Here's the beer!",
     "Here's the coffee!",
-    "There's no milk!",
-    "There's no coffee!"
+    "There's no coffee!",
+    "There's no beer!"
    ],
    "answer": "Here's the coffee!",
    "explain": "evo is here is, when something turns up. It takes the genitive: Evo kave! Evo me!"
@@ -4947,8 +4969,9 @@
    "prompt": "Evo našeg autobusa!",
    "options": [
     "Here's our bus!",
-    "Here's the coffee!",
-    "That's our bus!"
+    "Here's your bus!",
+    "Where's your bus?",
+    "Where's our bus?"
    ],
    "answer": "Here's our bus!",
    "explain": "evo is here is, when something turns up. It takes the genitive: Evo kave! Evo me!"
@@ -5091,9 +5114,10 @@
    "kind": "meaning",
    "prompt": "Evo tvoje torbe!",
    "options": [
-    "Here's the key!",
+    "Here's my bag! (to a friend)",
+    "Here's your key! (to a friend)",
     "Here's your bag! (to a friend)",
-    "That's my bag!"
+    "Here's my key! (to a friend)"
    ],
    "answer": "Here's your bag! (to a friend)",
    "explain": "evo is here is, when something turns up. It takes the genitive: Evo kave! Evo me!"
@@ -5238,8 +5262,8 @@
    "prompt": "Evo me!",
    "options": [
     "Here I am!",
-    "My aunt isn't here.",
-    "My brother isn't here."
+    "Here he is!",
+    "Here you are! (to a friend)"
    ],
    "answer": "Here I am!",
    "explain": "evo is here is, when something turns up. It takes the genitive: Evo kave! Evo me!"
@@ -5389,7 +5413,7 @@
    "options": [
     "Here she is!",
     "Here he is!",
-    "He isn't here."
+    "Here I am!"
    ],
    "answer": "Here he is!",
    "explain": "evo is here is, when something turns up. It takes the genitive: Evo kave! Evo me!"
@@ -5538,8 +5562,8 @@
    "prompt": "Evo nas!",
    "options": [
     "Here we are!",
-    "My aunt isn't here.",
-    "My brother isn't here."
+    "Here you are! (polite)",
+    "Here they are!"
    ],
    "answer": "Here we are!",
    "explain": "evo is here is, when something turns up. It takes the genitive: Evo kave! Evo me!"
@@ -5687,9 +5711,9 @@
    "kind": "meaning",
    "prompt": "Evo je!",
    "options": [
-    "She isn't here today.",
+    "Here he is!",
     "Here she is!",
-    "She isn't here tomorrow."
+    "Here they are!"
    ],
    "answer": "Here she is!",
    "explain": "evo is here is, when something turns up. It takes the genitive: Evo kave! Evo me!"
@@ -5836,7 +5860,7 @@
    "kind": "meaning",
    "prompt": "Nema kruha.",
    "options": [
-    "The fish isn't fresh.",
+    "There's no fruit.",
     "The bread isn't fresh.",
     "There's no bread."
    ],
@@ -5978,9 +6002,10 @@
    "kind": "meaning",
    "prompt": "Nema mlijeka.",
    "options": [
-    "Here's the milk.",
     "There's no milk.",
-    "Here's the water."
+    "There's no water.",
+    "Here's the water.",
+    "Here's the milk."
    ],
    "answer": "There's no milk.",
    "explain": "nema is there's no, and isn't here. It takes the genitive: Nema kruha. Nema Ane. Nema ga."
@@ -6120,8 +6145,8 @@
    "kind": "meaning",
    "prompt": "Nema problema!",
    "options": [
+    "There's a problem!",
     "I have a problem!",
-    "There's no milk.",
     "No problem!"
    ],
    "answer": "No problem!",
@@ -6262,8 +6287,8 @@
    "kind": "meaning",
    "prompt": "Danas nema škole.",
    "options": [
+    "The school is new.",
     "There's no school tomorrow.",
-    "There's no the hospital tomorrow.",
     "There's no school today."
    ],
    "answer": "There's no school today.",
@@ -6410,7 +6435,7 @@
    "prompt": "U gradu nema snijega.",
    "options": [
     "It's snowing in the city.",
-    "There's no milk.",
+    "There's no rain in the city.",
     "There's no snow in the city."
    ],
    "answer": "There's no snow in the city.",
@@ -6558,9 +6583,10 @@
    "kind": "meaning",
    "prompt": "Nema Ivana.",
    "options": [
-    "My brother isn't here.",
+    "Ivan isn't tired.",
+    "Ivan is tired.",
     "Ivan isn't here.",
-    "My aunt isn't here."
+    "Ivan is here."
    ],
    "answer": "Ivan isn't here.",
    "explain": "nema is there's no, and isn't here. It takes the genitive: Nema kruha. Nema Ane. Nema ga."
@@ -6712,9 +6738,10 @@
    "kind": "meaning",
    "prompt": "Nema ga.",
    "options": [
+    "They aren't at home.",
     "He isn't here.",
-    "Here he is!",
-    "They aren't here."
+    "They aren't here.",
+    "He isn't at home."
    ],
    "answer": "He isn't here.",
    "explain": "nema is there's no, and isn't here. It takes the genitive: Nema kruha. Nema Ane. Nema ga."
@@ -6869,7 +6896,7 @@
    "prompt": "Nema ih.",
    "options": [
     "They aren't here.",
-    "Here we are!",
+    "They are here.",
     "She isn't here."
    ],
    "answer": "They aren't here.",
@@ -7025,8 +7052,9 @@
    "prompt": "Danas je nema.",
    "options": [
     "She isn't here today.",
+    "He isn't here today.",
     "She isn't here tomorrow.",
-    "He isn't here today."
+    "He isn't here tomorrow."
    ],
    "answer": "She isn't here today.",
    "explain": "nema is there's no, and isn't here. It takes the genitive: Nema kruha. Nema Ane. Nema ga."
@@ -7189,7 +7217,7 @@
    "options": [
     "I don't understand.",
     "I don't know.",
-    "I don't understand the question."
+    "I don't know them."
    ],
    "answer": "I don't understand.",
    "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
@@ -7330,9 +7358,10 @@
    "kind": "meaning",
    "prompt": "Ne razumijem te.",
    "options": [
-    "You don't understand me. (to a friend)",
-    "I don't understand.",
-    "I don't understand you. (to a friend)"
+    "You don't understand me. (polite)",
+    "I don't understand you. (polite)",
+    "I don't understand you. (to a friend)",
+    "You don't understand me. (to a friend)"
    ],
    "answer": "I don't understand you. (to a friend)",
    "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
@@ -7475,7 +7504,8 @@
    "kind": "meaning",
    "prompt": "Ne razumijem pitanje.",
    "options": [
-    "I don't understand.",
+    "She doesn't understand the movie.",
+    "I don't understand the movie.",
     "She doesn't understand the question.",
     "I don't understand the question."
    ],
@@ -7618,9 +7648,10 @@
    "kind": "meaning",
    "prompt": "Razumiješ me?",
    "options": [
-    "Do you see us? (to a friend)",
+    "Do you understand us? (to a friend)",
+    "Do you see me? (to a friend)",
     "Do you understand me? (to a friend)",
-    "Do you see me? (to a friend)"
+    "Do you see us? (to a friend)"
    ],
    "answer": "Do you understand me? (to a friend)",
    "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
@@ -7762,9 +7793,10 @@
    "kind": "meaning",
    "prompt": "Ana razumije njemački.",
    "options": [
-    "Ana understands German.",
     "Ana speaks German.",
-    "Ivana understands German."
+    "Ana speaks English.",
+    "Ana understands German.",
+    "Ana understands English."
    ],
    "answer": "Ana understands German.",
    "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
@@ -7909,8 +7941,9 @@
    "prompt": "Ana mi reže kosu.",
    "options": [
     "Ana is cutting my hair.",
-    "Ivana is cutting my hair.",
-    "I'm cutting Ana's hair."
+    "I'm cutting Ana's hair.",
+    "Ana is washing my hair.",
+    "I'm washing Ana's hair."
    ],
    "answer": "Ana is cutting my hair.",
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
@@ -8063,8 +8096,9 @@
    "prompt": "Mama im kuha ručak.",
    "options": [
     "Mom is cooking them lunch.",
+    "Mom is cooking us supper.",
     "Mom is cooking us lunch.",
-    "Mom is cooking us supper."
+    "Mom is cooking them supper."
    ],
    "answer": "Mom is cooking them lunch.",
    "explain": "In DL, him is mu, her is joj, them is im. They go second too: Ivan joj piše."
@@ -8224,8 +8258,9 @@
    "prompt": "Danas ti ga ne dajem.",
    "options": [
     "Today I'm not giving it to you. (the key, to a friend)",
+    "Tomorrow you're not giving it to me. (the key, to a friend)",
     "Today you're not giving it to me. (the key, to a friend)",
-    "Tomorrow you're not giving it to me. (the key, to a friend)"
+    "Tomorrow I'm not giving it to you. (the key, to a friend)"
    ],
    "answer": "Today I'm not giving it to you. (the key, to a friend)",
    "explain": "With two little words, the person comes first, then the thing: Šaljem ti ga."
@@ -8383,9 +8418,10 @@
    "kind": "meaning",
    "prompt": "Evo pisma od moje sestre!",
    "options": [
-    "Here's a letter for my aunt!",
+    "Here's a letter for my sister!",
     "Here's a letter from my sister!",
-    "Here's a letter for my sister!"
+    "Here's a letter from my aunt!",
+    "Here's a letter for my aunt!"
    ],
    "answer": "Here's a letter from my sister!",
    "explain": "evo is here is, when something turns up. It takes the genitive: Evo kave! Evo me!"
@@ -8710,8 +8746,9 @@
    "prompt": "Nema ga doma.",
    "options": [
     "He isn't at home.",
-    "Here he is!",
-    "She isn't at home."
+    "She isn't at home.",
+    "He is at home.",
+    "She is at home."
    ],
    "answer": "He isn't at home.",
    "explain": "nema is there's no, and isn't here. It takes the genitive: Nema kruha. Nema Ane. Nema ga."
@@ -8877,9 +8914,10 @@
    "kind": "meaning",
    "prompt": "Ne razumijemo ovaj film.",
    "options": [
+    "I don't like this movie.",
     "We don't like this movie.",
-    "We don't understand this movie.",
-    "I don't understand."
+    "I don't understand this movie.",
+    "We don't understand this movie."
    ],
    "answer": "We don't understand this movie.",
    "explain": "razumjeti (razumije) is to understand: Ne razumijem. Ne razumijem te."
@@ -9033,9 +9071,10 @@
    "kind": "meaning",
    "prompt": "Šaljem vam našu novu adresu.",
    "options": [
-    "I'm sending you their new address. (polite)",
+    "I'm sending you our old address. (polite)",
     "I'm sending you our new address. (polite)",
-    "I'm sending you their old address. (polite)"
+    "I'm sending you their old address. (polite)",
+    "I'm sending you their new address. (polite)"
    ],
    "answer": "I'm sending you our new address. (polite)",
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
@@ -9199,8 +9238,9 @@
    "prompt": "Razumijem hrvatski, ali ga ne govorim dobro.",
    "options": [
     "I understand Croatian, but I don't speak it well.",
-    "I don't understand.",
-    "I speak Croatian, but I don't understand it well."
+    "I speak German, but I don't understand it well.",
+    "I speak Croatian, but I don't understand it well.",
+    "I understand German, but I don't speak it well."
    ],
    "answer": "I understand Croatian, but I don't speak it well.",
    "explain": "**ali** is *but*, with a comma in front."
@@ -9363,8 +9403,9 @@
    "prompt": "Ne pijem kavu jer nema mlijeka.",
    "options": [
     "I'm not drinking coffee because there's no milk.",
-    "She's not drinking coffee because there's no milk.",
-    "I'm not drinking milk because there's no coffee."
+    "I'm not drinking milk because there's no coffee.",
+    "She's not drinking milk because there's no coffee.",
+    "She's not drinking coffee because there's no milk."
    ],
    "answer": "I'm not drinking coffee because there's no milk.",
    "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."

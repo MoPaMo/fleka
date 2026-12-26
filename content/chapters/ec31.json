@@ -804,9 +804,10 @@
    "kind": "meaning",
    "prompt": "Ovo je moj prvi auto.",
    "options": [
-    "This is my first apartment.",
+    "This is your first car.",
     "This is my first car.",
-    "This is my new car."
+    "This is your third car.",
+    "This is my third car."
    ],
    "answer": "This is my first car.",
    "explain": "First, second, third are adjectives: prvi vlak, druga kava, treće pivo. From five on, most numbers just add -i: pet – peti."
@@ -954,9 +955,10 @@
    "kind": "meaning",
    "prompt": "Ovo je moj drugi kolač.",
    "options": [
+    "This is your second cake.",
     "This is my second coffee.",
     "This is my second cake.",
-    "These are my two cakes."
+    "This is your second coffee."
    ],
    "answer": "This is my second cake.",
    "explain": "First, second, third are adjectives: prvi vlak, druga kava, treće pivo. From five on, most numbers just add -i: pet – peti."
@@ -1105,9 +1107,10 @@
    "kind": "meaning",
    "prompt": "Ovo je moja druga kava.",
    "options": [
-    "This is my first coffee.",
+    "This is my first tea.",
     "This is my second tea.",
-    "This is my second coffee."
+    "This is my second coffee.",
+    "This is my first coffee."
    ],
    "answer": "This is my second coffee.",
    "explain": "First, second, third are adjectives: prvi vlak, druga kava, treće pivo. From five on, most numbers just add -i: pet – peti."
@@ -1254,9 +1257,10 @@
    "kind": "meaning",
    "prompt": "Treći film je dug.",
    "options": [
+    "The three movies are short.",
+    "The third movie is short.",
     "The three movies are long.",
-    "The third movie is long.",
-    "The third movie is short."
+    "The third movie is long."
    ],
    "answer": "The third movie is long.",
    "explain": "First, second, third are adjectives: prvi vlak, druga kava, treće pivo. From five on, most numbers just add -i: pet – peti."
@@ -1402,8 +1406,8 @@
    "kind": "meaning",
    "prompt": "Goran pije treće pivo.",
    "options": [
+    "Goran is drinking three beers.",
     "Goran is drinking his third coffee.",
-    "Goran is drinking his fourth beer.",
     "Goran is drinking his third beer."
    ],
    "answer": "Goran is drinking his third beer.",
@@ -1551,8 +1555,8 @@
    "prompt": "Ana je prva.",
    "options": [
     "Ana is first.",
-    "Ivana is first.",
-    "Ivana is sixth."
+    "Ana is third.",
+    "Ana is one."
    ],
    "answer": "Ana is first.",
    "explain": "First, second, third are adjectives: prvi vlak, druga kava, treće pivo. From five on, most numbers just add -i: pet – peti."
@@ -1700,7 +1704,7 @@
    "options": [
     "I'm in Split for five days.",
     "Today is my fifth day in Split.",
-    "I'm in Zagreb for five days."
+    "Tomorrow is my fifth day in Split."
    ],
    "answer": "Today is my fifth day in Split.",
    "explain": "First, second, third are adjectives: prvi vlak, druga kava, treće pivo. From five on, most numbers just add -i: pet – peti."
@@ -2006,9 +2010,10 @@
    "kind": "meaning",
    "prompt": "Sedmi film je dosadan.",
    "options": [
-    "The seventh movie is long.",
     "The seventh movie is boring.",
-    "The third movie is long."
+    "The sixth movie is long.",
+    "The seventh movie is long.",
+    "The sixth movie is boring."
    ],
    "answer": "The seventh movie is boring.",
    "explain": "First, second, third are adjectives: prvi vlak, druga kava, treće pivo. From five on, most numbers just add -i: pet – peti."
@@ -2163,9 +2168,10 @@
    "kind": "meaning",
    "prompt": "Osma pjesma je kratka.",
    "options": [
-    "The eighth song is short.",
     "The eighth song is long.",
-    "The seventh song is short."
+    "The eighth song is short.",
+    "The seventh song is short.",
+    "The seventh song is long."
    ],
    "answer": "The eighth song is short.",
    "explain": "First, second, third are adjectives: prvi vlak, druga kava, treće pivo. From five on, most numbers just add -i: pet – peti."
@@ -2320,7 +2326,7 @@
    "prompt": "Ana živi na trećem katu.",
    "options": [
     "Ana lives on the fourth floor.",
-    "We're going to the third floor.",
+    "Ana lives on the eighth floor.",
     "Ana lives on the third floor."
    ],
    "answer": "Ana lives on the third floor.",
@@ -2469,7 +2475,7 @@
    "kind": "meaning",
    "prompt": "Naša soba je na prvom katu.",
    "options": [
-    "Our first kitchen is on this floor.",
+    "Our room is on the seventh floor.",
     "Our first room is on this floor.",
     "Our room is on the first floor."
    ],
@@ -2600,8 +2606,9 @@
    "prompt": "Živim na drugom katu.",
    "options": [
     "I live in the second house.",
+    "I live on the third floor.",
     "I live on the second floor.",
-    "I live on the third floor."
+    "I live in the third house."
    ],
    "answer": "I live on the second floor.",
    "explain": "kat is a floor. Being there is na prvom katu. The ground floor and the basement take u: u prizemlju, u podrumu."
@@ -2748,8 +2755,8 @@
    "kind": "meaning",
    "prompt": "Restoran je na petom katu.",
    "options": [
-    "The hotel is on the fifth floor.",
-    "The hotel is on the first floor.",
+    "There are five restaurants on this floor.",
+    "The restaurant is on the fourth floor.",
     "The restaurant is on the fifth floor."
    ],
    "answer": "The restaurant is on the fifth floor.",
@@ -3051,9 +3058,10 @@
    "kind": "meaning",
    "prompt": "Vino je u podrumu.",
    "options": [
-    "The wine is in the kitchen.",
-    "The tea is in the kitchen.",
-    "The wine is in the basement."
+    "The juice is in the kitchen.",
+    "The wine is in the basement.",
+    "The juice is in the basement.",
+    "The wine is in the kitchen."
    ],
    "answer": "The wine is in the basement.",
    "explain": "kat is a floor. Being there is na prvom katu. The ground floor and the basement take u: u prizemlju, u podrumu."
@@ -3206,9 +3214,10 @@
    "kind": "meaning",
    "prompt": "Kuhinja je u prizemlju.",
    "options": [
+    "The room is on the first floor.",
     "The kitchen is on the first floor.",
-    "The kitchen is on the ground floor.",
-    "The drawer is on the first floor."
+    "The room is on the ground floor.",
+    "The kitchen is on the ground floor."
    ],
    "answer": "The kitchen is on the ground floor.",
    "explain": "kat is a floor. Being there is na prvom katu. The ground floor and the basement take u: u prizemlju, u podrumu."
@@ -3364,6 +3373,7 @@
    "options": [
     "Grandma lives in the basement.",
     "Mom lives in the basement.",
+    "Mom lives on the ground floor.",
     "Grandma lives on the ground floor."
    ],
    "answer": "Grandma lives on the ground floor.",
@@ -3518,9 +3528,10 @@
    "kind": "meaning",
    "prompt": "Idem u podrum.",
    "options": [
-    "She's going to the basement.",
+    "I'm in the basement.",
     "I'm going to the basement.",
-    "I'm in the basement."
+    "She's going to the basement.",
+    "She's in the basement."
    ],
    "answer": "I'm going to the basement.",
    "explain": "kat is a floor. Being there is na prvom katu. The ground floor and the basement take u: u prizemlju, u podrumu."
@@ -3674,6 +3685,7 @@
    "prompt": "Idemo na treći kat.",
    "options": [
     "We're on the third floor.",
+    "I'm going to the third floor.",
     "I'm on the third floor.",
     "We're going to the third floor."
    ],
@@ -3828,9 +3840,10 @@
    "kind": "meaning",
    "prompt": "Ana dolazi u petom mjesecu.",
    "options": [
-    "Ana is coming at five.",
+    "Ana is leaving at five.",
+    "Ana is leaving in May.",
     "Ana is coming in May.",
-    "Ana is leaving at five."
+    "Ana is coming at five."
    ],
    "answer": "Ana is coming in May.",
    "explain": "Months are often just numbered: u petom mjesecu is in May. On paper they have names: u svibnju."
@@ -3984,8 +3997,9 @@
    "prompt": "Idemo na more u osmom mjesecu.",
    "options": [
     "We're going to the seaside at eight.",
-    "We're going to the seaside in August.",
-    "I'm going to the seaside at eight."
+    "I'm going to the seaside at eight.",
+    "I'm going to the seaside in August.",
+    "We're going to the seaside in August."
    ],
    "answer": "We're going to the seaside in August.",
    "explain": "Months are often just numbered: u petom mjesecu is in May. On paper they have names: u svibnju."
@@ -4127,8 +4141,9 @@
    "kind": "meaning",
    "prompt": "U prvom mjesecu je hladno.",
    "options": [
-    "The first month was cold.",
-    "The first month was warm.",
+    "It's cold in July.",
+    "It's warm in July.",
+    "It's warm in January.",
     "It's cold in January."
    ],
    "answer": "It's cold in January.",
@@ -4287,8 +4302,8 @@
    "prompt": "Rođendan mi je u trećem mjesecu.",
    "options": [
     "My birthday is in March.",
-    "Her birthday is in July.",
-    "Her birthday is in August."
+    "My birthday is in May.",
+    "My birthday is at three."
    ],
    "answer": "My birthday is in March.",
    "explain": "Months are often just numbered: u petom mjesecu is in May. On paper they have names: u svibnju."
@@ -4425,9 +4440,10 @@
    "kind": "meaning",
    "prompt": "Vraćamo se u sedmom.",
    "options": [
+    "We're coming back at seven.",
     "I'm coming back in July.",
     "We're coming back in July.",
-    "We're coming back at seven."
+    "I'm coming back at seven."
    ],
    "answer": "We're coming back in July.",
    "explain": "Months are often just numbered: u petom mjesecu is in May. On paper they have names: u svibnju."
@@ -4582,8 +4598,9 @@
    "prompt": "U siječnju pada snijeg.",
    "options": [
     "It snows in January.",
-    "It snows in December.",
-    "It rains in January."
+    "It rains in December.",
+    "It rains in January.",
+    "It snows in December."
    ],
    "answer": "It snows in January.",
    "explain": "Months are often just numbered: u petom mjesecu is in May. On paper they have names: u svibnju."
@@ -4743,8 +4760,9 @@
    "prompt": "U kolovozu je vruće.",
    "options": [
     "It's cold in August.",
+    "It's hot in January.",
     "It's hot in August.",
-    "It's hot in January."
+    "It's cold in January."
    ],
    "answer": "It's hot in August.",
    "explain": "Months are often just numbered: u petom mjesecu is in May. On paper they have names: u svibnju."
@@ -4903,9 +4921,10 @@
    "kind": "meaning",
    "prompt": "Ivan radi do svibnja.",
    "options": [
-    "Ivan has been working since May.",
+    "Ivan has been working since August.",
     "Ivan is working until May.",
-    "Ivan is working until August."
+    "Ivan is working until August.",
+    "Ivan has been working since May."
    ],
    "answer": "Ivan is working until May.",
    "explain": "Months are often just numbered: u petom mjesecu is in May. On paper they have names: u svibnju."
@@ -5061,6 +5080,7 @@
    "prompt": "U prosincu putujemo u Njemačku.",
    "options": [
     "We were in Germany in December.",
+    "We were in Germany in August.",
     "We're travelling to Germany in August.",
     "We're travelling to Germany in December."
    ],
@@ -5228,8 +5248,9 @@
    "prompt": "Dolazim prvog svibnja.",
    "options": [
     "She's coming on the first of May.",
-    "I'm coming in May.",
-    "I'm coming on the first of May."
+    "I'm coming on the first of May.",
+    "She's coming in May.",
+    "I'm coming in May."
    ],
    "answer": "I'm coming on the first of May.",
    "explain": "On a date, both parts stand in the genitive, without a word for on: prvog svibnja. In speech the month is a number: prvog petog."
@@ -5379,7 +5400,7 @@
    "kind": "meaning",
    "prompt": "Koncert je desetog svibnja.",
    "options": [
-    "The concert is on the tenth of January.",
+    "The concert is on the first of May.",
     "The concert is on the tenth of May.",
     "There are ten concerts in May."
    ],
@@ -5527,9 +5548,10 @@
    "kind": "meaning",
    "prompt": "Danas je prvi prosinca.",
    "options": [
-    "Today is the last day of December.",
-    "Tomorrow is the last day of December.",
-    "Today is the first of December."
+    "Today is the first of January.",
+    "Today is the last day of January.",
+    "Today is the first of December.",
+    "Today is the last day of December."
    ],
    "answer": "Today is the first of December.",
    "explain": "On a date, both parts stand in the genitive, without a word for on: prvog svibnja. In speech the month is a number: prvog petog."
@@ -5683,9 +5705,10 @@
    "kind": "meaning",
    "prompt": "Rođen sam petog kolovoza.",
    "options": [
-    "I was born in August. (a man speaking)",
     "I was born on the fifth of May. (a man speaking)",
-    "I was born on the fifth of August. (a man speaking)"
+    "I was born in May. (a man speaking)",
+    "I was born on the fifth of August. (a man speaking)",
+    "I was born in August. (a man speaking)"
    ],
    "answer": "I was born on the fifth of August. (a man speaking)",
    "explain": "On a date, both parts stand in the genitive, without a word for on: prvog svibnja. In speech the month is a number: prvog petog."
@@ -5838,8 +5861,9 @@
    "prompt": "Rođena sam trećeg siječnja.",
    "options": [
     "I was born on the third of January. (a woman speaking)",
-    "I have three birthdays in March. (a woman speaking)",
-    "I have three birthdays in January. (a woman speaking)"
+    "I was born on the first of January. (a woman speaking)",
+    "I was born on the first of July. (a woman speaking)",
+    "I was born on the third of July. (a woman speaking)"
    ],
    "answer": "I was born on the third of January. (a woman speaking)",
    "explain": "On a date, both parts stand in the genitive, without a word for on: prvog svibnja. In speech the month is a number: prvog petog."
@@ -5994,7 +6018,7 @@
    "options": [
     "We're coming on the fifth of August.",
     "We're coming at five or eight.",
-    "I'm coming at five or eight."
+    "We're coming on the eighth of May."
    ],
    "answer": "We're coming on the fifth of August.",
    "explain": "On a date, both parts stand in the genitive, without a word for on: prvog svibnja. In speech the month is a number: prvog petog."
@@ -6150,9 +6174,9 @@
    "kind": "meaning",
    "prompt": "Sastanak je trećeg petog.",
    "options": [
-    "The meeting is on the third of July.",
+    "The meeting is from three to five.",
     "The meeting is on the third of May.",
-    "The meeting is on the fourth of May."
+    "The meeting is on the fifth of March."
    ],
    "answer": "The meeting is on the third of May.",
    "explain": "On a date, both parts stand in the genitive, without a word for on: prvog svibnja. In speech the month is a number: prvog petog."
@@ -6307,9 +6331,10 @@
    "kind": "meaning",
    "prompt": "Vraćam se dvadeset i petog.",
    "options": [
-    "I'm coming back in twenty-five days.",
+    "She's coming back on the twenty-fifth.",
+    "She's coming back in twenty-five days.",
     "I'm coming back on the twenty-fifth.",
-    "She's coming back in twenty-five days."
+    "I'm coming back in twenty-five days."
    ],
    "answer": "I'm coming back on the twenty-fifth.",
    "explain": "On a date, both parts stand in the genitive, without a word for on: prvog svibnja. In speech the month is a number: prvog petog."
@@ -6470,6 +6495,7 @@
    "prompt": "Ana je rođena dvadeset i prvog svibnja.",
    "options": [
     "Ana is twenty-one in May.",
+    "Ana is twenty-one in March.",
     "Ana was born on the twenty-first of March.",
     "Ana was born on the twenty-first of May."
    ],
@@ -6612,6 +6638,7 @@
    "options": [
     "We're waiting for the last train.",
     "We're waiting for the first train.",
+    "I'm waiting for the last train.",
     "I'm waiting for the first train."
    ],
    "answer": "We're waiting for the last train.",
@@ -6760,9 +6787,10 @@
    "kind": "meaning",
    "prompt": "Ovo je moj zadnji kolač.",
    "options": [
-    "This is my second cake.",
+    "This is your last cake.",
+    "This is my first cake.",
     "This is my last cake.",
-    "This is my first cake."
+    "This is your first cake."
    ],
    "answer": "This is my last cake.",
    "explain": "zadnji is last: zadnji vlak. The front row is prvi red. First of all is prvo, and in the end na kraju."
@@ -6915,9 +6943,10 @@
    "kind": "meaning",
    "prompt": "Kada dolazi zadnji autobus?",
    "options": [
+    "When is the last bus leaving?",
     "When is the next bus coming?",
-    "When is the last bus coming?",
-    "When is the next bus leaving?"
+    "When is the next bus leaving?",
+    "When is the last bus coming?"
    ],
    "answer": "When is the last bus coming?",
    "explain": "zadnji is last: zadnji vlak. The front row is prvi red. First of all is prvo, and in the end na kraju."
@@ -7071,6 +7100,7 @@
    "kind": "meaning",
    "prompt": "Sjedimo u prvom redu.",
    "options": [
+    "I'm sitting in the front row.",
     "We're sitting in the front row.",
     "We're sitting in the last row.",
     "I'm sitting in the last row."
@@ -7221,9 +7251,10 @@
    "kind": "meaning",
    "prompt": "Ana sjedi u zadnjem redu.",
    "options": [
+    "Ana is sitting in the front row.",
     "Ana is standing in the front row.",
     "Ana is sitting in the last row.",
-    "Ana is sitting in the front row."
+    "Ana is standing in the last row."
    ],
    "answer": "Ana is sitting in the last row.",
    "explain": "zadnji is last: zadnji vlak. The front row is prvi red. First of all is prvo, and in the end na kraju."
@@ -7377,9 +7408,10 @@
    "kind": "meaning",
    "prompt": "Prvo pijem kavu.",
    "options": [
-    "First, I drink coffee.",
+    "First, I drink water.",
     "This is my first coffee.",
-    "This is my first wine."
+    "First, I drink coffee.",
+    "This is my first water."
    ],
    "answer": "First, I drink coffee.",
    "explain": "zadnji is last: zadnji vlak. The front row is prvi red. First of all is prvo, and in the end na kraju."
@@ -7709,9 +7741,10 @@
    "kind": "meaning",
    "prompt": "Na kraju idemo doma.",
    "options": [
-    "In the end, we go out.",
+    "First, we go home.",
     "In the end, we go home.",
-    "First, we go home."
+    "First, we go out.",
+    "In the end, we go out."
    ],
    "answer": "In the end, we go home.",
    "explain": "zadnji is last: zadnji vlak. The front row is prvi red. First of all is prvo, and in the end na kraju."
@@ -7868,9 +7901,10 @@
    "kind": "meaning",
    "prompt": "Na kraju je Ana plesala.",
    "options": [
+    "At first, Ana sang.",
     "In the end, Ana danced.",
-    "In the end, Ivana danced.",
-    "Ana was the first to dance."
+    "At first, Ana danced.",
+    "In the end, Ana sang."
    ],
    "answer": "In the end, Ana danced.",
    "explain": "zadnji is last: zadnji vlak. The front row is prvi red. First of all is prvo, and in the end na kraju."
@@ -8030,8 +8064,8 @@
    "prompt": "Treća soba je moja.",
    "options": [
     "The third room is mine.",
-    "The first room is mine.",
-    "The third kitchen is mine."
+    "I have three rooms.",
+    "The first room is mine."
    ],
    "answer": "The third room is mine.",
    "explain": "First, second, third are adjectives: prvi vlak, druga kava, treće pivo. From five on, most numbers just add -i: pet – peti."
@@ -8168,7 +8202,8 @@
    "kind": "meaning",
    "prompt": "Tko je bio prvi?",
    "options": [
-    "Who is last?",
+    "Who was second?",
+    "Who is second?",
     "Who is first?",
     "Who was first?"
    ],
@@ -8324,9 +8359,10 @@
    "kind": "meaning",
    "prompt": "Ivanov stan je na zadnjem katu.",
    "options": [
-    "I live on the second floor.",
     "Ivan's apartment is on the first floor.",
-    "Ivan's apartment is on the top floor."
+    "Ivan's apartment is on the top floor.",
+    "Ivan's office is on the first floor.",
+    "Ivan's office is on the top floor."
    ],
    "answer": "Ivan's apartment is on the top floor.",
    "explain": "zadnji is last: zadnji vlak. The front row is prvi red. First of all is prvo, and in the end na kraju."
@@ -8477,9 +8513,10 @@
    "kind": "meaning",
    "prompt": "Idete li na drugi kat?",
    "options": [
-    "Are you going to the second floor? (polite)",
+    "Are you going to the third floor? (polite)",
     "Are you on the second floor? (polite)",
-    "Are you going to the third floor? (polite)"
+    "Are you going to the second floor? (polite)",
+    "Are you on the third floor? (polite)"
    ],
    "answer": "Are you going to the second floor? (polite)",
    "explain": "kat is a floor. Being there is na prvom katu. The ground floor and the basement take u: u prizemlju, u podrumu."
@@ -8645,9 +8682,10 @@
    "kind": "meaning",
    "prompt": "Fleka spava u podrumu.",
    "options": [
+    "Fleka is sleeping on the first floor.",
     "Fleka is studying on the first floor.",
     "Fleka is sleeping in the basement.",
-    "Fleka is sleeping on the first floor."
+    "Fleka is studying in the basement."
    ],
    "answer": "Fleka is sleeping in the basement.",
    "explain": "kat is a floor. Being there is na prvom katu. The ground floor and the basement take u: u prizemlju, u podrumu."
@@ -8809,9 +8847,10 @@
    "kind": "meaning",
    "prompt": "Rođendan joj je u osmom mjesecu.",
    "options": [
+    "His birthday is at eight.",
     "Her birthday is at eight.",
-    "Her birthday is in August.",
-    "His birthday is in August."
+    "His birthday is in August.",
+    "Her birthday is in August."
    ],
    "answer": "Her birthday is in August.",
    "explain": "Months are often just numbered: u petom mjesecu is in May. On paper they have names: u svibnju."
@@ -8938,9 +8977,10 @@
    "kind": "meaning",
    "prompt": "Moj brat je rođen prvog siječnja.",
    "options": [
+    "My brother was born on the first of July.",
     "My brother was born on the first of January.",
     "My first brother was born in January.",
-    "My first brother was born in May."
+    "My first brother was born in July."
    ],
    "answer": "My brother was born on the first of January.",
    "explain": "On a date, both parts stand in the genitive, without a word for on: prvog svibnja. In speech the month is a number: prvog petog."
@@ -9081,8 +9121,9 @@
    "prompt": "Na kraju je film bio dobar.",
    "options": [
     "In the end, the movie was good.",
+    "At first, the movie was good.",
     "In the end, the movie was bad.",
-    "At first, the movie was good."
+    "At first, the movie was bad."
    ],
    "answer": "In the end, the movie was good.",
    "explain": "zadnji is last: zadnji vlak. The front row is prvi red. First of all is prvo, and in the end na kraju."

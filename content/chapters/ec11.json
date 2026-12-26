@@ -702,7 +702,7 @@
    "prompt": "Jabuka je crvena.",
    "options": [
     "The apple is red.",
-    "The apple is as red as blood.",
+    "The apple is sweet.",
     "The apple is green."
    ],
    "answer": "The apple is red.",
@@ -847,6 +847,7 @@
    "prompt": "More je plavo.",
    "options": [
     "The sea is green.",
+    "The car is green.",
     "The car is blue.",
     "The sea is blue."
    ],
@@ -993,7 +994,8 @@
    "options": [
     "The sky is yellow.",
     "The sun is yellow.",
-    "The sky is red."
+    "The sky is red.",
+    "The sun is red."
    ],
    "answer": "The sun is yellow.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
@@ -1137,8 +1139,9 @@
    "prompt": "Majica je zelena.",
    "options": [
     "The T-shirt is green.",
-    "The T-shirt is orange.",
-    "The T-shirt is red."
+    "The T-shirt is red.",
+    "The grass is green.",
+    "The grass is red."
    ],
    "answer": "The T-shirt is green.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
@@ -1261,9 +1264,10 @@
    "kind": "meaning",
    "prompt": "Auto je plav.",
    "options": [
-    "The car is red.",
-    "The car is dark blue.",
-    "The car is blue."
+    "The sea is red.",
+    "The sea is blue.",
+    "The car is blue.",
+    "The car is red."
    ],
    "answer": "The car is blue.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
@@ -1408,9 +1412,10 @@
    "kind": "meaning",
    "prompt": "Mačka je crna.",
    "options": [
-    "The cat is white.",
+    "The dog is white.",
+    "The dog is black.",
     "The cat is black.",
-    "The dog is black."
+    "The cat is white."
    ],
    "answer": "The cat is black.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
@@ -1562,8 +1567,9 @@
    "kind": "meaning",
    "prompt": "Mlijeko je bijelo.",
    "options": [
-    "The juice is white.",
+    "The juice is black.",
     "The milk is black.",
+    "The juice is white.",
     "The milk is white."
    ],
    "answer": "The milk is white.",
@@ -1716,6 +1722,7 @@
    "kind": "meaning",
    "prompt": "Pas je smeđ.",
    "options": [
+    "The cat is brown.",
     "The dog is black.",
     "The cat is black.",
     "The dog is brown."
@@ -1872,7 +1879,7 @@
    "options": [
     "The sky is grey today.",
     "The sky is blue today.",
-    "The sky is grey."
+    "The sky is white today."
    ],
    "answer": "The sky is grey today.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
@@ -1971,9 +1978,10 @@
    "kind": "meaning",
    "prompt": "Majica je tamnoplava.",
    "options": [
-    "The T-shirt is light blue.",
     "The T-shirt is dark blue.",
-    "The T-shirt is orange."
+    "The car is light blue.",
+    "The car is dark blue.",
+    "The T-shirt is light blue."
    ],
    "answer": "The T-shirt is dark blue.",
    "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
@@ -2063,9 +2071,10 @@
    "kind": "meaning",
    "prompt": "Soba je svjetlozelena.",
    "options": [
-    "The room is dark green.",
     "The kitchen is dark green.",
-    "The room is light green."
+    "The room is light green.",
+    "The kitchen is light green.",
+    "The room is dark green."
    ],
    "answer": "The room is light green.",
    "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
@@ -2156,7 +2165,8 @@
    "prompt": "Auto je tamnoplav.",
    "options": [
     "The car is light blue.",
-    "The car is blue.",
+    "The T-shirt is light blue.",
+    "The T-shirt is dark blue.",
     "The car is dark blue."
    ],
    "answer": "The car is dark blue.",
@@ -2303,8 +2313,8 @@
    "prompt": "Kosa je plava.",
    "options": [
     "The hair is blond.",
-    "The hair is blue.",
-    "The hair is black, the T-shirt is white."
+    "The hair is black.",
+    "The hair is brown."
    ],
    "answer": "The hair is blond.",
    "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
@@ -2401,8 +2411,9 @@
    "prompt": "Pijem crno vino.",
    "options": [
     "I'm drinking red wine.",
-    "She's drinking white wine.",
-    "I'm drinking white wine."
+    "She's drinking red wine.",
+    "I'm drinking white wine.",
+    "She's drinking white wine."
    ],
    "answer": "I'm drinking red wine.",
    "explain": "Croatians call red wine crno vino, black wine."
@@ -2537,9 +2548,10 @@
    "kind": "meaning",
    "prompt": "Ivan pije bijelo vino.",
    "options": [
-    "Ivan is drinking white water.",
+    "Ivan is drinking red wine.",
     "Ivan is drinking white wine.",
-    "Ivan is drinking red wine."
+    "Ivan is drinking white water.",
+    "Ivan is drinking red water."
    ],
    "answer": "Ivan is drinking white wine.",
    "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
@@ -2636,7 +2648,8 @@
    "options": [
     "The coffee is good.",
     "The coffee is bad.",
-    "The milk is bad."
+    "The water is good.",
+    "The water is bad."
    ],
    "answer": "The coffee is good.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -2780,8 +2793,8 @@
    "prompt": "Ana je umorna.",
    "options": [
     "Ana is tired.",
-    "Ana is tired, but she's working a lot.",
-    "Ana is tired, but she's working a little."
+    "Ana is hungry.",
+    "Ana is sad."
    ],
    "answer": "Ana is tired.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -2924,6 +2937,7 @@
    "kind": "meaning",
    "prompt": "Pas je gladan.",
    "options": [
+    "The cat is hungry.",
     "The cat is thirsty.",
     "The dog is thirsty.",
     "The dog is hungry."
@@ -3069,7 +3083,7 @@
    "kind": "meaning",
    "prompt": "Ivana je gladna.",
    "options": [
-    "Ana is hungry.",
+    "Ivana is sad.",
     "Ivana is thirsty.",
     "Ivana is hungry."
    ],
@@ -3214,9 +3228,10 @@
    "kind": "meaning",
    "prompt": "Film je dobar.",
    "options": [
-    "The movie is short.",
-    "The movie is bad.",
-    "The movie is good."
+    "The coffee is good.",
+    "The movie is good.",
+    "The coffee is bad.",
+    "The movie is bad."
    ],
    "answer": "The movie is good.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -3359,6 +3374,7 @@
    "kind": "meaning",
    "prompt": "Mačka je žedna.",
    "options": [
+    "The dog is thirsty.",
     "The cat is hungry.",
     "The dog is hungry.",
     "The cat is thirsty."
@@ -3504,9 +3520,10 @@
    "kind": "meaning",
    "prompt": "Juha je topla.",
    "options": [
-    "The soup is warm.",
     "The soup is cold.",
-    "The pizza is cold."
+    "The meat is warm.",
+    "The soup is warm.",
+    "The meat is cold."
    ],
    "answer": "The soup is warm.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -3658,9 +3675,10 @@
    "kind": "meaning",
    "prompt": "Torta je slatka.",
    "options": [
-    "The soup is sweet.",
+    "The soup is good.",
+    "The cake is good.",
     "The cake is sweet.",
-    "The cake is good."
+    "The soup is sweet."
    ],
    "answer": "The cake is sweet.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -3815,8 +3833,9 @@
    "prompt": "Knjiga je teška.",
    "options": [
     "The book is heavy.",
-    "The table is light.",
-    "The table is heavy."
+    "The book is light.",
+    "The table is heavy.",
+    "The table is light."
    ],
    "answer": "The book is heavy.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -3969,8 +3988,9 @@
    "prompt": "Stol je težak.",
    "options": [
     "The table is heavy.",
-    "The book is heavy.",
-    "The table is light."
+    "The book is light.",
+    "The table is light.",
+    "The book is heavy."
    ],
    "answer": "The table is heavy.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -4121,9 +4141,10 @@
    "kind": "meaning",
    "prompt": "Ivan vozi sporo.",
    "options": [
-    "Ivan works a lot.",
-    "Ivan works a little.",
-    "Ivan drives slowly."
+    "Ivan runs slowly.",
+    "Ivan runs fast.",
+    "Ivan drives slowly.",
+    "Ivan drives fast."
    ],
    "answer": "Ivan drives slowly.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
@@ -4271,7 +4292,7 @@
    "prompt": "Ana trči brzo.",
    "options": [
     "Ana runs slowly.",
-    "Ivana runs fast.",
+    "Ana runs a lot.",
     "Ana runs fast."
    ],
    "answer": "Ana runs fast.",
@@ -4415,8 +4436,8 @@
    "kind": "meaning",
    "prompt": "Goran dobro kuha.",
    "options": [
+    "Goran cooks badly.",
     "Goran cooks really well.",
-    "Goran cooks really badly.",
     "Goran cooks well."
    ],
    "answer": "Goran cooks well.",
@@ -4562,7 +4583,7 @@
    "kind": "meaning",
    "prompt": "Pas loše vidi.",
    "options": [
-    "The cat doesn't see well.",
+    "The dog can't see the cat.",
     "The dog sees well.",
     "The dog doesn't see well."
    ],
@@ -4709,9 +4730,10 @@
    "kind": "meaning",
    "prompt": "Ana pjeva lijepo.",
    "options": [
+    "Ana dances badly.",
     "Ana sings beautifully.",
     "Ana sings badly.",
-    "Ivana sings beautifully."
+    "Ana dances beautifully."
    ],
    "answer": "Ana sings beautifully.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
@@ -4854,9 +4876,10 @@
    "kind": "meaning",
    "prompt": "Ivan puno radi.",
    "options": [
-    "Ivan drives slowly.",
-    "Ivan works a little.",
-    "Ivan works a lot."
+    "Ivan works a lot.",
+    "Ivan sleeps a little.",
+    "Ivan sleeps a lot.",
+    "Ivan works a little."
    ],
    "answer": "Ivan works a lot.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
@@ -4955,8 +4978,8 @@
    "prompt": "Malo spavam.",
    "options": [
     "I sleep a little.",
-    "The dog doesn't see well.",
-    "The cat doesn't see well."
+    "I sleep a lot.",
+    "I sleep well."
    ],
    "answer": "I sleep a little.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
@@ -5052,9 +5075,10 @@
    "kind": "meaning",
    "prompt": "Danas puno čitam.",
    "options": [
-    "I'm reading a little today.",
+    "She's reading a lot today.",
     "She's reading a little today.",
-    "I'm reading a lot today."
+    "I'm reading a lot today.",
+    "I'm reading a little today."
    ],
    "answer": "I'm reading a lot today.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
@@ -5154,7 +5178,7 @@
    "prompt": "Ana pliva kao riba.",
    "options": [
     "Ana swims like a fish.",
-    "Ivana swims like a fish.",
+    "Ana swims like a fruit.",
     "Ana swims like a meat."
    ],
    "answer": "Ana swims like a fish.",
@@ -5282,9 +5306,10 @@
    "kind": "meaning",
    "prompt": "Goran jede kao svinja.",
    "options": [
+    "Goran eats like a horse.",
     "Goran eats like a pig.",
-    "Goran is happy.",
-    "Goran is sad."
+    "Goran sleeps like a pig.",
+    "Goran sleeps like a horse."
    ],
    "answer": "Goran eats like a pig.",
    "explain": "kao is like or as: Ana pliva kao riba."
@@ -5374,9 +5399,10 @@
    "kind": "meaning",
    "prompt": "Ivan je jak kao konj.",
    "options": [
-    "Ivan is as weak as a rabbit.",
+    "Ivan is as strong as a rabbit.",
+    "Ivan is as weak as a horse.",
     "Ivan is as strong as a horse.",
-    "Ivan is as weak as a horse."
+    "Ivan is as weak as a rabbit."
    ],
    "answer": "Ivan is as strong as a horse.",
    "explain": "kao is like or as: Ana pliva kao riba."
@@ -5523,9 +5549,10 @@
    "kind": "meaning",
    "prompt": "Kava je crna kao noć.",
    "options": [
-    "The coffee is as white as night.",
+    "The juice is as white as night.",
     "The juice is as black as night.",
-    "The coffee is as black as night."
+    "The coffee is as black as night.",
+    "The coffee is as white as night."
    ],
    "answer": "The coffee is as black as night.",
    "explain": "kao is like or as: Ana pliva kao riba."
@@ -5765,9 +5792,10 @@
    "kind": "meaning",
    "prompt": "Trava je zelena.",
    "options": [
+    "The T-shirt is yellow.",
     "The grass is green.",
-    "The room is light green.",
-    "The grass is yellow."
+    "The grass is yellow.",
+    "The T-shirt is green."
    ],
    "answer": "The grass is green.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
@@ -5865,7 +5893,7 @@
    "prompt": "Nebo je sivo.",
    "options": [
     "The sky is grey.",
-    "The sky is grey today.",
+    "The sky is white.",
     "The sky is blue."
    ],
    "answer": "The sky is grey.",
@@ -5968,7 +5996,7 @@
    "prompt": "Majica je narančasta.",
    "options": [
     "The T-shirt is orange.",
-    "The T-shirt is red.",
+    "The T-shirt is dark blue.",
     "The T-shirt is green."
    ],
    "answer": "The T-shirt is orange.",
@@ -6101,6 +6129,7 @@
    "prompt": "Pivo je loše.",
    "options": [
     "The beer is bad.",
+    "The juice is good.",
     "The beer is good.",
     "The juice is bad."
    ],
@@ -6254,8 +6283,8 @@
    "kind": "meaning",
    "prompt": "Čaša je prazna.",
    "options": [
-    "Goran cooks really well.",
-    "Goran cooks really badly.",
+    "The glass is full.",
+    "The glass is new.",
     "The glass is empty."
    ],
    "answer": "The glass is empty.",
@@ -6409,7 +6438,7 @@
    "prompt": "Goran je sretan.",
    "options": [
     "Goran is happy.",
-    "Marko is happy.",
+    "Goran is hungry.",
     "Goran is sad."
    ],
    "answer": "Goran is happy.",
@@ -6507,7 +6536,7 @@
    "prompt": "Ivana je tužna.",
    "options": [
     "Ivana is sad.",
-    "Ana is sad.",
+    "Ivana is hungry.",
     "Ivana is happy."
    ],
    "answer": "Ivana is sad.",
@@ -6758,8 +6787,8 @@
    "kind": "meaning",
    "prompt": "Goran kuha odlično.",
    "options": [
-    "Goran cooks well.",
     "Goran cooks badly.",
+    "Goran cooks really badly.",
     "Goran cooks really well."
    ],
    "answer": "Goran cooks really well.",
@@ -6863,7 +6892,7 @@
    "kind": "meaning",
    "prompt": "Jabuka je crvena kao krv.",
    "options": [
-    "The apple is red.",
+    "The apple is as green as blood.",
     "The apple is as red as blood.",
     "The apple is as green as grass."
    ],
@@ -6969,8 +6998,9 @@
    "prompt": "Baka jako dobro kuha.",
    "options": [
     "Grandma cooks very well.",
+    "Grandma cooks quite well.",
     "Grandma cooks quite badly.",
-    "Grandma cooks quite well."
+    "Grandma cooks very badly."
    ],
    "answer": "Grandma cooks very well.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
@@ -7070,9 +7100,10 @@
    "kind": "meaning",
    "prompt": "Tata je umoran i gladan.",
    "options": [
-    "Dad is tired and hungry.",
     "Mom is tired and thirsty.",
-    "Dad is tired and thirsty."
+    "Dad is tired and hungry.",
+    "Dad is tired and thirsty.",
+    "Mom is tired and hungry."
    ],
    "answer": "Dad is tired and hungry.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -7170,8 +7201,8 @@
    "kind": "meaning",
    "prompt": "Ivana brzo piše.",
    "options": [
-    "Ana writes fast.",
-    "Ana writes slow.",
+    "Ivana writes slowly.",
+    "Ivana writes a lot.",
     "Ivana writes fast."
    ],
    "answer": "Ivana writes fast.",
@@ -7352,9 +7383,10 @@
    "kind": "meaning",
    "prompt": "Juha je topla, ali pivo je hladno.",
    "options": [
-    "The soup is cold, but the beer is cold.",
-    "The soup is cold, but the beer is warm.",
-    "The soup is warm, but the beer is cold."
+    "The soup is warm, but the tea is cold.",
+    "The soup is warm, but the beer is cold.",
+    "The soup is cold, but the tea is warm.",
+    "The soup is cold, but the beer is warm."
    ],
    "answer": "The soup is warm, but the beer is cold.",
    "explain": "**ali** is *but*, with a comma in front."
@@ -7658,6 +7690,7 @@
    "kind": "meaning",
    "prompt": "Pas je mali, ali jako gladan.",
    "options": [
+    "The cat is small but very hungry.",
     "The dog is small but very hungry.",
     "The dog is big but not hungry.",
     "The cat is big but not hungry."
@@ -7811,7 +7844,7 @@
    "options": [
     "Ana is tired, but she isn't sleeping.",
     "Ana is tired, but she's working a lot.",
-    "Ana is tired."
+    "Ana is tired, but she's working a little."
    ],
    "answer": "Ana is tired, but she's working a lot.",
    "explain": "**ali** is *but*, with a comma in front."

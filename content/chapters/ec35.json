@@ -970,6 +970,7 @@
    "options": [
     "I'm writing about a pencil.",
     "She's writing about a pencil.",
+    "She's writing with a pencil.",
     "I'm writing with a pencil."
    ],
    "answer": "I'm writing with a pencil.",
@@ -1111,8 +1112,9 @@
    "kind": "meaning",
    "prompt": "Ana jede juhu žlicom.",
    "options": [
-    "Ana is looking for a soup spoon.",
-    "Ana is looking for a soup bowl.",
+    "Ana is making soup with a spoon.",
+    "Ana is making soup from a bowl.",
+    "Ana is eating soup from a bowl.",
     "Ana is eating soup with a spoon."
    ],
    "answer": "Ana is eating soup with a spoon.",
@@ -1257,9 +1259,10 @@
    "kind": "meaning",
    "prompt": "Peremo auto vodom.",
    "options": [
-    "There's water in the car.",
+    "We're filling the car with water.",
     "We're washing the car with water.",
-    "We're washing the car with wine."
+    "We're filling the car with milk.",
+    "We're washing the car with milk."
    ],
    "answer": "We're washing the car with water.",
    "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
@@ -1405,9 +1408,10 @@
    "kind": "meaning",
    "prompt": "Baka otvara vrata nogom.",
    "options": [
-    "Mom has her foot in the door.",
-    "Grandma has her foot in the door.",
-    "Grandma is opening the door with her foot."
+    "Dad is opening the door with her foot.",
+    "Grandma is opening the door with her foot.",
+    "Dad has her foot in the door.",
+    "Grandma has her foot in the door."
    ],
    "answer": "Grandma is opening the door with her foot.",
    "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
@@ -1551,7 +1555,7 @@
    "kind": "meaning",
    "prompt": "Luka jede tortu rukom.",
    "options": [
-    "Marko is eating cake with his hand.",
+    "Luka is cooking cake with his hand.",
     "Luka has cake in his hand.",
     "Luka is eating cake with his hand."
    ],
@@ -1700,7 +1704,7 @@
    "kind": "meaning",
    "prompt": "Režem kruh nožem.",
    "options": [
-    "I'm cutting bread with a pencil.",
+    "She's cutting bread with a knife.",
     "I'm cutting bread with a knife.",
     "The knife is in the bread."
    ],
@@ -1855,9 +1859,10 @@
    "kind": "meaning",
    "prompt": "Baka reže tortu nožem.",
    "options": [
-    "Grandma is eating the cake with a spoon.",
+    "Mom is eating the cake with a spoon.",
     "Mom is cutting the cake with a knife.",
-    "Grandma is cutting the cake with a knife."
+    "Grandma is cutting the cake with a knife.",
+    "Grandma is eating the cake with a spoon."
    ],
    "answer": "Grandma is cutting the cake with a knife.",
    "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
@@ -2014,9 +2019,9 @@
    "kind": "meaning",
    "prompt": "Otvaram vrata ključem.",
    "options": [
-    "She's closing the door with a key.",
+    "I'm closing the door with a key.",
     "I'm opening the door with a key.",
-    "I'm closing the door with a key."
+    "The key is in the door."
    ],
    "answer": "I'm opening the door with a key.",
    "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
@@ -2171,7 +2176,7 @@
    "options": [
     "What are you writing with? (to a friend)",
     "What are you writing? (to a friend)",
-    "What are you reading? (to a friend)"
+    "What are you reading with? (to a friend)"
    ],
    "answer": "What are you writing with? (to a friend)",
    "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
@@ -2319,8 +2324,8 @@
    "kind": "meaning",
    "prompt": "Goran otvara pivo nožem.",
    "options": [
+    "Goran is opening the door with a key.",
     "Goran is opening a beer with a spoon.",
-    "Goran is opening a tea with a knife.",
     "Goran is opening a beer with a knife."
    ],
    "answer": "Goran is opening a beer with a knife.",
@@ -2473,9 +2478,10 @@
    "kind": "meaning",
    "prompt": "Putujemo vlakom.",
    "options": [
+    "I'm travelling by train.",
+    "I'm waiting for the train.",
     "We're waiting for the train.",
-    "We're travelling by train.",
-    "I'm waiting for the train."
+    "We're travelling by train."
    ],
    "answer": "We're travelling by train.",
    "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
@@ -2617,9 +2623,10 @@
    "kind": "meaning",
    "prompt": "Idem na posao autom.",
    "options": [
+    "I go to school by car.",
+    "I go to work by bike.",
     "I go to work by car.",
-    "I'm working in the car.",
-    "Ana goes to work by bike."
+    "I go to school by bike."
    ],
    "answer": "I go to work by car.",
    "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
@@ -2773,8 +2780,9 @@
    "prompt": "Ana ide na posao biciklom.",
    "options": [
     "Ana goes to work by bike.",
-    "Ana needs a bike for work.",
-    "Ana goes to work by ship."
+    "Ana goes to school by bike.",
+    "Ana goes to work by bus.",
+    "Ana goes to school by bus."
    ],
    "answer": "Ana goes to work by bike.",
    "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
@@ -2923,7 +2931,7 @@
    "options": [
     "The ship is coming from the island of Hvar.",
     "We're going to the island of Hvar by ship.",
-    "The ship is coming from the island of Krk."
+    "I'm going to the island of Hvar by ship."
    ],
    "answer": "We're going to the island of Hvar by ship.",
    "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
@@ -3068,9 +3076,10 @@
    "kind": "meaning",
    "prompt": "Luka ide u školu autobusom.",
    "options": [
-    "Luka is waiting for the school bus.",
-    "Luka goes to school by bus.",
-    "Luka is waiting for the night train."
+    "Luka goes to work by car.",
+    "Luka goes to work by bus.",
+    "Luka goes to school by car.",
+    "Luka goes to school by bus."
    ],
    "answer": "Luka goes to school by bus.",
    "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
@@ -3219,6 +3228,7 @@
    "options": [
     "Are you waiting for the plane? (polite)",
     "Are you travelling by ship? (polite)",
+    "Are you waiting for the ship? (polite)",
     "Are you travelling by plane? (polite)"
    ],
    "answer": "Are you travelling by plane? (polite)",
@@ -3368,8 +3378,9 @@
    "prompt": "Baka ide pješke.",
    "options": [
     "Grandma is going on foot.",
-    "Dad is going by bus.",
-    "Grandma is going by bus."
+    "Grandma is going by bus.",
+    "Mom is going on foot.",
+    "Mom is going by bus."
    ],
    "answer": "Grandma is going on foot.",
    "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
@@ -3515,8 +3526,9 @@
    "prompt": "Idem u kino s Anom.",
    "options": [
     "I'm going to the cinema with Ana.",
+    "She's at the cinema with Ana.",
     "I'm at the cinema with Ana.",
-    "She's at the cinema with Ana."
+    "She's going to the cinema with Ana."
    ],
    "answer": "I'm going to the cinema with Ana.",
    "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
@@ -3665,8 +3677,9 @@
    "prompt": "Živim s bratom.",
    "options": [
     "I live with my brother.",
-    "I live near my sister.",
-    "I live near my brother."
+    "I live with my aunt.",
+    "I live near my brother.",
+    "I live near my aunt."
    ],
    "answer": "I live with my brother.",
    "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
@@ -3816,8 +3829,9 @@
    "kind": "meaning",
    "prompt": "Ivan pleše sa sestrom.",
    "options": [
-    "Ivan is singing with his sister.",
+    "Ivan is singing for his sister.",
     "Ivan is dancing for his sister.",
+    "Ivan is singing with his sister.",
     "Ivan is dancing with his sister."
    ],
    "answer": "Ivan is dancing with his sister.",
@@ -3965,8 +3979,9 @@
    "prompt": "Razgovaram s mamom.",
    "options": [
     "I'm talking to Mom.",
-    "Grandma is waiting for me.",
-    "Mom is waiting for me."
+    "I'm talking to Dad.",
+    "I'm waiting for Mom.",
+    "I'm waiting for Dad."
    ],
    "answer": "I'm talking to Mom.",
    "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
@@ -4115,9 +4130,10 @@
    "kind": "meaning",
    "prompt": "Goran putuje s prijateljem.",
    "options": [
-    "Luka is travelling with a friend.",
+    "Goran is travelling with a dog.",
     "Goran is travelling with a friend.",
-    "Goran is travelling to a friend's place."
+    "Goran is waiting for a friend.",
+    "Goran is waiting for a dog."
    ],
    "answer": "Goran is travelling with a friend.",
    "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
@@ -4263,7 +4279,8 @@
    "prompt": "Kavu s mlijekom, molim.",
    "options": [
     "A coffee and a milk, please.",
-    "A beer and a milk, please.",
+    "A tea and a milk, please.",
+    "A tea with milk, please.",
     "A coffee with milk, please."
    ],
    "answer": "A coffee with milk, please.",
@@ -4429,9 +4446,10 @@
    "kind": "meaning",
    "prompt": "Želim čaj sa šećerom.",
    "options": [
-    "I want tea with sugar.",
     "I want beer with sugar.",
-    "I want tea and cake."
+    "I want tea with sugar.",
+    "I want tea and cake.",
+    "I want beer and cake."
    ],
    "answer": "I want tea with sugar.",
    "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
@@ -4593,7 +4611,7 @@
    "options": [
     "Where do you live? (to a friend)",
     "Who do you live with? (to a friend)",
-    "Who are you going to the concert with? (to a friend)"
+    "Who do you work with? (to a friend)"
    ],
    "answer": "Who do you live with? (to a friend)",
    "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
@@ -4744,8 +4762,9 @@
    "kind": "meaning",
    "prompt": "S kim ideš na koncert?",
    "options": [
-    "Who do you live with? (to a friend)",
-    "Who's going to the concert?",
+    "When are you singing at the concert? (to a friend)",
+    "When are you going to the concert? (to a friend)",
+    "Who are you singing at the concert with? (to a friend)",
     "Who are you going to the concert with? (to a friend)"
    ],
    "answer": "Who are you going to the concert with? (to a friend)",
@@ -4900,9 +4919,10 @@
    "kind": "meaning",
    "prompt": "Ideš li sa mnom?",
    "options": [
-    "Are you coming with me? (to a friend)",
     "Am I coming with you? (to a friend)",
-    "Am I leaving with you? (to a friend)"
+    "Are you coming with me? (to a friend)",
+    "Am I leaving with you? (to a friend)",
+    "Are you leaving with me? (to a friend)"
    ],
    "answer": "Are you coming with me? (to a friend)",
    "explain": "With me is sa mnom. Then s tobom, s njim, s njom. For several people you know the forms: s nama, s vama, s njima."
@@ -5049,8 +5069,9 @@
    "kind": "meaning",
    "prompt": "Volim plesati s tobom.",
    "options": [
-    "I love singing with you. (to a friend)",
+    "You love singing with me. (to a friend)",
     "You love dancing with me. (to a friend)",
+    "I love singing with you. (to a friend)",
     "I love dancing with you. (to a friend)"
    ],
    "answer": "I love dancing with you. (to a friend)",
@@ -5197,7 +5218,7 @@
    "options": [
     "Ana lives with him.",
     "Ana lives at our place.",
-    "Ana lives alone."
+    "Ana lives with her."
    ],
    "answer": "Ana lives with him.",
    "explain": "With me is sa mnom. Then s tobom, s njim, s njom. For several people you know the forms: s nama, s vama, s njima."
@@ -5340,9 +5361,10 @@
    "kind": "meaning",
    "prompt": "Razgovaram s njom.",
    "options": [
+    "She's talking to him.",
     "I'm talking to him.",
-    "I'm talking to her.",
-    "She's talking to him."
+    "She's talking to her.",
+    "I'm talking to her."
    ],
    "answer": "I'm talking to her.",
    "explain": "With me is sa mnom. Then s tobom, s njim, s njom. For several people you know the forms: s nama, s vama, s njima."
@@ -5487,9 +5509,10 @@
    "kind": "meaning",
    "prompt": "Fleka se igra sa mnom.",
    "options": [
+    "Fleka is playing with us.",
     "Fleka is playing with me.",
-    "I'm playing with Fleka's ball.",
-    "I'm playing with Fleka's toy."
+    "Fleka is sleeping with us.",
+    "Fleka is sleeping with me."
    ],
    "answer": "Fleka is playing with me.",
    "explain": "With me is sa mnom. Then s tobom, s njim, s njom. For several people you know the forms: s nama, s vama, s njima."
@@ -5638,9 +5661,10 @@
    "kind": "meaning",
    "prompt": "Baka putuje s nama.",
    "options": [
-    "Grandma is travelling with me.",
-    "Grandma is travelling with us.",
-    "Mom is travelling with us."
+    "Grandma is talking with them.",
+    "Grandma is travelling with them.",
+    "Grandma is talking with us.",
+    "Grandma is travelling with us."
    ],
    "answer": "Grandma is travelling with us.",
    "explain": "With me is sa mnom. Then s tobom, s njim, s njom. For several people you know the forms: s nama, s vama, s njima."
@@ -5946,9 +5970,10 @@
    "kind": "meaning",
    "prompt": "Ne razgovaram s njima.",
    "options": [
+    "I'm not talking to them.",
     "She's not talking to him.",
-    "I'm not talking to him.",
-    "I'm not talking to them."
+    "She's not talking to them.",
+    "I'm not talking to him."
    ],
    "answer": "I'm not talking to them.",
    "explain": "With me is sa mnom. Then s tobom, s njim, s njom. For several people you know the forms: s nama, s vama, s njima."
@@ -6103,9 +6128,9 @@
    "kind": "meaning",
    "prompt": "Tko ide s nama?",
    "options": [
-    "Who's coming with me?",
+    "Who are we going with?",
     "Who's coming with us?",
-    "Who's leaving with us?"
+    "Who's coming with me?"
    ],
    "answer": "Who's coming with us?",
    "explain": "With me is sa mnom. Then s tobom, s njim, s njom. For several people you know the forms: s nama, s vama, s njima."
@@ -6258,9 +6283,10 @@
    "kind": "meaning",
    "prompt": "Pijem čaj bez šećera.",
    "options": [
+    "I drink milk without sugar.",
     "I drink tea without sugar.",
     "I drink tea with sugar.",
-    "I drink milk without sugar."
+    "I drink milk with sugar."
    ],
    "answer": "I drink tea without sugar.",
    "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
@@ -6406,8 +6432,9 @@
    "prompt": "Kavu bez mlijeka, molim.",
    "options": [
     "A coffee without milk, please.",
+    "A juice without milk, please.",
     "A coffee with milk, please.",
-    "A tea with milk, please."
+    "A juice with milk, please."
    ],
    "answer": "A coffee without milk, please.",
    "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
@@ -6709,9 +6736,10 @@
    "kind": "meaning",
    "prompt": "Ana putuje bez Ivana.",
    "options": [
+    "Ana lives without Ivan.",
     "Ana is travelling without Ivan.",
     "Ana is travelling with Ivan.",
-    "Ivana is travelling without Ivan."
+    "Ana lives with Ivan."
    ],
    "answer": "Ana is travelling without Ivan.",
    "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
@@ -6855,9 +6883,10 @@
    "kind": "meaning",
    "prompt": "Goran je vani bez jakne.",
    "options": [
-    "Goran's jacket is outside.",
     "Goran is outside without a jacket.",
-    "Marko is outside without a jacket."
+    "Goran is inside in a jacket.",
+    "Goran is outside in a jacket.",
+    "Goran is inside without a jacket."
    ],
    "answer": "Goran is outside without a jacket.",
    "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
@@ -7009,9 +7038,10 @@
    "kind": "meaning",
    "prompt": "Ana živi sama.",
    "options": [
-    "Ana lives only here.",
-    "Ivan lives alone.",
-    "Ana lives alone."
+    "Ana works with him.",
+    "Ana lives alone.",
+    "Ana lives with him.",
+    "Ana works alone."
    ],
    "answer": "Ana lives alone.",
    "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
@@ -7163,9 +7193,10 @@
    "kind": "meaning",
    "prompt": "Ivan živi sam.",
    "options": [
+    "Ivan works alone.",
     "Ivan lives alone.",
-    "I live with Ivan.",
-    "Ana lives alone."
+    "Ivan works near me.",
+    "Ivan lives near me."
    ],
    "answer": "Ivan lives alone.",
    "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
@@ -7321,7 +7352,7 @@
    "options": [
     "Only Grandma is travelling.",
     "Grandma is travelling alone.",
-    "Only Dad is travelling."
+    "Dad is travelling alone."
    ],
    "answer": "Grandma is travelling alone.",
    "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
@@ -7473,9 +7504,10 @@
    "kind": "meaning",
    "prompt": "Jeste li sami?",
    "options": [
-    "Am I alone?",
+    "Am I tired?",
     "Are you alone? (polite)",
-    "Are you tired? (polite)"
+    "Are you tired? (polite)",
+    "Am I alone?"
    ],
    "answer": "Are you alone? (polite)",
    "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
@@ -7611,9 +7643,10 @@
    "kind": "meaning",
    "prompt": "Ana putuje s mojim bratom.",
    "options": [
+    "Ana is travelling with my aunt.",
+    "Ana is talking with my brother.",
     "Ana is travelling with my brother.",
-    "My brother is travelling to Ana's.",
-    "My aunt is travelling to Ana's."
+    "Ana is talking with my aunt."
    ],
    "answer": "Ana is travelling with my brother.",
    "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
@@ -7760,9 +7793,10 @@
    "kind": "meaning",
    "prompt": "Goran pleše s mojom sestrom.",
    "options": [
-    "My sister is dancing with my brother.",
-    "Goran is dancing with my sister.",
-    "My sister is singing with my brother."
+    "Goran is dancing with my aunt.",
+    "Goran is singing with my aunt.",
+    "Goran is singing with my sister.",
+    "Goran is dancing with my sister."
    ],
    "answer": "Goran is dancing with my sister.",
    "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
@@ -7909,8 +7943,9 @@
    "kind": "meaning",
    "prompt": "Pišem crvenom olovkom.",
    "options": [
-    "I have a green pencil.",
+    "I have a black pencil.",
     "I have a red pencil.",
+    "I'm writing with a black pencil.",
     "I'm writing with a red pencil."
    ],
    "answer": "I'm writing with a red pencil.",
@@ -8056,8 +8091,9 @@
    "prompt": "Baka reže kruh velikim nožem.",
    "options": [
     "Grandma is cutting bread with a big knife.",
+    "Grandma is cutting a big loaf of bread.",
     "Grandma is cutting bread with a small knife.",
-    "Grandma is cutting a big loaf of bread."
+    "Grandma is cutting a small loaf of bread."
    ],
    "answer": "Grandma is cutting bread with a big knife.",
    "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
@@ -8204,9 +8240,10 @@
    "kind": "meaning",
    "prompt": "Perem ruke toplom vodom.",
    "options": [
-    "The water is warm.",
-    "The water is cold.",
-    "I'm washing my hands with warm water."
+    "I'm washing my hair with warm water.",
+    "I'm washing my hair with cold water.",
+    "I'm washing my hands with warm water.",
+    "I'm washing my hands with cold water."
    ],
    "answer": "I'm washing my hands with warm water.",
    "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
@@ -8351,9 +8388,10 @@
    "kind": "meaning",
    "prompt": "Putujemo malim brodom.",
    "options": [
+    "We're travelling on a small ship.",
     "We're travelling on a big ship.",
-    "We have a small ship.",
-    "We're travelling on a small ship."
+    "We have a big ship.",
+    "We have a small ship."
    ],
    "answer": "We're travelling on a small ship.",
    "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
@@ -8500,7 +8538,7 @@
    "kind": "meaning",
    "prompt": "Volim kavu s toplim mlijekom.",
    "options": [
-    "I like cold coffee with milk.",
+    "I like coffee with cold milk.",
     "I like warm coffee with milk.",
     "I like coffee with warm milk."
    ],
@@ -8652,9 +8690,10 @@
    "kind": "meaning",
    "prompt": "Fleka putuje vlakom bez karte.",
    "options": [
-    "We're travelling by train.",
-    "Fleka is buying a train ticket.",
-    "Fleka is travelling by train without a ticket."
+    "Fleka is travelling by car without a ticket.",
+    "Fleka is travelling by train without a ticket.",
+    "Fleka is buying a car ticket.",
+    "Fleka is buying a train ticket."
    ],
    "answer": "Fleka is travelling by train without a ticket.",
    "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
@@ -8820,9 +8859,10 @@
    "kind": "meaning",
    "prompt": "Idemo u Split noćnim vlakom.",
    "options": [
-    "The night train is coming from Split.",
-    "The night train is coming from Zagreb.",
-    "We're taking the night train to Split."
+    "The school bus is coming from Split.",
+    "We're taking the school bus to Split.",
+    "We're taking the night train to Split.",
+    "The night train is coming from Split."
    ],
    "answer": "We're taking the night train to Split.",
    "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
@@ -9130,6 +9170,7 @@
    "prompt": "Jučer sam razgovarala s njim.",
    "options": [
     "I talked to her yesterday. (a woman speaking)",
+    "I saw her yesterday. (a woman speaking)",
     "I saw him yesterday. (a woman speaking)",
     "I talked to him yesterday. (a woman speaking)"
    ],
@@ -9472,9 +9513,10 @@
    "kind": "meaning",
    "prompt": "Volim putovati sama.",
    "options": [
-    "Grandma is travelling alone.",
+    "I'm travelling alone. (a woman speaking)",
     "I love travelling alone. (a woman speaking)",
-    "I'm travelling alone. (a woman speaking)"
+    "I'm working alone. (a woman speaking)",
+    "I love working alone. (a woman speaking)"
    ],
    "answer": "I love travelling alone. (a woman speaking)",
    "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
@@ -9636,7 +9678,7 @@
    "options": [
     "Your brother is playing chess with my dad. (to a friend)",
     "My dad is playing chess with your friend. (to a friend)",
-    "I live with my brother."
+    "Your brother is playing chess with my sister. (to a friend)"
    ],
    "answer": "Your brother is playing chess with my dad. (to a friend)",
    "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
@@ -9773,9 +9815,10 @@
    "kind": "meaning",
    "prompt": "Goran jede sladoled velikom žlicom.",
    "options": [
-    "Goran is eating a small ice cream.",
+    "Goran is eating soup with a big spoon.",
     "Goran is eating ice cream with a big spoon.",
-    "Goran is eating a big ice cream."
+    "Goran is eating soup with a small spoon.",
+    "Goran is eating ice cream with a small spoon."
    ],
    "answer": "Goran is eating ice cream with a big spoon.",
    "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."

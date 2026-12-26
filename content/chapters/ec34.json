@@ -946,9 +946,10 @@
    "kind": "meaning",
    "prompt": "Ana čeka mene, a ne tebe.",
    "options": [
-    "Ana is waiting for you, not us. (to a friend)",
-    "Ana is waiting for you, not me. (to a friend)",
-    "Ana is waiting for me, not you. (to a friend)"
+    "Ana is looking for me, not you. (to a friend)",
+    "Ana is waiting for me, not you. (to a friend)",
+    "Ana is looking for you, not me. (to a friend)",
+    "Ana is waiting for you, not me. (to a friend)"
    ],
    "answer": "Ana is waiting for me, not you. (to a friend)",
    "explain": "When it matters who, the little words grow: mene, tebe, njega, nju, njih. nas and vas stay. These can stand anywhere."
@@ -1075,9 +1076,10 @@
    "kind": "meaning",
    "prompt": "Goran voli samo nju.",
    "options": [
-    "She loves only Goran.",
+    "She hates only Goran.",
+    "Goran hates only her.",
     "Goran loves only her.",
-    "She hates only Goran."
+    "She loves only Goran."
    ],
    "answer": "Goran loves only her.",
    "explain": "When it matters who, the little words grow: mene, tebe, njega, nju, njih. nas and vas stay. These can stand anywhere."
@@ -1372,7 +1374,7 @@
    "kind": "meaning",
    "prompt": "Čekamo samo tebe.",
    "options": [
-    "You're only looking for us. (to a friend)",
+    "We're only waiting for Ana.",
     "You're only waiting for us. (to a friend)",
     "We're only waiting for you. (to a friend)"
    ],
@@ -1522,8 +1524,9 @@
    "prompt": "Vidim Anu i tebe.",
    "options": [
     "I can see Ana and you. (to a friend)",
-    "I can see Ivana and you. (to a friend)",
-    "Ana and you can see me. (to a friend)"
+    "I can see Ana with you. (to a friend)",
+    "I can hear Ana and you. (to a friend)",
+    "I can hear Ana with you. (to a friend)"
    ],
    "answer": "I can see Ana and you. (to a friend)",
    "explain": "When it matters who, the little words grow: mene, tebe, njega, nju, njih. nas and vas stay. These can stand anywhere."
@@ -1679,9 +1682,10 @@
    "kind": "meaning",
    "prompt": "Baka zove tebe i mene.",
    "options": [
-    "You and I are calling Grandma. (to a friend)",
-    "You and I are calling Mom. (to a friend)",
-    "Grandma is calling you and me. (to a friend)"
+    "Grandma is helping you and me. (to a friend)",
+    "You and I are helping Grandma. (to a friend)",
+    "Grandma is calling you and me. (to a friend)",
+    "You and I are calling Grandma. (to a friend)"
    ],
    "answer": "Grandma is calling you and me. (to a friend)",
    "explain": "When it matters who, the little words grow: mene, tebe, njega, nju, njih. nas and vas stay. These can stand anywhere."
@@ -1838,9 +1842,10 @@
    "kind": "meaning",
    "prompt": "Fleka traži Ivana i nju.",
    "options": [
-    "Ivan and she are looking for Fleka.",
     "Ivan and she are waiting for Fleka.",
-    "Fleka is looking for Ivan and her."
+    "Fleka is looking for Ivan and her.",
+    "Fleka is waiting for Ivan and her.",
+    "Ivan and she are looking for Fleka."
    ],
    "answer": "Fleka is looking for Ivan and her.",
    "explain": "When it matters who, the little words grow: mene, tebe, njega, nju, njih. nas and vas stay. These can stand anywhere."
@@ -1997,7 +2002,7 @@
    "kind": "meaning",
    "prompt": "Ana poznaje nas i njih.",
    "options": [
-    "Ivana knows us and them.",
+    "Ana knows me and them.",
     "Ana knows us and them.",
     "We know Ana, and they do too."
    ],
@@ -2156,6 +2161,7 @@
    "prompt": "Ovo je za tebe.",
    "options": [
     "This is for you. (to a friend)",
+    "This is from him.",
     "This is from you. (to a friend)",
     "This is for him."
    ],
@@ -2300,9 +2306,10 @@
    "kind": "meaning",
    "prompt": "Kolač je za nju.",
    "options": [
-    "The cake is from her.",
     "The cake is from him.",
-    "The cake is for her."
+    "The cake is for him.",
+    "The cake is for her.",
+    "The cake is from her."
    ],
    "answer": "The cake is for her.",
    "explain": "After za, kod, od and zbog, only the long form works. za takes the accusative: za nju. kod, od and zbog take the genitive, where her is nje."
@@ -2447,9 +2454,10 @@
    "kind": "meaning",
    "prompt": "Poklon je za njega.",
    "options": [
-    "The present is from him.",
+    "The present is for her.",
     "The present is for him.",
-    "The present is from her."
+    "The present is from her.",
+    "The present is from him."
    ],
    "answer": "The present is for him.",
    "explain": "After za, kod, od and zbog, only the long form works. za takes the accusative: za nju. kod, od and zbog take the genitive, where her is nje."
@@ -2592,8 +2600,9 @@
    "kind": "meaning",
    "prompt": "Je li ovo za mene?",
    "options": [
-    "Is this from us?",
     "Is this from me?",
+    "Is this from her?",
+    "Is this for her?",
     "Is this for me?"
    ],
    "answer": "Is this for me?",
@@ -2741,9 +2750,10 @@
    "kind": "meaning",
    "prompt": "Kuham večeru za njih.",
    "options": [
+    "They're cooking supper for me.",
     "They're cooking lunch for me.",
     "I'm cooking supper for them.",
-    "They're cooking supper for me."
+    "I'm cooking lunch for them."
    ],
    "answer": "I'm cooking supper for them.",
    "explain": "After za, kod, od and zbog, only the long form works. za takes the accusative: za nju. kod, od and zbog take the genitive, where her is nje."
@@ -2893,8 +2903,9 @@
    "kind": "meaning",
    "prompt": "Imam dvije karte za vas.",
    "options": [
-    "You have two tickets for me. (polite)",
     "I have seven tickets for you. (polite)",
+    "You have two tickets for me. (polite)",
+    "You have seven tickets for me. (polite)",
     "I have two tickets for you. (polite)"
    ],
    "answer": "I have two tickets for you. (polite)",
@@ -3045,9 +3056,9 @@
    "kind": "meaning",
    "prompt": "Večeras smo kod nje.",
    "options": [
-    "We're at his place tonight.",
+    "She's at our place tonight.",
     "We're at her place tonight.",
-    "I'm at his place tonight."
+    "We're at his place tonight."
    ],
    "answer": "We're at her place tonight.",
    "explain": "After za, kod, od and zbog, only the long form works. za takes the accusative: za nju. kod, od and zbog take the genitive, where her is nje."
@@ -3204,8 +3215,8 @@
    "prompt": "Ključ je kod mene.",
    "options": [
     "I have the key.",
-    "The key is for me.",
-    "I don't have the key on me."
+    "He has the key.",
+    "The key is for me."
    ],
    "answer": "I have the key.",
    "explain": "After za, kod, od and zbog, only the long form works. za takes the accusative: za nju. kod, od and zbog take the genitive, where her is nje."
@@ -3362,6 +3373,7 @@
    "prompt": "To je pismo od njega.",
    "options": [
     "That's a letter for him.",
+    "That's a letter for her.",
     "That's a letter from her.",
     "That's a letter from him."
    ],
@@ -3519,9 +3531,10 @@
    "kind": "meaning",
    "prompt": "Plačem zbog nje.",
    "options": [
+    "I'm laughing because of her.",
+    "She's laughing because of me.",
     "She's crying because of me.",
-    "I'm crying because of her.",
-    "I'm laughing because of her."
+    "I'm crying because of her."
    ],
    "answer": "I'm crying because of her.",
    "explain": "After za, kod, od and zbog, only the long form works. za takes the accusative: za nju. kod, od and zbog take the genitive, where her is nje."
@@ -3828,9 +3841,10 @@
    "kind": "meaning",
    "prompt": "Meni je hladno, a njemu nije.",
    "options": [
+    "He's warm, but I'm not.",
+    "I'm warm, but he isn't.",
     "He's cold, but I'm not.",
-    "I'm cold, but he isn't.",
-    "He's warm, but I'm not."
+    "I'm cold, but he isn't."
    ],
    "answer": "I'm cold, but he isn't.",
    "explain": "The DL words grow too: meni, tebi, njemu, njoj, nama, vama, njima. They may stand first: Meni je hladno, a njemu nije."
@@ -3961,8 +3975,9 @@
    "kind": "meaning",
    "prompt": "Meni je dosadno, a tebi nije.",
    "options": [
-    "I'm bored, but you aren't. (to a friend)",
+    "You're cold, but I'm not. (to a friend)",
     "You're bored, but I'm not. (to a friend)",
+    "I'm bored, but you aren't. (to a friend)",
     "I'm cold, but you aren't. (to a friend)"
    ],
    "answer": "I'm bored, but you aren't. (to a friend)",
@@ -4094,9 +4109,10 @@
    "kind": "meaning",
    "prompt": "Dajem knjigu tebi, a ne njoj.",
    "options": [
-    "I'm giving the book to him, not you. (to a friend)",
+    "I'm giving the letter to her, not you. (to a friend)",
+    "I'm giving the book to her, not you. (to a friend)",
     "I'm giving the book to you, not her. (to a friend)",
-    "I'm giving the book to her, not you. (to a friend)"
+    "I'm giving the letter to you, not her. (to a friend)"
    ],
    "answer": "I'm giving the book to you, not her. (to a friend)",
    "explain": "The DL words grow too: meni, tebi, njemu, njoj, nama, vama, njima. They may stand first: Meni je hladno, a njemu nije."
@@ -4228,9 +4244,10 @@
    "kind": "meaning",
    "prompt": "Pišem Ani i njemu.",
    "options": [
+    "I'm reading to Ana and him.",
     "I'm writing to Ana and him.",
-    "Ana and he are reading to me.",
-    "Ana and he are writing to me."
+    "Ana and he are writing to me.",
+    "Ana and he are reading to me."
    ],
    "answer": "I'm writing to Ana and him.",
    "explain": "The DL words grow too: meni, tebi, njemu, njoj, nama, vama, njima. They may stand first: Meni je hladno, a njemu nije."
@@ -4377,9 +4394,10 @@
    "kind": "meaning",
    "prompt": "Baka pomaže tebi i meni.",
    "options": [
-    "You and I are helping Grandma. (to a friend)",
     "Grandma is helping you and me. (to a friend)",
-    "Mom is helping you and me. (to a friend)"
+    "Grandma is calling you and me. (to a friend)",
+    "You and I are calling Grandma. (to a friend)",
+    "You and I are helping Grandma. (to a friend)"
    ],
    "answer": "Grandma is helping you and me. (to a friend)",
    "explain": "The DL words grow too: meni, tebi, njemu, njoj, nama, vama, njima. They may stand first: Meni je hladno, a njemu nije."
@@ -4529,8 +4547,9 @@
    "prompt": "Nama je lijepo, a njima nije.",
    "options": [
     "We're hungry, but they aren't.",
+    "They're hungry, but we aren't.",
     "We're having a nice time, but they aren't.",
-    "I'm hungry, but they aren't."
+    "They're having a nice time, but we aren't."
    ],
    "answer": "We're having a nice time, but they aren't.",
    "explain": "The DL words grow too: meni, tebi, njemu, njoj, nama, vama, njima. They may stand first: Meni je hladno, a njemu nije."
@@ -4669,8 +4688,9 @@
    "prompt": "Fleka pripada samo nama.",
    "options": [
     "Fleka belongs only to us.",
-    "Fleka loves only me.",
-    "Fleka loves only us."
+    "Fleka loves only us.",
+    "Fleka belongs only to them.",
+    "Fleka loves only them."
    ],
    "answer": "Fleka belongs only to us.",
    "explain": "The DL words grow too: meni, tebi, njemu, njoj, nama, vama, njima. They may stand first: Meni je hladno, a njemu nije."
@@ -4825,8 +4845,8 @@
    "prompt": "Šaljem sliku samo vama.",
    "options": [
     "I'm sending the picture only to you. (polite)",
-    "I'm sending the picture only to them.",
-    "She's sending the picture only to them."
+    "You're sending the picture only to me. (polite)",
+    "I'm sending the picture only to them."
    ],
    "answer": "I'm sending the picture only to you. (polite)",
    "explain": "The DL words grow too: meni, tebi, njemu, njoj, nama, vama, njima. They may stand first: Meni je hladno, a njemu nije."
@@ -4982,9 +5002,10 @@
    "kind": "meaning",
    "prompt": "Njima je vruće, a nama nije.",
    "options": [
-    "We're hot, but they aren't.",
+    "They're cold, but we aren't.",
     "We're cold, but they aren't.",
-    "They're hot, but we aren't."
+    "They're hot, but we aren't.",
+    "We're hot, but they aren't."
    ],
    "answer": "They're hot, but we aren't.",
    "explain": "The DL words grow too: meni, tebi, njemu, njoj, nama, vama, njima. They may stand first: Meni je hladno, a njemu nije."
@@ -5121,9 +5142,10 @@
    "kind": "meaning",
    "prompt": "I ja volim kavu.",
    "options": [
-    "I don't like coffee either. (just like you)",
     "I like coffee too. (just like you)",
-    "I don't like juice either. (just like you)"
+    "I like beer too. (just like you)",
+    "I don't like beer either. (just like you)",
+    "I don't like coffee either. (just like you)"
    ],
    "answer": "I like coffee too. (just like you)",
    "explain": "Too is i before the person: I ja volim kavu. I meni je hladno. After a not it's ni: Ni ja ne volim ribu. Ni meni nije hladno."
@@ -5268,9 +5290,10 @@
    "kind": "meaning",
    "prompt": "I meni je hladno.",
    "options": [
-    "I'm not cold either.",
+    "She's cold too.",
     "I'm cold too.",
-    "She's not cold either."
+    "She's not cold either.",
+    "I'm not cold either."
    ],
    "answer": "I'm cold too.",
    "explain": "Too is i before the person: I ja volim kavu. I meni je hladno. After a not it's ni: Ni ja ne volim ribu. Ni meni nije hladno."
@@ -5416,7 +5439,7 @@
    "prompt": "I njoj je dosadno.",
    "options": [
     "She isn't bored either.",
-    "I'm cold too.",
+    "He's bored too.",
     "She's bored too."
    ],
    "answer": "She's bored too.",
@@ -5562,9 +5585,10 @@
    "kind": "meaning",
    "prompt": "Volim čaj, a ti?",
    "options": [
-    "You like tea, and I do too. (to a friend)",
     "I like tea, and you? (to a friend)",
-    "You like juice, and I do too. (to a friend)"
+    "I like juice, and you? (to a friend)",
+    "You like juice, and I do too. (to a friend)",
+    "You like tea, and I do too. (to a friend)"
    ],
    "answer": "I like tea, and you? (to a friend)",
    "explain": "Too is i before the person: I ja volim kavu. I meni je hladno. After a not it's ni: Ni ja ne volim ribu. Ni meni nije hladno."
@@ -5726,7 +5750,7 @@
    "options": [
     "I'm cold, and you? (to a friend)",
     "Are you cold? (to a friend)",
-    "Are you warm? (to a friend)"
+    "I'm warm, and you? (to a friend)"
    ],
    "answer": "I'm cold, and you? (to a friend)",
    "explain": "Too is i before the person: I ja volim kavu. I meni je hladno. After a not it's ni: Ni ja ne volim ribu. Ni meni nije hladno."
@@ -5889,9 +5913,10 @@
    "kind": "meaning",
    "prompt": "Ni ja ne volim ribu.",
    "options": [
-    "I like fish too. (just like you)",
     "I don't like fish either. (just like you)",
-    "I don't like meat either. (just like you)"
+    "I like meat too. (just like you)",
+    "I don't like meat either. (just like you)",
+    "I like fish too. (just like you)"
    ],
    "answer": "I don't like fish either. (just like you)",
    "explain": "Too is i before the person: I ja volim kavu. I meni je hladno. After a not it's ni: Ni ja ne volim ribu. Ni meni nije hladno."
@@ -6046,9 +6071,10 @@
    "kind": "meaning",
    "prompt": "Ni meni nije hladno.",
    "options": [
-    "I'm cold too.",
+    "She's not cold either.",
     "She's cold too.",
-    "I'm not cold either."
+    "I'm not cold either.",
+    "I'm cold too."
    ],
    "answer": "I'm not cold either.",
    "explain": "Too is i before the person: I ja volim kavu. I meni je hladno. After a not it's ni: Ni ja ne volim ribu. Ni meni nije hladno."
@@ -6200,9 +6226,10 @@
    "kind": "meaning",
    "prompt": "Ni Ana ne zna plivati.",
    "options": [
-    "Ana can't cook either.",
+    "Ana can cook too.",
+    "Ana can swim too.",
     "Ana can't swim either.",
-    "Ana can swim too."
+    "Ana can't cook either."
    ],
    "answer": "Ana can't swim either.",
    "explain": "Too is i before the person: I ja volim kavu. I meni je hladno. After a not it's ni: Ni ja ne volim ribu. Ni meni nije hladno."
@@ -6673,8 +6700,9 @@
    "kind": "meaning",
    "prompt": "Goran voli samo sebe.",
    "options": [
-    "Goran loves only himself.",
     "Goran loves only her.",
+    "Goran loves only himself.",
+    "Goran washes only her.",
     "Goran washes only himself."
    ],
    "answer": "Goran loves only himself.",
@@ -6819,9 +6847,10 @@
    "kind": "meaning",
    "prompt": "Kuham ručak za sebe.",
    "options": [
-    "I'm cooking lunch for you. (to a friend)",
     "I'm cooking supper for myself.",
-    "I'm cooking lunch for myself."
+    "I'm cooking supper for you. (to a friend)",
+    "I'm cooking lunch for myself.",
+    "I'm cooking lunch for you. (to a friend)"
    ],
    "answer": "I'm cooking lunch for myself.",
    "explain": "se grows as well: sebe in the accusative and genitive, as after za or kod, and sebi in DL. It's the same for everyone: Kuham za sebe. Ana kuha za sebe."
@@ -6974,9 +7003,10 @@
    "kind": "meaning",
    "prompt": "Moj brat radi za sebe.",
    "options": [
-    "My aunt works for me.",
-    "My brother works for me.",
-    "My brother works for himself."
+    "My brother works for himself.",
+    "My brother lives by me.",
+    "My brother lives by himself.",
+    "My brother works for me."
    ],
    "answer": "My brother works for himself.",
    "explain": "se grows as well: sebe in the accusative and genitive, as after za or kod, and sebi in DL. It's the same for everyone: Kuham za sebe. Ana kuha za sebe."
@@ -7122,7 +7152,7 @@
    "kind": "meaning",
    "prompt": "Ana se smije sebi.",
    "options": [
-    "Ivana is laughing at herself.",
+    "Ana is smiling at him.",
     "Ana is laughing at herself.",
     "Ana is laughing at her friend."
    ],
@@ -7268,9 +7298,10 @@
    "kind": "meaning",
    "prompt": "Pišem sebi poruku.",
    "options": [
-    "He's reading me a message.",
+    "I'm reading myself a message.",
+    "He's writing me a message.",
     "I'm writing myself a message.",
-    "He's writing me a message."
+    "He's reading me a message."
    ],
    "answer": "I'm writing myself a message.",
    "explain": "se grows as well: sebe in the accusative and genitive, as after za or kod, and sebi in DL. It's the same for everyone: Kuham za sebe. Ana kuha za sebe."
@@ -7421,9 +7452,10 @@
    "kind": "meaning",
    "prompt": "Imaš li telefon kod sebe?",
    "options": [
+    "Do you have a key at home? (to a friend)",
+    "Do you have your key on you? (to a friend)",
     "Do you have a phone at home? (to a friend)",
-    "Do you have your phone on you? (to a friend)",
-    "Do you have your key on you? (to a friend)"
+    "Do you have your phone on you? (to a friend)"
    ],
    "answer": "Do you have your phone on you? (to a friend)",
    "explain": "se grows as well: sebe in the accusative and genitive, as after za or kod, and sebi in DL. It's the same for everyone: Kuham za sebe. Ana kuha za sebe."
@@ -7576,7 +7608,7 @@
    "kind": "meaning",
    "prompt": "Nemam ključ kod sebe.",
    "options": [
-    "The key isn't for us.",
+    "I don't have any money on me.",
     "The key isn't for me.",
     "I don't have the key on me."
    ],
@@ -7724,8 +7756,9 @@
    "prompt": "Meni jednu kavu, molim.",
    "options": [
     "A coffee for me, please.",
+    "A tea for me, please.",
     "A coffee for her, please.",
-    "A tea for me, please."
+    "A tea for her, please."
    ],
    "answer": "A coffee for me, please.",
    "explain": "The DL words grow too: meni, tebi, njemu, njoj, nama, vama, njima. They may stand first: Meni je hladno, a njemu nije."
@@ -7891,8 +7924,9 @@
    "prompt": "Ovaj krevet je samo za mene.",
    "options": [
     "This bed is only for me.",
-    "Only this room is mine.",
-    "Only this bed is mine."
+    "This bed is only for you.",
+    "This room is only for me.",
+    "This room is only for you."
    ],
    "answer": "This bed is only for me.",
    "explain": "After za, kod, od and zbog, only the long form works. za takes the accusative: za nju. kod, od and zbog take the genitive, where her is nje."
@@ -8032,9 +8066,10 @@
    "kind": "meaning",
    "prompt": "Je li Ana kod tebe?",
    "options": [
-    "Is Ivana at your place? (to a friend)",
+    "Is Ana coming to my place? (to a friend)",
+    "Is Ana at my place? (to a friend)",
     "Is Ana at your place? (to a friend)",
-    "Are you at Ana's place? (to a friend)"
+    "Is Ana coming to your place? (to a friend)"
    ],
    "answer": "Is Ana at your place? (to a friend)",
    "explain": "After za, kod, od and zbog, only the long form works. za takes the accusative: za nju. kod, od and zbog take the genitive, where her is nje."
@@ -8382,9 +8417,10 @@
    "kind": "meaning",
    "prompt": "I Goran zna kuhati.",
    "options": [
+    "Goran can cook too.",
     "Goran can swim too.",
-    "Goran can't cook either.",
-    "Goran can cook too."
+    "Goran can't swim either.",
+    "Goran can't cook either."
    ],
    "answer": "Goran can cook too.",
    "explain": "Too is i before the person: I ja volim kavu. I meni je hladno. After a not it's ni: Ni ja ne volim ribu. Ni meni nije hladno."
@@ -8538,9 +8574,10 @@
    "kind": "meaning",
    "prompt": "I nama se sviđa hotel.",
    "options": [
-    "I like coffee too. (just like you)",
+    "We don't like the hotel either.",
+    "They like the hotel too.",
     "We like the hotel too.",
-    "We don't like the hotel either."
+    "They don't like the hotel either."
    ],
    "answer": "We like the hotel too.",
    "explain": "Too is i before the person: I ja volim kavu. I meni je hladno. After a not it's ni: Ni ja ne volim ribu. Ni meni nije hladno."
@@ -8874,7 +8911,7 @@
    "options": [
     "We're singing only for Dad.",
     "Dad is singing only for us.",
-    "We're singing only for Grandma."
+    "Dad is singing only for her."
    ],
    "answer": "Dad is singing only for us.",
    "explain": "After za, kod, od and zbog, only the long form works. za takes the accusative: za nju. kod, od and zbog take the genitive, where her is nje."
