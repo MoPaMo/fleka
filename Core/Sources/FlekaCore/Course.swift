@@ -87,8 +87,19 @@ public struct TeachCard: Codable, Sendable, Equatable {
     public let compare: String?
     /// The bite this card belongs to; nil is the first.
     public let bite: Int?
+    /// "In detail", below the question: reasons, exceptions, and how people really say it. You can go on without it.
+    public let more: [Detail]?
 
     public var part: Int { bite ?? 1 }
+
+    /// A heading with a few lines, a table, or both.
+    public struct Detail: Codable, Sendable, Equatable {
+        public let title: String
+        public let text: [String]?
+        public let table: [[String]]?
+        /// The table's first row names its columns.
+        public let head: Bool?
+    }
 }
 
 public struct TeachQuestion: Codable, Sendable, Equatable {

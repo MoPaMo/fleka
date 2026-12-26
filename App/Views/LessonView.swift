@@ -605,7 +605,7 @@ struct MistakesSheet: View {
     }
 }
 
-/// A chapter's summary card, from the grammar page.
+/// A chapter to read in one go, from the path or the grammar page: its summary, then every card with all its details.
 struct TipView: View {
     let tip: TipCard
     let chapter: Chapter
@@ -616,7 +616,7 @@ struct TipView: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
+                LazyVStack(alignment: .leading, spacing: 18) {
                     Text("\(Journey.stop(chapter: chapter.number).town) · EC \(chapter.number) · \(chapter.shortTitle)")
                         .capsLabel(Theme.unitText(chapter.unit), size: 14)
                     Text(tip.title).font(Theme.heading(28, relativeTo: .title)).foregroundStyle(Theme.ink)
@@ -638,6 +638,15 @@ struct TipView: View {
                         .card(padding: 4)
                     }
                     GrammarLinks(topics: content.grammar.topics(for: chapter.id))
+                    ForEach(chapter.grammarPoints) { point in
+                        Text(point.title).font(Theme.heading(24, relativeTo: .title2)).foregroundStyle(Theme.unitText(chapter.unit))
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.top, 22)
+                            .accessibilityAddTraits(.isHeader)
+                        ForEach(Array((point.teach ?? []).enumerated()), id: \.offset) { _, card in
+                            ReadCard(card: card, chapter: chapter)
+                        }
+                    }
                 }
                 .padding(24)
             }
@@ -646,5 +655,33 @@ struct TipView: View {
                 .padding(20)
         }
         .background(Theme.bg.ignoresSafeArea())
+    }
+}
+
+/// A teaching card as part of a page to read: no question, no buttons.
+private struct ReadCard: View {
+    let card: TeachCard
+    let chapter: Chapter
+    @AppStorage(Settings.german) private var german = true
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            if let title = card.title {
+                Text(title).font(Theme.font(19, .heavy, relativeTo: .title3)).foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+            }
+            ForEach(card.text, id: \.self) { line in
+                Text(rich(line)).font(Theme.font(17, .medium, relativeTo: .body)).foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let rows = card.table, !rows.isEmpty { TeachTable(rows: rows) }
+            ForEach(card.examples ?? [], id: \.self) { id in
+                if let sentence = chapter.sentence(id) { ExampleRow(sentence: sentence).card(padding: 4) }
+            }
+            if german, let compare = card.compare { CompareLine(text: compare) }
+            DetailParts(parts: card.more ?? []).padding(.top, 8)
+        }
+        .padding(.bottom, 10)
     }
 }

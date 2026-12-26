@@ -189,6 +189,12 @@ def croatian_words(chapters):
                     for word in WORD.findall(text.replace("**", "")):
                         if re.search("[čćšžđ]", word.lower()):
                             used.setdefault(word, f"{p['id']} card")
+                # In detail: whole words only, not ko-LAČ or the endings.
+                for part in card.get("more", []):
+                    for text in [*part.get("text", []), *(c for row in part.get("table", []) for c in row)]:
+                        for word in re.findall(r"(?<![\w-])[^\W\d_]{3,}(?![\w-])", text.replace("*", "")):
+                            if re.search("[čćšžđ]", word.lower()):
+                                used.setdefault(word, f"{p['id']} in detail")
     return used
 
 
