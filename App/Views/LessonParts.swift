@@ -2,7 +2,7 @@ import SwiftUI
 import FlekaCore
 
 /// Teaching cards: a pattern to look at, a question, the rule in plain words. A lesson shows one bite's cards
-/// at a time; opened from the light bulb or the guidebook, it shows them all.
+/// at a time; opened from the light bulb or the grammar page, it shows them all.
 struct TeachView: View {
     let point: GrammarPoint
     /// The cards of this bite; nil shows every card.
@@ -15,6 +15,7 @@ struct TeachView: View {
     @State private var picked: String?
     @AppStorage(Settings.german) private var german = true
     @EnvironmentObject private var store: ProgressStore
+    @EnvironmentObject private var content: ContentStore
     @State private var reporting = false
 
     private var cards: [TeachCard] { bite?.cards ?? point.teach ?? [] }
@@ -76,6 +77,9 @@ struct TeachView: View {
                         }
                         if let question = card.question {
                             QuickCheck(question: question, picked: $picked).id("check")
+                        }
+                        if isLast, picked != nil || card.question == nil || isReview {
+                            GrammarLinks(topics: Array(content.grammar.topics(for: point.id).suffix(3)))
                         }
                     }
                     .padding(20)

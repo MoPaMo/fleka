@@ -347,7 +347,7 @@ struct FinishView: View {
         if !booked.unlocks.isEmpty { list.append(.unlocks) }
         // Only for a quest you've just finished: a bar that moved a little isn't worth another tap.
         let done = zip(booked.quests, booked.questsBefore).contains { $0.done && !$1.done }
-        if done || booked.monthly != nil { list.append(.quests) }
+        if done { list.append(.quests) }
         pages = list
         // CI screenshots: -finishPage opens a page by number or name (streak, stamp, level, unlocks, quests).
         let arguments = ProcessInfo.processInfo.arguments
@@ -386,8 +386,7 @@ struct FinishView: View {
             if let outcome { UnlocksPage(unlocks: outcome.unlocks) }
         case .quests:
             if let outcome {
-                QuestProgressPage(quests: outcome.quests, before: outcome.questsBefore, chestReady: outcome.chestReady,
-                                  monthly: outcome.monthly)
+                QuestProgressPage(quests: outcome.quests, before: outcome.questsBefore, chestReady: outcome.chestReady)
             }
         }
     }
@@ -591,7 +590,7 @@ struct MistakesSheet: View {
                         .card()
                         .accessibilityElement(children: .combine)
                     }
-                    Text("They come back in Practice → Mistakes.")
+                    Text("They come back in your reviews, from tomorrow on.")
                         .font(Theme.font(15, .medium, relativeTo: .footnote)).foregroundStyle(Theme.inkSoft)
                 }
                 .padding(20)
@@ -606,7 +605,7 @@ struct MistakesSheet: View {
     }
 }
 
-/// A chapter's summary card, from the guidebook.
+/// A chapter's summary card, from the grammar page.
 struct TipView: View {
     let tip: TipCard
     let chapter: Chapter
@@ -638,6 +637,7 @@ struct TipView: View {
                         }
                         .card(padding: 4)
                     }
+                    GrammarLinks(topics: content.grammar.topics(for: chapter.id))
                 }
                 .padding(24)
             }

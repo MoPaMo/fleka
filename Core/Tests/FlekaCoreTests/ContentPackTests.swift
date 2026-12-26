@@ -113,7 +113,7 @@ final class ContentPackTests: XCTestCase {
     }
 
     func testAPackCantWriteElsewhere() {
-        for path in ["../chapters.json", "chapters/../x.json", "chapters/.json", "pictures/a.json", "chapters/a/b.json", "x.json", "/chapters/a.json"] {
+        for path in ["../chapters.json", "chapters/../x.json", "chapters/.json", "pictures/a.json", "grammar/a.png", "chapters/a/b.json", "x.json", "/chapters/a.json"] {
             XCTAssertFalse(ContentPack(format: 1, version: 1, files: [path: .init(sha256: "", size: 1)]).isSafe, path)
         }
         XCTAssertTrue(ContentPack(format: 1, version: 1, files: ["pictures/t-shirt.png": .init(sha256: "", size: 1)]).isSafe)

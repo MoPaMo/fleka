@@ -409,17 +409,25 @@ final class ProgressTests: XCTestCase {
         XCTAssertEqual(progress.bestStreak, 2)
     }
 
-    func testMonthlyChallengeAndBadge() {
+    func testOnlyGamesCountAsGamesAndOnlyScoredLessonsAsScored() {
         var progress = CourseProgress()
-        progress.dailyGoal = 10
-        for n in 0..<10 { progress.finish(LessonSummary(xp: 20), now: day(n), calendar: calendar) }
-        let challenge = progress.monthlyChallenge(now: day(9), calendar: calendar)
-        XCTAssertEqual(challenge.target, 150)
-        XCTAssertGreaterThan(challenge.progress, 0)
-        progress.days = [:]
-        for n in 0..<8 { progress.finish(LessonSummary(xp: 20), now: day1.addingTimeInterval(3600 * Double(n)), calendar: calendar) }
-        XCTAssertNotNil(progress.claimMonthlyBadge(now: day1, calendar: calendar))
-        XCTAssertNil(progress.claimMonthlyBadge(now: day1, calendar: calendar), "one badge a month")
+        progress.finishActivity(.reading, score: 10, xp: 3, now: day1, calendar: calendar)
+        XCTAssertEqual(progress.today(now: day1, calendar: calendar).games, 0, "Cyrillic is no mini-game")
+        XCTAssertEqual(progress.streak, 1)
+        var chat = LessonSummary(xp: 9)
+        chat.written = 3
+        progress.finish(chat, now: day1, calendar: calendar)
+        XCTAssertEqual(progress.today(now: day1, calendar: calendar).goodLessons, 0, "a chat has no score")
+        XCTAssertEqual(progress.counter("written"), 3)
+        progress.finish(LessonSummary(xp: 10), now: day1, calendar: calendar)
+        XCTAssertEqual(progress.today(now: day1, calendar: calendar).goodLessons, 1)
+    }
+
+    func testBadgesOfTheOldMonthlyChallengeStayOnFile() throws {
+        var progress = CourseProgress()
+        progress.monthlyBadges = ["2026-12"]
+        let copy = try JSONDecoder().decode(CourseProgress.self, from: JSONEncoder().encode(progress))
+        XCTAssertEqual(copy.monthlyBadges, ["2026-12"])
     }
 
     func testOlderDayStatsStillDecode() throws {

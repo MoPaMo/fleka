@@ -423,8 +423,9 @@ public enum LessonPlanner {
                       learner: learner, vocabulary: vocabulary, speaking: speaking)
     }
 
-    /// One item on each of these rules in turn until the buckets are used up, in order from picking a form to writing and speaking.
-    private static func goOver(_ points: [String], in chapters: [Chapter], taught: Set<String>, buckets: [Int],
+    /// One item on each of these rules in turn until the buckets are used up, along with the `given` items, in order from picking
+    /// a form to writing and speaking.
+    private static func goOver(_ points: [String], in chapters: [Chapter], taught: Set<String>, buckets: [Int], with given: [Exercise] = [],
                                using generator: inout SeededGenerator, learner: Learner, vocabulary: Vocabulary, speaking: Bool) -> [Exercise] {
         guard !points.isEmpty else { return [] }
         let pool = chapters.flatMap(\.exercises).filter {
@@ -433,6 +434,7 @@ public enum LessonPlanner {
         }.shuffled(using: &generator)
         var picker = Picker(learner: learner, vocabulary: vocabulary)
         var picked: [Exercise] = []
+        for exercise in given { picker.take(exercise, into: &picked) }
         for (index, bucket) in buckets.enumerated() {
             let own = pool.filter { $0.points?.first == points[index % points.count] }
             let recent = picked.suffix(2).map(\.kind)
@@ -597,28 +599,47 @@ public enum LessonPlanner {
     /// How many due rules one review takes on. A rule sticks better with one try on each of several days than with three on one.
     public static let reviewRules = 8
 
+    /// How many of your earlier mistakes come back in one review.
+    public static let reviewMistakes = 4
+
     /// A review across chapters: one item each on the rules that are due, most overdue first, then a second round.
-    /// Nothing here is just "what does it mean", or reading aloud.
-    public static func review(chapters: [Chapter], memory: [String: MemoryState], now: Date, seed: UInt64,
+    /// Nothing in that is just "what does it mean", or reading aloud. Your earlier mistakes, of any kind, take the place of
+    /// items in the second round.
+    public static func review(chapters: [Chapter], memory: [String: MemoryState], mistakes: [Exercise] = [], now: Date, seed: UInt64,
                               learner: Learner, vocabulary: Vocabulary, speaking: Bool = true) -> [Exercise] {
         let due = Array(duePoints(chapters: chapters, memory: memory, now: now).prefix(reviewRules))
+        guard !due.isEmpty else { return [] }
         var generator = SeededGenerator(seed: seed)
         let say = speaking ? 4 : 3
         // At most three items on a rule: with one or two due, it's a short review.
-        let buckets = [1, 2, 3, 2, 3, 1, 2, 3, say, 3, 2, say].prefix(max(6, 3 * due.count))
+        var buckets = Array([1, 2, 3, 2, 3, 1, 2, 3, say, 3, 2, say].prefix(max(6, 3 * due.count)))
+        // Every due rule keeps its item. A mistake replaces the kind of item it is, so there's as much to write and say as before.
+        let back = Array(mistakes.prefix(min(reviewMistakes, buckets.count - due.count)))
+        for mistake in back {
+            let own = min(max(mistake.bucket, 1), say)
+            if let slot = buckets.indices.min(by: { (abs(buckets[$0] - own), -$0) < (abs(buckets[$1] - own), -$1) }) { buckets.remove(at: slot) }
+        }
         // Points you were never taught stay out, even where a due one shares a sentence with them.
-        return goOver(due, in: chapters, taught: learner.points.union(due), buckets: Array(buckets), using: &generator,
+        return goOver(due, in: chapters, taught: learner.points.union(due), buckets: buckets, with: back, using: &generator,
                       learner: learner, vocabulary: vocabulary, speaking: speaking)
     }
 
-    /// Your recent mistakes, newest first, as one practice session.
-    public static func mistakes(chapters: [Chapter], mistakes: [String: Date], seed: UInt64,
-                                length: Int = reviewLength) -> [Exercise] {
-        var byID: [String: Exercise] = [:]
-        for exercise in chapters.flatMap(\.exercises) where exercise.type != nil { byID[exercise.id] = exercise }
-        let recent = mistakes.sorted { $0.value > $1.value }.compactMap { byID[$0.key] }.prefix(length)
-        var generator = SeededGenerator(seed: seed)
-        return recent.shuffled(using: &generator).sorted { $0.rank < $1.rank }
+    /// The mistakes to bring back in a review: only from earlier days, since today's have just been repeated. Half are the
+    /// latest, half have waited longest, so none is forgotten.
+    public static func earlierMistakes(chapters: [Chapter], progress: CourseProgress, now: Date, speaking: Bool = true,
+                                       listening: Bool = true, calendar: Calendar = .current) -> [Exercise] {
+        let today = calendar.startOfDay(for: now)
+        let earlier = progress.mistakes.filter { $0.value < today }
+        guard !earlier.isEmpty else { return [] }
+        let found = chapters.flatMap { chapter in
+            chapter.exercises.filter {
+                earlier[$0.id] != nil && $0.type != nil && (speaking || $0.stage < 3) && (listening || $0.mode != .listen)
+                    && progress.introducedPoints.isSuperset(of: $0.points ?? [])
+            }
+        }
+        .sorted { (earlier[$0.id] ?? today, $0.id) > (earlier[$1.id] ?? today, $1.id) }
+        guard found.count > reviewMistakes else { return found }
+        return Array(found.prefix(reviewMistakes / 2) + found.suffix(reviewMistakes - reviewMistakes / 2))
     }
 }
 

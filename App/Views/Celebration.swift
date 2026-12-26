@@ -145,7 +145,6 @@ struct QuestProgressPage: View {
     let quests: [Quest]
     let before: [Quest]
     let chestReady: Bool
-    let monthly: MonthlyChallenge?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
@@ -170,7 +169,6 @@ struct QuestProgressPage: View {
                 }
                 .card(border: Theme.purple.opacity(0.7))
             }
-            if let monthly { MonthlyBadgeCard(challenge: monthly) }
             Spacer(minLength: 10)
         }
     }
@@ -258,24 +256,6 @@ struct UnlockList: View {
             }
         }
         .card(padding: 4)
-    }
-}
-
-/// The month's badge, the first time you complete the monthly challenge.
-struct MonthlyBadgeCard: View {
-    let challenge: MonthlyChallenge
-
-    var body: some View {
-        HStack(spacing: 14) {
-            MonthBadge(id: challenge.id, earned: true, size: 56)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Monthly challenge done").capsLabel(Theme.purpleText)
-                Text("The \(challenge.name) badge is yours").font(Theme.font(18, .heavy, relativeTo: .headline)).foregroundStyle(Theme.ink)
-            }
-            Spacer(minLength: 0)
-        }
-        .card(border: Theme.purple.opacity(0.7))
-        .accessibilityElement(children: .combine)
     }
 }
 
