@@ -1,5 +1,5 @@
 """EC 12: greetings, ti and vi, how are you, what's your name, ordering and wishes."""
-from fleka import (LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, noun_a, noun_thing, phrases, show, verbs)
+from fleka import (J, LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, noun_a, noun_thing, phrases, show, verbs)
 
 noun_a("karta", "kartu", "karte", "karti")
 noun_thing("jutro", "jutra", "jutru")
@@ -8,6 +8,7 @@ verbs("izgledati")
 LEX["jedan"] = [["jedan", "masc"], ["jedna", "fem"], ["jedno", "neut"], ["jednu", "fem A"]]
 LEX["biti"] = [["biti", "inf"], ["sam", "pres-1"], ["si", "pres-2"], ["je", "pres-3"], ["smo", "pres-1pl"], ["ste", "pres-2pl"]]
 means("""
+ili: or
 bok: hi, bye
 izgledati: to look, to seem
 karta: ticket
@@ -65,27 +66,27 @@ umorno > odlično
 
 CH = chapter(12, [
     P("greet", "Hello and goodbye", "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja.",
-      T("Hello depends on the time of day:",
+      T("The greeting depends on the time of day. *Good* is **dobar**, and like every adjective, it copies the word after it:",
         table=[["Dobro jutro!", "Good morning!"], ["Dobar dan!", "Hello! (during the day)"], ["Dobra večer!", "Good evening!"]],
         de="Guten Morgen, guten Tag, guten Abend.",
         q=Q("Why is it dob**ra** večer, but dob**ar** dan?", ["večer is feminine", "it's later in the day"], "večer is feminine",
             "dobar copies the gender: jutro is neuter, dan masculine, and večer one of the feminines without -a.")),
       BITE,
-      T("And when you leave:",
+      T("When you leave, it depends on who you're talking to. **Bok** is for friends, **Do viđenja** for everyone else:",
         table=[["**Bok!**", "hi and bye, among friends"], ["**Do viđenja!**", "goodbye, politely"], ["**Vidimo se!**", "see you!"], ["**Laku noć!**", "good night!"]],
         de="Tschüss, auf Wiedersehen, wir sehen uns, gute Nacht.",
         q=Q("You leave a shop. What do you say?", ["Do viđenja!", "Bok!"], "Do viđenja!", "To people you don't know, do viđenja. bok is for friends.")),
       goal="Say hello and goodbye"),
     P("ti-vi", "Two words for you", "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate.",
-      T("**ti** is for a friend, **vi** for several people, and for anyone you'd be polite to. The verb shows which:",
+      T("Croatian has two words for *you*. **ti** is for one friend, and its verb ends in **-š**. **vi** is for several people, or for one person you're polite to. Its verb ends in **-te**:",
         table=[["ti", "ček**aš**", "to a friend"], ["vi", "ček**ate**", "polite, or several people"]],
         de="ti is **du**. vi is **ihr** and **Sie** in one word.",
         q=Q("You ask a stranger: Što ___?", ["čekate", "čekaš"], "čekate", "Politely, the verb ends in -te.", en="What are you waiting for?")),
-      T("Like ja, the words ti and vi mostly stay out: **Kamo ideš?** is enough.",
+      T("Like ja, the words ti and vi mostly stay out, since the ending already shows them: **Kamo ideš?** is enough.",
         q=Q("*Kamo idete?* Who could you be asking?", ["your boss, or two friends", "your best friend"], "your boss, or two friends", "-te is polite, or for more than one.")),
       goal="Meet a stranger"),
     P("kako", "How are you?", "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala.",
-      T("You need two new forms of *to be*:",
+      T("For *How are you?* you need the *you* forms of *to be*. They're **si** for a friend and **ste** to be polite:",
         table=[["Kako **si**?", "How are you? (a friend)"], ["Kako **ste**?", "How are you? (polite)"]],
         de="Wie geht's dir? Wie geht es Ihnen? Croatian asks: *How are you?*",
         q=Q("You meet your professor.", ["Kako ste?", "Kako si?"], "Kako ste?", "ste is the polite one, like -te on other verbs.")),
@@ -94,7 +95,7 @@ CH = chapter(12, [
         q=Q("*Kako si?*", ["Dobro, hvala.", "Dobar dan, hvala."], "Dobro, hvala.", "Fine, thanks. dobro is the -o form: *how* you are.")),
       goal="Ask how someone is"),
     P("name", "What's your name?", "Kako se zoveš? to a friend, Kako se zovete? politely. Then: Drago mi je.",
-      T("You already have the answer: **Zovem se** … And the question?",
+      T("You know the answer, **Zovem se** … The question has the same verb with an ending for *you*, -š or -te. **kako** is *how*, so you ask: *How do you call yourself?*",
         table=[["Kako se zov**eš**?", "to a friend"], ["Kako se zov**ete**?", "polite"]],
         de="Wie heißt du? Wie heißen Sie?",
         q=Q("You ask a child for her name.", ["Kako se zoveš?", "Kako se zovete?"], "Kako se zoveš?", "-š, as for a friend.")),
@@ -103,19 +104,19 @@ CH = chapter(12, [
         q=Q("*Zovem se Ivan.* You say:", ["Drago mi je.", "Dobar tek."], "Drago mi je.", "Nice to meet you.")),
       goal="Introduce yourself"),
     P("please", "A coffee, please", "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli.",
-      T("In a café, you name what you want. In which form?", examples=["Jednu kavu, molim Vas.", "Čašu vode, molim te."],
+      T("In a café, you just name what you want. You leave out *I want*, but it's still the object, so it stands in the accusative:", examples=["Jednu kavu, molim Vas.", "Čašu vode, molim te."],
         de="**Einen** Kaffee, bitte: German uses the accusative here too.",
         q=Q("___ kavu, molim Vas.", ["Jednu", "Jedna"], "Jednu", "You *want* it, so it's an object: jedn**u** kav**u**.", en="A coffee, please.")),
-      T("*Please* is **molim te** to a friend and **molim Vas** to everyone else.",
+      T("*Please* comes after it. It's **molim te** to a friend and **molim Vas** to everyone else.",
         q=Q("You order from a waiter.", ["Pivo, molim Vas.", "Pivo, molim te."], "Pivo, molim Vas.", "Vas is the polite one.")),
       BITE,
-      T("The waiter brings it: **Izvolite!** You say: **Hvala!** or **Hvala lijepo!**",
+      T("When you hand something over, you say **izvolite**, or **izvoli** to a friend. The other person says **Hvala!** or **Hvala lijepo!**",
         table=[["**Izvolite.**", "Here you are. (polite)"], ["**Izvoli.**", "Here you are. (a friend)"]],
         de="German says *bitte* for both. Croatian: **molim** when you ask, **izvolite** when you give.",
         q=Q("You hand a friend his coffee.", ["Izvoli.", "Molim te."], "Izvoli.", "Giving is izvoli, asking is molim te.")),
       goal="Order a coffee"),
     P("wishes", "Good wishes", "Dobar tek! before a meal, Sretan put! before a trip, Dobro došli! as a welcome.",
-      T("Croatian has a wish for every occasion:",
+      T("Croatian has a set phrase for each of these moments. Learn it as a whole:",
         table=[["**Dobar tek!**", "before eating"], ["**Sretan put!**", "before a trip"], ["**Dobro došli!**", "when guests arrive"]],
         de="Guten Appetit, gute Reise, herzlich willkommen.",
         q=Q("Your friend is off to Split.", ["Sretan put!", "Dobar tek!"], "Sretan put!", "sretan is happy, put is a way or trip.")),
@@ -194,6 +195,12 @@ CH = chapter(12, [
     X("Bok, vidimo se u petak!", "Bye, see you on Friday!", "greet", bite=2, wrong=["petka"], mean=["Bye, see you on Saturday!"]),
     X("Kako se zove pas?", "What's the dog's name?", "name", wrong=["psa"], mean=["How is the dog?"], ask=[("Choose the answer.", ["Fleka.", "Fleku."], "Fleka.", "zvati se keeps the dictionary form.")]),
     X("Čaj i vodu, molim Vas.", "A tea and a water, please. (polite)", "please", wrong=["voda"], mean=["A coffee and a water, please. (polite)"]),
+    # Two sentences in one
+    J("Što pijete, kavu ili čaj?", "What are you drinking, coffee or tea? (polite)", "ti-vi", pick=("pijete", ["pijete", "piješ", "pije"]), alt=["Što pijete, čaj ili kavu?", "Što Vi pijete, kavu ili čaj?"], mean=["What are you drinking, beer or wine? (polite)"],
+      note="**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**"),
+    J("Kamo ideš, u Zagreb ili u Split?", "Where are you going, to Zagreb or to Split? (to a friend)", "ti-vi", pick=("ideš", ["ideš", "idete", "ide"]), alt=["Kamo ideš, u Split ili u Zagreb?", "Kamo ideš, u Zagreb ili Split?"], mean=["Where are you going, to Zadar or to Krk? (to a friend)"]),
+    J("Ana je dobro, a Ivan je umoran.", "Ana is fine, but Ivan is tired.", "kako", "Ana je dobro.", "Ivan je umoran.", pick=("dobro", ["dobro", "dobra"]), mean=["Ana is tired, but Ivan is fine."],
+      note="**a** compares two people or things. **ali** works as well, but it sounds more like *still*."),
 ], Story("U kafiću", "In the café",
     L("ana", "Dobar dan! Jednu kavu, molim Vas.", "Hello! A coffee, please."),
     L("baka", "Izvolite. A što pije pas?", "Here you are. And what is the dog drinking?",

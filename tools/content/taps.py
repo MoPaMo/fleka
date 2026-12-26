@@ -100,7 +100,11 @@ jako: hard, pouring, a lot
 tek: until
 crn: red
 odličan: great, really well
-bojati: afraid
+bojati: afraid, scared
+spavati: is asleep, asleep
+glava: headache
+boljeti: headache
+strašno: awfully
 možda: might
 već: early
 plav: blond
@@ -322,3 +326,25 @@ def link(en, words):
             out[i].append("se")
         left = [word for word in left if word[1] != "se"]
     return out, left
+
+
+JOINERS = {"ali": "but", "a": "but", "jer": "because", "ili": "or"}
+
+
+def link_joined(en, words):
+    """Like `link`, but clause by clause where a joiner stands between two: in "I'm eating because I'm hungry.", sam belongs
+    to the second I'm. Here `words` may name a word twice, once in each clause."""
+    def once(some):
+        """Each word once, the helper last, so that "was" goes to bila first: Ana je bila."""
+        seen = {}
+        for word in some:
+            seen.setdefault(word[1], word)
+        return sorted(seen.values(), key=lambda w: w[1] == "past³")
+    tokens = en.split()
+    for k, (form, _, _) in enumerate(words):
+        at = next((i for i, t in enumerate(tokens) if i and t == JOINERS.get(form)), None)
+        if k and at:
+            first, left = link(" ".join(tokens[:at]), once(words[:k]))
+            second, more = link(" ".join(tokens[at:]), once(words[k:]))
+            return first + second, left + more
+    return link(en, once(words))

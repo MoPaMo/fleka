@@ -84,12 +84,15 @@ CH = chapter(1, [
         examples=["mlijeko", "juha"], de="h is a soft version of the ch in a**ch**.",
         q=Q("Is the h in *juha* silent?", ["No, you hear it.", "Yes, it's silent."], "No, you hear it.",
             "Croatian has no silent letters.")),
+      T("Now say them aloud. The stress is mostly on the **first** syllable. Where it comes later, the word card underlines the vowel.",
+        q=Q("Which part of *šalica* is the loudest?", ["ša", "li", "ca"], "ša", "Nothing is underlined, so it's the first one: **ša**lica.")),
       goal="Read r, h and ije"),
 ], {
     "title": "The letters",
     "paragraphs": [
         "Croatian is spelled as it sounds. Most letters sound roughly as in English; g is always hard, as in go.",
         "The letters with marks are the ones to learn. Typing them matters: voda is water, but vođa is a leader.",
+        "Stress the first syllable, unless the word card underlines another vowel.",
     ],
     "table": {"head": ["Letter", "Sounds like"], "rows": [
         ["c", "ts in cats"], ["č", "ch in church"], ["ć", "a softer ch"], ["đ", "j in joke"], ["dž", "j in jungle"],
@@ -122,5 +125,5 @@ CH = chapter(1, [
     S("juha", "soup", "r-ije", pick=("juha", ["juha", "jua", "juka"]), bite=2),
     S("lijepo", "nice", "r-ije", pick=("lijepo", ["lijepo", "ljepo", "lepo"]), bite=2),
     X("prije", "before", "r-ije", pick=("prije", ["prije", "prje", "pre"])),
-    X("Dobar dan!", "Good day!", "r-ije", speak=True, wrong=["Dobro", "noć"], mean=["Good night!", "Good lunch!"]),
+    X("Dobar dan!", "Good day!", "r-ije", speak=True, wrong=["ručak", "noć"], mean=["Good night!", "Good lunch!"]),
 ])

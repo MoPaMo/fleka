@@ -113,6 +113,8 @@ public struct Word: Codable, Sendable, Equatable, Hashable {
     /// Set if the picture says it all without the word beside it: the kind of thing it shows, as "animal". Pictures of one
     /// kind stand beside each other in a question, unless they are too alike: those share a second name, as "place/water".
     public var group: String? = nil
+    /// Which letter of the entry is stressed, if that isn't in the first syllable.
+    public var stress: Int? = nil
 
     /// The picture, if it can stand for the word.
     public var clearPicture: String? { group == nil ? nil : pic }
@@ -188,6 +190,15 @@ public struct StoryLine: Codable, Sendable, Equatable, Identifiable {
     public let ask: TeachQuestion?
     /// As in Sentence.
     public var senses: [String: String]? = nil
+
+    /// A line that isn't in the course: what Grandma says back in "Your turn".
+    public init(id: String, hr: String, en: String, who: String?) {
+        self.id = id
+        self.hr = hr
+        self.en = en
+        self.who = who
+        ask = nil
+    }
     /// At most one of these or `ask`: each line has one thing to do, if any.
     public var tap: Tap? = nil
     public var build: Build? = nil

@@ -82,7 +82,7 @@ public enum AnswerFlag: Sendable, Equatable {
     case wordOrder(expected: String)
 }
 
-/// The right word in the wrong form: "kava is the dictionary form. You need the object form: kavu."
+/// The right word in the wrong form: "kava is the dictionary form. You need the accusative: kavu."
 public struct Diagnosis: Sendable, Equatable {
     public let typed: String
     public let typedTags: String
@@ -100,23 +100,23 @@ public struct Diagnosis: Sendable, Equatable {
     static func name(_ tags: String) -> String { names[tags] ?? tags }
 
     static let names: [String: String] = [
-        "N sg": "the dictionary form", "N/A sg": "the dictionary form", "A sg": "the object form", "A/G sg": "the form in -a",
-        "DL sg": "the form for *where* and *to whom*", "G sg": "the *of* form",
+        "N sg": "the dictionary form", "N/A sg": "the dictionary form", "A sg": "the accusative", "A/G sg": "the form in -a",
+        "DL sg": "the dative/locative (DL)", "G sg": "the genitive",
         "inf": "the dictionary form", "pres-1": "the *I* form", "pres-2": "the *you* form for a friend", "pres-3": "the *he/she* form",
         "pres-1pl": "the *we* form", "pres-2pl": "the polite *you* form", "pres-3pl": "the *they* form",
         "masc": "masculine", "fem": "feminine", "neut": "neuter", "neut, or plural (only women)": "neuter",
-        "masc before a noun, or plural (men or mixed)": "the form with -i", "fem A": "the feminine object form",
-        "A, male person or animal": "the object form for someone alive", "plural (only women)": "the form for several women",
+        "masc before a noun, or plural (men or mixed)": "the form with -i", "fem A": "the feminine accusative",
+        "A, male person or animal": "the accusative for someone alive", "plural (only women)": "the form for several women",
         "fem DL": "the form with -oj", "masc or neut DL": "the form with -om", "fem G": "the form with -e",
         "fem G, or plural (only women)": "the form with -e", "neut, or fem G": "the form with -e",
         "neut, fem G, or plural (only women)": "the form with -e", "A, male person or animal, or G": "the form with -og",
-        "N": "the form for whoever does it", "A": "the object form", "DL": "the form for *to whom*",
+        "N": "the nominative", "A": "the accusative", "DL": "the dative/locative (DL)",
         "N/A pl": "the form for several", "fem G, or fem plural": "the form with -e", "neut, fem G, or fem plural": "the form with -e",
         "fem, or neut plural": "the form with -a", "past, he": "the past of a man", "past, she": "the past of a woman",
         "past, it": "the past of *it*", "past, men or mixed": "the past of several people", "past, women": "the past of several women",
-        "I sg": "the form for *with* and *by*", "masc or neut DL, or fem I": "the form with -om", "fem I": "the form with -om",
-        "masc or neut I": "the form with -im", "long A": "the long object form", "long G": "the long *of* form",
-        "long DL": "the long form for *to whom*", "long I": "the form for *with*",
+        "I sg": "the instrumental", "masc or neut DL, or fem I": "the form with -om", "fem I": "the form with -om",
+        "masc or neut I": "the form with -im", "long A": "the long accusative", "long G": "the long genitive",
+        "long DL": "the long dative/locative (DL)", "long I": "the instrumental",
     ]
 }
 
@@ -264,12 +264,18 @@ public enum AnswerChecker {
         "je", "sam", "si", "smo", "ste", "su", "se", "mi", "ti", "mu", "joj", "nam", "vam", "im", "me", "te",
         "ga", "ju", "nas", "vas", "ih", "li", "bi", "bih", "bismo", "biste", "cu", "ces", "ce", "cemo", "cete",
     ]
+    /// naš is our and vaš is your: those may stand anywhere, unlike nas and vas.
+    static func isLittle(_ word: String) -> Bool {
+        !["naš", "vaš"].contains(word.lowercased()) && secondPosition.contains(Normalizer.folded(word))
+    }
     /// Words glued to the word after them: ne, prepositions, samo (Goran voli samo nju isn't Samo Goran voli nju), and kao:
     /// Pas pjeva kao vlak isn't Vlak pjeva kao pas.
     static let gluedToNext: Set<String> = [
         "ne", "ni", "u", "na", "za", "oko", "s", "sa", "k", "ka", "kod", "iz", "od", "do", "o", "po", "pri",
         "prema", "bez", "uz", "kroz", "pod", "nad", "pred", "medu", "izmedu", "preko", "osim", "protiv", "zbog", "kao", "samo",
     ]
+    /// My and this stay with their noun.
+    static let owners: Set<String> = ["moj", "tvoj", "svoj", "naš", "vaš", "njegov", "njezin", "njihov", "ovaj", "taj", "onaj"]
     /// Question words stay first.
     static let questionWords: Set<String> = [
         "sto", "tko", "koga", "kome", "kamo", "kuda", "gdje", "kada", "kad", "kako", "koliko", "kakav", "kakva",
@@ -282,11 +288,26 @@ public enum AnswerChecker {
         "dvadeset", "trideset", "cetrdeset", "pedeset", "sezdeset", "sedamdeset", "osamdeset", "devedeset",
     ]
 
+    /// Words that join two sentences (folded spelling).
+    static let joiners: Set<String> = ["ali", "ili", "jer", "a"]
+    /// Little words follow these at once: jer sam umoran. After a, they wait for the next word.
+    static let firstWords: Set<String> = ["ali", "ili", "jer"]
+
     /// Croatian word order is free, except for second-position words, words glued to the next one, and question words,
     /// which stay first. Numbers keep their order too, and so do two clauses: Ja čitam, Ana spava isn't Ja spava, Ana čitam.
-    /// The clauses as a whole may change places.
+    /// The clauses as a whole may change places, unless a word like ali or jer joins them.
     static func freeOrderAllowed(typed: [String], expected: [String], answer: String = "", lexicon: FormLexicon = FormLexicon()) -> Bool {
-        if expected.contains(where: { secondPosition.contains($0) }) { return false }
+        // The answer as it is written, since naš and nas look the same without their marks.
+        let written = Normalizer.tokens(answer).count == expected.count ? Normalizer.tokens(answer) : expected
+        if let place = expected.indices.dropFirst().first(where: { joiners.contains(expected[$0]) }) {
+            guard typed.count == expected.count, typed[place] == expected[place] else { return false }
+            return [0..<place, (place + 1)..<expected.count].allSatisfy { part in
+                let mine = Array(typed[part]), theirs = Array(expected[part])
+                return mine == theirs || (mine.sorted() == theirs.sorted()
+                    && freeOrderAllowed(typed: mine, expected: theirs, answer: written[part].joined(separator: " "), lexicon: lexicon))
+            }
+        }
+        if written.contains(where: isLittle) { return false }
         if expected.contains("i"), expected.allSatisfy({ $0 == "i" || numbers.contains($0) }) { return false }
         let verbs = expected.filter { word in lexicon.analyses(typed: word).contains { $0.tags.hasPrefix("pres") } }
         if verbs.count > 1 {
@@ -294,10 +315,13 @@ public enum AnswerChecker {
             return clauses.count == 2 && typed == clauses[1] + clauses[0]
         }
         if let first = expected.first, questionWords.contains(first), typed.first != first { return false }
+        func isVerb(_ word: String) -> Bool { lexicon.analyses(of: word).contains { $0.tags.hasPrefix("pres") || $0.tags.hasPrefix("past") } }
         for (index, word) in expected.enumerated() where index + 1 < expected.count {
-            // So is an i in front: I ja volim kavu isn't Ja volim i kavu.
-            guard gluedToNext.contains(word) || (index == 0 && word == "i") else { continue }
             let next = expected[index + 1]
+            // Naš vlak dolazi may be Dolazi naš vlak, but not Naš dolazi vlak.
+            let owns = lexicon.analyses(of: written[index]).contains { owners.contains($0.lemma) } && !isVerb(written[index + 1])
+            // So is an i in front: I ja volim kavu isn't Ja volim i kavu.
+            guard gluedToNext.contains(word) || owns || (index == 0 && word == "i") else { continue }
             let kept = typed.indices.contains { j in typed[j] == word && j + 1 < typed.count && typed[j + 1] == next }
             if !kept { return false }
         }
@@ -307,13 +331,18 @@ public enum AnswerChecker {
     /// Why the order matters here, naming the little word in question, unless it already stands second: then ne is in the way.
     static func orderHint(typed yours: [String], answer: String) -> String {
         let words = Normalizer.displayTokens(answer)
-        let isLittle = { (word: String) in secondPosition.contains(Normalizer.folded(word)) }
-        guard let little = words.dropFirst().first(where: isLittle) else { return "Right words, wrong order." }
+        guard let index = words.indices.dropFirst().first(where: { isLittle(words[$0]) }) else { return "Right words, wrong order." }
+        let little = words[index], front = words[..<index]
         let place = yours.firstIndex(of: Normalizer.folded(little))
         if place == 1, yours.first == "ne" {
             return "Right words, wrong order. **ne** and its verb count as one word, so **\(little)** comes after both."
         }
-        return place == 1 ? "Right words, wrong order." : "Right words, wrong order. **\(little)** goes second."
+        if let joiner = front.last, firstWords.contains(Normalizer.folded(joiner)) {
+            return "Right words, wrong order. **\(little)** comes right after **\(joiner)**."
+        }
+        if place == 1 { return "Right words, wrong order." }
+        // "Second" means after the first group: moja sestra, svaki dan.
+        return "Right words, wrong order. **\(little)** " + (index == 1 ? "goes second." : "comes right after **\(front.joined(separator: " "))**.")
     }
 
     // MARK: - Diacritics

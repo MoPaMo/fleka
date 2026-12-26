@@ -218,7 +218,7 @@ public struct MonthlyChallenge: Sendable, Equatable {
 // MARK: - Progress: levels, achievements, stamps, activities
 
 public enum Activity: String, Sendable {
-    case speed, sort, writing
+    case speed, sort, writing, reading
 }
 
 extension CourseProgress {
@@ -290,6 +290,8 @@ extension CourseProgress {
             counters["sortBest"] = max(counter("sortBest"), score)
         case .writing:
             counters["written", default: 0] += 1
+        case .reading:
+            counters["cyrillicRounds", default: 0] += 1
         }
         pruneDays(now: now, calendar: calendar)
     }

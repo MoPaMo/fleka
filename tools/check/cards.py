@@ -41,7 +41,7 @@ def words_of(text):
 
 
 # Letters and pieces of words that only look like a later word.
-PIECES = {*((f"ec{n:02d}", "s") for n in range(1, 21)), ("ec18", "da"), ("ec24", "li"), ("ec25", "li"), ("ec06", "od"), ("ec06", "do"), ("ec13", "ni"), ("ec33", "ni")}
+PIECES = {*((f"ec{n:02d}", "s") for n in range(1, 21)), ("ec01", "li"), ("ec18", "da"), ("ec24", "li"), ("ec25", "li"), ("ec06", "od"), ("ec06", "do"), ("ec13", "ni"), ("ec33", "ni")}
 
 
 def main():

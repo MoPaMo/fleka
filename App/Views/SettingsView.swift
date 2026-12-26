@@ -17,6 +17,10 @@ struct SettingsView: View {
     @State private var showChecks = false
     @State private var showFlags = ProcessInfo.processInfo.arguments.contains("-showFlags")
     @State private var importing = false
+    /// The file browser is open for a backup folder, not for a progress file.
+    @State private var pickingFolder = false
+    @State private var backupFolder = Backup.folder
+    @State private var backupState = SettingsView.backupState()
     @State private var pendingBackup: CourseProgress?
     @State private var confirmReset = false
     @State private var exportURL: URL?
@@ -110,9 +114,9 @@ struct SettingsView: View {
                         .disabled(keyText.trimmingCharacters(in: .whitespacesAndNewlines).count < 20)
                     }
                 } header: {
-                    Text("Writing feedback")
+                    Text("Writing and talking")
                 } footer: {
-                    Text("Writing tasks are checked by Gemini 3.1 Flash-Lite on Google's free tier. Create a key in Google AI Studio. The key is kept in this iPhone's Keychain and never leaves it except to call Gemini; what you write is sent to Google for checking.")
+                    Text("Gemini 3.1 Flash-Lite checks what you write, speaks for Grandma and explains your mistakes, on Google's free tier. Create a key in Google AI Studio. The key is kept in this iPhone's Keychain and never leaves it except to call Gemini; your answers are sent to Google, with the list of words you've met.")
                 }
 
                 Section {
@@ -138,15 +142,37 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    if let backupFolder {
+                        LabeledContent("Backup folder", value: backupFolder)
+                        LabeledContent("Last copy", value: backupState)
+                        Button("Stop the backup") {
+                            Backup.stop()
+                            self.backupFolder = nil
+                        }
+                    } else {
+                        Button {
+                            pickingFolder = true
+                            importing = true
+                        } label: {
+                            Label("Back up after every lesson", systemImage: "folder.badge.plus")
+                        }
+                    }
                     if let exportURL {
                         ShareLink(item: exportURL) { Label("Export progress", systemImage: "square.and.arrow.up") }
                     }
-                    Button { importing = true } label: { Label("Import progress", systemImage: "square.and.arrow.down") }
+                    Button {
+                        pickingFolder = false
+                        importing = true
+                    } label: {
+                        Label("Import progress", systemImage: "square.and.arrow.down")
+                    }
                     Button("Reset all progress", role: .destructive) { confirmReset = true }
                 } header: {
                     Text("Backup")
                 } footer: {
-                    Text("Progress lives only on this iPhone. Export it before you reinstall Fleka, then import it again.")
+                    Text(backupFolder == nil
+                         ? "Your progress is only on this iPhone, and a reinstall deletes it. Pick a folder once, for example in iCloud Drive, and Fleka saves a copy there after every lesson."
+                         : "After a reinstall, pick this folder again and Fleka offers you the newest copy. The last ten days you practised are kept.")
                 }
 
                 Section("About") {
@@ -171,8 +197,17 @@ struct SettingsView: View {
         .onAppear { exportURL = store.exportFile() }
         .onChange(of: store.progress.flags) { _, flags in content.hide(flags) }
         .sheet(isPresented: $showChecks) { ChecksView() }
-        .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
+        .fileImporter(isPresented: $importing, allowedContentTypes: pickingFolder ? [.folder] : [.json]) { result in
             switch result {
+            case let .success(folder) where pickingFolder:
+                do {
+                    try Backup.use(folder)
+                    backupFolder = Backup.folder
+                    backupState = "Looking for a copy…"
+                    Backup.newest { data in Task { @MainActor in found(data) } }
+                } catch {
+                    message = "Fleka can't save in that folder. Try another one."
+                }
             case let .success(file):
                 do {
                     pendingBackup = try store.readBackup(at: file)
@@ -183,12 +218,17 @@ struct SettingsView: View {
                 break
             }
         }
-        .alert("Replace your progress?", isPresented: Binding(get: { pendingBackup != nil }, set: { if !$0 { pendingBackup = nil } })) {
-            Button("Replace", role: .destructive) {
+        .alert(store.progress.lessonsDone == 0 ? "Bring your progress back?" : "Replace your progress?",
+               isPresented: Binding(get: { pendingBackup != nil }, set: { if !$0 { pendingBackup = nil } })) {
+            Button(store.progress.lessonsDone == 0 ? "Bring it back" : "Replace", role: store.progress.lessonsDone == 0 ? nil : .destructive) {
                 if let backup = pendingBackup { store.replace(with: backup, chapters: content.allChapters) }
                 pendingBackup = nil
+                saveCopy()
             }
-            Button("Cancel", role: .cancel) { pendingBackup = nil }
+            Button("Cancel", role: .cancel) {
+                pendingBackup = nil
+                saveCopy()
+            }
         } message: {
             if let backup = pendingBackup {
                 Text("The file has \(backup.xp) XP, \(backup.lessonsDone) lessons and \(backup.stamps.count) stamps. Your current progress on this iPhone will be replaced.")
@@ -203,6 +243,28 @@ struct SettingsView: View {
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button("OK", role: .cancel) {}
         }
+    }
+
+    /// The newest copy in a folder you've just picked. If it holds more than this iPhone, you may want it back.
+    private func found(_ data: Data?) {
+        if let data, let copy = try? JSONDecoder().decode(CourseProgress.self, from: data), copy.lessonsDone > store.progress.lessonsDone {
+            backupState = "After the next lesson"
+            pendingBackup = copy
+        } else {
+            saveCopy()
+        }
+    }
+
+    private func saveCopy() {
+        guard Backup.folder != nil else { return }
+        backupState = "Saving…"
+        store.backUp { Task { @MainActor in backupState = Self.backupState() } }
+    }
+
+    /// When the last copy was made, or why it wasn't.
+    private static func backupState() -> String {
+        if let problem = Backup.problem { return problem }
+        return Backup.lastSaved?.formatted(date: .abbreviated, time: .shortened) ?? "After the next lesson"
     }
 
     static var version: String {

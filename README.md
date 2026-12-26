@@ -17,11 +17,16 @@ A personal, Duolingo-style iPhone course for Croatian that follows [Easy Croatia
 Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build.py` turns it into the JSON the app ships.
 
 - A grammar point comes in bites: a card or two with a question, then practice on just that, then the next bite.
+- A card gives the rule first, then examples, then the question. Cases go by their names in Easy Croatian (nominative, accusative, DL, genitive), and each new case gets one card with all its endings.
 - A lesson brings six new words at most, and you only ever write words you've met.
 - After you've picked a new form, you type it: the sentence has a gap and names the word to start from (*brat* → *bratu*). A wrong ending is a mistake, never a typo; only slips in the rest of the word are forgiven.
 - "Is there a mistake?" wants the wrong word corrected, and about one sentence in four has nothing wrong with it.
-- The app makes two kinds of item itself (`Chapter.withSpokenItems`): a meaning to catch by ear alone, and a sentence to say with only the English on screen. Speaking comes in the second practice round and in reviews.
-- Every lesson warms up with two older items; practice rounds mix in three from earlier chapters. A short story closes the chapter: you answer questions, pick how a line ends, build one, tap a word, listen before you read, then fill gaps and put events in order (`tools/content/story_tasks.py`).
+- The app makes two kinds of item itself (`Chapter.withSpokenItems`): a meaning to catch by ear alone, and a sentence to say with only the English on screen. Every lesson ends with one of its sentences said aloud; more speaking comes in the second practice round and in reviews.
+ Then it's your turn: you say or write something of your own, Gemini checks it, and Grandma asks back. The next chapter opens without these two.
+- Under a wrong answer, "Explain my mistake" asks Gemini what's wrong with it (`Explaining.swift`); the rule and the examples below come from the course. Wrong explanations can be reported, Fleka's as well as Gemini's: they go to Settings → Flagged items (`Flags.swift`).
+- Rules that are due come first on the path: once eight are, or one has waited for a week, a review of eight rules is the next step, once a day at most (`CourseProgress.reviewIsNext`). Opening a rule's card before you answer counts as help. `CourseProgress.recalls` logs whether you still knew each rule you met again.
+- Longer sentences are two shorter ones joined by *ali*, *a*, *jer* or *ili* (`J` in `tools/content/fleka.py`), and every way to say the parts counts. From EC 10 on, a practice round has two at least.
+- Word cards underline the stressed vowel where it isn't in the first syllable (`tools/content/stress.py`).
 - From EC 5 on, every other chapter has a review step on the path: 14 items on the four chapters before it, the shakiest rules first.
 - Every word can be tapped, in Croatian and in English. `tools/content/taps.py` works out which Croatian words stand behind each English one. Words you look up are kept in Practice → Words and can be exported for Anki.
 - Words a picture shows clearly have one (`tools/content/pictures.py`). "Which of these is *pas*?" comes at most once a lesson, or the other way round for a word you already know. It counts for the word, not for the rule.
@@ -34,15 +39,29 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 The app ships with a course and looks for a newer one on the `course` branch. `content/pack.json` lists every chapter and picture with its SHA-256; `build.py` raises its version whenever something changes.
 
 - To publish, merge to `main`. The course goes live once the tests pass, and the app fetches only the changed files.
-- The grammar points of a published chapter must keep their ids and order, since progress is saved as steps. The app refuses a pack that changes them; ship that with an app update.
+- The grammar points of a published chapter must keep their ids and order, since progress is saved as a number of steps. The app refuses a pack that changes them; ship that with an app update. A new kind of step goes at the end of a chapter.
 - If old apps can't read new content, raise `PACK_FORMAT` in `tools/content/fleka.py` and `ContentPack.supportedFormat` together.
+
+## Releasing the app
+
+Merging to `main` doesn't build the app. When there's something worth installing, move `build` up to `main`:
+
+```
+git fetch origin && git push origin origin/main:build
+```
+
+That builds once, releases and updates the AltStore feed on `main`. `build` only ever follows `main`: don't commit to it. Lessons don't wait for this, so after raising `PACK_FORMAT`, release right away: older apps get no new lessons until they're updated.
+
+## Cyrillic
+
+Practice → Cyrillic teaches the thirty Serbian letters in five groups (`Cyrillic.swift` in FlekaCore): meet them, pick the Latin letter, type course words back into Latin, build words from tiles. The words keep their Croatian spelling. It doesn't touch the path.
 
 ## CI
 
 | Workflow | Runs | Result |
 | --- | --- | --- |
-| Core tests | every push | Swift tests on Linux, Python tools check; on `main`, publishes the course to the `course` branch |
-| iOS build | pushes to `App/`, `Core/` | unsigned `.ipa` as a GitHub release and AltStore feed update; simulator screenshots only when started by hand with a `shots` pattern |
+| Core tests | pushes, except to `build` and docs-only ones | Swift tests on Linux, Python tools check; on `main`, publishes the course to the `course` branch |
+| iOS build | pushes to `build`; by hand on any other branch to check that it compiles | unsigned `.ipa` as a GitHub release and AltStore feed update; simulator screenshots only when started by hand with a `shots` pattern |
 | Grading bake-off | manual | report on the `ci-bakeoff` branch |
 | Audio | manual (off) | recordings committed to `content/audio/` |
 

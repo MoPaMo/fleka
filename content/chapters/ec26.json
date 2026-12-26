@@ -13,7 +13,7 @@
    "teach": [
     {
      "text": [
-      "English needs *do* for a question. Croatian moves the verb to the front and adds the little word **li**:"
+      "For a yes-or-no question, put the verb first and the little word **li** right after it. The rest stays as it is, and there's no *do* as in English:"
      ],
      "table": [
       [
@@ -38,7 +38,7 @@
     },
     {
      "text": [
-      "**li** takes the second place, so the other little words line up behind it: Razumijete **li me**?"
+      "**li** goes second. If there are other little words, they come after it: Razumijete **li me**? Do you understand me?"
      ],
      "question": {
       "prompt": "*Do you see him?* Vidiš ___?",
@@ -52,7 +52,7 @@
     },
     {
      "text": [
-      "**Da** is yes, **ne** is no. Croatians love to answer with the verb itself:"
+      "**Da** is yes, **ne** is no. Most people add the verb, or answer with just the verb:"
      ],
      "table": [
       [
@@ -79,7 +79,7 @@
     },
     {
      "text": [
-      "You know **nema**, there isn't any. **ima** is the opposite, there is: **Ima li kruha?** Is there any bread?"
+      "**ima** can also mean *there is*. It's the opposite of nema, and here too the genitive follows: **Ima li kruha?** Is there any bread?"
      ],
      "question": {
       "prompt": "In a shop: *Ima li mlijeka?*",
@@ -102,7 +102,7 @@
    "teach": [
     {
      "text": [
-      "**si** and **ste** are too short to stand first. In front, they get a **je-**:"
+      "In a question the verb comes first. But short forms like **si** and **ste** can't stand first, so they grow. They get a **je-** in front:"
      ],
      "table": [
       [
@@ -148,7 +148,7 @@
     },
     {
      "text": [
-      "The long forms are also the short answers: **Da, jesam.** Yes, I am. **Ne, nisam.** No, I'm not."
+      "Short answers need the long forms too, because there the verb stands alone: **Da, jesam.** Yes, I am. The *not* forms stay the same: **Ne, nisam.** No, I'm not."
      ],
      "question": {
       "prompt": "*Jeste li gladni?* You and Ana are. You say:",
@@ -171,7 +171,7 @@
    "teach": [
     {
      "text": [
-      "The past already has a helper: Spavao **si**. So the helper goes to the front, and the other verb stays put:"
+      "In the past, it's the helper that goes to the front, in its long form. The other part of the verb stays where it is:"
      ],
      "table": [
       [
@@ -195,7 +195,7 @@
     },
     {
      "text": [
-      "The little words follow after li, in the order you know:"
+      "Other little words come right after li, in the order you know:"
      ],
      "table": [
       [
@@ -220,7 +220,7 @@
     },
     {
      "text": [
-      "Next to **se**, the je used to disappear: Fleka **se** bojao. In a question it comes back: **Je li se** Fleka bojao?"
+      "In a sentence with **se**, the je drops out: Fleka **se** bojao. In a question it comes back, because something has to stand before li: **Je li se** Fleka bojao?"
      ],
      "question": {
       "prompt": "*Was Goran shaving?*",
@@ -666,6 +666,24 @@
     "ti": "ti²"
    },
    "taps": "je|ti²|hladno|||"
+  },
+  {
+   "id": "ec26.s48",
+   "hr": "Želite li kavu ili čaj?",
+   "en": "Would you like coffee or tea? (polite)",
+   "taps": "||želite|kavu|ili|čaj|"
+  },
+  {
+   "id": "ec26.s49",
+   "hr": "Idemo li na plažu ili u kino?",
+   "en": "Are we going to the beach or to the cinema?",
+   "taps": "||idemo|na||plažu|ili|u||kino"
+  },
+  {
+   "id": "ec26.s50",
+   "hr": "Je li Ana doma ili na poslu?",
+   "en": "Is Ana at home or at work?",
+   "taps": "je|||doma|ili|na|poslu"
   }
  ],
  "exercises": [
@@ -1372,6 +1390,7 @@
    "en": "Is Ana waiting for the bus?",
    "answers": [
     "Čeka li Ana autobus?",
+    "Čeka li autobus Ana?",
     "Čeka Ana autobus?",
     "Da li čeka Ana autobus?"
    ],
@@ -3182,6 +3201,7 @@
    "en": "Is the door open?",
    "answers": [
     "Jesu li vrata otvorena?",
+    "Jesu li otvorena vrata?",
     "Jesu vrata otvorena?",
     "Da li su vrata otvorena?"
    ],
@@ -3485,6 +3505,7 @@
    "answers": [
     "Je li Ana doma?",
     "Je li Ana kod kuće?",
+    "Je li doma Ana?",
     "Da li je Ana doma?"
    ],
    "explain": "To start a question, sam, si, smo, ste, su grow into jesam, jesi, jesmo, jeste, jesu. Only je stays: Je li Ana doma?"
@@ -3641,6 +3662,7 @@
    "en": "Is the water cold?",
    "answers": [
     "Je li voda hladna?",
+    "Je li hladna voda?",
     "Da li je voda hladna?"
    ],
    "explain": "To start a question, sam, si, smo, ste, su grow into jesam, jesi, jesmo, jeste, jesu. Only je stays: Je li Ana doma?"
@@ -3921,7 +3943,8 @@
     "tvog"
    ],
    "answers": [
-    "Je li to tvoj pas?"
+    "Je li to tvoj pas?",
+    "Je li ono tvoj pas?"
    ],
    "explain": "To start a question, sam, si, smo, ste, su grow into jesam, jesi, jesmo, jeste, jesu. Only je stays: Je li Ana doma?"
   },
@@ -3957,6 +3980,9 @@
    "en": "Is that your dog? (to a friend)",
    "answers": [
     "Je li to tvoj pas?",
+    "Je li ono tvoj pas?",
+    "To je tvoj pas?",
+    "Ono je tvoj pas?",
     "Da li je to tvoj pas?"
    ],
    "explain": "To start a question, sam, si, smo, ste, su grow into jesam, jesi, jesmo, jeste, jesu. Only je stays: Je li Ana doma?"
@@ -4562,6 +4588,7 @@
    "en": "Did you watch that movie? (to a woman)",
    "answers": [
     "Jesi li gledala taj film?",
+    "Jesi li gledala onaj film?",
     "Jesi gledala taj film?",
     "Da li si gledala taj film?"
    ],
@@ -4709,6 +4736,7 @@
    "en": "Did you wait long? (polite)",
    "answers": [
     "Jeste li dugo čekali?",
+    "Jeste li čekali dugo?",
     "Jeste dugo čekali?",
     "Da li ste dugo čekali?"
    ],
@@ -5458,6 +5486,7 @@
    "en": "Did Ana see you? (to a friend)",
    "answers": [
     "Je li te Ana vidjela?",
+    "Je li te vidjela Ana?",
     "Da li te je Ana vidjela?"
    ],
    "explain": "Questions about the past also start with jesi li, je li, jesu li: Jesi li spavao? Other little words follow: Jesi li me čekala?"
@@ -5616,6 +5645,7 @@
    "en": "Were you cold? (to a friend)",
    "answers": [
     "Je li ti bilo hladno?",
+    "Je li ti hladno bilo?",
     "Da li ti je bilo hladno?"
    ],
    "explain": "Questions about the past also start with jesi li, je li, jesu li: Jesi li spavao? Other little words follow: Jesi li me čekala?"
@@ -5775,6 +5805,7 @@
    "en": "Was Fleka afraid?",
    "answers": [
     "Je li se Fleka bojao?",
+    "Je li se bojao Fleka?",
     "Da li se Fleka bojao?"
    ],
    "explain": "Questions about the past also start with jesi li, je li, jesu li: Jesi li spavao? Other little words follow: Jesi li me čekala?"
@@ -6653,6 +6684,9 @@
    "en": "Do you want a cup of tea? (polite)",
    "answers": [
     "Želite li šalicu čaja?",
+    "Želite li jednu šalicu čaja?",
+    "Hoćete li šalicu čaja?",
+    "Hoćete li jednu šalicu čaja?",
     "Želite šalicu čaja?",
     "Da li želite šalicu čaja?"
    ],
@@ -6939,7 +6973,10 @@
    ],
    "answers": [
     "Je li ovaj vlak za Split?",
-    "Ide li ovaj vlak u Split?"
+    "Ide li ovaj vlak u Split?",
+    "Je li ovo vlak za Split?",
+    "Da li je ovo vlak za Split?",
+    "Je li to vlak za Split?"
    ],
    "explain": "To start a question, sam, si, smo, ste, su grow into jesam, jesi, jesmo, jeste, jesu. Only je stays: Je li Ana doma?"
   },
@@ -6979,6 +7016,9 @@
    "answers": [
     "Je li ovaj vlak za Split?",
     "Ide li ovaj vlak u Split?",
+    "Je li ovo vlak za Split?",
+    "Da li je ovo vlak za Split?",
+    "Je li to vlak za Split?",
     "Da li je ovaj vlak za Split?"
    ],
    "explain": "To start a question, sam, si, smo, ste, su grow into jesam, jesi, jesmo, jeste, jesu. Only je stays: Je li Ana doma?"
@@ -7774,6 +7814,480 @@
     "Hladno ti je"
    ],
    "explain": "In everyday speech, li often disappears: Dolaziš sutra? Umorna si? Only the voice goes up."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.meaning",
+   "kind": "meaning",
+   "prompt": "Želite li kavu ili čaj?",
+   "options": [
+    "Would you like beer or wine? (polite)",
+    "Do you like coffee? (to a friend)",
+    "Would you like coffee or tea? (polite)"
+   ],
+   "answer": "Would you like coffee or tea? (polite)",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.pick",
+   "kind": "pickForm",
+   "prompt": "Želite ___ kavu ili čaj?",
+   "en": "Would you like coffee or tea? (polite)",
+   "options": [
+    "je",
+    "ili",
+    "li"
+   ],
+   "answer": "li",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.fill",
+   "kind": "fill",
+   "prompt": "Želite ___ kavu ili čaj?",
+   "en": "Would you like coffee or tea? (polite)",
+   "answer": "li",
+   "answers": [
+    "Želite li kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.spot",
+   "kind": "spot",
+   "prompt": "Želite je kavu ili čaj?",
+   "en": "Would you like coffee or tea? (polite)",
+   "tiles": [
+    "Želite",
+    "je",
+    "kavu",
+    "ili",
+    "čaj"
+   ],
+   "answer": "je",
+   "answers": [
+    "Želite li kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.build",
+   "kind": "build",
+   "en": "Would you like coffee or tea? (polite)",
+   "tiles": [
+    "li",
+    "Želite",
+    "čaj",
+    "vodu",
+    "kavu",
+    "ili"
+   ],
+   "answers": [
+    "Želite li kavu ili čaj?",
+    "Želite li čaj ili kavu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.hear",
+   "kind": "hear",
+   "tiles": [
+    "kavu",
+    "vodu",
+    "ili",
+    "čaj",
+    "Želite",
+    "li"
+   ],
+   "answers": [
+    "Želite li kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.translate",
+   "kind": "translate",
+   "en": "Would you like coffee or tea? (polite)",
+   "answers": [
+    "Želite li kavu ili čaj?",
+    "Želite li čaj ili kavu?",
+    "Želite kavu ili čaj?",
+    "Da li želite kavu ili čaj?",
+    "Hoćete li kavu ili čaj?",
+    "Biste li željeli kavu ili čaj?",
+    "Biste li kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.listen",
+   "kind": "listen",
+   "answers": [
+    "Želite li kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s48",
+   "extra": true,
+   "id": "ec26.s48.speak",
+   "kind": "speak",
+   "answers": [
+    "Želite li kavu ili čaj"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.meaning",
+   "kind": "meaning",
+   "prompt": "Idemo li na plažu ili u kino?",
+   "options": [
+    "Are we going to the beach or are we at the cinema?",
+    "Are we going to the beach or are we at the hospital?",
+    "Are we going to the beach or to the cinema?"
+   ],
+   "answer": "Are we going to the beach or to the cinema?",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.pick",
+   "kind": "pickForm",
+   "prompt": "Idemo ___ na plažu ili u kino?",
+   "en": "Are we going to the beach or to the cinema?",
+   "options": [
+    "ili",
+    "da",
+    "li"
+   ],
+   "answer": "li",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.fill",
+   "kind": "fill",
+   "prompt": "Idemo ___ na plažu ili u kino?",
+   "en": "Are we going to the beach or to the cinema?",
+   "answer": "li",
+   "answers": [
+    "Idemo li na plažu ili u kino?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.spot",
+   "kind": "spot",
+   "prompt": "Idemo da na plažu ili u kino?",
+   "en": "Are we going to the beach or to the cinema?",
+   "tiles": [
+    "Idemo",
+    "da",
+    "na",
+    "plažu",
+    "ili",
+    "u",
+    "kino"
+   ],
+   "answer": "da",
+   "answers": [
+    "Idemo li na plažu ili u kino?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.build",
+   "kind": "build",
+   "en": "Are we going to the beach or to the cinema?",
+   "tiles": [
+    "ili",
+    "na",
+    "Idemo",
+    "kino",
+    "je",
+    "plažu",
+    "li",
+    "u"
+   ],
+   "answers": [
+    "Idemo li na plažu ili u kino?",
+    "Idemo li u kino ili na plažu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.hear",
+   "kind": "hear",
+   "tiles": [
+    "kino",
+    "Idemo",
+    "je",
+    "ili",
+    "li",
+    "na",
+    "plažu",
+    "u"
+   ],
+   "answers": [
+    "Idemo li na plažu ili u kino?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.translate",
+   "kind": "translate",
+   "en": "Are we going to the beach or to the cinema?",
+   "answers": [
+    "Idemo li na plažu ili u kino?",
+    "Idemo li u kino ili na plažu?",
+    "Idemo na plažu ili u kino?",
+    "Da li idemo na plažu ili u kino?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.li"
+   ],
+   "sentence": "ec26.s49",
+   "extra": true,
+   "id": "ec26.s49.speak",
+   "kind": "speak",
+   "answers": [
+    "Idemo li na plažu ili u kino"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.meaning",
+   "kind": "meaning",
+   "prompt": "Je li Ana doma ili na poslu?",
+   "options": [
+    "Is Ana at home?",
+    "Is Ana at home or at work?",
+    "Is Ana going home or to work?"
+   ],
+   "answer": "Is Ana at home or at work?",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.pick",
+   "kind": "pickForm",
+   "prompt": "___ li Ana doma ili na poslu?",
+   "en": "Is Ana at home or at work?",
+   "options": [
+    "Jesi",
+    "Je",
+    "Ima"
+   ],
+   "answer": "Je",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.fill",
+   "kind": "fill",
+   "prompt": "___ li Ana doma ili na poslu?",
+   "en": "Is Ana at home or at work?",
+   "answer": "Je",
+   "answers": [
+    "Je li Ana doma ili na poslu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.spot",
+   "kind": "spot",
+   "prompt": "Jesi li Ana doma ili na poslu?",
+   "en": "Is Ana at home or at work?",
+   "tiles": [
+    "Jesi",
+    "li",
+    "Ana",
+    "doma",
+    "ili",
+    "na",
+    "poslu"
+   ],
+   "answer": "Jesi",
+   "answers": [
+    "Je li Ana doma ili na poslu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.build",
+   "kind": "build",
+   "en": "Is Ana at home or at work?",
+   "tiles": [
+    "Ana",
+    "Je",
+    "poslu",
+    "doma",
+    "ili",
+    "na",
+    "li",
+    "Jesi"
+   ],
+   "answers": [
+    "Je li Ana doma ili na poslu?",
+    "Je li Ana na poslu ili doma?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.hear",
+   "kind": "hear",
+   "tiles": [
+    "Je",
+    "doma",
+    "ili",
+    "li",
+    "poslu",
+    "na",
+    "Ana",
+    "Jesi"
+   ],
+   "answers": [
+    "Je li Ana doma ili na poslu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.translate",
+   "kind": "translate",
+   "en": "Is Ana at home or at work?",
+   "answers": [
+    "Je li Ana doma ili na poslu?",
+    "Je li Ana na poslu ili doma?",
+    "Je li Ana kod kuće ili na poslu?",
+    "Da li je Ana doma ili na poslu?",
+    "Je li Ana na poslu ili kod kuće?",
+    "Da li je Ana kod kuće ili na poslu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec26.jesi-li"
+   ],
+   "sentence": "ec26.s50",
+   "extra": true,
+   "id": "ec26.s50.speak",
+   "kind": "speak",
+   "answers": [
+    "Je li Ana doma ili na poslu"
+   ],
+   "explain": "**ili** is *or*."
   }
  ],
  "forms": {
@@ -8543,6 +9057,28 @@
     "pres-3pl"
    ]
   ],
+  "plaža": [
+   [
+    "plaža",
+    "N sg"
+   ],
+   [
+    "plažu",
+    "A sg"
+   ],
+   [
+    "plaže",
+    "G sg"
+   ],
+   [
+    "plaži",
+    "DL sg"
+   ],
+   [
+    "plaže",
+    "N/A pl"
+   ]
+  ],
   "Zagreb": [
    [
     "Zagreb",
@@ -8568,6 +9104,38 @@
    ],
    [
     "Splitu",
+    "DL sg"
+   ]
+  ],
+  "kino": [
+   [
+    "kino",
+    "N/A sg"
+   ],
+   [
+    "kina",
+    "G sg"
+   ],
+   [
+    "kinu",
+    "DL sg"
+   ],
+   [
+    "kina",
+    "N/A pl"
+   ]
+  ],
+  "posao": [
+   [
+    "posao",
+    "N/A sg"
+   ],
+   [
+    "posla",
+    "G sg"
+   ],
+   [
+    "poslu",
     "DL sg"
    ]
   ],
@@ -9560,13 +10128,15 @@
    "lemma": "govoriti",
    "en": "to speak",
    "show": "govoriti (govori)",
+   "stress": 3,
    "pic": "speaking-head"
   },
   {
    "form": "razumijete",
    "lemma": "razumjeti",
    "en": "to understand",
-   "show": "razumjeti (razumije)"
+   "show": "razumjeti (razumije)",
+   "stress": 3
   },
   {
    "form": "da",
@@ -9654,16 +10224,11 @@
    "en": "his"
   },
   {
-   "form": "bili",
-   "lemma": "biti",
-   "en": "were",
-   "show": "bili"
-  },
-  {
    "form": "razumjela",
    "lemma": "razumjeti",
    "en": "to understand",
-   "show": "razumjeti (razumije)"
+   "show": "razumjeti (razumije)",
+   "stress": 3
   },
   {
    "form": "davao",

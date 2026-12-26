@@ -9,11 +9,11 @@
   {
    "id": "ec20.of",
    "title": "A glass of wine: of is an ending",
-   "rule": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma.",
+   "rule": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći.",
    "teach": [
     {
      "text": [
-      "You've been saying **čašu vode** for a while. Where is the *of*?"
+      "The **genitive** (G) is a new case. Its first job is *of*, as in a glass *of* water. Croatian has no word for it, the ending does the job. Nouns in **-a** change to **-e**:"
      ],
      "table": [
       [
@@ -25,23 +25,28 @@
        "kava",
        "šalica kav**e**",
        "a cup of coffee"
+      ],
+      [
+       "ulica",
+       "kraj ulic**e**",
+       "the end of the street"
       ]
      ],
      "question": {
       "prompt": "*kraj* is the end. Kraj ___ je tužan. (knjiga)",
       "en": "The end of the book is sad.",
       "options": [
-       "knjige",
-       "knjigu"
+       "knjigu",
+       "knjige"
       ],
       "answer": "knjige",
-      "explain": "The end *of* the book: -a becomes -e. This is the genitive, G for short."
+      "explain": "The end *of* the book: knjiga → knjig**e**."
      },
      "compare": "das Ende **des** Films, die Farbe **der** Tür: German puts the *of* into the article, Croatian into the noun."
     },
     {
      "text": [
-      "All other nouns get an **-a**. You know that form: it's the one from *Imam psa*."
+      "Masculine and neuter nouns take **-a** in the genitive. You know that form from *Imam psa*. But here it's not only for people and animals, things take it too:"
      ],
      "table": [
       [
@@ -70,6 +75,44 @@
       "explain": "The centre *of* the city: grad**a**."
      },
      "bite": 2
+    },
+    {
+     "text": [
+      "That's the whole genitive for a single thing. Only feminine nouns without -a are different. They add **-i**, as they do in DL:"
+     ],
+     "title": "All the genitive endings",
+     "table": [
+      [
+       "ends in -a",
+       "**-e**",
+       "kava → kav**e**"
+      ],
+      [
+       "other masculine",
+       "add **-a**",
+       "film → film**a**"
+      ],
+      [
+       "neuter",
+       "**-a**",
+       "vino → vin**a**"
+      ],
+      [
+       "feminine without -a",
+       "add **-i**",
+       "noć → noć**i**"
+      ]
+     ],
+     "question": {
+      "prompt": "*the end of love*: kraj ___. (ljubav)",
+      "options": [
+       "ljubavi",
+       "ljubava"
+      ],
+      "answer": "ljubavi",
+      "explain": "ljubav is feminine without -a, so it adds an -i."
+     },
+     "bite": 2
     }
    ],
    "goal": "Order a glass of wine"
@@ -77,11 +120,11 @@
   {
    "id": "ec20.kod",
    "title": "At Grandma's: kod",
-   "rule": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće.",
+   "rule": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće.",
    "teach": [
     {
      "text": [
-      "**kod** is where you are when you're at someone's place:"
+      "**kod** means *at someone's place*, so at their home, shop or practice. The noun after it always stands in the **genitive**, even though there's no *of* in English:"
      ],
      "table": [
       [
@@ -93,6 +136,11 @@
        "brat",
        "Spavam **kod** brat**a**.",
        "I'm sleeping at my brother's."
+      ],
+      [
+       "Ivan",
+       "Fleka je **kod** Ivan**a**.",
+       "Fleka is at Ivan's."
       ]
      ],
      "question": {
@@ -103,13 +151,13 @@
        "zubaru"
       ],
       "answer": "zubara",
-      "explain": "At the dentist's: kod, and the of-form."
+      "explain": "At the dentist's is kod and the genitive: zubar**a**."
      },
      "compare": "**bei** der Oma, **beim** Zahnarzt: kod is bei."
     },
     {
      "text": [
-      "**kod kuće** is *at home*, like Doma sam. And things can be **kod** someone too: that person has them right now."
+      "**kod kuće** is *at home*. And if a thing is **kod** someone, that person has it right now. It doesn't mean that they own it:"
      ],
      "table": [
       [
@@ -138,11 +186,11 @@
   {
    "id": "ec20.because",
    "title": "Because of the rain, afraid of dogs",
-   "rule": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa.",
+   "rule": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa.",
    "teach": [
     {
      "text": [
-      "Why are you late? **zbog** gives the reason:"
+      "**zbog** is *because of*. The reason that follows stands in the genitive:"
      ],
      "table": [
       [
@@ -164,13 +212,13 @@
        "kave"
       ],
       "answer": "kave",
-      "explain": "zbog wants the of-form: kave."
+      "explain": "zbog takes the genitive: kav**e**."
      },
      "compare": "**wegen** des Regens: wegen takes the genitive too, at least in good German."
     },
     {
      "text": [
-      "**bojati se (boji se)** is to be afraid. What you're afraid *of* takes the same form:"
+      "**bojati se (boji se)** is to be afraid, always with se. What you're afraid *of* stands in the genitive:"
      ],
      "table": [
       [
@@ -189,7 +237,7 @@
        "Goran se boji zubaru."
       ],
       "answer": "Goran se boji zubara.",
-      "explain": "Afraid *of*: the of-form. And se goes second."
+      "explain": "What he's afraid *of* stands in the genitive: zubar**a**. And se goes second."
      },
      "bite": 2
     }
@@ -199,11 +247,11 @@
   {
    "id": "ec20.whose",
    "title": "My sister's car",
-   "rule": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata.",
+   "rule": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata.",
    "teach": [
     {
      "text": [
-      "*Ana's car* is Anin auto. But *my sister's car*?"
+      "Words like Anin only work if the owner is a single word. *My sister* is two. So the owner comes **after** the thing, in the genitive, and both feminine words end in **-e**:"
      ],
      "table": [
       [
@@ -218,8 +266,8 @@
      "question": {
       "prompt": "*my mom's bag*",
       "options": [
-       "torba moje mame",
-       "torba moja mama"
+       "torba moja mama",
+       "torba moje mame"
       ],
       "answer": "torba moje mame",
       "explain": "moja mama becomes moj**e** mam**e**: -e, -e."
@@ -228,7 +276,7 @@
     },
     {
      "text": [
-      "With a man it's **mog** and **-a**. You know both from *Čekam mog brata*:"
+      "If the owner is a man, *my* is **mog**, and the noun ends in **-a**. You know both from *Čekam mog brata*:"
      ],
      "table": [
       [
@@ -246,8 +294,8 @@
       "prompt": "Telefon ___ brata je ovdje.",
       "en": "My brother's phone is here.",
       "options": [
-       "moj",
-       "mog"
+       "mog",
+       "moj"
       ],
       "answer": "mog",
       "explain": "*of* my brother: mog brata."
@@ -260,11 +308,11 @@
   {
    "id": "ec20.adj-g",
    "title": "A glass of cold water",
-   "rule": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma.",
+   "rule": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma.",
    "teach": [
     {
      "text": [
-      "The adjective has two endings to offer:"
+      "In the genitive, adjectives have two endings again. It's **-e** with feminine nouns and **-og** with all the others:"
      ],
      "table": [
       [
@@ -289,7 +337,7 @@
     },
     {
      "text": [
-      "After č, ć, š, ž, đ, j it's **-eg** as always. And **ova, ovaj** follow along: kraj **ovog** filma, vrh **ove** planine."
+      "After č, ć, š, ž, đ and j, -og becomes **-eg**, as always. **ovaj** and **ova** take the same endings: kraj **ovog** filma, kraj **ove** ulice."
      ],
      "question": {
       "prompt": "*vrh* is the top. Vrh ___ planine je bijel.",
@@ -304,29 +352,29 @@
     },
     {
      "text": [
-      "Time to look back. Every noun you know has four forms, and each one has its job:"
+      "Now you know all four cases for a single thing. A noun has one form for each case, and each case has its jobs:"
      ],
      "title": "All four forms",
      "table": [
       [
        "**kava**",
        "**film**",
-       "who does it"
+       "N: who does it"
       ],
       [
        "kav**u**",
        "film",
-       "what you see or drink"
+       "A: the object, going there"
       ],
       [
        "kav**i**",
        "film**u**",
-       "where, to whom"
+       "DL: being there, who gets it"
       ],
       [
        "kav**e**",
        "film**a**",
-       "of, at, because of"
+       "G: of, kod, zbog"
       ]
      ],
      "question": {
@@ -338,7 +386,7 @@
        "bake"
       ],
       "answer": "bake",
-      "explain": "kod takes the of-form. bak**u** is who you see, bak**i** is who you give a present to."
+      "explain": "kod takes the genitive, bak**e**. bak**u** is the accusative, and bak**i** is DL."
      }
     }
    ],
@@ -348,19 +396,19 @@
  "tip": {
   "title": "Of and at",
   "paragraphs": [
-   "of is an ending: nouns in -a take -e (šalica kave), all others -a (čaša vina, kraj filma). Feminine nouns without -a add -i: noći.",
-   "kod (at someone's place, with), zbog (because of) and bojati se (be afraid of) take this form: kod bake, zbog kiše, Bojim se psa.",
+   "of is an ending, the genitive (G). Nouns in -a take -e (šalica kave), masculine and neuter nouns -a (kraj filma, čaša vina). Feminine nouns without -a add -i: kraj noći.",
+   "kod (at someone's place, with), zbog (because of) and bojati se (be afraid of) take the genitive: kod bake, zbog kiše, Bojim se psa.",
    "kod kuće is at home, like Doma sam. Ključ je kod Ane: Ana has the key.",
-   "When the owner is more than one word, it follows the thing: auto moje sestre, kuća mog brata.",
-   "The table shows all four forms side by side. Come back to it whenever you aren't sure which ending you need.",
+   "When the owner is more than one word, it follows the thing in the genitive: auto moje sestre, kuća mog brata.",
+   "The table shows all four cases side by side. Come back to it whenever you aren't sure which ending you need.",
    "Adjectives: -e for feminine nouns, -og (or -eg) for the others: čaša hladne vode, kraj dobrog filma."
   ],
   "table": {
    "head": [
-    "Who?",
-    "Whom? What?",
-    "Where? To whom?",
-    "Of what?"
+    "N: who?",
+    "A: whom, what?",
+    "DL: where, to whom?",
+    "G: of what?"
    ],
    "rows": [
     [
@@ -714,6 +762,24 @@
    "hr": "Šalicu čaja, molim Vas.",
    "en": "A cup of tea, please. (polite)",
    "taps": "|šalicu||čaja|molim vas|"
+  },
+  {
+   "id": "ec20.s53",
+   "hr": "Ne idem zubaru jer se jako bojim.",
+   "en": "I'm not going to the dentist because I'm very scared.",
+   "taps": "|ne|idem|||zubaru|jer||jako|bojim+se"
+  },
+  {
+   "id": "ec20.s54",
+   "hr": "Naš pas je velik, ali se boji vode.",
+   "en": "Our dog is big, but he's afraid of water.",
+   "taps": "naš|pas|je|velik|ali|boji+se|boji+se||vode"
+  },
+  {
+   "id": "ec20.s55",
+   "hr": "Kod kuće smo jer jako pada snijeg.",
+   "en": "We're at home because it's snowing hard.",
+   "taps": "smo|kod|kuće|jer||pada+snijeg|jako"
   }
  ],
  "exercises": [
@@ -731,7 +797,7 @@
     "I'd like a cup of beer."
    ],
    "answer": "I'd like a cup of coffee.",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -748,7 +814,7 @@
     "kavu"
    ],
    "answer": "kave",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -764,7 +830,7 @@
    "answers": [
     "Želim šalicu kave."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -784,7 +850,7 @@
    "answers": [
     "Želim šalicu kave."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -804,7 +870,7 @@
    "answers": [
     "Želim šalicu kave."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -823,7 +889,7 @@
    "answers": [
     "Želim šalicu kave."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -839,9 +905,15 @@
     "Želio bih šalicu kave.",
     "Željela bih šalicu kave.",
     "Htio bih šalicu kave.",
-    "Htjela bih šalicu kave."
+    "Htjela bih šalicu kave.",
+    "Želim jednu šalicu kave.",
+    "Ja želim jednu šalicu kave.",
+    "Želio bih jednu šalicu kave.",
+    "Željela bih jednu šalicu kave.",
+    "Htio bih jednu šalicu kave.",
+    "Htjela bih jednu šalicu kave."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -853,7 +925,7 @@
    "answers": [
     "Želim šalicu kave."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -865,7 +937,7 @@
    "answers": [
     "Želim šalicu kave"
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -881,7 +953,7 @@
     "I need a cup of beer."
    ],
    "answer": "I need a glass of water.",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -898,7 +970,7 @@
     "čaša"
    ],
    "answer": "čašu",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -914,7 +986,7 @@
    "answers": [
     "Trebam čašu vode."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -934,7 +1006,7 @@
    "answers": [
     "Trebam čašu vode."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -955,7 +1027,7 @@
     "Trebam čašu vode.",
     "Treba mi čaša vode."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -974,7 +1046,7 @@
    "answers": [
     "Trebam čašu vode."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -987,9 +1059,11 @@
    "answers": [
     "Trebam čašu vode.",
     "Treba mi čaša vode.",
-    "Ja trebam čašu vode."
+    "Ja trebam čašu vode.",
+    "Trebam jednu čašu vode.",
+    "Ja trebam jednu čašu vode."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1001,7 +1075,7 @@
    "answers": [
     "Trebam čašu vode."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1013,7 +1087,7 @@
    "answers": [
     "Trebam čašu vode"
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1029,7 +1103,7 @@
     "The end of the book is sad."
    ],
    "answer": "The end of the book is sad.",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1046,7 +1120,7 @@
     "knjige"
    ],
    "answer": "knjige",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1062,7 +1136,7 @@
    "answers": [
     "Kraj knjige je tužan."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1083,7 +1157,7 @@
    "answers": [
     "Kraj knjige je tužan."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1103,7 +1177,7 @@
    "answers": [
     "Kraj knjige je tužan."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1122,7 +1196,7 @@
    "answers": [
     "Kraj knjige je tužan."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1135,7 +1209,7 @@
    "answers": [
     "Kraj knjige je tužan."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1147,7 +1221,7 @@
    "answers": [
     "Kraj knjige je tužan."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1159,7 +1233,7 @@
    "answers": [
     "Kraj knjige je tužan"
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1175,7 +1249,7 @@
     "The top of the mountain is white."
    ],
    "answer": "The top of the mountain is white.",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1192,7 +1266,7 @@
     "planine"
    ],
    "answer": "planine",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1208,7 +1282,7 @@
    "answers": [
     "Vrh planine je bijel."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1229,7 +1303,7 @@
    "answers": [
     "Vrh planine je bijel."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1249,7 +1323,7 @@
    "answers": [
     "Vrh planine je bijel."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1268,7 +1342,7 @@
    "answers": [
     "Vrh planine je bijel."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1281,7 +1355,7 @@
    "answers": [
     "Vrh planine je bijel."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1293,7 +1367,7 @@
    "answers": [
     "Vrh planine je bijel."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1305,7 +1379,7 @@
    "answers": [
     "Vrh planine je bijel"
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1321,7 +1395,7 @@
     "The end of the book is sad."
    ],
    "answer": "The house is at the end of the street.",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1338,7 +1412,7 @@
     "ulice"
    ],
    "answer": "ulice",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1354,7 +1428,7 @@
    "answers": [
     "Kuća je na kraju ulice."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1376,7 +1450,7 @@
    "answers": [
     "Kuća je na kraju ulice."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1397,7 +1471,7 @@
    "answers": [
     "Kuća je na kraju ulice."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1417,7 +1491,7 @@
    "answers": [
     "Kuća je na kraju ulice."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1430,7 +1504,7 @@
    "answers": [
     "Kuća je na kraju ulice."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1442,7 +1516,7 @@
    "answers": [
     "Kuća je na kraju ulice."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1454,7 +1528,7 @@
    "answers": [
     "Kuća je na kraju ulice"
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1471,7 +1545,7 @@
     "I'd like a glass of water."
    ],
    "answer": "I'd like a glass of wine.",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1489,7 +1563,7 @@
     "vino"
    ],
    "answer": "vina",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1506,7 +1580,7 @@
    "answers": [
     "Želim čašu vina."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1527,7 +1601,7 @@
    "answers": [
     "Želim čašu vina."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1548,7 +1622,7 @@
    "answers": [
     "Želim čašu vina."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1568,7 +1642,7 @@
    "answers": [
     "Želim čašu vina."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1585,9 +1659,15 @@
     "Želio bih čašu vina.",
     "Željela bih čašu vina.",
     "Htio bih čašu vina.",
-    "Htjela bih čašu vina."
+    "Htjela bih čašu vina.",
+    "Želim jednu čašu vina.",
+    "Ja želim jednu čašu vina.",
+    "Želio bih jednu čašu vina.",
+    "Željela bih jednu čašu vina.",
+    "Htio bih jednu čašu vina.",
+    "Htjela bih jednu čašu vina."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1600,7 +1680,7 @@
    "answers": [
     "Želim čašu vina."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1613,7 +1693,7 @@
    "answers": [
     "Želim čašu vina"
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1630,7 +1710,7 @@
     "The end of the book is bad."
    ],
    "answer": "The end of the movie is good.",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1648,7 +1728,7 @@
     "filma"
    ],
    "answer": "filma",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1665,7 +1745,7 @@
    "answers": [
     "Kraj filma je dobar."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1687,7 +1767,7 @@
    "answers": [
     "Kraj filma je dobar."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1708,7 +1788,7 @@
    "answers": [
     "Kraj filma je dobar."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1728,7 +1808,7 @@
    "answers": [
     "Kraj filma je dobar."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1742,7 +1822,7 @@
    "answers": [
     "Kraj filma je dobar."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1755,7 +1835,7 @@
    "answers": [
     "Kraj filma je dobar."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1768,7 +1848,7 @@
    "answers": [
     "Kraj filma je dobar"
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1785,7 +1865,7 @@
     "I need the phone number."
    ],
    "answer": "I need the phone number.",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1803,7 +1883,7 @@
     "telefon"
    ],
    "answer": "telefona",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1820,7 +1900,7 @@
    "answers": [
     "Trebam broj telefona."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1841,7 +1921,7 @@
    "answers": [
     "Trebam broj telefona."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1864,7 +1944,7 @@
     "Treba mi broj telefona.",
     "Trebam telefonski broj."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1884,7 +1964,7 @@
    "answers": [
     "Trebam broj telefona."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1902,7 +1982,7 @@
     "Ja trebam broj telefona.",
     "Ja trebam telefonski broj."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1915,7 +1995,7 @@
    "answers": [
     "Trebam broj telefona."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1928,7 +2008,7 @@
    "answers": [
     "Trebam broj telefona"
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1945,7 +2025,7 @@
     "The hotel is in the city centre."
    ],
    "answer": "The hotel is in the city centre.",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1963,7 +2043,7 @@
     "grada"
    ],
    "answer": "grada",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -1980,7 +2060,7 @@
    "answers": [
     "Hotel je u centru grada."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2003,7 +2083,7 @@
    "answers": [
     "Hotel je u centru grada."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2025,7 +2105,7 @@
    "answers": [
     "Hotel je u centru grada."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2046,7 +2126,7 @@
    "answers": [
     "Hotel je u centru grada."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2058,9 +2138,10 @@
    "kind": "translate",
    "en": "The hotel is in the city centre.",
    "answers": [
-    "Hotel je u centru grada."
+    "Hotel je u centru grada.",
+    "Hotel je u središtu grada."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2073,7 +2154,7 @@
    "answers": [
     "Hotel je u centru grada."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2086,7 +2167,7 @@
    "answers": [
     "Hotel je u centru grada"
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2103,7 +2184,7 @@
     "Grandma is drinking a glass of wine."
    ],
    "answer": "Grandma is drinking a glass of milk.",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2121,7 +2202,7 @@
     "mlijeka"
    ],
    "answer": "mlijeka",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2138,7 +2219,7 @@
    "answers": [
     "Baka pije čašu mlijeka."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2160,7 +2241,7 @@
    "answers": [
     "Baka pije čašu mlijeka."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2181,7 +2262,7 @@
    "answers": [
     "Baka pije čašu mlijeka."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2201,7 +2282,7 @@
    "answers": [
     "Baka pije čašu mlijeka."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2213,9 +2294,10 @@
    "kind": "translate",
    "en": "Grandma is drinking a glass of milk.",
    "answers": [
-    "Baka pije čašu mlijeka."
+    "Baka pije čašu mlijeka.",
+    "Baka pije jednu čašu mlijeka."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2228,7 +2310,7 @@
    "answers": [
     "Baka pije čašu mlijeka."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2241,7 +2323,7 @@
    "answers": [
     "Baka pije čašu mlijeka"
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -2257,7 +2339,7 @@
     "Ana is at Grandma's."
    ],
    "answer": "Ana is at Grandma's.",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2274,7 +2356,7 @@
     "baki"
    ],
    "answer": "bake",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2290,7 +2372,7 @@
    "answers": [
     "Ana je kod bake."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2311,7 +2393,7 @@
    "answers": [
     "Ana je kod bake."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2331,7 +2413,7 @@
    "answers": [
     "Ana je kod bake."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2350,7 +2432,7 @@
    "answers": [
     "Ana je kod bake."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2363,7 +2445,7 @@
    "answers": [
     "Ana je kod bake."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2375,7 +2457,7 @@
    "answers": [
     "Ana je kod bake."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2387,7 +2469,7 @@
    "answers": [
     "Ana je kod bake"
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2403,7 +2485,7 @@
     "Mom has the phone."
    ],
    "answer": "Ivan is at the dentist's.",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2420,7 +2502,7 @@
     "zubar"
    ],
    "answer": "zubara",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2436,7 +2518,7 @@
    "answers": [
     "Ivan je kod zubara."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2457,7 +2539,7 @@
    "answers": [
     "Ivan je kod zubara."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2477,7 +2559,7 @@
    "answers": [
     "Ivan je kod zubara."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2496,7 +2578,7 @@
    "answers": [
     "Ivan je kod zubara."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2509,7 +2591,7 @@
    "answers": [
     "Ivan je kod zubara."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2521,7 +2603,7 @@
    "answers": [
     "Ivan je kod zubara."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2533,7 +2615,7 @@
    "answers": [
     "Ivan je kod zubara"
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2549,7 +2631,7 @@
     "My brother is sleeping at my place."
    ],
    "answer": "I'm sleeping at my brother's.",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2566,7 +2648,7 @@
     "brat"
    ],
    "answer": "brata",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2582,7 +2664,7 @@
    "answers": [
     "Spavam kod brata."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2602,7 +2684,7 @@
    "answers": [
     "Spavam kod brata."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2624,7 +2706,7 @@
     "Spavam kod svog brata.",
     "Spavam kod mog brata."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2643,7 +2725,7 @@
    "answers": [
     "Spavam kod brata."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2665,7 +2747,7 @@
     "Spavam kod svojeg brata.",
     "Ja spavam kod svojeg brata."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2677,7 +2759,7 @@
    "answers": [
     "Spavam kod brata."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2689,7 +2771,7 @@
    "answers": [
     "Spavam kod brata"
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2705,7 +2787,7 @@
     "My sister's car is green."
    ],
    "answer": "Goran is at his sister's.",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2722,7 +2804,7 @@
     "sestru"
    ],
    "answer": "sestre",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2738,7 +2820,7 @@
    "answers": [
     "Goran je kod sestre."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2759,7 +2841,7 @@
    "answers": [
     "Goran je kod sestre."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2780,7 +2862,7 @@
     "Goran je kod sestre.",
     "Goran je kod svoje sestre."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2799,7 +2881,7 @@
    "answers": [
     "Goran je kod sestre."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2813,7 +2895,7 @@
     "Goran je kod sestre.",
     "Goran je kod svoje sestre."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2825,7 +2907,7 @@
    "answers": [
     "Goran je kod sestre."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2837,7 +2919,7 @@
    "answers": [
     "Goran je kod sestre"
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2853,7 +2935,7 @@
     "I'm going to Ivan's tonight."
    ],
    "answer": "We're at Ivan's tonight.",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2870,7 +2952,7 @@
     "Ivana"
    ],
    "answer": "Ivana",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2886,7 +2968,7 @@
    "answers": [
     "Večeras smo kod Ivana."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2907,7 +2989,7 @@
    "answers": [
     "Večeras smo kod Ivana."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2928,7 +3010,7 @@
     "Večeras smo kod Ivana.",
     "Kod Ivana smo večeras."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2947,7 +3029,7 @@
    "answers": [
     "Večeras smo kod Ivana."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2963,7 +3045,7 @@
     "Mi smo večeras kod Ivana.",
     "Mi smo kod Ivana večeras."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2975,7 +3057,7 @@
    "answers": [
     "Večeras smo kod Ivana."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -2987,7 +3069,7 @@
    "answers": [
     "Večeras smo kod Ivana"
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3004,7 +3086,7 @@
     "She's going home."
    ],
    "answer": "I'm at home.",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3022,7 +3104,7 @@
     "kući"
    ],
    "answer": "kuće",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3039,7 +3121,7 @@
    "answers": [
     "Kod kuće sam."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3060,7 +3142,7 @@
    "answers": [
     "Kod kuće sam."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3083,7 +3165,7 @@
     "Doma sam.",
     "Ja sam kod kuće."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3103,7 +3185,7 @@
    "answers": [
     "Kod kuće sam."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3117,9 +3199,10 @@
    "answers": [
     "Kod kuće sam.",
     "Doma sam.",
-    "Ja sam kod kuće."
+    "Ja sam kod kuće.",
+    "Ja sam doma."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3132,7 +3215,7 @@
    "answers": [
     "Kod kuće sam."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3145,7 +3228,7 @@
    "answers": [
     "Kod kuće sam"
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3162,7 +3245,7 @@
     "Mom is at home."
    ],
    "answer": "Grandma is at home.",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3179,7 +3262,7 @@
     "kuće"
    ],
    "answer": "kuće",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3196,7 +3279,7 @@
    "answers": [
     "Baka je kod kuće."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3218,7 +3301,7 @@
    "answers": [
     "Baka je kod kuće."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3240,7 +3323,7 @@
     "Baka je kod kuće.",
     "Baka je doma."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3260,7 +3343,7 @@
    "answers": [
     "Baka je kod kuće."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3275,7 +3358,7 @@
     "Baka je kod kuće.",
     "Baka je doma."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3288,7 +3371,7 @@
    "answers": [
     "Baka je kod kuće."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3301,7 +3384,7 @@
    "answers": [
     "Baka je kod kuće"
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3318,7 +3401,7 @@
     "Ivana has the key."
    ],
    "answer": "Ana has the key.",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3336,7 +3419,7 @@
     "Ani"
    ],
    "answer": "Ane",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3353,7 +3436,7 @@
    "answers": [
     "Ključ je kod Ane."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3375,7 +3458,7 @@
    "answers": [
     "Ključ je kod Ane."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3397,7 +3480,7 @@
     "Ključ je kod Ane.",
     "Ana ima ključ."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3417,7 +3500,7 @@
    "answers": [
     "Ključ je kod Ane."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3432,7 +3515,7 @@
     "Ključ je kod Ane.",
     "Ana ima ključ."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3445,7 +3528,7 @@
    "answers": [
     "Ključ je kod Ane."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3458,7 +3541,7 @@
    "answers": [
     "Ključ je kod Ane"
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3475,7 +3558,7 @@
     "Dad has the phone."
    ],
    "answer": "Mom has the phone.",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3493,7 +3576,7 @@
     "mame"
    ],
    "answer": "mame",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3510,7 +3593,7 @@
    "answers": [
     "Telefon je kod mame."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3532,7 +3615,7 @@
    "answers": [
     "Telefon je kod mame."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3554,7 +3637,7 @@
     "Telefon je kod mame.",
     "Mama ima telefon."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3574,7 +3657,7 @@
    "answers": [
     "Telefon je kod mame."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3587,9 +3670,11 @@
    "en": "Mom has the phone.",
    "answers": [
     "Telefon je kod mame.",
-    "Mama ima telefon."
+    "Mama ima telefon.",
+    "Mobitel je kod mame.",
+    "Mama ima mobitel."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3602,7 +3687,7 @@
    "answers": [
     "Telefon je kod mame."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3615,7 +3700,7 @@
    "answers": [
     "Telefon je kod mame"
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3632,7 +3717,7 @@
     "Goran has the bag."
    ],
    "answer": "Goran has the bag.",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3650,7 +3735,7 @@
     "Goranu"
    ],
    "answer": "Gorana",
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3667,7 +3752,7 @@
    "answers": [
     "Torba je kod Gorana."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3689,7 +3774,7 @@
    "answers": [
     "Torba je kod Gorana."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3711,7 +3796,7 @@
     "Torba je kod Gorana.",
     "Goran ima torbu."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3731,7 +3816,7 @@
    "answers": [
     "Torba je kod Gorana."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3746,7 +3831,7 @@
     "Torba je kod Gorana.",
     "Goran ima torbu."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3759,7 +3844,7 @@
    "answers": [
     "Torba je kod Gorana."
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3772,7 +3857,7 @@
    "answers": [
     "Torba je kod Gorana"
    ],
-   "explain": "kod means at someone's place, or with someone. It takes the of-form: kod bake, kod brata. At home is also kod kuće."
+   "explain": "kod means at someone's place, or with someone. It takes the genitive: kod bake, kod brata. At home is also kod kuće."
   },
   {
    "points": [
@@ -3788,7 +3873,7 @@
     "I'm at home because of the snow."
    ],
    "answer": "We're at home because of the rain.",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -3805,7 +3890,7 @@
     "kiše"
    ],
    "answer": "kiše",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -3821,7 +3906,7 @@
    "answers": [
     "Zbog kiše smo doma."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -3842,7 +3927,7 @@
    "answers": [
     "Zbog kiše smo doma."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -3866,7 +3951,7 @@
     "Kod kuće smo zbog kiše.",
     "Mi smo kod kuće zbog kiše."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -3885,7 +3970,7 @@
    "answers": [
     "Zbog kiše smo doma."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -3902,9 +3987,10 @@
     "Kod kuće smo zbog kiše.",
     "Mi smo kod kuće zbog kiše.",
     "Mi smo zbog kiše doma.",
-    "Mi smo doma zbog kiše."
+    "Mi smo doma zbog kiše.",
+    "Mi smo zbog kiše kod kuće."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -3916,7 +4002,7 @@
    "answers": [
     "Zbog kiše smo doma."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -3928,7 +4014,7 @@
    "answers": [
     "Zbog kiše smo doma"
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -3944,7 +4030,7 @@
     "The train isn't running because of the rain."
    ],
    "answer": "The train isn't running because of the snow.",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -3961,7 +4047,7 @@
     "snijega"
    ],
    "answer": "snijega",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -3977,7 +4063,7 @@
    "answers": [
     "Vlak ne vozi zbog snijega."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -3999,7 +4085,7 @@
    "answers": [
     "Vlak ne vozi zbog snijega."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4021,7 +4107,7 @@
     "Vlak ne vozi zbog snijega.",
     "Zbog snijega vlak ne vozi."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4041,7 +4127,7 @@
    "answers": [
     "Vlak ne vozi zbog snijega."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4055,7 +4141,7 @@
     "Vlak ne vozi zbog snijega.",
     "Zbog snijega vlak ne vozi."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4067,7 +4153,7 @@
    "answers": [
     "Vlak ne vozi zbog snijega."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4079,7 +4165,7 @@
    "answers": [
     "Vlak ne vozi zbog snijega"
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4095,7 +4181,7 @@
     "I can't sleep because of the dog."
    ],
    "answer": "I can't sleep because of the coffee.",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4112,7 +4198,7 @@
     "kavu"
    ],
    "answer": "kave",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4128,7 +4214,7 @@
    "answers": [
     "Ne spavam zbog kave."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4149,7 +4235,7 @@
    "answers": [
     "Ne spavam zbog kave."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4171,7 +4257,7 @@
     "Zbog kave ne spavam.",
     "Ne mogu spavati zbog kave."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4190,7 +4276,7 @@
    "answers": [
     "Ne spavam zbog kave."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4207,7 +4293,7 @@
     "Ja ne spavam zbog kave.",
     "Ja zbog kave ne spavam."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4219,7 +4305,7 @@
    "answers": [
     "Ne spavam zbog kave."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4231,7 +4317,7 @@
    "answers": [
     "Ne spavam zbog kave"
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4247,7 +4333,7 @@
     "Ana is crying because of the movie."
    ],
    "answer": "Ana is crying because of the movie.",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4264,7 +4350,7 @@
     "film"
    ],
    "answer": "filma",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4280,7 +4366,7 @@
    "answers": [
     "Ana plače zbog filma."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4301,7 +4387,7 @@
    "answers": [
     "Ana plače zbog filma."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4322,7 +4408,7 @@
     "Ana plače zbog filma.",
     "Zbog filma Ana plače."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4341,7 +4427,7 @@
    "answers": [
     "Ana plače zbog filma."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4355,7 +4441,7 @@
     "Ana plače zbog filma.",
     "Zbog filma Ana plače."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4367,7 +4453,7 @@
    "answers": [
     "Ana plače zbog filma."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4379,7 +4465,7 @@
    "answers": [
     "Ana plače zbog filma"
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4395,7 +4481,7 @@
     "The cat can't sleep because of Goran."
    ],
    "answer": "Goran can't sleep because of the dog.",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4412,7 +4498,7 @@
     "psa"
    ],
    "answer": "psa",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4428,7 +4514,7 @@
    "answers": [
     "Goran ne spava zbog psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4450,7 +4536,7 @@
    "answers": [
     "Goran ne spava zbog psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4473,7 +4559,7 @@
     "Zbog psa Goran ne spava.",
     "Goran ne može spavati zbog psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4493,7 +4579,7 @@
    "answers": [
     "Goran ne spava zbog psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4508,7 +4594,7 @@
     "Zbog psa Goran ne spava.",
     "Goran ne može spavati zbog psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4520,7 +4606,7 @@
    "answers": [
     "Goran ne spava zbog psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4532,7 +4618,7 @@
    "answers": [
     "Goran ne spava zbog psa"
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4549,7 +4635,7 @@
     "The cat is afraid of me."
    ],
    "answer": "I'm afraid of the dog.",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4567,7 +4653,7 @@
     "pas"
    ],
    "answer": "psa",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4584,7 +4670,7 @@
    "answers": [
     "Bojim se psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4605,7 +4691,7 @@
    "answers": [
     "Bojim se psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4626,7 +4712,7 @@
    "answers": [
     "Bojim se psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4646,7 +4732,7 @@
    "answers": [
     "Bojim se psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4661,7 +4747,7 @@
     "Bojim se psa.",
     "Ja se bojim psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4674,7 +4760,7 @@
    "answers": [
     "Bojim se psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4687,7 +4773,7 @@
    "answers": [
     "Bojim se psa"
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4704,7 +4790,7 @@
     "I'm going to the dentist, I'm afraid."
    ],
    "answer": "Goran is afraid of the dentist.",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4721,7 +4807,7 @@
     "zubara"
    ],
    "answer": "zubara",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4738,7 +4824,7 @@
    "answers": [
     "Goran se boji zubara."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4760,7 +4846,7 @@
    "answers": [
     "Goran se boji zubara."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4781,7 +4867,7 @@
    "answers": [
     "Goran se boji zubara."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4801,7 +4887,7 @@
    "answers": [
     "Goran se boji zubara."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4815,7 +4901,7 @@
    "answers": [
     "Goran se boji zubara."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4828,7 +4914,7 @@
    "answers": [
     "Goran se boji zubara."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4841,7 +4927,7 @@
    "answers": [
     "Goran se boji zubara"
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4858,7 +4944,7 @@
     "Fleka loves tea."
    ],
    "answer": "Fleka is afraid of water.",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4876,7 +4962,7 @@
     "vodi"
    ],
    "answer": "vode",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4893,7 +4979,7 @@
    "answers": [
     "Fleka se boji vode."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4915,7 +5001,7 @@
    "answers": [
     "Fleka se boji vode."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4936,7 +5022,7 @@
    "answers": [
     "Fleka se boji vode."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4956,7 +5042,7 @@
    "answers": [
     "Fleka se boji vode."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4970,7 +5056,7 @@
    "answers": [
     "Fleka se boji vode."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4983,7 +5069,7 @@
    "answers": [
     "Fleka se boji vode."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -4996,7 +5082,7 @@
    "answers": [
     "Fleka se boji vode"
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5013,7 +5099,7 @@
     "I'm not afraid of water."
    ],
    "answer": "I'm not afraid of water.",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5030,7 +5116,7 @@
     "vodu"
    ],
    "answer": "vode",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5047,7 +5133,7 @@
    "answers": [
     "Ne bojim se vode."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5069,7 +5155,7 @@
    "answers": [
     "Ne bojim se vode."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5091,7 +5177,7 @@
     "Ne bojim se vode.",
     "Ja se ne bojim vode."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5111,7 +5197,7 @@
    "answers": [
     "Ne bojim se vode."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5126,7 +5212,7 @@
     "Ne bojim se vode.",
     "Ja se ne bojim vode."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5139,7 +5225,7 @@
    "answers": [
     "Ne bojim se vode."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5152,7 +5238,7 @@
    "answers": [
     "Ne bojim se vode"
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5169,7 +5255,7 @@
     "Grandma isn't afraid of the dog."
    ],
    "answer": "Grandma isn't afraid of the dog.",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5186,7 +5272,7 @@
     "psa"
    ],
    "answer": "psa",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5203,7 +5289,7 @@
    "answers": [
     "Baka se ne boji psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5226,7 +5312,7 @@
    "answers": [
     "Baka se ne boji psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5248,7 +5334,7 @@
    "answers": [
     "Baka se ne boji psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5269,7 +5355,7 @@
    "answers": [
     "Baka se ne boji psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5283,7 +5369,7 @@
    "answers": [
     "Baka se ne boji psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5296,7 +5382,7 @@
    "answers": [
     "Baka se ne boji psa."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5309,7 +5395,7 @@
    "answers": [
     "Baka se ne boji psa"
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -5325,7 +5411,7 @@
     "My sister has a red car."
    ],
    "answer": "My sister's car is red.",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5342,7 +5428,7 @@
     "moja"
    ],
    "answer": "moje",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5358,7 +5444,7 @@
    "answers": [
     "Auto moje sestre je crven."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5380,7 +5466,7 @@
    "answers": [
     "Auto moje sestre je crven."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5402,7 +5488,7 @@
     "Auto moje sestre je crven.",
     "Sestrin auto je crven."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5422,7 +5508,7 @@
    "answers": [
     "Auto moje sestre je crven."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5438,7 +5524,7 @@
     "Automobil moje sestre je crven.",
     "Sestrin automobil je crven."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5450,7 +5536,7 @@
    "answers": [
     "Auto moje sestre je crven."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5462,7 +5548,7 @@
    "answers": [
     "Auto moje sestre je crven"
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5478,7 +5564,7 @@
     "My grandma's house is new."
    ],
    "answer": "My grandma's house is old.",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5495,7 +5581,7 @@
     "baka"
    ],
    "answer": "bake",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5511,7 +5597,7 @@
    "answers": [
     "Kuća moje bake je stara."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5533,7 +5619,7 @@
    "answers": [
     "Kuća moje bake je stara."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5555,7 +5641,7 @@
     "Kuća moje bake je stara.",
     "Bakina kuća je stara."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5575,7 +5661,7 @@
    "answers": [
     "Kuća moje bake je stara."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5587,9 +5673,10 @@
    "en": "My grandma's house is old.",
    "answers": [
     "Kuća moje bake je stara.",
-    "Bakina kuća je stara."
+    "Bakina kuća je stara.",
+    "Bakina je kuća stara."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5601,7 +5688,7 @@
    "answers": [
     "Kuća moje bake je stara."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5613,7 +5700,7 @@
    "answers": [
     "Kuća moje bake je stara"
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5629,7 +5716,7 @@
     "Goran has the bag."
    ],
    "answer": "That's my mom's bag.",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5646,7 +5733,7 @@
     "moja"
    ],
    "answer": "moje",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5662,7 +5749,7 @@
    "answers": [
     "To je torba moje mame."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5684,7 +5771,7 @@
    "answers": [
     "To je torba moje mame."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5706,7 +5793,7 @@
     "To je torba moje mame.",
     "To je mamina torba."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5726,7 +5813,7 @@
    "answers": [
     "To je torba moje mame."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5738,9 +5825,11 @@
    "en": "That's my mom's bag.",
    "answers": [
     "To je torba moje mame.",
-    "To je mamina torba."
+    "To je mamina torba.",
+    "Ono je torba moje mame.",
+    "Ono je mamina torba."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5752,7 +5841,7 @@
    "answers": [
     "To je torba moje mame."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5764,7 +5853,7 @@
    "answers": [
     "To je torba moje mame"
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5780,7 +5869,7 @@
     "My sister's dog loves fish."
    ],
    "answer": "My sister's dog loves fish.",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5797,7 +5886,7 @@
     "sestre"
    ],
    "answer": "sestre",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5813,7 +5902,7 @@
    "answers": [
     "Pas moje sestre voli ribu."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5835,7 +5924,7 @@
    "answers": [
     "Pas moje sestre voli ribu."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5857,7 +5946,7 @@
     "Pas moje sestre voli ribu.",
     "Sestrin pas voli ribu."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5877,7 +5966,7 @@
    "answers": [
     "Pas moje sestre voli ribu."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5891,7 +5980,7 @@
     "Pas moje sestre voli ribu.",
     "Sestrin pas voli ribu."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5903,7 +5992,7 @@
    "answers": [
     "Pas moje sestre voli ribu."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5915,7 +6004,7 @@
    "answers": [
     "Pas moje sestre voli ribu"
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5932,7 +6021,7 @@
     "My brother's house is new."
    ],
    "answer": "My brother's house is new.",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5950,7 +6039,7 @@
     "mog"
    ],
    "answer": "mog",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5968,7 +6057,7 @@
     "Kuća mog brata je nova.",
     "Kuća mojeg brata je nova."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -5992,7 +6081,7 @@
     "Kuća mog brata je nova.",
     "Kuća mojeg brata je nova."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6015,7 +6104,7 @@
     "Kuća mog brata je nova.",
     "Bratova kuća je nova."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6036,7 +6125,7 @@
    "answers": [
     "Kuća mog brata je nova."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6050,9 +6139,10 @@
    "answers": [
     "Kuća mog brata je nova.",
     "Bratova kuća je nova.",
+    "Bratova je kuća nova.",
     "Kuća mojeg brata je nova."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6065,7 +6155,7 @@
    "answers": [
     "Kuća mog brata je nova."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6078,7 +6168,7 @@
    "answers": [
     "Kuća mog brata je nova"
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6095,7 +6185,7 @@
     "My brother's phone is here."
    ],
    "answer": "My brother's phone is here.",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6113,7 +6203,7 @@
     "bratu"
    ],
    "answer": "brata",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6130,7 +6220,7 @@
    "answers": [
     "Telefon mog brata je ovdje."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6153,7 +6243,7 @@
    "answers": [
     "Telefon mog brata je ovdje."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6177,7 +6267,7 @@
     "Bratov telefon je ovdje.",
     "Ovdje je telefon mog brata."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6198,7 +6288,7 @@
    "answers": [
     "Telefon mog brata je ovdje."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6213,10 +6303,33 @@
     "Telefon mog brata je ovdje.",
     "Bratov telefon je ovdje.",
     "Ovdje je telefon mog brata.",
+    "Ovdje je bratov telefon.",
+    "Bratov je telefon ovdje.",
     "Telefon mojeg brata je ovdje.",
-    "Ovdje je telefon mojeg brata."
+    "Ovdje je telefon mojeg brata.",
+    "Telefon mog brata je tu.",
+    "Bratov telefon je tu.",
+    "Tu je telefon mog brata.",
+    "Tu je bratov telefon.",
+    "Bratov je telefon tu.",
+    "Telefon mojeg brata je tu.",
+    "Tu je telefon mojeg brata.",
+    "Mobitel mog brata je ovdje.",
+    "Bratov mobitel je ovdje.",
+    "Ovdje je mobitel mog brata.",
+    "Ovdje je bratov mobitel.",
+    "Bratov je mobitel ovdje.",
+    "Mobitel mojeg brata je ovdje.",
+    "Ovdje je mobitel mojeg brata.",
+    "Mobitel mog brata je tu.",
+    "Bratov mobitel je tu.",
+    "Tu je mobitel mog brata.",
+    "Tu je bratov mobitel.",
+    "Bratov je mobitel tu.",
+    "Mobitel mojeg brata je tu.",
+    "Tu je mobitel mojeg brata."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6229,7 +6342,7 @@
    "answers": [
     "Telefon mog brata je ovdje."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6242,7 +6355,7 @@
    "answers": [
     "Telefon mog brata je ovdje"
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6259,7 +6372,7 @@
     "My neighbour's dog is always singing."
    ],
    "answer": "My neighbour's dog is always singing.",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6277,7 +6390,7 @@
     "moj"
    ],
    "answer": "mog",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6295,7 +6408,7 @@
     "Pas mog susjeda uvijek pjeva.",
     "Pas mojeg susjeda uvijek pjeva."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6319,7 +6432,7 @@
     "Pas mog susjeda uvijek pjeva.",
     "Pas mojeg susjeda uvijek pjeva."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6342,7 +6455,7 @@
     "Pas mog susjeda uvijek pjeva.",
     "Susjedov pas uvijek pjeva."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6363,7 +6476,7 @@
    "answers": [
     "Pas mog susjeda uvijek pjeva."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6379,7 +6492,7 @@
     "Susjedov pas uvijek pjeva.",
     "Pas mojeg susjeda uvijek pjeva."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6392,7 +6505,7 @@
    "answers": [
     "Pas mog susjeda uvijek pjeva."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6405,7 +6518,7 @@
    "answers": [
     "Pas mog susjeda uvijek pjeva"
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6422,7 +6535,7 @@
     "That's my car."
    ],
    "answer": "That's my friend's car.",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6440,7 +6553,7 @@
     "mog"
    ],
    "answer": "mog",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6458,7 +6571,7 @@
     "To je auto mog prijatelja.",
     "To je auto mojeg prijatelja."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6482,7 +6595,7 @@
     "To je auto mog prijatelja.",
     "To je auto mojeg prijatelja."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6505,7 +6618,7 @@
     "To je auto mog prijatelja.",
     "To je prijateljev auto."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6526,7 +6639,7 @@
    "answers": [
     "To je auto mog prijatelja."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6543,9 +6656,15 @@
     "To je automobil mog prijatelja.",
     "To je prijateljev automobil.",
     "To je auto mojeg prijatelja.",
-    "To je automobil mojeg prijatelja."
+    "To je automobil mojeg prijatelja.",
+    "Ono je auto mog prijatelja.",
+    "Ono je prijateljev auto.",
+    "Ono je automobil mog prijatelja.",
+    "Ono je prijateljev automobil.",
+    "Ono je auto mojeg prijatelja.",
+    "Ono je automobil mojeg prijatelja."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6558,7 +6677,7 @@
    "answers": [
     "To je auto mog prijatelja."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6571,7 +6690,7 @@
    "answers": [
     "To je auto mog prijatelja"
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -6587,7 +6706,7 @@
     "I'd like a glass of cold milk."
    ],
    "answer": "I'd like a glass of cold water.",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6604,7 +6723,7 @@
     "hladnu"
    ],
    "answer": "hladne",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6620,7 +6739,7 @@
    "answers": [
     "Želim čašu hladne vode."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6641,7 +6760,7 @@
    "answers": [
     "Želim čašu hladne vode."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6661,7 +6780,7 @@
    "answers": [
     "Želim čašu hladne vode."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6680,7 +6799,7 @@
    "answers": [
     "Želim čašu hladne vode."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6696,9 +6815,15 @@
     "Želio bih čašu hladne vode.",
     "Željela bih čašu hladne vode.",
     "Htio bih čašu hladne vode.",
-    "Htjela bih čašu hladne vode."
+    "Htjela bih čašu hladne vode.",
+    "Želim jednu čašu hladne vode.",
+    "Ja želim jednu čašu hladne vode.",
+    "Želio bih jednu čašu hladne vode.",
+    "Željela bih jednu čašu hladne vode.",
+    "Htio bih jednu čašu hladne vode.",
+    "Htjela bih jednu čašu hladne vode."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6710,7 +6835,7 @@
    "answers": [
     "Želim čašu hladne vode."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6722,7 +6847,7 @@
    "answers": [
     "Želim čašu hladne vode"
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6738,7 +6863,7 @@
     "I'm afraid of the big horse."
    ],
    "answer": "I'm afraid of the big dog.",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6755,7 +6880,7 @@
     "velikom"
    ],
    "answer": "velikog",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6771,7 +6896,7 @@
    "answers": [
     "Bojim se velikog psa."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6792,7 +6917,7 @@
    "answers": [
     "Bojim se velikog psa."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6812,7 +6937,7 @@
    "answers": [
     "Bojim se velikog psa."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6831,7 +6956,7 @@
    "answers": [
     "Bojim se velikog psa."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6845,7 +6970,7 @@
     "Bojim se velikog psa.",
     "Ja se bojim velikog psa."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6857,7 +6982,7 @@
    "answers": [
     "Bojim se velikog psa."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6869,7 +6994,7 @@
    "answers": [
     "Bojim se velikog psa"
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6885,7 +7010,7 @@
     "The end of this book is happy."
    ],
    "answer": "The end of this movie is sad.",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6902,7 +7027,7 @@
     "ovog"
    ],
    "answer": "ovog",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6918,7 +7043,7 @@
    "answers": [
     "Kraj ovog filma je tužan."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6940,7 +7065,7 @@
    "answers": [
     "Kraj ovog filma je tužan."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6961,7 +7086,7 @@
    "answers": [
     "Kraj ovog filma je tužan."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6981,7 +7106,7 @@
    "answers": [
     "Kraj ovog filma je tužan."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -6994,7 +7119,7 @@
    "answers": [
     "Kraj ovog filma je tužan."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7006,7 +7131,7 @@
    "answers": [
     "Kraj ovog filma je tužan."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7018,7 +7143,7 @@
    "answers": [
     "Kraj ovog filma je tužan"
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7034,7 +7159,7 @@
     "This mountain is big and white."
    ],
    "answer": "The top of this mountain is white.",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7051,7 +7176,7 @@
     "ovu"
    ],
    "answer": "ove",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7067,7 +7192,7 @@
    "answers": [
     "Vrh ove planine je bijel."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7089,7 +7214,7 @@
    "answers": [
     "Vrh ove planine je bijel."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7110,7 +7235,7 @@
    "answers": [
     "Vrh ove planine je bijel."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7130,7 +7255,7 @@
    "answers": [
     "Vrh ove planine je bijel."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7143,7 +7268,7 @@
    "answers": [
     "Vrh ove planine je bijel."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7155,7 +7280,7 @@
    "answers": [
     "Vrh ove planine je bijel."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7167,7 +7292,7 @@
    "answers": [
     "Vrh ove planine je bijel"
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7183,7 +7308,7 @@
     "Goran is afraid of my grandma."
    ],
    "answer": "Goran is afraid of my grandma.",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7200,7 +7325,7 @@
     "moje"
    ],
    "answer": "moje",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7216,7 +7341,7 @@
    "answers": [
     "Goran se boji moje bake."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7238,7 +7363,7 @@
    "answers": [
     "Goran se boji moje bake."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7259,7 +7384,7 @@
    "answers": [
     "Goran se boji moje bake."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7279,7 +7404,7 @@
    "answers": [
     "Goran se boji moje bake."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7292,7 +7417,7 @@
    "answers": [
     "Goran se boji moje bake."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7304,7 +7429,7 @@
    "answers": [
     "Goran se boji moje bake."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7316,7 +7441,7 @@
    "answers": [
     "Goran se boji moje bake"
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7332,7 +7457,7 @@
     "She's afraid of the big dog."
    ],
    "answer": "The hotel is in the centre of a big city.",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7349,7 +7474,7 @@
     "velikom"
    ],
    "answer": "velikog",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7365,7 +7490,7 @@
    "answers": [
     "Hotel je u centru velikog grada."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7388,7 +7513,7 @@
    "answers": [
     "Hotel je u centru velikog grada."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7410,7 +7535,7 @@
    "answers": [
     "Hotel je u centru velikog grada."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7431,7 +7556,7 @@
    "answers": [
     "Hotel je u centru velikog grada."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7442,9 +7567,10 @@
    "kind": "translate",
    "en": "The hotel is in the centre of a big city.",
    "answers": [
-    "Hotel je u centru velikog grada."
+    "Hotel je u centru velikog grada.",
+    "Hotel je u središtu velikog grada."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7461,7 +7587,7 @@
     "I'd like a glass of white wine."
    ],
    "answer": "I'd like a glass of red wine.",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7479,7 +7605,7 @@
     "crnom"
    ],
    "answer": "crnog",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7496,7 +7622,7 @@
    "answers": [
     "Želim čašu crnog vina."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7518,7 +7644,7 @@
    "answers": [
     "Želim čašu crnog vina."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7539,7 +7665,7 @@
    "answers": [
     "Želim čašu crnog vina."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7559,7 +7685,7 @@
    "answers": [
     "Želim čašu crnog vina."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7576,9 +7702,15 @@
     "Želio bih čašu crnog vina.",
     "Željela bih čašu crnog vina.",
     "Htio bih čašu crnog vina.",
-    "Htjela bih čašu crnog vina."
+    "Htjela bih čašu crnog vina.",
+    "Želim jednu čašu crnog vina.",
+    "Ja želim jednu čašu crnog vina.",
+    "Želio bih jednu čašu crnog vina.",
+    "Željela bih jednu čašu crnog vina.",
+    "Htio bih jednu čašu crnog vina.",
+    "Htjela bih jednu čašu crnog vina."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7591,7 +7723,7 @@
    "answers": [
     "Želim čašu crnog vina."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7604,7 +7736,7 @@
    "answers": [
     "Želim čašu crnog vina"
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7622,7 +7754,7 @@
     "Because of the heavy rain, we're not going to the square."
    ],
    "answer": "Because of the heavy rain, we're not going to the beach.",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7641,7 +7773,7 @@
     "jake"
    ],
    "answer": "jake",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7659,7 +7791,7 @@
    "answers": [
     "Zbog jake kiše ne idemo na plažu."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7685,7 +7817,7 @@
    "answers": [
     "Zbog jake kiše ne idemo na plažu."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7711,7 +7843,7 @@
     "Zbog jake kiše ne idemo na plažu.",
     "Ne idemo na plažu zbog jake kiše."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7735,7 +7867,7 @@
    "answers": [
     "Zbog jake kiše ne idemo na plažu."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7753,7 +7885,7 @@
     "Mi zbog jake kiše ne idemo na plažu.",
     "Mi ne idemo na plažu zbog jake kiše."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7771,7 +7903,7 @@
     "Ana is at her grandma's. (another woman's)"
    ],
    "answer": "Ana is at her grandma's. (her own)",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7790,7 +7922,7 @@
     "svoje"
    ],
    "answer": "svoje",
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7808,7 +7940,7 @@
    "answers": [
     "Ana je kod svoje bake."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7832,7 +7964,7 @@
    "answers": [
     "Ana je kod svoje bake."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7856,7 +7988,7 @@
     "Ana je kod svoje bake.",
     "Ana je kod bake."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7878,7 +8010,7 @@
    "answers": [
     "Ana je kod svoje bake."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7894,7 +8026,7 @@
     "Ana je kod svoje bake.",
     "Ana je kod bake."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7908,7 +8040,7 @@
    "answers": [
     "Ana je kod svoje bake."
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7922,7 +8054,7 @@
    "answers": [
     "Ana je kod svoje bake"
    ],
-   "explain": "In the of-form, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
+   "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
    "points": [
@@ -7940,7 +8072,7 @@
     "Goran lives in the city centre."
    ],
    "answer": "Goran lives at the edge of town.",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -7958,7 +8090,7 @@
     "gradu"
    ],
    "answer": "grada",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -7976,7 +8108,7 @@
    "answers": [
     "Goran živi na kraju grada."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8000,7 +8132,7 @@
    "answers": [
     "Goran živi na kraju grada."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8023,7 +8155,7 @@
    "answers": [
     "Goran živi na kraju grada."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8045,7 +8177,7 @@
    "answers": [
     "Goran živi na kraju grada."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8058,9 +8190,10 @@
    "kind": "translate",
    "en": "Goran lives at the edge of town.",
    "answers": [
-    "Goran živi na kraju grada."
+    "Goran živi na kraju grada.",
+    "Goran stanuje na kraju grada."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8074,7 +8207,7 @@
    "answers": [
     "Goran živi na kraju grada."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8088,7 +8221,7 @@
    "answers": [
     "Goran živi na kraju grada"
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8212,7 +8345,7 @@
     "I'm going to the dentist, I'm afraid."
    ],
    "answer": "I'm going to the dentist, I'm afraid.",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -8231,7 +8364,7 @@
     "zubara"
    ],
    "answer": "zubara",
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -8250,7 +8383,7 @@
    "answers": [
     "Idem kod zubara, bojim se."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -8275,7 +8408,7 @@
    "answers": [
     "Idem kod zubara, bojim se."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -8300,7 +8433,7 @@
     "Idem kod zubara, bojim se.",
     "Idem zubaru, bojim se."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -8323,7 +8456,7 @@
    "answers": [
     "Idem kod zubara, bojim se."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -8341,7 +8474,7 @@
     "Idem zubaru, bojim se.",
     "Ja idem kod zubara, bojim se."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -8356,7 +8489,7 @@
    "answers": [
     "Idem kod zubara, bojim se."
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -8371,7 +8504,7 @@
    "answers": [
     "Idem kod zubara bojim se"
    ],
-   "explain": "zbog (because of) and bojati se (be afraid of) take the of-form too: zbog kiše. Bojim se psa."
+   "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
    "points": [
@@ -8390,7 +8523,7 @@
     "My brother has the car."
    ],
    "answer": "My brother has the car.",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -8410,7 +8543,7 @@
     "mog"
    ],
    "answer": "mog",
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -8430,7 +8563,7 @@
     "Auto je kod mog brata.",
     "Auto je kod mojeg brata."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -8456,7 +8589,7 @@
     "Auto je kod mog brata.",
     "Auto je kod mojeg brata."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -8481,7 +8614,7 @@
     "Auto je kod mog brata.",
     "Moj brat ima auto."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -8504,7 +8637,7 @@
    "answers": [
     "Auto je kod mog brata."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -8525,7 +8658,7 @@
     "Auto je kod mojeg brata.",
     "Automobil je kod mojeg brata."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -8540,7 +8673,7 @@
    "answers": [
     "Auto je kod mog brata."
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -8555,7 +8688,7 @@
    "answers": [
     "Auto je kod mog brata"
    ],
-   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the of-form: auto moje sestre, kuća mog brata."
+   "explain": "Anin and Ivanov need a single word. With more, the owner follows in the genitive: auto moje sestre, kuća mog brata."
   },
   {
    "points": [
@@ -8573,7 +8706,7 @@
     "A cup of tea, please. (polite)"
    ],
    "answer": "A cup of tea, please. (polite)",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8592,7 +8725,7 @@
     "čaja"
    ],
    "answer": "čaja",
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8610,7 +8743,7 @@
    "answers": [
     "Šalicu čaja, molim Vas."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8633,7 +8766,7 @@
    "answers": [
     "Šalicu čaja, molim Vas."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8657,7 +8790,7 @@
     "Molim Vas šalicu čaja.",
     "Šalicu čaja, molim."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8678,7 +8811,7 @@
    "answers": [
     "Šalicu čaja, molim Vas."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8693,9 +8826,12 @@
    "answers": [
     "Šalicu čaja, molim Vas.",
     "Molim Vas šalicu čaja.",
-    "Šalicu čaja, molim."
+    "Šalicu čaja, molim.",
+    "Jednu šalicu čaja, molim Vas.",
+    "Molim Vas jednu šalicu čaja.",
+    "Jednu šalicu čaja, molim."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8709,7 +8845,7 @@
    "answers": [
     "Šalicu čaja, molim Vas."
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
    "points": [
@@ -8723,7 +8859,465 @@
    "answers": [
     "Šalicu čaja molim Vas"
    ],
-   "explain": "of is an ending, not a word. Nouns in -a take -e, all others -a: šalica kave, čaša vina, kraj filma."
+   "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.meaning",
+   "kind": "meaning",
+   "prompt": "Ne idem zubaru jer se jako bojim.",
+   "options": [
+    "I'm not going to the dentist because I'm very scared.",
+    "I'm going to the dentist, but I'm very scared.",
+    "She's not going to the dentist because I'm very scared."
+   ],
+   "answer": "I'm not going to the dentist because I'm very scared.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.pick",
+   "kind": "pickForm",
+   "prompt": "Ne idem zubaru jer ___ jako bojim.",
+   "en": "I'm not going to the dentist because I'm very scared.",
+   "options": [
+    "ga",
+    "sam",
+    "se"
+   ],
+   "answer": "se",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.fill",
+   "kind": "fill",
+   "prompt": "Ne idem zubaru jer ___ jako bojim.",
+   "en": "I'm not going to the dentist because I'm very scared.",
+   "answer": "se",
+   "answers": [
+    "Ne idem zubaru jer se jako bojim."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.spot",
+   "kind": "spot",
+   "prompt": "Ne idem zubaru jer sam jako bojim.",
+   "en": "I'm not going to the dentist because I'm very scared.",
+   "tiles": [
+    "Ne",
+    "idem",
+    "zubaru",
+    "jer",
+    "sam",
+    "jako",
+    "bojim"
+   ],
+   "answer": "sam",
+   "answers": [
+    "Ne idem zubaru jer se jako bojim."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.build",
+   "kind": "build",
+   "en": "I'm not going to the dentist because I'm very scared.",
+   "tiles": [
+    "Ne",
+    "jako",
+    "idem",
+    "jer",
+    "sam",
+    "zubaru",
+    "bojim",
+    "se"
+   ],
+   "answers": [
+    "Ne idem zubaru jer se jako bojim."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.hear",
+   "kind": "hear",
+   "tiles": [
+    "jako",
+    "se",
+    "sam",
+    "jer",
+    "zubaru",
+    "Ne",
+    "bojim",
+    "idem"
+   ],
+   "answers": [
+    "Ne idem zubaru jer se jako bojim."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.translate",
+   "kind": "translate",
+   "en": "I'm not going to the dentist because I'm very scared.",
+   "answers": [
+    "Ne idem zubaru jer se jako bojim.",
+    "Ne idem zubaru jer se ja jako bojim.",
+    "Ne idem zubaru jer se vrlo bojim.",
+    "Ja ne idem zubaru jer se jako bojim.",
+    "Ja ne idem zubaru jer se ja jako bojim.",
+    "Ja ne idem zubaru jer se vrlo bojim.",
+    "Ne idem zubaru zato što se jako bojim.",
+    "Ne idem zubaru zato što se ja jako bojim.",
+    "Ne idem zubaru zato što se vrlo bojim.",
+    "Ja ne idem zubaru zato što se jako bojim.",
+    "Ja ne idem zubaru zato što se ja jako bojim.",
+    "Ja ne idem zubaru zato što se vrlo bojim.",
+    "Ne idem kod zubara jer se jako bojim."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s53",
+   "extra": true,
+   "id": "ec20.s53.speak",
+   "kind": "speak",
+   "answers": [
+    "Ne idem zubaru jer se jako bojim"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.meaning",
+   "kind": "meaning",
+   "prompt": "Naš pas je velik, ali se boji vode.",
+   "options": [
+    "Our dog is big, but he's afraid of milk.",
+    "Our dog is big, but he's afraid of water.",
+    "Our dog is small, but he's not afraid of water."
+   ],
+   "answer": "Our dog is big, but he's afraid of water.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.pick",
+   "kind": "pickForm",
+   "prompt": "Naš pas je velik, ali se boji ___.",
+   "en": "Our dog is big, but he's afraid of water.",
+   "options": [
+    "vode",
+    "vodu",
+    "voda"
+   ],
+   "answer": "vode",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.fill",
+   "kind": "fill",
+   "prompt": "Naš pas je velik, ali se boji ___.",
+   "en": "Our dog is big, but he's afraid of water.",
+   "hint": "voda",
+   "answer": "vode",
+   "answers": [
+    "Naš pas je velik, ali se boji vode."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.spot",
+   "kind": "spot",
+   "prompt": "Naš pas je velik, ali se boji vodu.",
+   "en": "Our dog is big, but he's afraid of water.",
+   "tiles": [
+    "Naš",
+    "pas",
+    "je",
+    "velik",
+    "ali",
+    "se",
+    "boji",
+    "vodu"
+   ],
+   "answer": "vodu",
+   "answers": [
+    "Naš pas je velik, ali se boji vode."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.build",
+   "kind": "build",
+   "en": "Our dog is big, but he's afraid of water.",
+   "tiles": [
+    "velik",
+    "pas",
+    "vodu",
+    "je",
+    "boji",
+    "vode",
+    "se",
+    "Naš",
+    "ali"
+   ],
+   "answers": [
+    "Naš pas je velik, ali se boji vode.",
+    "Naš pas je velik, ali boji se vode.",
+    "Naš je pas velik, ali se boji vode.",
+    "Naš je pas velik, ali boji se vode."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.translate",
+   "kind": "translate",
+   "en": "Our dog is big, but he's afraid of water.",
+   "answers": [
+    "Naš pas je velik, ali se boji vode.",
+    "Naš pas je velik, ali boji se vode.",
+    "Naš je pas velik, ali se boji vode.",
+    "Naš je pas velik, ali boji se vode.",
+    "Naš pas je velik, a boji se vode.",
+    "Naš je pas velik, a boji se vode."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.because"
+   ],
+   "sentence": "ec20.s54",
+   "extra": true,
+   "id": "ec20.s54.speak",
+   "kind": "speak",
+   "answers": [
+    "Naš pas je velik ali se boji vode"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.meaning",
+   "kind": "meaning",
+   "prompt": "Kod kuće smo jer jako pada snijeg.",
+   "options": [
+    "I'm at home because it's snowing hard.",
+    "We're not at home because it's snowing hard.",
+    "We're at home because it's snowing hard."
+   ],
+   "answer": "We're at home because it's snowing hard.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.pick",
+   "kind": "pickForm",
+   "prompt": "Kod ___ smo jer jako pada snijeg.",
+   "en": "We're at home because it's snowing hard.",
+   "options": [
+    "kuću",
+    "kuća",
+    "kuće"
+   ],
+   "answer": "kuće",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.fill",
+   "kind": "fill",
+   "prompt": "Kod ___ smo jer jako pada snijeg.",
+   "en": "We're at home because it's snowing hard.",
+   "hint": "kuća",
+   "answer": "kuće",
+   "answers": [
+    "Kod kuće smo jer jako pada snijeg."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.spot",
+   "kind": "spot",
+   "prompt": "Kod kuću smo jer jako pada snijeg.",
+   "en": "We're at home because it's snowing hard.",
+   "tiles": [
+    "Kod",
+    "kuću",
+    "smo",
+    "jer",
+    "jako",
+    "pada",
+    "snijeg"
+   ],
+   "answer": "kuću",
+   "answers": [
+    "Kod kuće smo jer jako pada snijeg."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.build",
+   "kind": "build",
+   "en": "We're at home because it's snowing hard.",
+   "tiles": [
+    "Kod",
+    "kuće",
+    "pada",
+    "smo",
+    "jer",
+    "jako",
+    "snijeg",
+    "kuću"
+   ],
+   "answers": [
+    "Kod kuće smo jer jako pada snijeg."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.hear",
+   "kind": "hear",
+   "tiles": [
+    "kuće",
+    "snijeg",
+    "jer",
+    "pada",
+    "smo",
+    "kuću",
+    "jako",
+    "Kod"
+   ],
+   "answers": [
+    "Kod kuće smo jer jako pada snijeg."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.translate",
+   "kind": "translate",
+   "en": "We're at home because it's snowing hard.",
+   "answers": [
+    "Kod kuće smo jer jako pada snijeg.",
+    "Mi smo kod kuće jer jako pada snijeg.",
+    "Doma smo jer jako pada snijeg.",
+    "Mi smo doma jer jako pada snijeg.",
+    "Kod kuće smo zato što jako pada snijeg.",
+    "Mi smo kod kuće zato što jako pada snijeg.",
+    "Doma smo zato što jako pada snijeg.",
+    "Mi smo doma zato što jako pada snijeg."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec20.kod"
+   ],
+   "sentence": "ec20.s55",
+   "extra": true,
+   "id": "ec20.s55.speak",
+   "kind": "speak",
+   "answers": [
+    "Kod kuće smo jer jako pada snijeg"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
   }
  ],
  "forms": {
@@ -9345,6 +9939,32 @@
     "DL sg"
    ]
   ],
+  "padati": [
+   [
+    "padati",
+    "inf"
+   ],
+   [
+    "pada",
+    "pres-3"
+   ],
+   [
+    "padam",
+    "pres-1"
+   ],
+   [
+    "padamo",
+    "pres-1pl"
+   ],
+   [
+    "padaš",
+    "pres-2"
+   ],
+   [
+    "padate",
+    "pres-2pl"
+   ]
+  ],
   "hotel": [
    [
     "hotel",
@@ -9799,6 +10419,16 @@
     "A"
    ]
   ],
+  "on": [
+   [
+    "on",
+    "N"
+   ],
+   [
+    "ga",
+    "A"
+   ]
+  ],
   "prijatelj": [
    [
     "prijatelj",
@@ -10115,6 +10745,36 @@
     "masc or neut DL"
    ]
   ],
+  "naš": [
+   [
+    "naš",
+    "masc"
+   ],
+   [
+    "naša",
+    "fem"
+   ],
+   [
+    "naše",
+    "neut, or fem G"
+   ],
+   [
+    "našu",
+    "fem A"
+   ],
+   [
+    "našeg",
+    "A, male person or animal, or G"
+   ],
+   [
+    "našoj",
+    "fem DL"
+   ],
+   [
+    "našem",
+    "masc or neut DL"
+   ]
+  ],
   "kraj": [
    [
     "kraj",
@@ -10255,6 +10915,7 @@
    "form": "planine",
    "lemma": "planina",
    "en": "mountain",
+   "stress": 4,
    "g": "f",
    "pic": "snow-capped-mountain",
    "group": "place"
@@ -10303,6 +10964,7 @@
    "form": "telefona",
    "lemma": "telefon",
    "en": "phone",
+   "stress": 3,
    "g": "m",
    "pic": "mobile-phone",
    "group": "thing"

@@ -9,11 +9,11 @@
   {
    "id": "ec35.tools",
    "title": "With a pencil: olovkom",
-   "rule": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem).",
+   "rule": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem).",
    "teach": [
     {
      "text": [
-      "You write *with a pencil*. Croatian has no word for that *with*, only an ending. **-a** becomes **-om**:"
+      "You write *with a pencil*. Croatian has no word for that *with*. A new case does the job, the **instrumental** (I). **-a** becomes **-om**:"
      ],
      "table": [
       [
@@ -41,7 +41,7 @@
     },
     {
      "text": [
-      "Masculine and neuter nouns add **-om** as well. After č, ć, š, ž, đ, j and c, it's **-em**:"
+      "In the instrumental, masculine and neuter nouns add **-om** as well. After č, ć, š, ž, đ, j and c, it's **-em**:"
      ],
      "table": [
       [
@@ -79,11 +79,49 @@
      "question": {
       "prompt": "*Čime režeš kruh?*",
       "options": [
-       "Nožem.",
-       "Nož."
+       "Nož.",
+       "Nožem."
       ],
       "answer": "Nožem.",
       "explain": "The answer has the form of the question. čime is *what with*, so nož**em**."
+     },
+     "bite": 2
+    },
+    {
+     "text": [
+      "That's all of the instrumental for a single thing. Only words in **-e** and feminine ones without -a are new:"
+     ],
+     "title": "All the instrumental endings",
+     "table": [
+      [
+       "ends in -a",
+       "**-om**",
+       "olovka → olovk**om**"
+      ],
+      [
+       "ends in a consonant or -o",
+       "**-om**, after č, ć, š, ž, đ, j, c **-em**",
+       "vlak → vlak**om**, nož → nož**em**"
+      ],
+      [
+       "ends in -e",
+       "add **-m**",
+       "more → more**m**"
+      ],
+      [
+       "feminine without -a",
+       "add **-i**",
+       "noć → noć**i**"
+      ]
+     ],
+     "question": {
+      "prompt": "*more* ends in -e. *by sea*: ___",
+      "options": [
+       "morom",
+       "morem"
+      ],
+      "answer": "morem",
+      "explain": "After -e, you only add **-m**: more**m**."
      },
      "bite": 2
     }
@@ -93,11 +131,11 @@
   {
    "id": "ec35.by",
    "title": "By train, by car: vlakom",
-   "rule": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke.",
+   "rule": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke.",
    "teach": [
     {
      "text": [
-      "*By train* is no different: the train is your tool for getting there. So again there's just the ending:"
+      "*By train* is no different: the train is your tool for getting there. So again it's the instrumental, with just the ending:"
      ],
      "table": [
       [
@@ -125,8 +163,8 @@
       "prompt": "Idemo na Krk ___.",
       "en": "We're going to Krk by ship.",
       "options": [
-       "brodom",
-       "brod"
+       "brod",
+       "brodom"
       ],
       "answer": "brodom",
       "explain": "brod is a ship: brod**om**, by ship."
@@ -139,8 +177,8 @@
      "question": {
       "prompt": "*Ideš li pješke?*",
       "options": [
-       "Are you walking?",
-       "Are you taking the bus?"
+       "Are you taking the bus?",
+       "Are you walking?"
       ],
       "answer": "Are you walking?",
       "explain": "pješke needs no ending: it never changes."
@@ -152,11 +190,11 @@
   {
    "id": "ec35.with",
    "title": "With Ana, with milk: s",
-   "rule": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom.",
+   "rule": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom.",
    "teach": [
     {
      "text": [
-      "For company, there is a word: **s**. You know it as *from*. The ending tells you which one it is:"
+      "For company, there is a word: **s**. You know it as *from*, with the genitive. With the instrumental, it's *with*:"
      ],
      "table": [
       [
@@ -180,11 +218,11 @@
       "prompt": "Idem u kino s ___.",
       "en": "I'm going to the cinema with Goran.",
       "options": [
-       "Gorana",
-       "Goranom"
+       "Goranom",
+       "Gorana"
       ],
       "answer": "Goranom",
-      "explain": "Company takes -om: s Goran**om**."
+      "explain": "Company takes the instrumental: s Goran**om**."
      }
     },
     {
@@ -219,8 +257,8 @@
       "prompt": "Jednu kavu s ___, molim.",
       "en": "A coffee with milk, please.",
       "options": [
-       "mlijeka",
-       "mlijekom"
+       "mlijekom",
+       "mlijeka"
       ],
       "answer": "mlijekom",
       "explain": "With milk: mlijek**om**."
@@ -237,7 +275,7 @@
    "teach": [
     {
      "text": [
-      "The pronouns have their own forms after **s**. *With me* is hard to say, so it gets the longer **sa**:"
+      "The pronouns have their own instrumental after **s**. *With me* is hard to say, so it gets the longer **sa**:"
      ],
      "table": [
       [
@@ -261,16 +299,16 @@
       "prompt": "Ana pleše s ___.",
       "en": "Ana is dancing with him.",
       "options": [
-       "njega",
-       "njim"
+       "njim",
+       "njega"
       ],
       "answer": "njim",
-      "explain": "njega goes with kod and za. After s, it's nj**im**."
+      "explain": "njega goes with kod and za. After s, it's the instrumental, nj**im**."
      }
     },
     {
      "text": [
-      "For several people, there's nothing new. They're the long to-whom forms: s **nama**, s **vama**, s **njima**."
+      "For several people, there's nothing new. They look like the long DL forms: s **nama**, s **vama**, s **njima**."
      ],
      "table": [
       [
@@ -299,11 +337,11 @@
   {
    "id": "ec35.without",
    "title": "Without sugar: bez šećera",
-   "rule": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama.",
+   "rule": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama.",
    "teach": [
     {
      "text": [
-      "The opposite of *s* is **bez**, without. It takes the of-form, like *od* and *kod*:"
+      "The opposite of *s* is **bez**, without. It takes the genitive, like *od* and *kod*:"
      ],
      "table": [
       [
@@ -327,11 +365,11 @@
       "prompt": "Čaj bez ___, molim.",
       "en": "A tea without sugar, please.",
       "options": [
-       "šećerom",
-       "šećera"
+       "šećera",
+       "šećerom"
       ],
       "answer": "šećera",
-      "explain": "After bez, the of-form: šećer**a**."
+      "explain": "After bez, the genitive: šećer**a**."
      }
     },
     {
@@ -365,11 +403,11 @@
   {
    "id": "ec35.adj-i",
    "title": "With my sister, with a big dog",
-   "rule": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem.",
+   "rule": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem.",
    "teach": [
     {
      "text": [
-      "Adjectives rhyme with feminine nouns, **-om** and **-om**. With the others, they take **-im**:"
+      "In the instrumental, adjectives rhyme with feminine nouns, **-om** and **-om**. With the others, they take **-im**:"
      ],
      "table": [
       [
@@ -402,7 +440,7 @@
     },
     {
      "text": [
-      "Careful: *u starom autu* is where, and there -om is masculine. *How* is star**im** aut**om**."
+      "Careful: *u starom autu* is DL, and there -om is masculine. The instrumental is star**im** aut**om**."
      ],
      "question": {
       "prompt": "*Goran travels on a small ship.* Goran putuje ___ brodom.",
@@ -421,18 +459,18 @@
  "tip": {
   "title": "With, by and without",
   "paragraphs": [
-   "Tools and transport: only the ending. Pišem olovkom. Putujem vlakom.",
+   "The instrumental (I). Tools and transport: only the ending. Pišem olovkom. Putujem vlakom.",
    "Company, and things that go together: s and the ending. s Anom, kava s mlijekom. sa before s, z, š, ž and in sa mnom.",
    "Endings: -a becomes -om. All others add -om, or -em after č, ć, š, ž, đ, j and c: autom, nožem. Nouns in -e just add -m: morem.",
    "Nouns like noć take -i: noći. Some words went their own way: putem means on the way.",
-   "bez is without, and takes the of-form: bez mlijeka.",
+   "bez is without, and takes the genitive: bez mlijeka.",
    "Adjectives: -om with feminine nouns, -im with the others."
   ],
   "table": {
    "head": [
     "who, what",
-    "with, by",
-    "without"
+    "instrumental",
+    "bez + genitive"
    ],
    "rows": [
     [
@@ -935,7 +973,7 @@
     "I'm writing with a pencil."
    ],
    "answer": "I'm writing with a pencil.",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -952,7 +990,7 @@
     "olovka"
    ],
    "answer": "olovkom",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -968,7 +1006,7 @@
    "answers": [
     "Pišem olovkom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -987,7 +1025,7 @@
    "answers": [
     "Pišem olovkom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1006,7 +1044,7 @@
    "answers": [
     "Pišem olovkom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1024,7 +1062,7 @@
    "answers": [
     "Pišem olovkom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1038,7 +1076,7 @@
     "Pišem olovkom.",
     "Ja pišem olovkom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1050,7 +1088,7 @@
    "answers": [
     "Pišem olovkom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1062,7 +1100,7 @@
    "answers": [
     "Pišem olovkom"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1078,7 +1116,7 @@
     "Ana is eating soup with a spoon."
    ],
    "answer": "Ana is eating soup with a spoon.",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1095,7 +1133,7 @@
     "žlica"
    ],
    "answer": "žlicom",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1111,7 +1149,7 @@
    "answers": [
     "Ana jede juhu žlicom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1132,7 +1170,7 @@
    "answers": [
     "Ana jede juhu žlicom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1152,7 +1190,7 @@
    "answers": [
     "Ana jede juhu žlicom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1171,7 +1209,7 @@
    "answers": [
     "Ana jede juhu žlicom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1184,7 +1222,7 @@
    "answers": [
     "Ana jede juhu žlicom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1196,7 +1234,7 @@
    "answers": [
     "Ana jede juhu žlicom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1208,7 +1246,7 @@
    "answers": [
     "Ana jede juhu žlicom"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1224,7 +1262,7 @@
     "We're washing the car with wine."
    ],
    "answer": "We're washing the car with water.",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1241,7 +1279,7 @@
     "vodom"
    ],
    "answer": "vodom",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1257,7 +1295,7 @@
    "answers": [
     "Peremo auto vodom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1277,7 +1315,7 @@
    "answers": [
     "Peremo auto vodom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1297,7 +1335,7 @@
    "answers": [
     "Peremo auto vodom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1316,7 +1354,7 @@
    "answers": [
     "Peremo auto vodom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1332,7 +1370,7 @@
     "Peremo automobil vodom.",
     "Mi peremo automobil vodom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1344,7 +1382,7 @@
    "answers": [
     "Peremo auto vodom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1356,7 +1394,7 @@
    "answers": [
     "Peremo auto vodom"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1372,7 +1410,7 @@
     "Grandma is opening the door with her foot."
    ],
    "answer": "Grandma is opening the door with her foot.",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1389,7 +1427,7 @@
     "nogu"
    ],
    "answer": "nogom",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1405,7 +1443,7 @@
    "answers": [
     "Baka otvara vrata nogom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1426,7 +1464,7 @@
    "answers": [
     "Baka otvara vrata nogom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1446,7 +1484,7 @@
    "answers": [
     "Baka otvara vrata nogom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1465,7 +1503,7 @@
    "answers": [
     "Baka otvara vrata nogom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1478,7 +1516,7 @@
    "answers": [
     "Baka otvara vrata nogom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1490,7 +1528,7 @@
    "answers": [
     "Baka otvara vrata nogom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1502,7 +1540,7 @@
    "answers": [
     "Baka otvara vrata nogom"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1518,7 +1556,7 @@
     "Luka is eating cake with his hand."
    ],
    "answer": "Luka is eating cake with his hand.",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1535,7 +1573,7 @@
     "rukom"
    ],
    "answer": "rukom",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1551,7 +1589,7 @@
    "answers": [
     "Luka jede tortu rukom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1572,7 +1610,7 @@
    "answers": [
     "Luka jede tortu rukom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1593,7 +1631,7 @@
     "Luka jede tortu rukom.",
     "Luka jede kolač rukom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1612,7 +1650,7 @@
    "answers": [
     "Luka jede tortu rukom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1626,7 +1664,7 @@
     "Luka jede tortu rukom.",
     "Luka jede kolač rukom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1638,7 +1676,7 @@
    "answers": [
     "Luka jede tortu rukom."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1650,7 +1688,7 @@
    "answers": [
     "Luka jede tortu rukom"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1667,7 +1705,7 @@
     "The knife is in the bread."
    ],
    "answer": "I'm cutting bread with a knife.",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1685,7 +1723,7 @@
     "nožem"
    ],
    "answer": "nožem",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1702,7 +1740,7 @@
    "answers": [
     "Režem kruh nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1723,7 +1761,7 @@
    "answers": [
     "Režem kruh nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1744,7 +1782,7 @@
    "answers": [
     "Režem kruh nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1764,7 +1802,7 @@
    "answers": [
     "Režem kruh nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1779,7 +1817,7 @@
     "Režem kruh nožem.",
     "Ja režem kruh nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1792,7 +1830,7 @@
    "answers": [
     "Režem kruh nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1805,7 +1843,7 @@
    "answers": [
     "Režem kruh nožem"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1822,7 +1860,7 @@
     "Grandma is cutting the cake with a knife."
    ],
    "answer": "Grandma is cutting the cake with a knife.",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1840,7 +1878,7 @@
     "tortom"
    ],
    "answer": "tortu",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1858,7 +1896,7 @@
     "Baka reže tortu nožem.",
     "Baka reže kolač nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1881,7 +1919,7 @@
     "Baka reže tortu nožem.",
     "Baka reže kolač nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1903,7 +1941,7 @@
     "Baka reže tortu nožem.",
     "Baka reže kolač nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1923,7 +1961,7 @@
    "answers": [
     "Baka reže tortu nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1938,7 +1976,7 @@
     "Baka reže tortu nožem.",
     "Baka reže kolač nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1951,7 +1989,7 @@
    "answers": [
     "Baka reže tortu nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1964,7 +2002,7 @@
    "answers": [
     "Baka reže tortu nožem"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1981,7 +2019,7 @@
     "I'm closing the door with a key."
    ],
    "answer": "I'm opening the door with a key.",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -1999,7 +2037,7 @@
     "ključ"
    ],
    "answer": "ključem",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2016,7 +2054,7 @@
    "answers": [
     "Otvaram vrata ključem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2037,7 +2075,7 @@
    "answers": [
     "Otvaram vrata ključem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2058,7 +2096,7 @@
    "answers": [
     "Otvaram vrata ključem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2078,7 +2116,7 @@
    "answers": [
     "Otvaram vrata ključem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2093,7 +2131,7 @@
     "Otvaram vrata ključem.",
     "Ja otvaram vrata ključem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2106,7 +2144,7 @@
    "answers": [
     "Otvaram vrata ključem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2119,7 +2157,7 @@
    "answers": [
     "Otvaram vrata ključem"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2136,7 +2174,7 @@
     "What are you reading? (to a friend)"
    ],
    "answer": "What are you writing with? (to a friend)",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2154,7 +2192,7 @@
     "Što"
    ],
    "answer": "Čime",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2170,7 +2208,7 @@
    "answers": [
     "Čime pišeš?"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2190,7 +2228,7 @@
    "answers": [
     "Čime pišeš?"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2210,7 +2248,7 @@
    "answers": [
     "Čime pišeš?"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2229,7 +2267,7 @@
    "answers": [
     "Čime pišeš?"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2243,7 +2281,7 @@
    "answers": [
     "Čime pišeš?"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2256,7 +2294,7 @@
    "answers": [
     "Čime pišeš?"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2269,7 +2307,7 @@
    "answers": [
     "Čime pišeš"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2286,7 +2324,7 @@
     "Goran is opening a beer with a knife."
    ],
    "answer": "Goran is opening a beer with a knife.",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2304,7 +2342,7 @@
     "piva"
    ],
    "answer": "pivo",
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2321,7 +2359,7 @@
    "answers": [
     "Goran otvara pivo nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2343,7 +2381,7 @@
    "answers": [
     "Goran otvara pivo nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2364,7 +2402,7 @@
    "answers": [
     "Goran otvara pivo nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2384,7 +2422,7 @@
    "answers": [
     "Goran otvara pivo nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2398,7 +2436,7 @@
    "answers": [
     "Goran otvara pivo nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2411,7 +2449,7 @@
    "answers": [
     "Goran otvara pivo nožem."
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2424,7 +2462,7 @@
    "answers": [
     "Goran otvara pivo nožem"
    ],
-   "explain": "What you do something with gets an ending and no small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
+   "explain": "What you do something with stands in the instrumental, without a small word: -a becomes -om (olovkom), the others add -om or -em (nožem)."
   },
   {
    "points": [
@@ -2440,7 +2478,7 @@
     "I'm waiting for the train."
    ],
    "answer": "We're travelling by train.",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2457,7 +2495,7 @@
     "vlak"
    ],
    "answer": "vlakom",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2473,7 +2511,7 @@
    "answers": [
     "Putujemo vlakom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2492,7 +2530,7 @@
    "answers": [
     "Putujemo vlakom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2512,7 +2550,7 @@
     "Putujemo vlakom.",
     "Mi putujemo vlakom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2530,7 +2568,7 @@
    "answers": [
     "Putujemo vlakom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2544,7 +2582,7 @@
     "Putujemo vlakom.",
     "Mi putujemo vlakom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2556,7 +2594,7 @@
    "answers": [
     "Putujemo vlakom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2568,7 +2606,7 @@
    "answers": [
     "Putujemo vlakom"
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2584,7 +2622,7 @@
     "Ana goes to work by bike."
    ],
    "answer": "I go to work by car.",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2601,7 +2639,7 @@
     "autom"
    ],
    "answer": "autom",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2617,7 +2655,7 @@
    "answers": [
     "Idem na posao autom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2638,7 +2676,7 @@
    "answers": [
     "Idem na posao autom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2660,7 +2698,7 @@
     "Vozim se na posao autom.",
     "Na posao se vozim autom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2679,7 +2717,7 @@
    "answers": [
     "Idem na posao autom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2693,9 +2731,13 @@
     "Idem na posao autom.",
     "Vozim se na posao autom.",
     "Na posao se vozim autom.",
-    "Ja idem na posao autom."
+    "Ja idem na posao autom.",
+    "Ja se vozim na posao autom.",
+    "Vozim se autom na posao.",
+    "Ja se na posao vozim autom.",
+    "Ja se vozim autom na posao."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2707,7 +2749,7 @@
    "answers": [
     "Idem na posao autom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2719,7 +2761,7 @@
    "answers": [
     "Idem na posao autom"
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2735,7 +2777,7 @@
     "Ana goes to work by ship."
    ],
    "answer": "Ana goes to work by bike.",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2752,7 +2794,7 @@
     "biciklu"
    ],
    "answer": "biciklom",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2768,7 +2810,7 @@
    "answers": [
     "Ana ide na posao biciklom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2790,7 +2832,7 @@
    "answers": [
     "Ana ide na posao biciklom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2811,7 +2853,7 @@
    "answers": [
     "Ana ide na posao biciklom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2831,7 +2873,7 @@
    "answers": [
     "Ana ide na posao biciklom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2844,7 +2886,7 @@
    "answers": [
     "Ana ide na posao biciklom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2856,7 +2898,7 @@
    "answers": [
     "Ana ide na posao biciklom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2868,7 +2910,7 @@
    "answers": [
     "Ana ide na posao biciklom"
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2884,7 +2926,7 @@
     "The ship is coming from the island of Krk."
    ],
    "answer": "We're going to the island of Hvar by ship.",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2901,7 +2943,7 @@
     "brodu"
    ],
    "answer": "brodom",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2917,7 +2959,7 @@
    "answers": [
     "Idemo na Hvar brodom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2938,7 +2980,7 @@
    "answers": [
     "Idemo na Hvar brodom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2958,7 +3000,7 @@
    "answers": [
     "Idemo na Hvar brodom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2977,7 +3019,7 @@
    "answers": [
     "Idemo na Hvar brodom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -2991,7 +3033,7 @@
     "Idemo na Hvar brodom.",
     "Mi idemo na Hvar brodom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3003,7 +3045,7 @@
    "answers": [
     "Idemo na Hvar brodom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3015,7 +3057,7 @@
    "answers": [
     "Idemo na Hvar brodom"
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3031,7 +3073,7 @@
     "Luka is waiting for the night train."
    ],
    "answer": "Luka goes to school by bus.",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3048,7 +3090,7 @@
     "autobusom"
    ],
    "answer": "autobusom",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3064,7 +3106,7 @@
    "answers": [
     "Luka ide u školu autobusom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3086,7 +3128,7 @@
    "answers": [
     "Luka ide u školu autobusom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3107,7 +3149,7 @@
    "answers": [
     "Luka ide u školu autobusom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3127,7 +3169,7 @@
    "answers": [
     "Luka ide u školu autobusom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3140,7 +3182,7 @@
    "answers": [
     "Luka ide u školu autobusom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3152,7 +3194,7 @@
    "answers": [
     "Luka ide u školu autobusom."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3164,7 +3206,7 @@
    "answers": [
     "Luka ide u školu autobusom"
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3180,7 +3222,7 @@
     "Are you travelling by plane? (polite)"
    ],
    "answer": "Are you travelling by plane? (polite)",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3197,7 +3239,7 @@
     "avionom"
    ],
    "answer": "avionom",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3214,7 +3256,7 @@
     "Putujete li avionom?",
     "Putujete li zrakoplovom?"
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3235,7 +3277,7 @@
     "Putujete li avionom?",
     "Putujete li zrakoplovom?"
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3255,7 +3297,7 @@
    "answers": [
     "Putujete li avionom?"
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3274,7 +3316,7 @@
    "answers": [
     "Putujete li avionom?"
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3290,7 +3332,7 @@
     "Putujete avionom?",
     "Da li putujete avionom?"
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3302,7 +3344,7 @@
    "answers": [
     "Putujete li avionom?"
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3314,7 +3356,7 @@
    "answers": [
     "Putujete li avionom"
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3330,7 +3372,7 @@
     "Grandma is going by bus."
    ],
    "answer": "Grandma is going on foot.",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3347,7 +3389,7 @@
     "idu"
    ],
    "answer": "ide",
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3363,7 +3405,7 @@
    "answers": [
     "Baka ide pješke."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3383,7 +3425,7 @@
    "answers": [
     "Baka ide pješke."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3404,7 +3446,7 @@
     "Baka ide pješke.",
     "Baka ide pješice."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3423,7 +3465,7 @@
    "answers": [
     "Baka ide pješke."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3437,7 +3479,7 @@
     "Baka ide pješke.",
     "Baka ide pješice."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3449,7 +3491,7 @@
    "answers": [
     "Baka ide pješke."
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3461,7 +3503,7 @@
    "answers": [
     "Baka ide pješke"
    ],
-   "explain": "How you travel takes the same form, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
+   "explain": "How you travel stands in the instrumental too, without a small word: Putujemo vlakom. Idem na posao autom. On foot is pješke."
   },
   {
    "points": [
@@ -3477,7 +3519,7 @@
     "She's at the cinema with Ana."
    ],
    "answer": "I'm going to the cinema with Ana.",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3494,7 +3536,7 @@
     "Anom"
    ],
    "answer": "Anom",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3510,7 +3552,7 @@
    "answers": [
     "Idem u kino s Anom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3532,7 +3574,7 @@
    "answers": [
     "Idem u kino s Anom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3553,7 +3595,7 @@
    "answers": [
     "Idem u kino s Anom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3573,7 +3615,7 @@
    "answers": [
     "Idem u kino s Anom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3587,7 +3629,7 @@
     "Idem u kino s Anom.",
     "Ja idem u kino s Anom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3599,7 +3641,7 @@
    "answers": [
     "Idem u kino s Anom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3611,7 +3653,7 @@
    "answers": [
     "Idem u kino s Anom"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3627,7 +3669,7 @@
     "I live near my brother."
    ],
    "answer": "I live with my brother.",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3644,7 +3686,7 @@
     "bratom"
    ],
    "answer": "bratom",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3660,7 +3702,7 @@
    "answers": [
     "Živim s bratom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3680,7 +3722,7 @@
    "answers": [
     "Živim s bratom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3702,7 +3744,7 @@
     "Živim s mojim bratom.",
     "Živim sa svojim bratom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3721,7 +3763,7 @@
    "answers": [
     "Živim s bratom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3739,7 +3781,7 @@
     "Ja živim s mojim bratom.",
     "Ja živim sa svojim bratom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3751,7 +3793,7 @@
    "answers": [
     "Živim s bratom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3763,7 +3805,7 @@
    "answers": [
     "Živim s bratom"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3779,7 +3821,7 @@
     "Ivan is dancing with his sister."
    ],
    "answer": "Ivan is dancing with his sister.",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3796,7 +3838,7 @@
     "sestrom"
    ],
    "answer": "sestrom",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3812,7 +3854,7 @@
    "answers": [
     "Ivan pleše sa sestrom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3833,7 +3875,7 @@
    "answers": [
     "Ivan pleše sa sestrom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3854,7 +3896,7 @@
     "Ivan pleše sa sestrom.",
     "Ivan pleše sa svojom sestrom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3873,7 +3915,7 @@
    "answers": [
     "Ivan pleše sa sestrom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3887,7 +3929,7 @@
     "Ivan pleše sa sestrom.",
     "Ivan pleše sa svojom sestrom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3899,7 +3941,7 @@
    "answers": [
     "Ivan pleše sa sestrom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3911,7 +3953,7 @@
    "answers": [
     "Ivan pleše sa sestrom"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3927,7 +3969,7 @@
     "Mom is waiting for me."
    ],
    "answer": "I'm talking to Mom.",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3944,7 +3986,7 @@
     "mami"
    ],
    "answer": "mamom",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3960,7 +4002,7 @@
    "answers": [
     "Razgovaram s mamom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -3980,7 +4022,7 @@
    "answers": [
     "Razgovaram s mamom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4002,7 +4044,7 @@
     "Pričam s mamom.",
     "Razgovaram s mojom mamom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4021,7 +4063,7 @@
    "answers": [
     "Razgovaram s mamom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4038,7 +4080,7 @@
     "Ja razgovaram s mamom.",
     "Ja razgovaram s mojom mamom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4050,7 +4092,7 @@
    "answers": [
     "Razgovaram s mamom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4062,7 +4104,7 @@
    "answers": [
     "Razgovaram s mamom"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4078,7 +4120,7 @@
     "Goran is travelling to a friend's place."
    ],
    "answer": "Goran is travelling with a friend.",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4095,7 +4137,7 @@
     "prijatelju"
    ],
    "answer": "prijateljem",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4111,7 +4153,7 @@
    "answers": [
     "Goran putuje s prijateljem."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4132,7 +4174,7 @@
    "answers": [
     "Goran putuje s prijateljem."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4152,7 +4194,7 @@
    "answers": [
     "Goran putuje s prijateljem."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4171,7 +4213,7 @@
    "answers": [
     "Goran putuje s prijateljem."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4184,7 +4226,7 @@
    "answers": [
     "Goran putuje s prijateljem."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4196,7 +4238,7 @@
    "answers": [
     "Goran putuje s prijateljem."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4208,7 +4250,7 @@
    "answers": [
     "Goran putuje s prijateljem"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4225,7 +4267,7 @@
     "A coffee with milk, please."
    ],
    "answer": "A coffee with milk, please.",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4243,7 +4285,7 @@
     "mlijekom"
    ],
    "answer": "mlijekom",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4260,7 +4302,7 @@
    "answers": [
     "Kavu s mlijekom, molim."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4282,7 +4324,7 @@
    "answers": [
     "Kavu s mlijekom, molim."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4308,7 +4350,7 @@
     "Kavu s mlijekom, molim Vas.",
     "Jednu kavu s mlijekom, molim Vas."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4328,7 +4370,7 @@
    "answers": [
     "Kavu s mlijekom, molim."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4345,9 +4387,11 @@
     "Molim kavu s mlijekom.",
     "Molim jednu kavu s mlijekom.",
     "Kavu s mlijekom, molim Vas.",
-    "Jednu kavu s mlijekom, molim Vas."
+    "Jednu kavu s mlijekom, molim Vas.",
+    "Molim Vas kavu s mlijekom.",
+    "Molim Vas jednu kavu s mlijekom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4360,7 +4404,7 @@
    "answers": [
     "Kavu s mlijekom, molim."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4373,7 +4417,7 @@
    "answers": [
     "Kavu s mlijekom molim"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4390,7 +4434,7 @@
     "I want tea and cake."
    ],
    "answer": "I want tea with sugar.",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4408,7 +4452,7 @@
     "šećerom"
    ],
    "answer": "šećerom",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4425,7 +4469,7 @@
    "answers": [
     "Želim čaj sa šećerom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4447,7 +4491,7 @@
    "answers": [
     "Želim čaj sa šećerom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4468,7 +4512,7 @@
    "answers": [
     "Želim čaj sa šećerom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4488,7 +4532,7 @@
    "answers": [
     "Želim čaj sa šećerom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4505,9 +4549,11 @@
     "Želio bih čaj sa šećerom.",
     "Željela bih čaj sa šećerom.",
     "Htio bih čaj sa šećerom.",
-    "Htjela bih čaj sa šećerom."
+    "Htjela bih čaj sa šećerom.",
+    "Hoću čaj sa šećerom.",
+    "Ja hoću čaj sa šećerom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4520,7 +4566,7 @@
    "answers": [
     "Želim čaj sa šećerom."
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4533,7 +4579,7 @@
    "answers": [
     "Želim čaj sa šećerom"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4550,7 +4596,7 @@
     "Who are you going to the concert with? (to a friend)"
    ],
    "answer": "Who do you live with? (to a friend)",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4568,7 +4614,7 @@
     "koga"
    ],
    "answer": "kim",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4584,7 +4630,7 @@
    "answers": [
     "S kim živiš?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4605,7 +4651,7 @@
    "answers": [
     "S kim živiš?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4626,7 +4672,7 @@
    "answers": [
     "S kim živiš?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4646,7 +4692,7 @@
    "answers": [
     "S kim živiš?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4660,7 +4706,7 @@
    "answers": [
     "S kim živiš?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4673,7 +4719,7 @@
    "answers": [
     "S kim živiš?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4686,7 +4732,7 @@
    "answers": [
     "S kim živiš"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4703,7 +4749,7 @@
     "Who are you going to the concert with? (to a friend)"
    ],
    "answer": "Who are you going to the concert with? (to a friend)",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4721,7 +4767,7 @@
     "koga"
    ],
    "answer": "kim",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4737,7 +4783,7 @@
    "answers": [
     "S kim ideš na koncert?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4760,7 +4806,7 @@
    "answers": [
     "S kim ideš na koncert?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4782,7 +4828,7 @@
    "answers": [
     "S kim ideš na koncert?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4803,7 +4849,7 @@
    "answers": [
     "S kim ideš na koncert?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4817,7 +4863,7 @@
    "answers": [
     "S kim ideš na koncert?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4830,7 +4876,7 @@
    "answers": [
     "S kim ideš na koncert?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -4843,7 +4889,7 @@
    "answers": [
     "S kim ideš na koncert"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -6217,7 +6263,7 @@
     "I drink milk without sugar."
    ],
    "answer": "I drink tea without sugar.",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6234,7 +6280,7 @@
     "šećera"
    ],
    "answer": "šećera",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6250,7 +6296,7 @@
    "answers": [
     "Pijem čaj bez šećera."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6271,7 +6317,7 @@
    "answers": [
     "Pijem čaj bez šećera."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6291,7 +6337,7 @@
    "answers": [
     "Pijem čaj bez šećera."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6310,7 +6356,7 @@
    "answers": [
     "Pijem čaj bez šećera."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6324,7 +6370,7 @@
     "Pijem čaj bez šećera.",
     "Ja pijem čaj bez šećera."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6336,7 +6382,7 @@
    "answers": [
     "Pijem čaj bez šećera."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6348,7 +6394,7 @@
    "answers": [
     "Pijem čaj bez šećera"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6364,7 +6410,7 @@
     "A tea with milk, please."
    ],
    "answer": "A coffee without milk, please.",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6381,7 +6427,7 @@
     "mlijeko"
    ],
    "answer": "mlijeka",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6397,7 +6443,7 @@
    "answers": [
     "Kavu bez mlijeka, molim."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6418,7 +6464,7 @@
    "answers": [
     "Kavu bez mlijeka, molim."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6443,7 +6489,7 @@
     "Kavu bez mlijeka, molim Vas.",
     "Jednu kavu bez mlijeka, molim Vas."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6462,7 +6508,7 @@
    "answers": [
     "Kavu bez mlijeka, molim."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6478,9 +6524,11 @@
     "Molim kavu bez mlijeka.",
     "Molim jednu kavu bez mlijeka.",
     "Kavu bez mlijeka, molim Vas.",
-    "Jednu kavu bez mlijeka, molim Vas."
+    "Jednu kavu bez mlijeka, molim Vas.",
+    "Molim Vas kavu bez mlijeka.",
+    "Molim Vas jednu kavu bez mlijeka."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6492,7 +6540,7 @@
    "answers": [
     "Kavu bez mlijeka, molim."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6504,7 +6552,7 @@
    "answers": [
     "Kavu bez mlijeka molim"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6520,7 +6568,7 @@
     "You're not going without us. (to a friend)"
    ],
    "answer": "I'm not going without you. (to a friend)",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6537,7 +6585,7 @@
     "te"
    ],
    "answer": "tebe",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6552,7 +6600,7 @@
    "answers": [
     "Ne idem bez tebe."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6573,7 +6621,7 @@
    "answers": [
     "Ne idem bez tebe."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6593,7 +6641,7 @@
    "answers": [
     "Ne idem bez tebe."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6612,7 +6660,7 @@
    "answers": [
     "Ne idem bez tebe."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6626,7 +6674,7 @@
     "Ne idem bez tebe.",
     "Ja ne idem bez tebe."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6638,7 +6686,7 @@
    "answers": [
     "Ne idem bez tebe."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6650,7 +6698,7 @@
    "answers": [
     "Ne idem bez tebe"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6666,7 +6714,7 @@
     "Ivana is travelling without Ivan."
    ],
    "answer": "Ana is travelling without Ivan.",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6683,7 +6731,7 @@
     "Ivanu"
    ],
    "answer": "Ivana",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6699,7 +6747,7 @@
    "answers": [
     "Ana putuje bez Ivana."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6720,7 +6768,7 @@
    "answers": [
     "Ana putuje bez Ivana."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6740,7 +6788,7 @@
    "answers": [
     "Ana putuje bez Ivana."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6759,7 +6807,7 @@
    "answers": [
     "Ana putuje bez Ivana."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6772,7 +6820,7 @@
    "answers": [
     "Ana putuje bez Ivana."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6784,7 +6832,7 @@
    "answers": [
     "Ana putuje bez Ivana."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6796,7 +6844,7 @@
    "answers": [
     "Ana putuje bez Ivana"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6812,7 +6860,7 @@
     "Marko is outside without a jacket."
    ],
    "answer": "Goran is outside without a jacket.",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6829,7 +6877,7 @@
     "jaknom"
    ],
    "answer": "jakne",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6845,7 +6893,7 @@
    "answers": [
     "Goran je vani bez jakne."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6867,7 +6915,7 @@
    "answers": [
     "Goran je vani bez jakne."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6890,7 +6938,7 @@
     "Goran je bez jakne vani.",
     "Vani je Goran bez jakne."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6910,7 +6958,7 @@
    "answers": [
     "Goran je vani bez jakne."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6925,7 +6973,7 @@
     "Goran je bez jakne vani.",
     "Vani je Goran bez jakne."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6937,7 +6985,7 @@
    "answers": [
     "Goran je vani bez jakne."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6949,7 +6997,7 @@
    "answers": [
     "Goran je vani bez jakne"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6966,7 +7014,7 @@
     "Ana lives alone."
    ],
    "answer": "Ana lives alone.",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -6984,7 +7032,7 @@
     "sami"
    ],
    "answer": "sama",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7001,7 +7049,7 @@
    "answers": [
     "Ana živi sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7022,7 +7070,7 @@
    "answers": [
     "Ana živi sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7043,7 +7091,7 @@
    "answers": [
     "Ana živi sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7063,7 +7111,7 @@
    "answers": [
     "Ana živi sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7077,7 +7125,7 @@
    "answers": [
     "Ana živi sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7090,7 +7138,7 @@
    "answers": [
     "Ana živi sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7103,7 +7151,7 @@
    "answers": [
     "Ana živi sama"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7120,7 +7168,7 @@
     "Ana lives alone."
    ],
    "answer": "Ivan lives alone.",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7138,7 +7186,7 @@
     "sam"
    ],
    "answer": "sam",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7154,7 +7202,7 @@
    "answers": [
     "Ivan živi sam."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7175,7 +7223,7 @@
    "answers": [
     "Ivan živi sam."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7197,7 +7245,7 @@
     "Ivan živi sam.",
     "Ivan sam živi."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7217,7 +7265,7 @@
    "answers": [
     "Ivan živi sam."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7230,9 +7278,10 @@
    "en": "Ivan lives alone.",
    "answers": [
     "Ivan živi sam.",
-    "Ivan sam živi."
+    "Ivan sam živi.",
+    "Živi sam Ivan."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7245,7 +7294,7 @@
    "answers": [
     "Ivan živi sam."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7258,7 +7307,7 @@
    "answers": [
     "Ivan živi sam"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7275,7 +7324,7 @@
     "Only Dad is travelling."
    ],
    "answer": "Grandma is travelling alone.",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7293,7 +7342,7 @@
     "sama"
    ],
    "answer": "sama",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7310,7 +7359,7 @@
    "answers": [
     "Baka putuje sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7331,7 +7380,7 @@
    "answers": [
     "Baka putuje sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7352,7 +7401,7 @@
    "answers": [
     "Baka putuje sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7372,7 +7421,7 @@
    "answers": [
     "Baka putuje sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7386,7 +7435,7 @@
    "answers": [
     "Baka putuje sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7399,7 +7448,7 @@
    "answers": [
     "Baka putuje sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7412,7 +7461,7 @@
    "answers": [
     "Baka putuje sama"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7429,7 +7478,7 @@
     "Are you tired? (polite)"
    ],
    "answer": "Are you alone? (polite)",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7447,7 +7496,7 @@
     "samo"
    ],
    "answer": "sami",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7468,7 +7517,7 @@
    "answers": [
     "Jeste li sami?"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7489,7 +7538,7 @@
    "answers": [
     "Jeste li sami?"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7509,7 +7558,7 @@
    "answers": [
     "Jeste li sami?"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7525,7 +7574,7 @@
     "Jeste sami?",
     "Da li ste sami?"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7538,7 +7587,7 @@
    "answers": [
     "Jeste li sami?"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7551,7 +7600,7 @@
    "answers": [
     "Jeste li sami"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -7567,7 +7616,7 @@
     "My aunt is travelling to Ana's."
    ],
    "answer": "Ana is travelling with my brother.",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7584,7 +7633,7 @@
     "mog"
    ],
    "answer": "mojim",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7600,7 +7649,7 @@
    "answers": [
     "Ana putuje s mojim bratom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7622,7 +7671,7 @@
    "answers": [
     "Ana putuje s mojim bratom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7643,7 +7692,7 @@
    "answers": [
     "Ana putuje s mojim bratom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7663,7 +7712,7 @@
    "answers": [
     "Ana putuje s mojim bratom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7676,7 +7725,7 @@
    "answers": [
     "Ana putuje s mojim bratom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7688,7 +7737,7 @@
    "answers": [
     "Ana putuje s mojim bratom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7700,7 +7749,7 @@
    "answers": [
     "Ana putuje s mojim bratom"
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7716,7 +7765,7 @@
     "My sister is singing with my brother."
    ],
    "answer": "Goran is dancing with my sister.",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7733,7 +7782,7 @@
     "mojom"
    ],
    "answer": "mojom",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7749,7 +7798,7 @@
    "answers": [
     "Goran pleše s mojom sestrom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7771,7 +7820,7 @@
    "answers": [
     "Goran pleše s mojom sestrom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7792,7 +7841,7 @@
    "answers": [
     "Goran pleše s mojom sestrom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7812,7 +7861,7 @@
    "answers": [
     "Goran pleše s mojom sestrom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7825,7 +7874,7 @@
    "answers": [
     "Goran pleše s mojom sestrom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7837,7 +7886,7 @@
    "answers": [
     "Goran pleše s mojom sestrom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7849,7 +7898,7 @@
    "answers": [
     "Goran pleše s mojom sestrom"
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7865,7 +7914,7 @@
     "I'm writing with a red pencil."
    ],
    "answer": "I'm writing with a red pencil.",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7882,7 +7931,7 @@
     "crvenu"
    ],
    "answer": "crvenom",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7898,7 +7947,7 @@
    "answers": [
     "Pišem crvenom olovkom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7918,7 +7967,7 @@
    "answers": [
     "Pišem crvenom olovkom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7938,7 +7987,7 @@
    "answers": [
     "Pišem crvenom olovkom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7957,7 +8006,7 @@
    "answers": [
     "Pišem crvenom olovkom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7971,7 +8020,7 @@
     "Pišem crvenom olovkom.",
     "Ja pišem crvenom olovkom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7983,7 +8032,7 @@
    "answers": [
     "Pišem crvenom olovkom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -7995,7 +8044,7 @@
    "answers": [
     "Pišem crvenom olovkom"
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8011,7 +8060,7 @@
     "Grandma is cutting a big loaf of bread."
    ],
    "answer": "Grandma is cutting bread with a big knife.",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8028,7 +8077,7 @@
     "veliki"
    ],
    "answer": "velikim",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8044,7 +8093,7 @@
    "answers": [
     "Baka reže kruh velikim nožem."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8066,7 +8115,7 @@
    "answers": [
     "Baka reže kruh velikim nožem."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8087,7 +8136,7 @@
    "answers": [
     "Baka reže kruh velikim nožem."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8107,7 +8156,7 @@
    "answers": [
     "Baka reže kruh velikim nožem."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8120,7 +8169,7 @@
    "answers": [
     "Baka reže kruh velikim nožem."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8132,7 +8181,7 @@
    "answers": [
     "Baka reže kruh velikim nožem."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8144,7 +8193,7 @@
    "answers": [
     "Baka reže kruh velikim nožem"
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8160,7 +8209,7 @@
     "I'm washing my hands with warm water."
    ],
    "answer": "I'm washing my hands with warm water.",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8177,7 +8226,7 @@
     "toplim"
    ],
    "answer": "toplom",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8193,7 +8242,7 @@
    "answers": [
     "Perem ruke toplom vodom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8214,7 +8263,7 @@
    "answers": [
     "Perem ruke toplom vodom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8234,7 +8283,7 @@
    "answers": [
     "Perem ruke toplom vodom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8253,7 +8302,7 @@
    "answers": [
     "Perem ruke toplom vodom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8267,7 +8316,7 @@
     "Perem ruke toplom vodom.",
     "Ja perem ruke toplom vodom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8279,7 +8328,7 @@
    "answers": [
     "Perem ruke toplom vodom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8291,7 +8340,7 @@
    "answers": [
     "Perem ruke toplom vodom"
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8307,7 +8356,7 @@
     "We're travelling on a small ship."
    ],
    "answer": "We're travelling on a small ship.",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8324,7 +8373,7 @@
     "malom"
    ],
    "answer": "malim",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8340,7 +8389,7 @@
    "answers": [
     "Putujemo malim brodom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8360,7 +8409,7 @@
    "answers": [
     "Putujemo malim brodom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8381,7 +8430,7 @@
     "Putujemo malim brodom.",
     "Putujemo na malom brodu."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8400,7 +8449,7 @@
    "answers": [
     "Putujemo malim brodom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8416,7 +8465,7 @@
     "Mi putujemo malim brodom.",
     "Mi putujemo na malom brodu."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8428,7 +8477,7 @@
    "answers": [
     "Putujemo malim brodom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8440,7 +8489,7 @@
    "answers": [
     "Putujemo malim brodom"
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8456,7 +8505,7 @@
     "I like coffee with warm milk."
    ],
    "answer": "I like coffee with warm milk.",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8473,7 +8522,7 @@
     "toplim"
    ],
    "answer": "toplim",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8489,7 +8538,7 @@
    "answers": [
     "Volim kavu s toplim mlijekom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8511,7 +8560,7 @@
    "answers": [
     "Volim kavu s toplim mlijekom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8532,7 +8581,7 @@
    "answers": [
     "Volim kavu s toplim mlijekom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8552,7 +8601,7 @@
    "answers": [
     "Volim kavu s toplim mlijekom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8566,7 +8615,7 @@
     "Volim kavu s toplim mlijekom.",
     "Ja volim kavu s toplim mlijekom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8578,7 +8627,7 @@
    "answers": [
     "Volim kavu s toplim mlijekom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8590,7 +8639,7 @@
    "answers": [
     "Volim kavu s toplim mlijekom"
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8608,7 +8657,7 @@
     "Fleka is travelling by train without a ticket."
    ],
    "answer": "Fleka is travelling by train without a ticket.",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -8626,7 +8675,7 @@
     "karte"
    ],
    "answer": "karte",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -8644,7 +8693,7 @@
    "answers": [
     "Fleka putuje vlakom bez karte."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -8668,7 +8717,7 @@
    "answers": [
     "Fleka putuje vlakom bez karte."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -8692,7 +8741,7 @@
     "Fleka putuje vlakom bez karte.",
     "Fleka bez karte putuje vlakom."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -8714,7 +8763,7 @@
    "answers": [
     "Fleka putuje vlakom bez karte."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -8730,7 +8779,7 @@
     "Fleka putuje vlakom bez karte.",
     "Fleka bez karte putuje vlakom."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -8744,7 +8793,7 @@
    "answers": [
     "Fleka putuje vlakom bez karte."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -8758,7 +8807,7 @@
    "answers": [
     "Fleka putuje vlakom bez karte"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -8776,7 +8825,7 @@
     "We're taking the night train to Split."
    ],
    "answer": "We're taking the night train to Split.",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8794,7 +8843,7 @@
     "noćni"
    ],
    "answer": "noćnim",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8812,7 +8861,7 @@
    "answers": [
     "Idemo u Split noćnim vlakom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8836,7 +8885,7 @@
    "answers": [
     "Idemo u Split noćnim vlakom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8860,7 +8909,7 @@
     "Idemo u Split noćnim vlakom.",
     "Putujemo u Split noćnim vlakom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8882,7 +8931,7 @@
    "answers": [
     "Idemo u Split noćnim vlakom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8900,7 +8949,7 @@
     "Mi idemo u Split noćnim vlakom.",
     "Mi putujemo u Split noćnim vlakom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8914,7 +8963,7 @@
    "answers": [
     "Idemo u Split noćnim vlakom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8928,7 +8977,7 @@
    "answers": [
     "Idemo u Split noćnim vlakom"
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -8946,7 +8995,7 @@
     "Who were you at the hospital with? (to a woman)"
    ],
    "answer": "Who were you at the cinema with? (to a woman)",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -8964,7 +9013,7 @@
     "kim"
    ],
    "answer": "kim",
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -8981,7 +9030,7 @@
    "answers": [
     "S kim si bila u kinu?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -9006,7 +9055,7 @@
    "answers": [
     "S kim si bila u kinu?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -9030,7 +9079,7 @@
    "answers": [
     "S kim si bila u kinu?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -9053,7 +9102,7 @@
    "answers": [
     "S kim si bila u kinu?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -9068,7 +9117,7 @@
    "answers": [
     "S kim si bila u kinu?"
    ],
-   "explain": "Together with is s plus the same form: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
+   "explain": "Together with is s plus the instrumental: s Anom, s bratom, kava s mlijekom. Before s, z, š and ž, it's sa: sa sestrom."
   },
   {
    "points": [
@@ -9206,7 +9255,11 @@
     "S njim sam razgovarala jučer.",
     "Razgovarala sam jučer s njim.",
     "Ja sam jučer razgovarala s njim.",
-    "Ja sam razgovarala s njim jučer."
+    "Ja sam razgovarala s njim jučer.",
+    "S njim razgovarala sam jučer.",
+    "Ja sam jučer s njim razgovarala.",
+    "Ja sam s njim razgovarala jučer.",
+    "Ja sam razgovarala jučer s njim."
    ],
    "explain": "With me is sa mnom. Then s tobom, s njim, s njom. For several people you know the forms: s nama, s vama, s njima."
   },
@@ -9252,7 +9305,7 @@
     "Tea with sugar, without water."
    ],
    "answer": "Tea with sugar, without milk.",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9270,7 +9323,7 @@
     "mlijekom"
    ],
    "answer": "mlijeka",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9288,7 +9341,7 @@
    "answers": [
     "Čaj sa šećerom, bez mlijeka."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9312,7 +9365,7 @@
    "answers": [
     "Čaj sa šećerom, bez mlijeka."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9338,7 +9391,7 @@
     "Čaj sa šećerom i bez mlijeka.",
     "Čaj bez mlijeka, sa šećerom."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9360,7 +9413,7 @@
    "answers": [
     "Čaj sa šećerom, bez mlijeka."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9378,7 +9431,7 @@
     "Čaj sa šećerom i bez mlijeka.",
     "Čaj bez mlijeka, sa šećerom."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9392,7 +9445,7 @@
    "answers": [
     "Čaj sa šećerom, bez mlijeka."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9406,7 +9459,7 @@
    "answers": [
     "Čaj sa šećerom bez mlijeka"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9424,7 +9477,7 @@
     "I'm travelling alone. (a woman speaking)"
    ],
    "answer": "I love travelling alone. (a woman speaking)",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9442,7 +9495,7 @@
     "putovati"
    ],
    "answer": "putovati",
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9460,7 +9513,7 @@
    "answers": [
     "Volim putovati sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9482,7 +9535,7 @@
    "answers": [
     "Volim putovati sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9504,7 +9557,7 @@
    "answers": [
     "Volim putovati sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9525,7 +9578,7 @@
    "answers": [
     "Volim putovati sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9541,7 +9594,7 @@
     "Volim putovati sama.",
     "Ja volim putovati sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9555,7 +9608,7 @@
    "answers": [
     "Volim putovati sama."
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9569,7 +9622,7 @@
    "answers": [
     "Volim putovati sama"
    ],
-   "explain": "Without is bez and the of-form: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
+   "explain": "Without is bez and the genitive: bez šećera, bez mene. If nobody is with you, you're alone: sam or sama."
   },
   {
    "points": [
@@ -9586,7 +9639,7 @@
     "I live with my brother."
    ],
    "answer": "Your brother is playing chess with my dad. (to a friend)",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9603,7 +9656,7 @@
     "mojim"
    ],
    "answer": "mojim",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9620,7 +9673,7 @@
    "answers": [
     "Tvoj brat igra šah s mojim tatom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9645,7 +9698,7 @@
    "answers": [
     "Tvoj brat igra šah s mojim tatom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9670,7 +9723,7 @@
     "Tvoj brat igra šah s mojim tatom.",
     "Tvoj brat s mojim tatom igra šah."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9693,7 +9746,7 @@
    "answers": [
     "Tvoj brat igra šah s mojim tatom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9708,7 +9761,7 @@
     "Tvoj brat igra šah s mojim tatom.",
     "Tvoj brat s mojim tatom igra šah."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9725,7 +9778,7 @@
     "Goran is eating a big ice cream."
    ],
    "answer": "Goran is eating ice cream with a big spoon.",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9742,7 +9795,7 @@
     "velikom"
    ],
    "answer": "velikom",
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9759,7 +9812,7 @@
    "answers": [
     "Goran jede sladoled velikom žlicom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9782,7 +9835,7 @@
    "answers": [
     "Goran jede sladoled velikom žlicom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9804,7 +9857,7 @@
    "answers": [
     "Goran jede sladoled velikom žlicom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9825,7 +9878,7 @@
    "answers": [
     "Goran jede sladoled velikom žlicom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9839,7 +9892,7 @@
    "answers": [
     "Goran jede sladoled velikom žlicom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9852,7 +9905,7 @@
    "answers": [
     "Goran jede sladoled velikom žlicom."
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   },
   {
    "points": [
@@ -9865,7 +9918,7 @@
    "answers": [
     "Goran jede sladoled velikom žlicom"
    ],
-   "explain": "Adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
+   "explain": "In the instrumental, adjectives take -om with feminine nouns and -im with all others: s mojom sestrom, s mojim bratom, velikim nožem."
   }
  ],
  "forms": {
@@ -12154,7 +12207,8 @@
   {
    "form": "otvaram",
    "lemma": "otvarati",
-   "en": "to open"
+   "en": "to open",
+   "stress": 3
   },
   {
    "form": "ključem",
@@ -12205,6 +12259,7 @@
    "form": "autobusom",
    "lemma": "autobus",
    "en": "bus",
+   "stress": 3,
    "g": "m",
    "pic": "bus",
    "group": "ride"
@@ -12213,7 +12268,8 @@
    "form": "putujete",
    "lemma": "putovati",
    "en": "to travel",
-   "show": "putovati (putuje)"
+   "show": "putovati (putuje)",
+   "stress": 3
   },
   {
    "form": "avionom",

@@ -13,7 +13,7 @@ mene: me
 tebe: you (a friend)
 njega: him
 nju: her
-nje: her (of-form)
+nje: her (genitive)
 njih: them
 meni: to me
 tebi: to you (a friend)
@@ -62,7 +62,7 @@ ni > ne
 
 CH = chapter(34, [
     P("mene", "I love you, not him: tebe", "When it matters who, the little words grow: mene, tebe, njega, nju, njih. nas and vas stay. These can stand anywhere.",
-      T("**me, te, ga, ju, ih** are quiet words. When you point at someone, *you, not him*, they need their long form:",
+      T("**me, te, ga, ju, ih** are quiet accusative words. When you point at someone, *you, not him*, they need their long form:",
         table=[["Čekam **te**.", "**tebe**", "you"], ["Čekam **ga**.", "**njega**", "him"], ["Čekam **ju**.", "**nju**", "her"], ["Čekaš **me**.", "**mene**", "me"], ["Čekam **ih**.", "**njih**", "them"]],
         q=Q("Čekam Anu, a ne ___.", ["njega", "ga"], "njega", "You're pointing at him, so it's the long form.", en="I'm waiting for Ana, not him.")),
       T("**samo** is *only*, and it always points at someone: Volim **samo tebe**. I love only you. **nas** and **vas** have just one form.",
@@ -71,19 +71,19 @@ CH = chapter(34, [
       T("The short ones can't hang on to **i**. For two people, both get their full form: Vidim Anu **i tebe**.",
         q=Q("*Grandma is calling you and me.* Baka zove tebe i ___.", ["mene", "me"], "mene", "After i, only the long form works.")),
       goal="Pick your favourite"),
-    P("za-mene", "For me, at her place: za mene, kod nje", "After za, kod, od and zbog, only the long form works: za mene, kod tebe, od njega. After kod, od and zbog, her is nje.",
+    P("za-mene", "For me, at her place: za mene, kod nje", "After za, kod, od and zbog, only the long form works. za takes the accusative: za nju. kod, od and zbog take the genitive, where her is nje.",
       T("After a small word like **za**, there's no choice. It's always the long form:",
         table=[["za **mene**", "for me"], ["za **tebe**", "for you"], ["za **njega**", "for him"], ["za **nju**", "for her"], ["za **njih**", "for them"]],
         q=Q("Kolač je za ___.", ["nju", "ju"], "nju", "ju can't stand after za.", en="The cake is for her.")),
       BITE,
-      T("**kod**, **od** and **zbog** take the of-form. For almost everyone that's the same word. Only *her* changes, to **nje**:",
+      T("**kod**, **od** and **zbog** take the genitive. For almost everyone it looks like the accusative. Only *her* changes, to **nje**:",
         table=[["kod **mene**", "at my place"], ["od **njega**", "from him"], ["kod **nje**", "at her place"], ["zbog **nje**", "because of her"]],
         q=Q("*Ana is having a party. We're at her place.* Kod ___ smo.", ["nje", "nju"], "nje", "kod An**e**, kod nj**e**. za An**u**, za nj**u**. They rhyme.")),
       T("**kod nas** can also be a whole town or country: **Kod nas** pada kiša. It's raining where we are.",
         q=Q("*Ključ je kod mene.*", ["I have the key.", "The key is for me."], "I have the key.", "It's *with me*, just as in Ključ je kod Ane.")),
       goal="Give a present"),
-    P("meni", "To me, to her: meni, njoj", "The to-whom words grow too: meni, tebi, njemu, njoj, nama, vama, njima. They may stand first: Meni je hladno, a njemu nije.",
-      T("You point at someone, or compare two people, so **mi, ti, mu, joj** grow as well:",
+    P("meni", "To me, to her: meni, njoj", "The DL words grow too: meni, tebi, njemu, njoj, nama, vama, njima. They may stand first: Meni je hladno, a njemu nije.",
+      T("You point at someone, or compare two people, so the DL words **mi, ti, mu, joj** grow as well:",
         table=[["**mi**", "**meni**", "to me"], ["**ti**", "**tebi**", "to you"], ["**mu**", "**njemu**", "to him"], ["**joj**", "**njoj**", "to her"]],
         de="**Mir** ist kalt, **ihm** nicht: where German raises its voice, Croatian takes a longer word.",
         q=Q("___ je hladno, a njoj nije.", ["Meni", "Mi"], "Meni", "The short mi never stands first. At the start of a sentence, it's *we*.", en="I'm cold, but she isn't.")),
@@ -103,8 +103,8 @@ CH = chapter(34, [
       T("And if you don't agree? Hladno mi je. **Meni nije.** I'm not. Nije mi hladno. **Meni je.** I am.",
         q=Q("*Dosadno mi je.* You're having fun. You say:", ["Meni nije.", "Ni meni."], "Meni nije.", "She's bored, you're not: Meni nije.")),
       goal="Agree with someone"),
-    P("sebe", "Myself, yourself: sebe", "se grows as well: sebe as an object and after za or kod, sebi for to whom. It's the same for everyone: Kuham za sebe. Ana kuha za sebe.",
-      T("**sebe** is the long form of *se*, *oneself*, and **sebi** is *to oneself*. They point back at whoever is doing it, so they're *myself*, *yourself* and *herself* in one:",
+    P("sebe", "Myself, yourself: sebe", "se grows as well: sebe in the accusative and genitive, as after za or kod, and sebi in DL. It's the same for everyone: Kuham za sebe. Ana kuha za sebe.",
+      T("**sebe** is the long form of *se*, *oneself*, and **sebi** is its DL, *to oneself*. They point back at whoever is doing it, so they're *myself*, *yourself* and *herself* in one:",
         table=[["Kuham **za sebe**.", "I'm cooking for myself."], ["Ana kuha **za sebe**.", "Ana is cooking for herself."], ["Pišem **sebi**.", "I'm writing to myself."]],
         q=Q("Goran voli samo ___.", ["sebe", "njega"], "sebe", "njega would be another man.", en="Goran loves only himself.")),
       T("What you have *on you* is **kod sebe**: Imaš li telefon **kod sebe**?",
@@ -116,11 +116,11 @@ CH = chapter(34, [
     "paragraphs": [
         "Short forms are the normal ones: Čekam te. Hladno mi je. They stand second and can't be stressed.",
         "Take the long ones to point at someone (Volim tebe), after i, ni and samo, and after small words like za, kod, od and zbog.",
-        "nju is the object and goes with za. nje goes with kod, od and zbog.",
+        "nju is the accusative and goes with za. nje is the genitive, after kod, od and zbog.",
         "Me too: I ja, or I meni. Me neither: Ni ja, or Ni meni. It depends on the form in the sentence you answer.",
-        "There's also a short si for to oneself: Pišem si poruku. Pišem sebi poruku is the same, with more stress.",
+        "There's also a short DL form, si: Pišem si poruku. Pišem sebi poruku is the same, with more stress.",
     ],
-    "table": {"head": ["", "object", "to whom"], "rows": [
+    "table": {"head": ["", "accusative", "DL"], "rows": [
         ["I", "me, mene", "mi, meni"], ["you", "te, tebe", "ti, tebi"], ["he", "ga, njega", "mu, njemu"], ["she", "ju, nju", "joj, njoj"],
         ["we", "nas", "nam, nama"], ["you", "vas", "vam, vama"], ["they", "ih, njih", "im, njima"], ["oneself", "se, sebe", "si, sebi"]]},
     "examples": ["Volim tebe, a ne njega.", "Kolač je za nju.", "I meni je hladno.", "Goran voli samo sebe."],
@@ -183,7 +183,7 @@ CH = chapter(34, [
     X("Ovaj krevet je samo za mene.", "This bed is only for me.", "za-mene mene", pick=("mene", ["mene", "me"]), alt=["Ovaj je krevet samo za mene."], mean=("Only this bed is mine.", "Only this room is mine.")),
     X("Je li Ana kod tebe?", "Is Ana at your place? (to a friend)", "za-mene", bite=2, pick=("tebe", ["tebe", "tebi"]), mean=["Are you at Ana's place? (to a friend)"]),
     X("Fleka se boji samo nje.", "Fleka is only afraid of her.", "za-mene mene", bite=2, pick=("nje", ["nje", "nju"]), alt=["Fleka se samo nje boji."], mean=("Only she is afraid of Fleka.", "Only he is afraid of Fleka."),
-      note="bojati se takes the of-form, so *her* is **nje** here as well."),
+      note="bojati se takes the genitive, so *her* is **nje** here as well."),
     X("I Goran zna kuhati.", "Goran can cook too.", "i-meni", pick=("kuhati", ["kuhati", "kuha"]), alt=["Goran zna i kuhati."], mean=["Goran can't cook either.", "Goran can swim too."]),
     X("I nama se sviđa hotel.", "We like the hotel too.", "i-meni", pick=("nama", ["nama", "nam"]), alt=["I nama se hotel sviđa.", "Hotel se sviđa i nama.", "Sviđa nam se i hotel."], mean=["We don't like the hotel either.", "They like the hotel too."]),
     X("Tko večeras dolazi kod nas?", "Who's coming to our place tonight?", "za-mene", bite=2, pick=("nas", ["nas", "nama"]), alt=["Tko dolazi kod nas večeras?", "Tko nam dolazi večeras?", "Tko nam večeras dolazi?"], mean=("Whose place are we going to tonight?", "Whose place are we going to tomorrow?")),

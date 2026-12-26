@@ -13,7 +13,7 @@
    "teach": [
     {
      "text": [
-      "You know **moj, moja, moje**. *Your* depends on who you're talking to:"
+      "*Your* depends on who you're talking to. For someone you call ti, it's **tvoj**. For someone you call vi, it's **vaš**. They work like moj:"
      ],
      "table": [
       [
@@ -41,17 +41,19 @@
     },
     {
      "text": [
-      "**Our** is naš. Which form does each noun get?"
+      "*Our* is **naš**. It copies the thing you own, just like moj. Because of its š, the neuter form ends in **-e**:"
      ],
      "table": [
       [
-       "naš pas",
-       "naš**a** kuća",
-       "naš**e** more"
+       "**naš** pas",
+       "our dog"
       ],
       [
-       "our dog",
-       "our house",
+       "naš**a** kuća",
+       "our house"
+      ],
+      [
+       "naš**e** more",
        "our sea"
       ]
      ],
@@ -77,7 +79,7 @@
    "teach": [
     {
      "text": [
-      "Careful, two things are at work here:"
+      "Look at the owner first: **njegov** is *his*, **njezin** is *her*. Then look at the thing, because the ending copies that. With pas there's no ending, with kuća it's **-a**:"
      ],
      "table": [
       [
@@ -105,7 +107,7 @@
     },
     {
      "text": [
-      "**Their** is **njihov**, whoever they are. For *her*, you'll often hear the short **njen** too:"
+      "*Their* is **njihov**, no matter who they are. And for *her*, you'll often hear a shorter word, **njen**:"
      ],
      "table": [
       [
@@ -137,7 +139,7 @@
    "teach": [
     {
      "text": [
-      "Whose dog does Ana love?"
+      "If something belongs to the one who does the action, Croatian uses **svoj**, *one's own*. With njezin, it belongs to some other woman:"
      ],
      "table": [
       [
@@ -163,7 +165,7 @@
     },
     {
      "text": [
-      "It works for everyone, even for *my* and *your*:"
+      "svoj works for everyone. If it's *I* who do something with *my* thing, or *you* with *your* thing, it's **svoj** too:"
      ],
      "table": [
       [
@@ -196,7 +198,7 @@
    "teach": [
     {
      "text": [
-      "English glues on *'s*. Croatian glues on **-in** when the owner ends in -a:"
+      "English adds *'s* to the owner. Croatian turns the owner into an adjective. If the word ends in **-a**, that -a is replaced by **-in**. Then comes the ending for the thing:"
      ],
      "table": [
       [
@@ -228,7 +230,7 @@
     },
     {
      "text": [
-      "Everybody else gets **-ov**:"
+      "If the owner doesn't end in -a, add **-ov**. Names in -o, like Marko, drop their -o first:"
      ],
      "table": [
       [
@@ -273,16 +275,16 @@
    "teach": [
     {
      "text": [
-      "Nothing new here, only new words in old endings:"
+      "All these words are adjectives, so you know their endings already. In the accusative it's **-u** or **-og**, in DL it's **-oj** or **-om**:"
      ],
      "table": [
       [
-       "object",
+       "accusative",
        "Čekam tvoj**u** sestru.",
        "Poznajem Anin**og** brata."
       ],
       [
-       "where",
+       "DL",
        "u naš**oj** kući",
        "u Ivanov**om** autu"
       ]
@@ -295,12 +297,12 @@
        "našu"
       ],
       "answer": "našoj",
-      "explain": "He's in there already: naš**oj**, like velik**oj**."
+      "explain": "He's in there already, so it's DL: naš**oj**, like velik**oj**."
      }
     },
     {
      "text": [
-      "After š and j, the -o- turns into -e-, as you know: **našeg** brata, u **našem** gradu. tvoj has short forms like moj: **tvog**, **tvom**."
+      "naš and vaš end in š, so -og and -om become **-eg** and **-em**: **našeg** brata, u **našem** gradu. tvoj has short forms like moj: **tvog**, **tvom**."
      ],
      "question": {
       "prompt": "Poznajem ___ susjeda. (*susjed* is a neighbour.)",
@@ -721,6 +723,24 @@
    "hr": "Goranov brat je sličan Goranu.",
    "en": "Goran's brother is like Goran.",
    "taps": "|brat|je|sličan|"
+  },
+  {
+   "id": "ec19.s57",
+   "hr": "Njegov auto je spor, ali brzo vozi.",
+   "en": "His car is slow, but he drives fast.",
+   "taps": "njegov|auto|je|spor|ali||vozi|brzo"
+  },
+  {
+   "id": "ec19.s58",
+   "hr": "Naš susjed ne spava jer naš pas pjeva.",
+   "en": "Our neighbour isn't asleep because our dog is singing.",
+   "taps": "naš|susjed|ne|spava|jer|naš|pas||pjeva"
+  },
+  {
+   "id": "ec19.s60",
+   "hr": "Tvoj brat je visok, a moj je jak.",
+   "en": "Your brother is tall, but mine is strong. (to a friend)",
+   "taps": "tvoj|brat|je|visok|a|moj|je|jak|||"
   }
  ],
  "exercises": [
@@ -812,7 +832,9 @@
     "Kako"
    ],
    "answers": [
-    "Kako se zove tvoj pas?"
+    "Kako se zove tvoj pas?",
+    "Kako se tvoj pas zove?",
+    "Kako ti se zove pas?"
    ],
    "explain": "tvoj is your to a friend, vaš politely or to several people, naš is our. They change like moj; naš and vaš take -e: naše more."
   },
@@ -845,7 +867,9 @@
    "kind": "translate",
    "en": "What's your dog's name? (to a friend)",
    "answers": [
-    "Kako se zove tvoj pas?"
+    "Kako se zove tvoj pas?",
+    "Kako se tvoj pas zove?",
+    "Kako ti se zove pas?"
    ],
    "explain": "tvoj is your to a friend, vaš politely or to several people, naš is our. They change like moj; naš and vaš take -e: naše more."
   },
@@ -2365,7 +2389,8 @@
    "kind": "translate",
    "en": "Our grandma lives on an island.",
    "answers": [
-    "Naša baka živi na otoku."
+    "Naša baka živi na otoku.",
+    "Naša baka stanuje na otoku."
    ],
    "explain": "tvoj is your to a friend, vaš politely or to several people, naš is our. They change like moj; naš and vaš take -e: naše more."
   },
@@ -2516,7 +2541,8 @@
    "kind": "translate",
    "en": "His sister lives in Split.",
    "answers": [
-    "Njegova sestra živi u Splitu."
+    "Njegova sestra živi u Splitu.",
+    "Njegova sestra stanuje u Splitu."
    ],
    "explain": "njegov is his, njezin her, njihov their. The ending goes with the thing, not the owner: njegova sestra, njezin brat."
   },
@@ -3116,7 +3142,8 @@
    "kind": "translate",
    "en": "Where is his phone?",
    "answers": [
-    "Gdje je njegov telefon?"
+    "Gdje je njegov telefon?",
+    "Gdje je njegov mobitel?"
    ],
    "explain": "njegov is his, njezin her, njihov their. The ending goes with the thing, not the owner: njegova sestra, njezin brat."
   },
@@ -4970,7 +4997,13 @@
     "Tražim telefon.",
     "Ja tražim svoj telefon.",
     "Ja tražim moj telefon.",
-    "Ja tražim telefon."
+    "Ja tražim telefon.",
+    "Tražim svoj mobitel.",
+    "Tražim moj mobitel.",
+    "Tražim mobitel.",
+    "Ja tražim svoj mobitel.",
+    "Ja tražim moj mobitel.",
+    "Ja tražim mobitel."
    ],
    "explain": "If it belongs to whoever is doing something, use svoj: Ana voli svog psa. Njezinog would be another woman's dog."
   },
@@ -5424,7 +5457,8 @@
    "kind": "translate",
    "en": "Ana's sister lives in Berlin.",
    "answers": [
-    "Anina sestra živi u Berlinu."
+    "Anina sestra živi u Berlinu.",
+    "Anina sestra stanuje u Berlinu."
    ],
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
   },
@@ -5725,7 +5759,9 @@
    "en": "Mom's bag is in the car.",
    "answers": [
     "Mamina torba je u autu.",
-    "Mamina je torba u autu."
+    "Mamina je torba u autu.",
+    "Mamina torba je u automobilu.",
+    "Mamina je torba u automobilu."
    ],
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
   },
@@ -5889,7 +5925,10 @@
    "kind": "translate",
    "en": "Whose dog is that?",
    "answers": [
-    "Čiji je to pas?"
+    "Čiji je to pas?",
+    "Čiji je taj pas?",
+    "Čiji je ono pas?",
+    "Čiji je onaj pas?"
    ],
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
   },
@@ -6675,7 +6714,8 @@
    "kind": "translate",
    "en": "That's Ivan's jacket.",
    "answers": [
-    "To je Ivanova jakna."
+    "To je Ivanova jakna.",
+    "Ono je Ivanova jakna."
    ],
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
   },
@@ -7266,7 +7306,8 @@
    "kind": "translate",
    "en": "The money is in Ivan's car.",
    "answers": [
-    "Novac je u Ivanovom autu."
+    "Novac je u Ivanovom autu.",
+    "Novac je u Ivanovom automobilu."
    ],
    "explain": "Possessives change like adjectives: našu kuću, tvog brata, u našoj kući, u Ivanovom autu."
   },
@@ -8761,7 +8802,11 @@
     "Idemo"
    ],
    "answers": [
-    "Idemo u Aninu kuću."
+    "Idemo u Aninu kuću.",
+    "Idemo Ani.",
+    "Idemo k Ani.",
+    "Idemo kod Ane.",
+    "Idemo Ani kući."
    ],
    "explain": "Possessives change like adjectives: našu kuću, tvog brata, u našoj kući, u Ivanovom autu."
   },
@@ -8796,7 +8841,15 @@
    "en": "We're going to Ana's house.",
    "answers": [
     "Idemo u Aninu kuću.",
-    "Mi idemo u Aninu kuću."
+    "Idemo Ani.",
+    "Idemo k Ani.",
+    "Idemo kod Ane.",
+    "Idemo Ani kući.",
+    "Mi idemo u Aninu kuću.",
+    "Mi idemo Ani.",
+    "Mi idemo k Ani.",
+    "Mi idemo kod Ane.",
+    "Mi idemo Ani kući."
    ],
    "explain": "Possessives change like adjectives: našu kuću, tvog brata, u našoj kući, u Ivanovom autu."
   },
@@ -9238,7 +9291,8 @@
     "je"
    ],
    "answers": [
-    "Goranov brat je sličan Goranu."
+    "Goranov brat je sličan Goranu.",
+    "Goranov je brat sličan Goranu."
    ],
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
   },
@@ -9275,7 +9329,8 @@
    "kind": "translate",
    "en": "Goran's brother is like Goran.",
    "answers": [
-    "Goranov brat je sličan Goranu."
+    "Goranov brat je sličan Goranu.",
+    "Goranov je brat sličan Goranu."
    ],
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
   },
@@ -9306,6 +9361,431 @@
     "Goranov brat je sličan Goranu"
    ],
    "explain": "Names in -a make -in, all others -ov: Anin pas, Ivanova kuća. It works for family too: bakin, bratov."
+  },
+  {
+   "points": [
+    "ec19.his-her"
+   ],
+   "sentence": "ec19.s57",
+   "extra": true,
+   "id": "ec19.s57.meaning",
+   "kind": "meaning",
+   "prompt": "Njegov auto je spor, ali brzo vozi.",
+   "options": [
+    "Her car is fast, but she drives fast.",
+    "His car is slow, but he drives fast.",
+    "Her car is slow, but she drives fast."
+   ],
+   "answer": "His car is slow, but he drives fast.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec19.his-her"
+   ],
+   "sentence": "ec19.s57",
+   "extra": true,
+   "id": "ec19.s57.pick",
+   "kind": "pickForm",
+   "prompt": "___ auto je spor, ali brzo vozi.",
+   "en": "His car is slow, but he drives fast.",
+   "options": [
+    "Njegov",
+    "Njezin",
+    "Njegova"
+   ],
+   "answer": "Njegov",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec19.his-her"
+   ],
+   "sentence": "ec19.s57",
+   "extra": true,
+   "id": "ec19.s57.fill",
+   "kind": "fill",
+   "prompt": "___ auto je spor, ali brzo vozi.",
+   "en": "His car is slow, but he drives fast.",
+   "hint": "njegov",
+   "answer": "Njegov",
+   "answers": [
+    "Njegov auto je spor, ali brzo vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec19.his-her"
+   ],
+   "sentence": "ec19.s57",
+   "extra": true,
+   "id": "ec19.s57.spot",
+   "kind": "spot",
+   "prompt": "Njezin auto je spor, ali brzo vozi.",
+   "en": "His car is slow, but he drives fast.",
+   "tiles": [
+    "Njezin",
+    "auto",
+    "je",
+    "spor",
+    "ali",
+    "brzo",
+    "vozi"
+   ],
+   "answer": "Njezin",
+   "answers": [
+    "Njegov auto je spor, ali brzo vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec19.his-her"
+   ],
+   "sentence": "ec19.s57",
+   "extra": true,
+   "id": "ec19.s57.build",
+   "kind": "build",
+   "en": "His car is slow, but he drives fast.",
+   "tiles": [
+    "brzo",
+    "auto",
+    "spor",
+    "je",
+    "ali",
+    "vozi",
+    "Njegov",
+    "Njezin"
+   ],
+   "answers": [
+    "Njegov auto je spor, ali brzo vozi.",
+    "Njegov je auto spor, ali brzo vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec19.his-her"
+   ],
+   "sentence": "ec19.s57",
+   "extra": true,
+   "id": "ec19.s57.hear",
+   "kind": "hear",
+   "tiles": [
+    "je",
+    "vozi",
+    "Njegov",
+    "spor",
+    "brzo",
+    "auto",
+    "Njezin",
+    "ali"
+   ],
+   "answers": [
+    "Njegov auto je spor, ali brzo vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec19.his-her"
+   ],
+   "sentence": "ec19.s57",
+   "extra": true,
+   "id": "ec19.s57.translate",
+   "kind": "translate",
+   "en": "His car is slow, but he drives fast.",
+   "answers": [
+    "Njegov auto je spor, ali brzo vozi.",
+    "Njegov je auto spor, ali brzo vozi.",
+    "Njegov automobil je spor, ali brzo vozi.",
+    "Njegov je automobil spor, ali brzo vozi.",
+    "Njegov auto je spor, a brzo vozi.",
+    "Njegov je auto spor, a brzo vozi.",
+    "Njegov automobil je spor, a brzo vozi.",
+    "Njegov je automobil spor, a brzo vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec19.his-her"
+   ],
+   "sentence": "ec19.s57",
+   "extra": true,
+   "id": "ec19.s57.speak",
+   "kind": "speak",
+   "answers": [
+    "Njegov auto je spor ali brzo vozi"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s58",
+   "extra": true,
+   "id": "ec19.s58.meaning",
+   "kind": "meaning",
+   "prompt": "Naš susjed ne spava jer naš pas pjeva.",
+   "options": [
+    "Our dog isn't asleep because our neighbour is singing.",
+    "Our neighbour isn't asleep because our dog is singing.",
+    "Our neighbour isn't asleep because our dog is dancing."
+   ],
+   "answer": "Our neighbour isn't asleep because our dog is singing.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s58",
+   "extra": true,
+   "id": "ec19.s58.pick",
+   "kind": "pickForm",
+   "prompt": "Naš susjed ne spava ___ naš pas pjeva.",
+   "en": "Our neighbour isn't asleep because our dog is singing.",
+   "options": [
+    "ali",
+    "jer",
+    "ili"
+   ],
+   "answer": "jer",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s58",
+   "extra": true,
+   "id": "ec19.s58.fill",
+   "kind": "fill",
+   "prompt": "Naš susjed ne spava ___ naš pas pjeva.",
+   "en": "Our neighbour isn't asleep because our dog is singing.",
+   "answer": "jer",
+   "answers": [
+    "Naš susjed ne spava jer naš pas pjeva."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s58",
+   "extra": true,
+   "id": "ec19.s58.spot",
+   "kind": "spot",
+   "prompt": "Naš susjed ne spava ali naš pas pjeva.",
+   "en": "Our neighbour isn't asleep because our dog is singing.",
+   "tiles": [
+    "Naš",
+    "susjed",
+    "ne",
+    "spava",
+    "ali",
+    "naš",
+    "pas",
+    "pjeva"
+   ],
+   "answer": "ali",
+   "answers": [
+    "Naš susjed ne spava jer naš pas pjeva."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s58",
+   "extra": true,
+   "id": "ec19.s58.build",
+   "kind": "build",
+   "en": "Our neighbour isn't asleep because our dog is singing.",
+   "tiles": [
+    "Naš",
+    "pjeva",
+    "pas",
+    "ne",
+    "spava",
+    "naš",
+    "susjed",
+    "ali",
+    "jer"
+   ],
+   "answers": [
+    "Naš susjed ne spava jer naš pas pjeva."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s58",
+   "extra": true,
+   "id": "ec19.s58.translate",
+   "kind": "translate",
+   "en": "Our neighbour isn't asleep because our dog is singing.",
+   "answers": [
+    "Naš susjed ne spava jer naš pas pjeva.",
+    "Naš susjed ne spava zato što naš pas pjeva."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s58",
+   "extra": true,
+   "id": "ec19.s58.speak",
+   "kind": "speak",
+   "answers": [
+    "Naš susjed ne spava jer naš pas pjeva"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s60",
+   "extra": true,
+   "id": "ec19.s60.meaning",
+   "kind": "meaning",
+   "prompt": "Tvoj brat je visok, a moj je jak.",
+   "options": [
+    "Your brother is strong, but mine is tall. (to a friend)",
+    "Your brother is weak, but mine is tall. (to a friend)",
+    "Your brother is tall, but mine is strong. (to a friend)"
+   ],
+   "answer": "Your brother is tall, but mine is strong. (to a friend)",
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s60",
+   "extra": true,
+   "id": "ec19.s60.pick",
+   "kind": "pickForm",
+   "prompt": "___ brat je visok, a moj je jak.",
+   "en": "Your brother is tall, but mine is strong. (to a friend)",
+   "options": [
+    "Vaš",
+    "Tvoj",
+    "Tvoja"
+   ],
+   "answer": "Tvoj",
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s60",
+   "extra": true,
+   "id": "ec19.s60.fill",
+   "kind": "fill",
+   "prompt": "___ brat je visok, a moj je jak.",
+   "en": "Your brother is tall, but mine is strong. (to a friend)",
+   "hint": "tvoj",
+   "answer": "Tvoj",
+   "answers": [
+    "Tvoj brat je visok, a moj je jak."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s60",
+   "extra": true,
+   "id": "ec19.s60.spot",
+   "kind": "spot",
+   "prompt": "Tvoja brat je visok, a moj je jak.",
+   "en": "Your brother is tall, but mine is strong. (to a friend)",
+   "tiles": [
+    "Tvoja",
+    "brat",
+    "je",
+    "visok",
+    "a",
+    "moj",
+    "je",
+    "jak"
+   ],
+   "answer": "Tvoja",
+   "answers": [
+    "Tvoj brat je visok, a moj je jak."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s60",
+   "extra": true,
+   "id": "ec19.s60.build",
+   "kind": "build",
+   "en": "Your brother is tall, but mine is strong. (to a friend)",
+   "tiles": [
+    "a",
+    "je",
+    "visok",
+    "moj",
+    "jak",
+    "Tvoj",
+    "je",
+    "Tvoja",
+    "brat"
+   ],
+   "answers": [
+    "Tvoj brat je visok, a moj je jak.",
+    "Tvoj je brat visok, a moj je jak."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s60",
+   "extra": true,
+   "id": "ec19.s60.translate",
+   "kind": "translate",
+   "en": "Your brother is tall, but mine is strong. (to a friend)",
+   "answers": [
+    "Tvoj brat je visok, a moj je jak.",
+    "Tvoj je brat visok, a moj je jak.",
+    "Tvoj brat je visok, ali je moj jak.",
+    "Tvoj brat je visok, ali moj je jak.",
+    "Tvoj je brat visok, ali je moj jak.",
+    "Tvoj je brat visok, ali moj je jak."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec19.your-our"
+   ],
+   "sentence": "ec19.s60",
+   "extra": true,
+   "id": "ec19.s60.speak",
+   "kind": "speak",
+   "answers": [
+    "Tvoj brat je visok a moj je jak"
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
   }
  ],
  "forms": {
@@ -10331,6 +10811,40 @@
     "masc or neut DL"
    ]
   ],
+  "jak": [
+   [
+    "jak",
+    "masc"
+   ],
+   [
+    "jaka",
+    "fem"
+   ],
+   [
+    "jaki",
+    "masc before a noun, or plural (men or mixed)"
+   ],
+   [
+    "jaku",
+    "fem A"
+   ],
+   [
+    "jakog",
+    "A, male person or animal"
+   ],
+   [
+    "jake",
+    "plural (only women)"
+   ],
+   [
+    "jakoj",
+    "fem DL"
+   ],
+   [
+    "jakom",
+    "masc or neut DL"
+   ]
+  ],
   "hladan": [
    [
     "hladan",
@@ -10442,6 +10956,44 @@
    ],
    [
     "crvenom",
+    "masc or neut DL"
+   ]
+  ],
+  "brz": [
+   [
+    "brz",
+    "masc"
+   ],
+   [
+    "brza",
+    "fem"
+   ],
+   [
+    "brzo",
+    "neut"
+   ],
+   [
+    "brzi",
+    "masc before a noun, or plural (men or mixed)"
+   ],
+   [
+    "brzu",
+    "fem A"
+   ],
+   [
+    "brzog",
+    "A, male person or animal"
+   ],
+   [
+    "brze",
+    "plural (only women)"
+   ],
+   [
+    "brzoj",
+    "fem DL"
+   ],
+   [
+    "brzom",
     "masc or neut DL"
    ]
   ],
@@ -10573,6 +11125,44 @@
    [
     "stanu",
     "DL sg"
+   ]
+  ],
+  "moj": [
+   [
+    "moj",
+    "masc"
+   ],
+   [
+    "moja",
+    "fem"
+   ],
+   [
+    "moje",
+    "neut"
+   ],
+   [
+    "moju",
+    "fem A"
+   ],
+   [
+    "mog",
+    "A, male person or animal"
+   ],
+   [
+    "mojeg",
+    "A, male person or animal"
+   ],
+   [
+    "mojoj",
+    "fem DL"
+   ],
+   [
+    "mom",
+    "masc or neut DL"
+   ],
+   [
+    "mojem",
+    "masc or neut DL"
    ]
   ],
   "telefon": [
@@ -11592,13 +12182,6 @@
    "en": "Grandma's"
   },
   {
-   "form": "selu",
-   "lemma": "selo",
-   "en": "village",
-   "g": "n",
-   "pic": "houses"
-  },
-  {
    "form": "goranov",
    "lemma": "Goranov",
    "en": "a name"
@@ -11622,6 +12205,7 @@
    "form": "adresu",
    "lemma": "adresa",
    "en": "address",
+   "stress": 3,
    "g": "f"
   }
  ],

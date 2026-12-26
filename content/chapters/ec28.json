@@ -9,11 +9,11 @@
   {
    "id": "ec28.who-did",
    "title": "Who was here? Tko je bio ovdje?",
-   "rule": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?",
+   "rule": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?",
    "teach": [
     {
      "text": [
-      "When you ask **tko**, you don't know if it was a man or a woman. Croatian plays it simple and always takes the *he* form:"
+      "When you ask **tko**, you don't know yet if it was a man or a woman. The verb always takes the ending for a man, **-o**, even if everybody expects a woman:"
      ],
      "table": [
       [
@@ -38,7 +38,7 @@
     },
     {
      "text": [
-      "**što** is an *it*, so the verb ends in **-lo**: Što je **bilo** na stolu?"
+      "**što** is neuter, so with *what* the verb ends in **-lo**:"
      ],
      "table": [
       [
@@ -72,7 +72,7 @@
    "teach": [
     {
      "text": [
-      "**tko** changes like any noun. You've met all three forms, so here they are side by side:"
+      "**tko** changes its case like a noun, and it takes the case of the answer. That's **tko** for the nominative, **koga** for the accusative and **kome** for DL:"
      ],
      "table": [
       [
@@ -104,7 +104,7 @@
     },
     {
      "text": [
-      "With kod, od, za and zbog, the little word goes first and **koga** follows. No splitting as in *Who is it from?*"
+      "**koga** is also the genitive, so you need it after kod, od and zbog. They always stand right before it. English can leave them until the end, as in *Who is it from?* Croatian can't:"
      ],
      "table": [
       [
@@ -133,11 +133,11 @@
   {
    "id": "ec28.of-what",
    "title": "What are you afraid of? čega",
-   "rule": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?",
+   "rule": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?",
    "teach": [
     {
      "text": [
-      "After od, zbog and bojati se you need the of-form. For people that's koga, for things it's **čega**:"
+      "The genitive of što is **čega**. Use it with everything that takes the genitive, like od, zbog and bojati se. For people, it's koga:"
      ],
      "table": [
       [
@@ -158,7 +158,7 @@
        "Zbog što?"
       ],
       "answer": "Zbog čega?",
-      "explain": "zbog takes the of-form: zbog **čega**. It's a common way to ask why."
+      "explain": "zbog takes the genitive: zbog **čega**. It's a common way to ask why."
      }
     }
    ],
@@ -171,7 +171,7 @@
    "teach": [
     {
      "text": [
-      "You see someone fiddling with something. Add **to** right after the question word:"
+      "*Što radiš?* can also mean *What do you do for a living?* If you mean **right now**, add **to** right after the question word:"
      ],
      "table": [
       [
@@ -195,7 +195,7 @@
     },
     {
      "text": [
-      "If you have no idea what's going on: **Što se događa?** The verb is **događati se**, to happen."
+      "**događati se** is *to happen*, always with se. If you have no idea what's going on, ask **Što se događa?**"
      ],
      "question": {
       "prompt": "*What's happening outside?* Što ___ događa vani?",
@@ -218,7 +218,7 @@
    "teach": [
     {
      "text": [
-      "You can't decide. Put **da** after the question word, then the verb as usual:"
+      "To ask for advice, put **da** right after the question word. The verb stays in the present. It's like *should* in English:"
      ],
      "table": [
       [
@@ -242,7 +242,7 @@
     },
     {
      "text": [
-      "For yes or no, start with **da**: **Da dolazim sutra?** Should I come tomorrow? This da has nothing to do with *yes*."
+      "For a yes-or-no question, **da** comes first: **Da dolazim sutra?** Should I come tomorrow? This da doesn't mean *yes* here, it only asks for advice."
      ],
      "question": {
       "prompt": "*Da kuham kavu?*",
@@ -263,7 +263,7 @@
   "title": "Who and what",
   "paragraphs": [
    "The question word has the form of the answer: Koga čekaš? Anu. Kome pišeš? Ani.",
-   "In the past, tko takes the he-form (Tko je pjevao?) and što the it-form (Što je bilo?).",
+   "In the past, tko takes the masculine form (Tko je pjevao?) and što the neuter one (Što je bilo?).",
    "Prepositions go in front: Od koga je pismo? Od čega je stol?",
    "to after the question word means right now: Što to radiš?",
    "da asks for advice: Što da radim? Da čekamo?",
@@ -277,22 +277,22 @@
    ],
    "rows": [
     [
-     "who does it",
+     "N: who does it",
      "tko",
      "što"
     ],
     [
-     "whom, what",
+     "A: whom, what",
      "koga",
      "što"
     ],
     [
-     "to whom",
+     "DL: to whom",
      "kome",
      "čemu"
     ],
     [
-     "of, from",
+     "G: of, from",
      "koga",
      "čega"
     ]
@@ -336,11 +336,11 @@
   {
    "id": "ec28.s4",
    "hr": "Tko je jeo moj kolač?",
-   "en": "Who ate my cake?",
+   "en": "Who's been eating my cake?",
    "senses": {
     "je": "je³"
    },
-   "taps": "tko|jeo|moj|kolač"
+   "taps": "tko+je³||jeo|moj|kolač"
   },
   {
    "id": "ec28.s5",
@@ -647,6 +647,30 @@
     "ti": "ti²"
    },
    "taps": "da²||pomažem|ti²|||"
+  },
+  {
+   "id": "ec28.s44",
+   "hr": "Što da kuham, juhu ili ribu?",
+   "en": "What should I cook, soup or fish?",
+   "senses": {
+    "da": "da²"
+   },
+   "taps": "što|da²||kuham|juhu|ili|ribu"
+  },
+  {
+   "id": "ec28.s45",
+   "hr": "Da čekamo ili da idemo doma?",
+   "en": "Should we wait or go home?",
+   "senses": {
+    "da": "da²"
+   },
+   "taps": "da²||čekamo|ili|idemo|doma"
+  },
+  {
+   "id": "ec28.s47",
+   "hr": "Čega se bojiš, psa ili mačke?",
+   "en": "What are you afraid of, the dog or the cat? (to a friend)",
+   "taps": "čega|||bojiš+se|||psa|ili||mačke|||"
   }
  ],
  "exercises": [
@@ -664,7 +688,7 @@
     "Who was here?"
    ],
    "answer": "Who was here?",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -681,7 +705,7 @@
     "bilo"
    ],
    "answer": "bio",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -697,7 +721,7 @@
    "answers": [
     "Tko je bio ovdje?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -718,7 +742,7 @@
    "answers": [
     "Tko je bio ovdje?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -736,9 +760,10 @@
     "Tko"
    ],
    "answers": [
-    "Tko je bio ovdje?"
+    "Tko je bio ovdje?",
+    "Tko je ovdje bio?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -757,7 +782,7 @@
    "answers": [
     "Tko je bio ovdje?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -768,9 +793,12 @@
    "kind": "translate",
    "en": "Who was here?",
    "answers": [
-    "Tko je bio ovdje?"
+    "Tko je bio ovdje?",
+    "Tko je ovdje bio?",
+    "Tko je bio tu?",
+    "Tko je tu bio?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -782,7 +810,7 @@
    "answers": [
     "Tko je bio ovdje?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -794,7 +822,7 @@
    "answers": [
     "Tko je bio ovdje"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -810,7 +838,7 @@
     "Who was singing?"
    ],
    "answer": "Who was singing?",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -827,7 +855,7 @@
     "Koga"
    ],
    "answer": "Tko",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -842,7 +870,7 @@
    "answers": [
     "Tko je pjevao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -862,7 +890,7 @@
    "answers": [
     "Tko je pjevao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -882,7 +910,7 @@
    "answers": [
     "Tko je pjevao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -901,7 +929,7 @@
    "answers": [
     "Tko je pjevao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -914,7 +942,7 @@
    "answers": [
     "Tko je pjevao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -926,7 +954,7 @@
    "answers": [
     "Tko je pjevao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -938,7 +966,7 @@
    "answers": [
     "Tko je pjevao"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -954,7 +982,7 @@
     "Who was Ana waiting for?"
    ],
    "answer": "Who was waiting for Ana?",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -971,7 +999,7 @@
     "čekao"
    ],
    "answer": "čekao",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -987,7 +1015,7 @@
    "answers": [
     "Tko je čekao Anu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1008,7 +1036,7 @@
    "answers": [
     "Tko je čekao Anu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1028,7 +1056,7 @@
    "answers": [
     "Tko je čekao Anu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1047,7 +1075,7 @@
    "answers": [
     "Tko je čekao Anu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1060,7 +1088,7 @@
    "answers": [
     "Tko je čekao Anu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1072,7 +1100,7 @@
    "answers": [
     "Tko je čekao Anu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1084,7 +1112,7 @@
    "answers": [
     "Tko je čekao Anu"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1095,12 +1123,12 @@
    "kind": "meaning",
    "prompt": "Tko je jeo moj kolač?",
    "options": [
-    "Who ate my cake?",
-    "Who was singing?",
-    "Who was dancing?"
+    "Who's been eating my cake?",
+    "Who's singing there?",
+    "Who's dancing there?"
    ],
-   "answer": "Who ate my cake?",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "answer": "Who's been eating my cake?",
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1110,14 +1138,14 @@
    "id": "ec28.s4.pick",
    "kind": "pickForm",
    "prompt": "Tko je ___ moj kolač?",
-   "en": "Who ate my cake?",
+   "en": "Who's been eating my cake?",
    "options": [
     "jeo",
     "jela",
     "jede"
    ],
    "answer": "jeo",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1127,13 +1155,13 @@
    "id": "ec28.s4.fill",
    "kind": "fill",
    "prompt": "Tko je ___ moj kolač?",
-   "en": "Who ate my cake?",
+   "en": "Who's been eating my cake?",
    "hint": "jesti (jede)",
    "answer": "jeo",
    "answers": [
     "Tko je jeo moj kolač?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1143,7 +1171,7 @@
    "id": "ec28.s4.spot",
    "kind": "spot",
    "prompt": "Tko je jela moj kolač?",
-   "en": "Who ate my cake?",
+   "en": "Who's been eating my cake?",
    "tiles": [
     "Tko",
     "je",
@@ -1155,7 +1183,7 @@
    "answers": [
     "Tko je jeo moj kolač?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1164,7 +1192,7 @@
    "sentence": "ec28.s4",
    "id": "ec28.s4.build",
    "kind": "build",
-   "en": "Who ate my cake?",
+   "en": "Who's been eating my cake?",
    "tiles": [
     "je",
     "jeo",
@@ -1177,7 +1205,7 @@
     "Tko je jeo moj kolač?",
     "Tko je jeo moju tortu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1197,7 +1225,7 @@
    "answers": [
     "Tko je jeo moj kolač?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1206,12 +1234,12 @@
    "sentence": "ec28.s4",
    "id": "ec28.s4.translate",
    "kind": "translate",
-   "en": "Who ate my cake?",
+   "en": "Who's been eating my cake?",
    "answers": [
     "Tko je jeo moj kolač?",
     "Tko je jeo moju tortu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1223,7 +1251,7 @@
    "answers": [
     "Tko je jeo moj kolač?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1235,7 +1263,7 @@
    "answers": [
     "Tko je jeo moj kolač"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1252,7 +1280,7 @@
     "Who was dancing?"
    ],
    "answer": "What was that?",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1270,7 +1298,7 @@
     "bilo"
    ],
    "answer": "bilo",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1287,7 +1315,7 @@
    "answers": [
     "Što je to bilo?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1309,7 +1337,7 @@
    "answers": [
     "Što je to bilo?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1330,7 +1358,7 @@
    "answers": [
     "Što je to bilo?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1350,7 +1378,7 @@
    "answers": [
     "Što je to bilo?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1363,9 +1391,11 @@
    "en": "What was that?",
    "answers": [
     "Što je to bilo?",
-    "Šta je to bilo?"
+    "Šta je to bilo?",
+    "Što je ono bilo?",
+    "Šta je ono bilo?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1378,7 +1408,7 @@
    "answers": [
     "Što je to bilo?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1391,7 +1421,7 @@
    "answers": [
     "Što je to bilo"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1408,7 +1438,7 @@
     "What was on the table?"
    ],
    "answer": "What was on the table?",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1426,7 +1456,7 @@
     "bilo"
    ],
    "answer": "bilo",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1443,7 +1473,7 @@
    "answers": [
     "Što je bilo na stolu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1466,7 +1496,7 @@
    "answers": [
     "Što je bilo na stolu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1488,7 +1518,7 @@
    "answers": [
     "Što je bilo na stolu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1509,7 +1539,7 @@
    "answers": [
     "Što je bilo na stolu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1524,7 +1554,7 @@
     "Što je bilo na stolu?",
     "Šta je bilo na stolu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1537,7 +1567,7 @@
    "answers": [
     "Što je bilo na stolu?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1550,7 +1580,7 @@
    "answers": [
     "Što je bilo na stolu"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1567,7 +1597,7 @@
     "What are you crying about? (to a friend)"
    ],
    "answer": "What was hurting? (to a friend)",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1585,7 +1615,7 @@
     "boljelo"
    ],
    "answer": "boljelo",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1602,7 +1632,7 @@
    "answers": [
     "Što te je boljelo?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1624,7 +1654,7 @@
    "answers": [
     "Što te je boljelo?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1645,7 +1675,7 @@
    "answers": [
     "Što te je boljelo?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1665,7 +1695,7 @@
    "answers": [
     "Što te je boljelo?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1678,9 +1708,11 @@
    "en": "What was hurting? (to a friend)",
    "answers": [
     "Što te je boljelo?",
-    "Šta te je boljelo?"
+    "Šta te je boljelo?",
+    "Što te boljelo?",
+    "Šta te boljelo?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1693,7 +1725,7 @@
    "answers": [
     "Što te je boljelo?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -1706,7 +1738,7 @@
    "answers": [
     "Što te je boljelo"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -2211,7 +2243,8 @@
    "en": "Who did you write to? (to a man)",
    "answer": "Kome",
    "answers": [
-    "Kome si pisao?"
+    "Kome si pisao?",
+    "Komu si pisao?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -2231,7 +2264,8 @@
    ],
    "answer": "Koga",
    "answers": [
-    "Kome si pisao?"
+    "Kome si pisao?",
+    "Komu si pisao?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -2283,7 +2317,8 @@
    "kind": "translate",
    "en": "Who did you write to? (to a man)",
    "answers": [
-    "Kome si pisao?"
+    "Kome si pisao?",
+    "Komu si pisao?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -2355,7 +2390,8 @@
    "en": "Who are you helping? (to a friend)",
    "answer": "Kome",
    "answers": [
-    "Kome pomažeš?"
+    "Kome pomažeš?",
+    "Komu pomažeš?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -2374,7 +2410,8 @@
    ],
    "answer": "Koga",
    "answers": [
-    "Kome pomažeš?"
+    "Kome pomažeš?",
+    "Komu pomažeš?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -2424,7 +2461,8 @@
    "kind": "translate",
    "en": "Who are you helping? (to a friend)",
    "answers": [
-    "Kome pomažeš?"
+    "Kome pomažeš?",
+    "Komu pomažeš?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -2579,7 +2617,8 @@
    "kind": "translate",
    "en": "Who is that letter from?",
    "answers": [
-    "Od koga je to pismo?"
+    "Od koga je to pismo?",
+    "Od koga je ono pismo?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -3087,12 +3126,12 @@
    "kind": "meaning",
    "prompt": "Čega se bojiš?",
    "options": [
-    "What are you reading there? (to a friend)",
+    "What are you afraid of, the dog or the cat? (to a friend)",
     "Who is afraid of you? (to a friend)",
     "What are you afraid of? (to a friend)"
    ],
    "answer": "What are you afraid of? (to a friend)",
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3109,7 +3148,7 @@
     "Što"
    ],
    "answer": "Čega",
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3124,7 +3163,7 @@
    "answers": [
     "Čega se bojiš?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3144,7 +3183,7 @@
    "answers": [
     "Čega se bojiš?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3164,7 +3203,7 @@
    "answers": [
     "Čega se bojiš?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3183,7 +3222,7 @@
    "answers": [
     "Čega se bojiš?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3196,7 +3235,7 @@
    "answers": [
     "Čega se bojiš?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3208,7 +3247,7 @@
    "answers": [
     "Čega se bojiš?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3220,7 +3259,7 @@
    "answers": [
     "Čega se bojiš"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3236,7 +3275,7 @@
     "Who is this salad from?"
    ],
    "answer": "What is this soup made of?",
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3253,7 +3292,7 @@
     "što"
    ],
    "answer": "čega",
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3268,7 +3307,7 @@
    "answers": [
     "Od čega je ova juha?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3290,7 +3329,7 @@
    "answers": [
     "Od čega je ova juha?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3311,7 +3350,7 @@
    "answers": [
     "Od čega je ova juha?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3331,7 +3370,7 @@
    "answers": [
     "Od čega je ova juha?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3344,7 +3383,7 @@
    "answers": [
     "Od čega je ova juha?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3356,7 +3395,7 @@
    "answers": [
     "Od čega je ova juha?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3368,7 +3407,7 @@
    "answers": [
     "Od čega je ova juha"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3384,7 +3423,7 @@
     "What is that table made of?"
    ],
    "answer": "What is that table made of?",
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3401,7 +3440,7 @@
     "Za"
    ],
    "answer": "Od",
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3416,7 +3455,7 @@
    "answers": [
     "Od čega je taj stol?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3438,7 +3477,7 @@
    "answers": [
     "Od čega je taj stol?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3459,7 +3498,7 @@
    "answers": [
     "Od čega je taj stol?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3479,7 +3518,7 @@
    "answers": [
     "Od čega je taj stol?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3490,9 +3529,10 @@
    "kind": "translate",
    "en": "What is that table made of?",
    "answers": [
-    "Od čega je taj stol?"
+    "Od čega je taj stol?",
+    "Od čega je onaj stol?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3504,7 +3544,7 @@
    "answers": [
     "Od čega je taj stol?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3516,7 +3556,7 @@
    "answers": [
     "Od čega je taj stol"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3532,7 +3572,7 @@
     "What are you crying about? (to a friend)"
    ],
    "answer": "What are you crying about? (to a friend)",
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3549,7 +3589,7 @@
     "što"
    ],
    "answer": "čega",
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3564,7 +3604,7 @@
    "answers": [
     "Zbog čega plačeš?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3584,7 +3624,7 @@
    "answers": [
     "Zbog čega plačeš?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3602,9 +3642,10 @@
     "čega"
    ],
    "answers": [
-    "Zbog čega plačeš?"
+    "Zbog čega plačeš?",
+    "Zašto plačeš?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3623,7 +3664,7 @@
    "answers": [
     "Zbog čega plačeš?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3634,9 +3675,10 @@
    "kind": "translate",
    "en": "What are you crying about? (to a friend)",
    "answers": [
-    "Zbog čega plačeš?"
+    "Zbog čega plačeš?",
+    "Zašto plačeš?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3648,7 +3690,7 @@
    "answers": [
     "Zbog čega plačeš?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -3660,7 +3702,7 @@
    "answers": [
     "Zbog čega plačeš"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -4541,7 +4583,11 @@
     "Što se ovdje događa?",
     "Što se događa ovdje?",
     "Šta se ovdje događa?",
-    "Šta se događa ovdje?"
+    "Šta se događa ovdje?",
+    "Što se tu događa?",
+    "Što se događa tu?",
+    "Šta se tu događa?",
+    "Šta se događa tu?"
    ],
    "explain": "A little to after the question word means there, right now: Što to radiš? And Što se događa? is what's going on?"
   },
@@ -5039,8 +5085,8 @@
    "prompt": "Što da radim?",
    "options": [
     "What should I do?",
-    "Should I come tomorrow?",
-    "Should I come today?"
+    "What should I cook, soup or fish?",
+    "What should I cook, fruit or fish?"
    ],
    "answer": "What should I do?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
@@ -5804,7 +5850,7 @@
     "Who was helping you? (to a friend)"
    ],
    "answer": "Who was helping you? (to a friend)",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -5821,7 +5867,7 @@
     "te"
    ],
    "answer": "ti",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -5837,7 +5883,7 @@
    "answers": [
     "Tko ti je pomagao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -5859,7 +5905,7 @@
    "answers": [
     "Tko ti je pomagao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -5880,7 +5926,7 @@
    "answers": [
     "Tko ti je pomagao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -5900,7 +5946,7 @@
    "answers": [
     "Tko ti je pomagao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -5914,7 +5960,7 @@
    "answers": [
     "Tko ti je pomagao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -5927,7 +5973,7 @@
    "answers": [
     "Tko ti je pomagao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -5940,7 +5986,7 @@
    "answers": [
     "Tko ti je pomagao"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -5957,7 +6003,7 @@
     "Who saw Ana?"
    ],
    "answer": "Who didn't sleep?",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -5974,7 +6020,7 @@
     "spavao"
    ],
    "answer": "spavao",
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -5991,7 +6037,7 @@
    "answers": [
     "Tko nije spavao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -6012,7 +6058,7 @@
    "answers": [
     "Tko nije spavao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -6033,7 +6079,7 @@
    "answers": [
     "Tko nije spavao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -6053,7 +6099,7 @@
    "answers": [
     "Tko nije spavao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -6067,7 +6113,7 @@
    "answers": [
     "Tko nije spavao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -6080,7 +6126,7 @@
    "answers": [
     "Tko nije spavao?"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -6093,7 +6139,7 @@
    "answers": [
     "Tko nije spavao"
    ],
-   "explain": "In the past, tko takes the he-form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
+   "explain": "In the past, tko takes the masculine form and što the form in -lo: Tko je čekao? Što je bilo na stolu?"
   },
   {
    "points": [
@@ -6306,7 +6352,8 @@
    "en": "Who are you sending that letter to? (to a friend)",
    "answer": "Kome",
    "answers": [
-    "Kome šalješ to pismo?"
+    "Kome šalješ to pismo?",
+    "Komu šalješ to pismo?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -6328,7 +6375,8 @@
    ],
    "answer": "Koga",
    "answers": [
-    "Kome šalješ to pismo?"
+    "Kome šalješ to pismo?",
+    "Komu šalješ to pismo?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -6383,7 +6431,10 @@
    "kind": "translate",
    "en": "Who are you sending that letter to? (to a friend)",
    "answers": [
-    "Kome šalješ to pismo?"
+    "Kome šalješ to pismo?",
+    "Komu šalješ to pismo?",
+    "Kome šalješ ono pismo?",
+    "Komu šalješ ono pismo?"
    ],
    "explain": "The question word takes the form the answer will have: Koga čekaš? Anu. Kome pišeš? Ani. Kod koga? Kod Ane."
   },
@@ -6428,7 +6479,7 @@
     "Who is afraid of Fleka?"
    ],
    "answer": "What is Fleka afraid of?",
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -6445,7 +6496,7 @@
     "Čega"
    ],
    "answer": "Čega",
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -6461,7 +6512,7 @@
    "answers": [
     "Čega se Fleka boji?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -6483,7 +6534,7 @@
    "answers": [
     "Čega se Fleka boji?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -6505,7 +6556,7 @@
     "Čega se Fleka boji?",
     "Čega se boji Fleka?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -6525,7 +6576,7 @@
    "answers": [
     "Čega se Fleka boji?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -6540,7 +6591,7 @@
     "Čega se Fleka boji?",
     "Čega se boji Fleka?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -6553,7 +6604,7 @@
    "answers": [
     "Čega se Fleka boji?"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -6566,7 +6617,7 @@
    "answers": [
     "Čega se Fleka boji"
    ],
-   "explain": "što has an of-form too: čega. Čega se bojiš? Od čega je ova juha?"
+   "explain": "The genitive of što is čega. Čega se bojiš? Od čega je ova juha?"
   },
   {
    "points": [
@@ -7165,6 +7216,474 @@
     "Da ti pomažem"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.meaning",
+   "kind": "meaning",
+   "prompt": "Što da kuham, juhu ili ribu?",
+   "options": [
+    "What am I cooking, soup or fish?",
+    "What should I cook, soup or fish?",
+    "What should I cook, fruit or fish?"
+   ],
+   "answer": "What should I cook, soup or fish?",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.pick",
+   "kind": "pickForm",
+   "prompt": "Što da ___, juhu ili ribu?",
+   "en": "What should I cook, soup or fish?",
+   "options": [
+    "kuha",
+    "kuham",
+    "kuhati"
+   ],
+   "answer": "kuham",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.fill",
+   "kind": "fill",
+   "prompt": "Što da ___, juhu ili ribu?",
+   "en": "What should I cook, soup or fish?",
+   "hint": "kuhati",
+   "answer": "kuham",
+   "answers": [
+    "Što da kuham, juhu ili ribu?",
+    "Što da skuham, juhu ili ribu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.spot",
+   "kind": "spot",
+   "prompt": "Što da kuhati, juhu ili ribu?",
+   "en": "What should I cook, soup or fish?",
+   "tiles": [
+    "Što",
+    "da",
+    "kuhati",
+    "juhu",
+    "ili",
+    "ribu"
+   ],
+   "answer": "kuhati",
+   "answers": [
+    "Što da kuham, juhu ili ribu?",
+    "Što da skuham, juhu ili ribu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.build",
+   "kind": "build",
+   "en": "What should I cook, soup or fish?",
+   "tiles": [
+    "da",
+    "juhu",
+    "Što",
+    "kuhati",
+    "kuham",
+    "ili",
+    "ribu"
+   ],
+   "answers": [
+    "Što da kuham, juhu ili ribu?",
+    "Što da kuham, ribu ili juhu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.hear",
+   "kind": "hear",
+   "tiles": [
+    "Što",
+    "kuhati",
+    "kuham",
+    "da",
+    "ili",
+    "juhu",
+    "ribu"
+   ],
+   "answers": [
+    "Što da kuham, juhu ili ribu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.translate",
+   "kind": "translate",
+   "en": "What should I cook, soup or fish?",
+   "answers": [
+    "Što da kuham, juhu ili ribu?",
+    "Što da kuham, ribu ili juhu?",
+    "Što da skuham, juhu ili ribu?",
+    "Šta da kuham, juhu ili ribu?",
+    "Šta da kuham, ribu ili juhu?",
+    "Šta da skuham, juhu ili ribu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s44",
+   "extra": true,
+   "id": "ec28.s44.speak",
+   "kind": "speak",
+   "answers": [
+    "Što da kuham juhu ili ribu"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.meaning",
+   "kind": "meaning",
+   "prompt": "Da čekamo ili da idemo doma?",
+   "options": [
+    "What should I cook, soup or fish?",
+    "What should I cook, fruit or fish?",
+    "Should we wait or go home?"
+   ],
+   "answer": "Should we wait or go home?",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.pick",
+   "kind": "pickForm",
+   "prompt": "Da čekamo ili da ___ doma?",
+   "en": "Should we wait or go home?",
+   "options": [
+    "ići",
+    "idem",
+    "idemo"
+   ],
+   "answer": "idemo",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.fill",
+   "kind": "fill",
+   "prompt": "Da čekamo ili da ___ doma?",
+   "en": "Should we wait or go home?",
+   "hint": "ići (ide)",
+   "answer": "idemo",
+   "answers": [
+    "Da čekamo ili da idemo doma?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.spot",
+   "kind": "spot",
+   "prompt": "Da čekamo ili da ići doma?",
+   "en": "Should we wait or go home?",
+   "tiles": [
+    "Da",
+    "čekamo",
+    "ili",
+    "da",
+    "ići",
+    "doma"
+   ],
+   "answer": "ići",
+   "answers": [
+    "Da čekamo ili da idemo doma?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.build",
+   "kind": "build",
+   "en": "Should we wait or go home?",
+   "tiles": [
+    "ili",
+    "Da",
+    "ići",
+    "doma",
+    "čekamo",
+    "idemo",
+    "da"
+   ],
+   "answers": [
+    "Da čekamo ili da idemo doma?",
+    "Da idemo doma ili da čekamo?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.hear",
+   "kind": "hear",
+   "tiles": [
+    "idemo",
+    "da",
+    "ili",
+    "čekamo",
+    "Da",
+    "ići",
+    "doma"
+   ],
+   "answers": [
+    "Da čekamo ili da idemo doma?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.translate",
+   "kind": "translate",
+   "en": "Should we wait or go home?",
+   "answers": [
+    "Da čekamo ili da idemo doma?",
+    "Da čekamo ili idemo doma?",
+    "Da čekamo ili da idemo kući?",
+    "Da idemo doma ili da čekamo?",
+    "Da čekamo ili idemo kući?",
+    "Da idemo kući ili da čekamo?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.should"
+   ],
+   "sentence": "ec28.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec28.s45.speak",
+   "kind": "speak",
+   "answers": [
+    "Da čekamo ili da idemo doma"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.meaning",
+   "kind": "meaning",
+   "prompt": "Čega se bojiš, psa ili mačke?",
+   "options": [
+    "What are you crying about? (to a friend)",
+    "What are you afraid of, the dog or the cat? (to a friend)",
+    "What are you laughing about? (to a friend)"
+   ],
+   "answer": "What are you afraid of, the dog or the cat? (to a friend)",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.pick",
+   "kind": "pickForm",
+   "prompt": "___ se bojiš, psa ili mačke?",
+   "en": "What are you afraid of, the dog or the cat? (to a friend)",
+   "options": [
+    "Čega",
+    "Što",
+    "Kome"
+   ],
+   "answer": "Čega",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.fill",
+   "kind": "fill",
+   "prompt": "___ se bojiš, psa ili mačke?",
+   "en": "What are you afraid of, the dog or the cat? (to a friend)",
+   "answer": "Čega",
+   "answers": [
+    "Čega se bojiš, psa ili mačke?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.spot",
+   "kind": "spot",
+   "prompt": "Što se bojiš, psa ili mačke?",
+   "en": "What are you afraid of, the dog or the cat? (to a friend)",
+   "tiles": [
+    "Što",
+    "se",
+    "bojiš",
+    "psa",
+    "ili",
+    "mačke"
+   ],
+   "answer": "Što",
+   "answers": [
+    "Čega se bojiš, psa ili mačke?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.build",
+   "kind": "build",
+   "en": "What are you afraid of, the dog or the cat? (to a friend)",
+   "tiles": [
+    "Što",
+    "psa",
+    "Čega",
+    "ili",
+    "mačke",
+    "se",
+    "bojiš"
+   ],
+   "answers": [
+    "Čega se bojiš, psa ili mačke?",
+    "Čega se bojiš, mačke ili psa?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.hear",
+   "kind": "hear",
+   "tiles": [
+    "mačke",
+    "Čega",
+    "se",
+    "Što",
+    "bojiš",
+    "ili",
+    "psa"
+   ],
+   "answers": [
+    "Čega se bojiš, psa ili mačke?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.translate",
+   "kind": "translate",
+   "en": "What are you afraid of, the dog or the cat? (to a friend)",
+   "answers": [
+    "Čega se bojiš, psa ili mačke?",
+    "Čega se bojiš, mačke ili psa?",
+    "Čega se ti bojiš, psa ili mačke?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec28.of-what"
+   ],
+   "sentence": "ec28.s47",
+   "extra": true,
+   "id": "ec28.s47.speak",
+   "kind": "speak",
+   "answers": [
+    "Čega se bojiš psa ili mačke"
+   ],
+   "explain": "**ili** is *or*."
   }
  ],
  "forms": {
@@ -7576,6 +8095,28 @@
     "N/A pl"
    ]
   ],
+  "riba": [
+   [
+    "riba",
+    "N sg"
+   ],
+   [
+    "ribu",
+    "A sg"
+   ],
+   [
+    "ribe",
+    "G sg"
+   ],
+   [
+    "ribi",
+    "DL sg"
+   ],
+   [
+    "ribe",
+    "N/A pl"
+   ]
+  ],
   "Ana": [
    [
     "Ana",
@@ -7888,6 +8429,28 @@
    [
     "stolu",
     "DL sg"
+   ]
+  ],
+  "mačka": [
+   [
+    "mačka",
+    "N sg"
+   ],
+   [
+    "mačku",
+    "A sg"
+   ],
+   [
+    "mačke",
+    "G sg"
+   ],
+   [
+    "mački",
+    "DL sg"
+   ],
+   [
+    "mačke",
+    "N/A pl"
    ]
   ],
   "biti": [
@@ -8499,7 +9062,7 @@
   {
    "form": "čega",
    "lemma": "čega",
-   "en": "what (of-form)"
+   "en": "what (genitive)"
   },
   {
    "form": "bojiš",
@@ -8525,13 +9088,15 @@
    "form": "događa",
    "lemma": "događati",
    "en": "to happen",
-   "show": "događati se (događa se)"
+   "show": "događati se (događa se)",
+   "stress": 3
   },
   {
    "form": "događalo",
    "lemma": "događati",
    "en": "to happen",
-   "show": "događati se (događa se)"
+   "show": "događati se (događa se)",
+   "stress": 3
   },
   {
    "form": "da²",
@@ -8548,7 +9113,8 @@
    "form": "pomagao",
    "lemma": "pomagati",
    "en": "to help",
-   "show": "pomagati (pomaže)"
+   "show": "pomagati (pomaže)",
+   "stress": 3
   },
   {
    "form": "šalješ",
@@ -8587,7 +9153,7 @@
  "writing": [
   {
    "id": "ec28.w1",
-   "task": "Your cake has disappeared. Ask who was in the kitchen and who ate it.",
+   "task": "Someone has been at your cake. Ask who was in the kitchen and who was eating it.",
    "hint": [
     "Tko je",
     "-o"
@@ -8613,12 +9179,12 @@
  ],
  "story": {
   "title": "Tko je jeo ribu?",
-  "en": "Who ate the fish?",
+  "en": "Who's been eating the fish?",
   "lines": [
    {
     "id": "ec28.story1",
     "hr": "Tko je jeo moju ribu?",
-    "en": "Who ate my fish?",
+    "en": "Who's been eating my fish?",
     "senses": {
      "je": "je³"
     },
@@ -8691,7 +9257,7 @@
     "en": "A cat! Whose cat is that?",
     "who": "ivan",
     "ask": {
-     "prompt": "Who might have eaten the fish?",
+     "prompt": "Who might have been at the fish?",
      "options": [
       "Ivan",
       "a cat"

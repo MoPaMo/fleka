@@ -53,6 +53,8 @@ public struct Attempt: Sendable, Equatable {
     public let right: Bool
     public var seconds: Int
     public var hint: Bool
+    /// You opened the rule's card before you answered.
+    public var openedRule = false
     public var findings: [Finding]
     /// Everything a right answer here shows you can do.
     public var tested: Set<String>
@@ -313,6 +315,24 @@ public enum Blame {
             }
         }
         return out
+    }
+
+    /// The first question on each rule, which shows what you remembered; from then on, the lesson helps. `knew` is false if you
+    /// had to open the rule's card. Rules an error had nothing to do with are left out.
+    static func firstTries(_ attempts: [Attempt]) -> [String: (knew: Bool, mode: PracticeMode)] {
+        var out: [String: (knew: Bool, mode: PracticeMode)] = [:]
+        for attempt in attempts where attempt.exercise.mode != .speak && attempt.exercise.type != .picture {
+            let points = attempt.exercise.points ?? []
+            for point in attempt.right ? points : Array(blamed(attempt)) where out[point] == nil {
+                out[point] = (attempt.right && !(attempt.openedRule && point == points.first), attempt.exercise.mode)
+            }
+        }
+        return out
+    }
+
+    /// Rules you got right with their card open.
+    static func helped(_ attempts: [Attempt]) -> Set<String> {
+        Set(attempts.filter { $0.openedRule && $0.right }.compactMap { $0.exercise.points?.first })
     }
 
     static func blamed(_ attempt: Attempt) -> Set<String> {

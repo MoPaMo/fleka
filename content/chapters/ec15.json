@@ -9,11 +9,12 @@
   {
    "id": "ec15.where-u",
    "title": "In Zagreb, at the cinema: -u",
-   "rule": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu.",
+   "rule": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu.",
    "teach": [
     {
      "text": [
-      "You know how to go somewhere. And once you're there?"
+      "*Going* to a place takes u and the accusative. **Being** there takes u and a new case, the **dative/locative**, DL for short.",
+      "In DL, nouns that end in a consonant add **-u**:"
      ],
      "table": [
       [
@@ -33,13 +34,13 @@
        "park"
       ],
       "answer": "parku",
-      "explain": "She isn't on her way, she's there already. So park gets an -u. Easy Croatian calls this form DL."
+      "explain": "She isn't on her way, she's there already. So it's DL: park**u**."
      },
      "compare": "Ich gehe **ins** Kino, ich bin **im** Kino: German switches from accusative to dative, and so does Croatian."
     },
     {
      "text": [
-      "Nouns in **-o** and **-e** swap their ending for the same **-u**:"
+      "Nouns in **-o** and **-e** drop that letter and take the same **-u**:"
      ],
      "table": [
       [
@@ -62,8 +63,8 @@
       "prompt": "*jezero* is a lake. Riba je u ___.",
       "en": "The fish is in the lake.",
       "options": [
-       "jezero",
-       "jezeru"
+       "jezeru",
+       "jezero"
       ],
       "answer": "jezeru",
       "explain": "jezero loses its -o and takes -u."
@@ -76,11 +77,11 @@
   {
    "id": "ec15.where-i",
    "title": "At school, in the kitchen: -i",
-   "rule": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi.",
+   "rule": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi.",
    "teach": [
     {
      "text": [
-      "And the nouns in **-a**?"
+      "In DL, nouns in **-a** change it to **-i**. So the last letter tells you if Ana is still on her way (-u) or there already (-i):"
      ],
      "table": [
       [
@@ -96,17 +97,17 @@
       "prompt": "*kuhinja* is a kitchen. Mama kuha u ___.",
       "en": "Mom is cooking in the kitchen.",
       "options": [
-       "kuhinju",
-       "kuhinji"
+       "kuhinji",
+       "kuhinju"
       ],
       "answer": "kuhinji",
-      "explain": "She's there, not on her way: -a becomes -i."
+      "explain": "She's there, not on her way. So it's DL: kuhinj**i**."
      },
      "compare": "in **die** Schule, in **der** Schule."
     },
     {
      "text": [
-      "**k** and **g** don't get along with that -i. Look what they turn into:"
+      "Two letters change before this -i. **k** becomes **c**, and **g** becomes **z**:"
      ],
      "table": [
       [
@@ -125,11 +126,49 @@
      "question": {
       "prompt": "*slika* is a picture. In the picture: na ___.",
       "options": [
-       "slici",
-       "sliki"
+       "sliki",
+       "slici"
       ],
       "answer": "slici",
       "explain": "-ka becomes -ci, and -ga becomes -zi."
+     },
+     "bite": 2
+    },
+    {
+     "text": [
+      "That's all of DL for a single thing. Nouns in **-a** and all other feminine nouns take **-i**. The rest take **-u**:"
+     ],
+     "title": "All the DL endings",
+     "table": [
+      [
+       "ends in -a",
+       "**-i**",
+       "škola → škol**i**"
+      ],
+      [
+       "feminine without -a",
+       "add **-i**",
+       "ljubav → ljubav**i**"
+      ],
+      [
+       "ends in a consonant",
+       "add **-u**",
+       "Zagreb → Zagreb**u**"
+      ],
+      [
+       "ends in -o or -e",
+       "**-u**",
+       "kino → kin**u**"
+      ]
+     ],
+     "question": {
+      "prompt": "*obitelj* is feminine without -a. *In the family*: u ___.",
+      "options": [
+       "obitelji",
+       "obitelju"
+      ],
+      "answer": "obitelji",
+      "explain": "All feminine nouns end in -i in DL, with or without an -a."
      },
      "bite": 2
     }
@@ -143,7 +182,7 @@
    "teach": [
     {
      "text": [
-      "The places that took **na** keep it. Only the ending changes:"
+      "A place that takes **na** for going there keeps its na for being there. Only the case changes, from accusative to DL:"
      ],
      "table": [
       [
@@ -158,8 +197,8 @@
      "question": {
       "prompt": "Ivan is standing in the square. Ivan je ___ trgu.",
       "options": [
-       "na",
-       "u"
+       "u",
+       "na"
       ],
       "answer": "na",
       "explain": "Going there was na trg, so being there is na trgu."
@@ -167,7 +206,7 @@
     },
     {
      "text": [
-      "It's the same with everything you go to do:"
+      "It's the same with everything you go to do. You go *na posao*, and then you're *na poslu*:"
      ],
      "table": [
       [
@@ -201,7 +240,7 @@
     },
     {
      "text": [
-      "**na** is also simply *on*: on the table, on TV, on the phone. Only pictures may surprise you:"
+      "**na** with DL also means *on*, as in on the table, on TV or on the phone. Only pictures are different from English. In Croatian, you're **on** a picture:"
      ],
      "table": [
       [
@@ -220,8 +259,8 @@
      "question": {
       "prompt": "*The cat is on the table.*",
       "options": [
-       "Mačka je na stolu.",
-       "Mačka je na stol."
+       "Mačka je na stol.",
+       "Mačka je na stolu."
       ],
       "answer": "Mačka je na stolu.",
       "explain": "It's lying there, so: na stolu."
@@ -239,7 +278,7 @@
    "teach": [
     {
      "text": [
-      "You know **kamo**. For the place where something *is*, ask **gdje**:"
+      "Croatian has two words for *where*. **kamo** asks where someone is *going*, and the answer stands in the accusative. **gdje** asks where someone *is*, and the answer stands in DL:"
      ],
      "table": [
       [
@@ -293,11 +332,11 @@
   {
    "id": "ec15.go-or-be",
    "title": "Going there, or there already?",
-   "rule": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam.",
+   "rule": "Going there takes the accusative, being there DL: Idem u školu. U školi sam.",
    "teach": [
     {
      "text": [
-      "**sam** wants the second place, and *u školi* counts as one piece:"
+      "**sam** goes second. But u never leaves its noun, so *u školi* counts as **one** piece, and sam comes after it:"
      ],
      "table": [
       [
@@ -321,7 +360,7 @@
     },
     {
      "text": [
-      "Now both together. Ask yourself: is somebody on the move, or there already?"
+      "u and na go with both cases, and the meaning decides which. On the move, it's the **accusative**. There already, it's **DL**:"
      ],
      "table": [
       [
@@ -341,7 +380,7 @@
        "more"
       ],
       "answer": "more",
-      "explain": "She's on her way: the object form."
+      "explain": "She's on her way, so it's the accusative: na more."
      },
      "compare": "**Wohin?** In die Schule. **Wo?** In der Schule. The same question decides it.",
      "bite": 2
@@ -353,7 +392,7 @@
  "tip": {
   "title": "Places",
   "paragraphs": [
-   "Going somewhere takes u or na and the object form. Being somewhere takes u or na and a new form, which Easy Croatian calls DL.",
+   "Going somewhere takes u or na and the accusative. Being somewhere takes u or na and the dative/locative, DL for short.",
    "Nouns in a consonant, -o or -e end in -u: u Zagrebu, u kinu. Nouns in -a end in -i: u školi. Feminine nouns without -a add -i: u ljubavi.",
    "Before that -i, k becomes c and g becomes z: Rijeka → u Rijeci, knjiga → u knjizi.",
    "Places and events that take na keep it: na moru, na plaži, na poslu. na is also on: na stolu.",
@@ -789,6 +828,24 @@
    "hr": "Idem u kuhinju, gladan sam.",
    "en": "I'm going to the kitchen, I'm hungry. (a man speaking)",
    "taps": "sam|idem|u||kuhinju||gladan|||"
+  },
+  {
+   "id": "ec15.s65",
+   "hr": "Ana živi u Zagrebu, ali radi u Rijeci.",
+   "en": "Ana lives in Zagreb, but she works in Rijeka.",
+   "taps": "|živi|u|zagrebu|ali||radi|u|rijeci"
+  },
+  {
+   "id": "ec15.s66",
+   "hr": "Ne idem na koncert jer sam na poslu.",
+   "en": "I'm not going to the concert because I'm at work.",
+   "taps": "|ne|idem|na||koncert|jer|sam|na|poslu"
+  },
+  {
+   "id": "ec15.s67",
+   "hr": "Mama je u kuhinji jer smo gladni.",
+   "en": "Mom is in the kitchen because we're hungry.",
+   "taps": "mama|je|u||kuhinji|jer|smo|gladni"
   }
  ],
  "exercises": [
@@ -806,7 +863,7 @@
     "Ana is in Zagreb."
    ],
    "answer": "Ana is in Zagreb.",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -823,7 +880,7 @@
     "Zagrebu"
    ],
    "answer": "Zagrebu",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -839,7 +896,7 @@
    "answers": [
     "Ana je u Zagrebu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -860,7 +917,7 @@
    "answers": [
     "Ana je u Zagrebu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -880,7 +937,7 @@
    "answers": [
     "Ana je u Zagrebu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -899,7 +956,7 @@
    "answers": [
     "Ana je u Zagrebu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -912,7 +969,7 @@
    "answers": [
     "Ana je u Zagrebu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -924,7 +981,7 @@
    "answers": [
     "Ana je u Zagrebu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -936,7 +993,7 @@
    "answers": [
     "Ana je u Zagrebu"
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -952,7 +1009,7 @@
     "Ivan is at the hotel."
    ],
    "answer": "Ivan is at the hotel.",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -968,7 +1025,7 @@
    "answers": [
     "Ivan je u hotelu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -985,7 +1042,7 @@
     "i"
    ],
    "answer": "u",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1005,7 +1062,7 @@
    "answers": [
     "Ivan je u hotelu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1024,7 +1081,7 @@
    "answers": [
     "Ivan je u hotelu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1037,7 +1094,7 @@
    "answers": [
     "Ivan je u hotelu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1049,7 +1106,7 @@
    "answers": [
     "Ivan je u hotelu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1061,7 +1118,7 @@
    "answers": [
     "Ivan je u hotelu"
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1077,7 +1134,7 @@
     "Grandma is standing in the park."
    ],
    "answer": "Grandma is sitting in the park.",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1094,7 +1151,7 @@
     "parka"
    ],
    "answer": "parku",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1110,7 +1167,7 @@
    "answers": [
     "Baka sjedi u parku."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1131,7 +1188,7 @@
    "answers": [
     "Baka sjedi u parku."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1151,7 +1208,7 @@
    "answers": [
     "Baka sjedi u parku."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1170,7 +1227,7 @@
    "answers": [
     "Baka sjedi u parku."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1183,7 +1240,7 @@
    "answers": [
     "Baka sjedi u parku."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1195,7 +1252,7 @@
    "answers": [
     "Baka sjedi u parku."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1207,7 +1264,7 @@
    "answers": [
     "Baka sjedi u parku"
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1223,7 +1280,7 @@
     "Goran works in a restaurant."
    ],
    "answer": "Goran works in a restaurant.",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1240,7 +1297,7 @@
     "restoran"
    ],
    "answer": "restoranu",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1256,7 +1313,7 @@
    "answers": [
     "Goran radi u restoranu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1277,7 +1334,7 @@
    "answers": [
     "Goran radi u restoranu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1297,7 +1354,7 @@
    "answers": [
     "Goran radi u restoranu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1316,7 +1373,7 @@
    "answers": [
     "Goran radi u restoranu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1329,7 +1386,7 @@
    "answers": [
     "Goran radi u restoranu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1341,7 +1398,7 @@
    "answers": [
     "Goran radi u restoranu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1353,7 +1410,7 @@
    "answers": [
     "Goran radi u restoranu"
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1369,7 +1426,7 @@
     "The phone is in my pocket."
    ],
    "answer": "The key is in my pocket.",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1386,7 +1443,7 @@
     "džep"
    ],
    "answer": "džepu",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1402,7 +1459,7 @@
    "answers": [
     "Ključ je u džepu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1423,7 +1480,7 @@
    "answers": [
     "Ključ je u džepu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1442,9 +1499,10 @@
    ],
    "answers": [
     "Ključ je u džepu.",
-    "Ključ je u mom džepu."
+    "Ključ je u mom džepu.",
+    "Ključ mi je u džepu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1463,7 +1521,7 @@
    "answers": [
     "Ključ je u džepu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1476,9 +1534,10 @@
    "answers": [
     "Ključ je u džepu.",
     "Ključ je u mom džepu.",
+    "Ključ mi je u džepu.",
     "Ključ je u mojem džepu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1490,7 +1549,7 @@
    "answers": [
     "Ključ je u džepu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1502,7 +1561,7 @@
    "answers": [
     "Ključ je u džepu"
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1519,7 +1578,7 @@
     "Ivan is going to the park."
    ],
    "answer": "Ivan is at the cinema.",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1537,7 +1596,7 @@
     "kino"
    ],
    "answer": "kinu",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1554,7 +1613,7 @@
    "answers": [
     "Ivan je u kinu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1576,7 +1635,7 @@
    "answers": [
     "Ivan je u kinu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1597,7 +1656,7 @@
    "answers": [
     "Ivan je u kinu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1617,7 +1676,7 @@
    "answers": [
     "Ivan je u kinu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1631,7 +1690,7 @@
    "answers": [
     "Ivan je u kinu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1644,7 +1703,7 @@
    "answers": [
     "Ivan je u kinu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1657,7 +1716,7 @@
    "answers": [
     "Ivan je u kinu"
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1674,7 +1733,7 @@
     "Ana is swimming in the lake."
    ],
    "answer": "Ana is swimming in the sea.",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1692,7 +1751,7 @@
     "mora"
    ],
    "answer": "moru",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1709,7 +1768,7 @@
    "answers": [
     "Ana pliva u moru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1731,7 +1790,7 @@
    "answers": [
     "Ana pliva u moru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1752,7 +1811,7 @@
    "answers": [
     "Ana pliva u moru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1772,7 +1831,7 @@
    "answers": [
     "Ana pliva u moru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1786,7 +1845,7 @@
    "answers": [
     "Ana pliva u moru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1799,7 +1858,7 @@
    "answers": [
     "Ana pliva u moru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1812,7 +1871,7 @@
    "answers": [
     "Ana pliva u moru"
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1829,7 +1888,7 @@
     "Ana lives in Zagreb."
    ],
    "answer": "The fish is in the lake.",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1847,7 +1906,7 @@
     "jezero"
    ],
    "answer": "jezeru",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1864,7 +1923,7 @@
    "answers": [
     "Riba je u jezeru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1886,7 +1945,7 @@
    "answers": [
     "Riba je u jezeru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1907,7 +1966,7 @@
    "answers": [
     "Riba je u jezeru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1927,7 +1986,7 @@
    "answers": [
     "Riba je u jezeru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1941,7 +2000,7 @@
    "answers": [
     "Riba je u jezeru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1954,7 +2013,7 @@
    "answers": [
     "Riba je u jezeru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1967,7 +2026,7 @@
    "answers": [
     "Riba je u jezeru"
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -1984,7 +2043,7 @@
     "The cat is sleeping on the table."
    ],
    "answer": "Fleka is sleeping in the car.",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -2002,7 +2061,7 @@
     "auta"
    ],
    "answer": "autu",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -2017,9 +2076,10 @@
    "hint": "auto",
    "answer": "autu",
    "answers": [
-    "Fleka spava u autu."
+    "Fleka spava u autu.",
+    "Fleka spava u automobilu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -2039,9 +2099,10 @@
    ],
    "answer": "auto",
    "answers": [
-    "Fleka spava u autu."
+    "Fleka spava u autu.",
+    "Fleka spava u automobilu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -2062,7 +2123,7 @@
    "answers": [
     "Fleka spava u autu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -2082,7 +2143,7 @@
    "answers": [
     "Fleka spava u autu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -2094,9 +2155,10 @@
    "kind": "translate",
    "en": "Fleka is sleeping in the car.",
    "answers": [
-    "Fleka spava u autu."
+    "Fleka spava u autu.",
+    "Fleka spava u automobilu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -2109,7 +2171,7 @@
    "answers": [
     "Fleka spava u autu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -2122,7 +2184,7 @@
    "answers": [
     "Fleka spava u autu"
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -2138,7 +2200,7 @@
     "Ana is going to the cinema."
    ],
    "answer": "Ana is at school.",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2155,7 +2217,7 @@
     "školu"
    ],
    "answer": "školi",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2171,7 +2233,7 @@
    "answers": [
     "Ana je u školi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2192,7 +2254,7 @@
    "answers": [
     "Ana je u školi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2212,7 +2274,7 @@
    "answers": [
     "Ana je u školi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2231,7 +2293,7 @@
    "answers": [
     "Ana je u školi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2244,7 +2306,7 @@
    "answers": [
     "Ana je u školi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2256,7 +2318,7 @@
    "answers": [
     "Ana je u školi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2268,7 +2330,7 @@
    "answers": [
     "Ana je u školi"
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2284,7 +2346,7 @@
     "Mom is cooking in the room."
    ],
    "answer": "Mom is cooking in the kitchen.",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2301,7 +2363,7 @@
     "kuhinja"
    ],
    "answer": "kuhinji",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2317,7 +2379,7 @@
    "answers": [
     "Mama kuha u kuhinji."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2338,7 +2400,7 @@
    "answers": [
     "Mama kuha u kuhinji."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2358,7 +2420,7 @@
    "answers": [
     "Mama kuha u kuhinji."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2377,7 +2439,7 @@
    "answers": [
     "Mama kuha u kuhinji."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2390,7 +2452,7 @@
    "answers": [
     "Mama kuha u kuhinji."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2402,7 +2464,7 @@
    "answers": [
     "Mama kuha u kuhinji."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2414,7 +2476,7 @@
    "answers": [
     "Mama kuha u kuhinji"
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2430,7 +2492,7 @@
     "Ivan is studying in his room."
    ],
    "answer": "Ivan is sleeping in his room.",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2446,7 +2508,7 @@
     "sobi"
    ],
    "answer": "sobi",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2462,7 +2524,7 @@
    "answers": [
     "Ivan spava u sobi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2483,7 +2545,7 @@
    "answers": [
     "Ivan spava u sobi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2504,7 +2566,7 @@
     "Ivan spava u sobi.",
     "Ivan spava u svojoj sobi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2523,7 +2585,7 @@
    "answers": [
     "Ivan spava u sobi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2537,7 +2599,7 @@
     "Ivan spava u sobi.",
     "Ivan spava u svojoj sobi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2549,7 +2611,7 @@
    "answers": [
     "Ivan spava u sobi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2561,7 +2623,7 @@
    "answers": [
     "Ivan spava u sobi"
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2577,7 +2639,7 @@
     "Grandma is going to the park."
    ],
    "answer": "Grandma is in the hospital.",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2593,7 +2655,7 @@
     "bolnici"
    ],
    "answer": "bolnici",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2609,7 +2671,7 @@
    "answers": [
     "Baka je u bolnici."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2630,7 +2692,7 @@
    "answers": [
     "Baka je u bolnici."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2650,7 +2712,7 @@
    "answers": [
     "Baka je u bolnici."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2669,7 +2731,7 @@
    "answers": [
     "Baka je u bolnici."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2682,7 +2744,7 @@
    "answers": [
     "Baka je u bolnici."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2694,7 +2756,7 @@
    "answers": [
     "Baka je u bolnici."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2706,7 +2768,7 @@
    "answers": [
     "Baka je u bolnici"
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2722,7 +2784,7 @@
     "The money is in the letter."
    ],
    "answer": "The book is in the bag.",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2738,7 +2800,7 @@
    "answers": [
     "Knjiga je u torbi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2755,7 +2817,7 @@
     "u"
    ],
    "answer": "i",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2775,7 +2837,7 @@
    "answers": [
     "Knjiga je u torbi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2794,7 +2856,7 @@
    "answers": [
     "Knjiga je u torbi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2807,7 +2869,7 @@
    "answers": [
     "Knjiga je u torbi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2819,7 +2881,7 @@
    "answers": [
     "Knjiga je u torbi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2831,7 +2893,7 @@
    "answers": [
     "Knjiga je u torbi"
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2848,7 +2910,7 @@
     "Ivana is in America."
    ],
    "answer": "Ana is in America.",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2866,7 +2928,7 @@
     "Ameriku"
    ],
    "answer": "Americi",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2883,7 +2945,7 @@
    "answers": [
     "Ana je u Americi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2905,7 +2967,7 @@
    "answers": [
     "Ana je u Americi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2926,7 +2988,7 @@
    "answers": [
     "Ana je u Americi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2946,7 +3008,7 @@
    "answers": [
     "Ana je u Americi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2960,7 +3022,7 @@
    "answers": [
     "Ana je u Americi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2973,7 +3035,7 @@
    "answers": [
     "Ana je u Americi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -2986,7 +3048,7 @@
    "answers": [
     "Ana je u Americi"
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3003,7 +3065,7 @@
     "The train is going to Rijeka."
    ],
    "answer": "The train is in Rijeka.",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3021,7 +3083,7 @@
     "Rijeku"
    ],
    "answer": "Rijeci",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3038,7 +3100,7 @@
    "answers": [
     "Vlak je u Rijeci."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3060,7 +3122,7 @@
    "answers": [
     "Vlak je u Rijeci."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3081,7 +3143,7 @@
    "answers": [
     "Vlak je u Rijeci."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3101,7 +3163,7 @@
    "answers": [
     "Vlak je u Rijeci."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3115,7 +3177,7 @@
    "answers": [
     "Vlak je u Rijeci."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3128,7 +3190,7 @@
    "answers": [
     "Vlak je u Rijeci."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3141,7 +3203,7 @@
    "answers": [
     "Vlak je u Rijeci"
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3158,7 +3220,7 @@
     "Ana is at a concert."
    ],
    "answer": "The money is in the book.",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3176,7 +3238,7 @@
     "knjigu"
    ],
    "answer": "knjizi",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3193,7 +3255,7 @@
    "answers": [
     "Novac je u knjizi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3215,7 +3277,7 @@
    "answers": [
     "Novac je u knjizi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3236,7 +3298,7 @@
    "answers": [
     "Novac je u knjizi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3256,7 +3318,7 @@
    "answers": [
     "Novac je u knjizi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3270,7 +3332,7 @@
    "answers": [
     "Novac je u knjizi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3283,7 +3345,7 @@
    "answers": [
     "Novac je u knjizi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3296,7 +3358,7 @@
    "answers": [
     "Novac je u knjizi"
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3313,7 +3375,7 @@
     "Goran works in Rijeka."
    ],
    "answer": "Goran works in Rijeka.",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3331,7 +3393,7 @@
     "Rijeku"
    ],
    "answer": "Rijeci",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3348,7 +3410,7 @@
    "answers": [
     "Goran radi u Rijeci."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3370,7 +3432,7 @@
    "answers": [
     "Goran radi u Rijeci."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3391,7 +3453,7 @@
    "answers": [
     "Goran radi u Rijeci."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3411,7 +3473,7 @@
    "answers": [
     "Goran radi u Rijeci."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3425,7 +3487,7 @@
    "answers": [
     "Goran radi u Rijeci."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3438,7 +3500,7 @@
    "answers": [
     "Goran radi u Rijeci."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -3451,7 +3513,7 @@
    "answers": [
     "Goran radi u Rijeci"
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -5841,7 +5903,8 @@
     "je"
    ],
    "answers": [
-    "Gdje je moj telefon?"
+    "Gdje je moj telefon?",
+    "Gdje mi je telefon?"
    ],
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
   },
@@ -5873,7 +5936,10 @@
    "kind": "translate",
    "en": "Where is my phone?",
    "answers": [
-    "Gdje je moj telefon?"
+    "Gdje je moj telefon?",
+    "Gdje mi je telefon?",
+    "Gdje je moj mobitel?",
+    "Gdje mi je mobitel?"
    ],
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
   },
@@ -6564,7 +6630,9 @@
    "en": "I live in Berlin.",
    "answers": [
     "Živim u Berlinu.",
-    "Ja živim u Berlinu."
+    "Ja živim u Berlinu.",
+    "Stanujem u Berlinu.",
+    "Ja stanujem u Berlinu."
    ],
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
   },
@@ -6718,7 +6786,8 @@
    "kind": "translate",
    "en": "Ana lives in Zagreb.",
    "answers": [
-    "Ana živi u Zagrebu."
+    "Ana živi u Zagrebu.",
+    "Ana stanuje u Zagrebu."
    ],
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
   },
@@ -6871,7 +6940,8 @@
    "kind": "translate",
    "en": "Grandma lives on an island.",
    "answers": [
-    "Baka živi na otoku."
+    "Baka živi na otoku.",
+    "Baka stanuje na otoku."
    ],
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
   },
@@ -6949,7 +7019,8 @@
    "hint": "živjeti (živi)",
    "answer": "Živimo",
    "answers": [
-    "Živimo u Splitu."
+    "Živimo u Splitu.",
+    "Stanujemo u Splitu."
    ],
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
   },
@@ -6970,7 +7041,8 @@
    ],
    "answer": "Živim",
    "answers": [
-    "Živimo u Splitu."
+    "Živimo u Splitu.",
+    "Stanujemo u Splitu."
    ],
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
   },
@@ -7026,7 +7098,9 @@
    "en": "We live in Split.",
    "answers": [
     "Živimo u Splitu.",
-    "Mi živimo u Splitu."
+    "Mi živimo u Splitu.",
+    "Stanujemo u Splitu.",
+    "Mi stanujemo u Splitu."
    ],
    "explain": "gdje asks where something is, kamo where it's going. živjeti (živi) is to live: Živim u Berlinu."
   },
@@ -7070,7 +7144,7 @@
     "She's going to school."
    ],
    "answer": "I'm at school.",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7086,7 +7160,7 @@
     "školi"
    ],
    "answer": "školi",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7102,7 +7176,7 @@
    "answers": [
     "U školi sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7122,7 +7196,7 @@
    "answers": [
     "U školi sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7143,7 +7217,7 @@
     "U školi sam.",
     "Ja sam u školi."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7162,7 +7236,7 @@
    "answers": [
     "U školi sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7176,7 +7250,7 @@
     "U školi sam.",
     "Ja sam u školi."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7188,7 +7262,7 @@
    "answers": [
     "U školi sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7200,7 +7274,7 @@
    "answers": [
     "U školi sam"
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7216,7 +7290,7 @@
     "I'm at work."
    ],
    "answer": "I'm at work.",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7232,7 +7306,7 @@
     "poslu"
    ],
    "answer": "poslu",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7248,7 +7322,7 @@
    "answers": [
     "Na poslu sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7268,7 +7342,7 @@
    "answers": [
     "Na poslu sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7289,7 +7363,7 @@
     "Na poslu sam.",
     "Ja sam na poslu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7308,7 +7382,7 @@
    "answers": [
     "Na poslu sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7322,7 +7396,7 @@
     "Na poslu sam.",
     "Ja sam na poslu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7334,7 +7408,7 @@
    "answers": [
     "Na poslu sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7346,7 +7420,7 @@
    "answers": [
     "Na poslu sam"
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7362,7 +7436,7 @@
     "We're at the seaside."
    ],
    "answer": "We're at the seaside.",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7378,7 +7452,7 @@
     "more"
    ],
    "answer": "moru",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7394,7 +7468,7 @@
    "answers": [
     "Na moru smo."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7414,7 +7488,7 @@
    "answers": [
     "Na moru smo."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7435,7 +7509,7 @@
     "Na moru smo.",
     "Mi smo na moru."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7454,7 +7528,7 @@
    "answers": [
     "Na moru smo."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7468,7 +7542,7 @@
     "Na moru smo.",
     "Mi smo na moru."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7480,7 +7554,7 @@
    "answers": [
     "Na moru smo."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7492,7 +7566,7 @@
    "answers": [
     "Na moru smo"
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7508,7 +7582,7 @@
     "We're going to the cinema."
    ],
    "answer": "We're at the cinema.",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7524,7 +7598,7 @@
     "kinu"
    ],
    "answer": "kinu",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7540,7 +7614,7 @@
    "answers": [
     "U kinu smo."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7560,7 +7634,7 @@
    "answers": [
     "U kinu smo."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7581,7 +7655,7 @@
     "U kinu smo.",
     "Mi smo u kinu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7600,7 +7674,7 @@
    "answers": [
     "U kinu smo."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7614,7 +7688,7 @@
     "U kinu smo.",
     "Mi smo u kinu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7626,7 +7700,7 @@
    "answers": [
     "U kinu smo."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7638,7 +7712,7 @@
    "answers": [
     "U kinu smo"
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7654,7 +7728,7 @@
     "She's still at the beach."
    ],
    "answer": "I'm already at the beach.",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7670,7 +7744,7 @@
     "plaži"
    ],
    "answer": "plaži",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7686,7 +7760,7 @@
    "answers": [
     "Već sam na plaži."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7707,7 +7781,7 @@
    "answers": [
     "Već sam na plaži."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7728,7 +7802,7 @@
     "Već sam na plaži.",
     "Ja sam već na plaži."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7747,7 +7821,7 @@
    "answers": [
     "Već sam na plaži."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7761,7 +7835,7 @@
     "Već sam na plaži.",
     "Ja sam već na plaži."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7773,7 +7847,7 @@
    "answers": [
     "Već sam na plaži."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7785,7 +7859,7 @@
    "answers": [
     "Već sam na plaži"
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7802,7 +7876,7 @@
     "I'm in Rijeka tomorrow."
    ],
    "answer": "We're going to Rijeka tomorrow.",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7819,7 +7893,7 @@
     "Rijeci"
    ],
    "answer": "Rijeku",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7836,7 +7910,7 @@
    "answers": [
     "Sutra idemo u Rijeku."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7858,7 +7932,7 @@
    "answers": [
     "Sutra idemo u Rijeku."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7880,7 +7954,7 @@
     "Sutra idemo u Rijeku.",
     "Idemo sutra u Rijeku."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7900,7 +7974,7 @@
    "answers": [
     "Sutra idemo u Rijeku."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7917,7 +7991,7 @@
     "Mi sutra idemo u Rijeku.",
     "Mi idemo sutra u Rijeku."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7930,7 +8004,7 @@
    "answers": [
     "Sutra idemo u Rijeku."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7943,7 +8017,7 @@
    "answers": [
     "Sutra idemo u Rijeku"
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7960,7 +8034,7 @@
     "I'm going to Split today."
    ],
    "answer": "I'm in Split today.",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7977,7 +8051,7 @@
     "Split"
    ],
    "answer": "Splitu",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -7994,7 +8068,7 @@
    "answers": [
     "Danas sam u Splitu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8016,7 +8090,7 @@
    "answers": [
     "Danas sam u Splitu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8039,7 +8113,7 @@
     "Ja sam danas u Splitu.",
     "U Splitu sam danas."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8059,7 +8133,7 @@
    "answers": [
     "Danas sam u Splitu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8076,7 +8150,7 @@
     "U Splitu sam danas.",
     "Ja sam u Splitu danas."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8089,7 +8163,7 @@
    "answers": [
     "Danas sam u Splitu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8102,7 +8176,7 @@
    "answers": [
     "Danas sam u Splitu"
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8119,7 +8193,7 @@
     "Ivan is in the hospital."
    ],
    "answer": "Ivan is going to the hospital.",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8136,7 +8210,7 @@
     "bolnici"
    ],
    "answer": "bolnicu",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8153,7 +8227,7 @@
    "answers": [
     "Ivan ide u bolnicu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8175,7 +8249,7 @@
    "answers": [
     "Ivan ide u bolnicu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8196,7 +8270,7 @@
    "answers": [
     "Ivan ide u bolnicu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8216,7 +8290,7 @@
    "answers": [
     "Ivan ide u bolnicu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8230,7 +8304,7 @@
    "answers": [
     "Ivan ide u bolnicu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8243,7 +8317,7 @@
    "answers": [
     "Ivan ide u bolnicu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8256,7 +8330,7 @@
    "answers": [
     "Ivan ide u bolnicu"
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8273,7 +8347,7 @@
     "Goran isn't at work anymore."
    ],
    "answer": "Goran isn't at work anymore.",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8290,7 +8364,7 @@
     "poslu"
    ],
    "answer": "poslu",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8307,7 +8381,7 @@
    "answers": [
     "Goran više nije na poslu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8330,7 +8404,7 @@
    "answers": [
     "Goran više nije na poslu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8352,7 +8426,7 @@
    "answers": [
     "Goran više nije na poslu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8373,7 +8447,7 @@
    "answers": [
     "Goran više nije na poslu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8387,7 +8461,7 @@
    "answers": [
     "Goran više nije na poslu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8400,7 +8474,7 @@
    "answers": [
     "Goran više nije na poslu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8413,7 +8487,7 @@
    "answers": [
     "Goran više nije na poslu"
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8430,7 +8504,7 @@
     "Mom is walking the car, Dad is in the car."
    ],
    "answer": "Dad is driving the car, Mom is in the car.",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8447,7 +8521,7 @@
     "auto"
    ],
    "answer": "autu",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8462,9 +8536,10 @@
    "hint": "auto",
    "answer": "autu",
    "answers": [
-    "Tata vozi auto, mama je u autu."
+    "Tata vozi auto, mama je u autu.",
+    "Tata vozi auto, mama je u automobilu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8489,7 +8564,7 @@
     "Tata vozi auto, mama je u autu.",
     "Tata vozi auto, a mama je u autu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8512,7 +8587,7 @@
    "answers": [
     "Tata vozi auto, mama je u autu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8527,9 +8602,13 @@
     "Tata vozi auto, mama je u autu.",
     "Tata vozi auto, a mama je u autu.",
     "Tata vozi automobil, mama je u autu.",
-    "Tata vozi automobil, a mama je u autu."
+    "Tata vozi automobil, a mama je u autu.",
+    "Tata vozi auto, mama je u automobilu.",
+    "Tata vozi auto, a mama je u automobilu.",
+    "Tata vozi automobil, mama je u automobilu.",
+    "Tata vozi automobil, a mama je u automobilu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -8547,7 +8626,7 @@
     "The cat is in the lake."
    ],
    "answer": "The dog is in the lake.",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8565,7 +8644,7 @@
     "jezero"
    ],
    "answer": "jezeru",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8583,7 +8662,7 @@
    "answers": [
     "Pas je u jezeru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8606,7 +8685,7 @@
    "answers": [
     "Pas je u jezeru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8628,7 +8707,7 @@
    "answers": [
     "Pas je u jezeru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8649,7 +8728,7 @@
    "answers": [
     "Pas je u jezeru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8664,7 +8743,7 @@
    "answers": [
     "Pas je u jezeru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8678,7 +8757,7 @@
    "answers": [
     "Pas je u jezeru."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8692,7 +8771,7 @@
    "answers": [
     "Pas je u jezeru"
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8710,7 +8789,7 @@
     "My key is in the car."
    ],
    "answer": "My key is in the car.",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8728,7 +8807,7 @@
     "auto"
    ],
    "answer": "autu",
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8744,9 +8823,10 @@
    "hint": "auto",
    "answer": "autu",
    "answers": [
-    "Moj ključ je u autu."
+    "Moj ključ je u autu.",
+    "Moj ključ je u automobilu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8768,9 +8848,10 @@
    ],
    "answer": "auto",
    "answers": [
-    "Moj ključ je u autu."
+    "Moj ključ je u autu.",
+    "Moj ključ je u automobilu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8791,9 +8872,10 @@
     "Moj"
    ],
    "answers": [
-    "Moj ključ je u autu."
+    "Moj ključ je u autu.",
+    "Moj je ključ u autu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8815,7 +8897,7 @@
    "answers": [
     "Moj ključ je u autu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8828,9 +8910,12 @@
    "kind": "translate",
    "en": "My key is in the car.",
    "answers": [
-    "Moj ključ je u autu."
+    "Moj ključ je u autu.",
+    "Moj je ključ u autu.",
+    "Moj ključ je u automobilu.",
+    "Moj je ključ u automobilu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8844,7 +8929,7 @@
    "answers": [
     "Moj ključ je u autu."
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -8858,7 +8943,7 @@
    "answers": [
     "Moj ključ je u autu"
    ],
-   "explain": "Where something is takes u plus a new form. Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
+   "explain": "Where something is takes u plus the dative/locative (DL). Nouns in a consonant, in -o or in -e end in -u there: u Zagrebu, u kinu."
   },
   {
    "points": [
@@ -9033,7 +9118,7 @@
     "My brother is in America."
    ],
    "answer": "My brother is in America.",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9051,7 +9136,7 @@
     "Americi"
    ],
    "answer": "Americi",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9069,7 +9154,7 @@
    "answers": [
     "Moj brat je u Americi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9093,7 +9178,7 @@
    "answers": [
     "Moj brat je u Americi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9114,9 +9199,10 @@
     "Ameriku"
    ],
    "answers": [
-    "Moj brat je u Americi."
+    "Moj brat je u Americi.",
+    "Moj je brat u Americi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9138,7 +9224,7 @@
    "answers": [
     "Moj brat je u Americi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9151,9 +9237,10 @@
    "kind": "translate",
    "en": "My brother is in America.",
    "answers": [
-    "Moj brat je u Americi."
+    "Moj brat je u Americi.",
+    "Moj je brat u Americi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9167,7 +9254,7 @@
    "answers": [
     "Moj brat je u Americi."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9181,7 +9268,7 @@
    "answers": [
     "Moj brat je u Americi"
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9198,7 +9285,7 @@
     "My dog isn't in the house."
    ],
    "answer": "My dog isn't in the house.",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9215,7 +9302,7 @@
     "kući"
    ],
    "answer": "kući",
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9232,7 +9319,7 @@
    "answers": [
     "Moj pas nije u kući."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9255,7 +9342,7 @@
    "answers": [
     "Moj pas nije u kući."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9277,7 +9364,7 @@
    "answers": [
     "Moj pas nije u kući."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9298,7 +9385,7 @@
    "answers": [
     "Moj pas nije u kući."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9312,7 +9399,7 @@
    "answers": [
     "Moj pas nije u kući."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9325,7 +9412,7 @@
    "answers": [
     "Moj pas nije u kući."
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -9338,7 +9425,7 @@
    "answers": [
     "Moj pas nije u kući"
    ],
-   "explain": "Nouns in -a end in -i there: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
+   "explain": "In DL, nouns in -a end in -i: u školi. Before that i, k turns into c and g into z: u Rijeci, u knjizi."
   },
   {
    "points": [
@@ -10130,7 +10217,7 @@
     "I'm already on the way."
    ],
    "answer": "We're still on the way.",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10148,7 +10235,7 @@
     "put"
    ],
    "answer": "putu",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10166,7 +10253,7 @@
    "answers": [
     "Još smo na putu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10189,7 +10276,7 @@
    "answers": [
     "Još smo na putu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10212,7 +10299,7 @@
     "Još smo na putu.",
     "Mi smo još na putu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10233,7 +10320,7 @@
    "answers": [
     "Još smo na putu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10251,7 +10338,7 @@
     "Još uvijek smo na putu.",
     "Mi smo još uvijek na putu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10265,7 +10352,7 @@
    "answers": [
     "Još smo na putu."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10279,7 +10366,7 @@
    "answers": [
     "Još smo na putu"
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10297,7 +10384,7 @@
     "I'm in the kitchen, I'm thirsty. (a man speaking)"
    ],
    "answer": "I'm going to the kitchen, I'm hungry. (a man speaking)",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10315,7 +10402,7 @@
     "kuhinji"
    ],
    "answer": "kuhinju",
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10333,7 +10420,7 @@
    "answers": [
     "Idem u kuhinju, gladan sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10357,7 +10444,7 @@
    "answers": [
     "Idem u kuhinju, gladan sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10380,7 +10467,7 @@
    "answers": [
     "Idem u kuhinju, gladan sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10402,7 +10489,7 @@
    "answers": [
     "Idem u kuhinju, gladan sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10418,7 +10505,7 @@
     "Idem u kuhinju, gladan sam.",
     "Ja idem u kuhinju, gladan sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10432,7 +10519,7 @@
    "answers": [
     "Idem u kuhinju, gladan sam."
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
   },
   {
    "points": [
@@ -10446,7 +10533,451 @@
    "answers": [
     "Idem u kuhinju gladan sam"
    ],
-   "explain": "Going there takes the object form, being there the -u or -i form: Idem u školu. U školi sam."
+   "explain": "Going there takes the accusative, being there DL: Idem u školu. U školi sam."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.meaning",
+   "kind": "meaning",
+   "prompt": "Ana živi u Zagrebu, ali radi u Rijeci.",
+   "options": [
+    "Ana lives in Split, but she works in Rijeka.",
+    "Ana works in Zagreb, but she lives in Rijeka.",
+    "Ana lives in Zagreb, but she works in Rijeka."
+   ],
+   "answer": "Ana lives in Zagreb, but she works in Rijeka.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.pick",
+   "kind": "pickForm",
+   "prompt": "Ana živi u Zagrebu, ali radi u ___.",
+   "en": "Ana lives in Zagreb, but she works in Rijeka.",
+   "options": [
+    "Rijeci",
+    "Rijeku",
+    "Rijeka"
+   ],
+   "answer": "Rijeci",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.fill",
+   "kind": "fill",
+   "prompt": "Ana živi u Zagrebu, ali radi u ___.",
+   "en": "Ana lives in Zagreb, but she works in Rijeka.",
+   "hint": "Rijeka",
+   "answer": "Rijeci",
+   "answers": [
+    "Ana živi u Zagrebu, ali radi u Rijeci."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.spot",
+   "kind": "spot",
+   "prompt": "Ana živi u Zagrebu, ali radi u Rijeku.",
+   "en": "Ana lives in Zagreb, but she works in Rijeka.",
+   "tiles": [
+    "Ana",
+    "živi",
+    "u",
+    "Zagrebu",
+    "ali",
+    "radi",
+    "u",
+    "Rijeku"
+   ],
+   "answer": "Rijeku",
+   "answers": [
+    "Ana živi u Zagrebu, ali radi u Rijeci."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.build",
+   "kind": "build",
+   "en": "Ana lives in Zagreb, but she works in Rijeka.",
+   "tiles": [
+    "Zagrebu",
+    "u",
+    "radi",
+    "Rijeci",
+    "živi",
+    "Rijeku",
+    "Ana",
+    "u",
+    "ali"
+   ],
+   "answers": [
+    "Ana živi u Zagrebu, ali radi u Rijeci."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.translate",
+   "kind": "translate",
+   "en": "Ana lives in Zagreb, but she works in Rijeka.",
+   "answers": [
+    "Ana živi u Zagrebu, ali radi u Rijeci.",
+    "Ana stanuje u Zagrebu, ali radi u Rijeci.",
+    "Ana živi u Zagrebu, a radi u Rijeci.",
+    "Ana stanuje u Zagrebu, a radi u Rijeci."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.gdje",
+    "ec15.where-i",
+    "ec15.where-u"
+   ],
+   "sentence": "ec15.s65",
+   "extra": true,
+   "id": "ec15.s65.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana živi u Zagrebu ali radi u Rijeci"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.meaning",
+   "kind": "meaning",
+   "prompt": "Ne idem na koncert jer sam na poslu.",
+   "options": [
+    "I'm not going to the concert because I'm at work.",
+    "She's not at work because I'm going to the concert.",
+    "I'm not at work because I'm going to the concert."
+   ],
+   "answer": "I'm not going to the concert because I'm at work.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.pick",
+   "kind": "pickForm",
+   "prompt": "Ne idem na ___ jer sam na poslu.",
+   "en": "I'm not going to the concert because I'm at work.",
+   "options": [
+    "koncert",
+    "koncertu"
+   ],
+   "answer": "koncert",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.fill",
+   "kind": "fill",
+   "prompt": "Ne idem na ___ jer sam na poslu.",
+   "en": "I'm not going to the concert because I'm at work.",
+   "hint": "koncert",
+   "answer": "koncert",
+   "answers": [
+    "Ne idem na koncert jer sam na poslu."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.spot",
+   "kind": "spot",
+   "prompt": "Ne idem na koncertu jer sam na poslu.",
+   "en": "I'm not going to the concert because I'm at work.",
+   "tiles": [
+    "Ne",
+    "idem",
+    "na",
+    "koncertu",
+    "jer",
+    "sam",
+    "na",
+    "poslu"
+   ],
+   "answer": "koncertu",
+   "answers": [
+    "Ne idem na koncert jer sam na poslu."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.build",
+   "kind": "build",
+   "en": "I'm not going to the concert because I'm at work.",
+   "tiles": [
+    "koncert",
+    "idem",
+    "jer",
+    "koncertu",
+    "poslu",
+    "na",
+    "sam",
+    "na",
+    "Ne"
+   ],
+   "answers": [
+    "Ne idem na koncert jer sam na poslu."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.translate",
+   "kind": "translate",
+   "en": "I'm not going to the concert because I'm at work.",
+   "answers": [
+    "Ne idem na koncert jer sam na poslu.",
+    "Ne idem na koncert jer sam ja na poslu.",
+    "Ja ne idem na koncert jer sam na poslu.",
+    "Ja ne idem na koncert jer sam ja na poslu.",
+    "Ne idem na koncert zato što sam na poslu.",
+    "Ne idem na koncert zato što sam ja na poslu.",
+    "Ja ne idem na koncert zato što sam na poslu.",
+    "Ja ne idem na koncert zato što sam ja na poslu."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.go-or-be",
+    "ec15.na-where"
+   ],
+   "sentence": "ec15.s66",
+   "extra": true,
+   "id": "ec15.s66.speak",
+   "kind": "speak",
+   "answers": [
+    "Ne idem na koncert jer sam na poslu"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.meaning",
+   "kind": "meaning",
+   "prompt": "Mama je u kuhinji jer smo gladni.",
+   "options": [
+    "Mom is in the kitchen because she's thirsty.",
+    "Mom is in the kitchen because she's hungry.",
+    "Mom is in the kitchen because we're hungry."
+   ],
+   "answer": "Mom is in the kitchen because we're hungry.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.pick",
+   "kind": "pickForm",
+   "prompt": "Mama je u ___ jer smo gladni.",
+   "en": "Mom is in the kitchen because we're hungry.",
+   "options": [
+    "kuhinji",
+    "kuhinja",
+    "kuhinju"
+   ],
+   "answer": "kuhinji",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.fill",
+   "kind": "fill",
+   "prompt": "Mama je u ___ jer smo gladni.",
+   "en": "Mom is in the kitchen because we're hungry.",
+   "hint": "kuhinja",
+   "answer": "kuhinji",
+   "answers": [
+    "Mama je u kuhinji jer smo gladni."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.spot",
+   "kind": "spot",
+   "prompt": "Mama je u kuhinju jer smo gladni.",
+   "en": "Mom is in the kitchen because we're hungry.",
+   "tiles": [
+    "Mama",
+    "je",
+    "u",
+    "kuhinju",
+    "jer",
+    "smo",
+    "gladni"
+   ],
+   "answer": "kuhinju",
+   "answers": [
+    "Mama je u kuhinji jer smo gladni."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.build",
+   "kind": "build",
+   "en": "Mom is in the kitchen because we're hungry.",
+   "tiles": [
+    "gladni",
+    "je",
+    "jer",
+    "Mama",
+    "smo",
+    "u",
+    "kuhinji",
+    "kuhinju"
+   ],
+   "answers": [
+    "Mama je u kuhinji jer smo gladni."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.hear",
+   "kind": "hear",
+   "tiles": [
+    "gladni",
+    "je",
+    "kuhinji",
+    "smo",
+    "Mama",
+    "kuhinju",
+    "jer",
+    "u"
+   ],
+   "answers": [
+    "Mama je u kuhinji jer smo gladni."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.translate",
+   "kind": "translate",
+   "en": "Mom is in the kitchen because we're hungry.",
+   "answers": [
+    "Mama je u kuhinji jer smo gladni.",
+    "Mama je u kuhinji jer smo mi gladni.",
+    "Mama je u kuhinji zato što smo gladni.",
+    "Mama je u kuhinji zato što smo mi gladni."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec15.where-i"
+   ],
+   "sentence": "ec15.s67",
+   "extra": true,
+   "id": "ec15.s67.speak",
+   "kind": "speak",
+   "answers": [
+    "Mama je u kuhinji jer smo gladni"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
   }
  ],
  "forms": {
@@ -11661,6 +12192,7 @@
    "form": "restoranu",
    "lemma": "restoran",
    "en": "restaurant",
+   "stress": 4,
    "g": "m",
    "pic": "fork-and-knife-with-plate"
   },
@@ -11745,7 +12277,8 @@
   {
    "form": "americi",
    "lemma": "Amerika",
-   "en": "America"
+   "en": "America",
+   "stress": 2
   },
   {
    "form": "rijeci",
@@ -11829,6 +12362,7 @@
    "form": "televiziji",
    "lemma": "televizija",
    "en": "TV",
+   "stress": 5,
    "g": "f",
    "pic": "television",
    "group": "thing"
@@ -11837,6 +12371,7 @@
    "form": "telefonu",
    "lemma": "telefon",
    "en": "phone",
+   "stress": 3,
    "g": "m",
    "pic": "mobile-phone",
    "group": "thing"
@@ -11850,6 +12385,7 @@
    "form": "telefon",
    "lemma": "telefon",
    "en": "phone",
+   "stress": 3,
    "g": "m",
    "pic": "mobile-phone",
    "group": "thing"

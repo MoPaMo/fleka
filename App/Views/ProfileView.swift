@@ -28,6 +28,10 @@ struct ProfileView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 26) {
                         header
+                        if !store.isDemo && (Backup.problem != nil || (Backup.folder == nil && progress.lessonsDone >= 10)) {
+                            BackupCard(problem: Backup.problem) { showSettings = true }
+                        }
+                        MemoryCard(progress: progress)
                         VStack(alignment: .leading, spacing: 14) {
                             SectionTitle(text: "Statistics")
                             statsGrid
@@ -165,6 +169,53 @@ struct ProfileView: View {
 
     private func rank(_ status: AchievementStatus) -> Double {
         status.goal == nil ? -1 : status.fraction
+    }
+}
+
+/// What lasts, apart from all the counting: how many rules you still knew when they came up again after a week or more.
+struct MemoryCard: View {
+    let progress: CourseProgress
+
+    var body: some View {
+        let lasting = progress.lasting(now: .now)
+        let share = lasting.of == 0 ? 0 : Double(lasting.knew) / Double(lasting.of)
+        VStack(alignment: .leading, spacing: 14) {
+            SectionTitle(text: "What stays")
+            VStack(alignment: .leading, spacing: 10) {
+                // With only a few, one mistake would turn the figure upside down.
+                if lasting.of >= 10 {
+                    Text("\(Int((share * 100).rounded()))%").font(Theme.heading(34, relativeTo: .largeTitle)).foregroundStyle(Theme.purpleText)
+                    QuestBar(value: share, color: Theme.purple, height: 14)
+                    Text("You still knew \(lasting.knew) of \(lasting.of) rules that came up again after a week or more.")
+                } else {
+                    Text("When a rule comes up again after a week or more, Fleka notes whether you still know it. After ten, you'll see here how much stays.")
+                }
+            }
+            .font(Theme.font(16, .medium, relativeTo: .subheadline))
+            .foregroundStyle(Theme.ink)
+            .fixedSize(horizontal: false, vertical: true)
+            .card()
+            .accessibilityElement(children: .combine)
+        }
+    }
+}
+
+/// Shown until there is a backup, since a reinstall would take everything with it, and when the last one didn't work.
+struct BackupCard: View {
+    let problem: String?
+    let open: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label(problem == nil ? "Your progress is only on this iPhone" : "The last backup didn't work", systemImage: "externaldrive.badge.exclamationmark")
+                .font(Theme.font(17, .heavy, relativeTo: .headline)).foregroundStyle(Theme.orangeText)
+            Text(problem ?? "If Fleka has to be reinstalled, it's gone. Pick a folder once, and there's a copy after every lesson.")
+                .font(Theme.font(16, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Button(problem == nil ? "Set up the backup" : "Open the settings", action: open)
+                .buttonStyle(OutlineButtonStyle(text: Theme.orangeText))
+        }
+        .card(border: Theme.orange.opacity(0.6))
     }
 }
 

@@ -50,6 +50,41 @@ final class FlagTests: XCTestCase {
         XCTAssertTrue(progress.flags.isEmpty)
     }
 
+    func testAWrongExplanationLeavesTheItemAlone() throws {
+        let chapter = try XCTUnwrap(Self.chapters.first { $0.id == "ec05" })
+        let item = try XCTUnwrap(chapter.exercises.first { $0.id == "ec05.s22.translate" })
+        func why(_ author: ItemFlag.Author, _ text: String) -> ItemFlag {
+            ItemFlag(exercise: item, sentence: chapter.sentence(item.sentence), reason: .explanation, note: "", typed: "Ana vidi magarac.",
+                     date: Date(timeIntervalSince1970: 1_800_000_000), version: "0.1.80", explanation: text, author: author)
+        }
+        var progress = CourseProgress()
+        progress.mistakes = [item.id: .now]
+        progress.add(flag: why(.fleka, "Fleka's reason"))
+        progress.add(flag: why(.gemini, "Gemini's reason"))
+        XCTAssertEqual(progress.mistakes.count, 1, "the mistake still counts")
+        XCTAssertEqual(chapter.hiding(progress.flags), chapter, "and the item still comes up")
+        XCTAssertEqual(progress.flags.count, 2, "each explanation has a flag of its own")
+        let report = CourseProgress.report(progress.flags)
+        XCTAssertTrue(report.contains("Fleka said: Fleka's reason") && report.contains("Gemini said: Gemini's reason"))
+        XCTAssertFalse(progress.flags[1].isFixed(in: [], lexicon: Self.lexicon), "Gemini's go when you say so")
+        // A doubtful sentence can be flagged as well, and each flag goes by itself.
+        progress.add(flag: try flag(item.id, .croatian))
+        XCTAssertTrue(progress.mistakes.isEmpty)
+        progress.removeFlag(progress.flags[0].id)
+        XCTAssertEqual(progress.flags.map(\.reason), [.explanation, .croatian])
+        XCTAssertEqual(try JSONDecoder().decode(CourseProgress.self, from: JSONEncoder().encode(progress)).flags, progress.flags)
+    }
+
+    func testAWrongCardIsFixedOnceItChanges() throws {
+        let chapter = try XCTUnwrap(Self.chapters.first { $0.id == "ec13" })
+        let point = try XCTUnwrap(chapter.grammarPoints.last), card = try XCTUnwrap(point.teach?.last)
+        let flag = ItemFlag(card: card, number: 4, of: point, note: "jer?", date: .now, version: "0.1.80")
+        XCTAssertFalse(flag.isFixed(in: Self.chapters, lexicon: Self.lexicon))
+        XCTAssertTrue(flag.isFixed(in: Self.chapters.filter { $0.id != "ec13" }, lexicon: Self.lexicon))
+        XCTAssertEqual(chapter.hiding([flag]), chapter)
+        XCTAssertTrue(CourseProgress.report([flag]).contains("Fleka said: **jer** means *because*."))
+    }
+
     func testFlaggingForgetsTheWeakSpotItCaused() throws {
         let analyzer = ErrorAnalyzer(chapters: Self.chapters)
         var progress = CourseProgress()

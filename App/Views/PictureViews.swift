@@ -32,8 +32,8 @@ struct PictureExercise: View {
     @State private var selected: String?
 
     private var target: Word? { model.vocabulary.pictured(in: exercise) }
-    /// The picture is given, the word is the answer.
-    private var isNaming: Bool { exercise.answer == target?.name }
+    /// The picture is given, the word is the answer. By the ID: "hotel" is both a word and its picture's name.
+    private var isNaming: Bool { exercise.id.hasSuffix(".name") }
 
     var body: some View {
         VStack(spacing: 0) {

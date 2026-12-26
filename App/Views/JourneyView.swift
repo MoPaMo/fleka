@@ -35,9 +35,12 @@ struct JourneyView: View {
         }
     }
 
-    /// The chapter and step to do next.
-    private var current: (chapter: Chapter, node: String)? {
-        progress.next(in: chapters).map { ($0.chapter, "\($0.chapter.id)-\($0.step)") }
+    /// The step to do next, and the button on the path that's marked: the step itself, or the review in front of it.
+    private var current: (chapter: Chapter, step: String, node: String)? {
+        progress.next(in: chapters).map { next in
+            let step = "\(next.chapter.id)-\(next.step)"
+            return (next.chapter, step, progress.reviewIsNext(in: chapters, now: .now) ? "review" : step)
+        }
     }
 
     private var currentVisible: Bool {
@@ -114,8 +117,9 @@ struct JourneyView: View {
             TownSheet(chapter: chapter, date: progress.stamps[chapter.id], replay: {
                 stampChapter = nil
                 let steps = LessonPlanner.steps(for: chapter)
+                let story = steps.firstIndex(where: \.isStory)
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                    router.lesson = .lesson(chapter, step: max(0, steps.count - 1), in: chapters, progress: progress,
+                    router.lesson = .lesson(chapter, step: story ?? max(0, steps.count - 1), in: chapters, progress: progress,
                                             vocabulary: content.vocabulary)
                 }
             })
@@ -125,7 +129,7 @@ struct JourneyView: View {
     }
 
     /// Scrolls to the chapter first (so it's loaded), then centres the step.
-    private func scroll(_ proxy: ScrollViewProxy, to target: (chapter: Chapter, node: String), animated: Bool = true) {
+    private func scroll(_ proxy: ScrollViewProxy, to target: (chapter: Chapter, step: String, node: String), animated: Bool = true) {
         proxy.scrollTo(target.chapter.id, anchor: .top)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
             if animated {
@@ -143,7 +147,8 @@ struct JourneyView: View {
         let level = progress.level(chapter.id)
         let unlocked = progress.isUnlocked(chapter, in: chapters)
         let stop = Journey.stop(chapter: chapter.number)
-        let currentNode = current?.node
+        let next = current
+        let currentNode = next?.node
         VStack(spacing: 0) {
             TownDivider(chapter: chapter, stop: stop, unlocked: unlocked) { tipChapter = chapter }
                 .padding(.horizontal, 20)
@@ -152,26 +157,31 @@ struct JourneyView: View {
             VStack(spacing: Self.gap) {
                 ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                     let id = "\(chapter.id)-\(index)"
+                    if id == next?.step && currentNode == "review" {
+                        ReviewButton(rules: dueRules) {
+                            router.lesson = .review(chapters, progress: progress, vocabulary: content.vocabulary)
+                        }
+                        .modifier(NextStepRow(isNext: true))
+                        .shifted(Self.zigzag(index))
+                        .frame(maxWidth: .infinity)
+                        .id("review")
+                    }
                     StepButton(step: step, chapter: chapter, index: index, count: steps.count,
                                status: status(index: index, level: level, unlocked: unlocked),
                                isCurrent: id == currentNode, isFirst: level == 0,
-                               testSize: { LessonPlanner.testSize(points: progress.skipped(to: chapter, step: index, in: chapters).count) }) {
+                               testSize: {
+                                   let skipped = progress.skipped(to: chapter, step: index, in: chapters)
+                                   return skipped.isEmpty ? nil : LessonPlanner.testSize(points: skipped.count)
+                               }) {
                         if status(index: index, level: level, unlocked: unlocked) == .locked {
-                            router.lesson = .test(to: chapter, step: index, in: chapters, progress: progress, vocabulary: content.vocabulary)
+                            // Without a test, only the story is in the way.
+                            let test = LessonPlan.test(to: chapter, step: index, in: chapters, progress: progress, vocabulary: content.vocabulary)
+                            router.lesson = test ?? .lesson(chapter, step: level, in: chapters, progress: progress, vocabulary: content.vocabulary)
                         } else {
                             router.lesson = .lesson(chapter, step: index, in: chapters, progress: progress, vocabulary: content.vocabulary)
                         }
                     }
-                    .frame(height: Self.row)
-                    // Room for the bobbing "Next" tag, so it doesn't touch the step above.
-                    .padding(.top, id == currentNode ? 24 : 0)
-                    .background {
-                        if id == currentNode {
-                            GeometryReader { geo in
-                                Color.clear.preference(key: CurrentNodeY.self, value: geo.frame(in: .named("map")).midY)
-                            }
-                        }
-                    }
+                    .modifier(NextStepRow(isNext: id == currentNode))
                     .shifted(Self.zigzag(index))
                     .frame(maxWidth: .infinity)
                     .background(alignment: Self.zigzag(index) > 0 ? .leading : .trailing) {
@@ -203,6 +213,13 @@ struct JourneyView: View {
         }
     }
 
+    /// The rules the next review takes on.
+    private var dueRules: [GrammarPoint] {
+        let due = LessonPlanner.duePoints(chapters: chapters, memory: progress.memory, now: .now).prefix(LessonPlanner.reviewRules)
+        let points = chapters.flatMap(\.grammarPoints)
+        return due.compactMap { id in points.first { $0.id == id } }
+    }
+
     private func status(index: Int, level: Int, unlocked: Bool) -> StepButton.Status {
         if index < level { return .done }
         if unlocked && index == level { return .open }
@@ -219,6 +236,24 @@ struct JourneyView: View {
     /// Two of the cast stand by each chapter's path; everyone has had a turn before anyone comes back.
     static func cast(for chapter: Chapter, index: Int) -> Cast {
         Cast.allCases[(2 * chapter.number + index / 4) % Cast.allCases.count]
+    }
+}
+
+/// A row of the path. The next one leaves room for its bobbing tag, so it doesn't touch the step above, and says where it is.
+struct NextStepRow: ViewModifier {
+    let isNext: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .frame(height: JourneyView.row)
+            .padding(.top, isNext ? 24 : 0)
+            .background {
+                if isNext {
+                    GeometryReader { geo in
+                        Color.clear.preference(key: CurrentNodeY.self, value: geo.frame(in: .named("map")).midY)
+                    }
+                }
+            }
     }
 }
 
@@ -411,22 +446,21 @@ struct StepButton: View {
     let status: Status
     let isCurrent: Bool
     let isFirst: Bool
-    /// How long the test to get here would be, if the step is locked.
-    let testSize: () -> (questions: Int, hearts: Int)
+    /// How long the test to get here would be, if the step is locked; nil if there is nothing to test.
+    let testSize: () -> (questions: Int, hearts: Int)?
     let start: () -> Void
     @State private var showCard = false
-    @State private var bob = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var icon: String {
         if status == .locked { return "lock.fill" }
-        if status == .done, case .story = step { return "book.fill" }
+        if status == .done, step.isStory { return "book.fill" }
         if status == .done { return "checkmark" }
         switch step {
         case .learn: return "star.fill"
         case .review: return "arrow.triangle.2.circlepath"
         case let .practice(round): return round == 1 ? "dumbbell.fill" : "trophy.fill"
         case .story: return "book.fill"
+        case .yourTurn: return "bubble.left.and.bubble.right.fill"
         }
     }
 
@@ -439,33 +473,11 @@ struct StepButton: View {
             SoundFX.shared.play(.tap)
             withoutAnimation { showCard = true }
         } label: {
-            ZStack {
-                if isCurrent {
-                    Circle()
-                        .stroke(Theme.stone, lineWidth: 8)
-                        .frame(width: 96, height: 96)
-                    Circle()
-                        .trim(from: 0, to: 0.999)
-                        .stroke(Theme.unitFill(chapter.unit).opacity(0.55), style: StrokeStyle(lineWidth: 8, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
-                        .frame(width: 96, height: 96)
-                }
-                Ellipse().fill(edge).frame(width: 72, height: 64).offset(y: 7)
-                Ellipse().fill(fill).frame(width: 72, height: 64)
-                Image(systemName: icon)
-                    .font(.system(size: 28, weight: .heavy, design: .rounded))
-                    .foregroundStyle(status == .locked ? Theme.muted : .white)
-                    .shadow(color: status == .locked ? .clear : edge, radius: 0, y: 2)
-            }
-            .frame(width: 100, height: 100)
+            StepOval(icon: icon, fill: fill, edge: edge, locked: status == .locked, ring: isCurrent)
         }
         .buttonStyle(PressableStyle())
         .overlay(alignment: .top) {
-            if isCurrent {
-                StartBubble(text: isFirst && index == 0 ? "Start" : "Next", color: Theme.unitText(chapter.unit))
-                    .offset(y: bob ? -44 : -38)
-                    .allowsHitTesting(false)
-            }
+            if isCurrent { StartBubble(text: isFirst && index == 0 ? "Start" : "Next", color: Theme.unitText(chapter.unit)) }
         }
         .onAppear {
             // CI screenshots: -showStep opens the next step's bubble, -showLocked that of the locked step after it.
@@ -473,8 +485,6 @@ struct StepButton: View {
             if (isCurrent && arguments.contains("-showStep")) || (index == 3 && chapter.number == 10 && arguments.contains("-showLocked")) {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { showCard = true }
             }
-            guard isCurrent, !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { bob = true }
         }
         .popover(isPresented: $showCard, arrowEdge: .bottom) {
             StepCard(step: step, chapter: chapter, index: index, count: count, status: status, testSize: testSize) {
@@ -491,12 +501,111 @@ struct StepButton: View {
     }
 }
 
+/// The raised oval of a step; the next one has a ring around it.
+struct StepOval: View {
+    let icon: String
+    let fill: Color
+    let edge: Color
+    var locked = false
+    var ring = false
+
+    var body: some View {
+        ZStack {
+            if ring {
+                Circle()
+                    .stroke(Theme.stone, lineWidth: 8)
+                    .frame(width: 96, height: 96)
+                Circle()
+                    .stroke(fill.opacity(0.55), lineWidth: 8)
+                    .frame(width: 96, height: 96)
+            }
+            Ellipse().fill(edge).frame(width: 72, height: 64).offset(y: 7)
+            Ellipse().fill(fill).frame(width: 72, height: 64)
+            Image(systemName: icon)
+                .font(.system(size: 28, weight: .heavy, design: .rounded))
+                .foregroundStyle(locked ? Theme.muted : .white)
+                .shadow(color: locked ? .clear : edge, radius: 0, y: 2)
+        }
+        .frame(width: 100, height: 100)
+    }
+}
+
+/// The review of the rules that are due, in front of the next step. That one stays open, for when you'd rather go on.
+struct ReviewButton: View {
+    let rules: [GrammarPoint]
+    let start: () -> Void
+    @State private var showCard = false
+
+    var body: some View {
+        Button {
+            Haptics.tap()
+            SoundFX.shared.play(.tap)
+            withoutAnimation { showCard = true }
+        } label: {
+            StepOval(icon: "arrow.triangle.2.circlepath", fill: Theme.review, edge: Theme.reviewEdge, ring: true)
+        }
+        .buttonStyle(PressableStyle())
+        .overlay(alignment: .top) { StartBubble(text: "Next", color: Theme.tealText) }
+        .popover(isPresented: $showCard, arrowEdge: .bottom) {
+            card
+                .presentationCompactAdaptation(.popover)
+                .presentationBackground(Theme.review)
+        }
+        .onAppear {
+            // CI screenshots: -showStep opens the next step's bubble.
+            guard ProcessInfo.processInfo.arguments.contains("-showStep") else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { showCard = true }
+        }
+        .accessibilityLabel("Review: \(title)")
+        .accessibilityValue("next")
+        .accessibilityHint("Shows details and a start button")
+    }
+
+    private var title: String { rules.count == 1 ? "Refresh 1 rule" : "Refresh \(rules.count) rules" }
+
+    private var card: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title)
+                .font(Theme.heading(20, relativeTo: .title3))
+                .foregroundStyle(.white)
+            VStack(alignment: .leading, spacing: 4) {
+                ForEach(rules.prefix(3)) { Text("· \($0.title)") }
+                if rules.count > 3 { Text("· and \(rules.count - 3) more") }
+            }
+            .font(Theme.font(15, .semibold, relativeTo: .subheadline))
+            .foregroundStyle(Color.white.opacity(0.9))
+            .fixedSize(horizontal: false, vertical: true)
+            Button("Start") {
+                showCard = false
+                // Let the bubble close before the lesson covers the screen.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { start() }
+            }
+            .buttonStyle(ChunkyButtonStyle(.white(Theme.review)))
+            .padding(.top, 6)
+        }
+        .padding(18)
+        .frame(width: 300)
+    }
+}
+
 /// The small "START" tag that bobs above the next step.
 struct StartBubble: View {
     let text: String
     let color: Color
+    @State private var bob = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        tag
+            .offset(y: bob ? -44 : -38)
+            .allowsHitTesting(false)
+            .onAppear {
+                guard !reduceMotion else { return }
+                withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { bob = true }
+            }
+    }
+
+    private var tag: some View {
         VStack(spacing: 0) {
             Text(text)
                 .font(Theme.font(15, .heavy, relativeTo: .caption))
@@ -534,7 +643,7 @@ struct StepCard: View {
     let index: Int
     let count: Int
     let status: StepButton.Status
-    let testSize: () -> (questions: Int, hearts: Int)
+    let testSize: () -> (questions: Int, hearts: Int)?
     let start: () -> Void
 
     var body: some View {
@@ -548,9 +657,7 @@ struct StepCard: View {
                 .font(Theme.font(15, .semibold, relativeTo: .subheadline))
                 .foregroundStyle(locked ? Theme.inkSoft : Color.white.opacity(0.88))
                 .fixedSize(horizontal: false, vertical: true)
-            Button(action: start) {
-                Text(status == .done ? (isStory ? "Read again" : "Practise again") : locked ? "Take the test" : isStory ? "Read" : "Start")
-            }
+            Button(action: start) { Text(label) }
             .buttonStyle(locked ? ChunkyButtonStyle(.secondary) : ChunkyButtonStyle(.white(Theme.unitFill(chapter.unit))))
             .padding(.top, 6)
         }
@@ -565,19 +672,28 @@ struct StepCard: View {
         case .review: return "Review"
         case let .practice(round): return round == 1 ? "Mixed practice" : "Write and speak"
         case let .story(story): return story.title
+        case .yourTurn: return "Your turn"
         }
     }
 
     private var detail: String {
-        guard status == .locked else { return "Step \(index + 1) of \(count)" }
-        let test = testSize()
+        guard status == .locked else {
+            if case .yourTurn = step { return "Say or write something of your own." }
+            return "Step \(index + 1) of \(count)"
+        }
+        guard let test = testSize() else { return "Opens once you've read the story." }
         return "Know this already? \(test.questions) questions, \(test.hearts) hearts."
     }
 
-    private var isStory: Bool {
-        if case .story = step { return true }
-        return false
+    private var label: String {
+        switch status {
+        case .done: return isStory ? "Read again" : "Practise again"
+        case .open: return isStory ? "Read" : "Start"
+        case .locked: return testSize() == nil ? "Read the story" : "Take the test"
+        }
     }
+
+    private var isStory: Bool { step.isStory }
 }
 
 /// A town's stamp, its fact, and a way to replay its last step.
