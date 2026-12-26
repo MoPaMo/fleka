@@ -674,7 +674,7 @@ def S(hr, en, points, pick=None, chip=None, wrong=(), alt=(), why=None, speak=No
     pick=(word, options); chip=(stem, ending, endings); wrong = extra tiles; alt = other accepted translations;
     mean = wrong English meanings for the comprehension item; ask = [(question, options, answer, explain)].
     bite = the bite of the first point it needs; extra = only for practice and reviews, not for the first lesson;
-    note = one line about the sentence, shown the first time you answer it;
+    note = one line about the sentence, shown the first time you answer it and under wrong answers;
     plain = the everyday order of a sentence that's turned around on purpose: that's the answer shown for its English."""
     ALTS.setdefault(hr, []).extend(alt)
     return dict(hr=hr, en=en, points=points.split() if isinstance(points, str) else list(points), pick=pick, chip=chip,

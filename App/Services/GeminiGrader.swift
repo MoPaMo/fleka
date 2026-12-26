@@ -40,7 +40,7 @@ enum GeminiGrader {
         async let isRight = isRight(mistake)
         async let explained = ask { Explaining.body(mistake, thinking: $0) }
         if await isRight { return Explanation(alsoRight: true, why: "") }
-        guard let why = Explaining.why(from: try await explained) else { throw GraderError.unreadable }
+        guard let why = Explaining.why(from: try await explained, for: mistake) else { throw GraderError.unreadable }
         return Explanation(why: why)
     }
 

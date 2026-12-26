@@ -119,13 +119,15 @@ final class FlagTests: XCTestCase {
                      ("ec12.s36", "Dobrodošli u Hrvatsku"), ("ec05.s25", "Ja ne poznajem Darija"), ("ec04.s6", "Nikada ne pijem kavu"),
                      ("ec03.s49", "Marko čeka sestru"), ("ec07.s44", "Ne brijem se danas"), ("ec07.s44", "Ja se ne brijem danas"),
                      ("ec24.s11", "Ja sam radio jučer"), ("ec25.s3", "Oni nas čekaju"), ("ec16.s2", "Baka daje Ivanu tortu"),
-                     ("ec11.s18", "Kolač je sladak"), ("ec29.s32", "Ove torte su dobre")]
+                     ("ec11.s18", "Kolač je sladak"), ("ec29.s32", "Ove torte su dobre"),
+                     ("ec11.s40", "Nebo je sivo danas")]
         for (sentence, answer) in cases {
             XCTAssertTrue(try accepts(answer, for: sentence), "\(sentence): \(answer)")
         }
         // Still wrong: the little word first, or no agreement.
         for (sentence, answer) in [("ec07.s26", "Se vraćam sutra"), ("ec10.s7", "Ona je zdrav"), ("ec08.s30", "Je toplo ovdje"),
-                                   ("ec07.s44", "Danas ne brijem se"), ("ec24.s11", "Ja jučer sam radio"), ("ec16.s2", "Baka daje Ivanu torta")] {
+                                   ("ec07.s44", "Danas ne brijem se"), ("ec24.s11", "Ja jučer sam radio"), ("ec16.s2", "Baka daje Ivanu torta"),
+                                   ("ec07.s12", "Ne se brijem")] {
             XCTAssertFalse(try accepts(answer, for: sentence), "\(sentence): \(answer)")
         }
     }

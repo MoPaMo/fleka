@@ -77,7 +77,7 @@ umorne > gladne
 """)
 
 CH = chapter(13, [
-    P("me-te", "Me, you, us", "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka.",
+    P("me-te", "Me, you, us", "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te.",
       T("When you're the object, *I* turns into *me*. Croatian does the same: ja becomes **me**, ti becomes **te**. These are little words like se, so they go **second**:",
         table=[["Ana **me** čeka.", "Ana is waiting for me."], ["Ana **te** čeka.", "Ana is waiting for you."]],
         de="me is **mich**, te is **dich**.",
