@@ -83,6 +83,8 @@ CH = chapter(12, [
         de="ti is **du**. vi is **ihr** and **Sie** in one word.",
         q=Q("You ask a stranger: Što ___?", ["čekate", "čekaš"], "čekate", "Politely, the verb ends in -te.", en="What are you waiting for?")),
       T("Like ja, the words ti and vi mostly stay out, since the ending already shows them: **Kamo ideš?** is enough.",
+        "**izgledati** is *to look*. The word after it says *how* someone looks, so it takes the neuter form, as in *vozi sporo*, even if the person is **umoran**:",
+        table=[["Izgledaš **odlično**.", "You look great."], ["Izgledate **umorno**.", "You look tired. (polite)"]],
         q=Q("*Kamo idete?* Who could you be asking?", ["your boss, or two friends", "your best friend"], "your boss, or two friends", "-te is polite, or for more than one.")),
       goal="Meet a stranger"),
     P("kako", "How are you?", "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala.",
@@ -126,6 +128,7 @@ CH = chapter(12, [
     "paragraphs": [
         "Dobro jutro, dobar dan, dobra večer, laku noć. Bok among friends, do viđenja to leave politely.",
         "ti for one friend (verb -š, biti: si); vi for several people or politely (verb -te, biti: ste).",
+        "izgledati is to look. What follows says how, in the neuter form: Izgledaš umorno.",
         "Kako si? / Kako ste? Dobro, hvala. A kako si ti? Kako se zoveš? Zovem se Ivana. Drago mi je.",
         "Molim te / molim Vas is please, with what you want as the object: jednu kavu. Izvoli / izvolite is here you are.",
     ],
@@ -155,7 +158,8 @@ CH = chapter(12, [
       mean=["What are you drinking? (to a friend)"], wrong=["piješ", "Kamo"]),
     S("Izgledaš odlično.", "You look great. (to a friend)", "ti-vi", pick=("Izgledaš", ["Izgledaš", "Izgledate", "Izgleda"]),
       mean=["You look tired. (to a friend)"], wrong=["Izgledate", "umorno"]),
-    S("Izgledate umorno.", "You look tired. (polite)", "ti-vi", mean=["You look tired. (to a friend)"], wrong=["Izgledaš", "odlično"]),
+    S("Izgledate umorno.", "You look tired. (polite)", "ti-vi", mean=["You look tired. (to a friend)"], wrong=["Izgledaš", "odlično"],
+      note="After **izgledati**, say *how* someone looks: **umorno**, not **umoran**."),
     # How are you?
     S("Kako si?", "How are you? (to a friend)", "kako", pick=("si", ["si", "ste", "je"]), mean=["How are you? (polite)"], wrong=["ste", "Što"],
       ask=[("Choose the answer.", ["Dobro, hvala.", "Dobar dan.", "Zovem se Ana."], "Dobro, hvala.", "Fine, thanks.")]),
