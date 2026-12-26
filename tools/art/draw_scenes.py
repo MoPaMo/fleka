@@ -1163,6 +1163,144 @@ def two_coffees(ctx, end):
         seated(ctx, "Ivan", 1370, flip=True)
 
 
+def plane(ctx, x, y, rider):
+    """A small plane in the air, flying right. rider(x, y) is drawn in its one big window."""
+    body, shade, wing = hex_rgb(0xEAF1F6), hex_rgb(0xC9D6E0), BLUE
+    block(ctx, NAVY, (x - 560, y - 300, 20), (x - 430, y - 300, 20), (x - 330, y - 60, 10), (x - 500, y - 40, 10))  # the tail
+    block(ctx, NAVY, (x + 20, y - 150, 14), (x + 110, y - 150, 14), (x - 60, y - 250, 16), (x - 130, y - 250, 16))  # the far wing
+    hull = [(x - 540, y - 110, 60), (x + 420, y - 170, 130), (x + 560, y + 20, 90), (x + 420, y + 130, 120), (x - 380, y + 90, 110)]
+    block(ctx, body, *hull)
+    with inside(ctx, *hull):
+        ctx.rectangle(x - 600, y + 40, 1300, 120)
+        fill(ctx, shade)
+        ctx.rectangle(x - 600, y + 22, 1300, 22)
+        fill(ctx, RED)
+    disc(ctx, hex_rgb(0xCDEBF8), x + 180, y - 70, 118)
+    ctx.save()
+    ctx.new_sub_path()
+    ctx.arc(x + 180, y - 70, 118, 0, 2 * math.pi)
+    ctx.clip()
+    rider(x + 180, y + 48)
+    ctx.restore()
+    ctx.new_sub_path()
+    ctx.arc(x + 180, y - 70, 118, 0, 2 * math.pi)
+    stroke(ctx, shade, 16)
+    for dx in (-330, -210, -90):
+        disc(ctx, hex_rgb(0xCDEBF8), x + dx, y - 50, 34, 40)
+    block(ctx, wing, (x - 150, y + 40, 16), (x + 60, y + 40, 16), (x - 150, y + 250, 24), (x - 290, y + 250, 24))
+    block(ctx, hex_rgb(0xCDEBF8), (x + 400, y - 110, 20), (x + 480, y - 80, 30), (x + 520, y - 20, 14), (x + 400, y - 20, 10))
+
+
+def cloud(ctx, x, y, s=1.0):
+    rgb = hex_rgb(0xDDEAF3)
+    with at(ctx, x, y, s):
+        pill(ctx, rgb, -90, 0, 90, 0, 64)
+        disc(ctx, rgb, -36, -34, 48)
+        disc(ctx, rgb, 34, -26, 38)
+
+
+def car(ctx, x, y, rgb=RED, shade=RED_SH, driver=None):
+    """Goran's new car from the side, its nose to the right. driver(x, y) sits behind the window."""
+    cabin = [(x - 190, y - 330, 70), (x + 90, y - 330, 60), (x + 200, y - 180, 20), (x - 230, y - 180, 20)]
+    block(ctx, rgb, *cabin)
+    pane = [(x - 158, y - 300, 44), (x + 74, y - 300, 40), (x + 152, y - 186, 12), (x - 184, y - 186, 12)]
+    block(ctx, hex_rgb(0xCDEBF8), *pane)
+    if driver:
+        with inside(ctx, *pane):
+            driver(x - 20, y - 180)
+    block(ctx, rgb, (x - 340, y - 200, 50), (x + 250, y - 200, 40), (x + 350, y - 150, 50), (x + 350, y - 50, 30), (x - 340, y - 50, 30))
+    pill(ctx, shade, x - 320, y - 70, x + 330, y - 70, 30)
+    disc(ctx, GOLD, x + 326, y - 134, 18, 24)
+    for wx in (x - 200, x + 210):
+        disc(ctx, INK, wx, y - 58, 60)
+        disc(ctx, STEEL, wx, y - 58, 27)
+
+
+@story("ec31")
+def first_and_second_cake(ctx, end):
+    floor(ctx)
+    if end:
+        for x, y, rgb in ((1130, 200, BLUE), (1420, 170, GOLD)):
+            balloon(ctx, x, y, rgb, 220)
+        who(ctx, "Ana", 400, frame="happy2")
+        fleka(ctx, 830, frame="cheer2", s=0.62)
+        plate(ctx, 1130, FLOOR, 240)
+        crumbs(ctx, 1130, FLOOR - 20, 70)
+        cake(ctx, 1390, FLOOR, 1.0, hex_rgb(0x8A5A3A), hex_rgb(0xFFB3C4), cut=True)
+    else:
+        for x, y, rgb in ((700, 250, RED), (810, 190, GOLD), (920, 260, BLUE)):
+            balloon(ctx, x, y, rgb, 330)
+        ivan(ctx, 420, frame="talk")
+        parcel(ctx, 810, FLOOR, 1.5, LEAF, CREAM)
+        who(ctx, "Luka", 1200, flip=True)
+
+
+@story("ec32")
+def goran_waits_in_the_car(ctx, end):
+    floor(ctx)
+    if end:
+        car(ctx, 1190, FLOOR, driver=lambda x, y: who(ctx, "Goran", x + 10, y + 212, "sad", flip=True, s=0.5))
+        who(ctx, "Ivana", 270, frame="happy2")
+        fleka(ctx, 640, frame="cheer", s=0.56)
+        for x, y, s, rgb in ((450, 190, 1.9, d.F_PINK), (760, 160, 1.6, GOLD), (90, 230, 1.5, BLUE)):
+            note(ctx, x, y, s, rgb)
+    else:
+        who(ctx, "Goran", 270, frame="happy")
+        car(ctx, 800, FLOOR)
+        sparkle(ctx, 1040, 480, 34)
+        sparkle(ctx, 600, 500, 24)
+        who(ctx, "Ivana", 1370, frame="think", flip=True)
+
+
+@story("ec33")
+def cat_food(ctx, end):
+    floor(ctx)
+    if end:
+        who(ctx, "Baka", 250, frame="sad")
+        munching(ctx, 790, 0.72)
+        bowl(ctx, 1180, FLOOR, 220, hex_rgb(0xB9824A))
+        cat(ctx, 1430, FLOOR, 0.95, flip=True)
+    else:
+        stove(ctx, 250)
+        who(ctx, "Baka", 650, frame="talk", flip=True)
+        bistro(ctx, 1010, 280)
+        plate(ctx, 1010, 596, 200)
+        ivan(ctx, 1360, frame="think", flip=True)
+
+
+@story("ec34")
+def all_to_himself(ctx, end):
+    floor(ctx)
+    if end:
+        fleka(ctx, 640, frame="love", s=0.78, deco=True)
+        cake(ctx, 1130, FLOOR, 1.5, cut=True)
+        crumbs(ctx, 900, FLOOR - 4, 60)
+    else:
+        who(ctx, "Baka", 380, frame="happy")
+        bistro(ctx, 800, 340)
+        cake(ctx, 800, 596, 1.15)
+        ivan(ctx, 1230, frame="talk", flip=True)
+
+
+@story("ec35")
+def all_by_himself(ctx, end):
+    if end:
+        cloud(ctx, 190, 640, 1.5)
+        cloud(ctx, 1330, 180, 1.3)
+        sun(ctx, 640, 120, 60)
+        plane(ctx, 820, 460, lambda x, y: head(ctx, x, y + 2, 0.34, "happy"))
+        cloud(ctx, 1240, 780, 1.7)
+    else:
+        floor(ctx)
+        ivan(ctx, 330, frame="think")
+        who(ctx, "Ana", 860, frame="happy", flip=True)
+        suitcase(ctx, 1200, FLOOR, 1.35)
+        swim = hex_rgb(0xFFDCA8)
+        disc(ctx, RED, 1450, FLOOR - 92, 92)
+        disc(ctx, swim, 1450, FLOOR - 92, 60)
+        disc(ctx, RED, 1450, FLOOR - 92, 30)
+
+
 # ---------------------------------------------------------------- output
 
 def render(path, draw, end, width=1080):

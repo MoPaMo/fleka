@@ -69,12 +69,13 @@ biti: are, am, is, has
 nisam: not, never
 željeti: like
 u: for, on, at, until
-na: for, in, north, south
-kod: at, to, has
+na: for, in, north, south, bunk, electric
+kod: at, to, has, have, where
 sjever: north
 jug: south
 kiša: raining, rained
-snijeg: snowing
+snijeg: snowing, snows
+pas: dog
 tri: 3:20
 dvadeset: 3:20
 šest: 6:10
@@ -87,8 +88,8 @@ svoj: my, your, his, her, its, our, their
 zvati: name
 dobar: well, fine
 lijepo: beautiful
-padati: raining, snowing, drizzling, pouring, rained
-ne: never
+padati: raining, snowing, drizzling, pouring, rained, snows, rains
+ne: never, not
 kamo: where
 kako: what
 taj: it, this
@@ -158,6 +159,72 @@ drvo: wood
 se²: each other, you
 hvala vam: thank you
 hvala ti: thank you
+prvi: first, front, january
+drugi²: second, february
+treći: march
+četvrti: fourth, april
+peti: may
+šesti: june
+sedmi: july
+osmi: august
+mjesec: january, february, march, april, may, june, july, august
+na kraju: end
+poslije: then
+ručni: handbag
+torba: handbag
+šalica: teacup
+čaj: teacup
+četka: hairbrush
+četkica: toothbrush
+kosa: hairbrush
+pasta: toothpaste
+zub: toothbrush, toothpaste
+kat: bunk
+za: glass, glasses, cup, teacup, hairbrush, toothbrush, toothpaste, dog
+a: not
+struja: electric
+raditi: runs
+ići: runs, coming, taking
+pripadati: belong
+grad: capital
+zadnji: last, top
+trideset: thirty
+sviđati: like, likes, liked
+voljeti: like
+znati: can, know how
+zanimati: interested
+obožavati: adore
+morski: sea
+splitski: Split
+zagrebački: Zagreb
+glavni: main, capital
+ljubavni: love, romantic
+hrana: food
+njih: they, them
+mene: i, me
+tebe: you, your
+njega: he, him, his
+nju: she, her
+nje: she, her
+meni: i, me
+tebi: you
+njemu: he, him
+njoj: she, her
+nama: we, us
+vama: you
+njima: they, them
+sebe: myself, yourself, himself, herself, itself, me, on you
+sebi: myself, yourself, himself, herself
+ni: either, neither, not
+i: and, too
+čime: what, with
+kim: who
+mnom: me
+tobom: you
+njim: him
+njom: her
+s²: with, to
+rođen: born
 """.strip().splitlines():
     left, right = line.split(":", 1)
     ALSO[left] = [x.strip() for x in right.split(",")]

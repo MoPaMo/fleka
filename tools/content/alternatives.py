@@ -221,7 +221,8 @@ SWAPS = [("kada", "kad"), ("nikad", "nikada"), ("jako", "vrlo"), ("skoro", "goto
          ("auta", "automobila"), ("centru", "središtu"),
          ("televiziju", "TV"), ("što", "šta"), ("opet", "ponovno"), ("opet", "ponovo"), ("još", "još uvijek"),
          ("mom", "mojem"), ("mog", "mojeg"), ("tvom", "tvojem"), ("tvog", "tvojeg"), ("svom", "svojem"), ("svog", "svojeg"),
-         ("kome", "komu"), ("njezin", "njen"), ("njezina", "njena"), ("njezino", "njeno"), ("njezinu", "njenu"), ("njezinog", "njenog")]
+         ("kome", "komu"), ("njezin", "njen"), ("njezina", "njena"), ("njezino", "njeno"), ("njezinu", "njenu"), ("njezinog", "njenog"),
+         ("zadnji", "posljednji"), ("zadnja", "posljednja"), ("zadnjem", "posljednjem"), ("avionom", "zrakoplovom")]
 # Where a twin would change the meaning or sound wrong.
 KEEP = {("Jako pada.", "jako"), ("Jako pada kiša.", "jako"), ("Jako puše vjetar.", "jako"), ("Vjetar jako puše.", "jako"),
         ("Jako puše.", "jako")}
@@ -286,7 +287,7 @@ def wider(answers, en):
 
 PERSON = {"pres-1": "Ja", "pres-2": "Ti", "pres-1pl": "Mi", "pres-2pl": "Vi"}
 QUESTION = {"što", "šta", "tko", "koga", "kome", "zašto", "kamo", "gdje", "kada", "kad", "kako", "koliko", "kakvo", "čiji", "čija", "čije"}
-SECOND = {"se", "me", "te", "ga", "ju", "je", "nas", "vas", "sam", "si", "smo", "ste", "mi", "ti", "ja", "vi", "on", "ona"}
+SECOND = {"se", "me", "te", "ga", "ju", "je", "nas", "vas", "ih", "mu", "joj", "nam", "vam", "im", "sam", "si", "smo", "ste", "mi", "ti", "ja", "vi", "on", "ona"}
 FUSED = {"nemam": "Ja", "nemamo": "Mi", "nisam": "Ja", "nismo": "Mi", "znam": "Ja"}
 WORD = re.compile(r"[^\W\d_]+")
 
@@ -318,7 +319,7 @@ def extra(hr, answers, tag_of):
     out = list(answers)
     for text in list(out):
         # Not in "Od koga je to pismo?" or "Da, imam.": the pronoun can't just go in front there.
-        plain = not re.match(r"(Da|Ne)[ ,]*,|Da ", text) and not re.search(r"\b(li|koga|čega)\b", text)
+        plain = not re.match(r"(Da|Ne)[ ,]*,|Da ", text) and not re.search(r"\b(li|koga|čega|kim|čime)\b", text, re.IGNORECASE)
         said = subject(text, tag_of) if plain else None
         if said:
             out.append(said)

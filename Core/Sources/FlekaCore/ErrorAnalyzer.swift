@@ -122,7 +122,7 @@ public struct ErrorAnalyzer: Sendable {
         let folded = Normalizer.folded(word)
         // mi and ti are we and you, or to me and to you: the rule at hand tells which.
         if ["mi", "ti"].contains(folded), Skill.with(id: "pron-dl")?.points.contains(where: points.contains) == true { return "pron-dl" }
-        if let little = Skill.id(littleWord: folded) { return little }
+        if let little = Skill.id(littleWord: folded, points: points) { return little }
         let ids = Set(lexicon.analyses(of: word).map { Skill.id(tags: $0.tags, lemma: $0.lemma, points: points) })
         if ids.count == 1 { return ids.first ?? nil }
         // jabuke is apples, or of an apple: again the rule at hand decides.
@@ -274,8 +274,8 @@ public struct ErrorAnalyzer: Sendable {
            let key = Skill.id(tags: d.expectedTags, lemma: d.lemma, points: points) {
             return (key, Skill.id(tags: d.typedTags, lemma: d.lemma))
         }
-        let t = typed.flatMap { Skill.id(littleWord: Normalizer.folded($0)) }
-        let e = expected.flatMap { Skill.id(littleWord: Normalizer.folded($0)) }
+        let t = typed.flatMap { Skill.id(littleWord: Normalizer.folded($0), points: points) }
+        let e = expected.flatMap { Skill.id(littleWord: Normalizer.folded($0), points: points) }
         if e == "neg" || t == "neg" { return ("neg", nil) }
         if let e { return (e, nil) }
         if expected == nil, let t { return (t, nil) }

@@ -445,6 +445,79 @@ TEXT = """
 30 Tri karte za Split, molim. | One ticket to Split, please. | Three tickets from Split, please.
 30 Tri vlaka idu u Zagreb. | The train is going to Zagreb at three. | Three trains are coming from Zagreb.
 30 Još tri piva, molim! | Three beers, please! | Three more coffees, please!
+31 Ovo je moj prvi auto. | This is your first car. | This is my third car.
+31 Ovo je moj drugi kolač. | This is your second cake. | This is my second coffee.
+31 U prvom mjesecu je hladno. | It's cold in July. | It's warm in January.
+31 Rođena sam trećeg siječnja. | I was born on the first of January. (a woman speaking) | I was born on the third of July. (a woman speaking)
+31 Ovo je moj zadnji kolač. | This is your last cake. | This is my first cake.
+31 Na kraju je Ana plesala. | At first, Ana danced. | In the end, Ana sang.
+31 Ivanov stan je na zadnjem katu. | Ivan's office is on the top floor. | Ivan's apartment is on the first floor.
+32 Sviđa mi se tvoja slika. | You like my picture. (to a friend) | I like your song. (to a friend)
+32 Film joj se sviđa. | I like the movie. | She likes the song.
+32 Ne sviđa mi se ova soba. | I like this room. | I don't like this house.
+32 Sviđa li ti se Zagreb? | Do you live in Zagreb? (to a friend) | Does he like Zagreb? (to a friend)
+32 Sviđa li vam se soba? | Do you have a room? (polite) | Do you like the house? (polite)
+32 Ani se sviđaju ove hlače. | Ana is buying these trousers. | Ana likes these shoes.
+32 Sviđao mi se film. | I didn't like the movie. | I liked the song.
+32 Nije joj se sviđao koncert. | She liked the concert. | He didn't like the concert.
+32 Sviđa mi se ova kava. | I like this beer. (your first sip) | I don't like this coffee. (your first sip)
+32 Ovdje mi se sviđa. | I don't like it here. | I like it there.
+32 Sviđa mi se na moru. | I liked it at the seaside. | I like it in the mountains.
+32 Lijepo mi je na moru. | She's having a nice time at the seaside. | I'm having a nice time at the pool.
+32 Goran voli kuhati. | Goran hates cooking. | Goran loves eating.
+32 Obožavam spavati. | I'm sleeping. | I adore swimming.
+32 Ana obožava sladoled. | Ana hates ice cream. | Ana adores chocolate.
+32 Zna li Luka čitati? | Can Luka write? | Can't Luka read?
+32 Goran zna kuhati juhu. | Goran is making soup. | Goran can make coffee.
+32 Zanima me ovaj film. | You're interested in this movie. | I'm interested in this book.
+32 Anu zanima nogomet. | Ana is playing football. | Ana is interested in tennis.
+32 Gorana ne zanima televizija. | Goran is interested in TV. | Goran isn't interested in football.
+32 Kako ti se sviđa Split? | Do you like Split? (to a friend) | How do you get to Split? (to a friend)
+32 Fleki se sviđa tvoj ručak. | Fleka likes your supper. (to a friend) | Fleka is eating your lunch. (to a friend)
+33 Ana traži školsku torbu. | Ana is looking for her school book. | Ana is carrying her school bag.
+33 Gradski park je velik. | The city park is small. | The old park is big.
+33 Volim morsku ribu. | I like river fish. | I'm catching sea fish.
+33 Luka je u školskom dvorištu. | Luka is in the city park. | Luka is going to the school yard.
+33 Volim splitske plaže. | I love the streets in Split. | I'm on the beaches in Split.
+33 Zagrebačke ulice su duge. | The streets of Zagreb are old. | The parks of Zagreb are long.
+33 Goran radi u splitskom hotelu. | Goran sleeps in a hotel in Split. | Goran works near a hotel in Split.
+33 Volim zagrebačke parkove. | I'm in the parks in Zagreb. | I love the parks near Zagreb.
+33 Volim ljubavne filmove. | I like romantic songs. | I'm making romantic movies.
+33 Zagreb je glavni grad Hrvatske. | Zagreb is the largest city in Croatia. | Zagreb is the capital of Slovenia.
+33 Riblja juha je odlična. | The fish salad is excellent. | The fish soup is cold.
+33 Dječja soba je mala. | The children's room is big. | The children's bed is small.
+33 Luka spava u dječjoj sobi. | Luka is playing in the children's room. | Luka is sleeping in the children's bed.
+33 Trebam dječje cipele. | I need children's trousers. | The child needs shoes.
+33 Gdje je moja četka za kosu? | Where's my toothbrush? | Is this my hairbrush?
+33 Trebamo pastu za zube. | We need a toothbrush. | We have toothpaste.
+33 Goran vozi auto na struju. | Goran is buying an electric car. | Goran drives an old car.
+33 Ova igračka radi na baterije. | This toy needs new batteries. | This phone runs on batteries.
+33 Autobus ide na struju. | The train runs on electricity. | The bus has no electricity.
+33 Sviđa mi se školsko dvorište. | I like the city park. | I'm cleaning the school yard.
+33 Riblji restoran je na glavnom trgu. | The old restaurant is in the main square. | The fish restaurant is in the city park.
+34 Vidim Anu i tebe. | I can hear Ana and you. (to a friend) | I can see Ana with you. (to a friend)
+34 Ključ je kod mene. | He has the key. | The key is for me.
+34 Moj brat radi za sebe. | My brother works for me. | My brother lives by himself.
+34 Ovaj krevet je samo za mene. | This bed is only for you. | This room is only for me.
+34 Je li Ana kod tebe? | Is Ana at my place? (to a friend) | Is Ana coming to your place? (to a friend)
+35 Ana jede juhu žlicom. | Ana is making soup with a spoon. | Ana is eating soup from a bowl.
+35 Peremo auto vodom. | We're washing the car with milk. | We're filling the car with water.
+35 Idem na posao autom. | I go to work by bike. | I go to school by car.
+35 Ana ide na posao biciklom. | Ana goes to school by bike. | Ana goes to work by bus.
+35 Luka ide u školu autobusom. | Luka goes to work by bus. | Luka goes to school by car.
+35 Razgovaram s mamom. | I'm talking to Dad. | I'm waiting for Mom.
+35 Goran putuje s prijateljem. | Goran is travelling with a dog. | Goran is waiting for a friend.
+35 S kim živiš? | Where do you live? (to a friend) | Who do you work with? (to a friend)
+35 S kim ideš na koncert? | Who are you singing at the concert with? (to a friend) | When are you going to the concert? (to a friend)
+35 Fleka se igra sa mnom. | Fleka is playing with us. | Fleka is sleeping with me.
+35 Baka putuje s nama. | Grandma is travelling with them. | Grandma is talking with us.
+35 Ana putuje bez Ivana. | Ana lives without Ivan. | Ana is travelling with Ivan.
+35 Goran je vani bez jakne. | Goran is inside without a jacket. | Goran is outside in a jacket.
+35 Ana živi sama. | Ana works alone. | Ana lives with him.
+35 Ivan živi sam. | Ivan works alone. | Ivan lives near me.
+35 Ana putuje s mojim bratom. | Ana is travelling with my aunt. | Ana is talking with my brother.
+35 Perem ruke toplom vodom. | I'm washing my hands with cold water. | I'm washing my hair with warm water.
+35 Goran jede sladoled velikom žlicom. | Goran is eating soup with a big spoon. | Goran is eating ice cream with a small spoon.
 """
 
 
