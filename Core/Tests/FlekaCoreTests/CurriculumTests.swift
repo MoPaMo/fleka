@@ -97,7 +97,7 @@ final class CurriculumTests: XCTestCase {
                 XCTAssertLessThanOrEqual(aloud.count, 1, lesson.label)
                 if let last = aloud.first {
                     ended += 1
-                    XCTAssertTrue(lesson.items[(last + 1)...].allSatisfy { $0.type == .match }, "\(lesson.label): speaking comes last")
+                    XCTAssertEqual(last, lesson.items.count - 1, "\(lesson.label): speaking comes last")
                     XCTAssertTrue(lesson.items[..<last].contains { $0.sentence == lesson.items[last].sentence }, "\(lesson.label): not met before")
                     XCTAssertNotEqual(lesson.items[last - 1].sentence, lesson.items[last].sentence, "\(lesson.label): just answered")
                 }
@@ -123,6 +123,74 @@ final class CurriculumTests: XCTestCase {
         XCTAssertGreaterThan(Double(ended) / Double(learned), 0.95, "nearly every rule ends with a sentence said aloud")
         XCTAssertGreaterThan(Double(typed) / Double(learned), 0.75, "most rules have a gap to type")
         XCTAssertGreaterThanOrEqual(said, rounds - 1, "every chapter but EC 1")
+    }
+
+    func testLessonsGetHarder() {
+        var bites = 0, turned = 0, learned = 0, tested = 0
+        for seed in [1, 4, 8] as [UInt64] {
+            for lesson in Self.walk(seed: seed) where !lesson.step.isOptional {
+                // Help on screen, then whole sentences, then speaking, and never back.
+                XCTAssertEqual(lesson.items.map(\.phase), lesson.items.map(\.phase).sorted(), lesson.label)
+                guard case let .learn(point) = lesson.step else { continue }
+                learned += 1
+                if lesson.items.filter({ $0.phase == 1 }).count >= 3 { tested += 1 }
+                let own = lesson.items.filter { $0.points?.first == point.id && $0.phase == 0 }
+                for bite in 1...point.bites {
+                    let ranks = own.filter { $0.part == bite }.map(\.rank)
+                    bites += 1
+                    if ranks != ranks.sorted() { turned += 1 }
+                }
+            }
+        }
+        // Keeping a sentence away from itself may swap two neighbours.
+        XCTAssertLessThan(Double(turned) / Double(bites), 0.05, "after a card, it starts easy and gets harder")
+        XCTAssertGreaterThan(Double(tested) / Double(learned), 0.95, "the end of a lesson tests it with whole sentences")
+    }
+
+    func testAMistakeBringsAnotherItemLikeIt() {
+        var asked = 0, found = 0, sameKind = 0
+        for lesson in Self.walk(seed: 9) where !lesson.step.isOptional && lesson.chapter.number % 3 == 0 {
+            let pool = Self.chapters.filter { $0.number <= lesson.chapter.number }.flatMap(\.exercises)
+            let learning: GrammarPoint?
+            if case let .learn(point) = lesson.step { learning = point } else { learning = nil }
+            var words = lesson.learner.words, bite = 0
+            for (index, item) in lesson.items.enumerated() {
+                words.formUnion(Self.vocabulary.lemmas(of: item))
+                if item.points?.first == learning?.id { bite = max(bite, item.part) }
+                guard item.stage < 3, item.type != .match, item.type != .picture else { continue }
+                asked += 1
+                var generator = SeededGenerator(seed: UInt64(index))
+                let missed = Attempt(exercise: item, right: false, findings: [Finding(key: "point:" + (item.points?.first ?? ""), cause: .form)])
+                let similar = Comeback.item(like: missed, in: pool, queue: lesson.items, index: index, learning: learning?.id,
+                                            vocabulary: Self.vocabulary, using: &generator) { other in
+                    (other.points ?? []).allSatisfy { lesson.learner.points.contains($0) || ($0 == learning?.id && other.part <= bite) }
+                        && Self.vocabulary.lemmas(of: other).allSatisfy(words.contains)
+                }
+                if let similar {
+                    found += 1
+                    if similar.type == item.type { sameKind += 1 }
+                    XCTAssertEqual(similar.points?.first, item.points?.first, "\(lesson.label) \(item.id): the same rule")
+                    XCTAssertEqual(similar.bucket, item.bucket, "\(lesson.label) \(item.id): just as hard")
+                    XCTAssertNotEqual(similar.sentence, item.sentence, "\(lesson.label) \(item.id): another sentence")
+                    XCTAssertFalse(lesson.items.contains { $0.id == similar.id }, "\(lesson.label) \(item.id): not one the lesson has anyway")
+                }
+                let queue = Comeback.requeue(lesson.items, missedAt: index, similar: similar)
+                XCTAssertEqual(queue.count, lesson.items.count + (similar == nil ? 1 : 2))
+                if let similar { XCTAssertEqual(queue[index + 1].id, similar.id) }
+                let again = queue.lastIndex { $0.id == item.id } ?? 0
+                let next = index + (similar == nil ? 1 : 2)
+                // Two others in between, or one if you're about to say the sentence.
+                if lesson.items.count > index + 2, !lesson.items[(index + 1)...].contains(where: { $0.sentence == item.sentence }) {
+                    XCTAssertGreaterThanOrEqual(again, next + 2, "\(lesson.label) \(item.id): too soon")
+                }
+                XCTAssertNotEqual(again, index + 1, "\(lesson.label) \(item.id): the answer is still on your mind")
+                if again < queue.count - 1, again > next + 2 {
+                    XCTAssertGreaterThan(queue[again + 1].phase, item.phase, "\(lesson.label) \(item.id): at the end of its part")
+                }
+            }
+        }
+        XCTAssertGreaterThan(Double(found) / Double(asked), 0.9, "\(found) of \(asked)")
+        XCTAssertGreaterThan(Double(sameKind) / Double(found), 0.8, "\(sameKind) of \(found)")
     }
 
     func testOlderRulesComeBack() {
