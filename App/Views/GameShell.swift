@@ -198,9 +198,6 @@ private struct GameIntro: View {
             StarArc(stars: stars)
             CharacterView(cast: start.cast, idle: true)
                 .characterFrame(start.cast, height: start.cast == .fleka ? 160 : 210)
-                .background(alignment: .bottom) {
-                    Ellipse().fill(Theme.stone).frame(width: 150, height: 44).offset(y: 16)
-                }
             Text(game.rule(level))
                 .font(Theme.heading(22, relativeTo: .title3))
                 .foregroundStyle(Theme.ink)

@@ -275,8 +275,8 @@ struct CurrentNodeY: PreferenceKey {
 
 // MARK: - Games by the path
 
-/// One of the cast beside the path. Their badge says which game they have, the stars below how far you got; tap them to play.
-/// Until you've come that far, they are a shadow.
+/// One of the cast beside the path; tap them to play. The game's icon stands below them three times, once per level, and takes on
+/// colour with every level you pass. Until you've come that far, they are a shadow.
 struct PathCharacter: View {
     let cast: Cast
     let game: MiniGame
@@ -294,11 +294,7 @@ struct PathCharacter: View {
             } label: {
                 figure
                     .contentShape(Rectangle())
-                    .overlay(alignment: mirrored ? .topLeading : .topTrailing) {
-                        IconBadge(symbol: game.symbol, color: game.color, edge: game.edge, size: 38)
-                            .offset(x: mirrored ? -14 : 14, y: cast == .fleka ? -22 : -6)
-                    }
-                    .overlay(alignment: .bottom) { starRow.offset(y: 24) }
+                    .overlay(alignment: .bottom) { levels.offset(y: 27) }
             }
             .buttonStyle(PressableStyle())
             .accessibilityLabel("Play \(game.title) with \(cast.name)")
@@ -308,12 +304,13 @@ struct PathCharacter: View {
         }
     }
 
-    private var starRow: some View {
-        HStack(spacing: 3) {
+    private var levels: some View {
+        HStack(spacing: 2) {
             ForEach(1...MiniGame.levels, id: \.self) { number in
-                Image(systemName: "star.fill")
-                    .font(.system(size: 17, weight: .black))
-                    .foregroundStyle(number <= stars ? Theme.gold : Theme.stone)
+                Image(systemName: game.symbol)
+                    .font(.system(size: 18, weight: .bold))
+                    .foregroundStyle(number <= stars ? game.color : Theme.muted)
+                    .frame(width: 28, height: 24)
             }
         }
         .fixedSize()

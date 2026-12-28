@@ -31,10 +31,10 @@ public enum MiniGame: String, CaseIterable, Sendable {
             GameLevel(number: index + 1, goal: goal[index], seconds: seconds?[index], milestones: milestones)
         }
         switch self {
-        case .pairs: return level([20, 25, 30], [90, 90, 90])
+        case .pairs: return level([20, 25, 30], [40, 40, 40])
         case .speed: return level([10, 15, 20], [60, 60, 60])
         case .sprint: return level([8, 10, 12], [75, 100, 120])
-        case .ear: return level([10, 14, 18], [75, 85, 95])
+        case .ear: return level([10, 14, 18], [30, 35, 40])
         case .sort: return level([12, 14, 15], nil)
         }
     }
@@ -47,16 +47,15 @@ public enum MiniGame: String, CaseIterable, Sendable {
     /// Fewer words than this and the same pairs keep coming back.
     public static let fewestWords = 8
 
-    /// What it takes to win the star.
+    /// What it takes to win the star, in one short line.
     public func rule(_ level: GameLevel) -> String {
-        let time = "\(level.seconds ?? 0) seconds"
+        let time = "in \(level.seconds ?? 0) seconds"
         switch self {
-        case .pairs: return "Match \(level.goal) pairs in \(time)."
-        case .speed: return "Get \(level.goal) right in \(time). A wrong tap only costs time."
-        case .sprint: return "Get all \(level.goal) right in \(time). What you miss comes back, and the clock waits while you read the answer."
-        case .ear: return "Hear a word and tap what it means: \(level.goal) pairs in \(time)."
-        case .sort: return level.goal == Self.sortLength ? "Sort all \(Self.sortLength) nouns without a mistake."
-            : "Sort \(Self.sortLength) nouns by gender and get \(level.goal) right."
+        case .pairs: return "Match \(level.goal) pairs \(time)"
+        case .speed: return "Get \(level.goal) right \(time)"
+        case .sprint: return "Get all \(level.goal) right \(time)"
+        case .ear: return "Match \(level.goal) words by ear \(time)"
+        case .sort: return level.goal == Self.sortLength ? "Sort all \(Self.sortLength) nouns right" : "Sort \(level.goal) of \(Self.sortLength) nouns right"
         }
     }
 
