@@ -144,7 +144,7 @@ public struct Vocabulary: Sendable {
 }
 
 /// A seeded generator, so a lesson can be rebuilt exactly in tests.
-public struct SeededGenerator: RandomNumberGenerator {
+public struct SeededGenerator: RandomNumberGenerator, Sendable {
     private var state: UInt64
 
     public init(seed: UInt64) { state = seed &+ 0x9E37_79B9_7F4A_7C15 }
@@ -712,12 +712,18 @@ extension LessonPlanner {
         return familiar.count >= 12 ? familiar : exercises
     }
 
-    /// The 60-second speed round: quick recognition items from chapters you have started.
-    public static func speedRound(chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary? = nil, seed: UInt64) -> [Exercise] {
+    /// The 60-second speed round: quick recognition items from chapters you have started, one chapter's own first if you say which.
+    public static func speedRound(chapters: [Chapter], chapter id: String? = nil, progress: CourseProgress, vocabulary: Vocabulary? = nil,
+                                  seed: UInt64) -> [Exercise] {
         let quick: Set<ExerciseKind> = [.pickForm, .pickSentence, .chips, .spot]
-        let pool = started(chapters, progress).flatMap(\.exercises).filter { $0.type.map(quick.contains) ?? false }
+        let pool = started(chapters, progress).flatMap(\.exercises).filter {
+            ($0.type.map(quick.contains) ?? false)
+                && ($0.type != .pickSentence || vocabulary?.canPick($0.sentence, known: progress.seenWords) ?? true)
+        }
         var generator = SeededGenerator(seed: seed)
-        return Array(familiar(taught(pool, progress), progress, vocabulary).shuffled(using: &generator).prefix(150))
+        let items = familiar(taught(pool, progress), progress, vocabulary).shuffled(using: &generator)
+        let own = Set(chapters.first { $0.id == id }?.exercises.map(\.id) ?? [])
+        return Array((items.filter { own.contains($0.id) } + items.filter { !own.contains($0.id) }).prefix(150))
     }
 
     /// Nouns for the gender game, one per dictionary form, from chapters you have started.

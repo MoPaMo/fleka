@@ -185,15 +185,7 @@ struct JourneyView: View {
                     .shifted(Self.zigzag(index))
                     .frame(maxWidth: .infinity)
                     .background(alignment: Self.zigzag(index) > 0 ? .leading : .trailing) {
-                        if index == 2 || (index == 6 && steps.count > 7) {
-                            // Face the path: characters on the right look left.
-                            let cast = Self.cast(for: chapter, index: index)
-                            CharacterView(cast: cast, silhouette: !unlocked,
-                                          mirrored: Self.zigzag(index) <= 0, idle: true)
-                                // Fleka is a dog, so he comes up to the others' waist or so.
-                                .characterFrame(cast, height: cast == .fleka ? 128 : 176)
-                                .padding(.horizontal, 30)
-                        }
+                        bystander(chapter, step: index, of: steps.count, isOpen: unlocked && level >= index)
                     }
                     .id(id)
                 }
@@ -210,6 +202,19 @@ struct JourneyView: View {
                 .shifted(Self.zigzag(steps.count))
                 .frame(maxWidth: .infinity)
             }
+        }
+    }
+
+    /// Whoever stands beside a step, if anyone does. They have a game for you once you've come as far as that step.
+    @ViewBuilder private func bystander(_ chapter: Chapter, step: Int, of count: Int, isOpen: Bool) -> some View {
+        if let cast = Cast.beside(chapter: chapter.number, step: step, of: count) {
+            let game = cast.game(inChapter: chapter.number, listening: Settings.listeningAllowed)
+            let spot = "\(chapter.id)-\(step)"
+            // Face the path: characters on the right look left.
+            PathCharacter(cast: cast, game: game, stars: progress.stars(spot), isOpen: isOpen, mirrored: Self.zigzag(step) <= 0) {
+                router.game = GameStart(game: game, cast: cast, spot: spot, chapterID: chapter.id)
+            }
+            .padding(.horizontal, 30)
         }
     }
 
@@ -231,11 +236,6 @@ struct JourneyView: View {
 
     static func zigzag(_ index: Int) -> CGFloat {
         [0, 44, 70, 44, 0, -44, -70, -44][index % 8]
-    }
-
-    /// Two of the cast stand by each chapter's path; everyone has had a turn before anyone comes back.
-    static func cast(for chapter: Chapter, index: Int) -> Cast {
-        Cast.allCases[(2 * chapter.number + index / 4) % Cast.allCases.count]
     }
 }
 
@@ -270,6 +270,59 @@ struct CurrentNodeY: PreferenceKey {
     static let defaultValue: CGFloat? = nil
     static func reduce(value: inout CGFloat?, nextValue: () -> CGFloat?) {
         value = nextValue() ?? value
+    }
+}
+
+// MARK: - Games by the path
+
+/// One of the cast beside the path. Their badge says which game they have, the stars below how far you got; tap them to play.
+/// Until you've come that far, they are a shadow.
+struct PathCharacter: View {
+    let cast: Cast
+    let game: MiniGame
+    let stars: Int
+    let isOpen: Bool
+    let mirrored: Bool
+    let play: () -> Void
+
+    var body: some View {
+        if isOpen {
+            Button {
+                Haptics.tap()
+                SoundFX.shared.play(.tap)
+                play()
+            } label: {
+                figure
+                    .contentShape(Rectangle())
+                    .overlay(alignment: mirrored ? .topLeading : .topTrailing) {
+                        IconBadge(symbol: game.symbol, color: game.color, edge: game.edge, size: 38)
+                            .offset(x: mirrored ? -14 : 14, y: cast == .fleka ? -22 : -6)
+                    }
+                    .overlay(alignment: .bottom) { starRow.offset(y: 24) }
+            }
+            .buttonStyle(PressableStyle())
+            .accessibilityLabel("Play \(game.title) with \(cast.name)")
+            .accessibilityValue("\(stars) of \(MiniGame.levels) stars")
+        } else {
+            figure
+        }
+    }
+
+    private var starRow: some View {
+        HStack(spacing: 3) {
+            ForEach(1...MiniGame.levels, id: \.self) { number in
+                Image(systemName: "star.fill")
+                    .font(.system(size: 17, weight: .black))
+                    .foregroundStyle(number <= stars ? Theme.gold : Theme.stone)
+            }
+        }
+        .fixedSize()
+    }
+
+    private var figure: some View {
+        CharacterView(cast: cast, silhouette: !isOpen, mirrored: mirrored, idle: true)
+            // Fleka is a dog, so he comes up to the others' waist or so.
+            .characterFrame(cast, height: cast == .fleka ? 128 : 176)
     }
 }
 
