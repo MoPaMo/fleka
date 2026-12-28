@@ -105,7 +105,7 @@ struct SpeedItemView: View {
     static func solution(_ item: Exercise) -> String? {
         switch item.type {
         case .spot?: return item.acceptedAnswers.first
-        case .meaning?: return item.answer.map { "\(item.prompt ?? "") = \($0)" }
+        case .pickSentence?: return item.answer
         default: return item.answer.map { Blank.fill(item.prompt ?? "", with: $0).sentence }
         }
     }
@@ -126,9 +126,9 @@ struct SpeedItemView: View {
                         .buttonStyle(.plain)
                     }
                 }
-            case .meaning?:
-                Text("What does it mean?").font(Theme.heading(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
-                Text(exercise.prompt ?? "").font(Theme.rounded(.title, .semibold)).foregroundStyle(Theme.ink)
+            case .pickSentence?:
+                Text("How do you say this?").font(Theme.heading(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
+                Text(exercise.en ?? "").font(Theme.rounded(.title, .semibold)).foregroundStyle(Theme.ink)
                 options(columns: 1)
             default:
                 Text(exercise.type == .chips ? "Complete the word" : "Pick the right form")

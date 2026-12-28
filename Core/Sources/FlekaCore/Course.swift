@@ -275,7 +275,7 @@ public struct AudioHint: Codable, Sendable, Equatable {
 }
 
 public enum ExerciseKind: String, Codable, Sendable {
-    case pickForm, chips, fill, build, translate, listen, speak, say, meaning, heard, ask, picture, hear, match, spot, clitic, transform, aspect, grid, dialogue, write
+    case pickForm, pickSentence, chips, fill, build, translate, listen, speak, say, meaning, heard, ask, picture, hear, match, spot, clitic, transform, aspect, grid, dialogue, write
 }
 
 public struct Exercise: Codable, Sendable, Identifiable, Equatable {

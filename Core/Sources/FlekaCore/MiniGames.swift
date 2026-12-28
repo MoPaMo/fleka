@@ -320,12 +320,13 @@ extension LessonPlanner {
     /// with words you've met. The first level only taps, the others have you put sentences together, too.
     public static func sprint(level: GameLevel, chapters: [Chapter], chapter id: String? = nil, progress: CourseProgress,
                               vocabulary: Vocabulary, seed: UInt64, now: Date = Date()) -> [Exercise] {
-        let taps: Set<ExerciseKind> = [.pickForm, .chips, .spot, .meaning]
+        let taps: Set<ExerciseKind> = [.pickForm, .chips, .spot, .pickSentence]
         var generator = SeededGenerator(seed: seed)
         func isReady(_ exercise: Exercise) -> Bool {
             guard let type = exercise.type, type == .build || taps.contains(type) else { return false }
             // A long sentence takes longer to put together than the clock allows for.
             if type == .build, (exercise.sentence.map { vocabulary.tokens(of: $0).count } ?? 0) > 6 { return false }
+            if type == .pickSentence, !vocabulary.canPick(exercise.sentence, known: progress.seenWords) { return false }
             return progress.introducedPoints.isSuperset(of: exercise.points ?? [])
                 && vocabulary.lemmas(of: exercise).allSatisfy(progress.seenWords.contains)
         }

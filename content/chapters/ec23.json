@@ -825,6 +825,23 @@
     "ec23.cold"
    ],
    "sentence": "ec23.s1",
+   "id": "ec23.s1.which",
+   "kind": "pickSentence",
+   "en": "Ana is cold.",
+   "options": [
+    "Ana nije hladno.",
+    "Ani je hladno.",
+    "Ana je hladno.",
+    "Ani nije hladno."
+   ],
+   "answer": "Ani je hladno.",
+   "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s1",
    "id": "ec23.s1.fill",
    "kind": "fill",
    "prompt": "___ je hladno.",
@@ -963,6 +980,23 @@
     "Goranu"
    ],
    "answer": "Goranu",
+   "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s2",
+   "id": "ec23.s2.which",
+   "kind": "pickSentence",
+   "en": "Goran is hot.",
+   "options": [
+    "Goran je vruće.",
+    "Goranu je vruće.",
+    "Goran nije vruće.",
+    "Goranu nije vruće."
+   ],
+   "answer": "Goranu je vruće.",
    "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
   },
   {
@@ -1116,6 +1150,23 @@
     "ec23.cold"
    ],
    "sentence": "ec23.s3",
+   "id": "ec23.s3.which",
+   "kind": "pickSentence",
+   "en": "Grandma is warm.",
+   "options": [
+    "Baka je toplo.",
+    "Baki je toplo.",
+    "Baka nije toplo.",
+    "Baki nije toplo."
+   ],
+   "answer": "Baki je toplo.",
+   "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s3",
    "id": "ec23.s3.fill",
    "kind": "fill",
    "prompt": "___ je toplo.",
@@ -1255,6 +1306,23 @@
     "Moj"
    ],
    "answer": "Mom",
+   "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s4",
+   "id": "ec23.s4.which",
+   "kind": "pickSentence",
+   "en": "My brother is cold.",
+   "options": [
+    "Mom bratu je hladno.",
+    "Moj sestri je hladno.",
+    "Moj bratu je hladno.",
+    "Mom sestri je hladno."
+   ],
+   "answer": "Mom bratu je hladno.",
    "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
   },
   {
@@ -1410,6 +1478,24 @@
     "ti"
    ],
    "answer": "mi",
+   "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s5",
+   "bite": 2,
+   "id": "ec23.s5.which",
+   "kind": "pickSentence",
+   "en": "I'm cold.",
+   "options": [
+    "Toplo me je.",
+    "Hladno me je.",
+    "Hladno mi je.",
+    "Toplo mi je."
+   ],
+   "answer": "Hladno mi je.",
    "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
   },
   {
@@ -1574,6 +1660,24 @@
    ],
    "sentence": "ec23.s6",
    "bite": 2,
+   "id": "ec23.s6.which",
+   "kind": "pickSentence",
+   "en": "We're hot.",
+   "options": [
+    "Zabavno nam je.",
+    "Vruće nas je.",
+    "Vruće nam je.",
+    "Zabavno nas je."
+   ],
+   "answer": "Vruće nam je.",
+   "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s6",
+   "bite": 2,
    "id": "ec23.s6.fill",
    "kind": "fill",
    "prompt": "Vruće ___ je.",
@@ -1728,6 +1832,24 @@
    ],
    "sentence": "ec23.s7",
    "bite": 2,
+   "id": "ec23.s7.which",
+   "kind": "pickSentence",
+   "en": "He's warm.",
+   "options": [
+    "Hladno ga je.",
+    "Hladno mu je.",
+    "Toplo ga je.",
+    "Toplo mu je."
+   ],
+   "answer": "Toplo mu je.",
+   "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s7",
+   "bite": 2,
    "id": "ec23.s7.fill",
    "kind": "fill",
    "prompt": "Toplo ___ je.",
@@ -1874,6 +1996,24 @@
     "joj"
    ],
    "answer": "joj",
+   "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s8",
+   "bite": 2,
+   "id": "ec23.s8.which",
+   "kind": "pickSentence",
+   "en": "She's cold today.",
+   "options": [
+    "Sutra joj je hladno.",
+    "Sutra ju je hladno.",
+    "Danas ju je hladno.",
+    "Danas joj je hladno."
+   ],
+   "answer": "Danas joj je hladno.",
    "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
   },
   {
@@ -2039,6 +2179,24 @@
    ],
    "sentence": "ec23.s9",
    "bite": 2,
+   "id": "ec23.s9.which",
+   "kind": "pickSentence",
+   "en": "I'm often cold.",
+   "options": [
+    "Često mi je hladno.",
+    "Često me je hladno.",
+    "Rijetko mi je hladno.",
+    "Rijetko me je hladno."
+   ],
+   "answer": "Često mi je hladno.",
+   "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s9",
+   "bite": 2,
    "id": "ec23.s9.fill",
    "kind": "fill",
    "prompt": "Često ___ je hladno.",
@@ -2193,6 +2351,23 @@
     "ec23.bored"
    ],
    "sentence": "ec23.s10",
+   "id": "ec23.s10.which",
+   "kind": "pickSentence",
+   "en": "I'm bored.",
+   "options": [
+    "Dosadno me je.",
+    "Dosadno mi je.",
+    "Dosadan mi je.",
+    "Dosadan me je."
+   ],
+   "answer": "Dosadno mi je.",
+   "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s10",
    "id": "ec23.s10.fill",
    "kind": "fill",
    "prompt": "___ mi je.",
@@ -2332,6 +2507,23 @@
     "vam"
    ],
    "answer": "nam",
+   "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s11",
+   "id": "ec23.s11.which",
+   "kind": "pickSentence",
+   "en": "We're having fun.",
+   "options": [
+    "Zabavno nas je.",
+    "Zabavno nam je.",
+    "Vruće nas je.",
+    "Vruće nam je."
+   ],
+   "answer": "Zabavno nam je.",
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
   {
@@ -2486,6 +2678,23 @@
     "ec23.bored"
    ],
    "sentence": "ec23.s12",
+   "id": "ec23.s12.which",
+   "kind": "pickSentence",
+   "en": "This movie is boring.",
+   "options": [
+    "Ovaj film nije dosadan.",
+    "Ovaj film je dosadan.",
+    "Ovaj film nije dosadno.",
+    "Ovaj film je dosadno."
+   ],
+   "answer": "Ovaj film je dosadan.",
+   "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s12",
    "id": "ec23.s12.fill",
    "kind": "fill",
    "prompt": "Ovaj film je ___.",
@@ -2626,6 +2835,23 @@
     "mi"
    ],
    "answer": "mi",
+   "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s13",
+   "id": "ec23.s13.which",
+   "kind": "pickSentence",
+   "en": "I'm bored in the meeting.",
+   "options": [
+    "Na sastanku mi nije dosadno.",
+    "Na sastanku me je dosadno.",
+    "Na sastanku mi je dosadno.",
+    "Na sastanku me nije dosadno."
+   ],
+   "answer": "Na sastanku mi je dosadno.",
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
   {
@@ -2784,6 +3010,23 @@
     "ec23.bored"
    ],
    "sentence": "ec23.s14",
+   "id": "ec23.s14.which",
+   "kind": "pickSentence",
+   "en": "The dog is bored.",
+   "options": [
+    "Pas je dosadno.",
+    "Pas nije dosadno.",
+    "Psu nije dosadno.",
+    "Psu je dosadno."
+   ],
+   "answer": "Psu je dosadno.",
+   "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s14",
    "id": "ec23.s14.fill",
    "kind": "fill",
    "prompt": "___ je dosadno.",
@@ -2924,6 +3167,24 @@
     "Loša"
    ],
    "answer": "Loše",
+   "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s15",
+   "bite": 2,
+   "id": "ec23.s15.which",
+   "kind": "pickSentence",
+   "en": "I feel sick.",
+   "options": [
+    "Loše mi je.",
+    "Loš me je.",
+    "Loše me je.",
+    "Loš mi je."
+   ],
+   "answer": "Loše mi je.",
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
   {
@@ -3096,6 +3357,24 @@
    ],
    "sentence": "ec23.s16",
    "bite": 2,
+   "id": "ec23.s16.which",
+   "kind": "pickSentence",
+   "en": "Ana feels sick.",
+   "options": [
+    "Ani je loše.",
+    "Ana nije loše.",
+    "Ana je loše.",
+    "Ani nije loše."
+   ],
+   "answer": "Ani je loše.",
+   "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s16",
+   "bite": 2,
    "id": "ec23.s16.fill",
    "kind": "fill",
    "prompt": "___ je loše.",
@@ -3257,6 +3536,24 @@
    ],
    "sentence": "ec23.s17",
    "bite": 2,
+   "id": "ec23.s17.which",
+   "kind": "pickSentence",
+   "en": "I'm sorry.",
+   "options": [
+    "Žao me je.",
+    "Drago me je.",
+    "Žao mi je.",
+    "Drago mi je."
+   ],
+   "answer": "Žao mi je.",
+   "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s17",
+   "bite": 2,
    "id": "ec23.s17.spot",
    "kind": "spot",
    "prompt": "Drago mi je.",
@@ -3386,6 +3683,24 @@
     "Ivanu"
    ],
    "answer": "Ivanu",
+   "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s18",
+   "bite": 2,
+   "id": "ec23.s18.which",
+   "kind": "pickSentence",
+   "en": "Ivan is sorry.",
+   "options": [
+    "Ivan je žao.",
+    "Ivanu nije žao.",
+    "Ivan nije žao.",
+    "Ivanu je žao."
+   ],
+   "answer": "Ivanu je žao.",
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
   {
@@ -3548,6 +3863,23 @@
     "ec23.feel"
    ],
    "sentence": "ec23.s19",
+   "id": "ec23.s19.which",
+   "kind": "pickSentence",
+   "en": "How do you feel? (to a friend)",
+   "options": [
+    "Što se osjećam?",
+    "Kako se osjećam?",
+    "Što se osjećaš?",
+    "Kako se osjećaš?"
+   ],
+   "answer": "Kako se osjećaš?",
+   "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
+  },
+  {
+   "points": [
+    "ec23.feel"
+   ],
+   "sentence": "ec23.s19",
    "id": "ec23.s19.fill",
    "kind": "fill",
    "prompt": "Kako se ___?",
@@ -3686,6 +4018,23 @@
     "dobro"
    ],
    "answer": "dobro",
+   "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
+  },
+  {
+   "points": [
+    "ec23.feel"
+   ],
+   "sentence": "ec23.s20",
+   "id": "ec23.s20.which",
+   "kind": "pickSentence",
+   "en": "I feel good.",
+   "options": [
+    "Osjećam se dobro.",
+    "Osjećam me dobar.",
+    "Osjećam se dobar.",
+    "Osjećam me dobro."
+   ],
+   "answer": "Osjećam se dobro.",
    "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
   },
   {
@@ -3843,6 +4192,23 @@
     "ec23.feel"
    ],
    "sentence": "ec23.s21",
+   "id": "ec23.s21.which",
+   "kind": "pickSentence",
+   "en": "Ana feels awful.",
+   "options": [
+    "Ana se osjeća odlično.",
+    "Ana me osjeća grozno.",
+    "Ana me osjeća odlično.",
+    "Ana se osjeća grozno."
+   ],
+   "answer": "Ana se osjeća grozno.",
+   "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
+  },
+  {
+   "points": [
+    "ec23.feel"
+   ],
+   "sentence": "ec23.s21",
    "id": "ec23.s21.spot",
    "kind": "spot",
    "prompt": "Ana se osjeća odlično.",
@@ -3969,6 +4335,23 @@
     "se"
    ],
    "answer": "se",
+   "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
+  },
+  {
+   "points": [
+    "ec23.feel"
+   ],
+   "sentence": "ec23.s22",
+   "id": "ec23.s22.which",
+   "kind": "pickSentence",
+   "en": "Grandma feels great.",
+   "options": [
+    "Baka se osjeća odlično.",
+    "Baka je osjeća odlično.",
+    "Baka je osjeća grozno.",
+    "Baka se osjeća grozno."
+   ],
+   "answer": "Baka se osjeća odlično.",
    "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
   },
   {
@@ -4127,6 +4510,24 @@
    ],
    "sentence": "ec23.s23",
    "bite": 2,
+   "id": "ec23.s23.which",
+   "kind": "pickSentence",
+   "en": "How are things at work?",
+   "options": [
+    "Što je na posao?",
+    "Kako je na posao?",
+    "Što je na poslu?",
+    "Kako je na poslu?"
+   ],
+   "answer": "Kako je na poslu?",
+   "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
+  },
+  {
+   "points": [
+    "ec23.feel"
+   ],
+   "sentence": "ec23.s23",
+   "bite": 2,
    "id": "ec23.s23.fill",
    "kind": "fill",
    "prompt": "Kako je na ___?",
@@ -4275,6 +4676,24 @@
     "te"
    ],
    "answer": "ti",
+   "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
+  },
+  {
+   "points": [
+    "ec23.feel"
+   ],
+   "sentence": "ec23.s24",
+   "bite": 2,
+   "id": "ec23.s24.which",
+   "kind": "pickSentence",
+   "en": "How are things for you in Zagreb? (to a friend)",
+   "options": [
+    "Kako te je u Zagrebu?",
+    "Što ti je u Zagrebu?",
+    "Kako ti je u Zagrebu?",
+    "Što te je u Zagrebu?"
+   ],
+   "answer": "Kako ti je u Zagrebu?",
    "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
   },
   {
@@ -4440,6 +4859,24 @@
    ],
    "sentence": "ec23.s25",
    "bite": 2,
+   "id": "ec23.s25.which",
+   "kind": "pickSentence",
+   "en": "How's it going?",
+   "options": [
+    "Što idem?",
+    "Kako idem?",
+    "Kako ide?",
+    "Što ide?"
+   ],
+   "answer": "Kako ide?",
+   "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
+  },
+  {
+   "points": [
+    "ec23.feel"
+   ],
+   "sentence": "ec23.s25",
+   "bite": 2,
    "id": "ec23.s25.fill",
    "kind": "fill",
    "prompt": "Kako ___?",
@@ -4584,6 +5021,24 @@
     "ste"
    ],
    "answer": "vam",
+   "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
+  },
+  {
+   "points": [
+    "ec23.feel"
+   ],
+   "sentence": "ec23.s26",
+   "bite": 2,
+   "id": "ec23.s26.which",
+   "kind": "pickSentence",
+   "en": "How is your Croatian going? (polite)",
+   "options": [
+    "Što vas ide hrvatski?",
+    "Što vam ide hrvatski?",
+    "Kako vam ide hrvatski?",
+    "Kako vas ide hrvatski?"
+   ],
+   "answer": "Kako vam ide hrvatski?",
    "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
   },
   {
@@ -4744,6 +5199,23 @@
     "ec23.need"
    ],
    "sentence": "ec23.s27",
+   "id": "ec23.s27.which",
+   "kind": "pickSentence",
+   "en": "I need a glass.",
+   "options": [
+    "Treba mi čaša.",
+    "Ima mi čaša.",
+    "Treba mi čašu.",
+    "Ima mi čašu."
+   ],
+   "answer": "Treba mi čaša.",
+   "explain": "Treba mi čaša also means I need a glass. The glass is the subject and stays in the nominative."
+  },
+  {
+   "points": [
+    "ec23.need"
+   ],
+   "sentence": "ec23.s27",
    "id": "ec23.s27.fill",
    "kind": "fill",
    "prompt": "Treba mi ___.",
@@ -4886,6 +5358,23 @@
     "me"
    ],
    "answer": "mi",
+   "explain": "Treba mi čaša also means I need a glass. The glass is the subject and stays in the nominative."
+  },
+  {
+   "points": [
+    "ec23.need"
+   ],
+   "sentence": "ec23.s28",
+   "id": "ec23.s28.which",
+   "kind": "pickSentence",
+   "en": "I need a new phone.",
+   "options": [
+    "Treba me novi telefon.",
+    "Ima mi novi telefon.",
+    "Ima me novi telefon.",
+    "Treba mi novi telefon."
+   ],
+   "answer": "Treba mi novi telefon.",
    "explain": "Treba mi čaša also means I need a glass. The glass is the subject and stays in the nominative."
   },
   {
@@ -5044,6 +5533,23 @@
     "ec23.need"
    ],
    "sentence": "ec23.s29",
+   "id": "ec23.s29.which",
+   "kind": "pickSentence",
+   "en": "Ana needs a holiday.",
+   "options": [
+    "Anu treba odmor.",
+    "Anu ima odmor.",
+    "Ani ima odmor.",
+    "Ani treba odmor."
+   ],
+   "answer": "Ani treba odmor.",
+   "explain": "Treba mi čaša also means I need a glass. The glass is the subject and stays in the nominative."
+  },
+  {
+   "points": [
+    "ec23.need"
+   ],
+   "sentence": "ec23.s29",
    "id": "ec23.s29.fill",
    "kind": "fill",
    "prompt": "___ treba odmor.",
@@ -5187,6 +5693,23 @@
     "nas"
    ],
    "answer": "nam",
+   "explain": "Treba mi čaša also means I need a glass. The glass is the subject and stays in the nominative."
+  },
+  {
+   "points": [
+    "ec23.need"
+   ],
+   "sentence": "ec23.s30",
+   "id": "ec23.s30.which",
+   "kind": "pickSentence",
+   "en": "We need a car.",
+   "options": [
+    "Ima nam auto.",
+    "Ima nas auto.",
+    "Treba nas auto.",
+    "Treba nam auto."
+   ],
+   "answer": "Treba nam auto.",
    "explain": "Treba mi čaša also means I need a glass. The glass is the subject and stays in the nominative."
   },
   {
@@ -5345,6 +5868,23 @@
     "ec23.need"
    ],
    "sentence": "ec23.s31",
+   "id": "ec23.s31.which",
+   "kind": "pickSentence",
+   "en": "What do you need? (to a friend)",
+   "options": [
+    "Što ti treba?",
+    "Tko te treba?",
+    "Tko ti treba?",
+    "Što te treba?"
+   ],
+   "answer": "Što ti treba?",
+   "explain": "Treba mi čaša also means I need a glass. The glass is the subject and stays in the nominative."
+  },
+  {
+   "points": [
+    "ec23.need"
+   ],
+   "sentence": "ec23.s31",
    "id": "ec23.s31.fill",
    "kind": "fill",
    "prompt": "Što ___ treba?",
@@ -5494,6 +6034,23 @@
     "ec23.miss"
    ],
    "sentence": "ec23.s32",
+   "id": "ec23.s32.which",
+   "kind": "pickSentence",
+   "en": "I miss you. (to a friend)",
+   "options": [
+    "Nedostajem mi.",
+    "Nedostaješ me.",
+    "Nedostajem me.",
+    "Nedostaješ mi."
+   ],
+   "answer": "Nedostaješ mi.",
+   "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s32",
    "id": "ec23.s32.fill",
    "kind": "fill",
    "prompt": "___ mi.",
@@ -5634,6 +6191,23 @@
     "Ani"
    ],
    "answer": "Ana",
+   "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s33",
+   "id": "ec23.s33.which",
+   "kind": "pickSentence",
+   "en": "I miss Ana.",
+   "options": [
+    "Nedostaje me Ani.",
+    "Nedostaje me Ana.",
+    "Nedostaje mi Ani.",
+    "Nedostaje mi Ana."
+   ],
+   "answer": "Nedostaje mi Ana.",
    "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
   },
   {
@@ -5790,6 +6364,23 @@
     "ec23.miss"
    ],
    "sentence": "ec23.s34",
+   "id": "ec23.s34.which",
+   "kind": "pickSentence",
+   "en": "We miss the sea.",
+   "options": [
+    "Nedostajem nas more.",
+    "Nedostaje nam more.",
+    "Nedostajem nam more.",
+    "Nedostaje nas more."
+   ],
+   "answer": "Nedostaje nam more.",
+   "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s34",
    "id": "ec23.s34.fill",
    "kind": "fill",
    "prompt": "Nedostaje ___ more.",
@@ -5938,6 +6529,23 @@
     "ec23.miss"
    ],
    "sentence": "ec23.s35",
+   "id": "ec23.s35.which",
+   "kind": "pickSentence",
+   "en": "Grandma misses Fleka.",
+   "options": [
+    "Baki nedostajem Fleka.",
+    "Mami nedostajem Fleka.",
+    "Mami nedostaje Fleka.",
+    "Baki nedostaje Fleka."
+   ],
+   "answer": "Baki nedostaje Fleka.",
+   "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s35",
    "id": "ec23.s35.fill",
    "kind": "fill",
    "prompt": "___ nedostaje Fleka.",
@@ -6079,6 +6687,23 @@
     "kavu"
    ],
    "answer": "kave",
+   "explain": "dosta is enough, previše too much. Both take the genitive: dosta kave, previše šećera. Dosta mi je means I've had enough."
+  },
+  {
+   "points": [
+    "ec23.enough"
+   ],
+   "sentence": "ec23.s49",
+   "id": "ec23.s49.which",
+   "kind": "pickSentence",
+   "en": "We have enough coffee.",
+   "options": [
+    "Imamo previše kava.",
+    "Imamo dosta kava.",
+    "Imamo dosta kave.",
+    "Imamo previše kave."
+   ],
+   "answer": "Imamo dosta kave.",
    "explain": "dosta is enough, previše too much. Both take the genitive: dosta kave, previše šećera. Dosta mi je means I've had enough."
   },
   {
@@ -6240,6 +6865,23 @@
     "ec23.enough"
    ],
    "sentence": "ec23.s37",
+   "id": "ec23.s37.which",
+   "kind": "pickSentence",
+   "en": "There's too much sugar in the coffee.",
+   "options": [
+    "Previše je šećera u kavi.",
+    "Previše je šećer u kavi.",
+    "Dosta je šećera u kavi.",
+    "Dosta je šećer u kavi."
+   ],
+   "answer": "Previše je šećera u kavi.",
+   "explain": "dosta is enough, previše too much. Both take the genitive: dosta kave, previše šećera. Dosta mi je means I've had enough."
+  },
+  {
+   "points": [
+    "ec23.enough"
+   ],
+   "sentence": "ec23.s37",
    "id": "ec23.s37.fill",
    "kind": "fill",
    "prompt": "Previše je ___ u kavi.",
@@ -6386,6 +7028,23 @@
     "snijega"
    ],
    "answer": "snijega",
+   "explain": "dosta is enough, previše too much. Both take the genitive: dosta kave, previše šećera. Dosta mi je means I've had enough."
+  },
+  {
+   "points": [
+    "ec23.enough"
+   ],
+   "sentence": "ec23.s38",
+   "id": "ec23.s38.which",
+   "kind": "pickSentence",
+   "en": "I've had enough of the snow!",
+   "options": [
+    "Previše mi je snijeg!",
+    "Dosta mi je snijega!",
+    "Previše mi je snijega!",
+    "Dosta mi je snijeg!"
+   ],
+   "answer": "Dosta mi je snijega!",
    "explain": "dosta is enough, previše too much. Both take the genitive: dosta kave, previše šećera. Dosta mi je means I've had enough."
   },
   {
@@ -6541,6 +7200,23 @@
     "ec23.enough"
    ],
    "sentence": "ec23.s39",
+   "id": "ec23.s39.which",
+   "kind": "pickSentence",
+   "en": "Ana has had enough of football.",
+   "options": [
+    "Ani nije dosta nogometa.",
+    "Ana je dosta nogometa.",
+    "Ani je dosta nogometa.",
+    "Ana nije dosta nogometa."
+   ],
+   "answer": "Ani je dosta nogometa.",
+   "explain": "dosta is enough, previše too much. Both take the genitive: dosta kave, previše šećera. Dosta mi je means I've had enough."
+  },
+  {
+   "points": [
+    "ec23.enough"
+   ],
+   "sentence": "ec23.s39",
    "id": "ec23.s39.fill",
    "kind": "fill",
    "prompt": "___ je dosta nogometa.",
@@ -6682,6 +7358,23 @@
     "posao"
    ],
    "answer": "posla",
+   "explain": "dosta is enough, previše too much. Both take the genitive: dosta kave, previše šećera. Dosta mi je means I've had enough."
+  },
+  {
+   "points": [
+    "ec23.enough"
+   ],
+   "sentence": "ec23.s40",
+   "id": "ec23.s40.which",
+   "kind": "pickSentence",
+   "en": "I have too much work.",
+   "options": [
+    "Imam previše posao.",
+    "Imam previše posla.",
+    "Trebam previše posao.",
+    "Trebam previše posla."
+   ],
+   "answer": "Imam previše posla.",
    "explain": "dosta is enough, previše too much. Both take the genitive: dosta kave, previše šećera. Dosta mi je means I've had enough."
   },
   {
@@ -6832,6 +7525,25 @@
     "me"
    ],
    "answer": "mi",
+   "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s41",
+   "bite": 2,
+   "extra": true,
+   "id": "ec23.s41.which",
+   "kind": "pickSentence",
+   "en": "I'm too hot.",
+   "options": [
+    "Dosadno me je.",
+    "Prevruće mi je.",
+    "Dosadno mi je.",
+    "Prevruće me je."
+   ],
+   "answer": "Prevruće mi je.",
    "explain": "Who feels cold stands in DL: Ani je hladno. Hladno mi je. je never changes."
   },
   {
@@ -7000,6 +7712,24 @@
    ],
    "sentence": "ec23.s42",
    "extra": true,
+   "id": "ec23.s42.which",
+   "kind": "pickSentence",
+   "en": "They're never bored at the beach.",
+   "options": [
+    "Na plaži im nikad nije dosadno.",
+    "Na plaži ih uvijek nije dosadno.",
+    "Na plaži ih nikad nije dosadno.",
+    "Na plaži im uvijek nije dosadno."
+   ],
+   "answer": "Na plaži im nikad nije dosadno.",
+   "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s42",
+   "extra": true,
    "id": "ec23.s42.fill",
    "kind": "fill",
    "prompt": "Na plaži ___ nikad nije dosadno.",
@@ -7135,6 +7865,25 @@
     "Mami"
    ],
    "answer": "Mami",
+   "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s43",
+   "bite": 2,
+   "extra": true,
+   "id": "ec23.s43.which",
+   "kind": "pickSentence",
+   "en": "Mom is sorry.",
+   "options": [
+    "Mama je žao.",
+    "Mami nije žao.",
+    "Mami je žao.",
+    "Mama nije žao."
+   ],
+   "answer": "Mami je žao.",
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
   {
@@ -7295,6 +8044,24 @@
     "se"
    ],
    "answer": "se",
+   "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
+  },
+  {
+   "points": [
+    "ec23.feel"
+   ],
+   "sentence": "ec23.s44",
+   "extra": true,
+   "id": "ec23.s44.which",
+   "kind": "pickSentence",
+   "en": "I feel bad today.",
+   "options": [
+    "Sutra se osjećam loše.",
+    "Danas mi osjećam loše.",
+    "Danas se osjećam loše.",
+    "Sutra mi osjećam loše."
+   ],
+   "answer": "Danas se osjećam loše.",
    "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
   },
   {
@@ -7471,6 +8238,24 @@
    ],
    "sentence": "ec23.s45",
    "extra": true,
+   "id": "ec23.s45.which",
+   "kind": "pickSentence",
+   "en": "She needs your help. (to a friend)",
+   "options": [
+    "Treba joj tvoja pomoć.",
+    "Ima joj tvoju pomoć.",
+    "Treba joj tvoju pomoć.",
+    "Ima joj tvoja pomoć."
+   ],
+   "answer": "Treba joj tvoja pomoć.",
+   "explain": "Treba mi čaša also means I need a glass. The glass is the subject and stays in the nominative."
+  },
+  {
+   "points": [
+    "ec23.need"
+   ],
+   "sentence": "ec23.s45",
+   "extra": true,
    "id": "ec23.s45.fill",
    "kind": "fill",
    "prompt": "Treba joj ___ pomoć.",
@@ -7619,6 +8404,24 @@
     "mu"
    ],
    "answer": "mu",
+   "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s46",
+   "extra": true,
+   "id": "ec23.s46.which",
+   "kind": "pickSentence",
+   "en": "He misses his dog.",
+   "options": [
+    "Nedostaje mu njezin pas.",
+    "Nedostaje ga njegov pas.",
+    "Nedostaje mu njegov pas.",
+    "Nedostaje ga njezin pas."
+   ],
+   "answer": "Nedostaje mu njegov pas.",
    "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
   },
   {
@@ -7786,6 +8589,25 @@
    "sentence": "ec23.s47",
    "bite": 2,
    "extra": true,
+   "id": "ec23.s47.which",
+   "kind": "pickSentence",
+   "en": "Grandma is ill and feels sick.",
+   "options": [
+    "Baka je bolesna i loše ju je.",
+    "Baka nije bolesna i loše joj je.",
+    "Baka nije bolesna i loše ju je.",
+    "Baka je bolesna i loše joj je."
+   ],
+   "answer": "Baka je bolesna i loše joj je.",
+   "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s47",
+   "bite": 2,
+   "extra": true,
    "id": "ec23.s47.fill",
    "kind": "fill",
    "prompt": "Baka je bolesna i loše ___ je.",
@@ -7925,6 +8747,24 @@
     "kiša"
    ],
    "answer": "kiše",
+   "explain": "dosta is enough, previše too much. Both take the genitive: dosta kave, previše šećera. Dosta mi je means I've had enough."
+  },
+  {
+   "points": [
+    "ec23.enough"
+   ],
+   "sentence": "ec23.s48",
+   "extra": true,
+   "id": "ec23.s48.which",
+   "kind": "pickSentence",
+   "en": "We've had enough of the rain.",
+   "options": [
+    "Previše nam je kiše.",
+    "Dosta nam je kiše.",
+    "Previše nam je kiša.",
+    "Dosta nam je kiša."
+   ],
+   "answer": "Dosta nam je kiše.",
    "explain": "dosta is enough, previše too much. Both take the genitive: dosta kave, previše šećera. Dosta mi je means I've had enough."
   },
   {
@@ -8082,6 +8922,24 @@
     "me"
    ],
    "answer": "mi",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.cold"
+   ],
+   "sentence": "ec23.s50",
+   "extra": true,
+   "id": "ec23.s50.which",
+   "kind": "pickSentence",
+   "en": "I'm cold because I don't have a jacket.",
+   "options": [
+    "Toplo me je jer nemam jaknu.",
+    "Toplo mi je jer nemam jaknu.",
+    "Hladno mi je jer nemam jaknu.",
+    "Hladno me je jer nemam jaknu."
+   ],
+   "answer": "Hladno mi je jer nemam jaknu.",
    "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
   },
   {
@@ -8248,6 +9106,25 @@
    "sentence": "ec23.s51",
    "extra": true,
    "note": "Both little words follow **jer**: jer **mi je** loše.",
+   "id": "ec23.s51.which",
+   "kind": "pickSentence",
+   "en": "I'm not going to work because I feel sick.",
+   "options": [
+    "Ne idem na posao jer me je loše.",
+    "Ne čekam na posao jer me je loše.",
+    "Ne čekam na posao jer mi je loše.",
+    "Ne idem na posao jer mi je loše."
+   ],
+   "answer": "Ne idem na posao jer mi je loše.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec23.bored"
+   ],
+   "sentence": "ec23.s51",
+   "extra": true,
+   "note": "Both little words follow **jer**: jer **mi je** loše.",
    "id": "ec23.s51.fill",
    "kind": "fill",
    "prompt": "Ne idem na posao jer ___ je loše.",
@@ -8397,6 +9274,24 @@
     "te"
    ],
    "answer": "mi",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec23.miss"
+   ],
+   "sentence": "ec23.s52",
+   "extra": true,
+   "id": "ec23.s52.which",
+   "kind": "pickSentence",
+   "en": "I miss you, but see you tomorrow. (to a friend)",
+   "options": [
+    "Nedostaješ mi, ali vidimo me sutra.",
+    "Nedostaješ me, ali vidimo me sutra.",
+    "Nedostaješ me, ali vidimo se sutra.",
+    "Nedostaješ mi, ali vidimo se sutra."
+   ],
+   "answer": "Nedostaješ mi, ali vidimo se sutra.",
    "explain": "**ali** is *but*, with a comma in front."
   },
   {

@@ -401,6 +401,7 @@ final class LessonModel: ObservableObject {
             item = Comeback.item(like: attempt, in: plan.chapters.flatMap(\.exercises), queue: queue, index: index,
                                  learning: plan.learnedPoint?.id, vocabulary: vocabulary, using: &generator) {
                 cards(before: $0) == nil && newWords(in: $0).isEmpty
+                    && ($0.type != .pickSentence || vocabulary.canPick($0.sentence, known: knownWords.union(seenNow)))
             }
         }
         if let found = item {

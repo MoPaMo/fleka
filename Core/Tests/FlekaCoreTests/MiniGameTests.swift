@@ -151,9 +151,18 @@ final class MiniGameTests: XCTestCase {
                     XCTAssertTrue(sprint.allSatisfy { progress.introducedPoints.isSuperset(of: $0.points ?? []) }, "\(label): a rule from later on")
                     XCTAssertTrue(sprint.flatMap(vocabulary.lemmas).allSatisfy(progress.seenWords.contains), "\(label): a word you haven't met")
                     XCTAssertEqual(sprint.contains { $0.type == .build }, number > 1, label)
+                    XCTAssertTrue(sprint.allSatisfy { [.pickForm, .chips, .spot, .pickSentence, .build].contains($0.type) }, label)
+                    XCTAssertTrue(sprint.allSatisfy { $0.type != .pickSentence || vocabulary.canPick($0.sentence, known: progress.seenWords) },
+                                  "\(label): a wrong sentence with a word you haven't met")
                 }
+                // The screens of the games know these kinds of question, and no others.
+                let known: Set<ExerciseKind> = [.pickForm, .chips, .spot, .pickSentence]
                 let speed = LessonPlanner.speedRound(chapters: chapters, chapter: chapter.id, progress: progress, vocabulary: vocabulary, seed: 5)
-                XCTAssertGreaterThanOrEqual(speed.count, MiniGame.speed.level(3).goal, label)
+                // In the alphabet chapter, where nobody by the path offers it, there is enough for the first level.
+                XCTAssertGreaterThanOrEqual(speed.count, MiniGame.speed.level(chapter.number == 1 ? 1 : 3).goal, label)
+                XCTAssertTrue(speed.allSatisfy { $0.type.map(known.contains) ?? false }, label)
+                XCTAssertTrue(speed.allSatisfy { $0.type != .pickSentence || vocabulary.canPick($0.sentence, known: progress.seenWords) },
+                              "\(label): a wrong sentence with a word you haven't met")
                 XCTAssertTrue(chapter.exercises.contains { $0.id == speed.first?.id }, "\(label): the chapter's own come first")
             }
         }

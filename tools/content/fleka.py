@@ -496,6 +496,110 @@ def tiles_for(s, toks):
     return out
 
 
+# Decoy tiles that would make a wrong sentence too good or too silly: ways to say the same thing, you to one or to several people,
+# and nouns that only fit as a tile (Ana čita vodu).
+NOT_WRONG = {frozenset(x.split()) for x in """doma kući|to ovo|taj ovaj|ta ova|tu ovu|tvoj vaš|tvoja vaša|tvoje vaše|svoju njegovu
+svog njegovog|svoj njezin|u na|putuje ide|putujem idem|radiš radite|čitaš radiš|piješ pijete|čekaš čekate|ideš idete|zoveš zovete
+izgledaš izgledate|voliš volite|strašno dosta|li je|evo ovo|prije kasno|knjigu vodu|jabuku juhu|televiziju knjigu|film vlak|ručak kruh
+more film|voće kruh|meso ručak|psa zubara|konja brata|pada puše|vjetar kiša|kartu kavu|juhu kavu|kava kave|poslu kinu|poruci kavi
+pomoći ručku|teška nova|spor nov|duga nova|zdrava visoka|zdrav visok|visok star|glumac student|zbog kod|od kod|dolazi ide|dokad kada|živi ide
+radi ide|sjedi spava|hlače majice|naočale cipele|vrata vrat|umorno odlično|dobro dobar|kiša snijeg|sviđa voli|njoj njemu""".replace("\n", "|").split("|")}
+# (words before, words after) -> what else the course puts between them, with its English: Ana ide u ___.
+BETWEEN = {}
+
+
+def remember(hr, en):
+    toks = words(hr)
+    for i, t in enumerate(toks):
+        BETWEEN.setdefault((tuple(x.lower() for x in toks[:i]), tuple(x.lower() for x in toks[i + 1:]), hr[-1]), []).append((t, en))
+
+
+def with_word(hr, i, new):
+    """The sentence with its i-th word replaced."""
+    m = list(re.finditer(WORD, hr))[i]
+    return hr[:m.start()] + match_case(new, m.group(0)) + hr[m.end():]
+
+
+def wrong_forms(s, toks):
+    """(place, form) for every wrong form: the ones the sentence is about first, then other endings."""
+    out = []
+    low = [t.lower() for t in toks]
+    if s["pick"] and " " not in s["pick"][0] and low.count(s["pick"][0].lower()) == 1:
+        word, options = s["pick"]
+        out += [(low.index(word.lower()), o) for o in options if o != word and " " not in o]
+    if s["chip"]:
+        stem, ending, options = s["chip"]
+        i = next(i for i, t in enumerate(toks) if t.startswith(stem + ending))
+        out += [(i, stem + o + toks[i][len(stem + ending):]) for o in options if o != ending]
+    own = {i for i, _ in out}
+    for i, t in enumerate(toks):
+        hit = lex_entry(t)
+        if i in own or not hit:
+            continue
+        if hit[1] in ("A sg", "A/G sg", "DL sg", "G sg"):
+            out.append((i, hit[0]))
+        swap = "pres-1" if hit[1] == "pres-3" else "pres-3" if hit[1] in ("pres-1", "pres-2", "pres-1pl", "pres-2pl") else ADJ_SWAP.get(hit[1])
+        out += [(i, form) for form, tag in hit[2] if tag == swap][:1]
+    return [(i, o) for i, o in out if o.lower() != low[i]]
+
+
+def alike(a, b):
+    """Two words of a kind: both nouns in the same form, say. She is no wrong word for Ana."""
+    if (a.lower() in PRONOUNS) != (b.lower() in PRONOUNS):
+        return False
+    a, b = lex_entry(a), lex_entry(b)
+    return (a and a[1]) == (b and b[1])
+
+
+def wrong_words(s, toks):
+    """(place, word) for words that fit there but mean something else: first those the course has used there, then opposites."""
+    out, low = [], tuple(t.lower() for t in toks)
+    for i, t in enumerate(toks):
+        there = [o for o, en in BETWEEN.get((low[:i], low[i + 1:], s["hr"][-1]), []) if en != s["en"] and o.lower() != low[i]
+                 and alike(t, o) and frozenset((low[i], o.lower())) not in NOT_WRONG]
+        out += [(i, o) for o in shuffled(dedupe(there), s["hr"])[:2]]
+    for i, t in enumerate(toks):
+        other = DECOYS.get(low[i])
+        # Yes for no, but not Da volim čekati for Ne volim čekati.
+        if other and frozenset((low[i], other.lower())) not in NOT_WRONG and (low[i] != "ne" or re.match("Ne,", s["hr"])):
+            out.append((i, other))
+    return dedupe(out)
+
+
+def wrong_sentences(s, toks, right):
+    """Wrong Croatian for "Which one says it?": the sentence with a wrong form, with another word, and with both, so that you
+    have to look at each word and no answer stands out. [] if there's too little to change. `right` are all the right ways."""
+    fine = {tuple(words(t.lower())) for t in right}
+
+    def options(*changes):
+        out = []
+        for change in changes:
+            text = s["hr"]
+            for i, new in change:
+                text = with_word(text, i, new)
+            out.append(text)
+        ok = len(set(out)) == len(out) and s["hr"] not in out and not any(tuple(words(o.lower())) in fine for o in out)
+        return out if ok else None
+
+    if len(toks) < 2:
+        return []
+    forms_, others = wrong_forms(s, toks), wrong_words(s, toks)
+    pairs = [(f, w) for f in forms_ for w in others] + [(f, g) for f in forms_ for g in forms_]
+    for f, w in pairs + [(v, w) for v in others for w in others]:
+        if f[0] != w[0]:
+            found = options([f], [w], [f, w])
+            if found:
+                return found
+    # One place to change: two more words for it.
+    for f in forms_ + others:
+        same = [g for g in forms_ + others if g[0] == f[0] and g[1].lower() != f[1].lower()]
+        found = next((o for g in same for o in [options([f], [g])] if o), None)
+        if found:
+            return found
+    return []
+
+
+
 # Little words to type without a hint: the English says which one is missing.
 LITTLE = set("""na u za od do iz s sa kod prije se ga ju me te nas vas mi ti mu joj nam vam im ih je su sam si smo ste nije nisam nisi
 nismo niste nisu jesam jesi jesmo jeste jesu li da ali ili jer tko što koga kome čega gdje kamo odakle dokad kada koliko kakvo njegov svoj
@@ -1163,6 +1267,8 @@ def chapter(num, points, tip, sentences, story=None):
     for s in sorted(sentences, key=lambda s: (s["extra"], max(order[p] for p in s["points"]), s["bite"])):
         gloss(s["hr"], senses_in(num, s["hr"], s["sense"]))
     english = [s["en"] for s in sentences]
+    for s in sentences:
+        remember(s["hr"], s["en"])
     out_sentences, exercises = [], []
     ids = {}
     for s in sentences:
@@ -1207,6 +1313,11 @@ def chapter(num, points, tip, sentences, story=None):
             answers = [t for t in translations if sorted(words(t.lower())) == sorted(words(s["hr"].lower()))]
         else:
             answers, translations = accepted(num, s["hr"], s["en"], s["alt"], s["plain"], s["sense"])
+
+        wrong = wrong_sentences(s, toks, translations + answers)
+        if wrong:
+            exercises.append({**base, "id": f"{sid}.which", "kind": "pickSentence", "en": s["en"],
+                              "options": shuffled([s["hr"]] + wrong, sid + "w"), "answer": s["hr"], "explain": why})
 
         def with_other(word):
             """The sentence, and the accepted ones that differ only in this word: mog brata, mojeg brata."""

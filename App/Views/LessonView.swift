@@ -160,6 +160,8 @@ struct ExerciseHost: View {
             FillExercise(exercise: exercise, model: model)
         case .meaning?, .heard?, .ask?:
             MeaningExercise(exercise: exercise, model: model)
+        case .pickSentence?:
+            SentenceChoiceExercise(exercise: exercise, model: model)
         case .picture?:
             PictureExercise(exercise: exercise, model: model)
         case .build?:

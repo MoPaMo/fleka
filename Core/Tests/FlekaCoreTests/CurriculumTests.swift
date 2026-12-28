@@ -44,7 +44,7 @@ final class CurriculumTests: XCTestCase {
                 var new: [String] = []
                 for item in lesson.items {
                     let unknown = Self.vocabulary.lemmas(of: item).filter { !known.contains($0) }
-                    if item.stage > 1 || item.type == .spot {
+                    if item.needsEveryWord {
                         XCTAssertTrue(unknown.isEmpty, "\(lesson.label): \(item.id) asks for unseen words \(unknown)")
                     }
                     XCTAssertLessThanOrEqual(unknown.count, 3, "\(lesson.label): \(item.id) brings \(unknown) at once")
@@ -61,6 +61,27 @@ final class CurriculumTests: XCTestCase {
                 XCTAssertLessThanOrEqual(new.count, limit, "\(lesson.label): \(new)")
             }
         }
+    }
+
+    func testMeaningsAreForNewWords() {
+        var guesses = 0, turned = 0, lessons = 0
+        for seed in [1, 2, 3] as [UInt64] {
+            for lesson in Self.walk(seed: seed) where !lesson.step.isOptional {
+                lessons += 1
+                var known = lesson.learner.words
+                for item in lesson.items {
+                    let unknown = Self.vocabulary.lemmas(of: item).filter { !known.contains($0) }
+                    known.formUnion(unknown)
+                    if item.type == .meaning && unknown.isEmpty { guesses += 1 }
+                    guard item.type == .pickSentence else { continue }
+                    turned += 1
+                    XCTAssertTrue(Self.vocabulary.canPick(item.sentence, known: known), "\(lesson.label) \(item.id): a wrong sentence has a word nobody has met")
+                }
+            }
+        }
+        // Without close Croatian sentences, or when a word in them is new, it stays the way it was.
+        XCTAssertGreaterThan(turned, 5 * guesses, "\(turned) to pick, \(guesses) to guess")
+        XCTAssertGreaterThan(2 * turned, lessons, "\(turned) in \(lessons) lessons")
     }
 
     func testEveryBiteIsPractisedInOrder() {
