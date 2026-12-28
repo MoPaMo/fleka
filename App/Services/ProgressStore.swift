@@ -24,6 +24,8 @@ struct LessonPlan: Identifiable {
     var chapterSteps: Int? = nil
     /// The weak spot this session practises.
     var spotKey: String? = nil
+    /// The weak spots a mixed session practises.
+    var spotKeys: [String] = []
     /// Set for a test: the locked step it opens.
     var jump: Jump? = nil
     /// A writing task picked in Practice.
@@ -139,6 +141,21 @@ struct LessonPlan: Identifiable {
         guard !exercises.isEmpty else { return nil }
         return LessonPlan(kind: .practice, title: SpotInfo(key: spot.key, chapters: chapters)?.title ?? "Weak spot",
                           exercises: exercises, chapters: chapters, chapterID: nil, step: nil, spotKey: spot.key)
+    }
+
+    /// One session for all weak spots that can move forward today. If there's only one, that's its own practice.
+    static func weakSpots(chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary, analyzer: ErrorAnalyzer) -> LessonPlan? {
+        let open = progress.openSpots(now: .now)
+        if open.count == 1 {
+            return weakSpot(open[0], chapters: chapters, progress: progress, vocabulary: vocabulary, analyzer: analyzer)
+        }
+        let exercises = LessonPlanner.weakSpots(chapters: chapters, progress: progress, analyzer: analyzer, now: .now,
+                                                seed: .random(in: 0...UInt64.max), speaking: speaking,
+                                                listening: Settings.listeningAllowed)
+        guard !exercises.isEmpty else { return nil }
+        let tested = exercises.reduce(into: Set<String>()) { $0.formUnion(analyzer.tested($1)) }
+        return LessonPlan(kind: .practice, title: "Weak spots", exercises: exercises, chapters: chapters, chapterID: nil, step: nil,
+                          spotKeys: open.map(\.key).filter(tested.contains))
     }
 
     /// Practice for the words you keep looking up or, before there are any, for the ones you looked up once.
