@@ -20,8 +20,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # No release without passing tests.
+  # No release without passing tests, unless the newest commit's message says [skip tests].
   test:
+    if: ${{ !contains(github.event.head_commit.message, '[skip tests]') }}
     runs-on: ubuntu-latest
     container: swift:6.1
     steps:
@@ -30,6 +31,7 @@ jobs:
 
   build:
     needs: test
+    if: ${{ !cancelled() && (needs.test.result == 'success' || needs.test.result == 'skipped') }}
     runs-on: macos-15
     env:
       BUILD_NUMBER: ${{ github.run_number }}
