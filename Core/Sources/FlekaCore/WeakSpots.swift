@@ -51,12 +51,26 @@ public struct SpotRecord: Codable, Sendable, Equatable {
         return wrong > 0 && Set(misses.map(\.sentence)).count >= needed
     }
 
-    /// How far a weak spot is towards being fixed.
-    func fix(calendar: Calendar) -> FixProgress {
+    /// The right answers since your last error that count towards fixing a weak spot.
+    var rightsSinceError: [Outcome] {
         let since = outcomes.lastIndex { $0.result != .right }.map { outcomes[($0 + 1)...] } ?? outcomes[...]
         // Dictation gives the form away, so it only counts for errors made while listening.
         let onlyListening = errorModes == [.listen]
-        let rights = since.filter { $0.mode != .listen || onlyListening }
+        return since.filter { $0.mode != .listen || onlyListening }
+    }
+
+    /// How many right answers would still bring a weak spot forward today: none when all it needs is another day.
+    func neededToday(now: Date, calendar: Calendar) -> Int {
+        let state = fix(calendar: calendar)
+        let today = CourseProgress.day(now, calendar)
+        let practisedToday = rightsSinceError.contains { CourseProgress.day($0.date, calendar) == today }
+        return max(WeakSpot.rightsToFix - state.right, state.needsTyping ? 1 : 0,
+                   state.days < WeakSpot.daysToFix && !practisedToday ? 1 : 0)
+    }
+
+    /// How far a weak spot is towards being fixed.
+    func fix(calendar: Calendar) -> FixProgress {
+        let rights = rightsSinceError
         let days = Set(rights.map { CourseProgress.day($0.date, calendar) })
         let needed: PracticeMode? = errorModes.contains(.type) ? .type : errorModes.contains(.build) ? .build : nil
         let hardEnough = switch needed {
@@ -206,6 +220,15 @@ extension CourseProgress {
         }
     }
 
+    /// The weak spots that practice can bring forward today, the most often wrong first.
+    public func openSpots(now: Date, calendar: Calendar = .current) -> [WeakSpot] {
+        weakSpots(calendar: calendar).filter { neededToday(for: $0.key, now: now, calendar: calendar) > 0 }
+    }
+
+    func neededToday(for key: String, now: Date, calendar: Calendar) -> Int {
+        spots[key]?.neededToday(now: now, calendar: calendar) ?? 0
+    }
+
     /// Your latest errors on one spot, newest first, one per sentence.
     public func errors(for key: String, limit: Int = 5) -> [ErrorEntry] {
         var seen: Set<String> = []
@@ -223,18 +246,8 @@ extension LessonPlanner {
                                 seed: UInt64, speaking: Bool = true, listening: Bool = true) -> [Exercise] {
         var generator = SeededGenerator(seed: seed)
         let onlyListening = spot.errorModes == [.listen] && listening
-        let pool = taught(started(chapters, progress).flatMap(\.exercises), progress)
-            .filter { $0.type != nil && $0.mode != .speak && ($0.mode != .listen || onlyListening) }
-            .map { (exercise: $0, tested: analyzer.tested($0)) }
-        let missed = Set((progress.spots[spot.key]?.misses ?? []).map(\.sentence))
-            .union(progress.errors(for: spot.key, limit: 40).map(\.sentence))
-        let practised = Set((progress.spots[spot.key]?.outcomes ?? []).map(\.sentence))
-        func rank(_ exercise: Exercise) -> Int {
-            let sentence = exercise.sentence ?? exercise.id
-            return missed.contains(sentence) ? 2 : practised.contains(sentence) ? 1 : 0
-        }
-        let targets = pool.filter { $0.tested.contains(spot.key) }.map(\.exercise).shuffled(using: &generator)
-        let ordered = (0...2).flatMap { level in targets.filter { rank($0) == level } }
+        let pool = spotPool(chapters, progress, analyzer).filter { $0.exercise.mode != .listen || onlyListening }
+        let ordered = spotItems(for: spot.key, in: pool, progress, using: &generator)
         guard Set(ordered.map { $0.sentence ?? $0.id }).count >= WeakSpot.rightsToFix else { return [] }
 
         var picker = Picker(learner: Learner(progress), vocabulary: analyzer.vocabulary)
@@ -249,13 +262,81 @@ extension LessonPlanner {
             lesson += picker.pick(from: contrast, shares: [0, 0.34, 0.33, 0.33, 0], length: 3)
         }
         lesson = lesson.shuffled(using: &generator)
-        lesson = lesson.enumerated().sorted { ($0.element.rank, $0.offset) < ($1.element.rank, $1.offset) }.map(\.element)
-        if speaking {
-            let said = Set(lesson.compactMap(\.sentence))
-            let aloud = started(chapters, progress).flatMap(\.exercises)
-                .first { $0.type == .speak && $0.sentence.map(said.contains) ?? false }
-            if let aloud { lesson.append(aloud) }
+        return eased(lesson, aloud: speaking, chapters, progress)
+    }
+
+    /// One session for all your weak spots: an item on each that can move forward today, the worst first, then more rounds
+    /// until it's full. The items come mixed, so you have to work out which rule each one needs.
+    public static func weakSpots(chapters: [Chapter], progress: CourseProgress, analyzer: ErrorAnalyzer, now: Date, seed: UInt64,
+                                 speaking: Bool = true, listening: Bool = true, calendar: Calendar = .current) -> [Exercise] {
+        var generator = SeededGenerator(seed: seed)
+        let pool = spotPool(chapters, progress, analyzer)
+        let open = progress.openSpots(now: now, calendar: calendar).map { spot in
+            let onlyListening = spot.errorModes == [.listen] && listening
+            let own = pool.filter { $0.exercise.mode != .listen || onlyListening }
+            return (kinds: spotKinds(spot), needed: progress.neededToday(for: spot.key, now: now, calendar: calendar),
+                    items: spotItems(for: spot.key, in: own, progress, using: &generator))
         }
-        return lesson
+        var picker = Picker(learner: Learner(progress), vocabulary: analyzer.vocabulary)
+        var lesson: [Exercise] = []
+        var given = open.map { _ in 0 }
+        // First what each spot still needs today, then extra rounds if there's room.
+        for extra in [false, true] {
+            var added = true
+            while added && lesson.count < weakSpotLength {
+                added = false
+                for (index, spot) in open.enumerated() where lesson.count < weakSpotLength && (extra || given[index] < spot.needed) {
+                    let kind = spot.kinds[given[index] % spot.kinds.count]
+                    let left = spot.items.filter(picker.fresh)
+                    let next = picker.pick(from: left.filter { $0.bucket == kind } + left.filter { $0.bucket != kind }, shares: [], length: 1)
+                    guard !next.isEmpty else { continue }
+                    lesson += next
+                    given[index] += 1
+                    added = true
+                }
+            }
+        }
+        return eased(lesson.shuffled(using: &generator), aloud: speaking, chapters, progress)
+    }
+
+    /// The kinds of item a spot gets, round by round. If you still have to write it right yourself, that comes first.
+    private static func spotKinds(_ spot: WeakSpot) -> [Int] {
+        let typing = spot.errorModes.contains(.type)
+        if spot.fix.needsTyping { return typing ? [3, 1, 2] : [2, 1, 3] }
+        return typing ? [2, 3, 1] : [1, 2, 3]
+    }
+
+    /// Everything you've been taught that can test a weak spot, with what it tests.
+    private static func spotPool(_ chapters: [Chapter], _ progress: CourseProgress,
+                                 _ analyzer: ErrorAnalyzer) -> [(exercise: Exercise, tested: Set<String>)] {
+        taught(started(chapters, progress).flatMap(\.exercises), progress)
+            .filter { $0.type != nil && $0.mode != .speak }
+            .map { (exercise: $0, tested: analyzer.tested($0)) }
+    }
+
+    /// A spot's items in a new order: sentences you haven't had first, then ones you've had wrong. Those you've got right
+    /// since your last error come last, because a sentence counts only once.
+    private static func spotItems(for key: String, in pool: [(exercise: Exercise, tested: Set<String>)], _ progress: CourseProgress,
+                                  using generator: inout SeededGenerator) -> [Exercise] {
+        let record = progress.spots[key]
+        let missed = Set((record?.misses ?? []).map(\.sentence)).union(progress.errors(for: key, limit: 40).map(\.sentence))
+        let practised = Set((record?.outcomes ?? []).map(\.sentence))
+        let counted = Set((record?.rightsSinceError ?? []).map(\.sentence))
+        func rank(_ exercise: Exercise) -> Int {
+            let sentence = exercise.sentence ?? exercise.id
+            return counted.contains(sentence) ? 3 : missed.contains(sentence) ? 2 : practised.contains(sentence) ? 1 : 0
+        }
+        let items = pool.filter { $0.tested.contains(key) }.map(\.exercise).shuffled(using: &generator)
+        return (0...3).flatMap { level in items.filter { rank($0) == level } }
+    }
+
+    /// Easiest kinds first, and one of the sentences said aloud at the end.
+    private static func eased(_ lesson: [Exercise], aloud: Bool, _ chapters: [Chapter], _ progress: CourseProgress) -> [Exercise] {
+        let sorted = lesson.enumerated().sorted { ($0.element.rank, $0.offset) < ($1.element.rank, $1.offset) }.map(\.element)
+        guard aloud else { return sorted }
+        let said = Set(sorted.compactMap(\.sentence))
+        let last = started(chapters, progress).flatMap(\.exercises)
+            .first { $0.type == .speak && $0.sentence.map(said.contains) ?? false }
+        return sorted + (last.map { [$0] } ?? [])
     }
 }

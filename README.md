@@ -38,6 +38,7 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 - A chapter opens once the one before it is practised. Jumping ahead takes a test on everything in between, with a few hearts.
 - `tools/check/cards.py` finds words that no card has explained, `tools/check/order.py` forms that come before their lesson, `tools/check/dictionary.py` checks every word and form against open Croatian dictionaries, and `CurriculumTests` walks through the whole course as a learner would.
 - A review takes on up to eight due rules. Up to four of your mistakes from earlier days come with it, in place of second questions on the same rules (`LessonPlanner.review`).
+- With nothing due, Strengthen mixes all weak spots into one session of 12: an item on each, the worst first, then more rounds. A spot that only needs another day waits until tomorrow (`LessonPlanner.weakSpots`).
 
 ## Games
 

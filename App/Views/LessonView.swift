@@ -314,6 +314,11 @@ struct FinishView: View {
         model.plan.spotKey.flatMap { key in store.progress.weakSpots().first { $0.key == key } }
     }
 
+    /// The weak spots a mixed session practised and that aren't fixed yet.
+    private var mixedSpots: [WeakSpot] {
+        store.progress.weakSpots().filter { model.plan.spotKeys.contains($0.key) }
+    }
+
     private var page: Page { pages[min(index, pages.count - 1)] }
     /// What the lesson brought, with the extra for rules you still knew.
     private var earned: Int { model.xp + (outcome.map { CourseProgress.bonus(for: $0.kept) } ?? 0) }
@@ -342,7 +347,7 @@ struct FinishView: View {
         let booked = store.finish(model)
         outcome = booked
         var list: [Page] = [.lesson]
-        if practisedSpot != nil || !booked.fixedSpots.isEmpty || !booked.foundSpots.isEmpty { list.append(.spots) }
+        if practisedSpot != nil || !mixedSpots.isEmpty || !booked.fixedSpots.isEmpty || !booked.foundSpots.isEmpty { list.append(.spots) }
         if booked.streakExtended { list.append(.streak) }
         if let chapter = booked.stampChapter { list.append(.stamp(chapter)) }
         if booked.leveledUp { list.append(.level) }
@@ -376,7 +381,7 @@ struct FinishView: View {
         case .lesson: if model.isTest { testPage } else { lessonPage }
         case .spots:
             SpotsPage(fixed: outcome?.fixedSpots ?? [], found: outcome?.foundSpots ?? [], practised: practisedSpot,
-                      chapters: content.chapters)
+                      mixed: mixedSpots, chapters: content.chapters)
         case .streak: StreakPage(streak: outcome?.streak ?? 0, progress: store.progress)
         case let .stamp(number):
             if let chapter = model.plan.chapters.first(where: { $0.number == number }) {

@@ -192,18 +192,35 @@ struct PracticeView: View {
         return mistakes == 0 ? rules + "." : rules + ", along with \(mistakes) earlier mistake\(mistakes == 1 ? "" : "s")."
     }
 
+    /// What Strengthen practises: all weak spots at once, or your weakest rule once they're done for today.
+    private func strengthenText(spots: Int, weakest: GrammarRow?) -> String {
+        if spots > 1 { return "Nothing is due. Practise your weak spots together: \(spots) left for today." }
+        if spots == 1 { return "Nothing is due. Practise your weak spot: 1 left for today." }
+        guard let weakest else { return "Finish your first step and reviews will appear here." }
+        let done = progress.weakSpots().isEmpty ? "Nothing is due." : "Your weak spots are done for today."
+        return "\(done) Practise your weakest point: \(weakest.point.title)."
+    }
+
+    private func strengthen(_ weakest: GrammarRow?) {
+        if let plan = LessonPlan.weakSpots(chapters: chapters, progress: progress, vocabulary: content.vocabulary, analyzer: content.analyzer) {
+            router.lesson = plan
+        } else if let weakest {
+            practise(weakest.point)
+        }
+    }
+
     private var hero: some View {
         let due = LessonPlanner.duePoints(chapters: chapters, memory: progress.memory, now: .now).count
         let weakest = grammarRows.first
+        // Counted like the list below: a spot this course no longer explains stays out.
+        let spotsLeft = progress.openSpots(now: .now).filter { SpotInfo(key: $0.key, chapters: chapters) != nil }.count
         return VStack(alignment: .leading, spacing: 18) {
             HStack(alignment: .bottom, spacing: 0) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text(due > 0 ? "Smart review" : "Strengthen")
                         .font(Theme.heading(22, relativeTo: .title2))
                         .foregroundStyle(.white)
-                    Text(due > 0 ? dueText(due)
-                         : weakest.map { "Nothing is due. Practise your weakest point: \($0.point.title)." }
-                         ?? "Finish your first step and reviews will appear here.")
+                    Text(due > 0 ? dueText(due) : strengthenText(spots: spotsLeft, weakest: weakest))
                         .font(Theme.font(16, .semibold, relativeTo: .subheadline))
                         .foregroundStyle(.white.opacity(0.9))
                         .fixedSize(horizontal: false, vertical: true)
@@ -211,15 +228,15 @@ struct PracticeView: View {
                         if due > 0 {
                             open(LessonPlan.review(chapters, progress: progress, vocabulary: content.vocabulary),
                                  otherwise: "Nothing to review right now.")
-                        } else if let weakest {
-                            practise(weakest.point)
+                        } else {
+                            strengthen(weakest)
                         }
                     } label: {
                         Text("Start")
                     }
                     .buttonStyle(ChunkyButtonStyle(.white(Theme.blueEdge)))
                     .frame(width: 150)
-                    .disabled(due == 0 && weakest == nil)
+                    .disabled(due == 0 && spotsLeft == 0 && weakest == nil)
                     .padding(.top, 6)
                 }
                 .padding(20)
