@@ -193,6 +193,7 @@ final class ProgressStore: ObservableObject {
         let xp: Int
         let best: Int
         let newBest: Bool
+        let newStar: Bool
         let streakExtended: Bool
         let streak: Int
         let levelBefore: PlayerLevel
@@ -293,19 +294,37 @@ final class ProgressStore: ObservableObject {
         save()
     }
 
-    /// Books a mini-game or a round of Cyrillic: XP, streak, daily goal, bests and badges.
+    /// Books a round of a mini-game: XP, streak, daily goal, bests, badges and the star, if you made it.
+    func finish(_ game: MiniGame, level: GameLevel, at spot: String, score: Int) -> ActivityOutcome {
+        let bestKey: String? = switch game {
+        case .speed: "speedBest"
+        case .sort: "sortBest"
+        default: nil
+        }
+        return book(bestKey: bestKey, score: score, xp: level.xp(for: score)) {
+            $0.finish(game, level: level, at: spot, score: score, now: .now)
+        }
+    }
+
+    /// Books a round of Cyrillic.
     func finishActivity(_ activity: Activity, score: Int, xp: Int) -> ActivityOutcome {
+        book(bestKey: nil, score: score, xp: xp) {
+            $0.finishActivity(activity, score: score, xp: xp, now: .now)
+            return false
+        }
+    }
+
+    /// `change` books it and says whether it won a star.
+    private func book(bestKey: String?, score: Int, xp: Int, change: (inout CourseProgress) -> Bool) -> ActivityOutcome {
         let levelBefore = progress.playerLevel
         let practisedBefore = progress.practisedToday(now: .now)
-        let bestKey = activity == .speed ? "speedBest" : "sortBest"
-        let bestBefore = progress.counter(bestKey)
-        progress.finishActivity(activity, score: score, xp: xp, now: .now)
+        let bestBefore = bestKey.map(progress.counter) ?? 0
+        let newStar = change(&progress)
         let unlocks = progress.claimAchievements()
         save()
         backUp()
-        let best = progress.counter(bestKey)
-        return ActivityOutcome(xp: xp, best: best, newBest: (activity == .speed || activity == .sort) && score > bestBefore && score > 0,
-                               streakExtended: !practisedBefore, streak: progress.streak, levelBefore: levelBefore,
+        return ActivityOutcome(xp: xp, best: bestKey.map(progress.counter) ?? 0, newBest: bestKey != nil && score > bestBefore,
+                               newStar: newStar, streakExtended: !practisedBefore, streak: progress.streak, levelBefore: levelBefore,
                                levelAfter: progress.playerLevel, unlocks: unlocks)
     }
 
@@ -499,7 +518,8 @@ final class ProgressStore: ObservableObject {
         }
         demo.frozenDays = [CourseProgress.day(daysAgo(10), calendar)]
         demo.counters = ["perfect": 6, "spoken": 48, "bestCombo": 14, "reviews": 9, "fixed": 23,
-                         "speedBest": 17, "speedRounds": 4, "sorted": 64, "sortBest": 18, "written": 3, "early": 1]
+                         "speedBest": 17, "speedRounds": 4, "sorted": 64, "sortBest": 18, "written": 3, "early": 1,
+                         "pairsRounds": 3, "stars:ec09-2": 3, "stars:ec09-6": 1, "stars:ec08-2": 2, "stars:pairs": 1]
         if ProcessInfo.processInfo.arguments.contains("-demoFlags") {
             for (id, reason, note, typed) in [("ec05.s22.translate", ItemFlag.Reason.croatian, "Does anyone say this?", "Ana vidi magarca."),
                                               ("ec07.s26.translate", .answer, "", "Sutra dolazim natrag.")] {

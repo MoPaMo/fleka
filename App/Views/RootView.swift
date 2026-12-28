@@ -40,12 +40,7 @@ struct RootView: View {
         .fullScreenCover(item: $router.lesson) { plan in
             LessonView(plan: plan, vocabulary: content.vocabulary, progress: progress)
         }
-        .fullScreenCover(item: $router.game) { game in
-            switch game {
-            case .speed: SpeedRoundView()
-            case .sort: GenderSortView()
-            }
-        }
+        .fullScreenCover(item: $router.game) { GameView(start: $0) }
         .fullScreenCover(isPresented: $showOnboarding) {
             OnboardingView { showOnboarding = false }
         }
@@ -160,11 +155,7 @@ struct RootView: View {
             router.lesson = .weakSpot(spot, chapters: content.chapters, progress: progress, vocabulary: content.vocabulary,
                                       analyzer: content.analyzer)
         }
-        switch value(after: "-screenshotGame") {
-        case "speed": router.game = .speed
-        case "sort": router.game = .sort
-        default: break
-        }
+        if let game = value(after: "-screenshotGame").flatMap(MiniGame.init(rawValue:)) { router.game = .practice(game) }
         refreshReminders()
     }
 }

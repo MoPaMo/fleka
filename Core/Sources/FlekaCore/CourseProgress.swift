@@ -169,7 +169,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
     public var mistakes: [String: Date] = [:]
     public var bestStreak = 0
     /// Running totals for achievements: perfect, spoken, reviews, fixed, early, late, bestCombo,
-    /// speedBest, speedRounds, sorted, sortBest, written.
+    /// speedBest, speedRounds, sorted, sortBest, pairsRounds, earRounds, sprintRounds, written; and the stars won in games, per place.
     public var counters: [String: Int] = [:]
     /// Achievement id -> highest tier reached (1 bronze, 2 silver, 3 gold).
     public var achievements: [String: Int] = [:]

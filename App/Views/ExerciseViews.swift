@@ -341,22 +341,7 @@ struct BuildExercise: View {
                     } else if let en = exercise.en {
                         EnglishBubble(exercise: exercise, text: en, model: model)
                     }
-                    answerLines
-                    FlowLayout(spacing: 10, lineSpacing: 12, centered: true) {
-                        ForEach(tiles.indices, id: \.self) { index in
-                            let used = picked.contains(index)
-                            Button {
-                                picked.append(index)
-                                Haptics.tap()
-                                SoundFX.shared.play(.tap)
-                            } label: {
-                                WordTile(text: tiles[index], hidden: used)
-                            }
-                            .buttonStyle(PressableStyle())
-                            .disabled(used)
-                        }
-                    }
-                    .padding(.top, 8)
+                    TileBuilder(tiles: tiles, picked: $picked)
                     if listening { CantListenButton(model: model) }
                 }
                 .padding(20)
@@ -368,6 +353,49 @@ struct BuildExercise: View {
         }
         .onAppear {
             if listening { play(slow: false) }
+        }
+    }
+
+    private func play(slow: Bool) {
+        guard let sentence else { return }
+        speaker.say(sentence.hr, by: model.speaker(for: exercise), recording: content.audioURL(for: sentence.id), slow: slow)
+    }
+
+    private func check() {
+        let built = picked.map { tiles[$0] }.joined(separator: " ")
+        let result = AnswerChecker.check(built, accepted: exercise.acceptedAnswers, lexicon: model.lexicon)
+        let feedback = model.feedback(for: result, exercise: exercise)
+        model.submit(correct: result.accepted, solution: feedback.solution, typed: built, lines: feedback.lines,
+                     result: result)
+        if result.accepted {
+            speaker.say(result.closestAnswer, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+        }
+    }
+}
+
+/// Tiles to put a sentence together. The ones you pick move up to two ruled lines, and a tap there puts them back.
+struct TileBuilder: View {
+    let tiles: [String]
+    @Binding var picked: [Int]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 22) {
+            answerLines
+            FlowLayout(spacing: 10, lineSpacing: 12, centered: true) {
+                ForEach(tiles.indices, id: \.self) { index in
+                    let used = picked.contains(index)
+                    Button {
+                        picked.append(index)
+                        Haptics.tap()
+                        SoundFX.shared.play(.tap)
+                    } label: {
+                        WordTile(text: tiles[index], hidden: used)
+                    }
+                    .buttonStyle(PressableStyle())
+                    .disabled(used)
+                }
+            }
+            .padding(.top, 8)
         }
     }
 
@@ -395,22 +423,6 @@ struct BuildExercise: View {
             }
         }
         .accessibilityLabel(picked.isEmpty ? "Your answer, empty" : "Your answer: " + picked.map { tiles[$0] }.joined(separator: " "))
-    }
-
-    private func play(slow: Bool) {
-        guard let sentence else { return }
-        speaker.say(sentence.hr, by: model.speaker(for: exercise), recording: content.audioURL(for: sentence.id), slow: slow)
-    }
-
-    private func check() {
-        let built = picked.map { tiles[$0] }.joined(separator: " ")
-        let result = AnswerChecker.check(built, accepted: exercise.acceptedAnswers, lexicon: model.lexicon)
-        let feedback = model.feedback(for: result, exercise: exercise)
-        model.submit(correct: result.accepted, solution: feedback.solution, typed: built, lines: feedback.lines,
-                     result: result)
-        if result.accepted {
-            speaker.say(result.closestAnswer, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
-        }
     }
 }
 

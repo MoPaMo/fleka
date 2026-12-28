@@ -17,7 +17,7 @@ struct PracticeView: View {
     private var chapters: [Chapter] { content.chapters }
 
     private var genderUnlocked: Bool {
-        chapters.contains { $0.number >= 10 && progress.level($0.id) > 0 }
+        chapters.contains { $0.number >= MiniGame.genderChapter && progress.level($0.id) > 0 }
     }
 
     /// Left to right, so the pinned title bar and the hero below it meet without a seam.
@@ -75,17 +75,13 @@ struct PracticeView: View {
                     }
 
                     SectionTitle(text: "Games").padding(.top, 14)
-                    PracticeRow(title: "Speed round", subtitle: speedSubtitle, symbol: "stopwatch.fill",
-                                color: Theme.gold, edge: Theme.goldEdge,
-                                badge: progress.counter("speedRounds") == 0 ? "New" : nil) {
-                        router.game = .speed
+                    ForEach(MiniGame.allCases, id: \.self) { game in
+                        let open = isOpen(game)
+                        PracticeRow(title: game.title, subtitle: subtitle(game, open: open), symbol: game.symbol, color: game.color, edge: game.edge,
+                                    badge: open && !progress.hasPlayed(game) ? "New" : nil, enabled: open) {
+                            router.game = .practice(game)
+                        }
                     }
-                    PracticeRow(title: "On, ona, ono", subtitle: genderUnlocked ? "Sort nouns by gender" : "Opens in \(Journey.stop(chapter: 10).town) (EC 10)",
-                                symbol: "square.stack.3d.up.fill", color: Theme.red, edge: Theme.redEdge,
-                                badge: genderUnlocked && progress.counter("sorted") == 0 ? "New" : nil, enabled: genderUnlocked) {
-                        router.game = .sort
-                    }
-
                 }
                 .padding(20)
                 .background(Theme.bg)
@@ -151,9 +147,27 @@ struct PracticeView: View {
         return rusty == 0 ? "Rules, tables and how well they stick" : rusty == 1 ? "1 rule is rusty" : "\(rusty) rules are rusty"
     }
 
-    private var speedSubtitle: String {
-        let best = progress.counter("speedBest")
-        return best > 0 ? "60 seconds · best \(best)" : "60 seconds, as many as you can"
+    private func isOpen(_ game: MiniGame) -> Bool {
+        switch game {
+        case .sort: return genderUnlocked
+        case .ear: return Settings.listeningAllowed
+        default: return true
+        }
+    }
+
+    private func subtitle(_ game: MiniGame, open: Bool) -> String {
+        guard open else {
+            return game == .ear ? "Paused for now" : "Opens in \(Journey.stop(chapter: MiniGame.genderChapter).town) (EC \(MiniGame.genderChapter))"
+        }
+        let line = switch game {
+        case .pairs: "Words and meanings, fast"
+        case .speed: progress.counter("speedBest") > 0 ? "60 seconds · best \(progress.counter("speedBest"))" : "60 seconds, as many as you can"
+        case .sprint: "All right before time's up"
+        case .ear: "Hear it, tap what it means"
+        case .sort: "Sort nouns by gender"
+        }
+        let stars = progress.stars(GameStart.practice(game).spot)
+        return stars > 0 ? "\(line)\n\(stars) of \(MiniGame.levels) stars" : line
     }
 
     private func wordsSubtitle(_ count: Int, weak: Int) -> String {

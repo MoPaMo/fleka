@@ -110,6 +110,8 @@ public enum Achievements {
                     template: "Score %d in one speed round", metric: { $0.counter("speedBest") }),
         Achievement(id: "sorter", title: "On, ona, ono", icon: "square.stack.3d.up.fill", tiers: [20, 100, 500],
                     template: "Sort %d nouns by gender", metric: { $0.counter("sorted") }),
+        Achievement(id: "stars", title: "Star player", icon: "star.circle.fill", tiers: [3, 15, 45],
+                    template: "Win %d stars in games", metric: { $0.allStars }),
         Achievement(id: "writer", title: "Pen pal", icon: "pencil.line", tiers: [1, 10, 50],
                     template: "Write %d answers for Fleka to check", metric: { $0.counter("written") }),
         Achievement(id: "fixer", title: "Second chance", icon: "bandage.fill", tiers: [10, 50, 200],
@@ -204,7 +206,7 @@ public enum Journey {
 // MARK: - Progress: levels, achievements, stamps, activities
 
 public enum Activity: String, Sendable {
-    case speed, sort, reading
+    case speed, sort, pairs, ear, sprint, reading
 }
 
 extension CourseProgress {
@@ -254,6 +256,8 @@ extension CourseProgress {
         case .sort:
             counters["sorted", default: 0] += score
             counters["sortBest"] = max(counter("sortBest"), score)
+        case .pairs, .ear, .sprint:
+            counters["\(activity.rawValue)Rounds", default: 0] += 1
         case .reading:
             counters["cyrillicRounds", default: 0] += 1
         }

@@ -38,6 +38,20 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 - `tools/check/cards.py` finds words that no card has explained, `tools/check/order.py` forms that come before their lesson, `tools/check/dictionary.py` checks every word and form against open Croatian dictionaries, and `CurriculumTests` walks through the whole course as a learner would.
 - A review takes on up to eight due rules. Up to four of your mistakes from earlier days come with it, in place of second questions on the same rules (`LessonPlanner.review`).
 
+## Games
+
+Five mini-games, each with three levels and a star per level (`MiniGames.swift` in FlekaCore, `GameShell.swift` in the app):
+
+- **Pairs:** match words to meanings against the clock, with new pairs coming in as others go.
+- **By ear:** the same with the Croatian only spoken.
+- **Beat the clock:** a few questions that all have to be right in time, the shakiest rules first. What you miss comes back, and the clock waits while you read the answer.
+- **Speed round:** one tap per question, as many as you can in a minute.
+- **On, ona, ono:** nouns by gender, from EC 10 on.
+
+The characters by the path open them. Each has a favourite game (`Cast.favourite`), and wakes up once you reach the step they stand by. Their game starts with the words and rules of that chapter, and every character keeps stars of their own. Practice → Games has all five, with everything you've covered so far. Games only use words and rules you've met. They bring 10 XP at most and don't move the review schedule.
+
+Two words that mean the same never share a board (*tvoj* and *vaš*, *grad* and *gradski*). A pair you mix up comes back a few pairs later.
+
 ## The grammar page
 
 Practice → Grammar has three parts: the rules you've learned, weakest first; every table by topic; every card by chapter. The path opens it at the chapters. The tables hold every declension, conjugation and rule on 20 pages. They're written in `tools/content/grammar.py` and come with the course, so new tables need no app update.

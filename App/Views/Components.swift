@@ -465,14 +465,17 @@ struct OptionButton: View {
     let text: AttributedString
     /// Shown instead of the text, which VoiceOver still reads.
     let picture: String?
+    /// The same with an SF Symbol: a word that is only to be heard.
+    let symbol: String?
     let look: Look
     /// Takes the height of its row, with at most two lines: for the pairs game.
     let fills: Bool
     let action: () -> Void
 
-    init(text: String, picture: String? = nil, look: Look, fills: Bool = false, action: @escaping () -> Void) {
+    init(text: String, picture: String? = nil, symbol: String? = nil, look: Look, fills: Bool = false, action: @escaping () -> Void) {
         self.text = AttributedString(text)
         self.picture = picture
+        self.symbol = symbol
         self.look = look
         self.fills = fills
         self.action = action
@@ -481,6 +484,7 @@ struct OptionButton: View {
     init(rich text: AttributedString, look: Look, action: @escaping () -> Void) {
         self.text = text
         picture = nil
+        symbol = nil
         self.look = look
         self.fills = false
         self.action = action
@@ -500,6 +504,8 @@ struct OptionButton: View {
             Group {
                 if let picture {
                     PictureView(name: picture, size: 48).padding(.vertical, 6)
+                } else if let symbol {
+                    Image(systemName: symbol).font(.system(size: 24, weight: .bold)).foregroundStyle(Theme.blueText)
                 } else {
                     Text(text)
                         .font(Theme.font(19, .semibold, relativeTo: .title3))

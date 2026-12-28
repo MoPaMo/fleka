@@ -149,7 +149,12 @@ jobs:
           shot 08-onboarding-start -freshStart -onboarding -onboardingPage 2
           shot 09-speed -demoProgress -screenshotGame speed -gamePlay
           shot 10-speed-done -demoProgress -screenshotGame speed -gameDone
-          shot 11-sort -demoProgress -screenshotGame sort
+          shot 11-sort -demoProgress -screenshotGame sort -gamePlay
+          shot 90-game-intro -demoProgress -screenshotGame pairs
+          shot 91-pairs -demoProgress -screenshotGame pairs -gamePlay
+          shot 92-ear -demoProgress -screenshotGame ear -gamePlay
+          shot 93-sprint -demoProgress -screenshotGame sprint -gamePlay
+          shot 94-star -demoProgress -screenshotGame pairs -gameDone
           shot 12-writing -demoProgress -tab practice -screenshotWriting -writingDemo
           shot 13-teach -screenshotLesson
           shot 14-teach-table -screenshotLesson -teachPage 1
@@ -220,7 +225,8 @@ jobs:
           shot 23-finish-dark -screenshotLesson -demoProgress -finishNow -celebrate
           shot 59-story-dark -screenshotLesson -demoProgress -screenshotChapter 3 -screenshotStep story -storyLine 4
           shot 60-teach-bite-dark -screenshotLesson -demoProgress -screenshotChapter 10 -screenshotStep 1 -secondBite -knowEarlier
-          shot 24-sort-dark -demoProgress -screenshotGame sort
+          shot 24-sort-dark -demoProgress -screenshotGame sort -gamePlay
+          shot 95-pairs-dark -demoProgress -screenshotGame pairs -gamePlay
           shot 25-onboarding-dark -freshStart -onboarding
           shot 34-feedback-dark -screenshotLesson -noTip -jumpTo pickForm -showFeedback
           shot 35-quests-finish-dark -screenshotLesson -demoProgress -finishNow -celebrate -finishPage quests
