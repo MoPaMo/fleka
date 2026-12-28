@@ -933,6 +933,23 @@
     "ec32.like-it"
    ],
    "sentence": "ec32.s1",
+   "id": "ec32.s1.which",
+   "kind": "pickSentence",
+   "en": "I like your jacket. (to a friend)",
+   "options": [
+    "Sviđa mi se tvoja jakna.",
+    "Sviđa mi se tvoja slika.",
+    "Sviđa me se tvoja jakna.",
+    "Sviđa me se tvoja slika."
+   ],
+   "answer": "Sviđa mi se tvoja jakna.",
+   "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
+  },
+  {
+   "points": [
+    "ec32.like-it"
+   ],
+   "sentence": "ec32.s1",
    "id": "ec32.s1.fill",
    "kind": "fill",
    "prompt": "Sviđa ___ se tvoja jakna.",
@@ -1079,6 +1096,23 @@
     "Sviđa"
    ],
    "answer": "Sviđa",
+   "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
+  },
+  {
+   "points": [
+    "ec32.like-it"
+   ],
+   "sentence": "ec32.s2",
+   "id": "ec32.s2.which",
+   "kind": "pickSentence",
+   "en": "I like your apartment. (to a friend)",
+   "options": [
+    "Sviđam mi se tvoj stan.",
+    "Sviđa mi se tvoj stan.",
+    "Sviđam me se tvoj stan.",
+    "Sviđa me se tvoj stan."
+   ],
+   "answer": "Sviđa mi se tvoj stan.",
    "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
   },
   {
@@ -1240,6 +1274,23 @@
     "ec32.like-it"
    ],
    "sentence": "ec32.s3",
+   "id": "ec32.s3.which",
+   "kind": "pickSentence",
+   "en": "I like your picture. (to a friend)",
+   "options": [
+    "Sviđa mi se tvoja slika.",
+    "Sviđa mi se tvoja sliku.",
+    "Sviđa me se tvoja slika.",
+    "Sviđa me se tvoja sliku."
+   ],
+   "answer": "Sviđa mi se tvoja slika.",
+   "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
+  },
+  {
+   "points": [
+    "ec32.like-it"
+   ],
+   "sentence": "ec32.s3",
    "id": "ec32.s3.fill",
    "kind": "fill",
    "prompt": "Sviđa mi se tvoja ___.",
@@ -1394,6 +1445,23 @@
     "ec32.like-it"
    ],
    "sentence": "ec32.s4",
+   "id": "ec32.s4.which",
+   "kind": "pickSentence",
+   "en": "She likes the movie.",
+   "options": [
+    "Film ju se sviđa.",
+    "Film joj me sviđa.",
+    "Film joj se sviđa.",
+    "Film ju me sviđa."
+   ],
+   "answer": "Film joj se sviđa.",
+   "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
+  },
+  {
+   "points": [
+    "ec32.like-it"
+   ],
+   "sentence": "ec32.s4",
    "id": "ec32.s4.fill",
    "kind": "fill",
    "prompt": "Film ___ se sviđa.",
@@ -1534,6 +1602,23 @@
     "mi"
    ],
    "answer": "nam",
+   "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
+  },
+  {
+   "points": [
+    "ec32.like-it"
+   ],
+   "sentence": "ec32.s5",
+   "id": "ec32.s5.which",
+   "kind": "pickSentence",
+   "en": "We like the hotel.",
+   "options": [
+    "Sviđa nam se hotel.",
+    "Sviđa nam me hotel.",
+    "Sviđa nas se hotel.",
+    "Sviđa nas me hotel."
+   ],
+   "answer": "Sviđa nam se hotel.",
    "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
   },
   {
@@ -1689,6 +1774,23 @@
     "ec32.like-it"
    ],
    "sentence": "ec32.s6",
+   "id": "ec32.s6.which",
+   "kind": "pickSentence",
+   "en": "I don't like this room.",
+   "options": [
+    "Ne sviđa me se ova sobu.",
+    "Ne sviđa mi se ova sobu.",
+    "Ne sviđa mi se ova soba.",
+    "Ne sviđa me se ova soba."
+   ],
+   "answer": "Ne sviđa mi se ova soba.",
+   "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
+  },
+  {
+   "points": [
+    "ec32.like-it"
+   ],
+   "sentence": "ec32.s6",
    "id": "ec32.s6.fill",
    "kind": "fill",
    "prompt": "Ne sviđa mi se ova ___.",
@@ -1817,6 +1919,24 @@
     "Ana"
    ],
    "answer": "Ani",
+   "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
+  },
+  {
+   "points": [
+    "ec32.like-it"
+   ],
+   "sentence": "ec32.s7",
+   "bite": 2,
+   "id": "ec32.s7.which",
+   "kind": "pickSentence",
+   "en": "Ana likes Ivan.",
+   "options": [
+    "Ani se sviđa Ivan.",
+    "Ani me sviđa Ivan.",
+    "Ana se sviđa Ivan.",
+    "Ana me sviđa Ivan."
+   ],
+   "answer": "Ani se sviđa Ivan.",
    "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
   },
   {
@@ -1974,6 +2094,24 @@
     "Gorana"
    ],
    "answer": "Goranu",
+   "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
+  },
+  {
+   "points": [
+    "ec32.like-it"
+   ],
+   "sentence": "ec32.s8",
+   "bite": 2,
+   "id": "ec32.s8.which",
+   "kind": "pickSentence",
+   "en": "Goran likes my sister.",
+   "options": [
+    "Goran se sviđa moja sestra.",
+    "Goran me sviđa moja sestra.",
+    "Goranu se sviđa moja sestra.",
+    "Goranu me sviđa moja sestra."
+   ],
+   "answer": "Goranu se sviđa moja sestra.",
    "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
   },
   {
@@ -2144,6 +2282,24 @@
    ],
    "sentence": "ec32.s9",
    "bite": 2,
+   "id": "ec32.s9.which",
+   "kind": "pickSentence",
+   "en": "I like you. (to a friend)",
+   "options": [
+    "Sviđa me se.",
+    "Sviđaš mi se.",
+    "Sviđa mi se.",
+    "Sviđaš me se."
+   ],
+   "answer": "Sviđaš mi se.",
+   "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
+  },
+  {
+   "points": [
+    "ec32.like-it"
+   ],
+   "sentence": "ec32.s9",
+   "bite": 2,
    "id": "ec32.s9.fill",
    "kind": "fill",
    "prompt": "___ mi se.",
@@ -2292,6 +2448,24 @@
     "si"
    ],
    "answer": "ti",
+   "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
+  },
+  {
+   "points": [
+    "ec32.like-it"
+   ],
+   "sentence": "ec32.s10",
+   "bite": 2,
+   "id": "ec32.s10.which",
+   "kind": "pickSentence",
+   "en": "Do you like Zagreb? (to a friend)",
+   "options": [
+    "Sviđa li ti se Zagreb?",
+    "Sviđa li te se Zagreb?",
+    "Sviđa li te me Zagreb?",
+    "Sviđa li ti me Zagreb?"
+   ],
+   "answer": "Sviđa li ti se Zagreb?",
    "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
   },
   {
@@ -2460,6 +2634,24 @@
    ],
    "sentence": "ec32.s11",
    "bite": 2,
+   "id": "ec32.s11.which",
+   "kind": "pickSentence",
+   "en": "Do you like the room? (polite)",
+   "options": [
+    "Sviđa li vam se soba?",
+    "Sviđa li vas se soba?",
+    "Sviđa li vam me soba?",
+    "Sviđa li vas me soba?"
+   ],
+   "answer": "Sviđa li vam se soba?",
+   "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
+  },
+  {
+   "points": [
+    "ec32.like-it"
+   ],
+   "sentence": "ec32.s11",
+   "bite": 2,
    "id": "ec32.s11.fill",
    "kind": "fill",
    "prompt": "Sviđa li ___ se soba?",
@@ -2617,6 +2809,23 @@
     "ec32.like-many"
    ],
    "sentence": "ec32.s12",
+   "id": "ec32.s12.which",
+   "kind": "pickSentence",
+   "en": "I like your shoes. (to a friend)",
+   "options": [
+    "Sviđaju me se tvoje cipele.",
+    "Sviđa mi se tvoje cipele.",
+    "Sviđaju mi se tvoje cipele.",
+    "Sviđa me se tvoje cipele."
+   ],
+   "answer": "Sviđaju mi se tvoje cipele.",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+  },
+  {
+   "points": [
+    "ec32.like-many"
+   ],
+   "sentence": "ec32.s12",
    "id": "ec32.s12.fill",
    "kind": "fill",
    "prompt": "___ mi se tvoje cipele.",
@@ -2763,6 +2972,23 @@
     "tvoji"
    ],
    "answer": "tvoje",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+  },
+  {
+   "points": [
+    "ec32.like-many"
+   ],
+   "sentence": "ec32.s13",
+   "id": "ec32.s13.which",
+   "kind": "pickSentence",
+   "en": "I like your eyes. (to a friend)",
+   "options": [
+    "Sviđa mi se tvoje oči.",
+    "Sviđa mi se tvoja oči.",
+    "Sviđaju mi se tvoje oči.",
+    "Sviđaju mi se tvoja oči."
+   ],
+   "answer": "Sviđaju mi se tvoje oči.",
    "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
   },
   {
@@ -2924,6 +3150,23 @@
     "ec32.like-many"
    ],
    "sentence": "ec32.s14",
+   "id": "ec32.s14.which",
+   "kind": "pickSentence",
+   "en": "Grandma likes the presents.",
+   "options": [
+    "Baki me sviđaju pokloni.",
+    "Baka se sviđaju pokloni.",
+    "Baki se sviđaju pokloni.",
+    "Baka me sviđaju pokloni."
+   ],
+   "answer": "Baki se sviđaju pokloni.",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+  },
+  {
+   "points": [
+    "ec32.like-many"
+   ],
+   "sentence": "ec32.s14",
    "id": "ec32.s14.fill",
    "kind": "fill",
    "prompt": "___ se sviđaju pokloni.",
@@ -3066,6 +3309,23 @@
     "sviđaju"
    ],
    "answer": "sviđaju",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+  },
+  {
+   "points": [
+    "ec32.like-many"
+   ],
+   "sentence": "ec32.s15",
+   "id": "ec32.s15.which",
+   "kind": "pickSentence",
+   "en": "Ana likes these trousers.",
+   "options": [
+    "Ani me sviđa ove hlače.",
+    "Ani se sviđa ove hlače.",
+    "Ani me sviđaju ove hlače.",
+    "Ani se sviđaju ove hlače."
+   ],
+   "answer": "Ani se sviđaju ove hlače.",
    "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
   },
   {
@@ -3226,6 +3486,23 @@
     "ec32.like-many"
    ],
    "sentence": "ec32.s16",
+   "id": "ec32.s16.which",
+   "kind": "pickSentence",
+   "en": "Do you like these pictures? (to a friend)",
+   "options": [
+    "Sviđaju li ti se ove slike?",
+    "Sviđa li ti se ove slike?",
+    "Sviđaju li ti se ove slika?",
+    "Sviđa li ti se ove slika?"
+   ],
+   "answer": "Sviđaju li ti se ove slike?",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+  },
+  {
+   "points": [
+    "ec32.like-many"
+   ],
+   "sentence": "ec32.s16",
    "id": "ec32.s16.fill",
    "kind": "fill",
    "prompt": "Sviđaju li ti se ove ___?",
@@ -3352,6 +3629,24 @@
     "Sviđao"
    ],
    "answer": "Sviđao",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+  },
+  {
+   "points": [
+    "ec32.like-many"
+   ],
+   "sentence": "ec32.s17",
+   "bite": 2,
+   "id": "ec32.s17.which",
+   "kind": "pickSentence",
+   "en": "I liked the movie.",
+   "options": [
+    "Sviđala me se film.",
+    "Sviđao mi se film.",
+    "Sviđao me se film.",
+    "Sviđala mi se film."
+   ],
+   "answer": "Sviđao mi se film.",
    "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
   },
   {
@@ -3524,6 +3819,24 @@
    ],
    "sentence": "ec32.s18",
    "bite": 2,
+   "id": "ec32.s18.which",
+   "kind": "pickSentence",
+   "en": "I liked the book.",
+   "options": [
+    "Sviđao mi se knjiga.",
+    "Sviđala mi se knjiga.",
+    "Sviđala me se knjiga.",
+    "Sviđao me se knjiga."
+   ],
+   "answer": "Sviđala mi se knjiga.",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+  },
+  {
+   "points": [
+    "ec32.like-many"
+   ],
+   "sentence": "ec32.s18",
+   "bite": 2,
    "id": "ec32.s18.fill",
    "kind": "fill",
    "prompt": "___ mi se knjiga.",
@@ -3680,6 +3993,24 @@
     "Sviđala"
    ],
    "answer": "Sviđale",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+  },
+  {
+   "points": [
+    "ec32.like-many"
+   ],
+   "sentence": "ec32.s19",
+   "bite": 2,
+   "id": "ec32.s19.which",
+   "kind": "pickSentence",
+   "en": "I liked the shoes.",
+   "options": [
+    "Sviđale su mi se cipele.",
+    "Sviđala su me se cipele.",
+    "Sviđala su mi se cipele.",
+    "Sviđale su me se cipele."
+   ],
+   "answer": "Sviđale su mi se cipele.",
    "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
   },
   {
@@ -3855,6 +4186,24 @@
    ],
    "sentence": "ec32.s20",
    "bite": 2,
+   "id": "ec32.s20.which",
+   "kind": "pickSentence",
+   "en": "She didn't like the concert.",
+   "options": [
+    "Ne joj se sviđao koncert.",
+    "Ne joj se sviđala koncert.",
+    "Nije joj se sviđala koncert.",
+    "Nije joj se sviđao koncert."
+   ],
+   "answer": "Nije joj se sviđao koncert.",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+  },
+  {
+   "points": [
+    "ec32.like-many"
+   ],
+   "sentence": "ec32.s20",
+   "bite": 2,
    "id": "ec32.s20.fill",
    "kind": "fill",
    "prompt": "Nije joj se ___ koncert.",
@@ -4021,6 +4370,24 @@
    ],
    "sentence": "ec32.s21",
    "bite": 2,
+   "id": "ec32.s21.which",
+   "kind": "pickSentence",
+   "en": "Did you like the cake? (to a friend)",
+   "options": [
+    "Nije li ti se sviđala torta?",
+    "Je li ti se sviđala tortu?",
+    "Je li ti se sviđala torta?",
+    "Nije li ti se sviđala tortu?"
+   ],
+   "answer": "Je li ti se sviđala torta?",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+  },
+  {
+   "points": [
+    "ec32.like-many"
+   ],
+   "sentence": "ec32.s21",
+   "bite": 2,
    "id": "ec32.s21.fill",
    "kind": "fill",
    "prompt": "Je li ti se sviđala ___?",
@@ -4155,6 +4522,23 @@
     "sviđa"
    ],
    "answer": "voli",
+   "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
+  },
+  {
+   "points": [
+    "ec32.like-love"
+   ],
+   "sentence": "ec32.s22",
+   "id": "ec32.s22.which",
+   "kind": "pickSentence",
+   "en": "Goran loves football.",
+   "options": [
+    "Goran sviđa nogomet.",
+    "Goran voli šah.",
+    "Goran sviđa šah.",
+    "Goran voli nogomet."
+   ],
+   "answer": "Goran voli nogomet.",
    "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
   },
   {
@@ -4308,6 +4692,23 @@
     "ec32.like-love"
    ],
    "sentence": "ec32.s23",
+   "id": "ec32.s23.which",
+   "kind": "pickSentence",
+   "en": "Ana loves her grandma.",
+   "options": [
+    "Ana mrzi svoja baku.",
+    "Ana voli svoju baku.",
+    "Ana voli svoja baku.",
+    "Ana mrzi svoju baku."
+   ],
+   "answer": "Ana voli svoju baku.",
+   "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
+  },
+  {
+   "points": [
+    "ec32.like-love"
+   ],
+   "sentence": "ec32.s23",
    "id": "ec32.s23.fill",
    "kind": "fill",
    "prompt": "Ana voli ___ baku.",
@@ -4450,6 +4851,23 @@
     "kavi"
    ],
    "answer": "kava",
+   "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
+  },
+  {
+   "points": [
+    "ec32.like-love"
+   ],
+   "sentence": "ec32.s24",
+   "id": "ec32.s24.which",
+   "kind": "pickSentence",
+   "en": "I like this coffee. (your first sip)",
+   "options": [
+    "Sviđa me se ova kavu.",
+    "Sviđa mi se ova kava.",
+    "Sviđa me se ova kava.",
+    "Sviđa mi se ova kavu."
+   ],
+   "answer": "Sviđa mi se ova kava.",
    "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
   },
   {
@@ -4611,6 +5029,23 @@
     "ec32.like-love"
    ],
    "sentence": "ec32.s25",
+   "id": "ec32.s25.which",
+   "kind": "pickSentence",
+   "en": "I like your new boyfriend. (to a friend)",
+   "options": [
+    "Sviđa mi se tvoj novog dečko.",
+    "Sviđa me se tvoj novi dečko.",
+    "Sviđa me se tvoj novog dečko.",
+    "Sviđa mi se tvoj novi dečko."
+   ],
+   "answer": "Sviđa mi se tvoj novi dečko.",
+   "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
+  },
+  {
+   "points": [
+    "ec32.like-love"
+   ],
+   "sentence": "ec32.s25",
    "id": "ec32.s25.fill",
    "kind": "fill",
    "prompt": "Sviđa mi se tvoj ___ dečko.",
@@ -4736,6 +5171,23 @@
     "sviđala"
    ],
    "answer": "voljela",
+   "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
+  },
+  {
+   "points": [
+    "ec32.like-love"
+   ],
+   "sentence": "ec32.s26",
+   "id": "ec32.s26.which",
+   "kind": "pickSentence",
+   "en": "I've always loved the sea. (a woman speaking)",
+   "options": [
+    "Nikad sam voljela more.",
+    "Uvijek sam voljela more.",
+    "Uvijek sam volio more.",
+    "Nikad sam volio more."
+   ],
+   "answer": "Uvijek sam voljela more.",
    "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
   },
   {
@@ -4889,6 +5341,24 @@
     "sviđa"
    ],
    "answer": "sviđa",
+   "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
+  },
+  {
+   "points": [
+    "ec32.like-love"
+   ],
+   "sentence": "ec32.s27",
+   "bite": 2,
+   "id": "ec32.s27.which",
+   "kind": "pickSentence",
+   "en": "I like it here.",
+   "options": [
+    "Ovdje mi se sviđa.",
+    "Ovdje mi se sviđaju.",
+    "Tamo mi se sviđa.",
+    "Tamo mi se sviđaju."
+   ],
+   "answer": "Ovdje mi se sviđa.",
    "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
   },
   {
@@ -5063,6 +5533,24 @@
    ],
    "sentence": "ec32.s28",
    "bite": 2,
+   "id": "ec32.s28.which",
+   "kind": "pickSentence",
+   "en": "I like it at the seaside.",
+   "options": [
+    "Sviđa me se na more.",
+    "Sviđa mi se na more.",
+    "Sviđa me se na moru.",
+    "Sviđa mi se na moru."
+   ],
+   "answer": "Sviđa mi se na moru.",
+   "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
+  },
+  {
+   "points": [
+    "ec32.like-love"
+   ],
+   "sentence": "ec32.s28",
+   "bite": 2,
    "id": "ec32.s28.fill",
    "kind": "fill",
    "prompt": "Sviđa mi se na ___.",
@@ -5219,6 +5707,24 @@
     "Sviđalo"
    ],
    "answer": "Sviđalo",
+   "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
+  },
+  {
+   "points": [
+    "ec32.like-love"
+   ],
+   "sentence": "ec32.s29",
+   "bite": 2,
+   "id": "ec32.s29.which",
+   "kind": "pickSentence",
+   "en": "I liked it in Split.",
+   "options": [
+    "Sviđalo mi se u Splitu.",
+    "Sviđao mi se u Splitu.",
+    "Sviđalo me se u Splitu.",
+    "Sviđao me se u Splitu."
+   ],
+   "answer": "Sviđalo mi se u Splitu.",
    "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
   },
   {
@@ -5399,6 +5905,24 @@
    ],
    "sentence": "ec32.s30",
    "bite": 2,
+   "id": "ec32.s30.which",
+   "kind": "pickSentence",
+   "en": "Grandma doesn't like it here.",
+   "options": [
+    "Baka se ovdje ne sviđa.",
+    "Baki me ovdje ne sviđa.",
+    "Baka me ovdje ne sviđa.",
+    "Baki se ovdje ne sviđa."
+   ],
+   "answer": "Baki se ovdje ne sviđa.",
+   "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
+  },
+  {
+   "points": [
+    "ec32.like-love"
+   ],
+   "sentence": "ec32.s30",
+   "bite": 2,
    "id": "ec32.s30.fill",
    "kind": "fill",
    "prompt": "___ se ovdje ne sviđa.",
@@ -5557,6 +6081,24 @@
     "me"
    ],
    "answer": "mi",
+   "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
+  },
+  {
+   "points": [
+    "ec32.like-love"
+   ],
+   "sentence": "ec32.s31",
+   "bite": 2,
+   "id": "ec32.s31.which",
+   "kind": "pickSentence",
+   "en": "I'm having a nice time at the seaside.",
+   "options": [
+    "Dosadno me je na moru.",
+    "Lijepo mi je na moru.",
+    "Dosadno mi je na moru.",
+    "Lijepo me je na moru."
+   ],
+   "answer": "Lijepo mi je na moru.",
    "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
   },
   {
@@ -5725,6 +6267,23 @@
     "ec32.love-doing"
    ],
    "sentence": "ec32.s32",
+   "id": "ec32.s32.which",
+   "kind": "pickSentence",
+   "en": "I love swimming.",
+   "options": [
+    "Volim plivati.",
+    "Mrzim plivam.",
+    "Volim plivam.",
+    "Mrzim plivati."
+   ],
+   "answer": "Volim plivati.",
+   "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
+  },
+  {
+   "points": [
+    "ec32.love-doing"
+   ],
+   "sentence": "ec32.s32",
    "id": "ec32.s32.fill",
    "kind": "fill",
    "prompt": "Volim ___.",
@@ -5867,6 +6426,23 @@
     "čitati"
    ],
    "answer": "čitati",
+   "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
+  },
+  {
+   "points": [
+    "ec32.love-doing"
+   ],
+   "sentence": "ec32.s33",
+   "id": "ec32.s33.which",
+   "kind": "pickSentence",
+   "en": "Ana loves reading.",
+   "options": [
+    "Ana voli čita.",
+    "Ana mrzi čita.",
+    "Ana voli čitati.",
+    "Ana mrzi čitati."
+   ],
+   "answer": "Ana voli čitati.",
    "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
   },
   {
@@ -6024,6 +6600,23 @@
     "ec32.love-doing"
    ],
    "sentence": "ec32.s34",
+   "id": "ec32.s34.which",
+   "kind": "pickSentence",
+   "en": "We love dancing.",
+   "options": [
+    "Voljeti plivati.",
+    "Volimo plesati.",
+    "Volimo plivati.",
+    "Voljeti plesati."
+   ],
+   "answer": "Volimo plesati.",
+   "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
+  },
+  {
+   "points": [
+    "ec32.love-doing"
+   ],
+   "sentence": "ec32.s34",
    "id": "ec32.s34.fill",
    "kind": "fill",
    "prompt": "___ plesati.",
@@ -6161,6 +6754,23 @@
     "kuhati"
    ],
    "answer": "kuhati",
+   "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
+  },
+  {
+   "points": [
+    "ec32.love-doing"
+   ],
+   "sentence": "ec32.s35",
+   "id": "ec32.s35.which",
+   "kind": "pickSentence",
+   "en": "Goran loves cooking.",
+   "options": [
+    "Goran voli kuha.",
+    "Goran mrzi kuha.",
+    "Goran voli kuhati.",
+    "Goran mrzi kuhati."
+   ],
+   "answer": "Goran voli kuhati.",
    "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
   },
   {
@@ -6318,6 +6928,23 @@
     "ec32.love-doing"
    ],
    "sentence": "ec32.s36",
+   "id": "ec32.s36.which",
+   "kind": "pickSentence",
+   "en": "Do you like singing? (to a friend)",
+   "options": [
+    "Voli li pjevaš?",
+    "Voliš li pjevati?",
+    "Voli li pjevati?",
+    "Voliš li pjevaš?"
+   ],
+   "answer": "Voliš li pjevati?",
+   "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
+  },
+  {
+   "points": [
+    "ec32.love-doing"
+   ],
+   "sentence": "ec32.s36",
    "id": "ec32.s36.fill",
    "kind": "fill",
    "prompt": "Voliš li ___?",
@@ -6459,6 +7086,23 @@
     "igram"
    ],
    "answer": "igrati",
+   "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
+  },
+  {
+   "points": [
+    "ec32.love-doing"
+   ],
+   "sentence": "ec32.s37",
+   "id": "ec32.s37.which",
+   "kind": "pickSentence",
+   "en": "My brother loves playing chess.",
+   "options": [
+    "Moj brat voli igrati šah.",
+    "Moj brat voli igra šah.",
+    "Moja brat voli igra šah.",
+    "Moja brat voli igrati šah."
+   ],
+   "answer": "Moj brat voli igrati šah.",
    "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
   },
   {
@@ -6613,6 +7257,24 @@
     "čekam"
    ],
    "answer": "čekati",
+   "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
+  },
+  {
+   "points": [
+    "ec32.love-doing"
+   ],
+   "sentence": "ec32.s38",
+   "bite": 2,
+   "id": "ec32.s38.which",
+   "kind": "pickSentence",
+   "en": "I don't like waiting.",
+   "options": [
+    "Ne mrzim čekam.",
+    "Ne mrzim čekati.",
+    "Ne volim čekam.",
+    "Ne volim čekati."
+   ],
+   "answer": "Ne volim čekati.",
    "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
   },
   {
@@ -6777,6 +7439,23 @@
    ],
    "sentence": "ec32.s39",
    "bite": 2,
+   "id": "ec32.s39.which",
+   "kind": "pickSentence",
+   "en": "I hate studying.",
+   "options": [
+    "Mrzim učiti.",
+    "Mrzi učiti.",
+    "Mrziti učiti."
+   ],
+   "answer": "Mrzim učiti.",
+   "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
+  },
+  {
+   "points": [
+    "ec32.love-doing"
+   ],
+   "sentence": "ec32.s39",
+   "bite": 2,
    "id": "ec32.s39.fill",
    "kind": "fill",
    "prompt": "___ učiti.",
@@ -6925,6 +7604,24 @@
     "pleše"
    ],
    "answer": "plesati",
+   "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
+  },
+  {
+   "points": [
+    "ec32.love-doing"
+   ],
+   "sentence": "ec32.s40",
+   "bite": 2,
+   "id": "ec32.s40.which",
+   "kind": "pickSentence",
+   "en": "Ivan hates dancing.",
+   "options": [
+    "Ivan mrzi pleše.",
+    "Ivan mrzi plesati.",
+    "Ivan voli plesati.",
+    "Ivan voli pleše."
+   ],
+   "answer": "Ivan mrzi plesati.",
    "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
   },
   {
@@ -7088,6 +7785,24 @@
    ],
    "sentence": "ec32.s41",
    "bite": 2,
+   "id": "ec32.s41.which",
+   "kind": "pickSentence",
+   "en": "I adore sleeping.",
+   "options": [
+    "Mrzim spavati.",
+    "Obožavam spavam.",
+    "Mrzim spavam.",
+    "Obožavam spavati."
+   ],
+   "answer": "Obožavam spavati.",
+   "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
+  },
+  {
+   "points": [
+    "ec32.love-doing"
+   ],
+   "sentence": "ec32.s41",
+   "bite": 2,
    "id": "ec32.s41.fill",
    "kind": "fill",
    "prompt": "Obožavam ___.",
@@ -7233,6 +7948,23 @@
     "obožavati"
    ],
    "answer": "obožava",
+   "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
+  },
+  {
+   "points": [
+    "ec32.love-doing"
+   ],
+   "sentence": "ec32.s42",
+   "bite": 2,
+   "id": "ec32.s42.which",
+   "kind": "pickSentence",
+   "en": "Ana adores ice cream.",
+   "options": [
+    "Ana obožava sladoled.",
+    "Ana obožavam sladoled.",
+    "Ana obožavati sladoled."
+   ],
+   "answer": "Ana obožava sladoled.",
    "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
   },
   {
@@ -7392,6 +8124,23 @@
     "ec32.can"
    ],
    "sentence": "ec32.s43",
+   "id": "ec32.s43.which",
+   "kind": "pickSentence",
+   "en": "Ana can swim.",
+   "options": [
+    "Ana zna plivati.",
+    "Ana znam plivati.",
+    "Ana zna plesati.",
+    "Ana znam plesati."
+   ],
+   "answer": "Ana zna plivati.",
+   "explain": "Something you've learned to do is znati plus the dictionary form: Ana zna plivati. Ne znam kuhati."
+  },
+  {
+   "points": [
+    "ec32.can"
+   ],
+   "sentence": "ec32.s43",
    "id": "ec32.s43.fill",
    "kind": "fill",
    "prompt": "Ana zna ___.",
@@ -7530,6 +8279,23 @@
     "znati"
    ],
    "answer": "znam",
+   "explain": "Something you've learned to do is znati plus the dictionary form: Ana zna plivati. Ne znam kuhati."
+  },
+  {
+   "points": [
+    "ec32.can"
+   ],
+   "sentence": "ec32.s44",
+   "id": "ec32.s44.which",
+   "kind": "pickSentence",
+   "en": "I can't cook.",
+   "options": [
+    "Ne znati jesti.",
+    "Ne znam jesti.",
+    "Ne znati kuhati.",
+    "Ne znam kuhati."
+   ],
+   "answer": "Ne znam kuhati.",
    "explain": "Something you've learned to do is znati plus the dictionary form: Ana zna plivati. Ne znam kuhati."
   },
   {
@@ -7676,6 +8442,23 @@
     "pleše"
    ],
    "answer": "plesati",
+   "explain": "Something you've learned to do is znati plus the dictionary form: Ana zna plivati. Ne znam kuhati."
+  },
+  {
+   "points": [
+    "ec32.can"
+   ],
+   "sentence": "ec32.s45",
+   "id": "ec32.s45.which",
+   "kind": "pickSentence",
+   "en": "Can you dance? (to a friend)",
+   "options": [
+    "Znaš li plivati?",
+    "Zna li plesati?",
+    "Znaš li plesati?",
+    "Zna li plivati?"
+   ],
+   "answer": "Znaš li plesati?",
    "explain": "Something you've learned to do is znati plus the dictionary form: Ana zna plivati. Ne znam kuhati."
   },
   {
@@ -7831,6 +8614,23 @@
     "ec32.can"
    ],
    "sentence": "ec32.s46",
+   "id": "ec32.s46.which",
+   "kind": "pickSentence",
+   "en": "Can Luka read?",
+   "options": [
+    "Znam li Luka pisati?",
+    "Zna li Luka čitati?",
+    "Znam li Luka čitati?",
+    "Zna li Luka pisati?"
+   ],
+   "answer": "Zna li Luka čitati?",
+   "explain": "Something you've learned to do is znati plus the dictionary form: Ana zna plivati. Ne znam kuhati."
+  },
+  {
+   "points": [
+    "ec32.can"
+   ],
+   "sentence": "ec32.s46",
    "id": "ec32.s46.fill",
    "kind": "fill",
    "prompt": "Zna li Luka ___?",
@@ -7974,6 +8774,23 @@
     "vozi"
    ],
    "answer": "voziti",
+   "explain": "Something you've learned to do is znati plus the dictionary form: Ana zna plivati. Ne znam kuhati."
+  },
+  {
+   "points": [
+    "ec32.can"
+   ],
+   "sentence": "ec32.s47",
+   "id": "ec32.s47.which",
+   "kind": "pickSentence",
+   "en": "My sister can drive a car.",
+   "options": [
+    "Moja sestra zna voziti auto.",
+    "Moja sestra zna vozi auto.",
+    "Moje sestra zna voziti auto.",
+    "Moje sestra zna vozi auto."
+   ],
+   "answer": "Moja sestra zna voziti auto.",
    "explain": "Something you've learned to do is znati plus the dictionary form: Ana zna plivati. Ne znam kuhati."
   },
   {
@@ -8134,6 +8951,23 @@
     "ec32.can"
    ],
    "sentence": "ec32.s48",
+   "id": "ec32.s48.which",
+   "kind": "pickSentence",
+   "en": "Goran can make soup.",
+   "options": [
+    "Goran zna jesti juha.",
+    "Goran zna kuhati juha.",
+    "Goran zna jesti juhu.",
+    "Goran zna kuhati juhu."
+   ],
+   "answer": "Goran zna kuhati juhu.",
+   "explain": "Something you've learned to do is znati plus the dictionary form: Ana zna plivati. Ne znam kuhati."
+  },
+  {
+   "points": [
+    "ec32.can"
+   ],
+   "sentence": "ec32.s48",
    "id": "ec32.s48.fill",
    "kind": "fill",
    "prompt": "Goran zna kuhati ___.",
@@ -8273,6 +9107,23 @@
     "piše"
    ],
    "answer": "pisati",
+   "explain": "Something you've learned to do is znati plus the dictionary form: Ana zna plivati. Ne znam kuhati."
+  },
+  {
+   "points": [
+    "ec32.can"
+   ],
+   "sentence": "ec32.s49",
+   "id": "ec32.s49.which",
+   "kind": "pickSentence",
+   "en": "Fleka can't write.",
+   "options": [
+    "Fleka ne znam čitati.",
+    "Fleka ne zna čitati.",
+    "Fleka ne znam pisati.",
+    "Fleka ne zna pisati."
+   ],
+   "answer": "Fleka ne zna pisati.",
    "explain": "Something you've learned to do is znati plus the dictionary form: Ana zna plivati. Ne znam kuhati."
   },
   {
@@ -8420,6 +9271,23 @@
     "ja"
    ],
    "answer": "me",
+   "explain": "zanimati is to interest, and the person stands in the accusative: Zanima me nogomet. Anu zanima šah. Several things take zanimaju."
+  },
+  {
+   "points": [
+    "ec32.interest"
+   ],
+   "sentence": "ec32.s50",
+   "id": "ec32.s50.which",
+   "kind": "pickSentence",
+   "en": "I'm interested in this movie.",
+   "options": [
+    "Sviđa me ovaj film.",
+    "Zanima me ovaj film.",
+    "Zanima mi ovaj film.",
+    "Sviđa mi ovaj film."
+   ],
+   "answer": "Zanima me ovaj film.",
    "explain": "zanimati is to interest, and the person stands in the accusative: Zanima me nogomet. Anu zanima šah. Several things take zanimaju."
   },
   {
@@ -8577,6 +9445,23 @@
     "ec32.interest"
    ],
    "sentence": "ec32.s51",
+   "id": "ec32.s51.which",
+   "kind": "pickSentence",
+   "en": "Ana is interested in football.",
+   "options": [
+    "Ani sviđa nogomet.",
+    "Anu zanima nogomet.",
+    "Ani zanima nogomet.",
+    "Anu sviđa nogomet."
+   ],
+   "answer": "Anu zanima nogomet.",
+   "explain": "zanimati is to interest, and the person stands in the accusative: Zanima me nogomet. Anu zanima šah. Several things take zanimaju."
+  },
+  {
+   "points": [
+    "ec32.interest"
+   ],
+   "sentence": "ec32.s51",
    "id": "ec32.s51.fill",
    "kind": "fill",
    "prompt": "___ zanima nogomet.",
@@ -8718,6 +9603,23 @@
     "Zanimamo"
    ],
    "answer": "Zanimaju",
+   "explain": "zanimati is to interest, and the person stands in the accusative: Zanima me nogomet. Anu zanima šah. Several things take zanimaju."
+  },
+  {
+   "points": [
+    "ec32.interest"
+   ],
+   "sentence": "ec32.s52",
+   "id": "ec32.s52.which",
+   "kind": "pickSentence",
+   "en": "We're interested in old trains.",
+   "options": [
+    "Zanima nam stari vlakovi.",
+    "Zanimaju nam stari vlakovi.",
+    "Zanima nas stari vlakovi.",
+    "Zanimaju nas stari vlakovi."
+   ],
+   "answer": "Zanimaju nas stari vlakovi.",
    "explain": "zanimati is to interest, and the person stands in the accusative: Zanima me nogomet. Anu zanima šah. Several things take zanimaju."
   },
   {
@@ -8875,6 +9777,23 @@
     "ec32.interest"
    ],
    "sentence": "ec32.s53",
+   "id": "ec32.s53.which",
+   "kind": "pickSentence",
+   "en": "What are you interested in? (to a friend)",
+   "options": [
+    "Što ti boli?",
+    "Što ti zanima?",
+    "Što te boli?",
+    "Što te zanima?"
+   ],
+   "answer": "Što te zanima?",
+   "explain": "zanimati is to interest, and the person stands in the accusative: Zanima me nogomet. Anu zanima šah. Several things take zanimaju."
+  },
+  {
+   "points": [
+    "ec32.interest"
+   ],
+   "sentence": "ec32.s53",
    "id": "ec32.s53.fill",
    "kind": "fill",
    "prompt": "Što ___ zanima?",
@@ -9014,6 +9933,23 @@
     "vam"
    ],
    "answer": "vas",
+   "explain": "zanimati is to interest, and the person stands in the accusative: Zanima me nogomet. Anu zanima šah. Several things take zanimaju."
+  },
+  {
+   "points": [
+    "ec32.interest"
+   ],
+   "sentence": "ec32.s54",
+   "id": "ec32.s54.which",
+   "kind": "pickSentence",
+   "en": "Are you interested in chess? (polite)",
+   "options": [
+    "Zanima li vas šah?",
+    "Zanima li vam šah?",
+    "Sviđa li vam šah?",
+    "Sviđa li vas šah?"
+   ],
+   "answer": "Zanima li vas šah?",
    "explain": "zanimati is to interest, and the person stands in the accusative: Zanima me nogomet. Anu zanima šah. Several things take zanimaju."
   },
   {
@@ -9169,6 +10105,23 @@
     "ec32.interest"
    ],
    "sentence": "ec32.s55",
+   "id": "ec32.s55.which",
+   "kind": "pickSentence",
+   "en": "Goran isn't interested in TV.",
+   "options": [
+    "Goranu ne sviđa televizija.",
+    "Gorana ne sviđa televizija.",
+    "Goranu ne zanima televizija.",
+    "Gorana ne zanima televizija."
+   ],
+   "answer": "Gorana ne zanima televizija.",
+   "explain": "zanimati is to interest, and the person stands in the accusative: Zanima me nogomet. Anu zanima šah. Several things take zanimaju."
+  },
+  {
+   "points": [
+    "ec32.interest"
+   ],
+   "sentence": "ec32.s55",
    "id": "ec32.s55.fill",
    "kind": "fill",
    "prompt": "___ ne zanima televizija.",
@@ -9314,6 +10267,25 @@
     "te"
    ],
    "answer": "ti",
+   "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
+  },
+  {
+   "points": [
+    "ec32.like-it"
+   ],
+   "sentence": "ec32.s56",
+   "bite": 2,
+   "extra": true,
+   "id": "ec32.s56.which",
+   "kind": "pickSentence",
+   "en": "How do you like Split? (to a friend)",
+   "options": [
+    "Što ti se sviđa Split?",
+    "Što te se sviđa Split?",
+    "Kako ti se sviđa Split?",
+    "Kako te se sviđa Split?"
+   ],
+   "answer": "Kako ti se sviđa Split?",
    "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
   },
   {
@@ -9489,6 +10461,25 @@
    "sentence": "ec32.s57",
    "bite": 2,
    "extra": true,
+   "id": "ec32.s57.which",
+   "kind": "pickSentence",
+   "en": "Fleka likes your lunch. (to a friend)",
+   "options": [
+    "Fleki se sviđa tvoj ručak.",
+    "Fleki me sviđa tvoj ručak.",
+    "Fleka se sviđa tvoj ručak.",
+    "Fleka me sviđa tvoj ručak."
+   ],
+   "answer": "Fleki se sviđa tvoj ručak.",
+   "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
+  },
+  {
+   "points": [
+    "ec32.like-it"
+   ],
+   "sentence": "ec32.s57",
+   "bite": 2,
+   "extra": true,
    "id": "ec32.s57.fill",
    "kind": "fill",
    "prompt": "___ se sviđa tvoj ručak.",
@@ -9651,6 +10642,25 @@
     "sviđala"
    ],
    "answer": "sviđala",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+  },
+  {
+   "points": [
+    "ec32.like-many"
+   ],
+   "sentence": "ec32.s58",
+   "bite": 2,
+   "extra": true,
+   "id": "ec32.s58.which",
+   "kind": "pickSentence",
+   "en": "Ivan didn't like the soup.",
+   "options": [
+    "Ivanu me nije sviđao juha.",
+    "Ivanu me nije sviđala juha.",
+    "Ivanu se nije sviđala juha.",
+    "Ivanu se nije sviđao juha."
+   ],
+   "answer": "Ivanu se nije sviđala juha.",
    "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
   },
   {
@@ -9832,6 +10842,24 @@
    ],
    "sentence": "ec32.s59",
    "extra": true,
+   "id": "ec32.s59.which",
+   "kind": "pickSentence",
+   "en": "Grandma loves listening to the birds.",
+   "options": [
+    "Baka voli sluša ptice.",
+    "Baka voli slušati ptice.",
+    "Baka mrzi sluša ptice.",
+    "Baka mrzi slušati ptice."
+   ],
+   "answer": "Baka voli slušati ptice.",
+   "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
+  },
+  {
+   "points": [
+    "ec32.love-doing"
+   ],
+   "sentence": "ec32.s59",
+   "extra": true,
    "id": "ec32.s59.fill",
    "kind": "fill",
    "prompt": "Baka voli ___ ptice.",
@@ -9987,6 +11015,24 @@
    ],
    "sentence": "ec32.s60",
    "extra": true,
+   "id": "ec32.s60.which",
+   "kind": "pickSentence",
+   "en": "Do you like travelling? (polite)",
+   "options": [
+    "Voli li putovati?",
+    "Voli li putujete?",
+    "Volite li putovati?",
+    "Volite li putujete?"
+   ],
+   "answer": "Volite li putovati?",
+   "explain": "After voljeti, what you do stays in the dictionary form: Volim plivati. It's the same after mrziti (to hate) and obožavati (to adore)."
+  },
+  {
+   "points": [
+    "ec32.love-doing"
+   ],
+   "sentence": "ec32.s60",
+   "extra": true,
    "id": "ec32.s60.fill",
    "kind": "fill",
    "prompt": "Volite li ___?",
@@ -10134,6 +11180,24 @@
     "plesati"
    ],
    "answer": "plesati",
+   "explain": "Something you've learned to do is znati plus the dictionary form: Ana zna plivati. Ne znam kuhati."
+  },
+  {
+   "points": [
+    "ec32.can"
+   ],
+   "sentence": "ec32.s61",
+   "extra": true,
+   "id": "ec32.s61.which",
+   "kind": "pickSentence",
+   "en": "My dad can't dance.",
+   "options": [
+    "Moja tata ne zna pleše.",
+    "Moja tata ne zna plesati.",
+    "Moj tata ne zna plesati.",
+    "Moj tata ne zna pleše."
+   ],
+   "answer": "Moj tata ne zna plesati.",
    "explain": "Something you've learned to do is znati plus the dictionary form: Ana zna plivati. Ne znam kuhati."
   },
   {
@@ -10301,6 +11365,24 @@
    ],
    "sentence": "ec32.s62",
    "extra": true,
+   "id": "ec32.s62.which",
+   "kind": "pickSentence",
+   "en": "I'm interested in your songs. (to a friend)",
+   "options": [
+    "Zanima te tvoje pjesme.",
+    "Zanimaju me tvoje pjesme.",
+    "Zanima me tvoje pjesme.",
+    "Zanimaju te tvoje pjesme."
+   ],
+   "answer": "Zanimaju me tvoje pjesme.",
+   "explain": "zanimati is to interest, and the person stands in the accusative: Zanima me nogomet. Anu zanima šah. Several things take zanimaju."
+  },
+  {
+   "points": [
+    "ec32.interest"
+   ],
+   "sentence": "ec32.s62",
+   "extra": true,
    "id": "ec32.s62.fill",
    "kind": "fill",
    "prompt": "___ me tvoje pjesme.",
@@ -10453,6 +11535,25 @@
     "Dijete"
    ],
    "answer": "Djetetu",
+   "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
+  },
+  {
+   "points": [
+    "ec32.like-love"
+   ],
+   "sentence": "ec32.s63",
+   "bite": 2,
+   "extra": true,
+   "id": "ec32.s63.which",
+   "kind": "pickSentence",
+   "en": "The child is having a nice time on the beach.",
+   "options": [
+    "Dijete je lijepo na plaži.",
+    "Dijete nije lijepo na plaži.",
+    "Djetetu nije lijepo na plaži.",
+    "Djetetu je lijepo na plaži."
+   ],
+   "answer": "Djetetu je lijepo na plaži.",
    "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
   },
   {

@@ -22,6 +22,8 @@ public enum Comeback: Sendable {
         guard missed.stage < 3, let sentence = missed.sentence, let own = missed.points, !own.isEmpty else { return nil }
         let there = Set(queue.map(\.id))
         let done = Set(queue[...index].compactMap(\.sentence))
+        // The next one has no new word, so its meaning would be easy to guess.
+        let wanted = missed.type == .meaning ? .pickSentence : missed.type
         let later = queue[(index + 1)...]
         /// Its sentence comes up later in the lesson in no harder way, or right after this: then it would give that one away.
         func spoils(_ exercise: Exercise) -> Bool {
@@ -35,7 +37,7 @@ public enum Comeback: Sendable {
         func best(_ fits: (Exercise) -> Bool) -> Exercise? {
             func score(_ exercise: Exercise) -> (Int, Int, Int, Int) {
                 // The lesson that teaches a rule leaves its extra sentences for later.
-                (exercise.type == missed.type ? 0 : 1, exercise.extra == true && exercise.points?.first == learning ? 1 : 0,
+                (exercise.type == wanted ? 0 : 1, exercise.extra == true && exercise.points?.first == learning ? 1 : 0,
                  done.contains(exercise.sentence ?? "") ? 1 : 0, exercise.part == missed.part ? 0 : 1)
             }
             return level.filter(fits).shuffled(using: &generator).min { score($0) < score($1) }

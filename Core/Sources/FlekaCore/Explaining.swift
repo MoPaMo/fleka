@@ -28,6 +28,7 @@ public struct Mistake: Equatable, Hashable, Identifiable, Sendable {
         var shown = prompt, right = exercise.acceptedAnswers, answer = answer
         switch exercise.type {
         case .translate?: task = "Translate into Croatian."; shown = nil
+        case .pickSentence?: task = "Pick the Croatian sentence that says what the English says."; shown = nil
         case .build?: task = "Put the English into Croatian with word tiles."; shown = nil
         case .fill?: task = "Type the missing word."
         case .pickForm?, .chips?:

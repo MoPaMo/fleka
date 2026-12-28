@@ -819,6 +819,23 @@
     "ec13.me-te"
    ],
    "sentence": "ec13.s1",
+   "id": "ec13.s1.which",
+   "kind": "pickSentence",
+   "en": "Ana is waiting for me.",
+   "options": [
+    "Ana te čeka.",
+    "Ana me traži.",
+    "Ana me čeka.",
+    "Ana te traži."
+   ],
+   "answer": "Ana me čeka.",
+   "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
+  },
+  {
+   "points": [
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s1",
    "id": "ec13.s1.fill",
    "kind": "fill",
    "prompt": "Ana ___ čeka.",
@@ -966,6 +983,23 @@
     "ec13.me-te"
    ],
    "sentence": "ec13.s2",
+   "id": "ec13.s2.which",
+   "kind": "pickSentence",
+   "en": "I love you. (to a friend)",
+   "options": [
+    "Voli ga.",
+    "Volim ga.",
+    "Voli te.",
+    "Volim te."
+   ],
+   "answer": "Volim te.",
+   "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
+  },
+  {
+   "points": [
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s2",
    "id": "ec13.s2.fill",
    "kind": "fill",
    "prompt": "Volim ___.",
@@ -1092,6 +1126,23 @@
     "ec13.me-te"
    ],
    "sentence": "ec13.s7",
+   "id": "ec13.s7.which",
+   "kind": "pickSentence",
+   "en": "Mom is looking for you. (to a friend)",
+   "options": [
+    "Mama me tražim.",
+    "Mama me traži.",
+    "Mama te traži.",
+    "Mama te tražim."
+   ],
+   "answer": "Mama te traži.",
+   "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
+  },
+  {
+   "points": [
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s7",
    "id": "ec13.s7.build",
    "kind": "build",
    "en": "Mom is looking for you. (to a friend)",
@@ -1179,6 +1230,23 @@
     "I don't know Goran."
    ],
    "answer": "Goran doesn't know me.",
+   "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
+  },
+  {
+   "points": [
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s5",
+   "id": "ec13.s5.which",
+   "kind": "pickSentence",
+   "en": "Goran doesn't know me.",
+   "options": [
+    "Goran te ne poznajem.",
+    "Goran te ne poznaje.",
+    "Goran me ne poznajem.",
+    "Goran me ne poznaje."
+   ],
+   "answer": "Goran me ne poznaje.",
    "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
   },
   {
@@ -1274,6 +1342,23 @@
     "I love you. (to a friend)"
    ],
    "answer": "I can't see you. (to a friend)",
+   "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
+  },
+  {
+   "points": [
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s8",
+   "id": "ec13.s8.which",
+   "kind": "pickSentence",
+   "en": "I can't see you. (to a friend)",
+   "options": [
+    "Ne vidi te.",
+    "Ne vidi me.",
+    "Ne vidim me.",
+    "Ne vidim te."
+   ],
+   "answer": "Ne vidim te.",
    "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
   },
   {
@@ -1390,6 +1475,24 @@
     "nas"
    ],
    "answer": "nas",
+   "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
+  },
+  {
+   "points": [
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s3",
+   "bite": 2,
+   "id": "ec13.s3.which",
+   "kind": "pickSentence",
+   "en": "Ivan is waiting for us.",
+   "options": [
+    "Ivan nas čeka.",
+    "Ivan nas traži.",
+    "Ivan vas traži.",
+    "Ivan vas čeka."
+   ],
+   "answer": "Ivan nas čeka.",
    "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
   },
   {
@@ -1553,6 +1656,24 @@
    ],
    "sentence": "ec13.s4",
    "bite": 2,
+   "id": "ec13.s4.which",
+   "kind": "pickSentence",
+   "en": "Ana is waiting for you. (several people)",
+   "options": [
+    "Ana nas čeka.",
+    "Ana nas traži.",
+    "Ana vas čeka.",
+    "Ana vas traži."
+   ],
+   "answer": "Ana vas čeka.",
+   "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
+  },
+  {
+   "points": [
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s4",
+   "bite": 2,
    "id": "ec13.s4.fill",
    "kind": "fill",
    "prompt": "Ana ___ čeka.",
@@ -1690,6 +1811,24 @@
    ],
    "sentence": "ec13.s6",
    "bite": 2,
+   "id": "ec13.s6.which",
+   "kind": "pickSentence",
+   "en": "Dad drives us to work.",
+   "options": [
+    "Tata nas vozi na posao.",
+    "Tata nas vozim na posao.",
+    "Tata vas vozi na posao.",
+    "Tata vas vozim na posao."
+   ],
+   "answer": "Tata nas vozi na posao.",
+   "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
+  },
+  {
+   "points": [
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s6",
+   "bite": 2,
    "id": "ec13.s6.build",
    "kind": "build",
    "en": "Dad drives us to work.",
@@ -1797,6 +1936,23 @@
     "ga"
    ],
    "answer": "ga",
+   "explain": "ga is him, ju is her. It follows the noun's gender: knjiga → ju, auto → ga, pivo → ga."
+  },
+  {
+   "points": [
+    "ec13.ga-ju"
+   ],
+   "sentence": "ec13.s9",
+   "id": "ec13.s9.which",
+   "kind": "pickSentence",
+   "en": "I love him.",
+   "options": [
+    "Volim ju.",
+    "Vozim ga.",
+    "Volim ga.",
+    "Vozim ju."
+   ],
+   "answer": "Volim ga.",
    "explain": "ga is him, ju is her. It follows the noun's gender: knjiga → ju, auto → ga, pivo → ga."
   },
   {
@@ -1945,6 +2101,23 @@
     "ec13.ga-ju"
    ],
    "sentence": "ec13.s10",
+   "id": "ec13.s10.which",
+   "kind": "pickSentence",
+   "en": "I love her.",
+   "options": [
+    "Čitam ju.",
+    "Volim ga.",
+    "Čitam ga.",
+    "Volim ju."
+   ],
+   "answer": "Volim ju.",
+   "explain": "ga is him, ju is her. It follows the noun's gender: knjiga → ju, auto → ga, pivo → ga."
+  },
+  {
+   "points": [
+    "ec13.ga-ju"
+   ],
+   "sentence": "ec13.s10",
    "id": "ec13.s10.fill",
    "kind": "fill",
    "prompt": "Volim ___.",
@@ -2078,6 +2251,23 @@
     "ec13.ga-ju"
    ],
    "sentence": "ec13.s15",
+   "id": "ec13.s15.which",
+   "kind": "pickSentence",
+   "en": "Ivan is waiting for her.",
+   "options": [
+    "Ivan nas čekam.",
+    "Ivan nas čeka.",
+    "Ivan ju čekam.",
+    "Ivan ju čeka."
+   ],
+   "answer": "Ivan ju čeka.",
+   "explain": "ga is him, ju is her. It follows the noun's gender: knjiga → ju, auto → ga, pivo → ga."
+  },
+  {
+   "points": [
+    "ec13.ga-ju"
+   ],
+   "sentence": "ec13.s15",
    "id": "ec13.s15.build",
    "kind": "build",
    "en": "Ivan is waiting for her.",
@@ -2168,6 +2358,23 @@
     "He doesn't know her."
    ],
    "answer": "She doesn't know him.",
+   "explain": "ga is him, ju is her. It follows the noun's gender: knjiga → ju, auto → ga, pivo → ga."
+  },
+  {
+   "points": [
+    "ec13.ga-ju"
+   ],
+   "sentence": "ec13.s14",
+   "id": "ec13.s14.which",
+   "kind": "pickSentence",
+   "en": "She doesn't know him.",
+   "options": [
+    "On ga ne poznaje.",
+    "On ga ne poznajem.",
+    "Ona ga ne poznajem.",
+    "Ona ga ne poznaje."
+   ],
+   "answer": "Ona ga ne poznaje.",
    "explain": "ga is him, ju is her. It follows the noun's gender: knjiga → ju, auto → ga, pivo → ga."
   },
   {
@@ -2281,6 +2488,24 @@
     "ga"
    ],
    "answer": "ju",
+   "explain": "knjiga is feminine, so *it* is ju."
+  },
+  {
+   "points": [
+    "ec13.ga-ju"
+   ],
+   "sentence": "ec13.s11",
+   "bite": 2,
+   "id": "ec13.s11.which",
+   "kind": "pickSentence",
+   "en": "I'm reading it. (the book)",
+   "options": [
+    "Čitam ju.",
+    "Čitam ga.",
+    "Volim ga.",
+    "Volim ju."
+   ],
+   "answer": "Čitam ju.",
    "explain": "knjiga is feminine, so *it* is ju."
   },
   {
@@ -2447,6 +2672,24 @@
    ],
    "sentence": "ec13.s17",
    "bite": 2,
+   "id": "ec13.s17.which",
+   "kind": "pickSentence",
+   "en": "I'm watching it. (the movie)",
+   "options": [
+    "Vozim ju.",
+    "Gledam ga.",
+    "Vozim ga.",
+    "Gledam ju."
+   ],
+   "answer": "Gledam ga.",
+   "explain": "film is masculine, so *it* is ga."
+  },
+  {
+   "points": [
+    "ec13.ga-ju"
+   ],
+   "sentence": "ec13.s17",
+   "bite": 2,
    "id": "ec13.s17.fill",
    "kind": "fill",
    "prompt": "Gledam ___.",
@@ -2589,6 +2832,24 @@
     "ga"
    ],
    "answer": "ga",
+   "explain": "pivo is neuter, and neuter shares ga with masculine."
+  },
+  {
+   "points": [
+    "ec13.ga-ju"
+   ],
+   "sentence": "ec13.s13",
+   "bite": 2,
+   "id": "ec13.s13.which",
+   "kind": "pickSentence",
+   "en": "I'm drinking it. (the beer)",
+   "options": [
+    "Gledam ju.",
+    "Pijem ju.",
+    "Pijem ga.",
+    "Gledam ga."
+   ],
+   "answer": "Pijem ga.",
    "explain": "pivo is neuter, and neuter shares ga with masculine."
   },
   {
@@ -2740,6 +3001,24 @@
     "ga"
    ],
    "answer": "ju",
+   "explain": "pizza is feminine, so *it* is ju."
+  },
+  {
+   "points": [
+    "ec13.ga-ju"
+   ],
+   "sentence": "ec13.s16",
+   "bite": 2,
+   "id": "ec13.s16.which",
+   "kind": "pickSentence",
+   "en": "I'm eating it. (the pizza)",
+   "options": [
+    "Jedem ju.",
+    "Volim ju.",
+    "Volim ga.",
+    "Jedem ga."
+   ],
+   "answer": "Jedem ju.",
    "explain": "pizza is feminine, so *it* is ju."
   },
   {
@@ -2904,6 +3183,23 @@
     "ec13.biti"
    ],
    "sentence": "ec13.s18",
+   "id": "ec13.s18.which",
+   "kind": "pickSentence",
+   "en": "I'm a student. (a man)",
+   "options": [
+    "Ja sam student.",
+    "Ja sam studentica.",
+    "Ja si student.",
+    "Ja si studentica."
+   ],
+   "answer": "Ja sam student.",
+   "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
+  },
+  {
+   "points": [
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s18",
    "id": "ec13.s18.fill",
    "kind": "fill",
    "prompt": "Ja ___ student.",
@@ -3044,6 +3340,23 @@
     "ste"
    ],
    "answer": "si",
+   "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
+  },
+  {
+   "points": [
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s19",
+   "id": "ec13.s19.which",
+   "kind": "pickSentence",
+   "en": "You're a student. (to a man)",
+   "options": [
+    "Ti si studentica.",
+    "Ti si student.",
+    "Ti sam student.",
+    "Ti sam studentica."
+   ],
+   "answer": "Ti si student.",
    "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
   },
   {
@@ -3196,6 +3509,23 @@
     "ec13.biti"
    ],
    "sentence": "ec13.s20",
+   "id": "ec13.s20.which",
+   "kind": "pickSentence",
+   "en": "Ivan is a student.",
+   "options": [
+    "Ivan nije student.",
+    "Ivan je student.",
+    "Ivan je studenta.",
+    "Ivan nije studenta."
+   ],
+   "answer": "Ivan je student.",
+   "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
+  },
+  {
+   "points": [
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s20",
    "id": "ec13.s20.fill",
    "kind": "fill",
    "prompt": "Ivan je ___.",
@@ -3334,6 +3664,23 @@
     "glumca"
    ],
    "answer": "glumac",
+   "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
+  },
+  {
+   "points": [
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s25",
+   "id": "ec13.s25.which",
+   "kind": "pickSentence",
+   "en": "Goran is an actor.",
+   "options": [
+    "Goran je glumca.",
+    "Goran nije glumca.",
+    "Goran je glumac.",
+    "Goran nije glumac."
+   ],
+   "answer": "Goran je glumac.",
    "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
   },
   {
@@ -3488,6 +3835,24 @@
    ],
    "sentence": "ec13.s23",
    "note": "-ica often makes a woman's version: student, studentica.",
+   "id": "ec13.s23.which",
+   "kind": "pickSentence",
+   "en": "Ivana is a student.",
+   "options": [
+    "Ivana je studenticu.",
+    "Ivana nije studenticu.",
+    "Ivana je studentica.",
+    "Ivana nije studentica."
+   ],
+   "answer": "Ivana je studentica.",
+   "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
+  },
+  {
+   "points": [
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s23",
+   "note": "-ica often makes a woman's version: student, studentica.",
    "id": "ec13.s23.fill",
    "kind": "fill",
    "prompt": "Ivana je ___.",
@@ -3634,6 +3999,23 @@
     "ste"
    ],
    "answer": "smo",
+   "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
+  },
+  {
+   "points": [
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s21",
+   "bite": 2,
+   "id": "ec13.s21.which",
+   "kind": "pickSentence",
+   "en": "We're Ana and Ivan.",
+   "options": [
+    "Mi smo Ana i Ivan.",
+    "Mi sam Ana i Ivan.",
+    "Mi ste Ana i Ivan."
+   ],
+   "answer": "Mi smo Ana i Ivan.",
    "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
   },
   {
@@ -3802,6 +4184,24 @@
    ],
    "sentence": "ec13.s36",
    "bite": 2,
+   "id": "ec13.s36.which",
+   "kind": "pickSentence",
+   "en": "You're a teacher. (polite, to a woman)",
+   "options": [
+    "Vi si profesorica.",
+    "Vi ste studentica.",
+    "Vi ste profesorica.",
+    "Vi si studentica."
+   ],
+   "answer": "Vi ste profesorica.",
+   "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
+  },
+  {
+   "points": [
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s36",
+   "bite": 2,
    "id": "ec13.s36.fill",
    "kind": "fill",
    "prompt": "Vi ___ profesorica.",
@@ -3941,6 +4341,24 @@
    ],
    "sentence": "ec13.s37",
    "bite": 2,
+   "id": "ec13.s37.which",
+   "kind": "pickSentence",
+   "en": "We're fine.",
+   "options": [
+    "Dobar ste.",
+    "Dobar smo.",
+    "Dobro smo.",
+    "Dobro ste."
+   ],
+   "answer": "Dobro smo.",
+   "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
+  },
+  {
+   "points": [
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s37",
+   "bite": 2,
    "id": "ec13.s37.build",
    "kind": "build",
    "en": "We're fine.",
@@ -4031,6 +4449,23 @@
     "I'm not a student. (a man)"
    ],
    "answer": "I'm not a student. (a man)",
+   "explain": "Put ni- in front: nisam, nisi, nije, nismo, niste. They can start the sentence."
+  },
+  {
+   "points": [
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s22",
+   "id": "ec13.s22.which",
+   "kind": "pickSentence",
+   "en": "I'm not a student. (a man)",
+   "options": [
+    "Nije studentica.",
+    "Nije student.",
+    "Nisam student.",
+    "Nisam studentica."
+   ],
+   "answer": "Nisam student.",
    "explain": "Put ni- in front: nisam, nisi, nije, nismo, niste. They can start the sentence."
   },
   {
@@ -4141,6 +4576,22 @@
     "nisi"
    ],
    "answer": "nije",
+   "explain": "Put ni- in front: nisam, nisi, nije, nismo, niste. They can start the sentence."
+  },
+  {
+   "points": [
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s38",
+   "id": "ec13.s38.which",
+   "kind": "pickSentence",
+   "en": "Goran isn't an actor.",
+   "options": [
+    "Goran nisam glumac.",
+    "Goran nisi glumac.",
+    "Goran nije glumac."
+   ],
+   "answer": "Goran nije glumac.",
    "explain": "Put ni- in front: nisam, nisi, nije, nismo, niste. They can start the sentence."
   },
   {
@@ -4293,6 +4744,23 @@
     "ec13.nisam"
    ],
    "sentence": "ec13.s39",
+   "id": "ec13.s39.which",
+   "kind": "pickSentence",
+   "en": "You're not a student. (to a man)",
+   "options": [
+    "Nisi studentica.",
+    "Nisi student.",
+    "Nisam studentica.",
+    "Nisam student."
+   ],
+   "answer": "Nisi student.",
+   "explain": "Put ni- in front: nisam, nisi, nije, nismo, niste. They can start the sentence."
+  },
+  {
+   "points": [
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s39",
    "id": "ec13.s39.fill",
    "kind": "fill",
    "prompt": "___ student.",
@@ -4420,6 +4888,22 @@
     "ec13.nisam"
    ],
    "sentence": "ec13.s40",
+   "id": "ec13.s40.which",
+   "kind": "pickSentence",
+   "en": "You're not a teacher. (polite, to a man)",
+   "options": [
+    "Vi nismo profesor.",
+    "Vi niste profesor.",
+    "Vi nije profesor."
+   ],
+   "answer": "Vi niste profesor.",
+   "explain": "Put ni- in front: nisam, nisi, nije, nismo, niste. They can start the sentence."
+  },
+  {
+   "points": [
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s40",
    "id": "ec13.s40.build",
    "kind": "build",
    "en": "You're not a teacher. (polite, to a man)",
@@ -4516,6 +5000,23 @@
     "Ana is a teacher."
    ],
    "answer": "Ana isn't a teacher.",
+   "explain": "Put ni- in front: nisam, nisi, nije, nismo, niste. They can start the sentence."
+  },
+  {
+   "points": [
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s41",
+   "id": "ec13.s41.which",
+   "kind": "pickSentence",
+   "en": "Ana isn't a teacher.",
+   "options": [
+    "Ana nije profesorica.",
+    "Ana nisam profesorica.",
+    "Ana nisam studentica.",
+    "Ana nije studentica."
+   ],
+   "answer": "Ana nije profesorica.",
    "explain": "Put ni- in front: nisam, nisi, nije, nismo, niste. They can start the sentence."
   },
   {
@@ -4630,6 +5131,23 @@
     "Gladna"
    ],
    "answer": "Gladan",
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree"
+   ],
+   "sentence": "ec13.s26",
+   "id": "ec13.s26.which",
+   "kind": "pickSentence",
+   "en": "I'm hungry. (a man speaking)",
+   "options": [
+    "Gladan sam.",
+    "Gladan si.",
+    "Gladna sam.",
+    "Gladna si."
+   ],
+   "answer": "Gladan sam.",
    "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
@@ -4781,6 +5299,23 @@
     "ec13.agree"
    ],
    "sentence": "ec13.s27",
+   "id": "ec13.s27.which",
+   "kind": "pickSentence",
+   "en": "I'm hungry. (a woman speaking)",
+   "options": [
+    "Gladan sam.",
+    "Gladan si.",
+    "Gladna sam.",
+    "Gladna si."
+   ],
+   "answer": "Gladna sam.",
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree"
+   ],
+   "sentence": "ec13.s27",
    "id": "ec13.s27.fill",
    "kind": "fill",
    "prompt": "___ sam.",
@@ -4925,6 +5460,23 @@
     "ec13.agree"
    ],
    "sentence": "ec13.s28",
+   "id": "ec13.s28.which",
+   "kind": "pickSentence",
+   "en": "You're tired. (to a woman)",
+   "options": [
+    "Umorna si.",
+    "Umorna sam.",
+    "Umoran sam.",
+    "Umoran si."
+   ],
+   "answer": "Umorna si.",
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree"
+   ],
+   "sentence": "ec13.s28",
    "id": "ec13.s28.fill",
    "kind": "fill",
    "prompt": "___ si.",
@@ -5053,6 +5605,23 @@
     "ec13.agree"
    ],
    "sentence": "ec13.s42",
+   "id": "ec13.s42.which",
+   "kind": "pickSentence",
+   "en": "I'm tired today. (a man speaking)",
+   "options": [
+    "Danas sam umoran.",
+    "Sutra je umoran.",
+    "Sutra sam umoran.",
+    "Danas je umoran."
+   ],
+   "answer": "Danas sam umoran.",
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree"
+   ],
+   "sentence": "ec13.s42",
    "id": "ec13.s42.build",
    "kind": "build",
    "en": "I'm tired today. (a man speaking)",
@@ -5144,6 +5713,24 @@
     "I'm hungry. (a man speaking)"
    ],
    "answer": "I'm not hungry. (a man speaking)",
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s29",
+   "id": "ec13.s29.which",
+   "kind": "pickSentence",
+   "en": "I'm not hungry. (a man speaking)",
+   "options": [
+    "Nisam umoran.",
+    "Nisam gladan.",
+    "Nije umoran.",
+    "Nije gladan."
+   ],
+   "answer": "Nisam gladan.",
    "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
@@ -5260,6 +5847,24 @@
     "Umoran"
    ],
    "answer": "Umorni",
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree"
+   ],
+   "sentence": "ec13.s31",
+   "bite": 2,
+   "id": "ec13.s31.which",
+   "kind": "pickSentence",
+   "en": "We're tired. (men, or a mixed group)",
+   "options": [
+    "Umorne ste.",
+    "Umorni smo.",
+    "Umorne smo.",
+    "Umorni ste."
+   ],
+   "answer": "Umorni smo.",
    "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
@@ -5413,6 +6018,24 @@
     "Umorni"
    ],
    "answer": "Umorne",
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree"
+   ],
+   "sentence": "ec13.s32",
+   "bite": 2,
+   "id": "ec13.s32.which",
+   "kind": "pickSentence",
+   "en": "We're tired. (only women)",
+   "options": [
+    "Umorne ste.",
+    "Umorne smo.",
+    "Umorni ste.",
+    "Umorni smo."
+   ],
+   "answer": "Umorne smo.",
    "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
@@ -5575,6 +6198,24 @@
    ],
    "sentence": "ec13.s33",
    "bite": 2,
+   "id": "ec13.s33.which",
+   "kind": "pickSentence",
+   "en": "You're hungry. (polite)",
+   "options": [
+    "Gladni ste.",
+    "Gladan ste.",
+    "Gladni smo.",
+    "Gladan smo."
+   ],
+   "answer": "Gladni ste.",
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree"
+   ],
+   "sentence": "ec13.s33",
+   "bite": 2,
    "id": "ec13.s33.fill",
    "kind": "fill",
    "prompt": "___ ste.",
@@ -5729,6 +6370,24 @@
    ],
    "sentence": "ec13.s43",
    "bite": 2,
+   "id": "ec13.s43.which",
+   "kind": "pickSentence",
+   "en": "We're hungry. (men, or a mixed group)",
+   "options": [
+    "Gladni ste.",
+    "Gladne smo.",
+    "Gladne ste.",
+    "Gladni smo."
+   ],
+   "answer": "Gladni smo.",
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree"
+   ],
+   "sentence": "ec13.s43",
+   "bite": 2,
    "id": "ec13.s43.fill",
    "kind": "fill",
    "prompt": "___ smo.",
@@ -5875,6 +6534,25 @@
     "si"
    ],
    "answer": "sam",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s54",
+   "bite": 3,
+   "id": "ec13.s54.which",
+   "kind": "pickSentence",
+   "en": "I'm eating because I'm hungry. (a man speaking)",
+   "options": [
+    "Pijem jer sam gladan.",
+    "Jedem jer je gladan.",
+    "Pijem jer je gladan.",
+    "Jedem jer sam gladan."
+   ],
+   "answer": "Jedem jer sam gladan.",
    "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
   },
   {
@@ -6056,6 +6734,25 @@
    ],
    "sentence": "ec13.s55",
    "bite": 3,
+   "id": "ec13.s55.which",
+   "kind": "pickSentence",
+   "en": "Ivan isn't working because he's tired.",
+   "options": [
+    "Ivan ne radi jer je gladan.",
+    "Ivan ne radi jer sam gladan.",
+    "Ivan ne radi jer je umoran.",
+    "Ivan ne radi jer sam umoran."
+   ],
+   "answer": "Ivan ne radi jer je umoran.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s55",
+   "bite": 3,
    "id": "ec13.s55.fill",
    "kind": "fill",
    "prompt": "Ivan ne radi jer ___ umoran.",
@@ -6212,6 +6909,25 @@
    "sentence": "ec13.s12",
    "bite": 2,
    "extra": true,
+   "id": "ec13.s12.which",
+   "kind": "pickSentence",
+   "en": "I'm driving it. (the car)",
+   "options": [
+    "Gledam ju.",
+    "Gledam ga.",
+    "Vozim ju.",
+    "Vozim ga."
+   ],
+   "answer": "Vozim ga.",
+   "explain": "auto is masculine, so *it* is ga."
+  },
+  {
+   "points": [
+    "ec13.ga-ju"
+   ],
+   "sentence": "ec13.s12",
+   "bite": 2,
+   "extra": true,
    "id": "ec13.s12.fill",
    "kind": "fill",
    "prompt": "Vozim ___.",
@@ -6352,6 +7068,24 @@
    ],
    "sentence": "ec13.s24",
    "extra": true,
+   "id": "ec13.s24.which",
+   "kind": "pickSentence",
+   "en": "Ana is a teacher.",
+   "options": [
+    "Ana sam studentica.",
+    "Ana je profesorica.",
+    "Ana sam profesorica.",
+    "Ana je studentica."
+   ],
+   "answer": "Ana je profesorica.",
+   "explain": "ja sam, ti si, on je, mi smo, vi ste. They go second, so something must come first: Ja sam student. Gladan sam."
+  },
+  {
+   "points": [
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s24",
+   "extra": true,
    "id": "ec13.s24.build",
    "kind": "build",
    "en": "Ana is a teacher.",
@@ -6447,6 +7181,25 @@
     "I'm not hungry at all. (a woman speaking)"
    ],
    "answer": "I'm not tired at all. (a woman speaking)",
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s30",
+   "extra": true,
+   "id": "ec13.s30.which",
+   "kind": "pickSentence",
+   "en": "I'm not tired at all. (a woman speaking)",
+   "options": [
+    "Uopće nisam umorna.",
+    "Uopće nisam gladna.",
+    "Uopće nije umorna.",
+    "Uopće nije gladna."
+   ],
+   "answer": "Uopće nisam umorna.",
    "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
@@ -6561,6 +7314,24 @@
    ],
    "sentence": "ec13.s34",
    "extra": true,
+   "id": "ec13.s34.which",
+   "kind": "pickSentence",
+   "en": "Goran is very hungry.",
+   "options": [
+    "Goran je malo gladan.",
+    "Goran je jako gladan.",
+    "Goran sam malo gladan.",
+    "Goran sam jako gladan."
+   ],
+   "answer": "Goran je jako gladan.",
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree"
+   ],
+   "sentence": "ec13.s34",
+   "extra": true,
    "id": "ec13.s34.build",
    "kind": "build",
    "en": "Goran is very hungry.",
@@ -6652,6 +7423,24 @@
     "We're fine."
    ],
    "answer": "I'm fine.",
+   "explain": "Words for *how* never change: Dobro sam works for anyone."
+  },
+  {
+   "points": [
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s35",
+   "extra": true,
+   "id": "ec13.s35.which",
+   "kind": "pickSentence",
+   "en": "I'm fine.",
+   "options": [
+    "Dobro sam.",
+    "Dobar si.",
+    "Dobar sam.",
+    "Dobro si."
+   ],
+   "answer": "Dobro sam.",
    "explain": "Words for *how* never change: Dobro sam works for anyone."
   },
   {
@@ -6761,6 +7550,25 @@
    "sentence": "ec13.s44",
    "bite": 2,
    "extra": true,
+   "id": "ec13.s44.which",
+   "kind": "pickSentence",
+   "en": "Grandma is always waiting for us.",
+   "options": [
+    "Baka vas uvijek čekam.",
+    "Baka nas uvijek čeka.",
+    "Baka vas uvijek čeka.",
+    "Baka nas uvijek čekam."
+   ],
+   "answer": "Baka nas uvijek čeka.",
+   "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
+  },
+  {
+   "points": [
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s44",
+   "bite": 2,
+   "extra": true,
    "id": "ec13.s44.build",
    "kind": "build",
    "en": "Grandma is always waiting for us.",
@@ -6856,6 +7664,24 @@
     "You see me every night. (to a friend)"
    ],
    "answer": "I see you every day. (to a friend)",
+   "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
+  },
+  {
+   "points": [
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s45",
+   "extra": true,
+   "id": "ec13.s45.which",
+   "kind": "pickSentence",
+   "en": "I see you every day. (to a friend)",
+   "options": [
+    "Vidi te svaki dan.",
+    "Vidim te svaki dan.",
+    "Vidi me svaki dan.",
+    "Vidim me svaki dan."
+   ],
+   "answer": "Vidim te svaki dan.",
    "explain": "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te."
   },
   {
@@ -6977,6 +7803,25 @@
     "ju"
    ],
    "answer": "ju",
+   "explain": "juha is feminine, so *it* is ju."
+  },
+  {
+   "points": [
+    "ec13.ga-ju"
+   ],
+   "sentence": "ec13.s46",
+   "bite": 2,
+   "extra": true,
+   "id": "ec13.s46.which",
+   "kind": "pickSentence",
+   "en": "I cook it every day. (the soup)",
+   "options": [
+    "Kuham ju svaki dan.",
+    "Učim ju svaki dan.",
+    "Učim ga svaki dan.",
+    "Kuham ga svaki dan."
+   ],
+   "answer": "Kuham ju svaki dan.",
    "explain": "juha is feminine, so *it* is ju."
   },
   {
@@ -7140,6 +7985,25 @@
    "sentence": "ec13.s47",
    "bite": 2,
    "extra": true,
+   "id": "ec13.s47.which",
+   "kind": "pickSentence",
+   "en": "We're hungry and thirsty today. (men, or a mixed group)",
+   "options": [
+    "Sutra je gladni i žedni.",
+    "Danas je gladni i žedni.",
+    "Sutra smo gladni i žedni.",
+    "Danas smo gladni i žedni."
+   ],
+   "answer": "Danas smo gladni i žedni.",
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree"
+   ],
+   "sentence": "ec13.s47",
+   "bite": 2,
+   "extra": true,
    "id": "ec13.s47.build",
    "kind": "build",
    "en": "We're hungry and thirsty today. (men, or a mixed group)",
@@ -7250,6 +8114,24 @@
    ],
    "sentence": "ec13.s48",
    "extra": true,
+   "id": "ec13.s48.which",
+   "kind": "pickSentence",
+   "en": "I don't know her well.",
+   "options": [
+    "Ne poznaje ju dobro.",
+    "Ne poznajem ga dobro.",
+    "Ne poznajem ju dobro.",
+    "Ne poznaje ga dobro."
+   ],
+   "answer": "Ne poznajem ju dobro.",
+   "explain": "ga is him, ju is her. It follows the noun's gender: knjiga → ju, auto → ga, pivo → ga."
+  },
+  {
+   "points": [
+    "ec13.ga-ju"
+   ],
+   "sentence": "ec13.s48",
+   "extra": true,
    "id": "ec13.s48.build",
    "kind": "build",
    "en": "I don't know her well.",
@@ -7346,6 +8228,26 @@
     "We're not tired. (men, or a mixed group)"
    ],
    "answer": "We're not tired. (men, or a mixed group)",
+   "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s49",
+   "bite": 2,
+   "extra": true,
+   "id": "ec13.s49.which",
+   "kind": "pickSentence",
+   "en": "We're not tired. (men, or a mixed group)",
+   "options": [
+    "Nije gladni.",
+    "Nismo gladni.",
+    "Nije umorni.",
+    "Nismo umorni."
+   ],
+   "answer": "Nismo umorni.",
    "explain": "The adjective agrees with the person: Gladan sam (a man), Gladna sam (a woman). For several people, -i; for only women, -e. After jer, sam comes at once: jer sam gladan."
   },
   {
@@ -7474,6 +8376,26 @@
     "umoran"
    ],
    "answer": "umoran",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s50",
+   "extra": true,
+   "note": "**jer** is *because*, without a comma.",
+   "id": "ec13.s50.which",
+   "kind": "pickSentence",
+   "en": "I'm tired today because I'm working a lot. (a man speaking)",
+   "options": [
+    "Danas sam umorna jer puno radim.",
+    "Sutra sam umorna jer puno radim.",
+    "Sutra sam umoran jer puno radim.",
+    "Danas sam umoran jer puno radim."
+   ],
+   "answer": "Danas sam umoran jer puno radim.",
    "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
   },
   {
@@ -7682,6 +8604,26 @@
    "sentence": "ec13.s51",
    "bite": 3,
    "note": "Little words follow **jer** at once: jer **sam** žedna.",
+   "id": "ec13.s51.which",
+   "kind": "pickSentence",
+   "en": "I'm drinking water because I'm very thirsty. (a woman speaking)",
+   "options": [
+    "Pijem vodu jer sam jako žedna.",
+    "Jedem vodu jer sam jako žedan.",
+    "Pijem vodu jer sam jako žedan.",
+    "Jedem vodu jer sam jako žedna."
+   ],
+   "answer": "Pijem vodu jer sam jako žedna.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.biti"
+   ],
+   "sentence": "ec13.s51",
+   "bite": 3,
+   "note": "Little words follow **jer** at once: jer **sam** žedna.",
    "id": "ec13.s51.fill",
    "kind": "fill",
    "prompt": "Pijem vodu jer sam jako ___.",
@@ -7858,6 +8800,25 @@
    ],
    "sentence": "ec13.s52",
    "extra": true,
+   "id": "ec13.s52.which",
+   "kind": "pickSentence",
+   "en": "I'm very tired, but I'm not hungry. (a woman speaking)",
+   "options": [
+    "Jako sam umorna, ali nije gladna.",
+    "Jako sam umorna, ali nisam gladna.",
+    "Malo sam umorna, ali nisam gladna.",
+    "Malo sam umorna, ali nije gladna."
+   ],
+   "answer": "Jako sam umorna, ali nisam gladna.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.agree",
+    "ec13.nisam"
+   ],
+   "sentence": "ec13.s52",
+   "extra": true,
    "id": "ec13.s52.fill",
    "kind": "fill",
    "prompt": "Jako sam umorna, ali ___ gladna.",
@@ -8016,6 +8977,25 @@
     "ga"
    ],
    "answer": "ju",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec13.ga-ju",
+    "ec13.me-te"
+   ],
+   "sentence": "ec13.s53",
+   "extra": true,
+   "id": "ec13.s53.which",
+   "kind": "pickSentence",
+   "en": "Ana is waiting for me, but I can't see her.",
+   "options": [
+    "Ana te čeka, ali ne vidim ona.",
+    "Ana te čeka, ali ne vidim ju.",
+    "Ana me čeka, ali ne vidim ju.",
+    "Ana me čeka, ali ne vidim ona."
+   ],
+   "answer": "Ana me čeka, ali ne vidim ju.",
    "explain": "**ali** is *but*, with a comma in front."
   },
   {

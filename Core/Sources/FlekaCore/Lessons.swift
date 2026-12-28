@@ -5,7 +5,7 @@ public extension Exercise {
     /// Stages 2 and 3 only use sentences whose words you already know.
     var stage: Int {
         switch type {
-        case .meaning?, .ask?, .picture?, .pickForm?, .chips?, .build?, .match?, .spot?: return 1
+        case .meaning?, .pickSentence?, .ask?, .picture?, .pickForm?, .chips?, .build?, .match?, .spot?: return 1
         case .speak?, .say?: return 3
         default: return 2
         }
@@ -15,7 +15,7 @@ public extension Exercise {
     /// 0 understand, 1 recognise the form, 2 assemble (type one word, build, catch by ear), 3 write, 4 speak.
     var bucket: Int {
         switch type {
-        case .meaning?, .ask?, .picture?: return 0
+        case .meaning?, .pickSentence?, .ask?, .picture?: return 0
         case .pickForm?, .chips?, .match?, .spot?: return 1
         case .fill?, .build?, .hear?, .heard?: return 2
         case .speak?, .say?: return 4
@@ -23,11 +23,14 @@ public extension Exercise {
         }
     }
 
-    /// The order within a lesson, by how little help you get: understand a sentence, pick a form, find a mistake, put tiles
-    /// together, type one word, write down a sentence you hear, translate one, read one aloud, say one unaided.
+    /// Only for sentences whose words you know: you produce it, or tell it from one that's a letter or a word off.
+    var needsEveryWord: Bool { stage > 1 || type == .spot || type == .pickSentence }
+
+    /// The order within a lesson, by how little help you get: understand or pick a sentence, pick a form, find a mistake, put
+    /// tiles together, type one word, write down a sentence you hear, translate one, read one aloud, say one unaided.
     internal var rank: Int {
         switch type {
-        case .meaning?, .ask?, .picture?: return 0
+        case .meaning?, .pickSentence?, .ask?, .picture?: return 0
         case .pickForm?, .chips?, .match?: return 1
         case .spot?: return 2
         case .build?, .hear?, .heard?: return 3
@@ -50,6 +53,8 @@ public struct Vocabulary: Sendable {
     private var longest = 1
     private var sentenceWords: [String: [Word]] = [:]
     private var sentenceTokens: [String: [String]] = [:]
+    /// The words that only the wrong sentences of a "Which one says it?" have, by sentence.
+    private var decoys: [String: Set<String>] = [:]
     private var byLemma: [String: Word] = [:]
     /// The words a picture can stand for, in the order you meet them.
     private(set) var pictures: [Word] = []
@@ -69,6 +74,12 @@ public struct Vocabulary: Sendable {
             for sentence in chapter.sentences {
                 sentenceTokens[sentence.id] = Normalizer.displayTokens(sentence.hr)
                 sentenceWords[sentence.id] = words(in: sentence.hr, senses: sentence.senses)
+            }
+            for exercise in chapter.exercises where exercise.type == .pickSentence {
+                guard let id = exercise.sentence else { continue }
+                let own = Set(tokens(of: id).map { $0.lowercased() })
+                let others = Set((exercise.options ?? []).flatMap(Normalizer.displayTokens).map { $0.lowercased() }).subtracting(own)
+                decoys[id] = Set(others.compactMap { entries[$0] }.filter { !$0.isName }.map(\.lemma)).subtracting(lemmas(of: exercise))
             }
         }
     }
@@ -119,6 +130,11 @@ public struct Vocabulary: Sendable {
     }
 
     public func lemmas(of exercise: Exercise) -> [String] { words(of: exercise).filter { !$0.isName }.map(\.lemma) }
+
+    /// Whether you know the words of the wrong sentences, too: one you've never met would stand out. False if there are none.
+    public func canPick(_ sentence: String?, known: Set<String>) -> Bool {
+        sentence.flatMap { decoys[$0] }?.isSubset(of: known) ?? false
+    }
 
     /// The word a picture question is about.
     public func pictured(in exercise: Exercise) -> Word? { exercise.word.flatMap { byLemma[$0] } }
@@ -481,7 +497,7 @@ public enum LessonPlanner {
     static func wordsFirst(_ lesson: [Exercise], known: Set<String>, vocabulary: Vocabulary) -> [Exercise] {
         var known = known, out: [Exercise] = [], waiting: [Exercise] = []
         func isReady(_ exercise: Exercise) -> Bool {
-            (exercise.stage < 2 && exercise.type != .spot) || vocabulary.lemmas(of: exercise).allSatisfy(known.contains)
+            !exercise.needsEveryWord || vocabulary.lemmas(of: exercise).allSatisfy(known.contains)
         }
         for exercise in lesson {
             guard isReady(exercise) else { waiting.append(exercise); continue }
@@ -698,7 +714,7 @@ extension LessonPlanner {
 
     /// The 60-second speed round: quick recognition items from chapters you have started.
     public static func speedRound(chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary? = nil, seed: UInt64) -> [Exercise] {
-        let quick: Set<ExerciseKind> = [.pickForm, .meaning, .chips, .spot]
+        let quick: Set<ExerciseKind> = [.pickForm, .pickSentence, .chips, .spot]
         let pool = started(chapters, progress).flatMap(\.exercises).filter { $0.type.map(quick.contains) ?? false }
         var generator = SeededGenerator(seed: seed)
         return Array(familiar(taught(pool, progress), progress, vocabulary).shuffled(using: &generator).prefix(150))
@@ -772,9 +788,14 @@ struct Picker {
     }
 
     /// Producing a sentence, or finding the mistake in it, needs every word known; recognising it may bring a few new ones.
+    /// "What does this mean?" is for sentences with a new word. Once you know them all, you'd guess it from two or three, so
+    /// it's the other way round: the English, and close Croatian sentences to pick from.
     func fits(_ exercise: Exercise, budget: Int, perItem: Int = 3) -> Bool {
         let count = newWords(exercise).count
-        if exercise.stage > 1 || exercise.type == .spot { return count == 0 }
+        if exercise.needsEveryWord && count > 0 { return false }
+        if exercise.type == .pickSentence { return vocabulary.canPick(exercise.sentence, known: known) }
+        if exercise.type == .meaning && count == 0 && vocabulary.canPick(exercise.sentence, known: known) { return false }
+        if exercise.needsEveryWord { return true }
         return count <= min(max(budget, 0), perItem)
     }
 

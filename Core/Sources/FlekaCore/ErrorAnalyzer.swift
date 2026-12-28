@@ -8,7 +8,7 @@ public enum PracticeMode: String, Codable, Sendable, CaseIterable {
 public extension Exercise {
     var mode: PracticeMode {
         switch type {
-        case .meaning?, .ask?, .picture?, .pickForm?, .chips?, .spot?, .match?: return .choose
+        case .meaning?, .pickSentence?, .ask?, .picture?, .pickForm?, .chips?, .spot?, .match?: return .choose
         case .build?: return .build
         case .hear?, .heard?, .listen?: return .listen
         case .speak?, .say?: return .speak
@@ -102,6 +102,13 @@ public struct ErrorAnalyzer: Sendable {
             return []
         case .meaning?, .heard?, .ask?:
             keys.formUnion(vocabulary.lemmas(of: exercise).map { SpotKey.word($0).raw })
+        case .pickSentence?:
+            // The words themselves, and the forms that the other sentences get wrong.
+            keys.formUnion(vocabulary.lemmas(of: exercise).map { SpotKey.word($0).raw })
+            let right = Normalizer.displayTokens(exercise.answer ?? "")
+            for option in (exercise.options ?? []).map(Normalizer.displayTokens) where option.count == right.count {
+                keys.formUnion(zip(option, right).filter { $0 != $1 }.compactMap { skill(of: $0.1, points: points) })
+            }
         case .pickForm?, .chips?, .fill?:
             if let answer = exercise.answer, let key = skill(of: Blank.fill(exercise.prompt ?? "", with: answer).word, points: points) {
                 keys.insert(key)

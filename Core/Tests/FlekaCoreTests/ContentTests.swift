@@ -44,6 +44,17 @@ final class ContentTests: XCTestCase {
                     XCTAssertEqual(exercise.acceptedAnswers.first, sentence.hr, "\(label): the sentence itself comes first")
                     XCTAssertFalse((exercise.en ?? "").isEmpty, "\(label): without the English, more than one word fits")
                     XCTAssertNotEqual(exercise.hint, "", label)
+                case .pickSentence?:
+                    let options = exercise.options ?? []
+                    XCTAssertEqual(exercise.answer, sentence.hr, label)
+                    XCTAssertEqual(exercise.en, sentence.en, label)
+                    XCTAssertTrue(options.contains(sentence.hr), label)
+                    XCTAssertGreaterThanOrEqual(options.count, 3, label)
+                    XCTAssertEqual(Set(options).count, options.count, "\(label): duplicate options")
+                    let typed = try XCTUnwrap(chapter.exercises.first { $0.id == "\(sentence.id).translate" }, label)
+                    for wrong in options where wrong != sentence.hr {
+                        XCTAssertFalse(AnswerChecker.check(wrong, accepted: typed.acceptedAnswers, lexicon: lexicon).accepted, "\(label): \(wrong) would count if you typed it")
+                    }
                 case .meaning?, .heard?:
                     if exercise.type == .heard {
                         XCTAssertTrue((2...7).contains(Normalizer.tokens(sentence.hr).count), "\(label): too short or too long to catch")

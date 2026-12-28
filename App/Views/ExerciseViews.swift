@@ -318,6 +318,66 @@ struct MeaningExercise: View {
     }
 }
 
+// MARK: - Which one says it?
+
+/// The English, and Croatian sentences that are an ending or a word apart.
+struct SentenceChoiceExercise: View {
+    let exercise: Exercise
+    @ObservedObject var model: LessonModel
+    @EnvironmentObject var speaker: Speaker
+    @EnvironmentObject var content: ContentStore
+    @State var selected: String?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    ExerciseTitle(title: "How do you say this?")
+                    EnglishBubble(exercise: exercise, text: exercise.en ?? "", model: model)
+                    VStack(spacing: 12) {
+                        ForEach(exercise.options ?? [], id: \.self) { option in
+                            OptionButton(text: option, look: look(option)) { answer(option) }
+                                .accessibilityHint("Answers right away")
+                        }
+                    }
+                    .allowsHitTesting(!model.isShowingFeedback)
+                }
+                .padding(20)
+            }
+            CheckBar(model: model, canCheck: selected != nil, autoCheck: true, giveUp: {
+                model.giveUp(solution: exercise.answer)
+            }, check: check)
+        }
+    }
+
+    /// One tap answers.
+    private func answer(_ option: String) {
+        guard selected == nil, !model.isShowingFeedback else { return }
+        withAnimation(.easeOut(duration: 0.1)) { selected = option }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { check() }
+    }
+
+    private func look(_ option: String) -> OptionButton.Look {
+        if model.isShowingFeedback {
+            if option == exercise.answer { return .correct }
+            return option == selected ? .wrong : .idle
+        }
+        return option == selected ? .selected : .idle
+    }
+
+    private func check() {
+        guard let selected, let answer = exercise.answer else { return }
+        if selected == answer {
+            model.submit(correct: true)
+            speaker.say(answer, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+        } else {
+            let result = AnswerChecker.check(selected, accepted: [answer], lexicon: model.lexicon)
+            model.submit(correct: false, solution: answer, typed: selected,
+                         lines: result.diagnoses.map(\.message) + [exercise.explain].compactMap { $0 }, picked: selected, result: result)
+        }
+    }
+}
+
 // MARK: - Sentence builder, and "tap what you hear"
 
 struct BuildExercise: View {
