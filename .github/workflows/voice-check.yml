@@ -14,21 +14,11 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: { code: [new] }
+      matrix: { code: [tries, looks] }
     steps:
       - uses: actions/checkout@v4
       - run: |
-          if [ "${{ matrix.code }}" = main ]; then git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- App Core && rm -f App/Services/PhoneVoice.swift; fi
-          if [ "${{ matrix.code }}" = new ]; then
-            python3 - <<'PATCH'
-          p = "App/Views/JourneyView.swift"
-          s = open(p).read()
-          old = "        .background(Theme.bg.ignoresSafeArea())\n        .sheet(item: $tipChapter)"
-          assert s.count(old) == 1
-          s = s.replace(old, "        .overlay(alignment: .topLeading) { Text(seenChapter ?? \"none\").font(.system(size: 8)).accessibilityIdentifier(\"seen\") }\n" + old)
-          open(p, "w").write(s)
-          PATCH
-          fi
+          cp "tools/voicecheck/JourneyView.${{ matrix.code }}.swift" App/Views/JourneyView.swift
           brew install xcodegen > /dev/null
           xcodegen generate
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")

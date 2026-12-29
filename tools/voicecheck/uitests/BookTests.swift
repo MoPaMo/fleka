@@ -43,52 +43,19 @@ final class BookTests: XCTestCase {
         if chapter < 35 { XCTAssertEqual(top?.y ?? 0, picker.maxY + 10, accuracy: 12, name) }
     }
 
-    /// The banners you can see, from the top.
-    private func banners(_ app: XCUIApplication) -> [XCUIElement] {
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Grammar for unit'")).allElementsBoundByIndex
-            .filter { $0.frame.minY > 100 && $0.isHittable }.sorted { $0.frame.minY < $1.frame.minY }
-    }
-
-    /// Where a unit begins, two banners can be on screen: each opens its own unit.
-    func testWhereAUnitBegins() {
-        for (chapter, step, wanted) in [(10, 2, [10]), (20, 0, [19, 20]), (20, 3, [20]), (30, 0, [29, 30])] {
-            for (index, want) in wanted.enumerated() {
-                let app = start(chapter, step), shown = banners(app)
-                print("BOOK unit start EC \(chapter) step \(step): banners \(shown.map { "\($0.label) at \(Int($0.frame.minY))" })")
-                XCTAssertEqual(shown.count, wanted.count)
-                guard shown.indices.contains(index) else { continue }
-                shown[index].tap()
-                check(app, "banner \(index + 1) at EC \(chapter) step \(step)", opensAt: want)
-                app.terminate()
-            }
+    /// Only the start, many times: is the next step in the middle?
+    private func go(_ starts: [(Int, Int)]) {
+        for (chapter, step) in starts {
+            let app = start(chapter, step)
+            let next = app.buttons.matching(NSPredicate(format: "value == 'next'")).allElementsBoundByIndex.map { Int($0.frame.midY) }
+            let isThere = next.first.map { abs($0 - 456) < 100 } ?? false
+            print("BOOK \(isThere ? "ok  " : "MISS") EC \(chapter) step \(step): next at \(next), \(app.staticTexts["seen"].label)")
+            XCTAssertTrue(isThere, "EC \(chapter) step \(step)")
+            app.terminate()
         }
     }
 
-    func testFlagAndTables() {
-        let app = start(23, 5)
-        for _ in 0..<3 { app.swipeDown(velocity: .fast) }
-        sleep(2)
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Croatian, chapter'")).firstMatch.tap()
-        check(app, "flag at EC 23, after scrolling away", opensAt: 23)
-        app.segmentedControls.buttons["Tables"].tap()
-        sleep(1)
-        app.segmentedControls.buttons["Chapters"].tap()
-        check(app, "back from the tables", opensAt: 23)
-    }
-
-    /// Scrolled elsewhere, the book opens what you're looking at.
-    func testBookFollowsYourScrolling() {
-        let app = start(28, 3)
-        for round in 1...3 {
-            app.swipeDown(velocity: .fast)
-            sleep(2)
-            let shown = banners(app), seen = Int(app.staticTexts["seen"].label.dropFirst(2)) ?? 0
-            print("BOOK scroll \(round): towns \(towns(app).map { "EC \($0.number) at \(Int($0.y))" }), seen EC \(seen)")
-            guard shown.count == 1 else { continue }
-            shown[0].tap()
-            check(app, "scroll \(round)", opensAt: seen)
-            app.buttons["Done"].tap()
-            sleep(1)
-        }
-    }
+    func testA() { go([(20, 3), (20, 1), (20, 3), (14, 2), (20, 3), (29, 6), (20, 3), (30, 3), (20, 3), (10, 2)]) }
+    func testB() { go([(28, 3), (23, 5), (23, 1), (28, 3), (23, 5), (35, 8), (28, 3), (23, 5), (31, 2), (20, 3)]) }
+    func testC() { go([(20, 3), (18, 4), (20, 5), (20, 3), (24, 7), (20, 3), (33, 4), (20, 2), (1, 0), (1, 3)]) }
 }
