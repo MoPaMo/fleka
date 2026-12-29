@@ -25,7 +25,7 @@ public enum Loudness {
         // Next to nothing: turned up, it would only be noise.
         guard let level = level(speech, rate: rate), level > -50 else { return speech }
         let gain = pow(10, (target - level) / 20), length = max(1, rate / 100)
-        /// What every 10 milliseconds can take, then a smooth line that never goes above it.
+        // What every 10 milliseconds can take, then a smooth line that never goes above it.
         let most: [Float] = pieces(of: speech, length: length).map { piece in
             let peak = piece.reduce(Float(0)) { max($0, abs($1)) }
             return peak * gain > ceiling ? ceiling / peak : gain

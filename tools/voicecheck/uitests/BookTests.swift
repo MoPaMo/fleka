@@ -43,37 +43,52 @@ final class BookTests: XCTestCase {
         if chapter < 35 { XCTAssertEqual(top?.y ?? 0, picker.maxY + 10, accuracy: 12, name) }
     }
 
-    /// Every start: is the next step in the middle, and does the book open its chapter? Then the flag, the tables and scrolling.
-    private func go(_ starts: [(Int, Int)]) {
-        for (chapter, step) in starts {
-            let app = start(chapter, step), window = app.windows.firstMatch.frame.height
-            let next = app.buttons.matching(NSPredicate(format: "value == 'next'")).allElementsBoundByIndex.map { Int($0.frame.midY) }
-            let seen = app.staticTexts["seen"].exists ? app.staticTexts["seen"].label : "?"
-            print("BOOK start EC \(chapter) step \(step): towns \(towns(app).map { "EC \($0.number) at \(Int($0.y))" }), next at \(next), seen \(seen), window \(Int(window))")
-            XCTAssertEqual(Double(next.first ?? 0), 456, accuracy: 45, "EC \(chapter) step \(step) isn't in the middle")
-            book(app).tap()
-            check(app, "book at EC \(chapter) step \(step)", opensAt: chapter)
-            app.terminate()
+    /// The banners you can see, from the top.
+    private func banners(_ app: XCUIApplication) -> [XCUIElement] {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Grammar for unit'")).allElementsBoundByIndex
+            .filter { $0.frame.minY > 100 && $0.isHittable }.sorted { $0.frame.minY < $1.frame.minY }
+    }
+
+    /// Where a unit begins, two banners can be on screen: each opens its own unit.
+    func testWhereAUnitBegins() {
+        for (chapter, step, wanted) in [(10, 2, [10]), (20, 0, [19, 20]), (20, 3, [20]), (30, 0, [29, 30])] {
+            for (index, want) in wanted.enumerated() {
+                let app = start(chapter, step), shown = banners(app)
+                print("BOOK unit start EC \(chapter) step \(step): banners \(shown.map { "\($0.label) at \(Int($0.frame.minY))" })")
+                XCTAssertEqual(shown.count, wanted.count)
+                guard shown.indices.contains(index) else { continue }
+                shown[index].tap()
+                check(app, "banner \(index + 1) at EC \(chapter) step \(step)", opensAt: want)
+                app.terminate()
+            }
         }
     }
 
-    func testStartsA() { go([(10, 2), (12, 4), (15, 1), (17, 0), (19, 6), (21, 3)]) }
-    func testStartsB() { go([(23, 1), (23, 5), (25, 2), (26, 7), (28, 3), (28, 6)]) }
-    func testStartsC() { go([(30, 0), (31, 3), (32, 5), (33, 8), (34, 1), (35, 2)]) }
+    func testFlagAndTables() {
+        let app = start(23, 5)
+        for _ in 0..<3 { app.swipeDown(velocity: .fast) }
+        sleep(2)
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Croatian, chapter'")).firstMatch.tap()
+        check(app, "flag at EC 23, after scrolling away", opensAt: 23)
+        app.segmentedControls.buttons["Tables"].tap()
+        sleep(1)
+        app.segmentedControls.buttons["Chapters"].tap()
+        check(app, "back from the tables", opensAt: 23)
+    }
 
-    /// Scrolled far away, the arrow brings you back to the next step.
-    func testArrowComesBack() {
+    /// Scrolled elsewhere, the book opens what you're looking at.
+    func testBookFollowsYourScrolling() {
         let app = start(28, 3)
-        for swipes in [2, 4] {
-            for _ in 0..<swipes { app.swipeDown(velocity: .fast) }
+        for round in 1...3 {
+            app.swipeDown(velocity: .fast)
             sleep(2)
-            let arrow = app.buttons["Jump to your next step"]
-            print("BOOK arrow after \(swipes) swipes: there \(arrow.exists), towns \(towns(app).map { "EC \($0.number) at \(Int($0.y))" })")
-            guard arrow.exists else { continue }
-            arrow.tap()
-            sleep(3)
-            let next = app.buttons.matching(NSPredicate(format: "value == 'next'")).allElementsBoundByIndex.map { Int($0.frame.midY) }
-            print("BOOK arrow after \(swipes) swipes: next at \(next)")
+            let shown = banners(app), seen = Int(app.staticTexts["seen"].label.dropFirst(2)) ?? 0
+            print("BOOK scroll \(round): towns \(towns(app).map { "EC \($0.number) at \(Int($0.y))" }), seen EC \(seen)")
+            guard shown.count == 1 else { continue }
+            shown[0].tap()
+            check(app, "scroll \(round)", opensAt: seen)
+            app.buttons["Done"].tap()
+            sleep(1)
         }
     }
 }

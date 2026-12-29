@@ -6,7 +6,7 @@ import FlekaCore
 final class PhoneVoice {
     private let synthesizer = AVSpeechSynthesizer()
     private let spoken = NSCache<NSString, NSData>()
-    /// False once iOS hands over no sound: then the voice reads aloud by itself, without waiting for a file each time.
+    /// False once a sentence didn't come at all. Then the voice reads aloud by itself, instead of waiting each time.
     private var works = true
 
     init() { spoken.totalCostLimit = 10_000_000 }
@@ -20,19 +20,16 @@ final class PhoneVoice {
     }
 
     func wav(_ text: String, voice: AVSpeechSynthesisVoice, slow: Bool) async -> Data? {
-        guard works else { return nil }
+        guard works, !text.isEmpty else { return nil }
         let key = "\(voice.identifier) \(slow) \(text)" as NSString
         if let known = spoken.object(forKey: key) { return known as Data }
         let speech: Taker.Speech? = await withCheckedContinuation { answer in
             let taker = Taker(answer)
             synthesizer.write(Self.utterance(text, voice: voice, slow: slow)) { taker.take($0) }
             // A sentence takes a twentieth of a second, the first one longer, while iOS loads the voice.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 4) { taker.giveUp() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) { if taker.giveUp() { self.works = false } }
         }
-        guard let speech else {
-            works = false
-            return nil
-        }
+        guard let speech else { return nil }
         let wav = Loudness.wav(speech.samples, rate: speech.rate)
         spoken.setObject(wav as NSData, forKey: key, cost: wav.count)
         return wav
@@ -60,13 +57,17 @@ final class PhoneVoice {
             }
         }
 
-        func giveUp() {
+        /// Whether it was still waiting.
+        func giveUp() -> Bool {
             lock.withLock {
+                guard answer != nil else { return false }
                 samples = []
                 finish()
+                return true
             }
         }
 
+        /// Silence counts as nothing, so that the voice tries it by itself.
         private func finish() {
             let isSilent = !samples.contains { abs($0) > 0.01 }
             answer?.resume(returning: isSilent ? nil : (samples: samples, rate: rate))

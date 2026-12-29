@@ -14,7 +14,7 @@ struct GrammarBookView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var section: Section
     @State private var notice: String?
-    /// Where the chapters start: at the first one, unless you come from another on the path.
+    /// The chapter to begin with, if you come from the path.
     private let chapter: String?
 
     init(section: Section, chapter: String? = nil) {
