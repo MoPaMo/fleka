@@ -89,7 +89,7 @@ final class LessonModel: ObservableObject {
         let arguments = ProcessInfo.processInfo.arguments
         let skipTeaching = arguments.contains("-noTip") || arguments.contains("-noGrammar")
         skipWordCards = arguments.contains("-noTip")
-        let allPoints = plan.chapters.flatMap(\.grammarPoints)
+        let allPoints = plan.chapters.flatMap(\.cardPoints)
         var known = skipTeaching ? Set(allPoints.map(\.id)) : progress.introducedPoints
         // CI screenshots: -knowEarlier treats the chapter's earlier points as taught, so the step's own cards show.
         if arguments.contains("-knowEarlier"), let step = plan.step, let chapter = plan.chapter {
@@ -105,7 +105,7 @@ final class LessonModel: ObservableObject {
         lexicon = FormLexicon(chapters: plan.chapters)
         analyzer = ErrorAnalyzer(lexicon: lexicon, vocabulary: vocabulary)
         var lookup: [String: Sentence] = [:]
-        for sentence in plan.chapters.flatMap(\.sentences) { lookup[sentence.id] = sentence }
+        for sentence in plan.chapters.flatMap(\.allSentences) { lookup[sentence.id] = sentence }
         sentences = lookup
         var playable = plan.exercises.filter { $0.type != nil }
         // CI screenshots: -jumpTo <kind> starts with the first exercise of that kind.

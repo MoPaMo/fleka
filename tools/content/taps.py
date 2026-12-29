@@ -190,6 +190,7 @@ grad: capital
 zadnji: last, top
 trideset: thirty
 sviđati: like, likes, liked
+svidjeti: like, likes, liked
 voljeti: like
 znati: can, know how
 zanimati: interested

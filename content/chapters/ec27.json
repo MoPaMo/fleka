@@ -53,7 +53,7 @@
     },
     {
      "text": [
-      "The doctor asks **Što te boli?** What hurts? You answer with the part: Zub (tooth), koljeno (knee), trbuh (stomach)."
+      "To an adult, a doctor says **Što Vas boli?** What hurts? (To a friend or a child: *Što te boli?*) You answer with the part: Zub (tooth), koljeno (knee), trbuh (stomach)."
      ],
      "question": {
       "prompt": "*Gorana boli zub.* Who should see the dentist?",
@@ -383,9 +383,9 @@
   },
   {
    "id": "ec27.s11",
-   "hr": "Što te boli?",
-   "en": "What hurts? (to a friend)",
-   "taps": "što|boli|||"
+   "hr": "Što Vas boli?",
+   "en": "What hurts? (polite)",
+   "taps": "što|boli|"
   },
   {
    "id": "ec27.s12",
@@ -2364,14 +2364,14 @@
    "bite": 2,
    "id": "ec27.s11.meaning",
    "kind": "meaning",
-   "prompt": "Što te boli?",
+   "prompt": "Što Vas boli?",
    "options": [
-    "What do you need? (to a friend)",
-    "What hurts? (polite)",
+    "What do you need? (polite)",
     "What hurts? (to a friend)",
-    "What do you need? (polite)"
+    "What hurts? (polite)",
+    "What do you need? (to a friend)"
    ],
-   "answer": "What hurts? (to a friend)",
+   "answer": "What hurts? (polite)",
    "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
@@ -2382,7 +2382,7 @@
    "bite": 2,
    "id": "ec27.s11.ask1",
    "kind": "ask",
-   "prompt": "Što te boli?",
+   "prompt": "Što Vas boli?",
    "en": "Choose the answer.",
    "options": [
     "Trbuh.",
@@ -2400,13 +2400,13 @@
    "id": "ec27.s11.pick",
    "kind": "pickForm",
    "prompt": "Što ___ boli?",
-   "en": "What hurts? (to a friend)",
+   "en": "What hurts? (polite)",
    "options": [
-    "ti",
+    "Vam",
     "se",
-    "te"
+    "Vas"
    ],
-   "answer": "te",
+   "answer": "Vas",
    "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
@@ -2417,14 +2417,14 @@
    "bite": 2,
    "id": "ec27.s11.which",
    "kind": "pickSentence",
-   "en": "What hurts? (to a friend)",
+   "en": "What hurts? (polite)",
    "options": [
-    "Što te boli?",
-    "Tko te boli?",
-    "Tko ti boli?",
-    "Što ti boli?"
+    "Što Vas boli?",
+    "Tko Vas boli?",
+    "Tko Vam boli?",
+    "Što Vam boli?"
    ],
-   "answer": "Što te boli?",
+   "answer": "Što Vas boli?",
    "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
@@ -2436,10 +2436,10 @@
    "id": "ec27.s11.fill",
    "kind": "fill",
    "prompt": "Što ___ boli?",
-   "en": "What hurts? (to a friend)",
-   "answer": "te",
+   "en": "What hurts? (polite)",
+   "answer": "Vas",
    "answers": [
-    "Što te boli?"
+    "Što Vas boli?"
    ],
    "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
@@ -2451,16 +2451,16 @@
    "bite": 2,
    "id": "ec27.s11.spot",
    "kind": "spot",
-   "prompt": "Što ti boli?",
-   "en": "What hurts? (to a friend)",
+   "prompt": "Što Vam boli?",
+   "en": "What hurts? (polite)",
    "tiles": [
     "Što",
-    "ti",
+    "Vam",
     "boli"
    ],
-   "answer": "ti",
+   "answer": "Vam",
    "answers": [
-    "Što te boli?"
+    "Što Vas boli?"
    ],
    "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
@@ -2472,17 +2472,17 @@
    "bite": 2,
    "id": "ec27.s11.build",
    "kind": "build",
-   "en": "What hurts? (to a friend)",
+   "en": "What hurts? (polite)",
    "tiles": [
     "boli",
-    "ti",
+    "Vam",
     "bole",
     "Što",
-    "te"
+    "Vas"
    ],
    "answers": [
-    "Što te boli?",
-    "Gdje te boli?"
+    "Što Vas boli?",
+    "Gdje Vas boli?"
    ],
    "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
@@ -2495,14 +2495,14 @@
    "id": "ec27.s11.hear",
    "kind": "hear",
    "tiles": [
-    "ti",
+    "Vam",
     "bole",
-    "te",
+    "Vas",
     "Što",
     "boli"
    ],
    "answers": [
-    "Što te boli?"
+    "Što Vas boli?"
    ],
    "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
@@ -2514,11 +2514,11 @@
    "bite": 2,
    "id": "ec27.s11.translate",
    "kind": "translate",
-   "en": "What hurts? (to a friend)",
+   "en": "What hurts? (polite)",
    "answers": [
-    "Što te boli?",
-    "Gdje te boli?",
-    "Šta te boli?"
+    "Što Vas boli?",
+    "Gdje Vas boli?",
+    "Šta Vas boli?"
    ],
    "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
@@ -2531,7 +2531,7 @@
    "id": "ec27.s11.listen",
    "kind": "listen",
    "answers": [
-    "Što te boli?"
+    "Što Vas boli?"
    ],
    "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
@@ -2544,7 +2544,7 @@
    "id": "ec27.s11.speak",
    "kind": "speak",
    "answers": [
-    "Što te boli"
+    "Što Vas boli"
    ],
    "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
@@ -7449,7 +7449,8 @@
     "pišem"
    ],
    "answers": [
-    "Boli me ruka i ne pišem."
+    "Boli me ruka i ne pišem.",
+    "Ruka me boli i ne pišem."
    ],
    "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
@@ -7485,7 +7486,8 @@
    "kind": "translate",
    "en": "My hand hurts and I'm not writing.",
    "answers": [
-    "Boli me ruka i ne pišem."
+    "Boli me ruka i ne pišem.",
+    "Ruka me boli i ne pišem."
    ],
    "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
@@ -9063,7 +9065,9 @@
     "Glava me je boljela, a radio sam.",
     "Glava me je boljela, a ja sam radio.",
     "Glava me boljela, a radio sam.",
-    "Glava me boljela, a ja sam radio."
+    "Glava me boljela, a ja sam radio.",
+    "Boljela me glava, ali sam radio.",
+    "Boljela me glava, ali radio sam."
    ],
    "explain": "**ali** is *but*, with a comma in front."
   },
@@ -9233,7 +9237,8 @@
    "en": "Fleka has small legs but big ears.",
    "answers": [
     "Fleka ima male noge, ali velike uši.",
-    "Fleka ima male noge, ali ima velike uši."
+    "Fleka ima male noge, ali ima velike uši.",
+    "Fleka ima male noge, a velike uši."
    ],
    "explain": "**ali** is *but*, with a comma in front."
   },
@@ -10029,6 +10034,20 @@
    ],
    [
     "nam",
+    "DL"
+   ]
+  ],
+  "vi": [
+   [
+    "vi",
+    "N"
+   ],
+   [
+    "vas",
+    "A"
+   ],
+   [
+    "vam",
     "DL"
    ]
   ],

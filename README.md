@@ -18,7 +18,7 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 
 - A grammar point comes in bites: a card or two with a question, then practice on just that, then the next bite.
 - A card gives the rule first, then examples, then the question. Cases go by their names in Easy Croatian (nominative, accusative, DL, genitive), and each new case gets one card with all its endings.
-- A lesson gets harder as it goes: after each card you understand, pick, then put together or type one word; then the words once more in pairs; then whole sentences from all the bites, heard first, then translated; then one said aloud (`LessonPlanner.lesson`, `Exercise.rank`). Only a new card starts easy again. Practice rounds and reviews are in the same order.
+- A lesson gets harder as it goes: after each card you understand, pick, then put together or type one word; then the words once more in pairs; then whole sentences from all the bites, heard first, then translated; then two you haven't had, one on this rule and one on an older one; then one said aloud (`LessonPlanner.lesson`, `Exercise.rank`). Only a new card starts easy again. Practice rounds and reviews are in the same order.
 - After a mistake, an item like it comes next: the same rule, just as hard, another sentence. The missed one returns before the lesson moves on to whole sentences, or at the end if it was one (`Comeback.swift`). At most four such extras a lesson. Getting the extra right doesn't count as knowing the rule, since you've just read it; getting it wrong does count.
 - A lesson brings six new words at most, and you only ever write words you've met.
 - After you've picked a new form, you type it: the sentence has a gap and names the word to start from (*brat* → *bratu*). A wrong ending is a mistake, never a typo; only slips in the rest of the word are forgiven.
@@ -32,6 +32,7 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 - Longer sentences are two shorter ones joined by *ali*, *a*, *jer* or *ili* (`J` in `tools/content/fleka.py`), and every way to say the parts counts. From EC 10 on, a practice round has two at least.
 - Word cards underline the stressed vowel where it isn't in the first syllable (`tools/content/stress.py`).
 - From EC 5 on, every other chapter has a review step on the path: 14 items on the four chapters before it, the shakiest rules first.
+- EC 12, 13 and 15 have a step of set phrases before the story (`tools/content/phrases.py`): ordering, saying who you are, asking the way. Eight phrases learned whole, on two cards, then picked, built, typed and said. Their grammar isn't asked for, nothing else draws on them, and the step can be left out.
 - Every word can be tapped, in Croatian and in English. `tools/content/taps.py` works out which Croatian words stand behind each English one. Words you look up are kept in Practice → Words and can be exported for Anki.
 - Words a picture shows clearly have one (`tools/content/pictures.py`). "Which of these is *pas*?" comes at most once a lesson, or the other way round for a word you already know. It counts for the word, not for the rule.
 - A word can have a second meaning (`senses` in `tools/content/ch22.py`): a tap on *mi* says "we" in one sentence and "to me" in another.
@@ -69,7 +70,7 @@ Practice → Grammar has three parts: the rules you've learned, weakest first; e
 The app ships with a course and looks for a newer one on the `course` branch. `content/pack.json` lists every chapter and picture with its SHA-256; `build.py` raises its version whenever something changes.
 
 - To publish, merge to `main`. The course goes live once the tests pass, and the app fetches only the changed files.
-- The grammar points of a published chapter must keep their ids and order, since progress is saved as a number of steps. The app refuses a pack that changes them; ship that with an app update. A new kind of step goes at the end of a chapter.
+- The grammar points of a published chapter must keep their ids and order, since progress is saved as a number of steps. The app refuses a pack that changes them; ship that with an app update. A new step goes at the end of a chapter, or `CourseProgress.upgrade` has to move saved steps under a new version, as for the phrase steps.
 - If old apps can't read new content, raise `PACK_FORMAT` in `tools/content/fleka.py` and `ContentPack.supportedFormat` together.
 
 ## Releasing the app

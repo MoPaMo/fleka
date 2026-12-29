@@ -99,7 +99,7 @@ public enum Achievements {
         Achievement(id: "lessons", title: "Busy bee", icon: "book.fill", tiers: [10, 50, 200],
                     template: "Finish %d lessons", metric: { $0.lessonsDone }),
         Achievement(id: "grammar", title: "Grammar nerd", icon: "text.book.closed.fill", tiers: [10, 30, 60],
-                    template: "Learn %d grammar points", metric: { $0.introducedPoints.count }),
+                    template: "Learn %d grammar points", metric: { $0.introducedPoints.filter { !$0.hasSuffix(".phrases") }.count }),
         Achievement(id: "stamps", title: "Island hopper", icon: "seal.fill", tiers: [1, 5, 15],
                     template: "Collect %d town stamps", metric: { $0.stamps.count }),
         Achievement(id: "speaker", title: "Chatterbox", icon: "mic.fill", tiers: [10, 100, 500],

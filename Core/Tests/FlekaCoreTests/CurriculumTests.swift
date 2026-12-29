@@ -28,6 +28,8 @@ final class CurriculumTests: XCTestCase {
                                                  earlier: Array(chapters.prefix(number)), vocabulary: vocabulary)
                 lessons.append(Lesson(chapter: chapter, index: index, step: step, items: items, learner: learner))
                 if case let .learn(point) = step { learner.points.insert(point.id) }
+                // The phrase step can be left out, so no later lesson leans on its words.
+                if case .phrases = step { continue }
                 learner.words.formUnion(items.flatMap { vocabulary.lemmas(of: $0) })
                 learner.sentences.formUnion(items.compactMap(\.sentence))
                 if case let .story(story) = step { learner.words.formUnion(story.lines.flatMap { vocabulary.lemmas(in: $0.hr, senses: $0.senses) }) }
@@ -84,6 +86,28 @@ final class CurriculumTests: XCTestCase {
         XCTAssertGreaterThan(2 * turned, lessons, "\(turned) in \(lessons) lessons")
     }
 
+    func testALessonEndsOnSentencesYouHaveNotSeen() {
+        var lessons = 0, ended = 0, older = 0, repeatable = 0
+        for seed in [1, 2, 3] as [UInt64] {
+            for lesson in Self.walk(seed: seed) {
+                guard case let .learn(point) = lesson.step else { continue }
+                // The last two before the one said aloud.
+                let written = lesson.items.prefix { $0.stage < 3 }
+                let end = written.indices.suffix(2)
+                let new = end.filter { index in
+                    !written[..<index].contains { $0.sentence == written[index].sentence }
+                }
+                lessons += 1
+                if new.count == 2 { ended += 1 }
+                guard lesson.chapter.number > 3 else { continue }
+                repeatable += 1
+                if end.contains(where: { !(written[$0].points ?? []).contains(point.id) }) { older += 1 }
+            }
+        }
+        XCTAssertGreaterThan(Double(ended) / Double(lessons), 0.9, "\(ended) of \(lessons) end on two new sentences")
+        XCTAssertGreaterThan(Double(older) / Double(repeatable), 0.9, "\(older) of \(repeatable) bring back an older rule")
+    }
+
     func testEveryBiteIsPractisedInOrder() {
         for seed in [1, 2, 3] as [UInt64] {
             for lesson in Self.walk(seed: seed) {
@@ -98,7 +122,8 @@ final class CurriculumTests: XCTestCase {
                         last = first
                     }
                 }
-                XCTAssertFalse(lesson.items.contains { $0.extra == true && $0.points?.first == point.id }, "\(lesson.label): extra sentence")
+                // Sentences kept for practice turn up only at the end, as ones you haven't seen.
+                XCTAssertFalse(lesson.items.dropLast(3).contains { $0.extra == true && $0.points?.first == point.id }, "\(lesson.label): extra sentence")
             }
         }
     }
@@ -138,7 +163,7 @@ final class CurriculumTests: XCTestCase {
             case .review:
                 XCTAssertTrue(kinds.contains(.say), lesson.label)
                 XCTAssertTrue(kinds.isDisjoint(with: [.speak, .heard]), "\(lesson.label): too easy")
-            case .story, .yourTurn: break
+            case .phrases, .story, .yourTurn: break
             }
         }
         XCTAssertGreaterThan(Double(ended) / Double(learned), 0.95, "nearly every rule ends with a sentence said aloud")

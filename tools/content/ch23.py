@@ -60,7 +60,7 @@ CH = chapter(23, [
             "The weather can be hot, so vruće mi je. But nobody says *it's thirsty today*: Žedan sam.")),
       BITE,
       T("Two more phrases like Hladno mi je that you'll need often:",
-        table=[["**Loše** mi je.", "I feel sick."], ["**Žao** mi je.", "I'm sorry."]],
+        table=[["**Loše** mi je.", "I feel sick."], ["**Žao** mi je.", "I'm sorry to hear it."]],
         q=Q("Your friend's cat has run away. You say:", ["Žao mi je.", "Drago mi je."], "Žao mi je.", "I'm sorry. Drago mi je is *I'm glad*, and what you say when you meet someone.")),
       goal="Say you're bored"),
     P("feel", "How do you feel?", "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro.",
@@ -127,7 +127,7 @@ CH = chapter(23, [
     S("Psu je dosadno.", "The dog is bored.", "bored", pick=("Psu", ["Psu", "Pas", "Psa"]), mean=["The dog is boring."]),
     S("Loše mi je.", "I feel sick.", "bored", bite=2, pick=("Loše", ["Loše", "Loš", "Loša"]), mean=["I'm bad."], wrong=["Loš"], sense=SICK),
     S("Ani je loše.", "Ana feels sick.", "bored", bite=2, pick=("Ani", ["Ani", "Ana", "Anu"]), mean=["Ana is bad.", "Ana is sorry."], sense=SICK),
-    S("Žao mi je.", "I'm sorry.", "bored", bite=2, pick=("Žao", ["Žao", "Drago", "Dosadno"]), mean=["I'm glad."], wrong=["me"]),
+    S("Žao mi je.", "I'm sorry. (you've heard sad news)", "bored", bite=2, pick=("Žao", ["Žao", "Drago", "Dosadno"]), mean=["I'm glad."], wrong=["me"]),
     S("Ivanu je žao.", "Ivan is sorry.", "bored", bite=2, pick=("Ivanu", ["Ivanu", "Ivan", "Ivana"]), alt=["Žao je Ivanu."], mean=["Ivan is glad."]),
     # Feel
     S("Kako se osjećaš?", "How do you feel? (to a friend)", "feel", pick=("osjećaš", ["osjećaš", "osjećam", "osjeća"]), mean=["What's your name? (to a friend)"]),

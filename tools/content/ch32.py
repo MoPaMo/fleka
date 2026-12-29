@@ -1,5 +1,5 @@
 """EC 32: love and like: sviđa mi se, volim plivati, znaš li plivati, zanima me."""
-from fleka import BITE, L, P, Q, S, Story, T, X, chapter, decoys, kinds, means, new_verbs, noun_thing, show
+from fleka import LEX, add_past, BITE, L, P, Q, S, Story, T, X, chapter, decoys, kinds, means, new_verbs, noun_thing, show
 
 new_verbs("""
 sviđati
@@ -8,8 +8,11 @@ obožavati
 zanimati
 """)
 noun_thing("sladoled", "sladoleda", "sladoledu")
+LEX["svidjeti"] = [["svidjeti", "inf"]]
+add_past("svidjeti")
 means("""
 sviđati: to appeal to
+svidjeti: to appeal to (once)
 mrziti: to hate
 obožavati: to adore
 zanimati: to interest
@@ -17,6 +20,7 @@ sladoled: ice cream
 """)
 show("""
 sviđati: sviđati se (sviđa se)
+svidjeti: svidjeti se (svidio se)
 """)
 decoys("""
 sviđa > voli
@@ -49,16 +53,16 @@ CH = chapter(32, [
       T("To ask, start with **Sviđa li**. The other little words follow: **Sviđa li ti se** film?",
         q=Q("*Do you like my jacket?* Sviđa li ti se ___?", ["moja jakna", "moju jaknu"], "moja jakna", "The jacket is the subject, so nothing changes.")),
       goal="Say you like it"),
-    P("like-many", "I like the shoes: sviđaju", "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga.",
+    P("like-many", "I like the shoes: sviđaju", "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga.",
       T("Several things appeal to you, so the verb takes the *they* form:",
         table=[["Sviđ**a** mi se jakn**a**.", "I like the jacket."], ["Sviđ**aju** mi se cipel**e**.", "I like the shoes."]],
         q=Q("___ mi se tvoje naočale.", ["Sviđaju", "Sviđa"], "Sviđaju", "naočale are always several: sviđ**aju**.", en="I like your glasses.")),
       BITE,
-      T("In the past, the verb copies the thing you liked, as in *Boljela me je glava*:",
-        table=[["Sviđa**o** mi se film.", "I liked the movie."], ["Sviđa**la** mi se knjiga.", "I liked the book."], ["Sviđa**le** su mi se cipele.", "I liked the shoes."]],
-        q=Q("Ivan says: ___ mi se pjesma.", ["Sviđala", "Sviđao"], "Sviđala", "pjesma is feminine: sviđa**la**. That Ivan is a man doesn't matter.", en="I liked the song.")),
-      T("With one thing, **je** disappears next to **se**, as always. With several, **su** stays, and stands in front: Sviđale **su mi se**.",
-        q=Q("*I liked the pictures.* Sviđale ___ slike.", ["su mi se", "mi se su"], "su mi se", "su goes before all the other little words.")),
+      T("About one time, Croatians use **svidjeti se** (to appeal to, once) in the past. It copies the thing you liked, as in *Boljela me je glava*. (*Sviđao mi se* is a liking that went on.)",
+        table=[["Svidi**o** mi se film.", "I liked the movie."], ["Svidje**la** mi se knjiga.", "I liked the book."], ["Svidje**le** su mi se cipele.", "I liked the shoes."]],
+        q=Q("Ivan says: ___ mi se pjesma.", ["Svidjela", "Svidio"], "Svidjela", "pjesma is feminine: svidje**la**. That Ivan is a man doesn't matter.", en="I liked the song.")),
+      T("With one thing, **je** disappears next to **se**, as always. With several, **su** stays, and stands in front: Svidjele **su mi se**.",
+        q=Q("*I liked the pictures.* Svidjele ___ slike.", ["su mi se", "mi se su"], "su mi se", "su goes before all the other little words.")),
       goal="Praise someone's shoes"),
     P("like-love", "Love it, or like it?", "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa.",
       T("Both can be *like* in English. **volim** is about people you love, and things you like time and again. **sviđa mi se** is an impression:",
@@ -100,7 +104,7 @@ CH = chapter(32, [
     "paragraphs": [
         "volim: people you love, and what you like again and again. Volim kavu. Volim svoju baku.",
         "sviđa mi se: what you've just seen, heard or tried, and people you find attractive. The thing is the subject.",
-        "Several things: Sviđaju mi se cipele. Past: Sviđao mi se film. You'll also hear Svidio mi se film, about a single time.",
+        "Several things: Sviđaju mi se cipele. Past, about one time: Svidio mi se film. Sviđao mi se film is a liking that went on.",
         "An action stays in its dictionary form: Volim plivati. Znam kuhati.",
         "zanimati takes the accusative: Zanima me nogomet.",
         "In Serbia, people say Volim da plivam instead of Volim plivati.",
@@ -118,7 +122,7 @@ CH = chapter(32, [
     S("Ne sviđa mi se ova soba.", "I don't like this room.", "like-it", pick=("soba", ["soba", "sobu", "sobi"]), alt=["Ova soba mi se ne sviđa.", "Ova mi se soba ne sviđa."], mean=["This isn't my room."]),
     S("Ani se sviđa Ivan.", "Ana likes Ivan.", "like-it", bite=2, pick=("Ani", ["Ani", "Ana", "Anu"]), alt=["Ivan se sviđa Ani."], mean=["Ivan likes Ana.", "Ana is waiting for Ivan."]),
     S("Goranu se sviđa moja sestra.", "Goran likes my sister.", "like-it", bite=2, pick=("Goranu", ["Goranu", "Goran", "Gorana"]), alt=["Moja sestra se sviđa Goranu.", "Moja se sestra sviđa Goranu."], mean=["My sister likes Goran."]),
-    S("Sviđaš mi se.", "I like you. (to a friend)", "like-it", bite=2, pick=("Sviđaš", ["Sviđaš", "Sviđa", "Sviđam"]), mean=["You like me. (to a friend)"]),
+    S("Sviđaš mi se.", "I like you. (a friend you fancy)", "like-it", bite=2, pick=("Sviđaš", ["Sviđaš", "Sviđa", "Sviđam"]), mean=("You like me. (a friend you fancy)", "I like your jacket. (a friend you fancy)")),
     S("Sviđa li ti se Zagreb?", "Do you like Zagreb? (to a friend)", "like-it", bite=2, pick=("ti", ["ti", "te", "si"]), mean=["Are you in Zagreb? (to a friend)"]),
     S("Sviđa li vam se soba?", "Do you like the room? (polite)", "like-it", bite=2, pick=("vam", ["vam", "vas", "vi"]), mean=["Do you have a room? (polite)"]),
     # Several, and the past
@@ -127,11 +131,11 @@ CH = chapter(32, [
     S("Baki se sviđaju pokloni.", "Grandma likes the presents.", "like-many", pick=("Baki", ["Baki", "Baka", "Baku"]), alt=["Pokloni se sviđaju baki."], mean=["Grandma is giving presents."]),
     S("Ani se sviđaju ove hlače.", "Ana likes these trousers.", "like-many", pick=("sviđaju", ["sviđaju", "sviđa", "sviđaš"]), alt=["Ove hlače se sviđaju Ani.", "Ove se hlače sviđaju Ani."], mean=["These are Ana's trousers."]),
     S("Sviđaju li ti se ove slike?", "Do you like these pictures? (to a friend)", "like-many", pick=("slike", ["slike", "slika", "sliku"]), mean=["Are these your pictures? (to a friend)", "Do you like this picture? (to a friend)"]),
-    S("Sviđao mi se film.", "I liked the movie.", "like-many", bite=2, pick=("Sviđao", ["Sviđao", "Sviđala", "Sviđalo"]), alt=["Film mi se sviđao.", "Svidio mi se film.", "Film mi se svidio."], mean=["I like the movie.", "She liked the movie."]),
-    S("Sviđala mi se knjiga.", "I liked the book.", "like-many", bite=2, pick=("Sviđala", ["Sviđala", "Sviđao", "Sviđale"]), alt=["Knjiga mi se sviđala.", "Svidjela mi se knjiga.", "Knjiga mi se svidjela."], mean=["She liked the book."]),
-    S("Sviđale su mi se cipele.", "I liked the shoes.", "like-many", bite=2, pick=("Sviđale", ["Sviđale", "Sviđala", "Sviđali"]), alt=["Cipele su mi se sviđale.", "Svidjele su mi se cipele.", "Cipele su mi se svidjele."], mean=["They liked the shoes."]),
-    S("Nije joj se sviđao koncert.", "She didn't like the concert.", "like-many", bite=2, pick=("sviđao", ["sviđao", "sviđala", "sviđalo"]), alt=["Koncert joj se nije sviđao.", "Nije joj se svidio koncert.", "Koncert joj se nije svidio."], mean=("She wasn't at the concert.", "She wasn't at the cinema.")),
-    S("Je li ti se sviđala torta?", "Did you like the cake? (to a friend)", "like-many", bite=2, pick=("torta", ["torta", "tortu", "torte"]), alt=["Je li ti se svidjela torta?", "Je li ti se sviđao kolač?", "Je li ti se svidio kolač?"], mean=("Did you eat the cake? (to a friend)", "Did you bake the cake? (to a friend)")),
+    S("Svidio mi se film.", "I liked the movie.", "like-many", bite=2, pick=("Svidio", ["Svidio", "Svidjela", "Svidjelo"]), alt=["Film mi se svidio.", "Sviđao mi se film.", "Film mi se sviđao."], mean=["I like the movie.", "She liked the movie."]),
+    S("Svidjela mi se knjiga.", "I liked the book.", "like-many", bite=2, pick=("Svidjela", ["Svidjela", "Svidio", "Svidjele"]), alt=["Knjiga mi se svidjela.", "Sviđala mi se knjiga.", "Knjiga mi se sviđala."], mean=["She liked the book."]),
+    S("Svidjele su mi se cipele.", "I liked the shoes.", "like-many", bite=2, pick=("Svidjele", ["Svidjele", "Svidjela", "Svidjeli"]), alt=["Cipele su mi se svidjele.", "Sviđale su mi se cipele.", "Cipele su mi se sviđale."], mean=["They liked the shoes."]),
+    S("Nije joj se svidio koncert.", "She didn't like the concert.", "like-many", bite=2, pick=("svidio", ["svidio", "svidjela", "svidjelo"]), alt=["Koncert joj se nije svidio.", "Nije joj se sviđao koncert.", "Koncert joj se nije sviđao."], mean=("She wasn't at the concert.", "She wasn't at the cinema.")),
+    S("Je li ti se svidjela torta?", "Did you like the cake? (to a friend)", "like-many", bite=2, pick=("torta", ["torta", "tortu", "torte"]), alt=["Je li ti se sviđala torta?", "Je li ti se svidio kolač?", "Je li ti se sviđao kolač?"], mean=("Did you eat the cake? (to a friend)", "Did you bake the cake? (to a friend)")),
     # Love or like
     S("Goran voli nogomet.", "Goran loves football.", "like-love", pick=("voli", ["voli", "sviđa", "vole"]), mean=["Goran is watching football."]),
     S("Ana voli svoju baku.", "Ana loves her grandma.", "like-love", pick=("svoju", ["svoju", "svoja", "svojoj"]), alt=["Ana voli baku."], mean=["Ana's grandma loves her."]),
@@ -173,7 +177,7 @@ CH = chapter(32, [
     # Practice
     X("Kako ti se sviđa Split?", "How do you like Split? (to a friend)", "like-it", bite=2, pick=("ti", ["ti", "te"]), mean=["Where in Split are you? (to a friend)", "How do you like Zagreb? (to a friend)"]),
     X("Fleki se sviđa tvoj ručak.", "Fleka likes your lunch. (to a friend)", "like-it", bite=2, pick=("Fleki", ["Fleki", "Fleka"]), alt=["Tvoj ručak se sviđa Fleki.", "Tvoj se ručak sviđa Fleki."], mean=["You like Fleka's lunch. (to a friend)", "Fleka is eating your lunch. (to a friend)"]),
-    X("Ivanu se nije sviđala juha.", "Ivan didn't like the soup.", "like-many", bite=2, pick=("sviđala", ["sviđala", "sviđao"]), alt=["Juha se Ivanu nije sviđala.", "Juha se nije sviđala Ivanu.", "Ivanu se nije svidjela juha."], mean=["Ivan didn't cook the soup.", "Ivan doesn't like the soup."]),
+    X("Ivanu se nije svidjela juha.", "Ivan didn't like the soup.", "like-many", bite=2, pick=("svidjela", ["svidjela", "svidio"]), alt=["Ivanu se nije sviđala juha.", "Juha se Ivanu nije sviđala.", "Juha se nije sviđala Ivanu.", "Juha se Ivanu nije svidjela.", "Juha se nije svidjela Ivanu.", "Ivanu se nije svidjela juha."], mean=["Ivan didn't cook the soup.", "Ivan doesn't like the soup."]),
     X("Baka voli slušati ptice.", "Grandma loves listening to the birds.", "love-doing", pick=("slušati", ["slušati", "sluša"]), mean=["The birds are listening to Grandma."]),
     X("Volite li putovati?", "Do you like travelling? (polite)", "love-doing", pick=("putovati", ["putovati", "putujete"]), mean=["Are you travelling? (polite)", "Do you like waiting? (polite)"]),
     X("Moj tata ne zna plesati.", "My dad can't dance.", "can", pick=("plesati", ["plesati", "pleše"]), alt=["Tata ne zna plesati."], mean=("My dad isn't dancing.", "My dad doesn't like dancing.")),

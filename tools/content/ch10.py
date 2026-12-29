@@ -128,7 +128,7 @@ CH = chapter(10, [
     P("i-nouns", "Feminine without -a", "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga.",
       T("A few nouns end in a consonant but are **feminine**. The noun doesn't show it, only the adjective does, with its **-a**. The most common are noć, obitelj, večer (evening), ljubav (love) and riječ (word):",
         table=[["noć", "Noć je dug**a**.", "The night is long."], ["obitelj", "Obitelj je velik**a**.", "The family is big."]],
-        de="**die** Nacht, **die** Liebe, **die** Familie: for these, German is a good guide.",
+        de="**die** Nacht, **die** Liebe, **die** Familie: for these, German is often a good guide. Not for večer and riječ: **der** Abend, **das** Wort.",
         q=Q("*The word is new.* Riječ je ___.", ["nova", "nov"], "nova",
             "riječ is one of the feminine nouns without -a, so the adjective gets its -a.")),
       goal="Talk about family"),

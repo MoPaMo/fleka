@@ -142,7 +142,7 @@
       ],
       [
        "**Žao** mi je.",
-       "I'm sorry."
+       "I'm sorry to hear it."
       ]
      ],
      "question": {
@@ -528,11 +528,11 @@
   {
    "id": "ec23.s17",
    "hr": "Žao mi je.",
-   "en": "I'm sorry.",
+   "en": "I'm sorry. (you've heard sad news)",
    "senses": {
     "mi": "mi²"
    },
-   "taps": "mi²+je|žao"
+   "taps": "mi²+je|žao||||"
   },
   {
    "id": "ec23.s18",
@@ -3504,12 +3504,11 @@
    "kind": "meaning",
    "prompt": "Žao mi je.",
    "options": [
-    "I'm sorry.",
-    "I'm glad.",
-    "She's glad.",
-    "She's sorry."
+    "I'm sorry. (you've heard sad news)",
+    "I'm sorry. (you've heard happy news)",
+    "I'm glad."
    ],
-   "answer": "I'm sorry.",
+   "answer": "I'm sorry. (you've heard sad news)",
    "explain": "Dosadno mi je is I'm bored. The same way: Zabavno mi je, Loše mi je (I feel sick), Žao mi je (I'm sorry)."
   },
   {
@@ -3521,7 +3520,7 @@
    "id": "ec23.s17.pick",
    "kind": "pickForm",
    "prompt": "___ mi je.",
-   "en": "I'm sorry.",
+   "en": "I'm sorry. (you've heard sad news)",
    "options": [
     "Dosadno",
     "Drago",
@@ -3538,7 +3537,7 @@
    "bite": 2,
    "id": "ec23.s17.which",
    "kind": "pickSentence",
-   "en": "I'm sorry.",
+   "en": "I'm sorry. (you've heard sad news)",
    "options": [
     "Žao me je.",
     "Drago me je.",
@@ -3557,7 +3556,7 @@
    "id": "ec23.s17.spot",
    "kind": "spot",
    "prompt": "Drago mi je.",
-   "en": "I'm sorry.",
+   "en": "I'm sorry. (you've heard sad news)",
    "tiles": [
     "Drago",
     "mi",
@@ -3577,7 +3576,7 @@
    "bite": 2,
    "id": "ec23.s17.build",
    "kind": "build",
-   "en": "I'm sorry.",
+   "en": "I'm sorry. (you've heard sad news)",
    "tiles": [
     "mi",
     "Žao",
@@ -3618,7 +3617,7 @@
    "bite": 2,
    "id": "ec23.s17.translate",
    "kind": "translate",
-   "en": "I'm sorry.",
+   "en": "I'm sorry. (you've heard sad news)",
    "answers": [
     "Žao mi je."
    ],
@@ -3927,7 +3926,8 @@
     "osjećam"
    ],
    "answers": [
-    "Kako se osjećaš?"
+    "Kako se osjećaš?",
+    "Kako ti je?"
    ],
    "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
   },
@@ -3959,7 +3959,8 @@
    "kind": "translate",
    "en": "How do you feel? (to a friend)",
    "answers": [
-    "Kako se osjećaš?"
+    "Kako se osjećaš?",
+    "Kako ti je?"
    ],
    "explain": "Kako se osjećaš? is how do you feel, Kako ti je na poslu? how are things for you at work. Osjećam se dobro."
   },
@@ -7784,6 +7785,7 @@
    ],
    "answers": [
     "Na plaži im nikad nije dosadno.",
+    "Nije im nikad dosadno na plaži.",
     "Nikad im nije dosadno na plaži.",
     "Nikad im na plaži nije dosadno."
    ],
@@ -7822,9 +7824,11 @@
    "en": "They're never bored at the beach.",
    "answers": [
     "Na plaži im nikad nije dosadno.",
+    "Nije im nikad dosadno na plaži.",
     "Nikad im nije dosadno na plaži.",
     "Nikad im na plaži nije dosadno.",
     "Na plaži im nikada nije dosadno.",
+    "Nije im nikada dosadno na plaži.",
     "Nikada im nije dosadno na plaži.",
     "Nikada im na plaži nije dosadno."
    ],
@@ -8480,7 +8484,8 @@
    ],
    "answers": [
     "Nedostaje mu njegov pas.",
-    "Nedostaje mu pas."
+    "Nedostaje mu pas.",
+    "Pas mu nedostaje."
    ],
    "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
   },
@@ -8515,7 +8520,8 @@
    "en": "He misses his dog.",
    "answers": [
     "Nedostaje mu njegov pas.",
-    "Nedostaje mu pas."
+    "Nedostaje mu pas.",
+    "Pas mu nedostaje."
    ],
    "explain": "nedostajati is to be missing. The one you miss is the subject: Nedostaješ mi. Ana mi nedostaje."
   },
@@ -9044,7 +9050,8 @@
     "Hladno mi je zato što nemam jaknu.",
     "Hladno mi je zato što ja nemam jaknu.",
     "Zima mi je zato što nemam jaknu.",
-    "Zima mi je zato što ja nemam jaknu."
+    "Zima mi je zato što ja nemam jaknu.",
+    "Meni je hladno jer nemam jaknu."
    ],
    "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
   },

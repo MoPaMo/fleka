@@ -242,10 +242,10 @@
     },
     {
      "text": [
-      "For a yes-or-no question, **da** comes first: **Da dolazim sutra?** Should I come tomorrow? This da doesn't mean *yes* here, it only asks for advice."
+      "For a yes-or-no question, **da** comes first: **Da dođem sutra?** Should I come tomorrow? This da doesn't mean *yes* here, it only asks for advice. For something done once, Croatian takes a finished verb: **dođem** (I come), **skuham** (I cook), **pomognem** (I help)."
      ],
      "question": {
-      "prompt": "*Da kuham kavu?*",
+      "prompt": "*Da skuham kavu?*",
       "options": [
        "Yes, I'm making coffee.",
        "Should I make coffee?"
@@ -551,12 +551,12 @@
   },
   {
    "id": "ec28.s32",
-   "hr": "Da dolazim sutra?",
+   "hr": "Da dođem sutra?",
    "en": "Should I come tomorrow?",
    "senses": {
     "da": "da²"
    },
-   "taps": "da²||dolazim|sutra"
+   "taps": "da²||dođem|sutra"
   },
   {
    "id": "ec28.s33",
@@ -569,12 +569,12 @@
   },
   {
    "id": "ec28.s34",
-   "hr": "Da kuham kavu?",
+   "hr": "Da skuham kavu?",
    "en": "Should I make coffee?",
    "senses": {
     "da": "da²"
    },
-   "taps": "da²||kuham|kavu"
+   "taps": "da²|||kavu"
   },
   {
    "id": "ec28.s35",
@@ -621,13 +621,13 @@
   },
   {
    "id": "ec28.s41",
-   "hr": "Što da ti kuham za ručak?",
+   "hr": "Što da ti skuham za ručak?",
    "en": "What should I cook you for lunch? (to a friend)",
    "senses": {
     "da": "da²",
     "ti": "ti²"
    },
-   "taps": "što|da²||kuham|ti²|za|ručak|||"
+   "taps": "što|da²||skuham|ti²|za|ručak|||"
   },
   {
    "id": "ec28.s42",
@@ -640,13 +640,13 @@
   },
   {
    "id": "ec28.s43",
-   "hr": "Da ti pomažem?",
+   "hr": "Da ti pomognem?",
    "en": "Should I help you? (to a friend)",
    "senses": {
     "da": "da²",
     "ti": "ti²"
    },
-   "taps": "da²||pomažem|ti²|||"
+   "taps": "da²||pomognem|ti²|||"
   },
   {
    "id": "ec28.s44",
@@ -5925,7 +5925,7 @@
    "bite": 2,
    "id": "ec28.s32.meaning",
    "kind": "meaning",
-   "prompt": "Da dolazim sutra?",
+   "prompt": "Da dođem sutra?",
    "options": [
     "Should I come today?",
     "Should I come tomorrow?",
@@ -5945,11 +5945,11 @@
    "prompt": "Da ___ sutra?",
    "en": "Should I come tomorrow?",
    "options": [
-    "dolazim",
-    "dolaziti",
-    "dolaziš"
+    "dođem",
+    "doći",
+    "dođeš"
    ],
-   "answer": "dolazim",
+   "answer": "dođem",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
   {
@@ -5962,12 +5962,12 @@
    "kind": "pickSentence",
    "en": "Should I come tomorrow?",
    "options": [
-    "Da dolazim sutra?",
-    "Ne dolazim sutra?",
-    "Da dolaziti sutra?",
-    "Ne dolaziti sutra?"
+    "Da dođem sutra?",
+    "Ne dođem sutra?",
+    "Da doći sutra?",
+    "Ne doći sutra?"
    ],
-   "answer": "Da dolazim sutra?",
+   "answer": "Da dođem sutra?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
   {
@@ -5980,11 +5980,11 @@
    "kind": "fill",
    "prompt": "Da ___ sutra?",
    "en": "Should I come tomorrow?",
-   "hint": "dolaziti",
-   "answer": "dolazim",
+   "hint": "doći (dođe)",
+   "answer": "dođem",
    "answers": [
-    "Da dolazim sutra?",
-    "Da dođem sutra?"
+    "Da dođem sutra?",
+    "Da dolazim sutra?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -5996,17 +5996,17 @@
    "bite": 2,
    "id": "ec28.s32.spot",
    "kind": "spot",
-   "prompt": "Da dolaziti sutra?",
+   "prompt": "Da doći sutra?",
    "en": "Should I come tomorrow?",
    "tiles": [
     "Da",
-    "dolaziti",
+    "doći",
     "sutra"
    ],
-   "answer": "dolaziti",
+   "answer": "doći",
    "answers": [
-    "Da dolazim sutra?",
-    "Da dođem sutra?"
+    "Da dođem sutra?",
+    "Da dolazim sutra?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -6020,15 +6020,15 @@
    "kind": "build",
    "en": "Should I come tomorrow?",
    "tiles": [
-    "dolazim",
+    "dođem",
     "sutra",
     "Da",
-    "dolaziti",
+    "doći",
     "jučer"
    ],
    "answers": [
-    "Da dolazim sutra?",
     "Da dođem sutra?",
+    "Da dolazim sutra?",
     "Trebam li doći sutra?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
@@ -6042,14 +6042,14 @@
    "id": "ec28.s32.hear",
    "kind": "hear",
    "tiles": [
-    "dolazim",
+    "dođem",
     "jučer",
-    "dolaziti",
+    "doći",
     "sutra",
     "Da"
    ],
    "answers": [
-    "Da dolazim sutra?"
+    "Da dođem sutra?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -6063,8 +6063,8 @@
    "kind": "translate",
    "en": "Should I come tomorrow?",
    "answers": [
-    "Da dolazim sutra?",
     "Da dođem sutra?",
+    "Da dolazim sutra?",
     "Trebam li doći sutra?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
@@ -6078,7 +6078,7 @@
    "id": "ec28.s32.listen",
    "kind": "listen",
    "answers": [
-    "Da dolazim sutra?"
+    "Da dođem sutra?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -6091,7 +6091,7 @@
    "id": "ec28.s32.speak",
    "kind": "speak",
    "answers": [
-    "Da dolazim sutra"
+    "Da dođem sutra"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -6274,7 +6274,7 @@
    "bite": 2,
    "id": "ec28.s34.meaning",
    "kind": "meaning",
-   "prompt": "Da kuham kavu?",
+   "prompt": "Da skuham kavu?",
    "options": [
     "Yes, I'm making coffee.",
     "Should I make beer?",
@@ -6291,7 +6291,7 @@
    "bite": 2,
    "id": "ec28.s34.pick",
    "kind": "pickForm",
-   "prompt": "___ kuham kavu?",
+   "prompt": "___ skuham kavu?",
    "en": "Should I make coffee?",
    "options": [
     "Da",
@@ -6311,12 +6311,12 @@
    "kind": "pickSentence",
    "en": "Should I make coffee?",
    "options": [
-    "Da kuham kavu?",
-    "Li učim kavu?",
-    "Da učim kavu?",
-    "Li kuham kavu?"
+    "Da skuham kavu?",
+    "Li skuham vodu?",
+    "Da skuham vodu?",
+    "Li skuham kavu?"
    ],
-   "answer": "Da kuham kavu?",
+   "answer": "Da skuham kavu?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
   {
@@ -6327,11 +6327,11 @@
    "bite": 2,
    "id": "ec28.s34.fill",
    "kind": "fill",
-   "prompt": "___ kuham kavu?",
+   "prompt": "___ skuham kavu?",
    "en": "Should I make coffee?",
    "answer": "Da",
    "answers": [
-    "Da kuham kavu?"
+    "Da skuham kavu?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -6343,16 +6343,16 @@
    "bite": 2,
    "id": "ec28.s34.spot",
    "kind": "spot",
-   "prompt": "Li kuham kavu?",
+   "prompt": "Li skuham kavu?",
    "en": "Should I make coffee?",
    "tiles": [
     "Li",
-    "kuham",
+    "skuham",
     "kavu"
    ],
    "answer": "Li",
    "answers": [
-    "Da kuham kavu?"
+    "Da skuham kavu?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -6369,13 +6369,14 @@
     "vodu",
     "Da",
     "kavu",
-    "kuham",
+    "skuham",
     "Li"
    ],
    "answers": [
-    "Da kuham kavu?",
     "Da skuham kavu?",
-    "Trebam li kuhati kavu?"
+    "Da kuham kavu?",
+    "Trebam li kuhati kavu?",
+    "Trebam li skuhati kavu?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -6390,12 +6391,12 @@
    "tiles": [
     "Da",
     "kavu",
-    "kuham",
+    "skuham",
     "vodu",
     "Li"
    ],
    "answers": [
-    "Da kuham kavu?"
+    "Da skuham kavu?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -6409,9 +6410,10 @@
    "kind": "translate",
    "en": "Should I make coffee?",
    "answers": [
-    "Da kuham kavu?",
     "Da skuham kavu?",
-    "Trebam li kuhati kavu?"
+    "Da kuham kavu?",
+    "Trebam li kuhati kavu?",
+    "Trebam li skuhati kavu?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -6424,7 +6426,7 @@
    "id": "ec28.s34.listen",
    "kind": "listen",
    "answers": [
-    "Da kuham kavu?"
+    "Da skuham kavu?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -6437,7 +6439,7 @@
    "id": "ec28.s34.speak",
    "kind": "speak",
    "answers": [
-    "Da kuham kavu"
+    "Da skuham kavu"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -7494,7 +7496,7 @@
    "extra": true,
    "id": "ec28.s41.meaning",
    "kind": "meaning",
-   "prompt": "Što da ti kuham za ručak?",
+   "prompt": "Što da ti skuham za ručak?",
    "options": [
     "What are you cooking me for supper? (to a friend)",
     "What are you cooking me for lunch? (to a friend)",
@@ -7512,7 +7514,7 @@
    "extra": true,
    "id": "ec28.s41.pick",
    "kind": "pickForm",
-   "prompt": "Što da ___ kuham za ručak?",
+   "prompt": "Što da ___ skuham za ručak?",
    "en": "What should I cook you for lunch? (to a friend)",
    "options": [
     "te",
@@ -7531,12 +7533,12 @@
    "kind": "pickSentence",
    "en": "What should I cook you for lunch? (to a friend)",
    "options": [
-    "Čega da te kuham za ručak?",
-    "Što da ti kuham za ručak?",
-    "Čega da ti kuham za ručak?",
-    "Što da te kuham za ručak?"
+    "Čega da te skuham za ručak?",
+    "Što da ti skuham za ručak?",
+    "Čega da ti skuham za ručak?",
+    "Što da te skuham za ručak?"
    ],
-   "answer": "Što da ti kuham za ručak?",
+   "answer": "Što da ti skuham za ručak?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
   {
@@ -7547,11 +7549,11 @@
    "extra": true,
    "id": "ec28.s41.fill",
    "kind": "fill",
-   "prompt": "Što da ___ kuham za ručak?",
+   "prompt": "Što da ___ skuham za ručak?",
    "en": "What should I cook you for lunch? (to a friend)",
    "answer": "ti",
    "answers": [
-    "Što da ti kuham za ručak?"
+    "Što da ti skuham za ručak?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -7563,19 +7565,19 @@
    "extra": true,
    "id": "ec28.s41.spot",
    "kind": "spot",
-   "prompt": "Što da te kuham za ručak?",
+   "prompt": "Što da te skuham za ručak?",
    "en": "What should I cook you for lunch? (to a friend)",
    "tiles": [
     "Što",
     "da",
     "te",
-    "kuham",
+    "skuham",
     "za",
     "ručak"
    ],
    "answer": "te",
    "answers": [
-    "Što da ti kuham za ručak?"
+    "Što da ti skuham za ručak?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -7590,7 +7592,7 @@
    "en": "What should I cook you for lunch? (to a friend)",
    "tiles": [
     "da",
-    "kuham",
+    "skuham",
     "Što",
     "te",
     "ručak",
@@ -7598,7 +7600,7 @@
     "za"
    ],
    "answers": [
-    "Što da ti kuham za ručak?"
+    "Što da ti skuham za ručak?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -7615,12 +7617,12 @@
     "za",
     "te",
     "Što",
-    "kuham",
+    "skuham",
     "ti",
     "ručak"
    ],
    "answers": [
-    "Što da ti kuham za ručak?"
+    "Što da ti skuham za ručak?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -7634,8 +7636,8 @@
    "kind": "translate",
    "en": "What should I cook you for lunch? (to a friend)",
    "answers": [
-    "Što da ti kuham za ručak?",
-    "Šta da ti kuham za ručak?"
+    "Što da ti skuham za ručak?",
+    "Šta da ti skuham za ručak?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -7818,7 +7820,7 @@
    "extra": true,
    "id": "ec28.s43.meaning",
    "kind": "meaning",
-   "prompt": "Da ti pomažem?",
+   "prompt": "Da ti pomognem?",
    "options": [
     "Can you help me? (to a friend)",
     "Yes, I'm helping you. (to a friend)",
@@ -7836,7 +7838,7 @@
    "extra": true,
    "id": "ec28.s43.pick",
    "kind": "pickForm",
-   "prompt": "Da ___ pomažem?",
+   "prompt": "Da ___ pomognem?",
    "en": "Should I help you? (to a friend)",
    "options": [
     "te",
@@ -7856,12 +7858,12 @@
    "kind": "pickSentence",
    "en": "Should I help you? (to a friend)",
    "options": [
-    "Da te pomažem?",
-    "Ne te pomažem?",
-    "Da ti pomažem?",
-    "Ne ti pomažem?"
+    "Da te pomognem?",
+    "Ne te pomognem?",
+    "Da ti pomognem?",
+    "Ne ti pomognem?"
    ],
-   "answer": "Da ti pomažem?",
+   "answer": "Da ti pomognem?",
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
   {
@@ -7873,11 +7875,11 @@
    "extra": true,
    "id": "ec28.s43.fill",
    "kind": "fill",
-   "prompt": "Da ___ pomažem?",
+   "prompt": "Da ___ pomognem?",
    "en": "Should I help you? (to a friend)",
    "answer": "ti",
    "answers": [
-    "Da ti pomažem?"
+    "Da ti pomognem?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -7890,16 +7892,16 @@
    "extra": true,
    "id": "ec28.s43.spot",
    "kind": "spot",
-   "prompt": "Da te pomažem?",
+   "prompt": "Da te pomognem?",
    "en": "Should I help you? (to a friend)",
    "tiles": [
     "Da",
     "te",
-    "pomažem"
+    "pomognem"
    ],
    "answer": "te",
    "answers": [
-    "Da ti pomažem?"
+    "Da ti pomognem?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -7915,14 +7917,14 @@
    "en": "Should I help you? (to a friend)",
    "tiles": [
     "te",
-    "pomažem",
+    "pomognem",
     "Da",
-    "pomažeš",
+    "pomogneš",
     "ti"
    ],
    "answers": [
-    "Da ti pomažem?",
-    "Da ti pomognem?"
+    "Da ti pomognem?",
+    "Da ti pomažem?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -7938,12 +7940,12 @@
    "tiles": [
     "Da",
     "ti",
-    "pomažeš",
+    "pomogneš",
     "te",
-    "pomažem"
+    "pomognem"
    ],
    "answers": [
-    "Da ti pomažem?"
+    "Da ti pomognem?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -7958,8 +7960,8 @@
    "kind": "translate",
    "en": "Should I help you? (to a friend)",
    "answers": [
-    "Da ti pomažem?",
-    "Da ti pomognem?"
+    "Da ti pomognem?",
+    "Da ti pomažem?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -7973,7 +7975,7 @@
    "id": "ec28.s43.listen",
    "kind": "listen",
    "answers": [
-    "Da ti pomažem?"
+    "Da ti pomognem?"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -7987,7 +7989,7 @@
    "id": "ec28.s43.speak",
    "kind": "speak",
    "answers": [
-    "Da ti pomažem"
+    "Da ti pomognem"
    ],
    "explain": "da plus the verb asks for advice: Što da kuham? Kamo da idemo? Without a question word, da comes first: Da čekamo?"
   },
@@ -9197,56 +9199,6 @@
     "pres-3pl"
    ]
   ],
-  "dolaziti": [
-   [
-    "dolaziti",
-    "inf"
-   ],
-   [
-    "dolazi",
-    "pres-3"
-   ],
-   [
-    "dolazim",
-    "pres-1"
-   ],
-   [
-    "dolazimo",
-    "pres-1pl"
-   ],
-   [
-    "dolaziš",
-    "pres-2"
-   ],
-   [
-    "dolazite",
-    "pres-2pl"
-   ],
-   [
-    "dolazio",
-    "past, he"
-   ],
-   [
-    "dolazila",
-    "past, she"
-   ],
-   [
-    "dolazilo",
-    "past, it"
-   ],
-   [
-    "dolazili",
-    "past, men or mixed"
-   ],
-   [
-    "dolazile",
-    "past, women"
-   ],
-   [
-    "dolaze",
-    "pres-3pl"
-   ]
-  ],
   "stol": [
    [
     "stol",
@@ -9872,6 +9824,68 @@
     "pitaju",
     "pres-3pl"
    ]
+  ],
+  "doći": [
+   [
+    "doći",
+    "inf"
+   ],
+   [
+    "dođe",
+    "pres-3"
+   ],
+   [
+    "dođem",
+    "pres-1"
+   ],
+   [
+    "dođemo",
+    "pres-1pl"
+   ],
+   [
+    "dođeš",
+    "pres-2"
+   ],
+   [
+    "dođete",
+    "pres-2pl"
+   ]
+  ],
+  "skuhati": [
+   [
+    "skuhati",
+    "inf"
+   ],
+   [
+    "skuha",
+    "pres-3"
+   ],
+   [
+    "skuham",
+    "pres-1"
+   ],
+   [
+    "skuhamo",
+    "pres-1pl"
+   ],
+   [
+    "skuhaš",
+    "pres-2"
+   ],
+   [
+    "skuhate",
+    "pres-2pl"
+   ]
+  ],
+  "pomoći²": [
+   [
+    "pomognem",
+    "pres-1"
+   ],
+   [
+    "pomogneš",
+    "pres-2"
+   ]
   ]
  },
  "words": [
@@ -9940,6 +9954,17 @@
    "en": "to ask"
   },
   {
+   "form": "dođem",
+   "lemma": "doći",
+   "en": "to come (once)",
+   "show": "doći (dođe)"
+  },
+  {
+   "form": "skuham",
+   "lemma": "skuhati",
+   "en": "to cook (until it's ready)"
+  },
+  {
    "form": "pomagao",
    "lemma": "pomagati",
    "en": "to help",
@@ -9958,6 +9983,11 @@
    "en": "message",
    "g": "f",
    "pic": "speech-balloon"
+  },
+  {
+   "form": "pomognem",
+   "lemma": "pomoći²",
+   "en": "to help (once)"
   },
   {
    "form": "pitaš",

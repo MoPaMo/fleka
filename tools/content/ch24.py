@@ -48,7 +48,7 @@ bilo > bila
 CH = chapter(24, [
     P("she-he", "Ana slept: the past", "The past has two parts: je, and the verb without -ti plus -la for her or -o for him: Ana je spavala. Ivan je spavao.",
       T("The past has **two parts**. The first is a helper, **je**. The second is the verb without its -ti, plus an ending. For a woman, that's **-la**.",
-        "There's only one past for *slept*, *was sleeping* and *has slept*:",
+        "This one past covers *slept*, *was sleeping* and *has slept*. (Some verbs have a twin for *finished*: čitao, was reading; pročitao, read to the end. Easy Croatian comes to that in EC 37.)",
         table=[["Ana spava.", "Ana is sleeping."], ["Ana **je** spava**la**.", "Ana slept."], ["Ana **je** pjeva**la**.", "Ana was singing."]],
         de="It's built like **Ana hat geschlafen**: a small helper, and a special form of the verb.",
         q=Q("What did kuhati turn into? Baka je ___ juhu.", ["kuhala", "kuha"], "kuhala", "Take off -ti, add -la: kuha-ti, kuha**la**. je is the helper.", en="Grandma cooked some soup.")),

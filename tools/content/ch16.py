@@ -95,7 +95,7 @@ CH = chapter(16, [
       T("When you wash someone's hair, you do something *to them*. So the person stands in DL, and the hair is the object. Word for word, Ana washes *to Goran the hair*:",
         table=[["Ana pere Goran**u** kosu.", "Ana is washing Goran's hair."]],
         de="Ana wäscht **dem** Goran die Haare: just like German.",
-        q=Q("Baka reže ___ kosu. (Ivan)", ["Ivanu", "Ivana"], "Ivanu", "She does something *to him*: Ivan**u**.", en="Grandma is cutting Ivan's hair.")),
+        q=Q("Baka pere ___ kosu. (Ivan)", ["Ivanu", "Ivana"], "Ivanu", "She does something *to him*: Ivan**u**.", en="Grandma is washing Ivan's hair.")),
       goal="Wash your hair"),
 ], {
     "title": "To whom",
@@ -168,10 +168,10 @@ CH = chapter(16, [
     S("Ana pere Goranu kosu.", "Ana is washing Goran's hair.", "body", pick=("Goranu", ["Goranu", "Gorana", "Goran"])),
     S("Mama pere sestri kosu.", "Mom is washing my sister's hair.", "body", pick=("sestri", ["sestri", "sestru"]), mean=["My sister is washing Mom's hair."],
       alt=["Mama pere mojoj sestri kosu."]),
-    S("Baka reže Ivanu kosu.", "Grandma is cutting Ivan's hair.", "body", pick=("Ivanu", ["Ivanu", "Ivana"]), mean=["Ivan is cutting Grandma's hair."]),
-    S("Ivan reže bratu kosu.", "Ivan is cutting his brother's hair.", "body", pick=("bratu", ["bratu", "brata"]), mean=["Ivan is washing his brother's hair."],
-      alt=["Ivan reže svom bratu kosu."]),
-    S("Teta reže Ani kosu.", "My aunt is cutting Ana's hair.", "body", pick=("Ani", ["Ani", "Anu", "Ana"]), alt=["Moja teta reže Ani kosu."],
+    S("Baka pere Ivanu kosu.", "Grandma is washing Ivan's hair.", "body", pick=("Ivanu", ["Ivanu", "Ivana"]), mean=["Ivan is washing Grandma's hair."]),
+    S("Ivan pere bratu kosu.", "Ivan is washing his brother's hair.", "body", pick=("bratu", ["bratu", "brata"]), mean=["Ivan's brother is washing Ivan's hair."],
+      alt=["Ivan pere svom bratu kosu."]),
+    S("Teta pere Ani kosu.", "My aunt is washing Ana's hair.", "body", pick=("Ani", ["Ani", "Anu", "Ana"]), alt=["Moja teta pere Ani kosu."],
       mean=["Ana is cutting my aunt's hair."]),
     # Practice
     X("Pišem pismo profesoru.", "I'm writing a letter to my teacher.", "whom", pick=("profesoru", ["profesoru", "profesora"]), alt=["Pišem profesoru pismo."],

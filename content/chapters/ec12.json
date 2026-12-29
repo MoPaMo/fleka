@@ -8130,5 +8130,357 @@
     "Jednu kavu, molim Vas."
    ]
   }
+ },
+ "phrases": {
+  "point": {
+   "id": "ec12.phrases",
+   "title": "Order and pay",
+   "goal": "Order something and pay for it.",
+   "rule": "A set phrase is learned whole.",
+   "teach": [
+    {
+     "title": "Order and pay",
+     "text": [
+      "The waiter starts with **Izvolite**: what can I get you?",
+      "Learn each one whole, as it is. The grammar inside comes later."
+     ],
+     "examples": [
+      "ec12.p1",
+      "ec12.p2",
+      "ec12.p3",
+      "ec12.p4"
+     ]
+    },
+    {
+     "title": "Order and pay",
+     "text": [
+      "Now the bill."
+     ],
+     "examples": [
+      "ec12.p5",
+      "ec12.p6",
+      "ec12.p7",
+      "ec12.p8"
+     ],
+     "bite": 2
+    }
+   ]
+  },
+  "sentences": [
+   {
+    "id": "ec12.p1",
+    "hr": "Izvolite, što želite?",
+    "en": "Hello, what would you like?"
+   },
+   {
+    "id": "ec12.p2",
+    "hr": "Ja ću kavu.",
+    "en": "I'll have a coffee."
+   },
+   {
+    "id": "ec12.p3",
+    "hr": "To je sve, hvala.",
+    "en": "That's all, thanks."
+   },
+   {
+    "id": "ec12.p4",
+    "hr": "Može jedan čaj?",
+    "en": "Could I have a tea?"
+   },
+   {
+    "id": "ec12.p5",
+    "hr": "Koliko košta?",
+    "en": "How much is it?"
+   },
+   {
+    "id": "ec12.p6",
+    "hr": "Pet eura.",
+    "en": "Five euros."
+   },
+   {
+    "id": "ec12.p7",
+    "hr": "Račun, molim.",
+    "en": "The bill, please."
+   },
+   {
+    "id": "ec12.p8",
+    "hr": "Mogu li platiti karticom?",
+    "en": "Can I pay by card?"
+   }
+  ],
+  "exercises": [
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p1",
+    "id": "ec12.p1.meaning",
+    "kind": "meaning",
+    "prompt": "Izvolite, što želite?",
+    "options": [
+     "Could I have a tea?",
+     "I'll have a coffee.",
+     "Hello, what would you like?",
+     "That's all, thanks."
+    ],
+    "answer": "Hello, what would you like?",
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p2",
+    "id": "ec12.p2.pickSentence",
+    "kind": "pickSentence",
+    "en": "I'll have a coffee.",
+    "options": [
+     "Može jedan čaj?",
+     "Ja ću kavu.",
+     "To je sve, hvala."
+    ],
+    "answer": "Ja ću kavu.",
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p3",
+    "id": "ec12.p3.meaning",
+    "kind": "meaning",
+    "prompt": "To je sve, hvala.",
+    "options": [
+     "That's all, thanks.",
+     "Could I have a tea?",
+     "I'll have a coffee.",
+     "Hello, what would you like?"
+    ],
+    "answer": "That's all, thanks.",
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p4",
+    "id": "ec12.p4.pickSentence",
+    "kind": "pickSentence",
+    "en": "Could I have a tea?",
+    "options": [
+     "Može jedan čaj?",
+     "To je sve, hvala.",
+     "Ja ću kavu."
+    ],
+    "answer": "Može jedan čaj?",
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p1",
+    "id": "ec12.p1.build",
+    "kind": "build",
+    "en": "Hello, what would you like?",
+    "tiles": [
+     "Može",
+     "hvala",
+     "što",
+     "želite",
+     "Izvolite"
+    ],
+    "answers": [
+     "Izvolite, što želite?"
+    ],
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p3",
+    "id": "ec12.p3.hear",
+    "kind": "hear",
+    "tiles": [
+     "je",
+     "Može",
+     "hvala",
+     "sve",
+     "To",
+     "što"
+    ],
+    "answers": [
+     "To je sve, hvala."
+    ],
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p5",
+    "id": "ec12.p5.meaning",
+    "kind": "meaning",
+    "prompt": "Koliko košta?",
+    "options": [
+     "The bill, please.",
+     "How much is it?",
+     "Five euros.",
+     "Can I pay by card?"
+    ],
+    "answer": "How much is it?",
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p6",
+    "id": "ec12.p6.pickSentence",
+    "kind": "pickSentence",
+    "en": "Five euros.",
+    "options": [
+     "Mogu li platiti karticom?",
+     "Pet eura.",
+     "Račun, molim."
+    ],
+    "answer": "Pet eura.",
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p7",
+    "id": "ec12.p7.meaning",
+    "kind": "meaning",
+    "prompt": "Račun, molim.",
+    "options": [
+     "Five euros.",
+     "How much is it?",
+     "Can I pay by card?",
+     "The bill, please."
+    ],
+    "answer": "The bill, please.",
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p8",
+    "id": "ec12.p8.pickSentence",
+    "kind": "pickSentence",
+    "en": "Can I pay by card?",
+    "options": [
+     "Koliko košta?",
+     "Mogu li platiti karticom?",
+     "Račun, molim."
+    ],
+    "answer": "Mogu li platiti karticom?",
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p5",
+    "id": "ec12.p5.build",
+    "kind": "build",
+    "en": "How much is it?",
+    "tiles": [
+     "Koliko",
+     "Mogu",
+     "Pet",
+     "košta"
+    ],
+    "answers": [
+     "Koliko košta?"
+    ],
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p7",
+    "id": "ec12.p7.hear",
+    "kind": "hear",
+    "tiles": [
+     "molim",
+     "košta",
+     "Račun",
+     "eura"
+    ],
+    "answers": [
+     "Račun, molim."
+    ],
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p2",
+    "id": "ec12.p2.translate",
+    "kind": "translate",
+    "en": "I'll have a coffee.",
+    "answers": [
+     "Ja ću kavu.",
+     "Ja ću jednu kavu."
+    ],
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p6",
+    "id": "ec12.p6.translate",
+    "kind": "translate",
+    "en": "Five euros.",
+    "answers": [
+     "Pet eura."
+    ],
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p4",
+    "id": "ec12.p4.say",
+    "kind": "say",
+    "en": "Could I have a tea?",
+    "answers": [
+     "Može jedan čaj?",
+     "Može li jedan čaj?"
+    ],
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec12.phrases"
+    ],
+    "sentence": "ec12.p8",
+    "id": "ec12.p8.say",
+    "kind": "say",
+    "en": "Can I pay by card?",
+    "answers": [
+     "Mogu li platiti karticom?",
+     "Mogu platiti karticom?"
+    ],
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   }
+  ]
  }
 }

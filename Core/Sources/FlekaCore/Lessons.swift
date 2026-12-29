@@ -158,13 +158,14 @@ public struct SeededGenerator: RandomNumberGenerator, Sendable {
     }
 }
 
-/// One node of a chapter's path: learn one grammar point, repeat earlier chapters, practise this one, read its story, or say
-/// something of your own.
+/// One node of a chapter's path: learn one grammar point, repeat earlier chapters, practise this one, learn some set phrases,
+/// read its story, or say something of your own.
 public enum Step: Equatable, Sendable {
     case learn(GrammarPoint)
     /// Repeats the rules of these chapters, such as EC 7 to 10 in EC 11.
     case review(ClosedRange<Int>)
     case practice(Int)
+    case phrases(PhraseSet)
     case story(Story)
     /// The chapter's writing tasks, to say or to write.
     case yourTurn([WritingPrompt])
@@ -174,6 +175,7 @@ public enum Step: Equatable, Sendable {
         case let .learn(point): return point.title
         case let .review(range): return "Review: EC \(range.lowerBound)–\(range.upperBound)"
         case let .practice(round): return round == 1 ? "Practice: mix it up" : "Practice: write and speak"
+        case let .phrases(set): return "Phrases: \(set.point.title)"
         case let .story(story): return "Story: \(story.title)"
         case .yourTurn: return "Your turn"
         }
@@ -184,10 +186,10 @@ public enum Step: Equatable, Sendable {
         return false
     }
 
-    /// The next chapter opens without the story and your turn.
+    /// The next chapter opens without the phrases, the story and your turn.
     public var isOptional: Bool {
         switch self {
-        case .story, .yourTurn: return true
+        case .phrases, .story, .yourTurn: return true
         default: return false
         }
     }
@@ -220,8 +222,8 @@ public struct Learner: Sendable, Equatable {
 
 /// Builds lessons, which get harder as they go. A learn step goes: two items from before, then bite by bite a card or two and
 /// practice on just that with help on screen (understand, pick, put together or type one word), then a word match, then whole
-/// sentences to write from all the bites, then one to say aloud. It brings at most six new words, and anything you have to
-/// produce uses only words you've met. `Comeback` says what a mistake adds.
+/// sentences to write from all the bites, two of them ones you haven't seen (on this rule and on an older one), then one to
+/// say aloud. It brings at most six new words, and anything you have to produce uses only words you've met. `Comeback` says what a mistake adds.
 public enum LessonPlanner {
     public static let maxNewWords = 6
     public static let practiceLength = 12
@@ -243,11 +245,13 @@ public enum LessonPlanner {
     static let warmUp: Set<ExerciseKind> = recall.subtracting([.translate])
 
     /// One learn step per grammar point, with a review of earlier chapters among them in every other chapter, then two
-    /// practice rounds, the story, and your turn. Progress is saved as a number of steps: a new kind of step goes at the end.
+    /// practice rounds, the phrases, the story, and your turn. Progress is saved as a number of steps: a new step goes at the end,
+    /// or `CourseProgress.upgrade` moves whoever is past it, as for the reviews and the phrases.
     public static func steps(for chapter: Chapter) -> [Step] {
         var steps = chapter.grammarPoints.map(Step.learn)
         if let range = reviewRange(in: chapter) { steps.insert(.review(range), at: reviewPosition(in: chapter)) }
         steps += (1...practiceRounds).map(Step.practice)
+        if let set = chapter.phrases { steps.append(.phrases(set)) }
         if let story = chapter.story { steps.append(.story(story)) }
         if let tasks = chapter.writing, !tasks.isEmpty { steps.append(.yourTurn(tasks)) }
         return steps
@@ -277,6 +281,9 @@ public enum LessonPlanner {
         var picker = Picker(learner: learner, vocabulary: vocabulary)
         var lesson: [Exercise]
         switch all[index] {
+        case let .phrases(set):
+            // Written in order, card by card: nothing to pick or shuffle.
+            return set.exercises.filter { $0.type != nil && (speaking || $0.stage < 3) }
         case let .review(range):
             return lookBack(at: earlier.filter { range.contains($0.number) }, seed: seed, learner: learner,
                             vocabulary: vocabulary, speaking: speaking)
@@ -306,7 +313,27 @@ public enum LessonPlanner {
             }
             // Then the test: whole sentences from all the bites, the short ones first.
             let spoken = playable.filter { $0.stage == 3 && $0.extra != true && ($0.points ?? []).contains(point.id) }
-            let closing = picker.closing(from: pool, length: (bites > 2 ? 2 : 4) + (spoken.isEmpty ? 1 : 0))
+            var closing = picker.closing(from: pool, length: (bites > 2 ? 2 : 4) + (spoken.isEmpty ? 1 : 0))
+            // The lesson ends on two sentences you haven't had, one on this rule and one on an older one, so that it ends
+            // in using the rule, not in remembering. They take the place of closing sentences, repeated ones first.
+            let asked = Set((warmup + main).compactMap(\.sentence))
+            let unused = playable.filter {
+                $0.stage < 3 && ($0.points ?? []).contains(point.id) && before.union([point.id]).isSuperset(of: $0.points ?? [])
+            }.shuffled(using: &generator)
+            // The rule that needs it most comes first.
+            let shaky = older.filter { $0.type == .translate }.shuffled(using: &generator)
+                .sorted { learner.strength[$0.points?.first ?? ""] ?? 0.6 < learner.strength[$1.points?.first ?? ""] ?? 0.6 }
+            var last: [Exercise] = []
+            for sources in [[unused, shaky], [shaky, own.filter { $0.type == .translate }, unused]] {
+                _ = sources.contains { picker.unseen(from: $0, into: &last) }
+            }
+            // The lesson keeps its length.
+            var spare = last.count
+            for index in closing.indices.reversed() where spare > 0 && closing[index].sentence.map(asked.contains) == true {
+                closing.remove(at: index)
+                spare -= 1
+            }
+            closing.removeLast(min(spare, closing.count))
             let fresh = Set(picker.new)
             lesson = ramp(warmup, vocabulary) + main.filter { $0.phase == 0 }
             if let picture = picker.picture(first: fresh, seed: seed) { lesson = insert(picture, into: lesson, new: fresh, vocabulary: vocabulary) }
@@ -315,8 +342,11 @@ public enum LessonPlanner {
                 lesson.append(match)
             }
             lesson += ramp(main.filter { $0.phase > 0 } + closing, vocabulary)
-            lesson = apart(familiar(lesson, known: learner.words, vocabulary: vocabulary))
-            if let aloud = picker.aloud(from: spoken, butNot: lesson.last?.sentence) { picker.take(aloud, into: &lesson) }
+            lesson = apart(familiar(lesson, known: learner.words, vocabulary: vocabulary)) + ramp(last, vocabulary)
+            let shown = Set(lesson.compactMap(\.sentence))
+            if let aloud = picker.aloud(from: spoken.filter { $0.sentence.map(shown.contains) == true }, butNot: lesson.last?.sentence) {
+                picker.take(aloud, into: &lesson)
+            }
             return lesson
         case let .practice(round):
             // Round 1 covers every rule once and may bring a few new words, and you build or write as much as in the lessons;
@@ -885,6 +915,20 @@ struct Picker {
             take(winner.exercise, into: &picked)
         }
         return picked
+    }
+
+    /// A whole sentence this lesson hasn't had, with words you know, the first in the pool that does best: one you've never
+    /// practised, and to translate rather than to write down by ear.
+    mutating func unseen(from pool: [Exercise], into picked: inout [Exercise]) -> Bool {
+        func score(_ exercise: Exercise) -> (Int, Int) {
+            (exercise.sentence.map { practised.contains($0) } == true ? 1 : 0, exercise.type == .translate ? 0 : 1)
+        }
+        let whole = pool.filter {
+            ($0.type == .translate || $0.type == .listen) && !taken.contains($0.id) && fresh($0) && fits($0, budget: 0)
+        }
+        guard let best = whole.min(by: { score($0) < score($1) }) else { return false }
+        take(best, into: &picked)
+        return true
     }
 
     /// A sentence from this lesson to say: with only the English to go by if there is one, else to read aloud. The longest one.

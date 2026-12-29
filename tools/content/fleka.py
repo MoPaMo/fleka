@@ -25,6 +25,7 @@ import pictures
 import stress
 import taps
 from meanings import MEANINGS, USED
+from phrases import GET_BY
 from story_tasks import STORY_TASKS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -166,7 +167,7 @@ ADJ_SWAP.update({"fem G": FEM_A, "neut, or fem G": MASC})
 
 # Past forms that aren't the infinitive without -ti plus -o and -la.
 PAST = {"jesti": ("jeo", "jela"), "ići": ("išao", "išla"), "peći": ("pekao", "pekla"), "rasti": ("rastao", "rasla"),
-        "vidjeti": ("vidio", "vidjela"), "željeti": ("želio", "željela"), "voljeti": ("volio", "voljela"),
+        "vidjeti": ("vidio", "vidjela"), "svidjeti": ("svidio", "svidjela"), "željeti": ("želio", "željela"), "voljeti": ("volio", "voljela"),
         "živjeti": ("živio", "živjela"), "boljeti": ("bolio", "boljela"), "razumjeti": ("razumio", "razumjela")}
 HE, SHE, IT, MEN, WOMEN = "past, he", "past, she", "past, it", "past, men or mixed", "past, women"
 ADJ_SWAP.update({HE: SHE, SHE: HE, IT: SHE, MEN: HE, WOMEN: MEN, "pres-3pl": "pres-3"})
@@ -873,13 +874,13 @@ def joined(num, s):
     """Every accepted way to say a joined sentence: each version of the first part with each of the second."""
     word, *parts = s["parts"]
     if not parts:
-        return alternatives.wider(alternatives.swaps(dedupe([s["hr"]] + s["alt"]), tag_of), s["en"])
+        return alternatives.wider(alternatives.swaps(dedupe([s["hr"]] + s["alt"] + alternatives.ALSO.get(s["hr"], [])), tag_of), s["en"])
     first, second = ([v for v in accepted(num, hr, en, ALTS.get(hr, []))[1] if "," not in v]
                      for hr, en in zip(parts, re.split(r"\b(?:but|because|or)\b", s["en"], maxsplit=1)))
     out = [f"{a[:-1]}{',' if w in ('ali', 'a') else ''} {w} {b}{s['hr'][-1]}"
            for w in JOIN_TWINS[word] for a in first for v in second for b in after_joiner(w, v)]
     assert s["hr"] in out, f"{s['hr']}: the parts give {out[:4]}"
-    return alternatives.wider(alternatives.swaps(dedupe([s["hr"]] + out + s["alt"]), tag_of), s["en"])
+    return alternatives.wider(alternatives.swaps(dedupe([s["hr"]] + out + s["alt"] + alternatives.ALSO.get(s["hr"], [])), tag_of), s["en"])
 
 
 def Q(prompt, options, answer, explain, en=None):
@@ -1241,6 +1242,56 @@ def accepted(num, hr, en, alt=(), plain=None, sense=None):
     return answers, dedupe(translations + without_li(hr, toks))
 
 
+def phrase_step(num, cid):
+    """The chapter's step of set phrases (phrases.py): its cards, its sentences and its exercises, kept apart from the
+    chapter's own, so that nothing else draws on them. Each bite: understand all four, put two together. Then type two and
+    say two."""
+    title, goal, bites = GET_BY[num]
+    point = f"{cid}.phrases"
+    sentences, teach, exercises, last = [], [], [], []
+    for bite, (text, four) in enumerate(bites, 1):
+        assert len(four) == 4, f"{cid}: four phrases a card"
+        first = len(sentences)
+        for hr, en, _ in four:
+            sentences.append({"id": f"{cid}.p{len(sentences) + 1}", "hr": hr, "en": en})
+        mine = sentences[first:]
+        lines = [text] if bite > 1 else [text, "Learn each one whole, as it is. The grammar inside comes later."]
+        teach.append({"title": title, "text": lines, "examples": [s["id"] for s in mine], **({"bite": bite} if bite > 1 else {})})
+
+        def item(k, kind, **more):
+            out = {"points": [point], "sentence": mine[k]["id"], "id": f"{mine[k]['id']}.{kind}", "kind": kind, **more,
+                   "explain": "A set phrase: learn it as it is."}
+            if bite > 1:
+                out["bite"] = bite
+            return out
+
+        def options(k, field, count):
+            others = shuffled([s[field] for i, s in enumerate(mine) if i != k], mine[k]["id"] + field)[:count - 1]
+            return shuffled([mine[k][field]] + others, mine[k]["id"] + field + "o")
+
+        def tiles(k):
+            own = words(mine[k]["hr"])
+            have = {w.lower() for w in own}
+            spare = dedupe([w for i, s in enumerate(mine) if i != k for w in words(s["hr"]) if w.lower() not in have])
+            return shuffled(own + shuffled(spare, mine[k]["id"] + "t")[:2], mine[k]["id"] + "b")
+
+        def right(k):
+            return [four[k][0], *four[k][2]]
+
+        for k in range(4):
+            if k % 2 == 0:
+                exercises.append(item(k, "meaning", prompt=mine[k]["hr"], options=options(k, "en", 4), answer=mine[k]["en"]))
+            else:
+                exercises.append(item(k, "pickSentence", en=mine[k]["en"], options=options(k, "hr", 3), answer=mine[k]["hr"]))
+        exercises.append(item(0, "build", en=mine[0]["en"], tiles=tiles(0), answers=[four[0][0]]))
+        exercises.append(item(2, "hear", tiles=tiles(2), answers=[four[2][0]]))
+        last.append((item(1, "translate", en=mine[1]["en"], answers=right(1)), item(3, "say", en=mine[3]["en"], answers=right(3))))
+    exercises += [typed for typed, _ in last] + [said for _, said in last]
+    rule = "A set phrase is learned whole."
+    return {"point": {"id": point, "title": title, "goal": goal, "rule": rule, "teach": teach},
+            "sentences": sentences, "exercises": exercises}
+
+
 def chapter(num, points, tip, sentences, story=None):
     meta = EC_INDEX[num]
     cid = f"ec{num:02d}"
@@ -1437,6 +1488,8 @@ def chapter(num, points, tip, sentences, story=None):
             if os.path.exists(os.path.join(PICTURES, f"{cid}-{part}.png")):
                 out["story"][part] = f"{cid}-{part}"
         add_story_tasks(out["story"], STORY_TASKS[num], cid)
+    if num in GET_BY:
+        out["phrases"] = phrase_step(num, cid)
     return out
 
 

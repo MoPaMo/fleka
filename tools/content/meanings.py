@@ -161,7 +161,7 @@ TEXT = """
 16 Ana se smije psu. | The dog is laughing at Ana. | Ana is helping the dog.
 16 Ana ide sestri. | Ana's sister is going to school. | Ana is waiting for her sister.
 16 Goran ide bratu. | Goran is looking for his brother. | Goran is writing to his brother.
-16 Ivan reže bratu kosu. | Ivan is washing his brother's hair. | Ivan's brother is cutting his hair.
+16 Ivan pere bratu kosu. | Ivan's brother is washing Ivan's hair. | Ivan is washing his own hair.
 16 Idem kući jer sam jako umoran. | I'm at home because I'm very tired. (a man speaking) | I'm going home because I'm very hungry. (a man speaking)
 16 Ana pere Goranu kosu. | Goran is washing Ana's hair. | Ana is cutting Goran's hair.
 17 Ana živi u velikoj kući. | Ana lives in a small house. | Ana lives in a big apartment.
@@ -201,7 +201,7 @@ TEXT = """
 18 To nije moj ključ, to je drugi ključ. | That's my key, that's not a different key. | That's not my key, that's your key.
 18 Ta mačka spava na ovom stolu. | This cat sleeps on that table. | That cat sleeps under this table.
 18 Tko je na ovoj slici? | What's in this picture? | Who's in that picture?
-18 Večeras želim pizzu. | I'd like a pizza tomorrow. | I'm cooking a pizza tonight.
+18 Večeras želim pizzu. | I want a pizza tomorrow. | I'm cooking a pizza tonight.
 19 Kako se zove tvoj pas? | What's your dog's name? (polite) | Where is your dog? (to a friend)
 19 Gdje je vaš auto? | Where is your car? (to a friend) | Where is our car? (polite)
 19 Vaša kuća je lijepa. | Your house is beautiful. (to a friend) | Your house is big. (polite)
@@ -284,7 +284,7 @@ TEXT = """
 22 Ne razumijem te. | You don't understand me. (to a friend) | I don't understand you. (polite)
 22 Ne razumijem pitanje. | She doesn't understand the question. | I don't understand the movie.
 22 Ana razumije njemački. | Ana speaks German. | Ana understands English.
-22 Ana mi reže kosu. | I'm cutting Ana's hair. | Ana is washing my hair.
+22 Ana mi pere kosu. | I'm washing Ana's hair. | Ana is waiting for me.
 22 Nema ga doma. | She isn't at home. | He is at home.
 22 Ne razumijemo ovaj film. | We don't like this movie. | I don't understand this movie.
 22 Razumijem hrvatski, ali ga ne govorim dobro. | I speak Croatian, but I don't understand it well. | I understand German, but I don't speak it well.
@@ -376,7 +376,7 @@ TEXT = """
 27 Anu boli glava. | Ana has a small head. | Ana's leg hurts.
 27 Gorana boli zub. | Goran has a new tooth. | Goran's leg hurts.
 27 Psa boli uho. | The dog has big ears. | The dog's leg hurts.
-27 Što te boli? | What do you need? (to a friend) | What hurts? (polite)
+27 Što Vas boli? | What do you need? (polite) | What hurts? (to a friend)
 27 Bole ju ruke. | Her hand hurts. | His hands hurt.
 27 Bole li te oči? | Do your ears hurt? (to a friend) | Do your eyes hurt? (polite)
 27 Moje oči su umorne. | My eyes are blue. | His eyes are tired.
@@ -417,7 +417,7 @@ TEXT = """
 28 Kome šalješ to pismo? | Who is sending you that letter? (to a friend) | Who are you writing that letter to? (to a friend)
 28 Čega se Fleka boji? | Who is afraid of Fleka? | What does Fleka like?
 28 Koga da čekamo? | Who is waiting for us? | Who should we call?
-28 Da ti pomažem? | Yes, I'm helping you. (to a friend) | Can you help me? (to a friend)
+28 Da ti pomognem? | Yes, I'm helping you. (to a friend) | Can you help me? (to a friend)
 28 Da čekamo ili da idemo doma? | Are we waiting, or are we at home? | Should we eat or go home?
 28 Čega se bojiš, psa ili mačke? | Who is afraid of you, the dog or the cat? (to a friend) | Who do you like, the dog or the cat? (to a friend)
 29 Restorani su puni. | The restaurants are empty. | The restaurant is full.
@@ -458,8 +458,8 @@ TEXT = """
 32 Sviđa li ti se Zagreb? | Do you live in Zagreb? (to a friend) | Does he like Zagreb? (to a friend)
 32 Sviđa li vam se soba? | Do you have a room? (polite) | Do you like the house? (polite)
 32 Ani se sviđaju ove hlače. | Ana is buying these trousers. | Ana likes these shoes.
-32 Sviđao mi se film. | I didn't like the movie. | I liked the song.
-32 Nije joj se sviđao koncert. | She liked the concert. | He didn't like the concert.
+32 Svidio mi se film. | I didn't like the movie. | I liked the song.
+32 Nije joj se svidio koncert. | She liked the concert. | He didn't like the concert.
 32 Sviđa mi se ova kava. | I like this beer. (your first sip) | I don't like this coffee. (your first sip)
 32 Ovdje mi se sviđa. | I don't like it here. | I like it there.
 32 Sviđa mi se na moru. | I liked it at the seaside. | I like it in the mountains.

@@ -155,12 +155,12 @@
   },
   {
    "id": "ec18.ovu",
-   "title": "I'd like this one: ovu, ovog",
+   "title": "I want this one: ovu, ovog",
    "rule": "In the accusative and DL, they change like adjectives: ovu kavu, ovog psa, u ovoj kući. željeti (želi) is to want: Želim ovu majicu.",
    "teach": [
     {
      "text": [
-      "**željeti (želi)** is *would like*. What you'd like is the object, so *this* takes the endings of the accusative: **-u** for feminine, **-og** for a man or an animal, and no change for things:"
+      "**željeti (želi)** is *to want*. What you want is the object, so *this* takes the endings of the accusative: **-u** for feminine, **-og** for a man or an animal, and no change for things:"
      ],
      "table": [
       [
@@ -178,13 +178,13 @@
      ],
      "question": {
       "prompt": "Želim ___ jaknu. (*jakna* is a jacket.)",
-      "en": "I'd like this jacket.",
+      "en": "I want this jacket.",
       "options": [
        "ova",
        "ovu"
       ],
       "answer": "ovu",
-      "explain": "What you'd like is the object: ov**u** jakn**u**, like crven**u** jabuk**u**."
+      "explain": "What you want is the object: ov**u** jakn**u**, like crven**u** jabuk**u**."
      }
     },
     {
@@ -296,7 +296,7 @@
    "to je introduces anything, without changing: To je pas. To je moja sestra. With people: To sam ja. To smo mi.",
    "ovaj, ova, ovo is this one here; taj, ta, to that one; onaj, ona, ono the one over there.",
    "They change like adjectives: ovu kavu, ovog psa, u ovoj kući, u ovom gradu.",
-   "još jedan is one more, drugi a different one. željeti (želi) is to want or would like.",
+   "još jedan is one more, drugi a different one. željeti (želi) is to want.",
    "večeras is tonight, jutros this morning, noćas in the night."
   ],
   "table": {
@@ -458,14 +458,14 @@
   {
    "id": "ec18.s19",
    "hr": "Želim ovu majicu.",
-   "en": "I'd like this T-shirt.",
-   "taps": "želim|želim|ovu|majicu"
+   "en": "I want this T-shirt.",
+   "taps": "|želim|ovu|majicu"
   },
   {
    "id": "ec18.s20",
    "hr": "Želim ovu jaknu.",
-   "en": "I'd like this jacket.",
-   "taps": "želim|želim|ovu|jaknu"
+   "en": "I want this jacket.",
+   "taps": "|želim|ovu|jaknu"
   },
   {
    "id": "ec18.s21",
@@ -518,8 +518,8 @@
   {
    "id": "ec18.s29",
    "hr": "Želim drugu kavu.",
-   "en": "I'd like a different coffee.",
-   "taps": "želim|želim||drugu|kavu"
+   "en": "I want a different coffee.",
+   "taps": "|želim||drugu|kavu"
   },
   {
    "id": "ec18.s30",
@@ -590,8 +590,8 @@
   {
    "id": "ec18.s41",
    "hr": "Goran želi onu crvenu jaknu.",
-   "en": "Goran would like that red jacket over there.",
-   "taps": "|želi|želi|onu|crvenu|jaknu||"
+   "en": "Goran wants that red jacket over there.",
+   "taps": "|želi|onu|crvenu|jaknu||"
   },
   {
    "id": "ec18.s42",
@@ -620,8 +620,8 @@
   {
    "id": "ec18.s46",
    "hr": "Večeras želim pizzu.",
-   "en": "I'd like a pizza tonight.",
-   "taps": "želim|želim||pizzu|večeras"
+   "en": "I want a pizza tonight.",
+   "taps": "|želim||pizzu|večeras"
   },
   {
    "id": "ec18.s48",
@@ -3767,11 +3767,11 @@
    "kind": "meaning",
    "prompt": "Želim ovu majicu.",
    "options": [
-    "I'd like that T-shirt over there.",
-    "I'd like this jacket.",
-    "I'd like this T-shirt."
+    "I want that T-shirt over there.",
+    "I want this jacket.",
+    "I want this T-shirt."
    ],
-   "answer": "I'd like this T-shirt.",
+   "answer": "I want this T-shirt.",
    "explain": "In the accusative and DL, they change like adjectives: ovu kavu, ovog psa, u ovoj kući. željeti (želi) is to want: Želim ovu majicu."
   },
   {
@@ -3782,7 +3782,7 @@
    "id": "ec18.s19.pick",
    "kind": "pickForm",
    "prompt": "Želim ___ majicu.",
-   "en": "I'd like this T-shirt.",
+   "en": "I want this T-shirt.",
    "options": [
     "ovo",
     "ova",
@@ -3798,7 +3798,7 @@
    "sentence": "ec18.s19",
    "id": "ec18.s19.which",
    "kind": "pickSentence",
-   "en": "I'd like this T-shirt.",
+   "en": "I want this T-shirt.",
    "options": [
     "Želim ova jaknu.",
     "Želim ovu jaknu.",
@@ -3816,7 +3816,7 @@
    "id": "ec18.s19.fill",
    "kind": "fill",
    "prompt": "Želim ___ majicu.",
-   "en": "I'd like this T-shirt.",
+   "en": "I want this T-shirt.",
    "hint": "ovaj (ova, ovo)",
    "answer": "ovu",
    "answers": [
@@ -3832,7 +3832,7 @@
    "id": "ec18.s19.spot",
    "kind": "spot",
    "prompt": "Želim ova majicu.",
-   "en": "I'd like this T-shirt.",
+   "en": "I want this T-shirt.",
    "tiles": [
     "Želim",
     "ova",
@@ -3851,7 +3851,7 @@
    "sentence": "ec18.s19",
    "id": "ec18.s19.build",
    "kind": "build",
-   "en": "I'd like this T-shirt.",
+   "en": "I want this T-shirt.",
    "tiles": [
     "ovu",
     "ova",
@@ -3890,14 +3890,16 @@
    "sentence": "ec18.s19",
    "id": "ec18.s19.translate",
    "kind": "translate",
-   "en": "I'd like this T-shirt.",
+   "en": "I want this T-shirt.",
    "answers": [
     "Želim ovu majicu.",
     "Ja želim ovu majicu.",
     "Želio bih ovu majicu.",
     "Željela bih ovu majicu.",
     "Htio bih ovu majicu.",
-    "Htjela bih ovu majicu."
+    "Htjela bih ovu majicu.",
+    "Hoću ovu majicu.",
+    "Ja hoću ovu majicu."
    ],
    "explain": "In the accusative and DL, they change like adjectives: ovu kavu, ovog psa, u ovoj kući. željeti (želi) is to want: Želim ovu majicu."
   },
@@ -3935,10 +3937,10 @@
    "prompt": "Želim ovu jaknu.",
    "options": [
     "I need this T-shirt.",
-    "I'd like this T-shirt.",
-    "I'd like this jacket."
+    "I want this T-shirt.",
+    "I want this jacket."
    ],
-   "answer": "I'd like this jacket.",
+   "answer": "I want this jacket.",
    "explain": "In the accusative and DL, they change like adjectives: ovu kavu, ovog psa, u ovoj kući. željeti (želi) is to want: Želim ovu majicu."
   },
   {
@@ -3949,7 +3951,7 @@
    "id": "ec18.s20.pick",
    "kind": "pickForm",
    "prompt": "Želim ___ jaknu.",
-   "en": "I'd like this jacket.",
+   "en": "I want this jacket.",
    "options": [
     "ova",
     "ovu"
@@ -3964,7 +3966,7 @@
    "sentence": "ec18.s20",
    "id": "ec18.s20.which",
    "kind": "pickSentence",
-   "en": "I'd like this jacket.",
+   "en": "I want this jacket.",
    "options": [
     "Želim ova jaknu.",
     "Želim ovu jaknu.",
@@ -3982,7 +3984,7 @@
    "id": "ec18.s20.fill",
    "kind": "fill",
    "prompt": "Želim ___ jaknu.",
-   "en": "I'd like this jacket.",
+   "en": "I want this jacket.",
    "hint": "ovaj (ova, ovo)",
    "answer": "ovu",
    "answers": [
@@ -3998,7 +4000,7 @@
    "id": "ec18.s20.spot",
    "kind": "spot",
    "prompt": "Želim ova jaknu.",
-   "en": "I'd like this jacket.",
+   "en": "I want this jacket.",
    "tiles": [
     "Želim",
     "ova",
@@ -4017,7 +4019,7 @@
    "sentence": "ec18.s20",
    "id": "ec18.s20.build",
    "kind": "build",
-   "en": "I'd like this jacket.",
+   "en": "I want this jacket.",
    "tiles": [
     "jaknu",
     "ova",
@@ -4056,14 +4058,16 @@
    "sentence": "ec18.s20",
    "id": "ec18.s20.translate",
    "kind": "translate",
-   "en": "I'd like this jacket.",
+   "en": "I want this jacket.",
    "answers": [
     "Želim ovu jaknu.",
     "Ja želim ovu jaknu.",
     "Želio bih ovu jaknu.",
     "Željela bih ovu jaknu.",
     "Htio bih ovu jaknu.",
-    "Htjela bih ovu jaknu."
+    "Htjela bih ovu jaknu.",
+    "Hoću ovu jaknu.",
+    "Ja hoću ovu jaknu."
    ],
    "explain": "In the accusative and DL, they change like adjectives: ovu kavu, ovog psa, u ovoj kući. željeti (želi) is to want: Želim ovu majicu."
   },
@@ -5467,12 +5471,12 @@
    "kind": "meaning",
    "prompt": "Želim drugu kavu.",
    "options": [
-    "I'd like one more coffee.",
-    "I'd like one more juice.",
-    "I'd like a different coffee.",
-    "I'd like a different juice."
+    "I want one more coffee.",
+    "I want one more wine.",
+    "I want a different coffee.",
+    "I want a different wine."
    ],
-   "answer": "I'd like a different coffee.",
+   "answer": "I want a different coffee.",
    "explain": "još jedan is one more, drugi a different one: Još jednu kavu, molim. Želim drugu kavu."
   },
   {
@@ -5483,7 +5487,7 @@
    "id": "ec18.s29.pick",
    "kind": "pickForm",
    "prompt": "Želim ___ kavu.",
-   "en": "I'd like a different coffee.",
+   "en": "I want a different coffee.",
    "options": [
     "drugu",
     "drugi",
@@ -5499,7 +5503,7 @@
    "sentence": "ec18.s29",
    "id": "ec18.s29.which",
    "kind": "pickSentence",
-   "en": "I'd like a different coffee.",
+   "en": "I want a different coffee.",
    "options": [
     "Želim drugu kavu.",
     "Trebam druga kavu.",
@@ -5517,7 +5521,7 @@
    "id": "ec18.s29.fill",
    "kind": "fill",
    "prompt": "Želim ___ kavu.",
-   "en": "I'd like a different coffee.",
+   "en": "I want a different coffee.",
    "hint": "drugi (druga, drugo)",
    "answer": "drugu",
    "answers": [
@@ -5533,7 +5537,7 @@
    "id": "ec18.s29.spot",
    "kind": "spot",
    "prompt": "Želim druga kavu.",
-   "en": "I'd like a different coffee.",
+   "en": "I want a different coffee.",
    "tiles": [
     "Želim",
     "druga",
@@ -5552,7 +5556,7 @@
    "sentence": "ec18.s29",
    "id": "ec18.s29.build",
    "kind": "build",
-   "en": "I'd like a different coffee.",
+   "en": "I want a different coffee.",
    "tiles": [
     "kavu",
     "druga",
@@ -5591,14 +5595,16 @@
    "sentence": "ec18.s29",
    "id": "ec18.s29.translate",
    "kind": "translate",
-   "en": "I'd like a different coffee.",
+   "en": "I want a different coffee.",
    "answers": [
     "Želim drugu kavu.",
     "Ja želim drugu kavu.",
     "Želio bih drugu kavu.",
     "Željela bih drugu kavu.",
     "Htio bih drugu kavu.",
-    "Htjela bih drugu kavu."
+    "Htjela bih drugu kavu.",
+    "Hoću drugu kavu.",
+    "Ja hoću drugu kavu."
    ],
    "explain": "još jedan is one more, drugi a different one: Još jednu kavu, molim. Želim drugu kavu."
   },
@@ -7246,12 +7252,12 @@
    "kind": "meaning",
    "prompt": "Goran želi onu crvenu jaknu.",
    "options": [
-    "Goran would like that red jacket over there.",
-    "Goran would like this green jacket.",
-    "Goran would like this red jacket.",
-    "Goran would like that green jacket over there."
+    "Goran wants that red jacket over there.",
+    "Goran wants this green jacket.",
+    "Goran wants this red jacket.",
+    "Goran wants that green jacket over there."
    ],
-   "answer": "Goran would like that red jacket over there.",
+   "answer": "Goran wants that red jacket over there.",
    "explain": "In the accusative and DL, they change like adjectives: ovu kavu, ovog psa, u ovoj kući. željeti (želi) is to want: Želim ovu majicu."
   },
   {
@@ -7263,7 +7269,7 @@
    "id": "ec18.s41.pick",
    "kind": "pickForm",
    "prompt": "Goran želi ___ crvenu jaknu.",
-   "en": "Goran would like that red jacket over there.",
+   "en": "Goran wants that red jacket over there.",
    "options": [
     "onaj",
     "onu",
@@ -7280,7 +7286,7 @@
    "extra": true,
    "id": "ec18.s41.which",
    "kind": "pickSentence",
-   "en": "Goran would like that red jacket over there.",
+   "en": "Goran wants that red jacket over there.",
    "options": [
     "Goran treba onu crvenu jaknu.",
     "Goran želi onaj crvenu jaknu.",
@@ -7299,7 +7305,7 @@
    "id": "ec18.s41.fill",
    "kind": "fill",
    "prompt": "Goran želi ___ crvenu jaknu.",
-   "en": "Goran would like that red jacket over there.",
+   "en": "Goran wants that red jacket over there.",
    "hint": "onaj (ona, ono)",
    "answer": "onu",
    "answers": [
@@ -7316,7 +7322,7 @@
    "id": "ec18.s41.spot",
    "kind": "spot",
    "prompt": "Goran želi onaj crvenu jaknu.",
-   "en": "Goran would like that red jacket over there.",
+   "en": "Goran wants that red jacket over there.",
    "tiles": [
     "Goran",
     "želi",
@@ -7338,7 +7344,7 @@
    "extra": true,
    "id": "ec18.s41.build",
    "kind": "build",
-   "en": "Goran would like that red jacket over there.",
+   "en": "Goran wants that red jacket over there.",
    "tiles": [
     "crvenu",
     "želi",
@@ -7383,11 +7389,12 @@
    "extra": true,
    "id": "ec18.s41.translate",
    "kind": "translate",
-   "en": "Goran would like that red jacket over there.",
+   "en": "Goran wants that red jacket over there.",
    "answers": [
     "Goran želi onu crvenu jaknu.",
     "Goran bi želio onu crvenu jaknu.",
-    "Goran bi htio onu crvenu jaknu."
+    "Goran bi htio onu crvenu jaknu.",
+    "Goran hoće onu crvenu jaknu."
    ],
    "explain": "In the accusative and DL, they change like adjectives: ovu kavu, ovog psa, u ovoj kući. željeti (želi) is to want: Želim ovu majicu."
   },
@@ -8120,11 +8127,11 @@
    "prompt": "Večeras želim pizzu.",
    "options": [
     "I'm cooking a pizza tonight.",
-    "I'd like a pizza tomorrow.",
-    "I'd like a pizza tonight.",
+    "I want a pizza tomorrow.",
+    "I want a pizza tonight.",
     "I'm cooking a pizza tomorrow."
    ],
-   "answer": "I'd like a pizza tonight.",
+   "answer": "I want a pizza tonight.",
    "explain": "večeras is this evening, jutros this morning, noćas during the night. They need no little word."
   },
   {
@@ -8136,7 +8143,7 @@
    "extra": true,
    "id": "ec18.s46.which",
    "kind": "pickSentence",
-   "en": "I'd like a pizza tonight.",
+   "en": "I want a pizza tonight.",
    "options": [
     "Jutros želi pizzu.",
     "Večeras želi pizzu.",
@@ -8155,7 +8162,7 @@
    "extra": true,
    "id": "ec18.s46.build",
    "kind": "build",
-   "en": "I'd like a pizza tonight.",
+   "en": "I want a pizza tonight.",
    "tiles": [
     "pizza",
     "želim",
@@ -8199,7 +8206,7 @@
    "extra": true,
    "id": "ec18.s46.translate",
    "kind": "translate",
-   "en": "I'd like a pizza tonight.",
+   "en": "I want a pizza tonight.",
    "answers": [
     "Večeras želim pizzu.",
     "Želim večeras pizzu.",
@@ -8208,7 +8215,11 @@
     "Želio bih večeras pizzu.",
     "Željela bih večeras pizzu.",
     "Htio bih večeras pizzu.",
-    "Htjela bih večeras pizzu."
+    "Htjela bih večeras pizzu.",
+    "Večeras hoću pizzu.",
+    "Hoću večeras pizzu.",
+    "Ja večeras hoću pizzu.",
+    "Ja hoću večeras pizzu."
    ],
    "explain": "večeras is this evening, jutros this morning, noćas during the night. They need no little word."
   },
@@ -8695,7 +8706,8 @@
    "hint": "onaj (ona, ono)",
    "answer": "onu",
    "answers": [
-    "Što želiš, ovu majicu ili onu?"
+    "Što želiš, ovu majicu ili onu?",
+    "Što želiš, ovu majicu ili tu?"
    ],
    "explain": "**ili** is *or*."
   },
@@ -8719,7 +8731,8 @@
    ],
    "answer": "ona",
    "answers": [
-    "Što želiš, ovu majicu ili onu?"
+    "Što želiš, ovu majicu ili onu?",
+    "Što želiš, ovu majicu ili tu?"
    ],
    "explain": "**ili** is *or*."
   },
@@ -8779,9 +8792,13 @@
    "en": "What do you want, this T-shirt or that one? (to a friend)",
    "answers": [
     "Što želiš, ovu majicu ili onu?",
+    "Što želiš, ovu majicu ili tu?",
     "Šta želiš, ovu majicu ili onu?",
+    "Šta želiš, ovu majicu ili tu?",
     "Što hoćeš, ovu majicu ili onu?",
-    "Šta hoćeš, ovu majicu ili onu?"
+    "Što hoćeš, ovu majicu ili tu?",
+    "Šta hoćeš, ovu majicu ili onu?",
+    "Šta hoćeš, ovu majicu ili tu?"
    ],
    "explain": "**ili** is *or*."
   },

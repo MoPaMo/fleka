@@ -279,6 +279,8 @@ final class ContentTests: XCTestCase {
             for (index, step) in steps.enumerated() {
                 // Reviews draw on earlier chapters: see CurriculumTests.
                 if case .review = step { continue }
+                // Set phrases are learned whole: see ProgressTests.
+                if case .phrases = step { continue }
                 let lesson = LessonPlanner.lesson(chapter: chapter, step: index, seed: 42, vocabulary: vocabulary)
                 if step.isOptional {
                     XCTAssertTrue(lesson.isEmpty)

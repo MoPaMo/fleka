@@ -1,11 +1,20 @@
 """EC 28: who, what and what for: tko je, koga, kome, čega; što to; what should I."""
-from fleka import J, LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, forms, means, new_verbs, senses, show
+from fleka import J, LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, forms, means, new_verbs, senses, show, verbs
 
 new_verbs("""
 događati
 pitati
 """)
+# The finished verbs that da asks with. pomoći² so that the verb and the noun pomoći stay apart.
+verbs("""
+doći dođe
+skuhati skuha
+""")
+LEX["pomoći²"] = [["pomognem", "pres-1"], ["pomogneš", "pres-2"]]
 means("""
+doći: to come (once)
+skuhati: to cook (until it's ready)
+pomoći²: to help (once)
 čega: what (genitive)
 događati: to happen
 pitati: to ask
@@ -64,8 +73,8 @@ CH = chapter(28, [
         table=[["Što kuham?", "What am I cooking?"], ["Što **da** kuham?", "What should I cook?"]],
         q=Q("*Where should we go?*", ["Kamo da idemo?", "Kamo idemo?"], "Kamo da idemo?", "Without da, you'd ask where you are going. With it, you ask for advice.")),
       BITE,
-      T("For a yes-or-no question, **da** comes first: **Da dolazim sutra?** Should I come tomorrow? This da doesn't mean *yes* here, it only asks for advice.",
-        q=Q("*Da kuham kavu?*", ["Should I make coffee?", "Yes, I'm making coffee."], "Should I make coffee?", "No comma after da, and a question mark: should I?")),
+      T("For a yes-or-no question, **da** comes first: **Da dođem sutra?** Should I come tomorrow? This da doesn't mean *yes* here, it only asks for advice. For something done once, Croatian takes a finished verb: **dođem** (I come), **skuham** (I cook), **pomognem** (I help).",
+        q=Q("*Da skuham kavu?*", ["Should I make coffee?", "Yes, I'm making coffee."], "Should I make coffee?", "No comma after da, and a question mark: should I?")),
       goal="Ask for advice"),
 ], {
     "title": "Who and what",
@@ -117,9 +126,9 @@ CH = chapter(28, [
     S("Kamo da idemo?", "Where should we go?", "should", pick=("da", ["da", "li", "se"]), mean=["Where are we going?"], sense=SHOULD),
     S("Što da radim?", "What should I do?", "should", pick=("radim", ["radim", "raditi", "radio"]), mean=["What am I doing?"], sense=SHOULD),
     S("Koga da pitam?", "Who should I ask?", "should", pick=("Koga", ["Koga", "Kome", "Tko"]), mean=["Who is asking me?"], sense=SHOULD),
-    S("Da dolazim sutra?", "Should I come tomorrow?", "should", bite=2, pick=("dolazim", ["dolazim", "dolaziti", "dolaziš"]), mean=["Yes, I'm coming tomorrow."], alt=["Da dođem sutra?", "Trebam li doći sutra?"], sense=SHOULD),
+    S("Da dođem sutra?", "Should I come tomorrow?", "should", bite=2, pick=("dođem", ["dođem", "doći", "dođeš"]), mean=["Yes, I'm coming tomorrow."], alt=["Da dolazim sutra?", "Trebam li doći sutra?"], sense=SHOULD),
     S("Da čekamo?", "Should we wait?", "should", bite=2, pick=("čekamo", ["čekamo", "čekati", "čekam"]), mean=["Yes, we're waiting."], wrong=["čekam", "li"], alt=["Trebamo li čekati?"], sense=SHOULD),
-    S("Da kuham kavu?", "Should I make coffee?", "should", bite=2, pick=("Da", ["Da", "Li", "Je"]), mean=["Yes, I'm making coffee."], alt=["Da skuham kavu?", "Trebam li kuhati kavu?"], sense=SHOULD),
+    S("Da skuham kavu?", "Should I make coffee?", "should", bite=2, pick=("Da", ["Da", "Li", "Je"]), mean=["Yes, I'm making coffee."], alt=["Da kuham kavu?", "Trebam li kuhati kavu?", "Trebam li skuhati kavu?"], sense=SHOULD),
     # Practice
     X("Tko ti je pomagao?", "Who was helping you? (to a friend)", "who-did", pick=("ti", ["ti", "te"]), mean=["Who were you helping? (to a man)"]),
     X("Tko nije spavao?", "Who didn't sleep?", "who-did", pick=("spavao", ["spavao", "spavala"]), mean=["Who isn't sleeping?"]),
@@ -127,9 +136,9 @@ CH = chapter(28, [
     X("Kome šalješ to pismo?", "Who are you sending that letter to? (to a friend)", "whom", pick=("Kome", ["Kome", "Koga"]), mean=["Who is sending you that letter? (to a friend)"]),
     X("Čega se Fleka boji?", "What is Fleka afraid of?", "of-what", pick=("Čega", ["Čega", "Što"]), mean=["Who is afraid of Fleka?"], alt=["Čega se boji Fleka?"]),
     X("Što se događa vani?", "What's happening outside?", "now", bite=2, pick=("vani", ["vani", "van"]), mean=["Who's outside?"], alt=["Što se vani događa?"]),
-    X("Što da ti kuham za ručak?", "What should I cook you for lunch? (to a friend)", "should", pick=("ti", ["ti", "te"]), mean=["What are you cooking me for lunch? (to a friend)"], sense=SHOULD),
+    X("Što da ti skuham za ručak?", "What should I cook you for lunch? (to a friend)", "should", pick=("ti", ["ti", "te"]), mean=["What are you cooking me for lunch? (to a friend)"], sense=SHOULD),
     X("Koga da čekamo?", "Who should we wait for?", "should", pick=("Koga", ["Koga", "Tko"]), mean=["Who is waiting for us?"], sense=SHOULD),
-    X("Da ti pomažem?", "Should I help you? (to a friend)", "should", bite=2, pick=("ti", ["ti", "te"]), mean=["Yes, I'm helping you. (to a friend)"], alt=["Da ti pomognem?"], wrong=["te", "pomažeš"], sense=SHOULD),
+    X("Da ti pomognem?", "Should I help you? (to a friend)", "should", bite=2, pick=("ti", ["ti", "te"]), mean=["Yes, I'm helping you. (to a friend)"], alt=["Da ti pomažem?"], wrong=["te", "pomogneš"], sense=SHOULD),
     # Two sentences in one
     J("Što da kuham, juhu ili ribu?", "What should I cook, soup or fish?", "should", pick=("kuham", ["kuham", "kuhati", "kuha"]), alt=["Što da kuham, ribu ili juhu?", "Što da skuham, juhu ili ribu?"], mean=["What am I cooking, soup or fish?"], sense=SHOULD),
     J("Da čekamo ili da idemo doma?", "Should we wait or go home?", "should", bite=2, pick=("idemo", ["idemo", "ići", "idem"]), alt=["Da čekamo ili idemo doma?", "Da čekamo ili da idemo kući?", "Da idemo doma ili da čekamo?"], mean=["Are we waiting, or are we at home?"], sense=SHOULD),

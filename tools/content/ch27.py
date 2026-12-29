@@ -57,7 +57,7 @@ CH = chapter(27, [
       BITE,
       T("A name stands in the accusative too, and it usually comes first: **Anu** boli glava. Ana has a headache.",
         q=Q("*Grandma's leg hurts.* ___ boli noga.", ["Baku", "Baki"], "Baku", "Grandma is the object, so it's the accusative: bak**u**. *Baki* is DL, for feelings, as in Baki je hladno.")),
-      T("The doctor asks **Što te boli?** What hurts? You answer with the part: Zub (tooth), koljeno (knee), trbuh (stomach).",
+      T("To an adult, a doctor says **Što Vas boli?** What hurts? (To a friend or a child: *Što te boli?*) You answer with the part: Zub (tooth), koljeno (knee), trbuh (stomach).",
         q=Q("*Gorana boli zub.* Who should see the dentist?", ["Goran", "Gorana, a woman"], "Goran", "Goran**a** is Goran as the object.")),
       goal="See a doctor"),
     P("pairs", "Eyes, ears, and a plural back", "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural.",
@@ -116,7 +116,7 @@ CH = chapter(27, [
     S("Baku boli koljeno.", "Grandma's knee hurts.", "hurt", bite=2, pick=("Baku", ["Baku", "Baki", "Baka"]), mean=["Grandma's hand hurts."]),
     S("Gorana boli zub.", "Goran's tooth hurts.", "hurt", bite=2, pick=("Gorana", ["Gorana", "Goran", "Goranu"]), mean=["Goran has a new tooth."]),
     S("Psa boli uho.", "The dog's ear hurts.", "hurt", bite=2, pick=("Psa", ["Psa", "Pas", "Psu"]), mean=["The dog has big ears."]),
-    S("Što te boli?", "What hurts? (to a friend)", "hurt", bite=2, pick=("te", ["te", "ti", "se"]), alt=["Gdje te boli?"], mean=["What do you need? (to a friend)"],
+    S("Što Vas boli?", "What hurts? (polite)", "hurt", bite=2, pick=("Vas", ["Vas", "Vam", "se"]), alt=["Gdje Vas boli?"], mean=["What do you need? (polite)"],
       ask=[("Choose the answer.", ["Trbuh.", "Trbuha."], "Trbuh.", "The part that hurts is the subject: Boli me trbuh.")]),
     # Pairs
     S("Bole me noge.", "My legs hurt.", "pairs", pick=("Bole", ["Bole", "Boli", "Bolim"]), mean=["My leg hurts."], alt=["Noge me bole."]),

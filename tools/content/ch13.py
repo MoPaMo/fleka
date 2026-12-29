@@ -78,7 +78,7 @@ umorne > gladne
 
 CH = chapter(13, [
     P("me-te", "Me, you, us", "me, te, nas, vas are the accusative of ja, ti, mi, vi. They go second: Ana me čeka. ne and its verb count as one word: Ne vidim te.",
-      T("When you're the object, *I* turns into *me*. Croatian does the same: ja becomes **me**, ti becomes **te**. These are little words like se, so they go **second**:",
+      T("When you're the object, *I* turns into *me*. Croatian does the same: ja becomes **me**, ti becomes **te**. These are little words like se, so they go **second**. Words that belong together count as one, as in *Mala sestra me čeka* (my little sister is waiting for me):",
         table=[["Ana **me** čeka.", "Ana is waiting for me."], ["Ana **te** čeka.", "Ana is waiting for you."]],
         de="me is **mich**, te is **dich**.",
         q=Q("Where do me and te stand?", ["second, like se", "at the end, like in English"], "second, like se",
@@ -172,7 +172,7 @@ CH = chapter(13, [
     S("Čitam ju.", "I'm reading it. (the book)", "ga-ju", bite=2, pick=("ju", ["ju", "ga"]), alt=["Čitam je."], wrong=["ga", "Čita"],
       why="knjiga is feminine, so *it* is ju."),
     S("Gledam ga.", "I'm watching it. (the movie)", "ga-ju", bite=2, pick=("ga", ["ga", "ju"]), wrong=["ju", "Gleda"], why="film is masculine, so *it* is ga."),
-    S("Pijem ga.", "I'm drinking it. (the beer)", "ga-ju", bite=2, pick=("ga", ["ga", "ju"]), wrong=["ju", "Pije"], why="pivo is neuter, and neuter shares ga with masculine."),
+    S("Pijem ga.", "I'm drinking it. (the beer)", "ga-ju", bite=2, mean=("I'm drinking it. (the water)", "I'm drinking it. (the coffee)"), pick=("ga", ["ga", "ju"]), wrong=["ju", "Pije"], why="pivo is neuter, and neuter shares ga with masculine."),
     S("Jedem ju.", "I'm eating it. (the pizza)", "ga-ju", bite=2, pick=("ju", ["ju", "ga"]), alt=["Jedem je."], wrong=["ga", "Jede"], why="pizza is feminine, so *it* is ju."),
     # To be
     S("Ja sam student.", "I'm a student. (a man)", "biti", pick=("sam", ["sam", "si", "je"]), alt=["Student sam."], wrong=["si"], mean=["You're a student. (to a man)"]),

@@ -215,7 +215,7 @@ CH = chapter(19, [
     X("Trebam vašu adresu.", "I need your address. (polite)", "change", pick=("vašu", ["vašu", "vaša", "vašoj"]), alt=["Treba mi vaša adresa."], mean=["I need your address. (to a friend)"]),
     X("Goranov brat je sličan Goranu.", "Goran's brother is like Goran.", "anin", bite=2, pick=("Goranov", ["Goranov", "Goranova"]), mean=["Goran is waiting for his brother."]),
     # Two sentences in one
-    J("Njegov auto je spor, ali brzo vozi.", "His car is slow, but he drives fast.", "his-her", "Njegov auto je spor.", "Brzo vozi.", pick=("Njegov", ["Njegov", "Njezin", "Njegova"]), mean=["Her car is slow, but she drives fast."]),
+    J("Njegov auto je spor, ali on brzo vozi.", "His car is slow, but he drives fast.", "his-her", "Njegov auto je spor.", "On brzo vozi.", pick=("Njegov", ["Njegov", "Njezin", "Njegova"]), mean=["Her car is slow, but she drives fast."]),
     J("Naš susjed ne spava jer naš pas pjeva.", "Our neighbour isn't asleep because our dog is singing.", "your-our", "Naš susjed ne spava.", "Naš pas pjeva.", pick=("jer", ["jer", "ali", "ili"]), mean=["Our dog isn't asleep because our neighbour is singing."]),
     J("Tvoj brat je visok, a moj je jak.", "Your brother is tall, but mine is strong. (to a friend)", "your-our", "Tvoj brat je visok.", "Moj je jak.", pick=("Tvoj", ["Tvoj", "Tvoja", "Vaš"]), mean=["Your brother is strong, but mine is tall. (to a friend)"]),
 ], Story("Čiji je Fleka?", "Whose dog is Fleka?",

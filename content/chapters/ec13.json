@@ -13,7 +13,7 @@
    "teach": [
     {
      "text": [
-      "When you're the object, *I* turns into *me*. Croatian does the same: ja becomes **me**, ti becomes **te**. These are little words like se, so they go **second**:"
+      "When you're the object, *I* turns into *me*. Croatian does the same: ja becomes **me**, ti becomes **te**. These are little words like se, so they go **second**. Words that belong together count as one, as in *Mala sestra me čeka* (my little sister is waiting for me):"
      ],
      "table": [
       [
@@ -2811,7 +2811,7 @@
    "prompt": "Pijem ga.",
    "options": [
     "I'm drinking it. (the water)",
-    "I'm drinking it. (the tea)",
+    "I'm drinking it. (the coffee)",
     "I'm drinking it. (the beer)"
    ],
    "answer": "I'm drinking it. (the beer)",
@@ -10241,5 +10241,360 @@
     "Ručak je gotov!"
    ]
   }
+ },
+ "phrases": {
+  "point": {
+   "id": "ec13.phrases",
+   "title": "About you, and slow down",
+   "goal": "Say who you are and ask people to slow down.",
+   "rule": "A set phrase is learned whole.",
+   "teach": [
+    {
+     "title": "About you, and slow down",
+     "text": [
+      "About you.",
+      "Learn each one whole, as it is. The grammar inside comes later."
+     ],
+     "examples": [
+      "ec13.p1",
+      "ec13.p2",
+      "ec13.p3",
+      "ec13.p4"
+     ]
+    },
+    {
+     "title": "About you, and slow down",
+     "text": [
+      "When it goes too fast."
+     ],
+     "examples": [
+      "ec13.p5",
+      "ec13.p6",
+      "ec13.p7",
+      "ec13.p8"
+     ],
+     "bite": 2
+    }
+   ]
+  },
+  "sentences": [
+   {
+    "id": "ec13.p1",
+    "hr": "Imam dvadeset godina.",
+    "en": "I'm twenty years old."
+   },
+   {
+    "id": "ec13.p2",
+    "hr": "Studiram medicinu.",
+    "en": "I'm studying medicine."
+   },
+   {
+    "id": "ec13.p3",
+    "hr": "Nisam odavde.",
+    "en": "I'm not from here."
+   },
+   {
+    "id": "ec13.p4",
+    "hr": "Govorim malo hrvatski.",
+    "en": "I speak a little Croatian."
+   },
+   {
+    "id": "ec13.p5",
+    "hr": "Možete li govoriti sporije?",
+    "en": "Could you speak more slowly?"
+   },
+   {
+    "id": "ec13.p6",
+    "hr": "Ne razumijem.",
+    "en": "I don't understand."
+   },
+   {
+    "id": "ec13.p7",
+    "hr": "Kako se to piše?",
+    "en": "How do you spell that?"
+   },
+   {
+    "id": "ec13.p8",
+    "hr": "Možete li ponoviti?",
+    "en": "Could you say that again?"
+   }
+  ],
+  "exercises": [
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p1",
+    "id": "ec13.p1.meaning",
+    "kind": "meaning",
+    "prompt": "Imam dvadeset godina.",
+    "options": [
+     "I'm studying medicine.",
+     "I'm not from here.",
+     "I speak a little Croatian.",
+     "I'm twenty years old."
+    ],
+    "answer": "I'm twenty years old.",
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p2",
+    "id": "ec13.p2.pickSentence",
+    "kind": "pickSentence",
+    "en": "I'm studying medicine.",
+    "options": [
+     "Studiram medicinu.",
+     "Imam dvadeset godina.",
+     "Govorim malo hrvatski."
+    ],
+    "answer": "Studiram medicinu.",
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p3",
+    "id": "ec13.p3.meaning",
+    "kind": "meaning",
+    "prompt": "Nisam odavde.",
+    "options": [
+     "I'm not from here.",
+     "I speak a little Croatian.",
+     "I'm studying medicine.",
+     "I'm twenty years old."
+    ],
+    "answer": "I'm not from here.",
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p4",
+    "id": "ec13.p4.pickSentence",
+    "kind": "pickSentence",
+    "en": "I speak a little Croatian.",
+    "options": [
+     "Govorim malo hrvatski.",
+     "Studiram medicinu.",
+     "Imam dvadeset godina."
+    ],
+    "answer": "Govorim malo hrvatski.",
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p1",
+    "id": "ec13.p1.build",
+    "kind": "build",
+    "en": "I'm twenty years old.",
+    "tiles": [
+     "godina",
+     "Studiram",
+     "dvadeset",
+     "Imam",
+     "malo"
+    ],
+    "answers": [
+     "Imam dvadeset godina."
+    ],
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p3",
+    "id": "ec13.p3.hear",
+    "kind": "hear",
+    "tiles": [
+     "Nisam",
+     "odavde",
+     "Studiram",
+     "malo"
+    ],
+    "answers": [
+     "Nisam odavde."
+    ],
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p5",
+    "id": "ec13.p5.meaning",
+    "kind": "meaning",
+    "prompt": "Možete li govoriti sporije?",
+    "options": [
+     "Could you say that again?",
+     "How do you spell that?",
+     "Could you speak more slowly?",
+     "I don't understand."
+    ],
+    "answer": "Could you speak more slowly?",
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p6",
+    "id": "ec13.p6.pickSentence",
+    "kind": "pickSentence",
+    "en": "I don't understand.",
+    "options": [
+     "Možete li ponoviti?",
+     "Ne razumijem.",
+     "Možete li govoriti sporije?"
+    ],
+    "answer": "Ne razumijem.",
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p7",
+    "id": "ec13.p7.meaning",
+    "kind": "meaning",
+    "prompt": "Kako se to piše?",
+    "options": [
+     "Could you speak more slowly?",
+     "I don't understand.",
+     "Could you say that again?",
+     "How do you spell that?"
+    ],
+    "answer": "How do you spell that?",
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p8",
+    "id": "ec13.p8.pickSentence",
+    "kind": "pickSentence",
+    "en": "Could you say that again?",
+    "options": [
+     "Kako se to piše?",
+     "Ne razumijem.",
+     "Možete li ponoviti?"
+    ],
+    "answer": "Možete li ponoviti?",
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p5",
+    "id": "ec13.p5.build",
+    "kind": "build",
+    "en": "Could you speak more slowly?",
+    "tiles": [
+     "piše",
+     "Možete",
+     "Ne",
+     "govoriti",
+     "sporije",
+     "li"
+    ],
+    "answers": [
+     "Možete li govoriti sporije?"
+    ],
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p7",
+    "id": "ec13.p7.hear",
+    "kind": "hear",
+    "tiles": [
+     "Možete",
+     "to",
+     "se",
+     "piše",
+     "ponoviti",
+     "Kako"
+    ],
+    "answers": [
+     "Kako se to piše?"
+    ],
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p2",
+    "id": "ec13.p2.translate",
+    "kind": "translate",
+    "en": "I'm studying medicine.",
+    "answers": [
+     "Studiram medicinu.",
+     "Ja studiram medicinu."
+    ],
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p6",
+    "id": "ec13.p6.translate",
+    "kind": "translate",
+    "en": "I don't understand.",
+    "answers": [
+     "Ne razumijem.",
+     "Ja ne razumijem."
+    ],
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p4",
+    "id": "ec13.p4.say",
+    "kind": "say",
+    "en": "I speak a little Croatian.",
+    "answers": [
+     "Govorim malo hrvatski.",
+     "Malo govorim hrvatski."
+    ],
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec13.phrases"
+    ],
+    "sentence": "ec13.p8",
+    "id": "ec13.p8.say",
+    "kind": "say",
+    "en": "Could you say that again?",
+    "answers": [
+     "Možete li ponoviti?",
+     "Možete li to ponoviti?"
+    ],
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   }
+  ]
  }
 }

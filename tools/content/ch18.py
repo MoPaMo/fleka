@@ -1,4 +1,4 @@
-"""EC 18: that's ..., this and that, another one, I'd like, and tonight."""
+"""EC 18: that's ..., this and that, another one, I want, and tonight."""
 from fleka import (J, LEX, BITE, L, P, Q, S, Story, T, X, adj, chapter, decoys, means, noun_a, phrases, show, verbs)
 
 noun_a("jakna", "jaknu", "jakne", "jakni")
@@ -76,10 +76,10 @@ CH = chapter(18, [
         de="dieser hier, der da, der da drüben.",
         q=Q("A car at the far end of the street:", ["onaj auto", "ovaj auto"], "onaj auto", "Far from you and me: onaj. For the feminine, it's ona.")),
       goal="Point things out"),
-    P("ovu", "I'd like this one: ovu, ovog", "In the accusative and DL, they change like adjectives: ovu kavu, ovog psa, u ovoj kući. željeti (želi) is to want: Želim ovu majicu.",
-      T("**željeti (želi)** is *would like*. What you'd like is the object, so *this* takes the endings of the accusative: **-u** for feminine, **-og** for a man or an animal, and no change for things:",
+    P("ovu", "I want this one: ovu, ovog", "In the accusative and DL, they change like adjectives: ovu kavu, ovog psa, u ovoj kući. željeti (želi) is to want: Želim ovu majicu.",
+      T("**željeti (želi)** is *to want*. What you want is the object, so *this* takes the endings of the accusative: **-u** for feminine, **-og** for a man or an animal, and no change for things:",
         table=[["ov**a** majica", "Želim ov**u** majic**u**."], ["ov**aj** pas", "Vidim ov**og** ps**a**."], ["ov**aj** film", "Gledam ov**aj** film."]],
-        q=Q("Želim ___ jaknu. (*jakna* is a jacket.)", ["ovu", "ova"], "ovu", "What you'd like is the object: ov**u** jakn**u**, like crven**u** jabuk**u**.", en="I'd like this jacket.")),
+        q=Q("Želim ___ jaknu. (*jakna* is a jacket.)", ["ovu", "ova"], "ovu", "What you want is the object: ov**u** jakn**u**, like crven**u** jabuk**u**.", en="I want this jacket.")),
       BITE,
       T("In DL, *this* has the same endings as velikoj and velikom. It's **ovoj** for feminine, and **ovom** for the others:",
         table=[["ova kuća", "u ov**oj** kuć**i**"], ["ovaj grad", "u ov**om** grad**u**"]],
@@ -104,7 +104,7 @@ CH = chapter(18, [
         "to je introduces anything, without changing: To je pas. To je moja sestra. With people: To sam ja. To smo mi.",
         "ovaj, ova, ovo is this one here; taj, ta, to that one; onaj, ona, ono the one over there.",
         "They change like adjectives: ovu kavu, ovog psa, u ovoj kući, u ovom gradu.",
-        "još jedan is one more, drugi a different one. željeti (želi) is to want or would like.",
+        "još jedan is one more, drugi a different one. željeti (želi) is to want.",
         "večeras is tonight, jutros this morning, noćas in the night.",
     ],
     "table": {"head": ["", "Masculine", "Feminine", "Neuter"], "rows": [
@@ -138,8 +138,8 @@ CH = chapter(18, [
     S("Onaj hotel je preskup.", "That hotel over there is too expensive.", "ovaj", bite=2, pick=("Onaj", ["Onaj", "Ona", "Ono"]), alt=["Onaj je hotel preskup."],
       mean=["This hotel here is too expensive."]),
     # As objects
-    S("Želim ovu majicu.", "I'd like this T-shirt.", "ovu", pick=("ovu", ["ovu", "ova", "ovo"]), mean=["I'd like that T-shirt over there."]),
-    S("Želim ovu jaknu.", "I'd like this jacket.", "ovu", pick=("ovu", ["ovu", "ova"]), mean=["I need this T-shirt."]),
+    S("Želim ovu majicu.", "I want this T-shirt.", "ovu", pick=("ovu", ["ovu", "ova", "ovo"]), mean=["I want that T-shirt over there."]),
+    S("Želim ovu jaknu.", "I want this jacket.", "ovu", pick=("ovu", ["ovu", "ova"]), mean=["I need this T-shirt."]),
     S("Poznajem ovog psa.", "I know this dog.", "ovu", pick=("ovog", ["ovog", "ovaj", "ovom"]), mean=["This dog knows me."]),
     S("Ana čita ovu knjigu.", "Ana is reading this book.", "ovu", pick=("ovu", ["ovu", "ova", "ovoj"]), mean=["Ana is reading that book over there."]),
     S("Gledam ovaj film.", "I'm watching this movie.", "ovu", pick=("ovaj", ["ovaj", "ovog"]), mean=["I'm watching that movie."], why="A movie isn't alive, so nothing changes."),
@@ -151,7 +151,7 @@ CH = chapter(18, [
     # Another
     S("Još jednu kavu, molim.", "One more coffee, please.", "another", pick=("jednu", ["jednu", "jedna", "jedan"]), mean=["A different coffee, please."],
       alt=["Još jednu kavu, molim Vas.", "Molim još jednu kavu."]),
-    S("Želim drugu kavu.", "I'd like a different coffee.", "another", pick=("drugu", ["drugu", "druga", "drugi"]), mean=["I'd like one more coffee."]),
+    S("Želim drugu kavu.", "I want a different coffee.", "another", pick=("drugu", ["drugu", "druga", "drugi"]), mean=["I want one more coffee."]),
     S("Imam još jednog brata.", "I have one more brother.", "another", pick=("jednog", ["jednog", "jedan", "jednu"]), mean=["I have a different brother.", "I have one more sister."]),
     S("Trebam drugi ključ.", "I need a different key.", "another", pick=("drugi", ["drugi", "drugog", "drugu"]), mean=["I need one more key."], alt=["Treba mi drugi ključ."]),
     S("Još jedno pivo, molim.", "One more beer, please.", "another", pick=("jedno", ["jedno", "jedan", "jednu"]), mean=["A different beer, please."],
@@ -170,14 +170,14 @@ CH = chapter(18, [
       note="**neki** (neka, neko) is *some*, when you don't know which one."),
     X("Što želiš?", "What would you like? (to a friend)", "ovu", mean=["What do you need? (to a friend)"], wrong=["želi", "Tko"],
       ask=[("Choose the answer.", ["Ovu majicu.", "Ova majica."], "Ovu majicu.", "What you'd like is the object: ovu majicu.")]),
-    X("Goran želi onu crvenu jaknu.", "Goran would like that red jacket over there.", "ovu", pick=("onu", ["onu", "onaj", "ono"]), mean=["Goran would like this red jacket."]),
+    X("Goran želi onu crvenu jaknu.", "Goran wants that red jacket over there.", "ovu", pick=("onu", ["onu", "onaj", "ono"]), mean=["Goran wants this red jacket."]),
     X("Večeras smo u ovom restoranu.", "We're in this restaurant tonight.", "tonight ovu", pick=("ovom", ["ovom", "ovaj"]), alt=["Mi smo večeras u ovom restoranu."],
       mean=["We're in that restaurant tomorrow."]),
     X("To nije moj ključ, to je drugi ključ.", "That's not my key, that's a different key.", "another to-je", pick=("drugi", ["drugi", "druga"]), mean=["That's my key, that's not a different key."]),
     X("Ta mačka spava na ovom stolu.", "That cat sleeps on this table.", "ovu ovaj", bite=2, pick=("ovom", ["ovom", "ovoj", "ovaj"]),
       mean=["This cat sleeps on that table."]),
     X("Tko je na ovoj slici?", "Who's in this picture?", "ovu", bite=2, pick=("ovoj", ["ovoj", "ovu", "ovom"]), mean=["What's in that picture?"], wrong=["Što"]),
-    X("Večeras želim pizzu.", "I'd like a pizza tonight.", "tonight ovu", mean=["I'd like soup tonight."], wrong=["pizza"], alt=["Želim večeras pizzu."]),
+    X("Večeras želim pizzu.", "I want a pizza tonight.", "tonight ovu", mean=["I want soup tonight."], wrong=["pizza"], alt=["Želim večeras pizzu."]),
     # Two sentences in one
     J("Želim ovu jaknu, ali je preskupa.", "I want this jacket, but it's too expensive.", "ovu", "Želim ovu jaknu.", "Preskupa je.", pick=("ovu", ["ovu", "ova", "ovo"]), mean=["I want this jacket because it's cheap."]),
     J("Večeras ne idemo van jer pada kiša.", "We're not going out tonight because it's raining.", "tonight", "Večeras ne idemo van.", "Pada kiša.", pick=("jer", ["jer", "ali", "ili"]), alt=["Ne idemo van večeras jer pada kiša.", "Večeras ne izlazimo jer pada kiša."], mean=["We're going out tonight, but it's raining."]),
