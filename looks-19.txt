@@ -1,0 +1,32 @@
+Test Case '-[BookTests.BookTests testA]' started.
+BOOK ok   EC 20 step 3: next at [456, 569], ec20|nil/ec01 452/ec20 334/ec20
+BOOK ok   EC 20 step 1: next at [456, 569], ec20|nil/ec01 nil/ec22 -890/ec21 334/ec20
+BOOK ok   EC 20 step 3: next at [456, 569], ec20|nil/ec01 nil/ec22 -552/ec21 334/ec20
+BOOK ok   EC 14 step 2: next at [464, 577], ec14|nil/ec01 342/ec14
+BOOK ok   EC 20 step 3: next at [456, 569], ec20|nil/ec01 -295/ec20 333/ec20
+BOOK ok   EC 29 step 6: next at [456, 569], ec29|nil/ec01 783/ec29 333/ec29
+BOOK ok   EC 20 step 3: next at [456, 569], ec20|nil/ec01 -299/ec20 334/ec20
+BOOK ok   EC 30 step 3: next at [456, 569], ec30|nil/ec01 451/ec30 333/ec30
+BOOK ok   EC 10 step 2: next at [468, 581], ec10|nil/ec01 346/ec10
+Test Case '-[BookTests.BookTests testA]' passed (133.266 seconds).
+Test Case '-[BookTests.BookTests testB]' started.
+BOOK ok   EC 28 step 3: next at [456, 569], ec28|nil/ec01 452/ec28 334/ec28
+BOOK ok   EC 23 step 5: next at [456, 569], ec23|nil/ec01 671/ec23 333/ec23
+BOOK MISS EC 23 step 1: next at [354, 467], ec23|nil/ec01 231/ec23
+/Users/runner/work/fleka/fleka/tools/voicecheck/uitests/BookTests.swift:53: error: -[BookTests.BookTests testB] : XCTAssertTrue failed - EC 23 step 1
+BOOK ok   EC 35 step 8: next at [456, 569], ec35|nil/ec01 1004/ec35 333/ec35
+BOOK ok   EC 31 step 2: next at [465, 578], ec31|nil/ec01 342/ec31
+Test Case '-[BookTests.BookTests testB]' failed (118.279 seconds).
+Test Case '-[BookTests.BookTests testC]' started.
+BOOK ok   EC 18 step 4: next at [456, 569], ec18|nil/ec01 566/ec18 334/ec18
+BOOK ok   EC 20 step 5: next at [456, 569], ec20|nil/ec01 nil/ec22 -546/ec21 334/ec20
+BOOK ok   EC 24 step 7: next at [456, 569], ec24|nil/ec01 895/ec24 333/ec24
+BOOK ok   EC 20 step 3: next at [456, 569], ec20|nil/ec01 nil/ec22 -670/ec21 334/ec20
+BOOK ok   EC 33 step 4: next at [456, 569], ec33|nil/ec01 nil/ec32 563/ec33 334/ec33
+BOOK ok   EC 20 step 2: next at [464, 577], ec20|nil/ec01 342/ec20
+BOOK MISS EC 1 step 0: next at [341], ec01|219/ec01
+/Users/runner/work/fleka/fleka/tools/voicecheck/uitests/BookTests.swift:53: error: -[BookTests.BookTests testC] : XCTAssertTrue failed - EC 1 step 0
+BOOK ok   EC 1 step 3: next at [456], ec01|549/ec01 334/ec01
+Test Case '-[BookTests.BookTests testC]' failed (116.417 seconds).
+** TEST FAILED **
+FAILED

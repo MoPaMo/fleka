@@ -1,0 +1,30 @@
+    t =   112.60s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   112.60s         Checking existence of `Button (First Match)`
+    t =   114.83s Get all elements bound by index for: Elements matching predicate 'value == "next"'
+    t =   114.87s Find the Button (Element at index 0)
+    t =   114.93s Find the "seen" StaticText
+BOOK ok   EC 1 step 3: next at [456], ec01|549/ec01 334/ec01
+    t =   114.97s Terminate com.mopamo.fleka:28169
+    t =   115.99s Tear Down
+Test Case '-[BookTests.BookTests testC]' failed (116.417 seconds).
+Test Suite 'BookTests' failed at 2026-12-29 10:03:18.339.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 367.961 (367.968) seconds
+Test Suite 'BookTests.xctest' failed at 2026-12-29 10:03:18.341.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 367.961 (367.971) seconds
+Test Suite 'All tests' failed at 2026-12-29 10:03:18.341.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 367.961 (367.973) seconds
+2026-12-29 10:04:24.512 xcodebuild[4766:18369] [MT] IDETestOperationsObserverDebug: 478.335 elapsed -- Testing started completed.
+2026-12-29 10:04:24.513 xcodebuild[4766:18369] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 10:04:24.513 xcodebuild[4766:18369] [MT] IDETestOperationsObserverDebug: 478.335 sec, +478.335 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/fleka/fleka/build/Logs/Test/Test-Fleka-2026.12.29_09-54-13-+0000.xcresult
+
+Failing tests:
+	BookTests.testB()
+	BookTests.testC()
+
+** TEST FAILED **
+
+Testing started
+FAILED
