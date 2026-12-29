@@ -8,7 +8,7 @@ A personal, Duolingo-style iPhone course for Croatian that follows [Easy Croatia
 - **Widgets:** `Widgets/` draws the streak widgets (small and medium), a word of the day (small and medium) and a quiz you answer on the Home Screen (medium). The app hands them a snapshot and a deck of words and questions from what you've covered through the app group `group.com.mopamo.fleka` (`Shared/WidgetShare.swift`); `StreakWidget` and `WidgetDeck` in FlekaCore decide what they show.
 - **Core logic:** `Core/` is a Swift package (answer checking, diacritics, form diagnosis, speech scoring, FSRS-6). Its tests run on Linux in CI.
 - **Content:** `content/chapters/*.json`, one file per EC chapter (1 to 35 so far). `content/ec-index.json` lists all EC chapters.
-- **Audio:** the iOS Croatian voice, offline, at the best quality installed on the phone. A trial in Settings swaps it for Supertonic 3, a speech model that runs on the phone after a download of 138 MB (`SupertonicVoice.swift`, `SupertonicEngine.swift`); `CastVoice.swift` in FlekaCore gives every character a voice. `tools/tts/generate_audio.py` can still record sentences with ElevenLabs (`content/audio/config.json`, off), should recordings ever come back.
+- **Audio:** the iOS Croatian voice, offline, at the best quality installed on the phone. A trial in Settings swaps it for Supertonic 3, a speech model that runs on the phone after a download of 138 MB (`SupertonicVoice.swift`, `SupertonicEngine.swift`); `CastVoice.swift` in FlekaCore gives every character a voice. Whichever reads, `Loudness.swift` makes it as loud as a podcast (about −16 LUFS), and `SoundFX.swift` keeps the sound effects 10 dB or so below that. For this, the iOS voice first goes into a file (`PhoneVoice.swift`). `tools/tts/generate_audio.py` can still record sentences with ElevenLabs (`content/audio/config.json`, off), should recordings ever come back.
 - **Art:** `python3 -I tools/art/draw_fleka.py App/Resources/Assets.xcassets` draws Fleka, the cast, the icons and the app icons you choose from in Settings (and, with `--widgets Widgets/Assets.xcassets`, the widget poses), one image per frame (`CAST_FRAMES`, `FLEKA_FRAMES`). `python3 -I tools/art/draw_scenes.py content/pictures` draws two pictures per story, transparent and without rooms: how it starts, which must not answer the story's questions, and how it ended, which shows after the last one. They are on trial: a switch in Settings, off at first. `Cast.swift` in FlekaCore says when each frame shows, and who says which sentence: someone it suits.
 - **Grading model:** `tools/bakeoff/` compares Gemini models on 40 Croatian learner sentences.
 
@@ -60,6 +60,7 @@ Practice → Grammar has three parts: the rules you've learned, weakest first; e
 
 - A cell ending in `@35` comes in EC 35 and stays grey until you open that chapter.
 - "Test me" covers a table: say the form, then tap to check.
+- The book on a unit's banner opens it at the chapter you're looking at, the flag at the chapter you're in.
 - Lesson cards and chapter tips link to the pages that list their grammar point (`points`).
 - The case order is N, A, G, DL, I, V: masculine A looks like N for things and like G for men and animals.
 - `python3 tools/check/tables.py` checks the noun forms against two dictionaries and the spelling of the rest.
