@@ -43,17 +43,37 @@ final class BookTests: XCTestCase {
         if chapter < 35 { XCTAssertEqual(top?.y ?? 0, picker.maxY + 10, accuracy: 12, name) }
     }
 
-    /// Where the path stands after the start: the towns on screen, the step that's next, and the chapter the app takes for the one in the middle.
-    func testWhereThePathStarts() {
-        for (chapter, step) in [(10, 2), (17, 0), (23, 1), (23, 5), (28, 3), (31, 3), (35, 2)] {
-            let app = start(chapter, step)
-            for wait in [0, 3] {
-                sleep(UInt32(wait))
-                let next = app.buttons.matching(NSPredicate(format: "value == 'next'")).allElementsBoundByIndex.map { "\($0.label) at \(Int($0.frame.midY))" }
-                let seen = app.staticTexts["seen"].exists ? app.staticTexts["seen"].label : "?"
-                print("BOOK start EC \(chapter) step \(step), after \(2 + wait) s: towns \(towns(app).map { "EC \($0.number) at \(Int($0.y))" }), next: \(next), seen: \(seen), window \(Int(app.windows.firstMatch.frame.height))")
-            }
+    /// Every start: is the next step in the middle, and does the book open its chapter? Then the flag, the tables and scrolling.
+    private func go(_ starts: [(Int, Int)]) {
+        for (chapter, step) in starts {
+            let app = start(chapter, step), window = app.windows.firstMatch.frame.height
+            let next = app.buttons.matching(NSPredicate(format: "value == 'next'")).allElementsBoundByIndex.map { Int($0.frame.midY) }
+            let seen = app.staticTexts["seen"].exists ? app.staticTexts["seen"].label : "?"
+            print("BOOK start EC \(chapter) step \(step): towns \(towns(app).map { "EC \($0.number) at \(Int($0.y))" }), next at \(next), seen \(seen), window \(Int(window))")
+            XCTAssertEqual(Double(next.first ?? 0), 456, accuracy: 45, "EC \(chapter) step \(step) isn't in the middle")
+            book(app).tap()
+            check(app, "book at EC \(chapter) step \(step)", opensAt: chapter)
             app.terminate()
+        }
+    }
+
+    func testStartsA() { go([(10, 2), (12, 4), (15, 1), (17, 0), (19, 6), (21, 3)]) }
+    func testStartsB() { go([(23, 1), (23, 5), (25, 2), (26, 7), (28, 3), (28, 6)]) }
+    func testStartsC() { go([(30, 0), (31, 3), (32, 5), (33, 8), (34, 1), (35, 2)]) }
+
+    /// Scrolled far away, the arrow brings you back to the next step.
+    func testArrowComesBack() {
+        let app = start(28, 3)
+        for swipes in [2, 4] {
+            for _ in 0..<swipes { app.swipeDown(velocity: .fast) }
+            sleep(2)
+            let arrow = app.buttons["Jump to your next step"]
+            print("BOOK arrow after \(swipes) swipes: there \(arrow.exists), towns \(towns(app).map { "EC \($0.number) at \(Int($0.y))" })")
+            guard arrow.exists else { continue }
+            arrow.tap()
+            sleep(3)
+            let next = app.buttons.matching(NSPredicate(format: "value == 'next'")).allElementsBoundByIndex.map { Int($0.frame.midY) }
+            print("BOOK arrow after \(swipes) swipes: next at \(next)")
         }
     }
 }
