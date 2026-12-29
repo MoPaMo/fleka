@@ -1,0 +1,40 @@
+    t =    19.29s         Checking existence of `"Done" Button`
+    t =    20.56s Get all elements bound by index for: Elements matching predicate 'label MATCHES "EC [0-9]+ · .*"'
+    t =    20.70s Find the Any (Element at index 0)
+    t =    20.86s Find the "EC 22 · Šibenik, Here I am: More Pronouns" StaticText
+    t =    20.96s Find the Any (Element at index 1)
+    t =    21.08s Find the "EC 23 · Skradin, I’m Cold: Basic Impressions" StaticText
+    t =    21.18s Find the Any (Element at index 2)
+    t =    21.28s Find the "EC 24 · Trogir, Past Tense" StaticText
+    t =    21.36s Find the Any (Element at index 3)
+    t =    21.45s Find the "EC 22 · ŠIBENIK" StaticText
+    t =    21.55s Find the Any (Element at index 4)
+    t =    21.69s Find the "EC 23 · SKRADIN" StaticText
+    t =    21.82s Find the Any (Element at index 5)
+    t =    21.93s Find the "EC 24 · TROGIR" StaticText
+    t =    22.05s Find the SegmentedControl (First Match)
+BOOK flag at EC 23, after scrolling away: want EC 23, tabs end at 169, titles ["EC 22 at -681", "EC 22 at -665", "EC 23 at 179", "EC 23 at 195", "EC 24 at 995", "EC 24 at 1011"]
+    t =    22.12s Tear Down
+Test Case '-[BookTests.BookTests testFlagOpensYourChapter]' passed (22.376 seconds).
+Test Suite 'BookTests' failed at 2026-12-29 08:53:09.860.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 173.388 (173.393) seconds
+Test Suite 'BookTests.xctest' failed at 2026-12-29 08:53:09.860.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 173.388 (173.394) seconds
+Test Suite 'All tests' failed at 2026-12-29 08:53:09.861.
+	 Executed 3 tests, with 3 failures (0 unexpected) in 173.388 (173.394) seconds
+2026-12-29 08:53:59.706 xcodebuild[2411:11508] [MT] IDETestOperationsObserverDebug: 251.598 elapsed -- Testing started completed.
+2026-12-29 08:53:59.707 xcodebuild[2411:11508] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 08:53:59.707 xcodebuild[2411:11508] [MT] IDETestOperationsObserverDebug: 251.598 sec, +251.598 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/fleka/fleka/build/Logs/Test/Test-Fleka-2026.12.29_08-48-48-+0000.xcresult
+
+Failing tests:
+	BookTests.testBookOpensTheChapterYouAreIn()
+	BookTests.testBookOpensTheChapterYouAreIn()
+	BookTests.testBookOpensTheChapterYouAreIn()
+
+** TEST FAILED **
+
+Testing started
+FAILED

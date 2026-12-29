@@ -1,0 +1,26 @@
+Test Case '-[BookTests.BookTests testBookFollowsYourScrolling]' started.
+BOOK round 1: towns ["EC 23 at -978", "EC 24 at 524"], middle about 450, so EC 23
+BOOK round 1: opens at EC 23, titles ["EC 22 at -681", "EC 22 at -665", "EC 23 at 179", "EC 23 at 195", "EC 24 at 995", "EC 24 at 1011"]
+BOOK round 2: towns ["EC 22 at -1758", "EC 23 at -499", "EC 24 at 1003"], middle about 450, so EC 23
+BOOK round 2: opens at EC 23, titles ["EC 22 at -681", "EC 22 at -665", "EC 23 at 179", "EC 23 at 195", "EC 24 at 995", "EC 24 at 1011"]
+BOOK round 3: towns ["EC 22 at -1240", "EC 23 at 18"], middle about 450, so EC 23
+BOOK round 3: opens at EC 23, titles ["EC 22 at -681", "EC 22 at -665", "EC 23 at 179", "EC 23 at 195", "EC 24 at 995", "EC 24 at 1011"]
+BOOK round 4: towns ["EC 22 at -754", "EC 23 at 504"], middle about 451, so EC 22
+BOOK round 4: opens at EC 22, titles ["EC 21 at -627", "EC 21 at -611", "EC 22 at 179", "EC 22 at 195", "EC 23 at 1039", "EC 23 at 1055"]
+Test Case '-[BookTests.BookTests testBookFollowsYourScrolling]' passed (61.997 seconds).
+Test Case '-[BookTests.BookTests testBookOpensTheChapterYouAreIn]' started.
+BOOK book at EC 10: want EC 10, tabs end at 169, titles ["EC 8 at -688", "EC 8 at -672", "EC 9 at 179", "EC 9 at 194", "EC 10 at 1256", "EC 10 at 1272"]
+/Users/runner/work/fleka/fleka/tools/voicecheck/uitests/BookTests.swift:43: error: -[BookTests.BookTests testBookOpensTheChapterYouAreIn] : XCTAssertEqualWithAccuracy failed: ("1256.3333740234375") is not equal to ("179.0") +/- ("12.0") - book at EC 10
+BOOK book at EC 17: want EC 17, tabs end at 169, titles ["EC 16 at -616", "EC 16 at -599", "EC 17 at 179", "EC 17 at 195", "EC 18 at 913", "EC 18 at 929"]
+BOOK book at EC 23: want EC 23, tabs end at 169, titles ["EC 23 at -637", "EC 23 at -621", "EC 24 at 179", "EC 24 at 194", "EC 25 at 975", "EC 25 at 991"]
+/Users/runner/work/fleka/fleka/tools/voicecheck/uitests/BookTests.swift:43: error: -[BookTests.BookTests testBookOpensTheChapterYouAreIn] : XCTAssertEqualWithAccuracy failed: ("-637.3333129882812") is not equal to ("179.0") +/- ("12.0") - book at EC 23
+BOOK back from the tables: want EC 23, tabs end at 169, titles ["EC 23 at -637", "EC 23 at -621", "EC 24 at 179", "EC 24 at 195", "EC 25 at 975", "EC 25 at 991"]
+/Users/runner/work/fleka/fleka/tools/voicecheck/uitests/BookTests.swift:43: error: -[BookTests.BookTests testBookOpensTheChapterYouAreIn] : XCTAssertEqualWithAccuracy failed: ("-637.3333129882812") is not equal to ("179.0") +/- ("12.0") - back from the tables
+BOOK book at EC 31: want EC 31, tabs end at 169, titles ["EC 30 at -591", "EC 30 at -574", "EC 31 at 179", "EC 31 at 195", "EC 32 at 969", "EC 32 at 985"]
+BOOK book at EC 35: want EC 35, tabs end at 169, titles ["EC 34 at -683", "EC 34 at -666", "EC 35 at 179", "EC 35 at 195"]
+Test Case '-[BookTests.BookTests testBookOpensTheChapterYouAreIn]' failed (89.016 seconds).
+Test Case '-[BookTests.BookTests testFlagOpensYourChapter]' started.
+BOOK flag at EC 23, after scrolling away: want EC 23, tabs end at 169, titles ["EC 22 at -681", "EC 22 at -665", "EC 23 at 179", "EC 23 at 195", "EC 24 at 995", "EC 24 at 1011"]
+Test Case '-[BookTests.BookTests testFlagOpensYourChapter]' passed (22.376 seconds).
+** TEST FAILED **
+FAILED
