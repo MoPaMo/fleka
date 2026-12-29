@@ -1,5 +1,5 @@
 """EC 26: yes-or-no questions: li, jesi li, the past, and what people say without li."""
-from fleka import J, LEX, BITE, L, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, senses
+from fleka import J, LEX, BITE, L, M, P, Q, S, Story, T, X, chapter, decoys, form_means, forms, means, senses
 
 LEX["biti"] += [["jesam", "pres-1"], ["jesi", "pres-2"], ["jesmo", "pres-1pl"], ["jeste", "pres-2pl"], ["jesu", "pres-3pl"]]
 means("""
@@ -36,45 +36,88 @@ CH = chapter(26, [
       T("For a yes-or-no question, put the verb first and the little word **li** right after it. The rest stays as it is, and there's no *do* as in English:",
         table=[["Voliš kavu.", "You like coffee."], ["**Voliš li** kavu?", "Do you like coffee?"]],
         de="Verb first, as in **Trinkst du** Kaffee? Only with li in place of *du*.",
-        q=Q("*Is Ana waiting?*", ["Čeka li Ana?", "Ana li čeka?"], "Čeka li Ana?", "Verb, li, then the rest.")),
+        q=Q("*Is Ana waiting?*", ["Čeka li Ana?", "Ana li čeka?"], "Čeka li Ana?", "Verb, li, then the rest."),
+        more=[
+            M("Why there's no do", "English needs a helper to ask. Croatian only needs the verb in front. **li** has no meaning of its own. It's a question mark you can hear, like Latin *-ne* in *amasne?*"),
+            M("Only for yes or no", "With a question word, there's no li: *Što radiš? Gdje si? Kada dolaziš?* The two never go together."),
+        ]),
       T("**li** goes second. If there are other little words, they come after it: Razumijete **li me**? Do you understand me?",
-        q=Q("*Do you see him?* Vidiš ___?", ["li ga", "ga li"], "li ga", "li comes before ga, me, se and all the others.")),
+        q=Q("*Do you see him?* Vidiš ___?", ["li ga", "ga li"], "li ga", "li comes before ga, me, se and all the others."),
+        more=[
+            M("First in the queue", "Of all the little words, li is the lightest and always comes first: *Bojiš **li se** psa?* Are you afraid of the dog? *Daješ **li mi ga**?* Are you giving it to me?"),
+        ]),
       BITE,
       T("**Da** is yes, **ne** is no. Most people add the verb, or answer with just the verb:",
         table=[["Imaš li psa?", "**Da, imam.**", "Yes, I do."], ["", "**Ne, nemam.**", "No, I don't."]],
-        q=Q("*Voliš li ribu?* You do. You say:", ["Da, volim.", "Da, voliš."], "Da, volim.", "They ask about you, you answer about I: voli**m**.")),
+        q=Q("*Voliš li ribu?* You do. You say:", ["Da, volim.", "Da, voliš."], "Da, volim.", "They ask about you, you answer about I: voli**m**."),
+        more=[
+            M("Answer with the verb", "*Da* and *Ne* are complete answers. The verb alone is friendlier and very common: *Ideš li u školu? **Idem.*** The question is about *you*, so the answer changes to *I*."),
+            M("If you don't know", table=[["Možda.", "Maybe."], ["Ne znam.", "I don't know."], ["Naravno!", "Of course!"], ["Nikako!", "No way!"]]),
+        ]),
       T("**ima** can also mean *there is*. It's the opposite of nema, and here too the genitive follows: **Ima li kruha?** Is there any bread?",
-        q=Q("In a shop: *Ima li mlijeka?*", ["Is there any milk?", "Does she have milk?"], "Is there any milk?", "Nobody is named, so ima means *there is*. And mlijek**a**, as after nema.")),
+        q=Q("In a shop: *Ima li mlijeka?*", ["Is there any milk?", "Does she have milk?"], "Is there any milk?", "Nobody is named, so ima means *there is*. And mlijek**a**, as after nema."),
+        more=[
+            M("Why the genitive?", "You're asking for *some* bread, not for a certain loaf. In French, that's *du pain*. After **nema**, the genitive is a must. After **ima**, it's for amounts you don't count."),
+        ]),
       goal="Answer yes or no"),
     P("jesi-li", "Are you hungry? jesi li", "To start a question, sam, si, smo, ste, su grow into jesam, jesi, jesmo, jeste, jesu. Only je stays: Je li Ana doma?",
       T("In a question the verb comes first. But short forms like **si** and **ste** can't stand first, so they grow. They get a **je-** in front:",
         table=[["Gladan **si**.", "**Jesi li** gladan?", "Are you hungry?"], ["Umorni **ste**.", "**Jeste li** umorni?", "Are you tired?"],
                ["Vrata **su** otvorena.", "**Jesu li** vrata otvorena?", "Is the door open?"]],
-        q=Q("*Are you at home?* (to a friend) ___ li doma?", ["Jesi", "Si"], "Jesi", "si can't stand first: **je**si.")),
+        q=Q("*Are you at home?* (to a friend) ___ li doma?", ["Jesi", "Si"], "Jesi", "si can't stand first: **je**si."),
+        more=[
+            M("Both sets side by side", table=[["sam", "**jesam**", "nisam"], ["si", "**jesi**", "nisi"], ["je", "**je**", "nije"], ["smo", "**jesmo**", "nismo"], ["ste", "**jeste**", "niste"], ["su", "**jesu**", "nisu"]]),
+            M("Which one, when?", "The short form leans on a word before it. If there's none, because it's first or all alone, you need the long one. The *not* forms are strong enough by themselves."),
+        ]),
       BITE,
       T("**je** is the exception. It stays as it is, even in front: **Je li** Ana doma? Is Ana at home?",
-        q=Q("*Is it cold outside?*", ["Je li vani hladno?", "Jeje li vani hladno?"], "Je li vani hladno?", "je + li, and the rest doesn't change.")),
+        q=Q("*Is it cold outside?*", ["Je li vani hladno?", "Jeje li vani hladno?"], "Je li vani hladno?", "je + li, and the rest doesn't change."),
+        more=[
+            M("How je li is said", "In quick speech, it melts into *jel*. You'll also see it written like that in messages, or as *je l'*. In a text for school or work, write **je li**."),
+            M("At the end of a sentence", "**je li?** or *jel?* also works like *isn't it?* or German *oder?*: *Umorna si, je li?*"),
+        ]),
       T("Short answers need the long forms too, because there the verb stands alone: **Da, jesam.** Yes, I am. The *not* forms stay the same: **Ne, nisam.** No, I'm not.",
-        q=Q("*Jeste li gladni?* You and Ana are. You say:", ["Da, jesmo.", "Da, smo."], "Da, jesmo.", "Alone, it's always the long form: **je**smo.")),
+        q=Q("*Jeste li gladni?* You and Ana are. You say:", ["Da, jesmo.", "Da, smo."], "Da, jesmo.", "Alone, it's always the long form: **je**smo."),
+        more=[
+            M("jesam to insist", "The long form can also underline something, like *I **am** tired!* in English: ***Jesam** umoran!* The voice falls hard on *je*."),
+        ]),
       goal="Check on someone"),
     P("past-li", "Did you sleep? jesi li in the past", "Questions about the past also start with jesi li, je li, jesu li: Jesi li spavao? Other little words follow: Jesi li me čekala?",
       T("In the past, it's the helper that goes to the front, in its long form. The other part of the verb stays where it is:",
         table=[["Spavao **si**.", "You slept."], ["**Jesi li** spavao?", "Did you sleep?"]],
-        q=Q("*Did Ana work yesterday?* ___ Ana jučer radila?", ["Je li", "Radi li"], "Je li", "The helper for Ana is je: **Je li** Ana radila.")),
+        q=Q("*Did Ana work yesterday?* ___ Ana jučer radila?", ["Je li", "Radi li"], "Je li", "The helper for Ana is je: **Je li** Ana radila."),
+        more=[
+            M("Who goes where", "Only the helper moves to the front. The past form stays among the other words, often near the end, as in German *Hast du … geschlafen?*"),
+            M("Short answers", "They use the helper too: *Jesi li gledala film? **Jesam.*** or ***Nisam.*** English does exactly the same with *I did* and *I didn't*."),
+        ]),
       BITE,
       T("Other little words come right after li, in the order you know:",
         table=[["Jesi li **me** čekala?", "Were you waiting for me?"], ["Je li **ti** bilo hladno?", "Were you cold?"]],
-        q=Q("*Did you write to her?* (to a man) Jesi li ___ pisao?", ["joj", "ju"], "joj", "Writing goes *to* someone: joj.")),
+        q=Q("*Did you write to her?* (to a man) Jesi li ___ pisao?", ["joj", "ju"], "joj", "Writing goes *to* someone: joj."),
+        more=[
+            M("Why ti je got split", "In a statement, it's *Hladno **ti je** bilo*, with je last. In a question, je is at the front in its strong role, and the others line up after li: ***Je li ti** bilo hladno?*"),
+        ]),
       T("In a sentence with **se**, the je drops out: Fleka **se** bojao. In a question it comes back, because something has to stand before li: **Je li se** Fleka bojao?",
-        q=Q("*Was Goran shaving?*", ["Je li se Goran brijao?", "Se li Goran brijao?"], "Je li se Goran brijao?", "A question needs its helper: Je li.")),
+        q=Q("*Was Goran shaving?*", ["Je li se Goran brijao?", "Se li Goran brijao?"], "Je li se Goran brijao?", "A question needs its helper: Je li."),
+        more=[
+            M("Three steps", table=[["Fleka **se** bojao.", "je is swallowed"], ["**Je li se** Fleka bojao?", "je is back"], ["**Jesi li se** bojao?", "to a friend"]]),
+        ]),
       goal="Ask what happened"),
     P("spoken", "What you'll hear in the street", "In everyday speech, li often disappears: Dolaziš sutra? Umorna si? Only the voice goes up.",
       T("Among friends, most people don't bother with li. They say the sentence as it is, and their voice goes up at the end:",
         table=[["Dolaziš li sutra?", "Dolaziš sutra?"], ["Jesi li umorna?", "Umorna si?"]],
         q=Q("*Umorna si?* What's missing compared with *Jesi li umorna?*", ["li, and the je- of jesi", "nothing at all"], "li, and the je- of jesi",
-            "si isn't in front anymore, so it can be short again.")),
+            "si isn't in front anymore, so it can be short again."),
+        more=[
+            M("What people really type", "On a big Croatian forum, *jesi gledala* turns up three to four times as often as *jesi li gledala*. So the standard way isn't rare, but dropping li is what most people do."),
+            M("Four ways to ask one thing", table=[["Spavaš li?", "standard"], ["Da li spavaš?", "often heard, not loved in writing"], ["Jel spavaš?", "casual, very common"], ["Spavaš?", "casual, only the voice"]]),
+        ]),
       T("You'll also hear **Da li** in front: *Da li dolaziš sutra?* Many Croatians frown on it in writing, so Fleka accepts it but doesn't teach it.",
-        q=Q("*Da li radiš?* What does da mean here?", ["nothing on its own", "yes"], "nothing on its own", "Da li is one block, and it only makes a question.")),
+        q=Q("*Da li radiš?* What does da mean here?", ["nothing on its own", "yes"], "nothing on its own", "Da li is one block, and it only makes a question."),
+        more=[
+            M("The quarrel about da li", "Many teachers call it Serbian, and it's indeed the standard way there. But Croatian ministers, banks and bakeries use it too. Nobody will correct a foreigner."),
+            M("Asking for advice", "**Da** plus the present is *Should I…?*: *Da gledam taj film?* Should I watch that film? *Da idemo?* Shall we go? It's short, casual and very useful."),
+        ]),
       goal="Catch quick questions"),
 ], {
     "title": "Questions",

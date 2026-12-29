@@ -13,12 +13,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 WORD = re.compile(r"[\wčćđšžČĆĐŠŽ]+")
 # Tokens that are English on the cards, or forms so short that they are quoted as endings.
 ENGLISH = set("""a i on to me more do pet most put sat sam za se je po ja mi ti vi si u na o san tek dance brave dug
-grad fast spot pas sir mom tata mama baka one red""".split()) - {"tata", "mama", "baka", "pas"}
+grad fast spot pas sir mom tata mama baka one red male""".split()) - {"tata", "mama", "baka", "pas"}
 
 
 NUMBERS = {"1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine",
-           "10": "ten", "11": "eleven", "12": "twelve", "13": "thirteen", "14": "fourteen", "15": "fifteen", "16": "sixteen",
-           "20": "twenty", "30": "thirty", "40": "forty", "50": "fifty"}
+           "10": "ten", "11": "eleven", "12": "twelve", "13": "thirteen", "14": "fourteen", "15": "fifteen", "16": "sixteen", "17": "seventeen", "18": "eighteen", "19": "nineteen",
+           "20": "twenty", "30": "thirty", "40": "forty", "50": "fifty", "60": "sixty", "70": "seventy", "80": "eighty", "90": "ninety"}
 
 
 def matches(word, found):
@@ -41,7 +41,8 @@ def words_of(text):
 
 
 # Letters and pieces of words that only look like a later word.
-PIECES = {*((f"ec{n:02d}", "s") for n in range(1, 21)), ("ec01", "li"), ("ec18", "da"), ("ec24", "li"), ("ec25", "li"), ("ec06", "od"), ("ec06", "do"), ("ec13", "ni"), ("ec33", "ni")}
+PIECES = {*((f"ec{n:02d}", "s") for n in range(1, 21)), ("ec01", "li"), ("ec18", "da"), ("ec24", "li"), ("ec25", "li"), ("ec06", "od"), ("ec06", "do"), ("ec13", "ni"), ("ec33", "ni"),
+          ("ec04", "da"), ("ec08", "tu"), ("ec09", "gotovo"), ("ec13", "ono")}
 
 
 def main():
@@ -73,6 +74,8 @@ def main():
                 question = card.get("question", {})
                 parts = [*card["text"], *rows, card.get("compare", ""), question.get("prompt", ""), question.get("en") or "",
                          question.get("explain", ""), *question.get("options", [])]
+                for more in card.get("more", []):
+                    parts += [more["title"], *more.get("text", []), *(" ".join(r) for r in more.get("table", []))]
                 for sid in card.get("examples", []):
                     parts += [text_of[sid]["hr"], text_of[sid]["en"]]
                 text = " ".join(parts)

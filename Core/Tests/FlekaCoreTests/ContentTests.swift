@@ -186,6 +186,12 @@ final class ContentTests: XCTestCase {
                     for id in card.examples ?? [] {
                         XCTAssertNotNil(chapter.sentence(id), "\(point.id): example \(id) missing")
                     }
+                    // Every card goes into detail: Easy Croatian explains more than the rule, and so should Fleka.
+                    XCTAssertFalse((card.more ?? []).isEmpty, "\(point.id): a card without details")
+                    for part in card.more ?? [] {
+                        XCTAssertFalse(part.title.isEmpty, "\(point.id): a detail without a heading")
+                        XCTAssertTrue(part.text != nil || part.table != nil, "\(point.id): nothing under '\(part.title)'")
+                    }
                     if let question = card.question {
                         XCTAssertTrue(question.options.contains(question.answer), "\(point.id): answer not among options")
                         XCTAssertEqual(Set(question.options).count, question.options.count, "\(point.id): duplicate options")

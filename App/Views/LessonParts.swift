@@ -75,9 +75,16 @@ struct TeachView: View {
                         if german, let compare = card.compare {
                             CompareLine(text: compare)
                         }
-                        if let question = card.question {
-                            QuickCheck(question: question, picked: $picked).id("check")
+                        let more = card.more ?? []
+                        // Scrolled to together, so that you see there's more to read.
+                        VStack(alignment: .leading, spacing: 24) {
+                            if let question = card.question {
+                                QuickCheck(question: question, picked: $picked)
+                            }
+                            if !more.isEmpty { SectionTitle(text: "In detail") }
                         }
+                        .id("check")
+                        if !more.isEmpty { DetailParts(parts: more) }
                         if isLast, picked != nil || card.question == nil || isReview {
                             GrammarLinks(topics: Array(content.grammar.topics(for: point.id).suffix(3)))
                         }
@@ -180,6 +187,31 @@ struct CompareLine: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("In German: \(text.replacingOccurrences(of: "*", with: ""))")
+    }
+}
+
+/// "In detail": what's worth knowing beyond the rule, one heading after the other.
+struct DetailParts: View {
+    let parts: [TeachCard.Detail]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            ForEach(parts.indices, id: \.self) { index in
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(parts[index].title).font(Theme.font(18, .heavy, relativeTo: .headline)).foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    ForEach(parts[index].text ?? [], id: \.self) { line in
+                        Text(rich(line)).font(Theme.font(17, .medium, relativeTo: .body)).foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    if let rows = parts[index].table, !rows.isEmpty {
+                        TeachTable(rows: rows, header: parts[index].head ?? false)
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

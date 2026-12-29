@@ -440,7 +440,7 @@ struct UnitBanner: View {
     }
 }
 
-/// "—— Zagreb · Gender ——": where a town begins. Tap it for the chapter summary.
+/// "—— Zagreb · Gender ——": where a town begins. Tap it to read the chapter.
 struct TownDivider: View {
     let chapter: Chapter
     let stop: JourneyStop
@@ -463,7 +463,7 @@ struct TownDivider: View {
         .buttonStyle(.plain)
         .disabled(chapter.tip == nil)
         .accessibilityLabel("\(stop.town), EC \(chapter.number), \(chapter.shortTitle)")
-        .accessibilityHint(chapter.tip == nil ? "" : "Opens the chapter summary")
+        .accessibilityHint(chapter.tip == nil ? "" : "Opens the chapter to read")
     }
 }
 

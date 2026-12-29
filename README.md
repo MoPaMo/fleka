@@ -17,7 +17,7 @@ A personal, Duolingo-style iPhone course for Croatian that follows [Easy Croatia
 Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build.py` turns it into the JSON the app ships.
 
 - A grammar point comes in bites: a card or two with a question, then practice on just that, then the next bite.
-- A card gives the rule first, then examples, then the question. Cases go by their names in Easy Croatian (nominative, accusative, DL, genitive), and each new case gets one card with all its endings.
+- A card gives the rule first, then examples, then the question. Below that, "In detail" says everything else worth knowing: reasons, exceptions, typical slips, how people really say it, and what differs in Serbia (`more` and `M` in `tools/content/fleka.py`). It should never explain less than Easy Croatian does. Cases go by their names in Easy Croatian (nominative, accusative, DL, genitive), and each new case gets one card with all its endings.
 - A lesson gets harder as it goes: after each card you understand, pick, then put together or type one word; then the words once more in pairs; then whole sentences from all the bites, heard first, then translated; then two you haven't had, one on this rule and one on an older one; then one said aloud (`LessonPlanner.lesson`, `Exercise.rank`). Only a new card starts easy again. Practice rounds and reviews are in the same order.
 - After a mistake, an item like it comes next: the same rule, just as hard, another sentence. The missed one returns before the lesson moves on to whole sentences, or at the end if it was one (`Comeback.swift`). At most four such extras a lesson. Getting the extra right doesn't count as knowing the rule, since you've just read it; getting it wrong does count.
 - A lesson brings six new words at most, and you only ever write words you've met.
@@ -57,7 +57,7 @@ Two words that mean the same never share a board (*tvoj* and *vaš*, *grad* and 
 
 ## The grammar page
 
-Practice → Grammar has three parts: the rules you've learned, weakest first; every table by topic; every card by chapter. The path opens it at the chapters. The tables hold every declension, conjugation and rule on 20 pages. They're written in `tools/content/grammar.py` and come with the course, so new tables need no app update.
+Practice → Grammar has three parts: the rules you've learned, weakest first; every table by topic; every card by chapter, or the whole chapter to read in one go. The path opens it at the chapters. The tables hold every declension, conjugation and rule on 20 pages. They're written in `tools/content/grammar.py` and come with the course, so new tables need no app update.
 
 - A cell ending in `@35` comes in EC 35 and stays grey until you open that chapter.
 - "Test me" covers a table: say the form, then tap to check.
