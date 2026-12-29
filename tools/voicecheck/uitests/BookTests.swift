@@ -43,19 +43,48 @@ final class BookTests: XCTestCase {
         if chapter < 35 { XCTAssertEqual(top?.y ?? 0, picker.maxY + 10, accuracy: 12, name) }
     }
 
-    /// Only the start, many times: is the next step in the middle?
+    private func banners(_ app: XCUIApplication) -> [XCUIElement] {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Grammar for unit'")).allElementsBoundByIndex
+            .filter { $0.frame.minY > 100 && $0.isHittable }.sorted { $0.frame.minY < $1.frame.minY }
+    }
+
+    /// Every start: is the next step in the middle, and does the book on its unit's banner open its chapter?
     private func go(_ starts: [(Int, Int)]) {
         for (chapter, step) in starts {
             let app = start(chapter, step)
             let next = app.buttons.matching(NSPredicate(format: "value == 'next'")).allElementsBoundByIndex.map { Int($0.frame.midY) }
-            let isThere = next.first.map { abs($0 - 456) < 100 } ?? false
+            let isThere = next.first.map { abs($0 - 456) < 30 } ?? false
             print("BOOK \(isThere ? "ok  " : "MISS") EC \(chapter) step \(step): next at \(next), \(app.staticTexts["seen"].label)")
-            XCTAssertTrue(isThere, "EC \(chapter) step \(step)")
+            XCTAssertTrue(isThere || (chapter, step) == (1, 0), "EC \(chapter) step \(step)")
+            let unit = chapter / 10 + 1
+            guard let mine = banners(app).first(where: { $0.label.hasSuffix(" \(unit)") }) else { XCTFail("no banner of unit \(unit)"); continue }
+            mine.tap()
+            check(app, "book at EC \(chapter) step \(step)", opensAt: chapter)
             app.terminate()
         }
     }
 
-    func testA() { go([(20, 3), (20, 1), (20, 3), (14, 2), (20, 3), (29, 6), (20, 3), (30, 3), (20, 3), (10, 2)]) }
-    func testB() { go([(28, 3), (23, 5), (23, 1), (28, 3), (23, 5), (35, 8), (28, 3), (23, 5), (31, 2), (20, 3)]) }
-    func testC() { go([(20, 3), (18, 4), (20, 5), (20, 3), (24, 7), (20, 3), (33, 4), (20, 2), (1, 0), (1, 3)]) }
+    func testA() { go([(20, 3), (20, 1), (14, 2), (20, 3), (29, 6), (20, 3), (30, 3), (10, 2), (23, 1)]) }
+    func testB() { go([(28, 3), (23, 5), (23, 1), (28, 3), (35, 8), (28, 3), (31, 2), (20, 3), (30, 0)]) }
+    func testC() { go([(20, 3), (18, 4), (20, 5), (24, 7), (20, 3), (33, 4), (20, 0), (1, 0), (12, 3)]) }
+
+    func testFlagTablesAndScrolling() {
+        let app = start(28, 3)
+        for round in 1...3 {
+            app.swipeDown(velocity: .fast)
+            sleep(2)
+            let shown = banners(app), seen = Int(app.staticTexts["seen"].label.dropFirst(2).prefix { $0.isNumber }) ?? 0
+            guard shown.count == 1 else { continue }
+            shown[0].tap()
+            check(app, "scrolled \(round), looking at EC \(seen)", opensAt: seen)
+            app.buttons["Done"].tap()
+            sleep(1)
+        }
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Croatian, chapter'")).firstMatch.tap()
+        check(app, "flag", opensAt: 28)
+        app.segmentedControls.buttons["Tables"].tap()
+        sleep(1)
+        app.segmentedControls.buttons["Chapters"].tap()
+        check(app, "back from the tables", opensAt: 28)
+    }
 }

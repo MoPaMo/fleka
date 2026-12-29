@@ -13,6 +13,7 @@ struct JourneyView: View {
     /// The chapter in the middle of the screen.
     @State private var seenChapter: String?
     @State private var currentY: CGFloat?
+    @State private var log: [String] = []
     @State private var viewport: CGFloat = 600
 
     private var progress: CourseProgress { store.progress }
@@ -120,6 +121,7 @@ struct JourneyView: View {
                 }
             }
         }
+        .overlay(alignment: .topLeading) { Text((seenChapter ?? "none") + "|" + log.joined(separator: " ")).font(.system(size: 8)).lineLimit(1).accessibilityIdentifier("seen") }
         .background(Theme.bg.ignoresSafeArea())
         .sheet(item: $tipChapter) { chapter in
             if let tip = chapter.tip { TipView(tip: tip, chapter: chapter) }
@@ -145,21 +147,22 @@ struct JourneyView: View {
         grammarChapter = unit.last { $0.number <= seen?.number ?? 0 } ?? unit.first
     }
 
-    /// Scrolls to the chapter first (so it's loaded), then centres the step.
+    /// Brings the next step to the middle. SwiftUI only finds a step once its chapter is loaded, and until it has drawn the chapters
+    /// above, it guesses their height and can miss by a chapter or more. So this looks where the step has ended up, and goes on from there.
     private func scroll(_ proxy: ScrollViewProxy, to target: (chapter: Chapter, step: String, node: String), animated: Bool = true,
-                        tries: Int = 3) {
-        proxy.scrollTo(target.chapter.id, anchor: .top)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
-            if animated {
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) { proxy.scrollTo(target.node, anchor: .center) }
-            } else {
-                proxy.scrollTo(target.node, anchor: .center)
-            }
-            // Until SwiftUI has drawn the chapters above, it only guesses their height, and can end up a whole chapter too far.
-            DispatchQueue.main.asyncAfter(deadline: .now() + (animated ? 0.6 : 0.12)) {
-                let isThere = currentY.map { abs($0 - viewport / 2) < 100 } ?? false
-                if !isThere && tries > 1 { scroll(proxy, to: target, animated: animated, tries: tries - 1) }
-            }
+                        tries: Int = 8, last: CGFloat? = nil) {
+        let y = currentY
+        log.append("\(currentY.map { String(Int($0)) } ?? "nil")/\(seenChapter ?? "-")")
+        // Done if it's in the middle, or as close to it as the ends of the path allow.
+        if let y, abs(y - viewport / 2) < 20 || abs(y - (last ?? .infinity)) < 1 { return }
+        if y == nil {
+            proxy.scrollTo(target.chapter.id, anchor: .top)
+        } else {
+            withAnimation(animated ? .spring(response: 0.35, dampingFraction: 0.9) : nil) { proxy.scrollTo(target.node, anchor: .center) }
+        }
+        guard tries > 1 else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + (animated && y != nil ? 0.6 : 0.12)) {
+            scroll(proxy, to: target, animated: animated, tries: tries - 1, last: y)
         }
     }
 
