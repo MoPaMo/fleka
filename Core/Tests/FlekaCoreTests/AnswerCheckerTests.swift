@@ -53,7 +53,7 @@ final class AnswerCheckerTests: XCTestCase {
         XCTAssertEqual(r.wrongWordIndices, [1])
         XCTAssertEqual(r.diagnoses.first?.typedTags, "N sg")
         XCTAssertEqual(r.diagnoses.first?.expectedTags, "A sg")
-        XCTAssertEqual(r.diagnoses.first?.message, "**kava** is the dictionary form. You need the object form: **kavu**.")
+        XCTAssertEqual(r.diagnoses.first?.message, "**kava** is the dictionary form. You need the accusative: **kavu**.")
     }
 
     func testOneLetterOffFromAnotherFormIsNotATypo() {
@@ -72,7 +72,7 @@ final class AnswerCheckerTests: XCTestCase {
         let lexicon = FormLexicon(["šalica": [["šalica", "N sg"], ["šalicu", "A sg"]]])
         let r = AnswerChecker.check("Trazim salica", accepted: ["Tražim šalicu."], lexicon: lexicon)
         XCTAssertFalse(r.accepted)
-        XCTAssertEqual(r.diagnoses.first?.message, "**salica** is the dictionary form. You need the object form: **šalicu**.")
+        XCTAssertEqual(r.diagnoses.first?.message, "**salica** is the dictionary form. You need the accusative: **šalicu**.")
         XCTAssertTrue(AnswerChecker.check("Trazim salicu", accepted: ["Tražim šalicu."], lexicon: lexicon).accepted)
     }
 
@@ -128,7 +128,7 @@ final class AnswerCheckerTests: XCTestCase {
     func testLocationInsteadOfDestinationIsDiagnosed() {
         let r = AnswerChecker.check("Idem u Zagrebu", accepted: ["Idem u Zagreb."], lexicon: lexicon)
         XCTAssertFalse(r.accepted)
-        XCTAssertEqual(r.diagnoses.first?.message, "**Zagrebu** is the form for *where* and *to whom*. You need the dictionary form: **Zagreb**.")
+        XCTAssertEqual(r.diagnoses.first?.message, "**Zagrebu** is the dative/locative (DL). You need the dictionary form: **Zagreb**.")
     }
 
     func testClausesComparisonsAndNumbersKeepTheirOrder() {
@@ -139,6 +139,14 @@ final class AnswerCheckerTests: XCTestCase {
         XCTAssertFalse(accepts("Vlak pjeva kao pas.", "Pas pjeva kao vlak."))
         XCTAssertFalse(accepts("pet i trideset", "trideset i pet"), "fünfunddreißig")
         XCTAssertTrue(accepts("Ivan i Ana pjevaju", "Ana i Ivan pjevaju"))
+    }
+
+    func testOnlyAndTooStayWithTheirWord() {
+        func accepts(_ typed: String, _ answer: String) -> Bool { AnswerChecker.check(typed, accepted: [answer]).accepted }
+        XCTAssertFalse(accepts("Samo Goran voli nju", "Goran voli samo nju."), "only Goran loves her")
+        XCTAssertTrue(accepts("Samo nju Goran voli", "Goran voli samo nju."))
+        XCTAssertFalse(accepts("Ja volim i kavu", "I ja volim kavu."), "I like coffee, among other things")
+        XCTAssertTrue(accepts("Kavu volim i ja", "I ja volim kavu."))
     }
 
     func testSaCountsAsSButNotTheOtherWayRound() {
@@ -190,6 +198,8 @@ final class SpeechMatcherTests: XCTestCase {
         XCTAssertEqual(SpeechMatcher.spelled("Imam 2 sestre", like: ["Imam dvije sestre."]), "Imam dvije sestre")
         XCTAssertEqual(SpeechMatcher.spelled("Imam 2 sestre", like: ["Imam sestre."]), "Imam 2 sestre")
         XCTAssertEqual(SpeechMatcher.spelled("35.", like: ["trideset i pet"]), "trideset i pet")
+        XCTAssertEqual(SpeechMatcher.spelled("Dolazimo 5. 8.", like: ["Dolazimo petog osmog."]), "Dolazimo petog osmog")
+        XCTAssertEqual(SpeechMatcher.spelled("Vraćam se 25.", like: ["Vraćam se dvadeset i petog."]), "Vraćam se dvadeset i petog")
     }
 
     func testRecognizerWithoutDiacriticsStillPasses() {

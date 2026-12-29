@@ -13,7 +13,7 @@
    "teach": [
     {
      "text": [
-      "In a dictionary, verbs end in **-ti**. Watch what happens when Ana does it:"
+      "In a dictionary, verbs end in **-ti**. For he, she or a name, take that -ti off, and you have the form you need:"
      ],
      "table": [
       [
@@ -89,7 +89,7 @@
    "teach": [
     {
      "text": [
-      "Now it's you:"
+      "When *you* do it, start from the he/she form and add **-m**. That -m means *I*:"
      ],
      "table": [
       [
@@ -149,7 +149,7 @@
    "teach": [
     {
      "text": [
-      "Some everyday verbs do more than drop -ti:"
+      "Some everyday verbs do more than drop -ti. You can't tell from the verb, so learn its he/she form along with it:"
      ],
      "table": [
       [
@@ -218,7 +218,7 @@
    "teach": [
     {
      "text": [
-      "Two small words, right before the verb:"
+      "**još** is *still*, **već** is *already*. Both stand right before the verb:"
      ],
      "table": [
       [
@@ -610,9 +610,9 @@
    "kind": "meaning",
    "prompt": "Ana čita.",
    "options": [
-    "I'm reading.",
+    "Ana is writing.",
     "Ana is reading.",
-    "Ana is writing."
+    "Ana is eating."
    ],
    "answer": "Ana is reading.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
@@ -632,6 +632,22 @@
     "čita"
    ],
    "answer": "čita",
+   "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s1",
+   "id": "ec02.s1.which",
+   "kind": "pickSentence",
+   "en": "Ana is reading.",
+   "options": [
+    "Ana čitati.",
+    "Ana čitam.",
+    "Ana čita."
+   ],
+   "answer": "Ana čita.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
   },
   {
@@ -752,11 +768,27 @@
    "kind": "meaning",
    "prompt": "Marko kuha.",
    "options": [
-    "Marko is eating.",
+    "Marko is sleeping.",
     "Marko is cooking.",
-    "I'm cooking."
+    "Marko is eating."
    ],
    "answer": "Marko is cooking.",
+   "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s2",
+   "id": "ec02.s2.which",
+   "kind": "pickSentence",
+   "en": "Marko is cooking.",
+   "options": [
+    "Marko kuham.",
+    "Marko kuha.",
+    "Marko kuhati."
+   ],
+   "answer": "Marko kuha.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
   },
   {
@@ -875,7 +907,7 @@
    "kind": "meaning",
    "prompt": "Ivana spava.",
    "options": [
-    "I'm sleeping.",
+    "Ivana is swimming.",
     "Ivana is sleeping.",
     "Ivana is studying."
    ],
@@ -897,6 +929,23 @@
     "spava"
    ],
    "answer": "spava",
+   "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s3",
+   "id": "ec02.s3.which",
+   "kind": "pickSentence",
+   "en": "Ivana is sleeping.",
+   "options": [
+    "Marko spavam.",
+    "Ivana spavam.",
+    "Ivana spava.",
+    "Marko spava."
+   ],
+   "answer": "Ivana spava.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
   },
   {
@@ -1017,7 +1066,7 @@
    "kind": "meaning",
    "prompt": "Goran uči.",
    "options": [
-    "Goran is still studying.",
+    "Goran is crying.",
     "Goran is studying.",
     "Goran is sleeping."
    ],
@@ -1039,6 +1088,22 @@
     "učim"
    ],
    "answer": "uči",
+   "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s4",
+   "id": "ec02.s4.which",
+   "kind": "pickSentence",
+   "en": "Goran is studying.",
+   "options": [
+    "Goran učiti.",
+    "Goran učim.",
+    "Goran uči."
+   ],
+   "answer": "Goran uči.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
   },
   {
@@ -1163,11 +1228,28 @@
    "kind": "meaning",
    "prompt": "Marko spava.",
    "options": [
-    "I'm studying.",
-    "I'm sleeping.",
+    "Marko is cooking.",
+    "Marko is studying.",
     "Marko is sleeping."
    ],
    "answer": "Marko is sleeping.",
+   "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s30",
+   "id": "ec02.s30.which",
+   "kind": "pickSentence",
+   "en": "Marko is sleeping.",
+   "options": [
+    "Ivana spavam.",
+    "Ivana spava.",
+    "Marko spavam.",
+    "Marko spava."
+   ],
+   "answer": "Marko spava.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
   },
   {
@@ -1287,9 +1369,10 @@
    "kind": "meaning",
    "prompt": "On spava.",
    "options": [
-    "He's studying.",
+    "She's sleeping.",
+    "She's studying.",
     "He's sleeping.",
-    "She's sleeping."
+    "He's studying."
    ],
    "answer": "He's sleeping.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
@@ -1309,6 +1392,24 @@
     "Ona"
    ],
    "answer": "On",
+   "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s31",
+   "bite": 2,
+   "id": "ec02.s31.which",
+   "kind": "pickSentence",
+   "en": "He's sleeping.",
+   "options": [
+    "On spava.",
+    "Ona spava.",
+    "On plače.",
+    "Ona plače."
+   ],
+   "answer": "On spava.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
   },
   {
@@ -1420,9 +1521,10 @@
    "kind": "meaning",
    "prompt": "Ona čita.",
    "options": [
+    "He's writing.",
     "He's reading.",
-    "She's reading.",
-    "He's writing."
+    "She's writing.",
+    "She's reading."
    ],
    "answer": "She's reading.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
@@ -1442,6 +1544,24 @@
     "On"
    ],
    "answer": "Ona",
+   "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s32",
+   "bite": 2,
+   "id": "ec02.s32.which",
+   "kind": "pickSentence",
+   "en": "She's reading.",
+   "options": [
+    "On jede.",
+    "Ona jede.",
+    "Ona čita.",
+    "On čita."
+   ],
+   "answer": "Ona čita.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
   },
   {
@@ -1555,11 +1675,30 @@
    "kind": "meaning",
    "prompt": "On kuha.",
    "options": [
+    "He's cooking.",
+    "He's eating.",
     "She's eating.",
-    "She's cooking.",
-    "He's cooking."
+    "She's cooking."
    ],
    "answer": "He's cooking.",
+   "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s33",
+   "bite": 2,
+   "id": "ec02.s33.which",
+   "kind": "pickSentence",
+   "en": "He's cooking.",
+   "options": [
+    "Ona kuha.",
+    "Ona kuham.",
+    "On kuha.",
+    "On kuham."
+   ],
+   "answer": "On kuha.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
   },
   {
@@ -1653,11 +1792,30 @@
    "kind": "meaning",
    "prompt": "Ona uči.",
    "options": [
-    "She's studying.",
     "He's studying.",
+    "She's sleeping.",
+    "She's studying.",
     "He's sleeping."
    ],
    "answer": "She's studying.",
+   "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s34",
+   "bite": 2,
+   "id": "ec02.s34.which",
+   "kind": "pickSentence",
+   "en": "She's studying.",
+   "options": [
+    "On učim.",
+    "Ona uči.",
+    "On uči.",
+    "Ona učim."
+   ],
+   "answer": "Ona uči.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
   },
   {
@@ -1750,9 +1908,10 @@
    "kind": "meaning",
    "prompt": "Čitam.",
    "options": [
-    "She's writing.",
+    "She's reading.",
     "I'm reading.",
-    "She's reading."
+    "I'm writing.",
+    "She's writing."
    ],
    "answer": "I'm reading.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -1821,8 +1980,9 @@
    "kind": "meaning",
    "prompt": "Kuham.",
    "options": [
-    "I'm cooking.",
+    "I'm eating.",
     "She's cooking.",
+    "I'm cooking.",
     "She's eating."
    ],
    "answer": "I'm cooking.",
@@ -1893,7 +2053,8 @@
    "options": [
     "I'm studying.",
     "She's sleeping.",
-    "She's studying."
+    "She's studying.",
+    "I'm sleeping."
    ],
    "answer": "I'm studying.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -1965,7 +2126,8 @@
    "options": [
     "I'm sleeping.",
     "She's sleeping.",
-    "I'm studying."
+    "I'm studying.",
+    "She's studying."
    ],
    "answer": "I'm sleeping.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -2033,11 +2195,27 @@
    "kind": "meaning",
    "prompt": "Marko pjeva.",
    "options": [
-    "I'm singing.",
+    "Marko is dancing.",
     "Marko is singing.",
-    "Marko is dancing."
+    "Marko is cooking."
    ],
    "answer": "Marko is singing.",
+   "explain": "For I, add -m to the he/she form: čita → čitam."
+  },
+  {
+   "points": [
+    "ec02.pres1"
+   ],
+   "sentence": "ec02.s25",
+   "id": "ec02.s25.which",
+   "kind": "pickSentence",
+   "en": "Marko is singing.",
+   "options": [
+    "Marko pjeva.",
+    "Marko pjevam.",
+    "Marko pjevati."
+   ],
+   "answer": "Marko pjeva.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
   },
   {
@@ -2156,9 +2334,10 @@
    "kind": "meaning",
    "prompt": "Pjevam.",
    "options": [
+    "I'm dancing.",
     "I'm singing.",
     "She's singing.",
-    "I'm dancing."
+    "She's dancing."
    ],
    "answer": "I'm singing.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -2227,9 +2406,9 @@
    "kind": "meaning",
    "prompt": "Ivana pliva.",
    "options": [
-    "I'm running.",
+    "Ivana is sleeping.",
     "Ivana is swimming.",
-    "I'm swimming."
+    "Ivana is running."
    ],
    "answer": "Ivana is swimming.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -2249,6 +2428,22 @@
     "plivati"
    ],
    "answer": "pliva",
+   "explain": "For I, add -m to the he/she form: čita → čitam."
+  },
+  {
+   "points": [
+    "ec02.pres1"
+   ],
+   "sentence": "ec02.s27",
+   "id": "ec02.s27.which",
+   "kind": "pickSentence",
+   "en": "Ivana is swimming.",
+   "options": [
+    "Ivana plivati.",
+    "Ivana pliva.",
+    "Ivana plivam."
+   ],
+   "answer": "Ivana pliva.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
   },
   {
@@ -2369,9 +2564,10 @@
    "kind": "meaning",
    "prompt": "Plivam.",
    "options": [
+    "I'm swimming.",
+    "She's running.",
     "I'm running.",
-    "She's swimming.",
-    "I'm swimming."
+    "She's swimming."
    ],
    "answer": "I'm swimming.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -2442,9 +2638,27 @@
    "options": [
     "I'm reading, Ana is sleeping.",
     "Ana is reading, I'm sleeping.",
-    "Ana is reading, I'm studying."
+    "She's reading, Ana is sleeping."
    ],
    "answer": "I'm reading, Ana is sleeping.",
+   "explain": "For I, add -m to the he/she form: čita → čitam."
+  },
+  {
+   "points": [
+    "ec02.pres1"
+   ],
+   "sentence": "ec02.s37",
+   "bite": 2,
+   "id": "ec02.s37.which",
+   "kind": "pickSentence",
+   "en": "I'm reading, Ana is sleeping.",
+   "options": [
+    "Ja čita, Ana spava.",
+    "Ja čitam, Ana čita.",
+    "Ja čitam, Ana spava.",
+    "Ja čita, Ana čita."
+   ],
+   "answer": "Ja čitam, Ana spava.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
   },
   {
@@ -2541,10 +2755,28 @@
    "prompt": "Ja kuham, Marko uči.",
    "options": [
     "Marko is cooking, I'm studying.",
-    "Marko is cooking, I'm sleeping.",
+    "She's cooking, Marko is studying.",
     "I'm cooking, Marko is studying."
    ],
    "answer": "I'm cooking, Marko is studying.",
+   "explain": "For I, add -m to the he/she form: čita → čitam."
+  },
+  {
+   "points": [
+    "ec02.pres1"
+   ],
+   "sentence": "ec02.s38",
+   "bite": 2,
+   "id": "ec02.s38.which",
+   "kind": "pickSentence",
+   "en": "I'm cooking, Marko is studying.",
+   "options": [
+    "Ja kuha, Marko kuha.",
+    "Ja kuham, Marko uči.",
+    "Ja kuha, Marko uči.",
+    "Ja kuham, Marko kuha."
+   ],
+   "answer": "Ja kuham, Marko uči.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
   },
   {
@@ -2643,9 +2875,29 @@
    "options": [
     "I'm singing, he's sleeping.",
     "He's singing, I'm sleeping.",
-    "I'm singing, I'm sleeping."
+    "I'm singing, he's studying.",
+    "He's singing, I'm studying."
    ],
    "answer": "I'm singing, he's sleeping.",
+   "explain": "For I, add -m to the he/she form: čita → čitam."
+  },
+  {
+   "points": [
+    "ec02.pres1"
+   ],
+   "sentence": "ec02.s39",
+   "bite": 2,
+   "extra": true,
+   "id": "ec02.s39.which",
+   "kind": "pickSentence",
+   "en": "I'm singing, he's sleeping.",
+   "options": [
+    "Ja pjeva, ona spava.",
+    "Ja pjeva, on spava.",
+    "Ja pjevam, ona spava.",
+    "Ja pjevam, on spava."
+   ],
+   "answer": "Ja pjevam, on spava.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
   },
   {
@@ -2746,7 +2998,7 @@
    "prompt": "Ana jede.",
    "options": [
     "Ana is eating.",
-    "I'm eating.",
+    "Ana is reading.",
     "Ana is cooking."
    ],
    "answer": "Ana is eating.",
@@ -2767,6 +3019,22 @@
     "jesti"
    ],
    "answer": "jede",
+   "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s5",
+   "id": "ec02.s5.which",
+   "kind": "pickSentence",
+   "en": "Ana is eating.",
+   "options": [
+    "Ana jedem.",
+    "Ana jesti.",
+    "Ana jede."
+   ],
+   "answer": "Ana jede.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
   },
   {
@@ -2887,9 +3155,9 @@
    "kind": "meaning",
    "prompt": "Marko piše.",
    "options": [
-    "I'm writing.",
+    "Marko is reading.",
     "Marko is writing.",
-    "I'm reading."
+    "Marko is cooking."
    ],
    "answer": "Marko is writing.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
@@ -2909,6 +3177,22 @@
     "pisa"
    ],
    "answer": "piše",
+   "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s6",
+   "id": "ec02.s6.which",
+   "kind": "pickSentence",
+   "en": "Marko is writing.",
+   "options": [
+    "Marko pisa.",
+    "Marko pisati.",
+    "Marko piše."
+   ],
+   "answer": "Marko piše.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
   },
   {
@@ -3029,7 +3313,7 @@
    "kind": "meaning",
    "prompt": "On pije.",
    "options": [
-    "I'm studying.",
+    "We're drinking.",
     "He's drinking.",
     "I'm drinking."
    ],
@@ -3051,6 +3335,23 @@
     "pije"
    ],
    "answer": "pije",
+   "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s40",
+   "id": "ec02.s40.which",
+   "kind": "pickSentence",
+   "en": "He's drinking.",
+   "options": [
+    "Ona piti.",
+    "On pije.",
+    "Ona pije.",
+    "On piti."
+   ],
+   "answer": "On pije.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
   },
   {
@@ -3175,6 +3476,7 @@
    "prompt": "Jedem.",
    "options": [
     "I'm cooking.",
+    "She's cooking.",
     "She's eating.",
     "I'm eating."
    ],
@@ -3251,8 +3553,9 @@
    "prompt": "Pišem.",
    "options": [
     "I'm writing.",
+    "She's writing.",
     "I'm reading.",
-    "She's writing."
+    "She's reading."
    ],
    "answer": "I'm writing.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
@@ -3328,7 +3631,7 @@
    "options": [
     "I'm drinking.",
     "We're drinking.",
-    "He's drinking."
+    "She's drinking."
    ],
    "answer": "I'm drinking.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
@@ -3401,11 +3704,29 @@
    "kind": "meaning",
    "prompt": "Ona jede.",
    "options": [
+    "She's cooking.",
     "He's eating.",
-    "She's eating.",
-    "He's cooking."
+    "He's cooking.",
+    "She's eating."
    ],
    "answer": "She's eating.",
+   "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s9",
+   "id": "ec02.s9.which",
+   "kind": "pickSentence",
+   "en": "She's eating.",
+   "options": [
+    "Ona jede.",
+    "On jedem.",
+    "Ona jedem.",
+    "On jede."
+   ],
+   "answer": "Ona jede.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
   },
   {
@@ -3495,7 +3816,7 @@
    "prompt": "Ivana pleše.",
    "options": [
     "Ivana is singing.",
-    "I'm dancing.",
+    "Ivana is sleeping.",
     "Ivana is dancing."
    ],
    "answer": "Ivana is dancing.",
@@ -3517,6 +3838,23 @@
     "plesa"
    ],
    "answer": "pleše",
+   "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s7",
+   "bite": 2,
+   "id": "ec02.s7.which",
+   "kind": "pickSentence",
+   "en": "Ivana is dancing.",
+   "options": [
+    "Ivana plesati.",
+    "Ivana plesa.",
+    "Ivana pleše."
+   ],
+   "answer": "Ivana pleše.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
   },
   {
@@ -3645,8 +3983,8 @@
    "kind": "meaning",
    "prompt": "Goran plače.",
    "options": [
-    "Goran is still laughing.",
-    "Goran is still crying.",
+    "Goran is studying.",
+    "Goran is laughing.",
     "Goran is crying."
    ],
    "answer": "Goran is crying.",
@@ -3668,6 +4006,23 @@
     "plaka"
    ],
    "answer": "plače",
+   "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s8",
+   "bite": 2,
+   "id": "ec02.s8.which",
+   "kind": "pickSentence",
+   "en": "Goran is crying.",
+   "options": [
+    "Goran plaka.",
+    "Goran plakati.",
+    "Goran plače."
+   ],
+   "answer": "Goran plače.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
   },
   {
@@ -3797,9 +4152,10 @@
    "kind": "meaning",
    "prompt": "Plešem.",
    "options": [
-    "She's dancing.",
+    "I'm singing.",
     "She's singing.",
-    "I'm dancing."
+    "I'm dancing.",
+    "She's dancing."
    ],
    "answer": "I'm dancing.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
@@ -3879,8 +4235,9 @@
    "prompt": "Trčim.",
    "options": [
     "I'm running.",
+    "She's running.",
     "She's swimming.",
-    "She's running."
+    "I'm swimming."
    ],
    "answer": "I'm running.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
@@ -3959,10 +4316,29 @@
    "prompt": "On plače.",
    "options": [
     "He's crying.",
-    "She's laughing.",
-    "She's crying."
+    "He's laughing.",
+    "She's crying.",
+    "She's laughing."
    ],
    "answer": "He's crying.",
+   "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s10",
+   "bite": 2,
+   "id": "ec02.s10.which",
+   "kind": "pickSentence",
+   "en": "He's crying.",
+   "options": [
+    "Ona plačem.",
+    "Ona plače.",
+    "On plačem.",
+    "On plače."
+   ],
+   "answer": "On plače.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
   },
   {
@@ -4057,6 +4433,7 @@
    "prompt": "Ona trči.",
    "options": [
     "She's running.",
+    "I'm swimming.",
     "I'm running.",
     "She's swimming."
    ],
@@ -4079,6 +4456,24 @@
     "trči"
    ],
    "answer": "trči",
+   "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
+  },
+  {
+   "points": [
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s41",
+   "bite": 2,
+   "id": "ec02.s41.which",
+   "kind": "pickSentence",
+   "en": "She's running.",
+   "options": [
+    "Ona trči.",
+    "On trči.",
+    "On trča.",
+    "Ona trča."
+   ],
+   "answer": "Ona trči.",
    "explain": "Some he/she forms have to be learned: piti → pije, pisati → piše, jesti → jede. For I, add -m as always."
   },
   {
@@ -4208,9 +4603,10 @@
    "kind": "meaning",
    "prompt": "Ana već spava.",
    "options": [
+    "Ana is already studying.",
     "Ana is already sleeping.",
-    "Ana is still studying.",
-    "Ana is still sleeping."
+    "Ana is still sleeping.",
+    "Ana is still studying."
    ],
    "answer": "Ana is already sleeping.",
    "explain": "još is still, već is already. Both go right before the verb."
@@ -4229,6 +4625,23 @@
     "već"
    ],
    "answer": "već",
+   "explain": "još is still, već is already. Both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s19",
+   "id": "ec02.s19.which",
+   "kind": "pickSentence",
+   "en": "Ana is already sleeping.",
+   "options": [
+    "Ana već spava.",
+    "Ana još spava.",
+    "Ana još čita.",
+    "Ana već čita."
+   ],
+   "answer": "Ana već spava.",
    "explain": "još is still, već is already. Both go right before the verb."
   },
   {
@@ -4337,6 +4750,7 @@
    "prompt": "Goran još plače.",
    "options": [
     "Goran is already crying.",
+    "Goran is still laughing.",
     "Goran is already laughing.",
     "Goran is still crying."
    ],
@@ -4357,6 +4771,23 @@
     "još"
    ],
    "answer": "još",
+   "explain": "još is still, već is already. Both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s20",
+   "id": "ec02.s20.which",
+   "kind": "pickSentence",
+   "en": "Goran is still crying.",
+   "options": [
+    "Goran još plače.",
+    "Goran već plače.",
+    "Goran već uči.",
+    "Goran još uči."
+   ],
+   "answer": "Goran još plače.",
    "explain": "još is still, već is already. Both go right before the verb."
   },
   {
@@ -4470,6 +4901,7 @@
    "options": [
     "She's already sleeping.",
     "I'm already sleeping.",
+    "She's still sleeping.",
     "I'm still sleeping."
    ],
    "answer": "I'm still sleeping.",
@@ -4490,6 +4922,24 @@
     "Još"
    ],
    "answer": "Još",
+   "explain": "još is still, već is already. Both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec",
+    "ec02.pres1"
+   ],
+   "sentence": "ec02.s21",
+   "id": "ec02.s21.which",
+   "kind": "pickSentence",
+   "en": "I'm still sleeping.",
+   "options": [
+    "Još pišem.",
+    "Još spavam.",
+    "Već spavam.",
+    "Već pišem."
+   ],
+   "answer": "Još spavam.",
    "explain": "još is still, već is already. Both go right before the verb."
   },
   {
@@ -4608,11 +5058,29 @@
    "kind": "meaning",
    "prompt": "Ona već trči.",
    "options": [
-    "She's still running.",
     "I'm still running.",
-    "She's already running."
+    "She's already running.",
+    "I'm already running.",
+    "She's still running."
    ],
    "answer": "She's already running.",
+   "explain": "još is still, već is already. Both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s22",
+   "id": "ec02.s22.which",
+   "kind": "pickSentence",
+   "en": "She's already running.",
+   "options": [
+    "On već trči.",
+    "Ona već trči.",
+    "Ona već trčim.",
+    "On već trčim."
+   ],
+   "answer": "Ona već trči.",
    "explain": "još is still, već is already. Both go right before the verb."
   },
   {
@@ -4702,9 +5170,10 @@
    "kind": "meaning",
    "prompt": "Marko još kuha.",
    "options": [
+    "Marko is still eating.",
+    "Marko is already eating.",
     "Marko is already cooking.",
-    "Marko is still cooking.",
-    "Marko is already eating."
+    "Marko is still cooking."
    ],
    "answer": "Marko is still cooking.",
    "explain": "još is still, već is already. Both go right before the verb."
@@ -4723,6 +5192,23 @@
     "još"
    ],
    "answer": "još",
+   "explain": "još is still, već is already. Both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s42",
+   "id": "ec02.s42.which",
+   "kind": "pickSentence",
+   "en": "Marko is still cooking.",
+   "options": [
+    "Marko već kuha.",
+    "Marko još uči.",
+    "Marko još kuha.",
+    "Marko već uči."
+   ],
+   "answer": "Marko još kuha.",
    "explain": "još is still, već is already. Both go right before the verb."
   },
   {
@@ -4833,10 +5319,29 @@
    "prompt": "Već jedem.",
    "options": [
     "She's still eating.",
+    "She's already eating.",
     "I'm still eating.",
     "I'm already eating."
    ],
    "answer": "I'm already eating.",
+   "explain": "još is still, već is already. Both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec",
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s43",
+   "id": "ec02.s43.which",
+   "kind": "pickSentence",
+   "en": "I'm already eating.",
+   "options": [
+    "Još jede.",
+    "Već jedem.",
+    "Još jedem.",
+    "Već jede."
+   ],
+   "answer": "Već jedem.",
    "explain": "još is still, već is already. Both go right before the verb."
   },
   {
@@ -4929,11 +5434,29 @@
    "kind": "meaning",
    "prompt": "Goran još uči.",
    "options": [
+    "Goran is still sleeping.",
     "Goran is still studying.",
-    "Goran is already sleeping.",
-    "Goran is already studying."
+    "Goran is already studying.",
+    "Goran is already sleeping."
    ],
    "answer": "Goran is still studying.",
+   "explain": "još is still, već is already. Both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s44",
+   "id": "ec02.s44.which",
+   "kind": "pickSentence",
+   "en": "Goran is still studying.",
+   "options": [
+    "Goran još učim.",
+    "Goran već uči.",
+    "Goran već učim.",
+    "Goran još uči."
+   ],
+   "answer": "Goran još uči.",
    "explain": "još is still, već is already. Both go right before the verb."
   },
   {
@@ -5023,11 +5546,30 @@
    "kind": "meaning",
    "prompt": "Ana već sjedi.",
    "options": [
-    "Ana is already sitting.",
     "Ana is still standing.",
-    "Ana is still sitting."
+    "Ana is already sitting.",
+    "Ana is still sitting.",
+    "Ana is already standing."
    ],
    "answer": "Ana is already sitting.",
+   "explain": "još is still, već is already. Both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s24",
+   "extra": true,
+   "id": "ec02.s24.which",
+   "kind": "pickSentence",
+   "en": "Ana is already sitting.",
+   "options": [
+    "Ana još sjedi.",
+    "Ana već sjedim.",
+    "Ana već sjedi.",
+    "Ana još sjedim."
+   ],
+   "answer": "Ana već sjedi.",
    "explain": "još is still, već is already. Both go right before the verb."
   },
   {
@@ -5123,11 +5665,32 @@
    "kind": "meaning",
    "prompt": "Ana još uvijek pleše.",
    "options": [
+    "Ana is still singing.",
     "Ana is already dancing.",
-    "Ana is still dancing.",
-    "Ana is already singing."
+    "Ana is already singing.",
+    "Ana is still dancing."
    ],
    "answer": "Ana is still dancing.",
+   "explain": "još is still, već is already. Both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec",
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s29",
+   "extra": true,
+   "note": "još uvijek is a stronger još: *still*.",
+   "id": "ec02.s29.which",
+   "kind": "pickSentence",
+   "en": "Ana is still dancing.",
+   "options": [
+    "Ana već uvijek plešem.",
+    "Ana još uvijek pleše.",
+    "Ana još uvijek plešem.",
+    "Ana već uvijek pleše."
+   ],
+   "answer": "Ana još uvijek pleše.",
    "explain": "još is still, već is already. Both go right before the verb."
   },
   {
@@ -5235,11 +5798,31 @@
    "kind": "meaning",
    "prompt": "Još pišem.",
    "options": [
-    "I'm already writing.",
+    "She's still writing.",
     "She's already writing.",
-    "I'm still writing."
+    "I'm still writing.",
+    "I'm already writing."
    ],
    "answer": "I'm still writing.",
+   "explain": "još is still, već is already. Both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec",
+    "ec02.irregular"
+   ],
+   "sentence": "ec02.s45",
+   "extra": true,
+   "id": "ec02.s45.which",
+   "kind": "pickSentence",
+   "en": "I'm still writing.",
+   "options": [
+    "Još pišem.",
+    "Već pišem.",
+    "Još piše.",
+    "Već piše."
+   ],
+   "answer": "Još pišem.",
    "explain": "još is still, već is already. Both go right before the verb."
   },
   {
@@ -5340,11 +5923,30 @@
    "kind": "meaning",
    "prompt": "Ivana već pjeva.",
    "options": [
-    "Ivana is still singing.",
+    "Ivana is still dancing.",
+    "Ivana is already singing.",
     "Ivana is already dancing.",
-    "Ivana is already singing."
+    "Ivana is still singing."
    ],
    "answer": "Ivana is already singing.",
+   "explain": "još is still, već is already. Both go right before the verb."
+  },
+  {
+   "points": [
+    "ec02.jos-vec"
+   ],
+   "sentence": "ec02.s46",
+   "extra": true,
+   "id": "ec02.s46.which",
+   "kind": "pickSentence",
+   "en": "Ivana is already singing.",
+   "options": [
+    "Ivana još pjevam.",
+    "Ivana već pjevam.",
+    "Ivana još pjeva.",
+    "Ivana već pjeva."
+   ],
+   "answer": "Ivana već pjeva.",
    "explain": "još is still, već is already. Both go right before the verb."
   },
   {
@@ -5438,7 +6040,7 @@
    "kind": "meaning",
    "prompt": "Goran zijeva.",
    "options": [
-    "Luka is yawning.",
+    "Goran is studying.",
     "Goran is smiling.",
     "Goran is yawning."
    ],
@@ -5461,6 +6063,23 @@
     "zijevati"
    ],
    "answer": "zijeva",
+   "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s23",
+   "extra": true,
+   "id": "ec02.s23.which",
+   "kind": "pickSentence",
+   "en": "Goran is yawning.",
+   "options": [
+    "Goran zijevati.",
+    "Goran zijevam.",
+    "Goran zijeva."
+   ],
+   "answer": "Goran zijeva.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
   },
   {
@@ -5590,7 +6209,7 @@
    "prompt": "Goran vozi.",
    "options": [
     "Goran is walking.",
-    "I'm driving.",
+    "Goran is studying.",
     "Goran is driving."
    ],
    "answer": "Goran is driving.",
@@ -5612,6 +6231,23 @@
     "vozim"
    ],
    "answer": "vozi",
+   "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s28",
+   "extra": true,
+   "id": "ec02.s28.which",
+   "kind": "pickSentence",
+   "en": "Goran is driving.",
+   "options": [
+    "Goran voziti.",
+    "Goran vozi.",
+    "Goran vozim."
+   ],
+   "answer": "Goran vozi.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
   },
   {
@@ -5740,9 +6376,10 @@
    "kind": "meaning",
    "prompt": "Vozim.",
    "options": [
-    "She's driving.",
     "I'm driving.",
-    "I'm walking."
+    "She's walking.",
+    "I'm walking.",
+    "She's driving."
    ],
    "answer": "I'm driving.",
    "explain": "For I, add -m to the he/she form: čita → čitam."
@@ -5816,11 +6453,28 @@
    "kind": "meaning",
    "prompt": "Ana sjedi.",
    "options": [
-    "Ana is already sitting.",
+    "Ana is reading.",
     "Ana is standing.",
     "Ana is sitting."
    ],
    "answer": "Ana is sitting.",
+   "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s48",
+   "extra": true,
+   "id": "ec02.s48.which",
+   "kind": "pickSentence",
+   "en": "Ana is sitting.",
+   "options": [
+    "Ana sjedim.",
+    "Ana sjediti.",
+    "Ana sjedi."
+   ],
+   "answer": "Ana sjedi.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
   },
   {
@@ -5948,11 +6602,31 @@
    "kind": "meaning",
    "prompt": "On zijeva, ona spava.",
    "options": [
+    "He's yawning, she's studying.",
     "She's yawning, he's sleeping.",
-    "He's yawning, she's sleeping.",
-    "I'm yawning, she's sleeping."
+    "She's yawning, he's studying.",
+    "He's yawning, she's sleeping."
    ],
    "answer": "He's yawning, she's sleeping.",
+   "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
+  },
+  {
+   "points": [
+    "ec02.pres3"
+   ],
+   "sentence": "ec02.s49",
+   "bite": 2,
+   "extra": true,
+   "id": "ec02.s49.which",
+   "kind": "pickSentence",
+   "en": "He's yawning, she's sleeping.",
+   "options": [
+    "Ona zijeva, ona spava.",
+    "On zijevam, ona spava.",
+    "Ona zijevam, ona spava.",
+    "On zijeva, ona spava."
+   ],
+   "answer": "On zijeva, ona spava.",
    "explain": "For he, she or a name, take -ti off the dictionary form: čitati → čita."
   },
   {
@@ -6720,7 +7394,11 @@
    {
     "id": "ec02.story1",
     "hr": "Ana čita. Ivan kuha.",
-    "en": "Ana is reading. Ivan is cooking."
+    "en": "Ana is reading. Ivan is cooking.",
+    "tap": {
+     "en": "is cooking",
+     "answer": "kuha"
+    }
    },
    {
     "id": "ec02.story2",
@@ -6736,12 +7414,25 @@
      ],
      "answer": "reading",
      "explain": "Ja čitam: I'm reading."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec02.story3",
     "hr": "Goran već jede.",
-    "en": "Goran is already eating."
+    "en": "Goran is already eating.",
+    "build": {
+     "tiles": [
+      "Goran",
+      "već",
+      "još",
+      "jede",
+      "spava"
+     ],
+     "accept": [
+      "Goran već jede"
+     ]
+    }
    },
    {
     "id": "ec02.story4",
@@ -6761,7 +7452,16 @@
    {
     "id": "ec02.story5",
     "hr": "Fleka trči. Fleka jede.",
-    "en": "Fleka is running. Fleka is eating."
+    "en": "Fleka is running. Fleka is eating.",
+    "ending": {
+     "start": "Fleka trči.",
+     "answer": "Fleka jede.",
+     "options": [
+      "Fleka kuha.",
+      "Fleka jede.",
+      "Fleka čita."
+     ]
+    }
    },
    {
     "id": "ec02.story6",
@@ -6778,6 +7478,48 @@
      "explain": "Goran was eating. Now Fleka jede, and Goran plače."
     }
    }
-  ]
+  ],
+  "scene": "ec02-scene",
+  "ending": "ec02-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Ana",
+     "answer": "čita",
+     "after": "."
+    },
+    {
+     "before": "Marko još",
+     "answer": "spava",
+     "after": "."
+    },
+    {
+     "before": "Goran",
+     "answer": "plače",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "plače",
+    "kuha",
+    "čita",
+    "trči",
+    "spava"
+   ]
+  },
+  "order": {
+   "events": [
+    "Ana čita.",
+    "Goran jede.",
+    "Fleka jede.",
+    "Goran plače."
+   ],
+   "shown": [
+    "Ana čita.",
+    "Fleka jede.",
+    "Goran jede.",
+    "Goran plače."
+   ]
+  }
  }
 }

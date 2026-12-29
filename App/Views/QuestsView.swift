@@ -1,7 +1,7 @@
 import SwiftUI
 import FlekaCore
 
-/// Today's quests and chest, your streak, and the monthly challenge.
+/// Your streak, and today's quests and chest.
 struct QuestsView: View {
     @EnvironmentObject var store: ProgressStore
     @State private var chestReward: ChestReward?
@@ -13,7 +13,6 @@ struct QuestsView: View {
             TabHeader(title: "Quests")
             ScrollView {
                 VStack(alignment: .leading, spacing: 26) {
-                    MonthlyCard(challenge: progress.monthlyChallenge(now: .now), badges: progress.monthlyBadges)
                     StreakCard(progress: progress)
                     DailyQuests(quests: progress.quests(now: .now), canOpen: progress.canOpenChest(now: .now),
                                 opened: progress.chestsOpened.contains(CourseProgress.day(.now, .current))) {
@@ -35,86 +34,6 @@ struct QuestsView: View {
                 .transition(.opacity)
             }
         }
-    }
-}
-
-// MARK: - Monthly challenge
-
-/// This month's challenge: a purple card with the days left, the count and the month's badge.
-struct MonthlyCard: View {
-    let challenge: MonthlyChallenge
-    let badges: Set<String>
-
-    private var daysLeft: Int {
-        let calendar = Calendar.current
-        guard let interval = calendar.dateInterval(of: .month, for: .now) else { return 0 }
-        return max(0, calendar.dateComponents([.day], from: calendar.startOfDay(for: .now), to: interval.end).day ?? 0)
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .center, spacing: 12) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Label("\(daysLeft) days", systemImage: "clock.fill").capsLabel(Theme.purpleText, size: 14)
-                    Text("\(challenge.name) quest").font(Theme.heading(24, relativeTo: .title2)).foregroundStyle(Theme.purpleText)
-                    Text(challenge.done ? "Done! The \(challenge.name) badge is yours." :
-                            "Earn \(challenge.target) XP this month to keep the badge.")
-                        .font(Theme.font(15, .semibold, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: 0)
-                MonthBadge(id: challenge.id, earned: challenge.done, size: 86)
-            }
-            QuestBar(value: challenge.fraction, color: Theme.purple, height: 22,
-                     label: "\(min(challenge.progress, challenge.target)) / \(challenge.target) XP")
-            if badges.count > (challenge.done ? 1 : 0) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 12) {
-                        ForEach(badges.sorted().reversed(), id: \.self) { id in
-                            VStack(spacing: 4) {
-                                MonthBadge(id: id, earned: true, size: 44)
-                                Text(MonthBadge.label(id)).font(Theme.font(12, .bold, relativeTo: .caption2)).foregroundStyle(Theme.inkSoft)
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(Theme.purple.opacity(0.12))
-        )
-        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Theme.purple.opacity(0.35), lineWidth: 2))
-    }
-}
-
-/// A round badge with the month's initial.
-struct MonthBadge: View {
-    let id: String
-    let earned: Bool
-    var size: CGFloat = 56
-
-    static func month(_ id: String) -> Int { Int(id.suffix(2)) ?? 1 }
-
-    static func label(_ id: String) -> String {
-        let name = CourseProgress.monthNames[max(0, min(11, month(id) - 1))]
-        return "\(name.prefix(3)) \(id.prefix(4))"
-    }
-
-    var body: some View {
-        let name = CourseProgress.monthNames[max(0, min(11, Self.month(id) - 1))]
-        ZStack {
-            Circle().fill(earned ? Theme.purpleEdge : Theme.stoneDark).offset(y: size * 0.05)
-            Circle().fill(earned ? Theme.purple : Theme.stone)
-            Circle().strokeBorder(.white.opacity(earned ? 0.6 : 0.25), lineWidth: max(2, size * 0.04)).padding(size * 0.08)
-            Text(String(name.prefix(1)))
-                .font(Theme.heading(size * 0.44, relativeTo: .title))
-                .foregroundStyle(earned ? .white : Theme.muted)
-        }
-        .frame(width: size, height: size)
-        .accessibilityLabel("\(name) badge\(earned ? "" : ", not earned yet")")
     }
 }
 

@@ -11,11 +11,16 @@ struct SettingsView: View {
     @AppStorage(Settings.speaking) private var speaking = true
     @AppStorage(Settings.listening) private var listening = true
     @AppStorage(Settings.german) private var german = true
+    @AppStorage(Settings.storyPictures) private var storyPictures = false
     @AppStorage(Settings.remindersOn) private var remindersOn = false
     @State private var reminderTime = Settings.reminderDate
     @State private var showChecks = false
     @State private var showFlags = ProcessInfo.processInfo.arguments.contains("-showFlags")
     @State private var importing = false
+    /// The file browser is open for a backup folder, not for a progress file.
+    @State private var pickingFolder = false
+    @State private var backupFolder = Backup.folder
+    @State private var backupState = SettingsView.backupState()
     @State private var pendingBackup: CourseProgress?
     @State private var confirmReset = false
     @State private var exportURL: URL?
@@ -77,6 +82,18 @@ struct SettingsView: View {
                     Text("In a lesson, “Can't listen now” and “Can't speak now” pause those exercises for an hour instead.")
                 }
 
+                IconSection()
+
+                Section {
+                    Toggle("Pictures in stories", isOn: $storyPictures)
+                } header: {
+                    Text("Stories (trial)")
+                } footer: {
+                    Text("One picture before a story and one after its last question. They can give away some of what happens.")
+                }
+
+                SupertonicSection()
+
                 Section {
                     if hasKey {
                         Label("Gemini key saved on this iPhone", systemImage: "checkmark.seal.fill")
@@ -97,9 +114,9 @@ struct SettingsView: View {
                         .disabled(keyText.trimmingCharacters(in: .whitespacesAndNewlines).count < 20)
                     }
                 } header: {
-                    Text("Writing feedback")
+                    Text("Writing and talking")
                 } footer: {
-                    Text("Writing tasks are checked by Gemini 3.1 Flash-Lite on Google's free tier. Create a key in Google AI Studio. The key is kept in this iPhone's Keychain and never leaves it except to call Gemini; what you write is sent to Google for checking.")
+                    Text("Gemini 3.1 Flash-Lite checks what you write, speaks for Grandma and explains your mistakes, on Google's free tier. Create a key in Google AI Studio. The key is kept in this iPhone's Keychain and never leaves it except to call Gemini; your answers are sent to Google, with the list of words you've met.")
                 }
 
                 Section {
@@ -125,15 +142,37 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    if let backupFolder {
+                        LabeledContent("Backup folder", value: backupFolder)
+                        LabeledContent("Last copy", value: backupState)
+                        Button("Stop the backup") {
+                            Backup.stop()
+                            self.backupFolder = nil
+                        }
+                    } else {
+                        Button {
+                            pickingFolder = true
+                            importing = true
+                        } label: {
+                            Label("Back up after every lesson", systemImage: "folder.badge.plus")
+                        }
+                    }
                     if let exportURL {
                         ShareLink(item: exportURL) { Label("Export progress", systemImage: "square.and.arrow.up") }
                     }
-                    Button { importing = true } label: { Label("Import progress", systemImage: "square.and.arrow.down") }
+                    Button {
+                        pickingFolder = false
+                        importing = true
+                    } label: {
+                        Label("Import progress", systemImage: "square.and.arrow.down")
+                    }
                     Button("Reset all progress", role: .destructive) { confirmReset = true }
                 } header: {
                     Text("Backup")
                 } footer: {
-                    Text("Progress lives only on this iPhone. Export it before you reinstall Fleka, then import it again.")
+                    Text(backupFolder == nil
+                         ? "Your progress is only on this iPhone, and a reinstall deletes it. Pick a folder once, for example in iCloud Drive, and Fleka saves a copy there after every lesson."
+                         : "After a reinstall, pick this folder again and Fleka offers you the newest copy. The last ten days you practised are kept.")
                 }
 
                 Section("About") {
@@ -158,8 +197,17 @@ struct SettingsView: View {
         .onAppear { exportURL = store.exportFile() }
         .onChange(of: store.progress.flags) { _, flags in content.hide(flags) }
         .sheet(isPresented: $showChecks) { ChecksView() }
-        .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
+        .fileImporter(isPresented: $importing, allowedContentTypes: pickingFolder ? [.folder] : [.json]) { result in
             switch result {
+            case let .success(folder) where pickingFolder:
+                do {
+                    try Backup.use(folder)
+                    backupFolder = Backup.folder
+                    backupState = "Looking for a copy…"
+                    Backup.newest { data in Task { @MainActor in found(data) } }
+                } catch {
+                    message = "Fleka can't save in that folder. Try another one."
+                }
             case let .success(file):
                 do {
                     pendingBackup = try store.readBackup(at: file)
@@ -170,12 +218,17 @@ struct SettingsView: View {
                 break
             }
         }
-        .alert("Replace your progress?", isPresented: Binding(get: { pendingBackup != nil }, set: { if !$0 { pendingBackup = nil } })) {
-            Button("Replace", role: .destructive) {
+        .alert(store.progress.lessonsDone == 0 ? "Bring your progress back?" : "Replace your progress?",
+               isPresented: Binding(get: { pendingBackup != nil }, set: { if !$0 { pendingBackup = nil } })) {
+            Button(store.progress.lessonsDone == 0 ? "Bring it back" : "Replace", role: store.progress.lessonsDone == 0 ? nil : .destructive) {
                 if let backup = pendingBackup { store.replace(with: backup, chapters: content.allChapters) }
                 pendingBackup = nil
+                saveCopy()
             }
-            Button("Cancel", role: .cancel) { pendingBackup = nil }
+            Button("Cancel", role: .cancel) {
+                pendingBackup = nil
+                saveCopy()
+            }
         } message: {
             if let backup = pendingBackup {
                 Text("The file has \(backup.xp) XP, \(backup.lessonsDone) lessons and \(backup.stamps.count) stamps. Your current progress on this iPhone will be replaced.")
@@ -190,6 +243,28 @@ struct SettingsView: View {
         .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
             Button("OK", role: .cancel) {}
         }
+    }
+
+    /// The newest copy in a folder you've just picked. If it holds more than this iPhone, you may want it back.
+    private func found(_ data: Data?) {
+        if let data, let copy = try? JSONDecoder().decode(CourseProgress.self, from: data), copy.lessonsDone > store.progress.lessonsDone {
+            backupState = "After the next lesson"
+            pendingBackup = copy
+        } else {
+            saveCopy()
+        }
+    }
+
+    private func saveCopy() {
+        guard Backup.folder != nil else { return }
+        backupState = "Saving…"
+        store.backUp { Task { @MainActor in backupState = Self.backupState() } }
+    }
+
+    /// When the last copy was made, or why it wasn't.
+    private static func backupState() -> String {
+        if let problem = Backup.problem { return problem }
+        return Backup.lastSaved?.formatted(date: .abbreviated, time: .shortened) ?? "After the next lesson"
     }
 
     static var version: String {
@@ -248,80 +323,5 @@ struct StartPointPicker: View {
             }
         }
         .card()
-    }
-}
-
-// MARK: - Guidebook
-
-struct GuidebookView: View {
-    let chapters: [Chapter]
-    @Environment(\.dismiss) private var dismiss
-    @State private var point: GrammarPoint?
-    @State private var pointChapter: Chapter?
-    @State private var tipChapter: Chapter?
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 22) {
-                    ForEach(chapters) { chapter in
-                        VStack(alignment: .leading, spacing: 10) {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("EC \(chapter.number) · \(Journey.stop(chapter: chapter.number).town)")
-                                    .capsLabel(.white.opacity(0.85), size: 13)
-                                Text(chapter.title).font(Theme.heading(21, relativeTo: .title3)).foregroundStyle(.white)
-                            }
-                            .padding(16)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.unitFill(chapter.unit)))
-                            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.unitEdge(chapter.unit)).offset(y: 4))
-                            .accessibilityElement(children: .combine)
-                            .accessibilityAddTraits(.isHeader)
-                            VStack(spacing: 0) {
-                                ForEach(Array(chapter.grammarPoints.enumerated()), id: \.element.id) { index, grammar in
-                                    Button {
-                                        pointChapter = chapter
-                                        point = grammar
-                                    } label: {
-                                        HStack(spacing: 12) {
-                                            VStack(alignment: .leading, spacing: 4) {
-                                                Text(grammar.title).font(Theme.font(17, .bold, relativeTo: .body)).foregroundStyle(Theme.ink)
-                                                if let rule = grammar.rule {
-                                                    Text(rule).font(Theme.font(15, .medium, relativeTo: .footnote)).foregroundStyle(Theme.inkSoft)
-                                                        .multilineTextAlignment(.leading)
-                                                }
-                                            }
-                                            Spacer(minLength: 0)
-                                            Image(systemName: "chevron.right").font(.system(size: 14, weight: .heavy)).foregroundStyle(Theme.muted)
-                                        }
-                                        .padding(14)
-                                        .contentShape(Rectangle())
-                                    }
-                                    .buttonStyle(.plain)
-                                    if index < chapter.grammarPoints.count - 1 { Divider().overlay(Theme.line) }
-                                }
-                            }
-                            .card(padding: 2)
-                            if chapter.tip != nil {
-                                Button("Chapter summary") { tipChapter = chapter }
-                                    .buttonStyle(OutlineButtonStyle(text: Theme.unitText(chapter.unit)))
-                            }
-                        }
-                    }
-                }
-                .padding(20)
-            }
-            .background(Theme.bg.ignoresSafeArea())
-            .navigationTitle("Guidebook")
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
-            }
-        }
-        .sheet(item: $point) { grammar in
-            TeachView(point: grammar, sentence: { id in pointChapter?.sentence(id) }, isReview: true) { point = nil }
-        }
-        .sheet(item: $tipChapter) { chapter in
-            if let tip = chapter.tip { TipView(tip: tip, chapter: chapter) }
-        }
     }
 }

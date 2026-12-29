@@ -64,13 +64,17 @@ final class CastTests: XCTestCase {
         for sentence in chapters.flatMap(\.sentences) {
             let cast = Cast.speaker(of: sentence)
             seen.insert(cast)
-            if sentence.en.contains("(a woman") { XCTAssertTrue([.ana, .baka, .ivana].contains(cast), "\(cast.name): \(sentence.en)") }
-            if sentence.en.contains("(a man") { XCTAssertTrue([.ivan, .goran, .luka].contains(cast), "\(cast.name): \(sentence.en)") }
+            if sentence.en.contains("(a woman") { XCTAssertTrue([.ana, .baka, .ivana, .petra, .maja, .mama, .nika].contains(cast), "\(cast.name): \(sentence.en)") }
+            if sentence.en.contains("(a man") { XCTAssertTrue([.ivan, .goran, .luka, .marko, .djed, .tata, .josip].contains(cast), "\(cast.name): \(sentence.en)") }
+            if sentence.en.hasPrefix("Mom ") { XCTAssertNotEqual(cast, .mama, sentence.en) }
+            if sentence.en.hasPrefix("Dad ") { XCTAssertNotEqual(cast, .tata, sentence.en) }
             if !sentence.en.hasPrefix("My name is"), !sentence.en.hasPrefix("I'm"), !sentence.en.hasPrefix("We're") {
                 XCTAssertFalse(sentence.en.hasPrefix(cast.name + " "), "\(cast.name) says \(sentence.en)")
             }
         }
         XCTAssertEqual(seen.count, Cast.allCases.count)
+        for beer in ["Pijem pivo.", "Vozim."] { XCTAssertNotEqual(try speaker(beer), .maja) }
+        XCTAssertNotEqual(try speaker("Marko spava."), .marko)
         XCTAssertEqual(try speaker("Zovem se Ana."), .ana)
         XCTAssertEqual(try speaker("Zovem se Ivana."), .ivana)
         XCTAssertNotEqual(try speaker("Baku boli koljeno."), .baka)
@@ -80,8 +84,12 @@ final class CastTests: XCTestCase {
         XCTAssertEqual(Cast(who: "baka"), .baka)
         XCTAssertEqual(Cast(who: "fleka"), .fleka)
         XCTAssertEqual(Cast(who: "ivana"), .ivana)
+        XCTAssertEqual(Cast(who: "djed"), .djed)
+        XCTAssertEqual(Cast(who: "maja"), .maja)
+        XCTAssertEqual(Cast(who: "mama"), .mama)
         XCTAssertNil(Cast(who: nil))
         XCTAssertNil(Cast(who: "nobody"))
+        XCTAssertEqual(Cast.allCases.filter(\.isWoman), [.ana, .baka, .ivana, .petra, .maja, .mama, .nika])
     }
 
     private func loops(_ cast: Cast) -> [SpriteLoop] {

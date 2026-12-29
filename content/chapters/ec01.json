@@ -104,8 +104,8 @@
      "question": {
       "prompt": "How do you write the *sh* sound?",
       "options": [
-       "s",
        "š",
+       "s",
        "ž"
       ],
       "answer": "š",
@@ -124,8 +124,8 @@
      "question": {
       "prompt": "Which one is a leader?",
       "options": [
-       "voda",
-       "vođa"
+       "vođa",
+       "voda"
       ],
       "answer": "vođa",
       "explain": "d and đ are different letters: voda is water, vođa is a leader."
@@ -179,8 +179,8 @@
      "question": {
       "prompt": "*jež* is a hedgehog. How does it begin?",
       "options": [
-       "like yes",
-       "like joke"
+       "like joke",
+       "like yes"
       ],
       "answer": "like yes",
       "explain": "j is always the y in yes."
@@ -237,13 +237,29 @@
      "question": {
       "prompt": "Is the h in *juha* silent?",
       "options": [
-       "No, you hear it.",
-       "Yes, it's silent."
+       "Yes, it's silent.",
+       "No, you hear it."
       ],
       "answer": "No, you hear it.",
       "explain": "Croatian has no silent letters."
      },
      "compare": "h is a soft version of the ch in a**ch**.",
+     "bite": 2
+    },
+    {
+     "text": [
+      "Now say them aloud. The stress is mostly on the **first** syllable. Where it comes later, the word card underlines the vowel."
+     ],
+     "question": {
+      "prompt": "Which part of *šalica* is the loudest?",
+      "options": [
+       "li",
+       "ca",
+       "ša"
+      ],
+      "answer": "ša",
+      "explain": "Nothing is underlined, so it's the first one: **ša**lica."
+     },
      "bite": 2
     }
    ],
@@ -254,7 +270,8 @@
   "title": "The letters",
   "paragraphs": [
    "Croatian is spelled as it sounds. Most letters sound roughly as in English; g is always hard, as in go.",
-   "The letters with marks are the ones to learn. Typing them matters: voda is water, but vođa is a leader."
+   "The letters with marks are the ones to learn. Typing them matters: voda is water, but vođa is a leader.",
+   "Stress the first syllable, unless the word card underlines another vowel."
   ],
   "table": {
    "head": [
@@ -480,8 +497,8 @@
    "prompt": "zec",
    "options": [
     "rabbit",
-    "school",
-    "the hospital"
+    "leader",
+    "nice"
    ],
    "answer": "rabbit",
    "explain": "c is always ts. č and ć are both ch."
@@ -567,8 +584,8 @@
    "prompt": "cura",
    "options": [
     "girl",
-    "milk",
-    "coffee"
+    "people",
+    "milk"
    ],
    "answer": "girl",
    "explain": "c is always ts. č and ć are both ch."
@@ -638,9 +655,9 @@
    "kind": "meaning",
    "prompt": "novac",
    "options": [
-    "meat",
+    "soup",
     "money",
-    "soup"
+    "blood"
    ],
    "answer": "money",
    "explain": "c is always ts. č and ć are both ch."
@@ -710,9 +727,9 @@
    "kind": "meaning",
    "prompt": "čaša",
    "options": [
-    "wine",
+    "hedgehog",
     "glass",
-    "water"
+    "before"
    ],
    "answer": "glass",
    "explain": "c is always ts. č and ć are both ch."
@@ -803,8 +820,8 @@
    "kind": "meaning",
    "prompt": "noć",
    "options": [
+    "before",
     "water",
-    "wine",
     "night"
    ],
    "answer": "night",
@@ -878,9 +895,9 @@
    "kind": "meaning",
    "prompt": "ručak",
    "options": [
-    "school",
+    "cup",
     "lunch",
-    "the hospital"
+    "leader"
    ],
    "answer": "lunch",
    "explain": "c is always ts. č and ć are both ch."
@@ -954,8 +971,8 @@
    "prompt": "kuća",
    "options": [
     "house",
-    "meat",
-    "soup"
+    "love",
+    "night"
    ],
    "answer": "house",
    "explain": "c is always ts. č and ć are both ch."
@@ -1027,9 +1044,9 @@
    "kind": "meaning",
    "prompt": "škola",
    "options": [
-    "meat",
+    "night",
     "school",
-    "soup"
+    "glass"
    ],
    "answer": "school",
    "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
@@ -1098,8 +1115,8 @@
    "prompt": "šalica",
    "options": [
     "cup",
-    "coffee",
-    "milk"
+    "milk",
+    "people"
    ],
    "answer": "cup",
    "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
@@ -1167,9 +1184,9 @@
    "kind": "meaning",
    "prompt": "žena",
    "options": [
-    "water",
+    "love",
     "woman",
-    "wine"
+    "water"
    ],
    "answer": "woman",
    "explain": "š is sh, ž is the s in pleasure, đ is the j in joke."
@@ -1237,7 +1254,7 @@
    "kind": "meaning",
    "prompt": "jež",
    "options": [
-    "supper",
+    "love",
     "hedgehog",
     "lunch"
    ],
@@ -1308,8 +1325,8 @@
    "kind": "meaning",
    "prompt": "vođa",
    "options": [
+    "horse",
     "milk",
-    "water",
     "leader"
    ],
    "answer": "leader",
@@ -1383,8 +1400,8 @@
    "kind": "meaning",
    "prompt": "voda",
    "options": [
-    "leader",
     "girl",
+    "rabbit",
     "water"
    ],
    "answer": "water",
@@ -1459,7 +1476,7 @@
    "options": [
     "book",
     "milk",
-    "coffee"
+    "pocket"
    ],
    "answer": "book",
    "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
@@ -1528,8 +1545,8 @@
    "prompt": "konj",
    "options": [
     "horse",
-    "coffee",
-    "milk"
+    "glass",
+    "girl"
    ],
    "answer": "horse",
    "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
@@ -1597,8 +1614,8 @@
    "kind": "meaning",
    "prompt": "ljudi",
    "options": [
-    "coffee",
-    "milk",
+    "nice",
+    "book",
     "people"
    ],
    "answer": "people",
@@ -1668,8 +1685,8 @@
    "prompt": "svinja",
    "options": [
     "pig",
-    "soup",
-    "meat"
+    "love",
+    "people"
    ],
    "answer": "pig",
    "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
@@ -1739,8 +1756,8 @@
    "prompt": "džep",
    "options": [
     "pocket",
-    "wine",
-    "water"
+    "water",
+    "rabbit"
    ],
    "answer": "pocket",
    "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
@@ -1813,9 +1830,9 @@
    "kind": "meaning",
    "prompt": "ljubav",
    "options": [
-    "meat",
+    "house",
     "love",
-    "soup"
+    "cup"
    ],
    "answer": "love",
    "explain": "nj is ny in canyon, lj is lli in million, dž is the j in jungle."
@@ -1887,9 +1904,9 @@
    "kind": "meaning",
    "prompt": "krv",
    "options": [
-    "school",
+    "book",
     "blood",
-    "the hospital"
+    "nice"
    ],
    "answer": "blood",
    "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
@@ -1957,9 +1974,9 @@
    "kind": "meaning",
    "prompt": "trg",
    "options": [
-    "school",
+    "before",
     "square",
-    "the hospital"
+    "nice"
    ],
    "answer": "square",
    "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
@@ -2029,8 +2046,8 @@
    "prompt": "mlijeko",
    "options": [
     "milk",
-    "the hospital",
-    "school"
+    "house",
+    "pocket"
    ],
    "answer": "milk",
    "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
@@ -2104,8 +2121,8 @@
    "prompt": "juha",
    "options": [
     "soup",
-    "milk",
-    "meat"
+    "square",
+    "milk"
    ],
    "answer": "soup",
    "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
@@ -2178,7 +2195,7 @@
    "kind": "meaning",
    "prompt": "lijepo",
    "options": [
-    "supper",
+    "school",
     "lunch",
     "nice"
    ],
@@ -2253,7 +2270,7 @@
    "kind": "meaning",
    "prompt": "prije",
    "options": [
-    "supper",
+    "money",
     "before",
     "lunch"
    ],
@@ -2328,9 +2345,9 @@
    "kind": "meaning",
    "prompt": "Dobar dan!",
    "options": [
-    "Good lunch!",
+    "Good night!",
     "Good day!",
-    "Bad lunch!"
+    "Good lunch!"
    ],
    "answer": "Good day!",
    "explain": "r can stand without a vowel (krv), h is always heard (juha), ije is one long sound (mlijeko)."
@@ -2346,7 +2363,7 @@
    "en": "Good day!",
    "tiles": [
     "noć",
-    "Dobro",
+    "ručak",
     "dan",
     "Dobar"
    ],
@@ -2366,7 +2383,7 @@
    "tiles": [
     "dan",
     "Dobar",
-    "Dobro",
+    "ručak",
     "noć"
    ],
    "answers": [

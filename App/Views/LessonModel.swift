@@ -53,10 +53,15 @@ final class LessonModel: ObservableObject {
     @Published private(set) var missedItems: [MissedItem] = []
     private var missed: Set<String> = []
     private var rightFirstTime: Set<String> = []
+    /// Items that came in after a mistake, and the item you got wrong.
+    private var similar: [String: String] = [:]
+    /// How far the bar got: a mistake adds items, but it never goes back.
+    private var furthest = 0.0
     private var attempts: [Attempt] = []
     private let analyzer: ErrorAnalyzer
     private var shownAt = Date()
     private var usedHint = false
+    private var openedRule = false
     /// Words you tapped, and the sentence each was in.
     private var lookups: [String: String] = [:]
     /// Sentences practised here, and those whose note you've read.
@@ -67,8 +72,13 @@ final class LessonModel: ObservableObject {
     let total: Int
     /// Your last answer, for the flag report, and the items flagged in this lesson.
     private(set) var lastAnswer: String?
+    /// You said you didn't know, rather than getting it wrong.
+    private var gaveUp = false
     private var comboBefore = 0
     @Published private(set) var flagged: Set<String> = []
+    /// Items whose explanation you've reported, and what Gemini has explained so far.
+    @Published private(set) var reported: Set<String> = []
+    private var explanations: [Mistake: Explanation] = [:]
     let startedAt = Date()
 
     init(plan: LessonPlan, vocabulary: Vocabulary, progress: CourseProgress) {
@@ -119,7 +129,7 @@ final class LessonModel: ObservableObject {
         }
         queue = playable
         total = plan.story?.questions ?? playable.count
-        if playable.isEmpty && plan.story == nil { phase = .finished }
+        if playable.isEmpty && plan.story == nil && plan.tasks == nil { phase = .finished }
         showsReminder = plan.spotKey != nil && !playable.isEmpty && !arguments.contains("-noTip")
         if arguments.contains("-finishNow"), total > 0 {
             xp = 14
@@ -169,8 +179,15 @@ final class LessonModel: ObservableObject {
     }
     var isShowingFeedback: Bool { if case .feedback = phase { return true }; return false }
     var progress: Double {
-        if let story = plan.story { return Double(storyLine) / Double(max(1, story.lines.count)) }
-        return queue.isEmpty ? 1 : Double(index) / Double(queue.count)
+        if let story = plan.story { return Double(storyLine) / Double(max(1, story.steps)) }
+        if plan.tasks != nil { return Double(written) / Double(ownAnswers) }
+        return queue.isEmpty ? 1 : max(furthest, Double(index) / Double(queue.count))
+    }
+    /// Why this item is here, if a mistake brought it.
+    var comeback: Comeback? {
+        guard let exercise = current else { return nil }
+        if queue[..<index].contains(where: { $0.id == exercise.id }) { return .again }
+        return similar[exercise.id] == nil ? nil : .similar
     }
     /// Out of the items you answered; skipped and flagged ones don't count.
     var accuracy: Double {
@@ -178,6 +195,10 @@ final class LessonModel: ObservableObject {
         return answered == 0 ? 1 : Double(firstTryCorrect) / Double(answered)
     }
     var isPerfect: Bool { missed.isEmpty && firstTryCorrect > 0 }
+    /// Answers of your own so far, in "Your turn".
+    @Published private(set) var written = 0
+    /// How many make a chat in this chapter.
+    var ownAnswers: Int { Chat.answers(chapter: plan.chapter?.number ?? 1) }
 
     /// A test to jump ahead: no cards, no hints, nothing comes back, and every mistake costs a heart.
     var isTest: Bool { plan.jump != nil }
@@ -196,7 +217,6 @@ final class LessonModel: ObservableObject {
         }
         return (solid, shaky)
     }
-    var perfectBonus: Int { isPerfect ? 5 : 0 }
     /// Words met for the first time in this lesson, shown in purple.
     var newWords: Set<String> { seenNow.subtracting(knownWords) }
 
@@ -222,6 +242,10 @@ final class LessonModel: ObservableObject {
 
     var pendingTeach: Teaching? {
         guard let exercise = current, !isShowingFeedback, !isTest else { return nil }
+        return cards(before: exercise)
+    }
+
+    private func cards(before exercise: Exercise) -> Teaching? {
         for (position, id) in (exercise.points ?? []).enumerated() where !knownPoints.contains(id) {
             guard let point = points[id] else { continue }
             let needed = position == 0 ? min(exercise.part, point.bites) : point.bites
@@ -253,7 +277,11 @@ final class LessonModel: ObservableObject {
     /// Words of the coming exercise you have never met: each gets a card first.
     var pendingWords: [Word] {
         guard !skipWordCards, !isTest, pendingTeach == nil, let exercise = current, !isShowingFeedback else { return [] }
-        return words(for: exercise).filter { !$0.isName && !knownWords.contains($0.lemma) && !seenNow.contains($0.lemma) }
+        return newWords(in: exercise)
+    }
+
+    private func newWords(in exercise: Exercise) -> [Word] {
+        words(for: exercise).filter { !$0.isName && !knownWords.contains($0.lemma) && !seenNow.contains($0.lemma) }
     }
 
     func dismissWords() {
@@ -272,6 +300,11 @@ final class LessonModel: ObservableObject {
         for word in words where !word.isName { lookups[word.lemma] = current?.sentence ?? "" }
     }
 
+    /// You opened the rule while the question was still open: a right answer now doesn't show that you remembered it.
+    func openRule() {
+        if !isShowingFeedback { openedRule = true }
+    }
+
     /// The words you may tap, or nil for all of them. A test is about the rules, so it only explains words you had never met.
     func tappable(in exercise: Exercise) -> Set<String>? {
         isTest ? Set(words(for: exercise).map(\.lemma).filter { !knownWords.contains($0) }) : nil
@@ -286,13 +319,13 @@ final class LessonModel: ObservableObject {
 
     // MARK: - Answers
 
-    /// Shows the answer and counts the item as missed, so it comes back at the end.
+    /// Shows the answer and counts the item as missed, so it comes back.
     func giveUp(solution: String?, line: String? = nil) {
         guard let exercise = current else { return }
         submit(correct: false, solution: solution, typed: nil, lines: [line, exercise.explain].compactMap { $0 }, gaveUp: true)
     }
 
-    /// Records an answer and shows feedback. Missed items come back once at the end.
+    /// Records an answer and shows feedback. A missed item brings a similar one, and comes back once itself (`Comeback`).
     /// `picked` is the option you chose and `result` the check of a whole sentence, for the error log.
     func submit(correct: Bool, solution: String? = nil, typed: String? = nil, lines: [String] = [],
                 picked: String? = nil, result: CheckResult? = nil, gaveUp: Bool = false) {
@@ -300,10 +333,13 @@ final class LessonModel: ObservableObject {
         seenNow.formUnion(words(for: exercise).map(\.lemma))
         if let sentence = exercise.sentence { practised.insert(sentence) }
         let firstTry = !missed.contains(exercise.id)
+        // Right after the explanation, a right answer shows that you've read it, not that you know the rule. A wrong one counts.
+        let isProof = similar[exercise.id] == nil || !correct
         if firstTry && !rightFirstTime.contains(exercise.id) {
             // Cap the time, so a phone left on the table doesn't count as thinking.
             var attempt = Attempt(exercise: exercise, right: correct, seconds: min(300, Int(Date().timeIntervalSince(shownAt))),
                                   hint: usedHint)
+            attempt.openedRule = openedRule
             if correct {
                 attempt.findings = analyzer.slips(in: result)
                 attempt.tested = analyzer.tested(exercise)
@@ -311,15 +347,17 @@ final class LessonModel: ObservableObject {
                 attempt.findings = analyzer.findings(for: exercise, typed: picked ?? typed, result: result, gaveUp: gaveUp,
                                                      known: knownPoints.union(shownBites.keys))
             }
-            attempts.append(attempt)
+            if isProof { attempts.append(attempt) }
+            if !correct && !isTest { bringBack(after: attempt) }
         }
         lastAnswer = gaveUp ? nil : picked ?? typed
+        self.gaveUp = gaveUp
         comboBefore = combo
         if correct {
             combo += 1
             bestCombo = max(bestCombo, combo)
             xp += combo >= 5 ? 2 : 1
-            if firstTry {
+            if firstTry && isProof {
                 firstTryCorrect += 1
                 rightFirstTime.insert(exercise.id)
             }
@@ -336,7 +374,6 @@ final class LessonModel: ObservableObject {
             combo = 0
             if firstTry {
                 missed.insert(exercise.id)
-                if !isTest { queue.append(exercise) }
                 if let answer = solution ?? exercise.acceptedAnswers.first {
                     // After "what does it mean", the answer is the English.
                     let asked = exercise.type == .meaning || exercise.type == .heard ? exercise.prompt : exercise.en
@@ -350,9 +387,28 @@ final class LessonModel: ObservableObject {
         let title = correct ? Theme.praise(combo: combo) : "Not quite"
         let shown = solution.map { highlight($0, against: typed) }
         var lines = lines
-        // A remark about the sentence itself, once.
-        if let note = exercise.note, noted.insert(exercise.sentence ?? exercise.id).inserted { lines.append(note) }
+        // A remark about the sentence itself: once, and again under every wrong answer to it.
+        if let note = exercise.note, noted.insert(exercise.sentence ?? exercise.id).inserted || !correct { lines.append(note) }
         phase = .feedback(Feedback(correct: correct, title: title, solution: shown, lines: lines))
+    }
+
+    /// After a mistake: something like it next, then this one again before the lesson gets harder.
+    private func bringBack(after attempt: Attempt) {
+        var item: Exercise?
+        // One is enough: a mistake in the similar item only brings back that item.
+        if similar[attempt.exercise.id] == nil && similar.count < Comeback.maxSimilar {
+            var generator = SystemRandomNumberGenerator()
+            item = Comeback.item(like: attempt, in: plan.chapters.flatMap(\.exercises), queue: queue, index: index,
+                                 learning: plan.learnedPoint?.id, vocabulary: vocabulary, using: &generator) {
+                cards(before: $0) == nil && newWords(in: $0).isEmpty
+                    && ($0.type != .pickSentence || vocabulary.canPick($0.sentence, known: knownWords.union(seenNow)))
+            }
+        }
+        if let found = item {
+            similar[found.id] = attempt.exercise.id
+            if found.type == .spot && Int.random(in: 0..<4) == 0 { item = found.withoutMistake }
+        }
+        queue = Comeback.requeue(queue, missedAt: index, similar: item)
     }
 
     // MARK: - Stories
@@ -365,30 +421,41 @@ final class LessonModel: ObservableObject {
             seenNow.formUnion(vocabulary.lemmas(in: line.hr, senses: line.senses))
         }
         storyLine += 1
-        if storyLine >= story.lines.count {
+        if storyLine >= story.steps {
             xp += 5
             phase = .finished
         }
     }
 
-    /// Books the answer to a question in the story.
-    func answerStory(_ line: StoryLine, picked: String) {
-        guard let ask = line.ask, !rightFirstTime.contains(line.id), !missed.contains(line.id) else { return }
-        if picked == ask.answer {
+    /// Books the answer to something you did in the story; only the first answer counts.
+    func answerStory(_ id: String, right: Bool) {
+        guard !rightFirstTime.contains(id), !missed.contains(id) else { return }
+        if right {
             combo += 1
             bestCombo = max(bestCombo, combo)
             xp += 2
             firstTryCorrect += 1
-            rightFirstTime.insert(line.id)
+            rightFirstTime.insert(id)
             SoundFX.shared.play(.correct)
             Haptics.success()
         } else {
             combo = 0
-            missed.insert(line.id)
+            missed.insert(id)
             SoundFX.shared.play(.wrong)
             Haptics.error()
         }
     }
+
+    // MARK: - Your turn
+
+    /// Books an answer of your own.
+    func addOwnAnswer(xp earned: Int, spoken said: Bool) {
+        written += 1
+        xp += earned
+        if said { spoken += 1 }
+    }
+
+    func finishYourTurn() { phase = .finished }
 
     // MARK: - Flags
 
@@ -415,9 +482,57 @@ final class LessonModel: ObservableObject {
         rightFirstTime.subtract(out)
         missed.subtract(out)
         missedItems.removeAll { out.contains($0.id) }
-        queue = Array(queue[...index]) + queue[(index + 1)...].filter { !doubtful($0) }
+        queue = Array(queue[...index]) + queue[(index + 1)...].filter { !doubtful($0) && similar[$0.id] != exercise.id }
         if !wasRight { combo = comboBefore }
         return flag
+    }
+
+    // MARK: - Explanations
+
+    var isCurrentReported: Bool { current.map { reported.contains($0.id) } ?? false }
+
+    /// What Fleka says about the answer on screen, right or wrong.
+    var shownExplanation: String {
+        if case let .feedback(feedback) = phase { return feedback.lines.joined(separator: " ") }
+        return ""
+    }
+
+    /// Notes a wrong explanation. The item and your answer to it stay as they are.
+    func report(_ explanation: String, by author: ItemFlag.Author, note: String) -> ItemFlag? {
+        guard let exercise = current else { return nil }
+        reported.insert(exercise.id)
+        return ItemFlag(exercise: plan.exercises.first { $0.id == exercise.id } ?? exercise, sentence: sentence(for: exercise),
+                        reason: .explanation, note: note, typed: lastAnswer, date: .now, version: SettingsView.version,
+                        explanation: explanation, author: author)
+    }
+
+    /// The chapter an item comes from.
+    private func home(of exercise: Exercise) -> Chapter? { plan.chapters.first { exercise.id.hasPrefix($0.id + ".") } }
+
+    /// The wrong answer on screen, if there is something to explain about it.
+    var mistake: Mistake? {
+        guard case let .feedback(feedback) = phase, !feedback.correct, let exercise = current else { return nil }
+        return Mistake(exercise: exercise, sentence: sentence(for: exercise), answer: lastAnswer ?? (gaveUp ? nil : "(that nothing is wrong)"),
+                       point: exercise.points?.first.flatMap { points[$0] }, notes: feedback.lines,
+                       chapter: plan.chapter?.number ?? home(of: exercise)?.number ?? 1)
+    }
+
+    func explanation(for mistake: Mistake) -> Explanation? { explanations[mistake] }
+    func keep(_ explanation: Explanation, for mistake: Mistake) { explanations[mistake] = explanation }
+
+    /// Two more sentences of the course with the rule on screen, made of words you've met.
+    var sameRule: [Sentence] {
+        guard let exercise = current, let point = exercise.points?.first, let chapter = home(of: exercise) else { return [] }
+        let met = knownWords.union(seenNow)
+        // The next item is mostly on this rule: its answer stays out.
+        let next = index + 1 < queue.count ? queue[index + 1].sentence : nil
+        let others = chapter.exercises.filter {
+            $0.type == .translate && $0.points?.first == point && $0.sentence != exercise.sentence && $0.sentence != next
+                && vocabulary.lemmas(of: $0).allSatisfy(met.contains)
+        }
+        // From the same part of the lesson first.
+        return (others.filter { $0.part == exercise.part } + others.filter { $0.part != exercise.part })
+            .prefix(2).compactMap { chapter.sentence($0.sentence) }
     }
 
     /// Counts a sentence said out loud, for the speaking quest.
@@ -426,10 +541,7 @@ final class LessonModel: ObservableObject {
     /// Moves on without scoring, e.g. when you can't speak right now.
     func skip() {
         if let exercise = current { seenNow.formUnion(words(for: exercise).map(\.lemma)) }
-        index += 1
-        shownAt = Date()
-        usedHint = false
-        phase = isOver ? .finished : .answering
+        next()
     }
 
     /// "Can't listen now" / "Can't speak now": skips this item and every later one of those kinds.
@@ -442,8 +554,10 @@ final class LessonModel: ObservableObject {
 
     func next() {
         index += 1
+        furthest = progress
         shownAt = Date()
         usedHint = false
+        openedRule = false
         phase = isOver ? .finished : .answering
     }
 
@@ -454,14 +568,16 @@ final class LessonModel: ObservableObject {
         let failed = isTest && !testPassed
         let counted = failed ? attempts.filter { Set($0.exercise.points ?? []).isSubset(of: knownPoints) } : attempts
         let wrong = failed ? missed.intersection(counted.map(\.exercise.id)) : missed
-        var summary = LessonSummary(chapterID: plan.chapterID, step: plan.step, xp: xp + perfectBonus,
+        var summary = LessonSummary(chapterID: plan.chapterID, step: plan.step, xp: xp,
                       results: Blame.results(counted),
                       seen: failed ? [] : seenNow, introduced: introducedNow, bestCombo: bestCombo, accuracy: accuracy,
-                      isReview: plan.kind != .lesson || plan.reviewed != nil, spoken: spoken, missed: isStory ? [] : wrong, correct: isStory ? [] : rightFirstTime,
+                      isReview: (plan.kind != .lesson && plan.tasks == nil) || plan.reviewed != nil, spoken: spoken, missed: isStory ? [] : wrong, correct: isStory ? [] : rightFirstTime,
                       perfect: isPerfect, chapterSteps: plan.chapterSteps)
         summary.attempts = counted
         summary.sentences = practised
         summary.lookups = lookups
+        summary.repeatsDue = plan.kind == .review || plan.reviewed != nil
+        summary.written = written
         return summary
     }
 

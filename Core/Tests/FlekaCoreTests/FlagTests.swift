@@ -50,6 +50,41 @@ final class FlagTests: XCTestCase {
         XCTAssertTrue(progress.flags.isEmpty)
     }
 
+    func testAWrongExplanationLeavesTheItemAlone() throws {
+        let chapter = try XCTUnwrap(Self.chapters.first { $0.id == "ec05" })
+        let item = try XCTUnwrap(chapter.exercises.first { $0.id == "ec05.s22.translate" })
+        func why(_ author: ItemFlag.Author, _ text: String) -> ItemFlag {
+            ItemFlag(exercise: item, sentence: chapter.sentence(item.sentence), reason: .explanation, note: "", typed: "Ana vidi magarac.",
+                     date: Date(timeIntervalSince1970: 1_800_000_000), version: "0.1.80", explanation: text, author: author)
+        }
+        var progress = CourseProgress()
+        progress.mistakes = [item.id: .now]
+        progress.add(flag: why(.fleka, "Fleka's reason"))
+        progress.add(flag: why(.gemini, "Gemini's reason"))
+        XCTAssertEqual(progress.mistakes.count, 1, "the mistake still counts")
+        XCTAssertEqual(chapter.hiding(progress.flags), chapter, "and the item still comes up")
+        XCTAssertEqual(progress.flags.count, 2, "each explanation has a flag of its own")
+        let report = CourseProgress.report(progress.flags)
+        XCTAssertTrue(report.contains("Fleka said: Fleka's reason") && report.contains("Gemini said: Gemini's reason"))
+        XCTAssertFalse(progress.flags[1].isFixed(in: [], lexicon: Self.lexicon), "Gemini's go when you say so")
+        // A doubtful sentence can be flagged as well, and each flag goes by itself.
+        progress.add(flag: try flag(item.id, .croatian))
+        XCTAssertTrue(progress.mistakes.isEmpty)
+        progress.removeFlag(progress.flags[0].id)
+        XCTAssertEqual(progress.flags.map(\.reason), [.explanation, .croatian])
+        XCTAssertEqual(try JSONDecoder().decode(CourseProgress.self, from: JSONEncoder().encode(progress)).flags, progress.flags)
+    }
+
+    func testAWrongCardIsFixedOnceItChanges() throws {
+        let chapter = try XCTUnwrap(Self.chapters.first { $0.id == "ec13" })
+        let point = try XCTUnwrap(chapter.grammarPoints.last), card = try XCTUnwrap(point.teach?.last)
+        let flag = ItemFlag(card: card, number: 4, of: point, note: "jer?", date: .now, version: "0.1.80")
+        XCTAssertFalse(flag.isFixed(in: Self.chapters, lexicon: Self.lexicon))
+        XCTAssertTrue(flag.isFixed(in: Self.chapters.filter { $0.id != "ec13" }, lexicon: Self.lexicon))
+        XCTAssertEqual(chapter.hiding([flag]), chapter)
+        XCTAssertTrue(CourseProgress.report([flag]).contains("Fleka said: **jer** means *because*."))
+    }
+
     func testFlaggingForgetsTheWeakSpotItCaused() throws {
         let analyzer = ErrorAnalyzer(chapters: Self.chapters)
         var progress = CourseProgress()
@@ -84,13 +119,15 @@ final class FlagTests: XCTestCase {
                      ("ec12.s36", "Dobrodošli u Hrvatsku"), ("ec05.s25", "Ja ne poznajem Darija"), ("ec04.s6", "Nikada ne pijem kavu"),
                      ("ec03.s49", "Marko čeka sestru"), ("ec07.s44", "Ne brijem se danas"), ("ec07.s44", "Ja se ne brijem danas"),
                      ("ec24.s11", "Ja sam radio jučer"), ("ec25.s3", "Oni nas čekaju"), ("ec16.s2", "Baka daje Ivanu tortu"),
-                     ("ec11.s18", "Kolač je sladak"), ("ec29.s32", "Ove torte su dobre")]
+                     ("ec11.s18", "Kolač je sladak"), ("ec29.s32", "Ove torte su dobre"),
+                     ("ec11.s40", "Nebo je sivo danas")]
         for (sentence, answer) in cases {
             XCTAssertTrue(try accepts(answer, for: sentence), "\(sentence): \(answer)")
         }
         // Still wrong: the little word first, or no agreement.
         for (sentence, answer) in [("ec07.s26", "Se vraćam sutra"), ("ec10.s7", "Ona je zdrav"), ("ec08.s30", "Je toplo ovdje"),
-                                   ("ec07.s44", "Danas ne brijem se"), ("ec24.s11", "Ja jučer sam radio"), ("ec16.s2", "Baka daje Ivanu torta")] {
+                                   ("ec07.s44", "Danas ne brijem se"), ("ec24.s11", "Ja jučer sam radio"), ("ec16.s2", "Baka daje Ivanu torta"),
+                                   ("ec07.s12", "Ne se brijem")] {
             XCTAssertFalse(try accepts(answer, for: sentence), "\(sentence): \(answer)")
         }
     }

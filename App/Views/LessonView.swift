@@ -50,7 +50,7 @@ struct LessonView: View {
     }
 
     private func close() {
-        if model.index > 0 || model.storyLine > 0 || model.isShowingFeedback || !model.shownBites.isEmpty {
+        if model.index > 0 || model.storyLine > 0 || model.written > 0 || model.isShowingFeedback || !model.shownBites.isEmpty {
             confirmQuit = true
         } else {
             dismiss()
@@ -67,6 +67,8 @@ struct LessonView: View {
             .transition(.opacity)
         } else if let story = model.plan.story {
             StoryView(story: story, model: model)
+        } else if let tasks = model.plan.tasks, let chapter = model.plan.chapter {
+            YourTurnView(tasks: tasks, chapter: chapter, model: model)
         } else if let teaching = model.pendingTeach {
             TeachView(point: teaching.point, bite: teaching, sentence: { model.sentence(id: $0) }) { model.finishTeaching() }
                 .id("teach-\(teaching.point.id)-\(teaching.bite)")
@@ -77,6 +79,7 @@ struct LessonView: View {
                 .transition(.opacity)
         } else if let exercise = model.current {
             ExerciseHost(exercise: exercise, model: model)
+                .environment(\.comeback, model.comeback)
                 .id("\(exercise.id)#\(model.index)")
                 .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
                                         removal: .move(edge: .leading).combined(with: .opacity)))
@@ -110,7 +113,10 @@ struct LessonView: View {
                 .accessibilityLabel("\(model.combo) in a row")
             }
             if model.currentPoint?.teach != nil && model.pendingTeach == nil && !model.isTest {
-                Button { showTip = true } label: {
+                Button {
+                    model.openRule()
+                    showTip = true
+                } label: {
                     Image(systemName: "lightbulb.fill").font(.system(size: 22, weight: .bold)).foregroundStyle(Theme.gold)
                 }
                 .accessibilityLabel("Show the grammar again")
@@ -154,6 +160,8 @@ struct ExerciseHost: View {
             FillExercise(exercise: exercise, model: model)
         case .meaning?, .heard?, .ask?:
             MeaningExercise(exercise: exercise, model: model)
+        case .pickSentence?:
+            SentenceChoiceExercise(exercise: exercise, model: model)
         case .picture?:
             PictureExercise(exercise: exercise, model: model)
         case .build?:
@@ -219,7 +227,13 @@ struct CheckBar: View {
                         .font(Theme.font(16, .bold, relativeTo: .subheadline))
                         .foregroundStyle(Theme.ink)
                         .fixedSize(horizontal: false, vertical: true)
+                } else if model.isCurrentReported {
+                    Text(FlagButton.reported)
+                        .font(Theme.font(16, .bold, relativeTo: .subheadline))
+                        .foregroundStyle(Theme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
+                if !feedback.correct { ExplainButton(model: model) }
                 Button(feedback.correct ? "Continue" : "Got it") { model.next() }
                     .buttonStyle(ChunkyButtonStyle(feedback.correct ? .primary : .danger))
                     .padding(.top, 2)
@@ -300,7 +314,14 @@ struct FinishView: View {
         model.plan.spotKey.flatMap { key in store.progress.weakSpots().first { $0.key == key } }
     }
 
+    /// The weak spots a mixed session practised and that aren't fixed yet.
+    private var mixedSpots: [WeakSpot] {
+        store.progress.weakSpots().filter { model.plan.spotKeys.contains($0.key) }
+    }
+
     private var page: Page { pages[min(index, pages.count - 1)] }
+    /// What the lesson brought, with the extra for rules you still knew.
+    private var earned: Int { model.xp + (outcome.map { CourseProgress.bonus(for: $0.kept) } ?? 0) }
 
     var body: some View {
         ZStack {
@@ -326,13 +347,14 @@ struct FinishView: View {
         let booked = store.finish(model)
         outcome = booked
         var list: [Page] = [.lesson]
-        if practisedSpot != nil || !booked.fixedSpots.isEmpty || !booked.foundSpots.isEmpty { list.append(.spots) }
+        if practisedSpot != nil || !mixedSpots.isEmpty || !booked.fixedSpots.isEmpty || !booked.foundSpots.isEmpty { list.append(.spots) }
         if booked.streakExtended { list.append(.streak) }
         if let chapter = booked.stampChapter { list.append(.stamp(chapter)) }
         if booked.leveledUp { list.append(.level) }
         if !booked.unlocks.isEmpty { list.append(.unlocks) }
-        let moved = zip(booked.quests, booked.questsBefore).contains { $0.progress != $1.progress }
-        if moved || booked.chestReady || booked.monthly != nil { list.append(.quests) }
+        // Only for a quest you've just finished: a bar that moved a little isn't worth another tap.
+        let done = zip(booked.quests, booked.questsBefore).contains { $0.done && !$1.done }
+        if done { list.append(.quests) }
         pages = list
         // CI screenshots: -finishPage opens a page by number or name (streak, stamp, level, unlocks, quests).
         let arguments = ProcessInfo.processInfo.arguments
@@ -351,7 +373,7 @@ struct FinishView: View {
         }
         SoundFX.shared.play(.finish)
         Haptics.celebrate()
-        AccessibilityNotification.Announcement("\(model.isTest ? "Test passed" : "Lesson complete"). \(model.xp + model.perfectBonus) XP").post()
+        AccessibilityNotification.Announcement("\(model.isTest ? "Test passed" : "Lesson complete"). \(earned) XP").post()
     }
 
     @ViewBuilder private var pageContent: some View {
@@ -359,7 +381,7 @@ struct FinishView: View {
         case .lesson: if model.isTest { testPage } else { lessonPage }
         case .spots:
             SpotsPage(fixed: outcome?.fixedSpots ?? [], found: outcome?.foundSpots ?? [], practised: practisedSpot,
-                      chapters: content.chapters)
+                      mixed: mixedSpots, chapters: content.chapters)
         case .streak: StreakPage(streak: outcome?.streak ?? 0, progress: store.progress)
         case let .stamp(number):
             if let chapter = model.plan.chapters.first(where: { $0.number == number }) {
@@ -371,8 +393,7 @@ struct FinishView: View {
             if let outcome { UnlocksPage(unlocks: outcome.unlocks) }
         case .quests:
             if let outcome {
-                QuestProgressPage(quests: outcome.quests, before: outcome.questsBefore, chestReady: outcome.chestReady,
-                                  monthly: outcome.monthly)
+                QuestProgressPage(quests: outcome.quests, before: outcome.questsBefore, chestReady: outcome.chestReady)
             }
         }
     }
@@ -391,15 +412,18 @@ struct FinishView: View {
                     .multilineTextAlignment(.center)
             }
             HStack(spacing: 12) {
-                BigStat(title: "Total XP", value: "\(model.xp + model.perfectBonus)", icon: "bolt.fill",
+                BigStat(title: "Total XP", value: "\(earned)", icon: "bolt.fill",
                         color: Theme.gold, text: Theme.goldText)
-                BigStat(title: model.isPerfect ? "Perfect" : "Accuracy", value: "\(Int((model.accuracy * 100).rounded()))%",
-                        icon: "scope", color: Theme.green, text: Theme.greenText)
+                if model.plan.tasks == nil {
+                    BigStat(title: model.isPerfect ? "Perfect" : "Accuracy", value: "\(Int((model.accuracy * 100).rounded()))%",
+                            icon: "scope", color: Theme.green, text: Theme.greenText)
+                }
                 BigStat(title: "Time", value: model.elapsedText(), icon: "stopwatch.fill", color: Theme.blue,
                         text: Theme.blueText)
             }
+            if let kept = outcome?.kept, !kept.isEmpty { KeptCard(kept: kept, chapters: content.chapters) }
             if let point = model.plan.learnedPoint { RecapCard(point: point, words: model.learnedWords) }
-            if model.plan.reviewed != nil { RulesCard(results: model.ruleResults) }
+            if model.plan.reviewed != nil || model.plan.kind == .review { RulesCard(results: model.ruleResults) }
             Spacer(minLength: 10)
         }
     }
@@ -427,6 +451,7 @@ struct FinishView: View {
 
     private var subtitle: String {
         if let story = model.plan.story { return "You've read “\(story.title)”." }
+        if model.plan.tasks != nil { return "You said something of your own." }
         if model.plan.learnedPoint?.goal != nil { return "One more thing you can say." }
         if let range = model.plan.reviewed { return "EC \(range.lowerBound) to \(range.upperBound), repeated." }
         if model.plan.kind == .lesson { return "You finished \(model.plan.title)." }
@@ -453,6 +478,31 @@ struct FinishView: View {
         }
         .padding(20)
         .background(Theme.bg)
+    }
+}
+
+/// Rules from a week ago or more that you still knew.
+struct KeptCard: View {
+    let kept: [Recall]
+    let chapters: [Chapter]
+
+    private var text: String {
+        guard let longest = kept.max(by: { $0.gap < $1.gap }) else { return "" }
+        let title = chapters.lazy.flatMap(\.grammarPoints).first { $0.id == longest.point }?.title ?? "a rule"
+        let bonus = "+\(CourseProgress.bonus(for: kept)) XP."
+        if kept.count == 1 { return "You still knew “\(title)” after \(longest.gap) days. \(bonus)" }
+        return "You still knew \(kept.count) rules after a week or more, “\(title)” even after \(longest.gap) days. \(bonus)"
+    }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Image(systemName: "brain.head.profile").font(.title3).foregroundStyle(Theme.purpleText)
+            Text(text).font(Theme.font(17, .semibold, relativeTo: .body)).foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -547,7 +597,7 @@ struct MistakesSheet: View {
                         .card()
                         .accessibilityElement(children: .combine)
                     }
-                    Text("They come back in Practice → Mistakes.")
+                    Text("They come back in your reviews, from tomorrow on.")
                         .font(Theme.font(15, .medium, relativeTo: .footnote)).foregroundStyle(Theme.inkSoft)
                 }
                 .padding(20)
@@ -562,7 +612,7 @@ struct MistakesSheet: View {
     }
 }
 
-/// A chapter's summary card, from the guidebook.
+/// A chapter's summary card, from the grammar page.
 struct TipView: View {
     let tip: TipCard
     let chapter: Chapter
@@ -594,6 +644,7 @@ struct TipView: View {
                         }
                         .card(padding: 4)
                     }
+                    GrammarLinks(topics: content.grammar.topics(for: chapter.id))
                 }
                 .padding(24)
             }

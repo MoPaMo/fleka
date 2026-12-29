@@ -26,6 +26,9 @@ targets:
       - path: content/pictures
         type: folder
         buildPhase: resources
+      - path: content/grammar
+        type: folder
+        buildPhase: resources
       - path: content/pack.json
         buildPhase: resources
       - path: content/audio
@@ -54,6 +57,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.mopamo.fleka
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_ENTITLEMENTS: Support/Fleka.entitlements
   FlekaWidgets:
@@ -80,11 +84,28 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: NO
         CODE_SIGN_ENTITLEMENTS: Support/Fleka.entitlements
+  BookTests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: tools/voicecheck/uitests
+    dependencies:
+      - target: Fleka
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mopamo.fleka.booktests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Fleka
 schemes:
   Fleka:
     build:
       targets:
         Fleka: all
+        BookTests: [test]
+    test:
+      config: Debug
+      targets: [BookTests]
     run:
       config: Debug
     archive:

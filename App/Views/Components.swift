@@ -465,14 +465,17 @@ struct OptionButton: View {
     let text: AttributedString
     /// Shown instead of the text, which VoiceOver still reads.
     let picture: String?
+    /// The same with an SF Symbol: a word that is only to be heard.
+    let symbol: String?
     let look: Look
     /// Takes the height of its row, with at most two lines: for the pairs game.
     let fills: Bool
     let action: () -> Void
 
-    init(text: String, picture: String? = nil, look: Look, fills: Bool = false, action: @escaping () -> Void) {
+    init(text: String, picture: String? = nil, symbol: String? = nil, look: Look, fills: Bool = false, action: @escaping () -> Void) {
         self.text = AttributedString(text)
         self.picture = picture
+        self.symbol = symbol
         self.look = look
         self.fills = fills
         self.action = action
@@ -481,6 +484,7 @@ struct OptionButton: View {
     init(rich text: AttributedString, look: Look, action: @escaping () -> Void) {
         self.text = text
         picture = nil
+        symbol = nil
         self.look = look
         self.fills = false
         self.action = action
@@ -500,6 +504,8 @@ struct OptionButton: View {
             Group {
                 if let picture {
                     PictureView(name: picture, size: 48).padding(.vertical, 6)
+                } else if let symbol {
+                    Image(systemName: symbol).font(.system(size: 24, weight: .bold)).foregroundStyle(Theme.blueText)
                 } else {
                     Text(text)
                         .font(Theme.font(19, .semibold, relativeTo: .title3))
@@ -760,31 +766,5 @@ struct LevelBadge: View {
         .frame(width: size, height: size)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Level \(level.number), \(level.titleEn), \(level.toNext) XP to the next level")
-    }
-}
-
-/// A stat in an outlined tile: icon, number and label.
-struct StatTile: View {
-    let icon: String
-    let value: String
-    let label: String
-    var color: Color = Theme.blueText
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 10) {
-            Image(systemName: icon)
-                .font(.title3.weight(.heavy))
-                .foregroundStyle(color)
-                .frame(width: 26)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(value).font(Theme.heading(21, relativeTo: .title3)).foregroundStyle(Theme.ink)
-                    .lineLimit(1).minimumScaleFactor(0.7)
-                Text(label).font(Theme.font(14, .semibold, relativeTo: .caption)).foregroundStyle(Theme.inkSoft)
-                    .lineLimit(1).minimumScaleFactor(0.8)
-            }
-            Spacer(minLength: 0)
-        }
-        .card(padding: 12)
-        .accessibilityElement(children: .combine)
     }
 }

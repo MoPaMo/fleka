@@ -4,7 +4,7 @@ import WidgetKit
 
 /// What a lesson session plays: its exercises, plus the chapters that own their sentences and word forms.
 struct LessonPlan: Identifiable {
-    enum Kind { case lesson, review, mistakes, practice, test }
+    enum Kind { case lesson, review, practice, test }
 
     /// Where a passed test takes you, and how many mistakes end it.
     struct Jump: Equatable {
@@ -24,8 +24,12 @@ struct LessonPlan: Identifiable {
     var chapterSteps: Int? = nil
     /// The weak spot this session practises.
     var spotKey: String? = nil
+    /// The weak spots a mixed session practises.
+    var spotKeys: [String] = []
     /// Set for a test: the locked step it opens.
     var jump: Jump? = nil
+    /// A writing task picked in Practice.
+    var prompt: WritingPrompt? = nil
 
     /// The chapter this step belongs to, and the step itself.
     var chapter: Chapter? { chapterID.flatMap { id in chapters.first { $0.id == id } } }
@@ -37,6 +41,12 @@ struct LessonPlan: Identifiable {
     /// The story this step tells, if it is one.
     var story: Story? {
         if case let .story(story)? = pathStep { return story }
+        return nil
+    }
+    /// What to say or write, if this is your turn.
+    var tasks: [WritingPrompt]? {
+        if let prompt { return [prompt] }
+        if case let .yourTurn(tasks)? = pathStep { return tasks }
         return nil
     }
     /// The chapters this step repeats, if it is a review on the path.
@@ -84,7 +94,8 @@ struct LessonPlan: Identifiable {
     }
 
     static func review(_ chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary) -> LessonPlan? {
-        let exercises = LessonPlanner.review(chapters: chapters, memory: progress.memory, now: .now,
+        let exercises = LessonPlanner.review(chapters: chapters, memory: progress.memory,
+                                             mistakes: earlierMistakes(chapters, progress: progress), now: .now,
                                              seed: .random(in: 0...UInt64.max), learner: Learner(progress),
                                              vocabulary: vocabulary, speaking: speaking)
         guard !playable(exercises).isEmpty else { return nil }
@@ -92,12 +103,15 @@ struct LessonPlan: Identifiable {
                           chapterID: nil, step: nil)
     }
 
-    static func mistakes(_ chapters: [Chapter], progress: CourseProgress) -> LessonPlan? {
-        let exercises = LessonPlanner.mistakes(chapters: chapters, mistakes: progress.mistakes, seed: .random(in: 0...UInt64.max))
-            .filter { speaking || $0.stage < 3 }
-        guard !playable(exercises).isEmpty else { return nil }
-        return LessonPlan(kind: .mistakes, title: "Fix your mistakes", exercises: playable(exercises), chapters: chapters,
-                          chapterID: nil, step: nil)
+    /// The mistakes that come back in the next review.
+    static func earlierMistakes(_ chapters: [Chapter], progress: CourseProgress) -> [Exercise] {
+        LessonPlanner.earlierMistakes(chapters: chapters, progress: progress, now: .now, speaking: speaking, listening: Settings.listeningAllowed)
+    }
+
+    /// One writing task as a chat with Grandma. It's no step of the path, which stays where it is.
+    static func writing(_ prompt: WritingPrompt, in chapter: Chapter, chapters: [Chapter]) -> LessonPlan {
+        LessonPlan(kind: .practice, title: "Write", exercises: [], chapters: chapters.filter { $0.number <= chapter.number },
+                   chapterID: chapter.id, step: nil, prompt: prompt)
     }
 
     static func practice(_ kind: PracticeKind, chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary) -> LessonPlan? {
@@ -127,6 +141,21 @@ struct LessonPlan: Identifiable {
         guard !exercises.isEmpty else { return nil }
         return LessonPlan(kind: .practice, title: SpotInfo(key: spot.key, chapters: chapters)?.title ?? "Weak spot",
                           exercises: exercises, chapters: chapters, chapterID: nil, step: nil, spotKey: spot.key)
+    }
+
+    /// One session for all weak spots that can move forward today. If there's only one, that's its own practice.
+    static func weakSpots(chapters: [Chapter], progress: CourseProgress, vocabulary: Vocabulary, analyzer: ErrorAnalyzer) -> LessonPlan? {
+        let open = progress.openSpots(now: .now)
+        if open.count == 1 {
+            return weakSpot(open[0], chapters: chapters, progress: progress, vocabulary: vocabulary, analyzer: analyzer)
+        }
+        let exercises = LessonPlanner.weakSpots(chapters: chapters, progress: progress, analyzer: analyzer, now: .now,
+                                                seed: .random(in: 0...UInt64.max), speaking: speaking,
+                                                listening: Settings.listeningAllowed)
+        guard !exercises.isEmpty else { return nil }
+        let tested = exercises.reduce(into: Set<String>()) { $0.formUnion(analyzer.tested($1)) }
+        return LessonPlan(kind: .practice, title: "Weak spots", exercises: exercises, chapters: chapters, chapterID: nil, step: nil,
+                          spotKeys: open.map(\.key).filter(tested.contains))
     }
 
     /// Practice for the words you keep looking up or, before there are any, for the ones you looked up once.
@@ -167,25 +196,26 @@ final class ProgressStore: ObservableObject {
         /// The chapter whose town stamp you just collected.
         let stampChapter: Int?
         let unlocks: [AchievementUnlock]
-        let monthly: MonthlyChallenge?
         /// Weak spots this lesson fixed, and ones it brought to light.
         var fixedSpots: [String] = []
         var foundSpots: [String] = []
+        /// Rules you still knew after a week or more.
+        var kept: [Recall] = []
 
         var leveledUp: Bool { levelAfter.number > levelBefore.number }
     }
 
-    /// What the result screen shows after a mini-game or a writing task.
+    /// What the result screen shows after a mini-game.
     struct ActivityOutcome {
         let xp: Int
         let best: Int
         let newBest: Bool
+        let newStar: Bool
         let streakExtended: Bool
         let streak: Int
         let levelBefore: PlayerLevel
         let levelAfter: PlayerLevel
         let unlocks: [AchievementUnlock]
-        let monthly: MonthlyChallenge?
     }
 
     @Published private(set) var progress: CourseProgress
@@ -238,14 +268,14 @@ final class ProgressStore: ObservableObject {
         let practisedBefore = progress.practisedToday(now: .now)
         let questsBefore = progress.quests(now: .now)
         let weakBefore = progress.weakSpots().map(\.key)
-        progress.finish(model.summary, now: .now)
+        let kept = progress.finish(model.summary, now: .now)
         if let jump = model.plan.jump, let target = model.plan.target, model.testPassed {
             progress.jump(to: target, step: jump.step, in: model.plan.chapters, now: .now)
         }
         let weakAfter = progress.weakSpots().map(\.key)
         let unlocks = progress.claimAchievements()
-        let monthly = progress.claimMonthlyBadge(now: .now)
         save()
+        backUp()
         let after = model.plan.chapterID.map { progress.level($0) } ?? 0
         let newStamp = Set(progress.stamps.keys).subtracting(stampsBefore).first
         // A passed test stamps every town on the way: no single one to celebrate.
@@ -262,14 +292,14 @@ final class ProgressStore: ObservableObject {
                            stampChapter: model.plan.chapter?.number ?? 3,
                            unlocks: [AchievementUnlock(achievementID: "perfect", title: "Flawless", icon: "sparkles", tier: 2,
                                                        detail: "Finish 10 lessons without a mistake")],
-                           monthly: nil)
+                           kept: [Recall(day: CourseProgress.day(.now, .current), point: "ec05.no-change", gap: 16, knew: true, mode: .type)])
         }
         return Outcome(stepUnlocked: after > before, streakExtended: !practisedBefore, streak: progress.streak,
                        todayXP: today.xp, goal: progress.dailyGoal, quests: progress.quests(now: .now),
                        questsBefore: questsBefore, chestReady: progress.canOpenChest(now: .now), levelBefore: levelBefore,
-                       levelAfter: progress.playerLevel, stampChapter: stampChapter, unlocks: unlocks, monthly: monthly,
+                       levelAfter: progress.playerLevel, stampChapter: stampChapter, unlocks: unlocks,
                        fixedSpots: weakBefore.filter { !weakAfter.contains($0) },
-                       foundSpots: weakAfter.filter { !weakBefore.contains($0) })
+                       foundSpots: weakAfter.filter { !weakBefore.contains($0) }, kept: kept)
     }
 
     /// Files what Gemini found in a writing task, so it counts towards weak spots.
@@ -281,20 +311,38 @@ final class ProgressStore: ObservableObject {
         save()
     }
 
-    /// Books a mini-game or writing task: XP, streak, daily goal, bests and badges.
+    /// Books a round of a mini-game: XP, streak, daily goal, bests, badges and the star, if you made it.
+    func finish(_ game: MiniGame, level: GameLevel, at spot: String, score: Int) -> ActivityOutcome {
+        let bestKey: String? = switch game {
+        case .speed: "speedBest"
+        case .sort: "sortBest"
+        default: nil
+        }
+        return book(bestKey: bestKey, score: score, xp: level.xp(for: score)) {
+            $0.finish(game, level: level, at: spot, score: score, now: .now)
+        }
+    }
+
+    /// Books a round of Cyrillic.
     func finishActivity(_ activity: Activity, score: Int, xp: Int) -> ActivityOutcome {
+        book(bestKey: nil, score: score, xp: xp) {
+            $0.finishActivity(activity, score: score, xp: xp, now: .now)
+            return false
+        }
+    }
+
+    /// `change` books it and says whether it won a star.
+    private func book(bestKey: String?, score: Int, xp: Int, change: (inout CourseProgress) -> Bool) -> ActivityOutcome {
         let levelBefore = progress.playerLevel
         let practisedBefore = progress.practisedToday(now: .now)
-        let bestKey = activity == .speed ? "speedBest" : "sortBest"
-        let bestBefore = progress.counter(bestKey)
-        progress.finishActivity(activity, score: score, xp: xp, now: .now)
+        let bestBefore = bestKey.map(progress.counter) ?? 0
+        let newStar = change(&progress)
         let unlocks = progress.claimAchievements()
-        let monthly = progress.claimMonthlyBadge(now: .now)
         save()
-        let best = progress.counter(bestKey)
-        return ActivityOutcome(xp: xp, best: best, newBest: activity != .writing && score > bestBefore && score > 0,
-                               streakExtended: !practisedBefore, streak: progress.streak, levelBefore: levelBefore,
-                               levelAfter: progress.playerLevel, unlocks: unlocks, monthly: monthly)
+        backUp()
+        return ActivityOutcome(xp: xp, best: bestKey.map(progress.counter) ?? 0, newBest: bestKey != nil && score > bestBefore,
+                               newStar: newStar, streakExtended: !practisedBefore, streak: progress.streak, levelBefore: levelBefore,
+                               levelAfter: progress.playerLevel, unlocks: unlocks)
     }
 
     // MARK: - Flags
@@ -304,8 +352,8 @@ final class ProgressStore: ObservableObject {
         save()
     }
 
-    func removeFlag(_ exercise: String) {
-        progress.removeFlag(exercise)
+    func removeFlag(_ id: String) {
+        progress.removeFlag(id)
         save()
     }
 
@@ -313,6 +361,13 @@ final class ProgressStore: ObservableObject {
 
     func markWritingDone(_ id: String) {
         progress.counters["w:" + id] = 1
+        save()
+    }
+
+    func isCyrillicDone(_ group: Int) -> Bool { progress.counters["cyr:\(group)"] != nil }
+
+    func markCyrillicDone(_ group: Int) {
+        progress.counters["cyr:\(group)"] = 1
         save()
     }
 
@@ -359,19 +414,30 @@ final class ProgressStore: ObservableObject {
 
     // MARK: - Backup
 
-    /// A copy of your progress for the share sheet.
-    func exportFile() -> URL? {
+    private var today: String { CourseProgress.day(.now, .current) }
+
+    private func exportData() -> Data? {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        guard let data = try? encoder.encode(progress) else { return nil }
-        let name = "Fleka progress \(CourseProgress.day(.now, .current)).json"
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent(name)
+        return try? encoder.encode(progress)
+    }
+
+    /// A copy of your progress for the share sheet.
+    func exportFile() -> URL? {
+        guard let data = exportData() else { return nil }
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(Backup.fileName(today))
         do {
             try data.write(to: file, options: .atomic)
             return file
         } catch {
             return nil
         }
+    }
+
+    /// Copies your progress to the backup folder, if you have picked one.
+    func backUp(done: (@Sendable () -> Void)? = nil) {
+        guard !demo, Backup.folder != nil, let data = exportData() else { return }
+        Backup.save(data, day: today, done: done)
     }
 
     /// Reads a progress file picked in Files, without applying it.
@@ -469,8 +535,8 @@ final class ProgressStore: ObservableObject {
         }
         demo.frozenDays = [CourseProgress.day(daysAgo(10), calendar)]
         demo.counters = ["perfect": 6, "spoken": 48, "bestCombo": 14, "reviews": 9, "fixed": 23,
-                         "speedBest": 17, "speedRounds": 4, "sorted": 64, "sortBest": 18, "written": 3, "early": 1]
-        demo.monthlyBadges = ["2026-11"]
+                         "speedBest": 17, "speedRounds": 4, "sorted": 64, "sortBest": 18, "written": 3, "early": 1,
+                         "pairsRounds": 3, "stars:ec09-2": 3, "stars:ec09-6": 1, "stars:ec08-2": 2, "stars:pairs": 1]
         if ProcessInfo.processInfo.arguments.contains("-demoFlags") {
             for (id, reason, note, typed) in [("ec05.s22.translate", ItemFlag.Reason.croatian, "Does anyone say this?", "Ana vidi magarca."),
                                               ("ec07.s26.translate", .answer, "", "Sutra dolazim natrag.")] {

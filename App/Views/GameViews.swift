@@ -3,182 +3,65 @@ import FlekaCore
 
 // MARK: - Speed round
 
-/// Sixty seconds of quick recognition: pick the form, the meaning, or the wrong word. One tap per item.
+/// A minute of quick recognition: pick the form, the meaning, or the wrong word. One tap per item, and it goes on after the goal.
 struct SpeedRoundView: View {
-    @EnvironmentObject var content: ContentStore
-    @EnvironmentObject var store: ProgressStore
-    @Environment(\.dismiss) private var dismiss
-    @State private var items: [Exercise] = []
+    let items: [Exercise]
+    let level: GameLevel
+    let close: () -> Void
+    let done: (Int, [LessonModel.MissedItem]) -> Void
     @State private var index = 0
     @State private var score = 0
     @State private var streak = 0
     @State private var picked: String?
     @State private var busy = false
-    @State private var playing = false
-    @State private var endDate = Date()
-    @State private var outcome: ProgressStore.ActivityOutcome?
-    @State private var finished = false
     @State private var missed: [LessonModel.MissedItem] = []
-    @State private var round = 0
+    @State private var clock: Countdown
 
-    static let duration: TimeInterval = 60
-    private let arguments = ProcessInfo.processInfo.arguments
+    init(items: [Exercise], level: GameLevel, close: @escaping () -> Void, done: @escaping (Int, [LessonModel.MissedItem]) -> Void) {
+        self.items = items
+        self.level = level
+        self.close = close
+        self.done = done
+        _clock = State(initialValue: Countdown(seconds: TimeInterval(level.seconds ?? 60), from: .now))
+    }
 
     var body: some View {
-        Group {
-            if finished {
-                GameResultView(title: score > 0 ? "Vrijeme!" : "Time's up", score: score,
-                               caption: score == 1 ? "right answer" : "right answers", bestLabel: "Best",
-                               outcome: outcome, missed: missed, again: restart) { dismiss() }
-            } else if playing, index < items.count {
-                playView
-            } else {
-                intro
+        VStack(spacing: 0) {
+            GameBar(clock: clock, score: score, level: level, color: MiniGame.speed.color) {
+                if score > 0 { finish() } else { close() }
             }
-        }
-        .background(Theme.bg.ignoresSafeArea())
-        .onAppear {
-            guard items.isEmpty else { return }
-            load()
-            if arguments.contains("-gameDone") {
-                score = 17
-                missed = [LessonModel.MissedItem(id: "x", question: "I'm reading a book.", answer: "Čitam knjigu.")]
-                finish()
-            } else if arguments.contains("-gamePlay") {
-                start()
-            }
-        }
-        .task(id: round) {
-            guard playing else { return }
-            do {
-                try await Task.sleep(nanoseconds: UInt64(Self.duration * 1_000_000_000))
-            } catch {
-                return  // a new round started
-            }
-            if playing && !finished { finish() }
-        }
-    }
-
-    private func load() {
-        items = LessonPlanner.speedRound(chapters: content.chapters, progress: store.progress, vocabulary: content.vocabulary,
-                                        seed: .random(in: 0...UInt64.max))
-    }
-
-    private func start() {
-        guard !items.isEmpty else { return }
-        index = 0
-        score = 0
-        streak = 0
-        missed = []
-        picked = nil
-        busy = false
-        endDate = Date().addingTimeInterval(Self.duration)
-        playing = true
-        round += 1
-    }
-
-    private func restart() {
-        finished = false
-        outcome = nil
-        load()
-        start()
-    }
-
-    private func finish() {
-        playing = false
-        if score > 0 {
-            // Games top up the day; lessons stay the main source of XP.
-            outcome = store.finishActivity(.speed, score: score, xp: min(10, max(1, score / 3)))
-            SoundFX.shared.play(.finish)
-        }
-        finished = true
-    }
-
-    // MARK: Intro
-
-    private var intro: some View {
-        VStack(spacing: 20) {
-            HStack {
-                Button { dismiss() } label: {
-                    Image(systemName: "xmark").font(.system(size: 22, weight: .bold)).foregroundStyle(Theme.muted)
+            HStack(spacing: 16) {
+                Label("\(score)", systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(Theme.greenText)
+                    .accessibilityLabel("Score \(score)")
+                if streak >= 3 {
+                    Label("\(streak) in a row", systemImage: "bolt.fill")
+                        .foregroundStyle(Theme.orangeText)
+                        .transition(.scale.combined(with: .opacity))
                 }
-                .accessibilityLabel("Close")
-                Spacer()
             }
-            Spacer()
-            IconBadge(symbol: "stopwatch.fill", color: Theme.gold, edge: Theme.goldEdge, size: 130)
-            Text("Speed round").font(Theme.heading(34, relativeTo: .largeTitle)).foregroundStyle(Theme.ink)
-            SpeakerLine(cast: .ivan, height: 140) {
-                Text("60 seconds. Tap the right answer as fast as you can. A wrong tap only costs time.")
-                    .font(Theme.font(17, .medium, relativeTo: .body))
-                    .foregroundStyle(Theme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            let best = store.progress.counter("speedBest")
-            if best > 0 {
-                Label("Your best: \(best)", systemImage: "trophy.fill")
-                    .capsLabel(Theme.goldText, size: 15)
-            }
-            Spacer()
-            if items.isEmpty {
-                Text("Start your first chapter to unlock the speed round.")
-                    .font(Theme.font(16, .semibold, relativeTo: .subheadline)).foregroundStyle(Theme.redText)
-            }
-            Button("Start") { start() }
-                .buttonStyle(ChunkyButtonStyle(.gold))
-                .disabled(items.isEmpty)
-        }
-        .padding(24)
-    }
-
-    // MARK: Playing
-
-    private var playView: some View {
-        let item = items[index]
-        return VStack(spacing: 0) {
-            HStack(spacing: 14) {
-                Button { finish() } label: {
-                    Image(systemName: "xmark").font(.system(size: 22, weight: .bold)).foregroundStyle(Theme.muted)
-                }
-                .accessibilityLabel("End the round")
-                TimelineView(.periodic(from: .now, by: 0.1)) { context in
-                    let left = max(0, endDate.timeIntervalSince(context.date))
-                    HStack(spacing: 10) {
-                        QuestBar(value: left / Self.duration, color: left < 10 ? Theme.red : Theme.gold, height: 16)
-                        Text("\(Int(left.rounded(.up)))s")
-                            .font(Theme.rounded(.headline).monospacedDigit())
-                            .foregroundStyle(left < 10 ? Theme.redText : Theme.ink)
-                            .frame(width: 44, alignment: .trailing)
-                    }
-                }
-                HStack(spacing: 4) {
-                    Image(systemName: "checkmark.circle.fill")
-                    Text("\(score)").monospacedDigit()
-                }
-                .font(Theme.rounded(.headline))
-                .foregroundStyle(Theme.greenText)
-                .accessibilityLabel("Score \(score)")
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 12)
-            if streak >= 3 {
-                Label("\(streak) in a row", systemImage: "bolt.fill")
-                    .font(Theme.rounded(.subheadline, .heavy))
-                    .foregroundStyle(Theme.orangeText)
-                    .padding(.top, 8)
-                    .transition(.scale.combined(with: .opacity))
-            }
+            .font(Theme.rounded(.subheadline, .heavy))
+            .padding(.top, 10)
             ScrollView {
-                SpeedItemView(exercise: item, picked: picked) { choice in answer(choice, item: item) }
-                    .padding(20)
-                    .id(index)
-                    .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
+                if items.indices.contains(index) {
+                    let item = items[index]
+                    SpeedItemView(exercise: item, picked: picked) { choice in answer(choice, item: item) }
+                        .padding(20)
+                        .id(index)
+                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
+                }
             }
             .allowsHitTesting(!busy)
         }
         .animation(.easeOut(duration: 0.13), value: index)
         .animation(.spring(response: 0.3, dampingFraction: 0.7), value: streak)
+        .task(id: clock) {
+            try? await Task.sleep(for: .seconds(clock.left(at: .now)))
+            if !Task.isCancelled { finish() }
+        }
     }
+
+    private func finish() { done(score, missed) }
 
     private func answer(_ choice: String, item: Exercise) {
         guard !busy else { return }
@@ -199,7 +82,6 @@ struct SpeedRoundView: View {
             }
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + (correct ? 0.16 : 0.9)) {
-            guard playing else { return }
             picked = nil
             busy = false
             if index + 1 < items.count { index += 1 } else { finish() }
@@ -223,7 +105,7 @@ struct SpeedItemView: View {
     static func solution(_ item: Exercise) -> String? {
         switch item.type {
         case .spot?: return item.acceptedAnswers.first
-        case .meaning?: return item.answer.map { "\(item.prompt ?? "") = \($0)" }
+        case .pickSentence?: return item.answer
         default: return item.answer.map { Blank.fill(item.prompt ?? "", with: $0).sentence }
         }
     }
@@ -244,9 +126,9 @@ struct SpeedItemView: View {
                         .buttonStyle(.plain)
                     }
                 }
-            case .meaning?:
-                Text("What does it mean?").font(Theme.heading(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
-                Text(exercise.prompt ?? "").font(Theme.rounded(.title, .semibold)).foregroundStyle(Theme.ink)
+            case .pickSentence?:
+                Text("How do you say this?").font(Theme.heading(24, relativeTo: .title2)).foregroundStyle(Theme.ink)
+                Text(exercise.en ?? "").font(Theme.rounded(.title, .semibold)).foregroundStyle(Theme.ink)
                 options(columns: 1)
             default:
                 Text(exercise.type == .chips ? "Complete the word" : "Pick the right form")
@@ -295,78 +177,30 @@ struct SpeedItemView: View {
 
 /// Sort nouns by gender: tap on, ona or ono. Wrong answers explain the ending rule.
 struct GenderSortView: View {
-    @EnvironmentObject var content: ContentStore
-    @EnvironmentObject var store: ProgressStore
-    @EnvironmentObject var speaker: Speaker
-    @Environment(\.dismiss) private var dismiss
-    @State private var words: [Word] = []
+    let words: [Word]
+    let close: () -> Void
+    let done: (Int, [LessonModel.MissedItem]) -> Void
+    @EnvironmentObject private var speaker: Speaker
     @State private var index = 0
     @State private var correct = 0
     @State private var feedback: (right: Bool, gender: String)?
     @State private var missed: [LessonModel.MissedItem] = []
-    @State private var finished = false
-    @State private var outcome: ProgressStore.ActivityOutcome?
 
-    static let roundLength = 15
+    init(words: [Word], close: @escaping () -> Void, done: @escaping (Int, [LessonModel.MissedItem]) -> Void) {
+        self.words = words
+        self.close = close
+        self.done = done
+    }
 
     var body: some View {
-        Group {
-            if finished {
-                GameResultView(title: correct == words.count ? "Savršeno!" : "Gotovo!", score: correct,
-                               caption: "of \(words.count) sorted", bestLabel: "Best",
-                               outcome: outcome, missed: missed, again: restart) { dismiss() }
-            } else if index < words.count {
-                playView(words[index])
-            } else {
-                VStack(spacing: 16) {
-                    Text("No nouns yet.").font(Theme.rounded(.title3))
-                    Button("Close") { dismiss() }.buttonStyle(ChunkyButtonStyle())
-                }
-                .padding(24)
-            }
-        }
-        .background(Theme.bg.ignoresSafeArea())
-        .onAppear {
-            guard words.isEmpty else { return }
-            load()
-            if ProcessInfo.processInfo.arguments.contains("-gameDone") {
-                correct = max(0, words.count - 2)
-                missed = [LessonModel.MissedItem(id: "x", question: "noć (night)", answer: "ona: ends in a consonant but is feminine")]
-                finish()
-            }
-        }
-    }
-
-    private func load() {
-        words = Array(LessonPlanner.sortingWords(chapters: content.chapters, progress: store.progress,
-                                                 seed: .random(in: 0...UInt64.max)).prefix(Self.roundLength))
-    }
-
-    private func restart() {
-        index = 0
-        correct = 0
-        missed = []
-        feedback = nil
-        outcome = nil
-        finished = false
-        load()
-    }
-
-    private func finish() {
-        if correct > 0 {
-            outcome = store.finishActivity(.sort, score: correct, xp: max(1, correct / 3))
-            SoundFX.shared.play(.finish)
-        }
-        finished = true
+        // The last noun stays until the result is there.
+        if let word = words.indices.contains(index) ? words[index] : words.last { playView(word) }
     }
 
     private func playView(_ word: Word) -> some View {
         VStack(spacing: 0) {
             HStack(spacing: 14) {
-                Button { dismiss() } label: {
-                    Image(systemName: "xmark").font(.system(size: 22, weight: .bold)).foregroundStyle(Theme.muted)
-                }
-                .accessibilityLabel("Close")
+                CloseButton(label: "End the game", action: close)
                 LessonProgressBar(value: Double(index) / Double(max(1, words.count)))
                 Text("\(correct)").font(Theme.font(18, .heavy, relativeTo: .headline).monospacedDigit()).foregroundStyle(Theme.greenText)
                     .accessibilityLabel("\(correct) correct")
@@ -470,7 +304,8 @@ struct GenderSortView: View {
 
     private func advance() {
         feedback = nil
-        if index + 1 < words.count { index += 1 } else { index += 1; finish() }
+        index += 1
+        if index >= words.count { done(correct, missed) }
     }
 
     static func pronoun(_ gender: String) -> String {
@@ -495,73 +330,6 @@ struct GenderSortView: View {
             return "It ends in a consonant, but it's one of the feminine nouns like noć and stvar."
         default:
             return "Nouns that end in -o or -e are usually neuter."
-        }
-    }
-}
-
-// MARK: - Result screen
-
-struct GameResultView: View {
-    let title: String
-    let score: Int
-    let caption: String
-    let bestLabel: String
-    let outcome: ProgressStore.ActivityOutcome?
-    let missed: [LessonModel.MissedItem]
-    let again: () -> Void
-    let done: () -> Void
-
-    var body: some View {
-        ZStack {
-            ScrollView {
-                VStack(spacing: 18) {
-                    Mascot(mood: score > 0 ? .cheer : .oops).frame(height: 170).padding(.top, 24)
-                    VStack(spacing: 6) {
-                        Text(title).font(Theme.heading(32, relativeTo: .largeTitle)).foregroundStyle(Theme.goldText)
-                        Text("\(score) \(caption)").font(Theme.font(19, .medium, relativeTo: .title3)).foregroundStyle(Theme.ink)
-                    }
-                    .accessibilityElement(children: .combine)
-                    HStack(spacing: 12) {
-                        BigStat(title: "Score", value: "\(score)", icon: "checkmark.circle.fill", color: Theme.green,
-                                text: Theme.greenText)
-                        if let outcome {
-                            BigStat(title: "Total XP", value: "\(outcome.xp)", icon: "bolt.fill", color: Theme.gold, text: Theme.goldText)
-                            if outcome.best > 0 {
-                                BigStat(title: outcome.newBest ? "New best" : bestLabel, value: "\(outcome.best)", icon: "trophy.fill",
-                                        color: outcome.newBest ? Theme.orange : Theme.blue,
-                                        text: outcome.newBest ? Theme.orangeText : Theme.blueText)
-                            }
-                        }
-                    }
-                    if let outcome {
-                        if outcome.streakExtended {
-                            Label("\(outcome.streak) day streak!", systemImage: "flame.fill")
-                                .font(Theme.font(20, .heavy, relativeTo: .title3)).foregroundStyle(Theme.orangeText)
-                        }
-                        if outcome.levelAfter.number > outcome.levelBefore.number {
-                            LevelUpCard(level: outcome.levelAfter)
-                        }
-                        if !outcome.unlocks.isEmpty { UnlockList(unlocks: outcome.unlocks) }
-                        if let monthly = outcome.monthly { MonthlyBadgeCard(challenge: monthly) }
-                    } else {
-                        Text("Answer at least one to count it for your streak.")
-                            .font(Theme.font(16, .semibold, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
-                    }
-                    if !missed.isEmpty { MissedList(items: missed) }
-                }
-                .padding(24)
-            }
-            if score > 0 { ConfettiView() }
-        }
-        .safeAreaInset(edge: .bottom) {
-            HStack(spacing: 12) {
-                Button("Play again", action: again)
-                    .buttonStyle(OutlineButtonStyle(text: Theme.blueText))
-                Button("Done", action: done)
-                    .buttonStyle(ChunkyButtonStyle())
-            }
-            .padding(20)
-            .background(Theme.bg)
         }
     }
 }

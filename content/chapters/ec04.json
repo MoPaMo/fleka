@@ -13,7 +13,7 @@
    "teach": [
     {
      "text": [
-      "One small word turns the sentence around:"
+      "To say *not*, put **ne** right before the verb. Nothing else changes, and you don't need a *do* as in English:"
      ],
      "table": [
       [
@@ -47,7 +47,7 @@
    "teach": [
     {
      "text": [
-      "One verb swallows the ne:"
+      "With **imati**, the ne melts into the verb. Instead of *ne imam* you say **nemam**, and instead of *ne ima* you say **nema**:"
      ],
      "table": [
       [
@@ -84,22 +84,26 @@
    "teach": [
     {
      "text": [
-      "Look closely at the Croatian sentence:"
+      "**nikad** is *never*. The verb after it still needs its **ne**, so the sentence has two negatives. In Croatian, they don't cancel each other out:"
      ],
      "table": [
       [
-       "Nikad ne pijem kavu.",
+       "Nikad **ne** pijem kavu.",
        "I never drink coffee."
+      ],
+      [
+       "Ana nikad **ne** kuha.",
+       "Ana never cooks."
       ]
      ],
      "question": {
-      "prompt": "How many negatives does it have?",
+      "prompt": "*Ivan never sleeps.*",
       "options": [
-       "one: nikad",
-       "two: nikad and ne"
+       "Ivan nikad spava.",
+       "Ivan nikad ne spava."
       ],
-      "answer": "two: nikad and ne",
-      "explain": "nikad is *never*, and the verb still needs ne. In Croatian, two negatives don't cancel each other out."
+      "answer": "Ivan nikad ne spava.",
+      "explain": "nikad alone isn't enough. The verb keeps its ne."
      },
      "compare": "German uses one negative: Ich trinke **nie** Kaffee. French does it like Croatian: je **ne** bois **jamais**."
     }
@@ -113,7 +117,7 @@
    "teach": [
     {
      "text": [
-      "You know **još**, still. With ne it turns into *not yet*. **više ne** is the opposite:"
+      "**još ne** is *not yet*: it may still happen. **više ne** is *not anymore*: it used to happen, and now it's over. Both stand right before the verb:"
      ],
      "table": [
       [
@@ -166,7 +170,7 @@
    "teach": [
     {
      "text": [
-      "How often do you do it? The word goes right before the verb:"
+      "Words for *how often* go right before the verb:"
      ],
      "table": [
       [
@@ -226,7 +230,7 @@
    "teach": [
     {
      "text": [
-      "How sure are you? Same place, right before the verb:"
+      "Words for *how sure* you are take the same place, right before the verb:"
      ],
      "table": [
       [
@@ -625,11 +629,29 @@
    "kind": "meaning",
    "prompt": "Ana ne gleda televiziju.",
    "options": [
+    "Ana isn't looking for the TV.",
     "Ana isn't watching TV.",
-    "Ana rarely watches TV.",
-    "Ana is watching TV."
+    "Ana is watching TV.",
+    "Ana is looking for the TV."
    ],
    "answer": "Ana isn't watching TV.",
+   "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s1",
+   "id": "ec04.s1.which",
+   "kind": "pickSentence",
+   "en": "Ana isn't watching TV.",
+   "options": [
+    "Ana rijetko gleda televiziju.",
+    "Ana ne gleda televiziju.",
+    "Ana ne gledam televiziju.",
+    "Ana rijetko gledam televiziju."
+   ],
+   "answer": "Ana ne gleda televiziju.",
    "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
   },
   {
@@ -718,11 +740,29 @@
    "kind": "meaning",
    "prompt": "Ne pijem kavu.",
    "options": [
-    "She's not drinking coffee.",
+    "She's drinking coffee.",
     "I'm drinking coffee.",
+    "She's not drinking coffee.",
     "I'm not drinking coffee."
    ],
    "answer": "I'm not drinking coffee.",
+   "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s27",
+   "id": "ec04.s27.which",
+   "kind": "pickSentence",
+   "en": "I'm not drinking coffee.",
+   "options": [
+    "Ponekad pijem kavu.",
+    "Ne pijem kavu.",
+    "Ponekad pije kavu.",
+    "Ne pije kavu."
+   ],
+   "answer": "Ne pijem kavu.",
    "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
   },
   {
@@ -812,11 +852,29 @@
    "kind": "meaning",
    "prompt": "Ne trebam kavu.",
    "options": [
+    "I don't need juice.",
     "I need coffee.",
-    "I need beer.",
+    "I need juice.",
     "I don't need coffee."
    ],
    "answer": "I don't need coffee.",
+   "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s2",
+   "id": "ec04.s2.which",
+   "kind": "pickSentence",
+   "en": "I don't need coffee.",
+   "options": [
+    "Ne treba vodu.",
+    "Ne trebam vodu.",
+    "Ne trebam kavu.",
+    "Ne treba kavu."
+   ],
+   "answer": "Ne trebam kavu.",
    "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
   },
   {
@@ -906,11 +964,29 @@
    "kind": "meaning",
    "prompt": "Goran ne pije vodu.",
    "options": [
-    "Goran isn't drinking water.",
     "Goran is drinking water.",
-    "Goran is drinking tea."
+    "Goran isn't drinking milk.",
+    "Goran isn't drinking water.",
+    "Goran is drinking milk."
    ],
    "answer": "Goran isn't drinking water.",
+   "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s24",
+   "id": "ec04.s24.which",
+   "kind": "pickSentence",
+   "en": "Goran isn't drinking water.",
+   "options": [
+    "Goran ne pije vodu.",
+    "Goran ne pijem vodu.",
+    "Goran ne pije kavu.",
+    "Goran ne pijem kavu."
+   ],
+   "answer": "Goran ne pije vodu.",
    "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
   },
   {
@@ -998,11 +1074,29 @@
    "kind": "meaning",
    "prompt": "Ne spavam.",
    "options": [
-    "I'm not sleeping.",
     "I'm sleeping.",
+    "She's not sleeping.",
+    "I'm not sleeping.",
     "She's sleeping."
    ],
    "answer": "I'm not sleeping.",
+   "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s23",
+   "id": "ec04.s23.which",
+   "kind": "pickSentence",
+   "en": "I'm not sleeping.",
+   "options": [
+    "Ne spava.",
+    "Ne spavam.",
+    "Još spava.",
+    "Još spavam."
+   ],
+   "answer": "Ne spavam.",
    "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
   },
   {
@@ -1090,11 +1184,29 @@
    "kind": "meaning",
    "prompt": "Tata ne kuha.",
    "options": [
+    "Dad isn't eating.",
     "Dad is cooking.",
     "Dad is eating.",
     "Dad isn't cooking."
    ],
    "answer": "Dad isn't cooking.",
+   "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s28",
+   "id": "ec04.s28.which",
+   "kind": "pickSentence",
+   "en": "Dad isn't cooking.",
+   "options": [
+    "Tata ponekad kuha.",
+    "Tata ne kuha.",
+    "Tata ponekad kuham.",
+    "Tata ne kuham."
+   ],
+   "answer": "Tata ne kuha.",
    "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
   },
   {
@@ -1182,11 +1294,29 @@
    "kind": "meaning",
    "prompt": "Ne čekam Anu.",
    "options": [
+    "She's waiting for Ana.",
     "I'm waiting for Ana.",
-    "I'm not waiting for Ana.",
-    "She's not waiting for Ana."
+    "She's not waiting for Ana.",
+    "I'm not waiting for Ana."
    ],
    "answer": "I'm not waiting for Ana.",
+   "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s29",
+   "id": "ec04.s29.which",
+   "kind": "pickSentence",
+   "en": "I'm not waiting for Ana.",
+   "options": [
+    "Ne čekam Anu.",
+    "Ne tražim Anu.",
+    "Ne čekam Ana.",
+    "Ne tražim Ana."
+   ],
+   "answer": "Ne čekam Anu.",
    "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
   },
   {
@@ -1277,8 +1407,9 @@
    "prompt": "Nemam čašu.",
    "options": [
     "I don't have a glass.",
-    "I have a cup.",
-    "I have a glass."
+    "I have a glass.",
+    "I don't have a cup.",
+    "I have a cup."
    ],
    "answer": "I don't have a glass.",
    "explain": "ne + imam melts into nemam, ne + ima into nema."
@@ -1297,6 +1428,23 @@
     "Ne imam"
    ],
    "answer": "Nemam",
+   "explain": "ne + imam melts into nemam, ne + ima into nema."
+  },
+  {
+   "points": [
+    "ec04.nemam"
+   ],
+   "sentence": "ec04.s3",
+   "id": "ec04.s3.which",
+   "kind": "pickSentence",
+   "en": "I don't have a glass.",
+   "options": [
+    "Nema čašu.",
+    "Nema knjigu.",
+    "Nemam knjigu.",
+    "Nemam čašu."
+   ],
+   "answer": "Nemam čašu.",
    "explain": "ne + imam melts into nemam, ne + ima into nema."
   },
   {
@@ -1402,6 +1550,7 @@
    "options": [
     "Ivan doesn't have a mug.",
     "Ivan has a mug.",
+    "Ivan has a glass.",
     "Ivan doesn't have a glass."
    ],
    "answer": "Ivan doesn't have a mug.",
@@ -1421,6 +1570,23 @@
     "nema"
    ],
    "answer": "nema",
+   "explain": "ne + imam melts into nemam, ne + ima into nema."
+  },
+  {
+   "points": [
+    "ec04.nemam"
+   ],
+   "sentence": "ec04.s4",
+   "id": "ec04.s4.which",
+   "kind": "pickSentence",
+   "en": "Ivan doesn't have a mug.",
+   "options": [
+    "Ivan nema šalicu.",
+    "Ivan ima šalica.",
+    "Ivan nema šalica.",
+    "Ivan ima šalicu."
+   ],
+   "answer": "Ivan nema šalicu.",
    "explain": "ne + imam melts into nemam, ne + ima into nema."
   },
   {
@@ -1524,11 +1690,29 @@
    "kind": "meaning",
    "prompt": "Nemam knjigu.",
    "options": [
+    "I don't have a letter.",
     "I have a book.",
     "I have a letter.",
     "I don't have a book."
    ],
    "answer": "I don't have a book.",
+   "explain": "ne + imam melts into nemam, ne + ima into nema."
+  },
+  {
+   "points": [
+    "ec04.nemam"
+   ],
+   "sentence": "ec04.s25",
+   "id": "ec04.s25.which",
+   "kind": "pickSentence",
+   "en": "I don't have a book.",
+   "options": [
+    "Nemaš čašu.",
+    "Nemam čašu.",
+    "Nemaš knjigu.",
+    "Nemam knjigu."
+   ],
+   "answer": "Nemam knjigu.",
    "explain": "ne + imam melts into nemam, ne + ima into nema."
   },
   {
@@ -1651,7 +1835,8 @@
    "options": [
     "Ana doesn't have a sister.",
     "Ana has a sister.",
-    "Ivana doesn't have a sister."
+    "Ana doesn't have a brother.",
+    "Ana has a brother."
    ],
    "answer": "Ana doesn't have a sister.",
    "explain": "ne + imam melts into nemam, ne + ima into nema."
@@ -1670,6 +1855,23 @@
     "nema"
    ],
    "answer": "nema",
+   "explain": "ne + imam melts into nemam, ne + ima into nema."
+  },
+  {
+   "points": [
+    "ec04.nemam"
+   ],
+   "sentence": "ec04.s30",
+   "id": "ec04.s30.which",
+   "kind": "pickSentence",
+   "en": "Ana doesn't have a sister.",
+   "options": [
+    "Ana ima sestru.",
+    "Ana ima sestra.",
+    "Ana nema sestru.",
+    "Ana nema sestra."
+   ],
+   "answer": "Ana nema sestru.",
    "explain": "ne + imam melts into nemam, ne + ima into nema."
   },
   {
@@ -1794,11 +1996,30 @@
    "kind": "meaning",
    "prompt": "Nikad ne pijem kavu.",
    "options": [
-    "I always drink tea.",
+    "I always drink coffee.",
     "I never drink coffee.",
-    "I always drink coffee."
+    "I never drink beer.",
+    "I always drink beer."
    ],
    "answer": "I never drink coffee.",
+   "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s6",
+   "id": "ec04.s6.which",
+   "kind": "pickSentence",
+   "en": "I never drink coffee.",
+   "options": [
+    "Nikad ne pije kavu.",
+    "Nikad ne pijem kavu.",
+    "Uopće ne pijem kavu.",
+    "Uopće ne pije kavu."
+   ],
+   "answer": "Nikad ne pijem kavu.",
    "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
   },
   {
@@ -1898,9 +2119,10 @@
    "kind": "meaning",
    "prompt": "Marko nikad ne pleše.",
    "options": [
+    "Marko always sings.",
     "Marko never dances.",
-    "Luka never dances.",
-    "Luka always dances."
+    "Marko always dances.",
+    "Marko never sings."
    ],
    "answer": "Marko never dances.",
    "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
@@ -1921,6 +2143,24 @@
    ],
    "answer": "He doesn't dance, ever.",
    "explain": "nikad ne is never."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s26",
+   "id": "ec04.s26.which",
+   "kind": "pickSentence",
+   "en": "Marko never dances.",
+   "options": [
+    "Marko nikad ne plešem.",
+    "Marko uvijek ne plešem.",
+    "Marko nikad ne pleše.",
+    "Marko uvijek ne pleše."
+   ],
+   "answer": "Marko nikad ne pleše.",
+   "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
   },
   {
    "points": [
@@ -2014,11 +2254,29 @@
    "kind": "meaning",
    "prompt": "Ana nikad ne gleda televiziju.",
    "options": [
-    "Ana rarely watches TV.",
+    "Ana always watches TV.",
     "Ana never watches TV.",
-    "Ana often watches TV."
+    "Ana rarely watches TV."
    ],
    "answer": "Ana never watches TV.",
+   "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s5",
+   "id": "ec04.s5.which",
+   "kind": "pickSentence",
+   "en": "Ana never watches TV.",
+   "options": [
+    "Mama nikad ne gleda televiziju.",
+    "Ana nikad ne gleda televiziju.",
+    "Ana nikad ne gledam televiziju.",
+    "Mama nikad ne gledam televiziju."
+   ],
+   "answer": "Ana nikad ne gleda televiziju.",
    "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
   },
   {
@@ -2118,10 +2376,29 @@
    "prompt": "Tata nikad ne kuha.",
    "options": [
     "Mom always cooks.",
+    "Mom never cooks.",
     "Dad always cooks.",
     "Dad never cooks."
    ],
    "answer": "Dad never cooks.",
+   "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s31",
+   "id": "ec04.s31.which",
+   "kind": "pickSentence",
+   "en": "Dad never cooks.",
+   "options": [
+    "Tata nikad ne kuham.",
+    "Tata uvijek ne kuha.",
+    "Tata nikad ne kuha.",
+    "Tata uvijek ne kuham."
+   ],
+   "answer": "Tata nikad ne kuha.",
    "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
   },
   {
@@ -2217,10 +2494,29 @@
    "prompt": "Skoro nikad ne pijem kavu.",
    "options": [
     "I sometimes drink coffee.",
-    "I sometimes drink water.",
+    "I sometimes drink beer.",
+    "I almost never drink beer.",
     "I almost never drink coffee."
    ],
    "answer": "I almost never drink coffee.",
+   "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s13",
+   "id": "ec04.s13.which",
+   "kind": "pickSentence",
+   "en": "I almost never drink coffee.",
+   "options": [
+    "Skoro uvijek ne pije kavu.",
+    "Skoro uvijek ne pijem kavu.",
+    "Skoro nikad ne pijem kavu.",
+    "Skoro nikad ne pije kavu."
+   ],
+   "answer": "Skoro nikad ne pijem kavu.",
    "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
   },
   {
@@ -2324,9 +2620,10 @@
    "kind": "meaning",
    "prompt": "Goran još ne spava.",
    "options": [
-    "Goran isn't sleeping anymore.",
+    "Goran isn't studying yet.",
     "Goran isn't sleeping yet.",
-    "Goran isn't studying anymore."
+    "Goran isn't studying anymore.",
+    "Goran isn't sleeping anymore."
    ],
    "answer": "Goran isn't sleeping yet.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -2347,6 +2644,24 @@
     "više"
    ],
    "answer": "još",
+   "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s8",
+   "id": "ec04.s8.which",
+   "kind": "pickSentence",
+   "en": "Goran isn't sleeping yet.",
+   "options": [
+    "Goran više ne spava.",
+    "Goran još ne spava.",
+    "Goran još ne čita.",
+    "Goran više ne čita."
+   ],
+   "answer": "Goran još ne spava.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
   },
   {
@@ -2463,9 +2778,10 @@
    "kind": "meaning",
    "prompt": "Goran više ne spava.",
    "options": [
-    "Goran isn't sleeping yet.",
+    "Goran isn't studying anymore.",
     "Goran isn't studying yet.",
-    "Goran isn't sleeping anymore."
+    "Goran isn't sleeping anymore.",
+    "Goran isn't sleeping yet."
    ],
    "answer": "Goran isn't sleeping anymore.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -2486,6 +2802,24 @@
     "još"
    ],
    "answer": "više",
+   "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s32",
+   "id": "ec04.s32.which",
+   "kind": "pickSentence",
+   "en": "Goran isn't sleeping anymore.",
+   "options": [
+    "Goran još ne spava.",
+    "Goran još ne plače.",
+    "Goran više ne spava.",
+    "Goran više ne plače."
+   ],
+   "answer": "Goran više ne spava.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
   },
   {
@@ -2601,9 +2935,10 @@
    "kind": "meaning",
    "prompt": "Više ne pijem kavu.",
    "options": [
-    "I don't drink coffee anymore.",
     "I don't drink coffee yet.",
-    "I don't drink water yet."
+    "I don't drink milk yet.",
+    "I don't drink coffee anymore.",
+    "I don't drink milk anymore."
    ],
    "answer": "I don't drink coffee anymore.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -2623,6 +2958,24 @@
     "Više"
    ],
    "answer": "Više",
+   "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s9",
+   "id": "ec04.s9.which",
+   "kind": "pickSentence",
+   "en": "I don't drink coffee anymore.",
+   "options": [
+    "Još ne pijem kavu.",
+    "Više ne jedem kavu.",
+    "Više ne pijem kavu.",
+    "Još ne jedem kavu."
+   ],
+   "answer": "Više ne pijem kavu.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
   },
   {
@@ -2740,9 +3093,10 @@
    "kind": "meaning",
    "prompt": "Još ne jedem.",
    "options": [
+    "I'm not eating yet.",
+    "She's not eating yet.",
     "She's not eating anymore.",
-    "I'm not eating anymore.",
-    "I'm not eating yet."
+    "I'm not eating anymore."
    ],
    "answer": "I'm not eating yet.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -2762,6 +3116,24 @@
     "Više"
    ],
    "answer": "Još",
+   "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s33",
+   "id": "ec04.s33.which",
+   "kind": "pickSentence",
+   "en": "I'm not eating yet.",
+   "options": [
+    "Više ne plivam.",
+    "Više ne jedem.",
+    "Još ne jedem.",
+    "Još ne plivam."
+   ],
+   "answer": "Još ne jedem.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
   },
   {
@@ -2882,8 +3254,9 @@
    "prompt": "Goran uopće ne spava.",
    "options": [
     "Goran isn't sleeping yet.",
-    "Goran isn't sleeping at all.",
-    "Goran isn't studying yet."
+    "Goran isn't studying yet.",
+    "Goran isn't studying at all.",
+    "Goran isn't sleeping at all."
    ],
    "answer": "Goran isn't sleeping at all.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -2905,6 +3278,25 @@
     "više"
    ],
    "answer": "uopće",
+   "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s7",
+   "bite": 2,
+   "id": "ec04.s7.which",
+   "kind": "pickSentence",
+   "en": "Goran isn't sleeping at all.",
+   "options": [
+    "Goran uopće ne spava.",
+    "Goran uopće ne čita.",
+    "Goran više ne čita.",
+    "Goran više ne spava."
+   ],
+   "answer": "Goran uopće ne spava.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
   },
   {
@@ -3027,9 +3419,10 @@
    "kind": "meaning",
    "prompt": "Uopće ne pijem kavu.",
    "options": [
+    "I don't drink water anymore.",
+    "I don't drink water at all.",
     "I don't drink coffee anymore.",
-    "I don't drink coffee at all.",
-    "I don't drink water at all."
+    "I don't drink coffee at all."
    ],
    "answer": "I don't drink coffee at all.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -3050,6 +3443,25 @@
     "Uopće"
    ],
    "answer": "Uopće",
+   "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s34",
+   "bite": 2,
+   "id": "ec04.s34.which",
+   "kind": "pickSentence",
+   "en": "I don't drink coffee at all.",
+   "options": [
+    "Uopće ne pijem kavu.",
+    "Više ne jedem kavu.",
+    "Uopće ne jedem kavu.",
+    "Više ne pijem kavu."
+   ],
+   "answer": "Uopće ne pijem kavu.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
   },
   {
@@ -3173,8 +3585,9 @@
    "prompt": "Ana često kuha juhu.",
    "options": [
     "Ana often cooks soup.",
-    "Ana always cooks meat.",
-    "Ana always cooks soup."
+    "Ana often cooks fruit.",
+    "Ana always cooks soup.",
+    "Ana always cooks fruit."
    ],
    "answer": "Ana often cooks soup.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -3193,6 +3606,23 @@
     "nikad"
    ],
    "answer": "često",
+   "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s18",
+   "id": "ec04.s18.which",
+   "kind": "pickSentence",
+   "en": "Ana often cooks soup.",
+   "options": [
+    "Ana nikad uči juhu.",
+    "Ana često kuha juhu.",
+    "Ana nikad kuha juhu.",
+    "Ana često uči juhu."
+   ],
+   "answer": "Ana često kuha juhu.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
   },
   {
@@ -3301,11 +3731,29 @@
    "kind": "meaning",
    "prompt": "Ana često kuha.",
    "options": [
-    "Ana often cooks soup.",
+    "Ana always cooks.",
+    "Ana always cooks soup.",
     "Ana often cooks.",
-    "Ana always cooks."
+    "Ana often cooks soup."
    ],
    "answer": "Ana often cooks.",
+   "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s35",
+   "id": "ec04.s35.which",
+   "kind": "pickSentence",
+   "en": "Ana often cooks.",
+   "options": [
+    "Ana često kuham.",
+    "Ana često kuha.",
+    "Ana rijetko kuha.",
+    "Ana rijetko kuham."
+   ],
+   "answer": "Ana često kuha.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
   },
   {
@@ -3393,9 +3841,10 @@
    "kind": "meaning",
    "prompt": "Ivana uvijek sluša mamu.",
    "options": [
-    "Ivana often listens to Mom.",
     "Ivana often listens to Dad.",
-    "Ivana always listens to Mom."
+    "Ivana always listens to Dad.",
+    "Ivana always listens to Mom.",
+    "Ivana often listens to Mom."
    ],
    "answer": "Ivana always listens to Mom.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -3414,6 +3863,23 @@
     "nikad"
    ],
    "answer": "uvijek",
+   "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s20",
+   "id": "ec04.s20.which",
+   "kind": "pickSentence",
+   "en": "Ivana always listens to Mom.",
+   "options": [
+    "Ivana uvijek čeka mamu.",
+    "Ivana uvijek sluša mamu.",
+    "Ivana nikad čeka mamu.",
+    "Ivana nikad sluša mamu."
+   ],
+   "answer": "Ivana uvijek sluša mamu.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
   },
   {
@@ -3522,9 +3988,10 @@
    "kind": "meaning",
    "prompt": "Uvijek pijem vodu.",
    "options": [
+    "I often drink wine.",
     "I always drink water.",
-    "I often drink tea.",
-    "I often drink water."
+    "I often drink water.",
+    "I always drink wine."
    ],
    "answer": "I always drink water.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -3543,6 +4010,23 @@
     "Uvijek"
    ],
    "answer": "Uvijek",
+   "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s36",
+   "id": "ec04.s36.which",
+   "kind": "pickSentence",
+   "en": "I always drink water.",
+   "options": [
+    "Često pijem vodu.",
+    "Uvijek pijem vodu.",
+    "Često jedem vodu.",
+    "Uvijek jedem vodu."
+   ],
+   "answer": "Uvijek pijem vodu.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
   },
   {
@@ -3653,7 +4137,7 @@
    "kind": "meaning",
    "prompt": "Ana rijetko gleda televiziju.",
    "options": [
-    "Ana never watches TV.",
+    "Ana often watches TV.",
     "Ana rarely watches TV.",
     "Ana sometimes watches TV."
    ],
@@ -3676,6 +4160,24 @@
     "često"
    ],
    "answer": "rijetko",
+   "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s10",
+   "bite": 2,
+   "id": "ec04.s10.which",
+   "kind": "pickSentence",
+   "en": "Ana rarely watches TV.",
+   "options": [
+    "Ana često čita televiziju.",
+    "Ana rijetko gleda televiziju.",
+    "Ana često gleda televiziju.",
+    "Ana rijetko čita televiziju."
+   ],
+   "answer": "Ana rijetko gleda televiziju.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
   },
   {
@@ -3792,9 +4294,10 @@
    "kind": "meaning",
    "prompt": "Ponekad pijem kavu.",
    "options": [
+    "I sometimes drink water.",
     "I rarely drink coffee.",
-    "I sometimes drink coffee.",
-    "I rarely drink wine."
+    "I rarely drink water.",
+    "I sometimes drink coffee."
    ],
    "answer": "I sometimes drink coffee.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -3815,6 +4318,24 @@
     "Ponekad"
    ],
    "answer": "Ponekad",
+   "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s11",
+   "bite": 2,
+   "id": "ec04.s11.which",
+   "kind": "pickSentence",
+   "en": "I sometimes drink coffee.",
+   "options": [
+    "Uvijek jedem kavu.",
+    "Uvijek pijem kavu.",
+    "Ponekad pijem kavu.",
+    "Ponekad jedem kavu."
+   ],
+   "answer": "Ponekad pijem kavu.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
   },
   {
@@ -3931,11 +4452,30 @@
    "kind": "meaning",
    "prompt": "Tata ponekad kuha.",
    "options": [
-    "Mom often cooks.",
+    "Dad often cooks.",
+    "Grandma often cooks.",
     "Dad sometimes cooks.",
-    "Dad often cooks."
+    "Grandma sometimes cooks."
    ],
    "answer": "Dad sometimes cooks.",
+   "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s37",
+   "bite": 2,
+   "id": "ec04.s37.which",
+   "kind": "pickSentence",
+   "en": "Dad sometimes cooks.",
+   "options": [
+    "Tata ne kuha.",
+    "Tata ponekad kuha.",
+    "Tata ponekad kuham.",
+    "Tata ne kuham."
+   ],
+   "answer": "Tata ponekad kuha.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
   },
   {
@@ -4028,9 +4568,10 @@
    "kind": "meaning",
    "prompt": "Goran možda spava.",
    "options": [
+    "Goran might be sleeping.",
     "Goran might be studying.",
-    "Goran is probably sleeping.",
-    "Goran might be sleeping."
+    "Goran is probably studying.",
+    "Goran is probably sleeping."
    ],
    "answer": "Goran might be sleeping.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
@@ -4050,6 +4591,23 @@
     "možda"
    ],
    "answer": "možda",
+   "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
+  },
+  {
+   "points": [
+    "ec04.maybe"
+   ],
+   "sentence": "ec04.s14",
+   "id": "ec04.s14.which",
+   "kind": "pickSentence",
+   "en": "Goran might be sleeping.",
+   "options": [
+    "Goran možda spava.",
+    "Goran sigurno čita.",
+    "Goran sigurno spava.",
+    "Goran možda čita."
+   ],
+   "answer": "Goran možda spava.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
   },
   {
@@ -4157,9 +4715,10 @@
    "kind": "meaning",
    "prompt": "Ivan sigurno pije kavu.",
    "options": [
-    "Ivan might be drinking tea.",
+    "Ivan might be drinking coffee.",
     "Ivan is surely drinking coffee.",
-    "Ivan might be drinking coffee."
+    "Ivan might be drinking wine.",
+    "Ivan is surely drinking wine."
    ],
    "answer": "Ivan is surely drinking coffee.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
@@ -4178,6 +4737,23 @@
     "možda"
    ],
    "answer": "sigurno",
+   "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
+  },
+  {
+   "points": [
+    "ec04.maybe"
+   ],
+   "sentence": "ec04.s15",
+   "id": "ec04.s15.which",
+   "kind": "pickSentence",
+   "en": "Ivan is surely drinking coffee.",
+   "options": [
+    "Ivan sigurno jede kavu.",
+    "Ivan možda jede kavu.",
+    "Ivan možda pije kavu.",
+    "Ivan sigurno pije kavu."
+   ],
+   "answer": "Ivan sigurno pije kavu.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
   },
   {
@@ -4286,9 +4862,10 @@
    "kind": "meaning",
    "prompt": "Ana vjerojatno spava.",
    "options": [
-    "Ana is surely sleeping.",
     "Ana is surely studying.",
-    "Ana is probably sleeping."
+    "Ana is probably studying.",
+    "Ana is probably sleeping.",
+    "Ana is surely sleeping."
    ],
    "answer": "Ana is probably sleeping.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
@@ -4308,6 +4885,23 @@
     "možda"
    ],
    "answer": "vjerojatno",
+   "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
+  },
+  {
+   "points": [
+    "ec04.maybe"
+   ],
+   "sentence": "ec04.s22",
+   "id": "ec04.s22.which",
+   "kind": "pickSentence",
+   "en": "Ana is probably sleeping.",
+   "options": [
+    "Ana vjerojatno čita.",
+    "Ana sigurno čita.",
+    "Ana vjerojatno spava.",
+    "Ana sigurno spava."
+   ],
+   "answer": "Ana vjerojatno spava.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
   },
   {
@@ -4418,7 +5012,7 @@
    "options": [
     "Ana is sleeping again.",
     "Ana is still sleeping.",
-    "Ana is still studying."
+    "Ana is studying again."
    ],
    "answer": "Ana is sleeping again.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
@@ -4438,6 +5032,24 @@
     "opet"
    ],
    "answer": "opet",
+   "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
+  },
+  {
+   "points": [
+    "ec04.maybe"
+   ],
+   "sentence": "ec04.s16",
+   "bite": 2,
+   "id": "ec04.s16.which",
+   "kind": "pickSentence",
+   "en": "Ana is sleeping again.",
+   "options": [
+    "Ana opet spava.",
+    "Ana još spava.",
+    "Ana opet čita.",
+    "Ana još čita."
+   ],
+   "answer": "Ana opet spava.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
   },
   {
@@ -4558,11 +5170,29 @@
    "kind": "meaning",
    "prompt": "Ivan pije kavu svaki dan.",
    "options": [
-    "Ivan always drinks tea.",
+    "Ivan drinks beer every day.",
     "Ivan drinks coffee every day.",
     "Ivan always drinks coffee."
    ],
    "answer": "Ivan drinks coffee every day.",
+   "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
+  },
+  {
+   "points": [
+    "ec04.maybe"
+   ],
+   "sentence": "ec04.s12",
+   "bite": 2,
+   "id": "ec04.s12.which",
+   "kind": "pickSentence",
+   "en": "Ivan drinks coffee every day.",
+   "options": [
+    "Ivan pije vodu svaki dan.",
+    "Ivan pije kavu svaki dan.",
+    "Ivan pijem kavu svaki dan.",
+    "Ivan pijem vodu svaki dan."
+   ],
+   "answer": "Ivan pije kavu svaki dan.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
   },
   {
@@ -4660,11 +5290,29 @@
    "kind": "meaning",
    "prompt": "Ana kuha svaki dan.",
    "options": [
+    "Ana cooks every night.",
     "Ana cooks every day.",
-    "Ana often cooks.",
-    "Ana rarely cooks."
+    "Ana sings every night.",
+    "Ana sings every day."
    ],
    "answer": "Ana cooks every day.",
+   "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
+  },
+  {
+   "points": [
+    "ec04.maybe"
+   ],
+   "sentence": "ec04.s38",
+   "bite": 2,
+   "id": "ec04.s38.which",
+   "kind": "pickSentence",
+   "en": "Ana cooks every day.",
+   "options": [
+    "Ana uči svaki dan.",
+    "Ana kuham svaki dan.",
+    "Ana kuha svaki dan."
+   ],
+   "answer": "Ana kuha svaki dan.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
   },
   {
@@ -4761,10 +5409,29 @@
    "prompt": "Obično čitam knjigu.",
    "options": [
     "I rarely read a book.",
-    "I usually read a book.",
-    "I rarely read a letter."
+    "I usually read a letter.",
+    "I rarely read a letter.",
+    "I usually read a book."
    ],
    "answer": "I usually read a book.",
+   "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s19",
+   "extra": true,
+   "id": "ec04.s19.which",
+   "kind": "pickSentence",
+   "en": "I usually read a book.",
+   "options": [
+    "Rijetko čita knjigu.",
+    "Obično čitam knjigu.",
+    "Rijetko čitam knjigu.",
+    "Obično čita knjigu."
+   ],
+   "answer": "Obično čitam knjigu.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
   },
   {
@@ -4862,9 +5529,27 @@
    "options": [
     "Ivan rarely eats.",
     "Ivan is eating all the time.",
-    "Goran isn't sleeping at all."
+    "Ivan is cooking all the time."
    ],
    "answer": "Ivan is eating all the time.",
+   "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s21",
+   "extra": true,
+   "id": "ec04.s21.which",
+   "kind": "pickSentence",
+   "en": "Ivan is eating all the time.",
+   "options": [
+    "Ivan stalno jede.",
+    "Ivan stalno jedem.",
+    "Ivan rijetko jedem.",
+    "Ivan rijetko jede."
+   ],
+   "answer": "Ivan stalno jede.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
   },
   {
@@ -4960,11 +5645,30 @@
    "kind": "meaning",
    "prompt": "Goran prvi put čita knjigu.",
    "options": [
+    "Goran is reading a letter for the first time.",
     "Goran is reading a letter again.",
     "Goran is reading a book again.",
     "Goran is reading a book for the first time."
    ],
    "answer": "Goran is reading a book for the first time.",
+   "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
+  },
+  {
+   "points": [
+    "ec04.maybe"
+   ],
+   "sentence": "ec04.s17",
+   "extra": true,
+   "id": "ec04.s17.which",
+   "kind": "pickSentence",
+   "en": "Goran is reading a book for the first time.",
+   "options": [
+    "Goran prvi put spava knjigu.",
+    "Goran prvi put spava knjiga.",
+    "Goran prvi put čita knjiga.",
+    "Goran prvi put čita knjigu."
+   ],
+   "answer": "Goran prvi put čita knjigu.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
   },
   {
@@ -5061,11 +5765,31 @@
    "kind": "meaning",
    "prompt": "Još ne plivam.",
    "options": [
-    "She's not swimming anymore.",
+    "She's not swimming yet.",
+    "I'm not swimming anymore.",
     "I'm not swimming yet.",
-    "I'm not swimming anymore."
+    "She's not swimming anymore."
    ],
    "answer": "I'm not swimming yet.",
+   "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s39",
+   "extra": true,
+   "id": "ec04.s39.which",
+   "kind": "pickSentence",
+   "en": "I'm not swimming yet.",
+   "options": [
+    "Još ne pliva.",
+    "Već ne plivam.",
+    "Još ne plivam.",
+    "Već ne pliva."
+   ],
+   "answer": "Još ne plivam.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
   },
   {
@@ -5169,9 +5893,10 @@
    "kind": "meaning",
    "prompt": "Goran više ne plače.",
    "options": [
-    "Goran isn't crying yet.",
+    "Goran isn't laughing yet.",
+    "Goran isn't crying anymore.",
     "Goran isn't laughing anymore.",
-    "Goran isn't crying anymore."
+    "Goran isn't crying yet."
    ],
    "answer": "Goran isn't crying anymore.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
@@ -5192,6 +5917,25 @@
     "više"
    ],
    "answer": "više",
+   "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
+  },
+  {
+   "points": [
+    "ec04.jos-vise",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s40",
+   "extra": true,
+   "id": "ec04.s40.which",
+   "kind": "pickSentence",
+   "en": "Goran isn't crying anymore.",
+   "options": [
+    "Goran još ne plače.",
+    "Goran više ne spava.",
+    "Goran još ne spava.",
+    "Goran više ne plače."
+   ],
+   "answer": "Goran više ne plače.",
    "explain": "još ne is not yet, više ne is not anymore, uopće ne is not at all."
   },
   {
@@ -5314,11 +6058,31 @@
    "kind": "meaning",
    "prompt": "Mama nikad ne gleda televiziju.",
    "options": [
-    "Mom never watches TV.",
     "Mom always watches TV.",
+    "Grandma always watches TV.",
+    "Mom never watches TV.",
     "Grandma never watches TV."
    ],
    "answer": "Mom never watches TV.",
+   "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.nikad",
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s41",
+   "extra": true,
+   "id": "ec04.s41.which",
+   "kind": "pickSentence",
+   "en": "Mom never watches TV.",
+   "options": [
+    "Ana nikad ne gleda televiziju.",
+    "Mama nikad ne gleda televiziju.",
+    "Mama nikad ne gledam televiziju.",
+    "Ana nikad ne gledam televiziju."
+   ],
+   "answer": "Mama nikad ne gleda televiziju.",
    "explain": "After nikad (never), the verb still needs ne: Nikad ne pijem kavu."
   },
   {
@@ -5423,6 +6187,7 @@
    "prompt": "Baka uvijek kuha.",
    "options": [
     "Dad always cooks.",
+    "Dad often cooks.",
     "Grandma often cooks.",
     "Grandma always cooks."
    ],
@@ -5445,6 +6210,24 @@
     "nikad"
    ],
    "answer": "uvijek",
+   "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s42",
+   "extra": true,
+   "id": "ec04.s42.which",
+   "kind": "pickSentence",
+   "en": "Grandma always cooks.",
+   "options": [
+    "Baka nikad uči.",
+    "Baka uvijek uči.",
+    "Baka nikad kuha.",
+    "Baka uvijek kuha."
+   ],
+   "answer": "Baka uvijek kuha.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
   },
   {
@@ -5559,9 +6342,10 @@
    "kind": "meaning",
    "prompt": "Sestra često pjeva.",
    "options": [
+    "My sister often sings.",
+    "My aunt often sings.",
     "My aunt rarely sings.",
-    "My sister rarely sings.",
-    "My sister often sings."
+    "My sister rarely sings."
    ],
    "answer": "My sister often sings.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
@@ -5581,6 +6365,24 @@
     "često"
    ],
    "answer": "često",
+   "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
+  },
+  {
+   "points": [
+    "ec04.adverbs"
+   ],
+   "sentence": "ec04.s43",
+   "extra": true,
+   "id": "ec04.s43.which",
+   "kind": "pickSentence",
+   "en": "My sister often sings.",
+   "options": [
+    "Sestra rijetko pjeva.",
+    "Sestra često pliva.",
+    "Sestra rijetko pliva.",
+    "Sestra često pjeva."
+   ],
+   "answer": "Sestra često pjeva.",
    "explain": "uvijek, često, ponekad, rijetko and obično usually go right before the verb."
   },
   {
@@ -5697,9 +6499,10 @@
    "kind": "meaning",
    "prompt": "Možda trebam vodu.",
    "options": [
+    "Maybe I need coffee.",
     "Maybe I need water.",
-    "I probably need coffee.",
-    "I probably need water."
+    "I probably need water.",
+    "I probably need coffee."
    ],
    "answer": "Maybe I need water.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
@@ -5719,6 +6522,24 @@
     "Možda"
    ],
    "answer": "Možda",
+   "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
+  },
+  {
+   "points": [
+    "ec04.maybe"
+   ],
+   "sentence": "ec04.s44",
+   "extra": true,
+   "id": "ec04.s44.which",
+   "kind": "pickSentence",
+   "en": "Maybe I need water.",
+   "options": [
+    "Možda trebam vodu.",
+    "Sigurno imam vodu.",
+    "Sigurno trebam vodu.",
+    "Možda imam vodu."
+   ],
+   "answer": "Možda trebam vodu.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
   },
   {
@@ -5837,9 +6658,10 @@
    "kind": "meaning",
    "prompt": "Tata opet čeka sestru.",
    "options": [
-    "Dad is waiting for my aunt again.",
-    "Dad is still waiting for my sister.",
-    "Dad is waiting for my sister again."
+    "Dad is waiting for my sister again.",
+    "Grandma is waiting for my sister again.",
+    "Grandma is still waiting for my sister.",
+    "Dad is still waiting for my sister."
    ],
    "answer": "Dad is waiting for my sister again.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
@@ -5860,6 +6682,25 @@
     "opet"
    ],
    "answer": "opet",
+   "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
+  },
+  {
+   "points": [
+    "ec04.maybe"
+   ],
+   "sentence": "ec04.s45",
+   "bite": 2,
+   "extra": true,
+   "id": "ec04.s45.which",
+   "kind": "pickSentence",
+   "en": "Dad is waiting for my sister again.",
+   "options": [
+    "Tata opet traži sestru.",
+    "Tata još čeka sestru.",
+    "Tata opet čeka sestru.",
+    "Tata još traži sestru."
+   ],
+   "answer": "Tata opet čeka sestru.",
    "explain": "možda, vjerojatno, sigurno and opet go right before the verb too. svaki dan often comes last."
   },
   {
@@ -5989,11 +6830,30 @@
    "kind": "meaning",
    "prompt": "Nemam šalicu, trebam čašu.",
    "options": [
-    "I have a cup, I need a mug.",
+    "I don't have a cup, I need a mug.",
+    "I have a cup, I need a glass.",
     "I don't have a cup, I need a glass.",
-    "I have a cup, I need a glass."
+    "I have a cup, I need a mug."
    ],
    "answer": "I don't have a cup, I need a glass.",
+   "explain": "ne + imam melts into nemam, ne + ima into nema."
+  },
+  {
+   "points": [
+    "ec04.nemam"
+   ],
+   "sentence": "ec04.s46",
+   "extra": true,
+   "id": "ec04.s46.which",
+   "kind": "pickSentence",
+   "en": "I don't have a cup, I need a glass.",
+   "options": [
+    "Nemam šalicu, trebam čašu.",
+    "Nema šalicu, trebam čašu.",
+    "Nemam šalicu, imam čašu.",
+    "Nema šalicu, imam čašu."
+   ],
+   "answer": "Nemam šalicu, trebam čašu.",
    "explain": "ne + imam melts into nemam, ne + ima into nema."
   },
   {
@@ -6090,11 +6950,30 @@
    "kind": "meaning",
    "prompt": "Ne slušam mamu.",
    "options": [
+    "I'm not listening to Mom.",
+    "She's listening to Mom.",
     "She's not listening to Mom.",
-    "I'm listening to Mom.",
-    "I'm not listening to Mom."
+    "I'm listening to Mom."
    ],
    "answer": "I'm not listening to Mom.",
+   "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
+  },
+  {
+   "points": [
+    "ec04.ne"
+   ],
+   "sentence": "ec04.s47",
+   "extra": true,
+   "id": "ec04.s47.which",
+   "kind": "pickSentence",
+   "en": "I'm not listening to Mom.",
+   "options": [
+    "Ne čekam mamu.",
+    "Ne čekam mama.",
+    "Ne slušam mamu.",
+    "Ne slušam mama."
+   ],
+   "answer": "Ne slušam mamu.",
    "explain": "ne goes right before the verb, and nothing else changes: Ne pijem kavu."
   },
   {
@@ -6959,18 +7838,32 @@
      ],
      "answer": "water",
      "explain": "Fleka nema vodu: he has no water."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec04.story3",
     "hr": "Fleka traži čašu.",
-    "en": "Fleka is looking for the glass."
+    "en": "Fleka is looking for the glass.",
+    "tap": {
+     "en": "a glass",
+     "answer": "čašu"
+    }
    },
    {
     "id": "ec04.story4",
     "hr": "Ne, Fleka! Još spavam.",
     "en": "No, Fleka! I'm still sleeping.",
-    "who": "ivan"
+    "who": "ivan",
+    "ending": {
+     "start": "Ne, Fleka! Još",
+     "answer": "spavam.",
+     "options": [
+      "pjevam.",
+      "spavam.",
+      "tražim."
+     ]
+    }
    },
    {
     "id": "ec04.story5",
@@ -6990,7 +7883,19 @@
     "id": "ec04.story6",
     "hr": "Više ne spavam.",
     "en": "I'm not sleeping anymore.",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "spavam",
+      "više",
+      "spava",
+      "još",
+      "ne"
+     ],
+     "accept": [
+      "više ne spavam"
+     ]
+    }
    },
    {
     "id": "ec04.story7",
@@ -7008,6 +7913,48 @@
      "explain": "svaki dan: every day."
     }
    }
-  ]
+  ],
+  "scene": "ec04-scene",
+  "ending": "ec04-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Fleka nema",
+     "answer": "vodu",
+     "after": "."
+    },
+    {
+     "before": "Fleka traži",
+     "answer": "čašu",
+     "after": "."
+    },
+    {
+     "before": "Fleka",
+     "answer": "pjeva",
+     "after": " svaki dan."
+    }
+   ],
+   "bank": [
+    "pjeva",
+    "spava",
+    "dan",
+    "čašu",
+    "vodu"
+   ]
+  },
+  "order": {
+   "events": [
+    "Ivan spava.",
+    "Fleka traži čašu.",
+    "Fleka pjeva.",
+    "Ivan više ne spava."
+   ],
+   "shown": [
+    "Fleka traži čašu.",
+    "Ivan spava.",
+    "Fleka pjeva.",
+    "Ivan više ne spava."
+   ]
+  }
  }
 }

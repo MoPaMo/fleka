@@ -8,7 +8,7 @@ public enum PracticeMode: String, Codable, Sendable, CaseIterable {
 public extension Exercise {
     var mode: PracticeMode {
         switch type {
-        case .meaning?, .ask?, .picture?, .pickForm?, .chips?, .spot?, .match?: return .choose
+        case .meaning?, .pickSentence?, .ask?, .picture?, .pickForm?, .chips?, .spot?, .match?: return .choose
         case .build?: return .build
         case .hear?, .heard?, .listen?: return .listen
         case .speak?, .say?: return .speak
@@ -53,6 +53,8 @@ public struct Attempt: Sendable, Equatable {
     public let right: Bool
     public var seconds: Int
     public var hint: Bool
+    /// You opened the rule's card before you answered.
+    public var openedRule = false
     public var findings: [Finding]
     /// Everything a right answer here shows you can do.
     public var tested: Set<String>
@@ -100,6 +102,13 @@ public struct ErrorAnalyzer: Sendable {
             return []
         case .meaning?, .heard?, .ask?:
             keys.formUnion(vocabulary.lemmas(of: exercise).map { SpotKey.word($0).raw })
+        case .pickSentence?:
+            // The words themselves, and the forms that the other sentences get wrong.
+            keys.formUnion(vocabulary.lemmas(of: exercise).map { SpotKey.word($0).raw })
+            let right = Normalizer.displayTokens(exercise.answer ?? "")
+            for option in (exercise.options ?? []).map(Normalizer.displayTokens) where option.count == right.count {
+                keys.formUnion(zip(option, right).filter { $0 != $1 }.compactMap { skill(of: $0.1, points: points) })
+            }
         case .pickForm?, .chips?, .fill?:
             if let answer = exercise.answer, let key = skill(of: Blank.fill(exercise.prompt ?? "", with: answer).word, points: points) {
                 keys.insert(key)
@@ -120,7 +129,7 @@ public struct ErrorAnalyzer: Sendable {
         let folded = Normalizer.folded(word)
         // mi and ti are we and you, or to me and to you: the rule at hand tells which.
         if ["mi", "ti"].contains(folded), Skill.with(id: "pron-dl")?.points.contains(where: points.contains) == true { return "pron-dl" }
-        if let little = Skill.id(littleWord: folded) { return little }
+        if let little = Skill.id(littleWord: folded, points: points) { return little }
         let ids = Set(lexicon.analyses(of: word).map { Skill.id(tags: $0.tags, lemma: $0.lemma, points: points) })
         if ids.count == 1 { return ids.first ?? nil }
         // jabuke is apples, or of an apple: again the rule at hand decides.
@@ -272,8 +281,8 @@ public struct ErrorAnalyzer: Sendable {
            let key = Skill.id(tags: d.expectedTags, lemma: d.lemma, points: points) {
             return (key, Skill.id(tags: d.typedTags, lemma: d.lemma))
         }
-        let t = typed.flatMap { Skill.id(littleWord: Normalizer.folded($0)) }
-        let e = expected.flatMap { Skill.id(littleWord: Normalizer.folded($0)) }
+        let t = typed.flatMap { Skill.id(littleWord: Normalizer.folded($0), points: points) }
+        let e = expected.flatMap { Skill.id(littleWord: Normalizer.folded($0), points: points) }
         if e == "neg" || t == "neg" { return ("neg", nil) }
         if let e { return (e, nil) }
         if expected == nil, let t { return (t, nil) }
@@ -313,6 +322,24 @@ public enum Blame {
             }
         }
         return out
+    }
+
+    /// The first question on each rule, which shows what you remembered; from then on, the lesson helps. `knew` is false if you
+    /// had to open the rule's card. Rules an error had nothing to do with are left out.
+    static func firstTries(_ attempts: [Attempt]) -> [String: (knew: Bool, mode: PracticeMode)] {
+        var out: [String: (knew: Bool, mode: PracticeMode)] = [:]
+        for attempt in attempts where attempt.exercise.mode != .speak && attempt.exercise.type != .picture {
+            let points = attempt.exercise.points ?? []
+            for point in attempt.right ? points : Array(blamed(attempt)) where out[point] == nil {
+                out[point] = (attempt.right && !(attempt.openedRule && point == points.first), attempt.exercise.mode)
+            }
+        }
+        return out
+    }
+
+    /// Rules you got right with their card open.
+    static func helped(_ attempts: [Attempt]) -> Set<String> {
+        Set(attempts.filter { $0.openedRule && $0.right }.compactMap { $0.exercise.points?.first })
     }
 
     static func blamed(_ attempt: Attempt) -> Set<String> {

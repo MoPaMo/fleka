@@ -9,20 +9,27 @@
   {
    "id": "ec17.oj",
    "title": "In a big house: -oj",
-   "rule": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri.",
+   "rule": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri.",
    "teach": [
     {
      "text": [
-      "The noun has its -i. What does the adjective do?"
+      "In DL, adjectives have just two endings, one for feminine nouns and one for all the others. The feminine one is **-oj**. The noun has its -i:"
      ],
      "table": [
       [
        "velika kuća",
-       "Idem u velik**u** kuć**u**."
+       "u velik**oj** kuć**i**",
+       "in a big house"
       ],
       [
-       "",
-       "Živim u velik**oj** kuć**i**."
+       "stara škola",
+       "u star**oj** škol**i**",
+       "in an old school"
+      ],
+      [
+       "dobra sestra",
+       "dobr**oj** sestr**i**",
+       "to a good sister"
       ]
      ],
      "question": {
@@ -33,7 +40,7 @@
        "malu"
       ],
       "answer": "maloj",
-      "explain": "Feminine and *where*: -oj on the adjective, -i on the noun."
+      "explain": "soba is feminine and the dog is *in* it, so it's DL: mal**oj** sob**i**."
      },
      "compare": "in **der** groß**en** Stadt, in **die** groß**e** Stadt: German changes its adjective here too."
     }
@@ -43,11 +50,11 @@
   {
    "id": "ec17.om",
    "title": "In an old hotel: -om",
-   "rule": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku.",
+   "rule": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku.",
    "teach": [
     {
      "text": [
-      "Now masculine and neuter:"
+      "With all the other nouns, masculine and neuter, the adjective ends in **-om**. The noun has its -u:"
      ],
      "table": [
       [
@@ -73,7 +80,7 @@
     },
     {
      "text": [
-      "After a letter like **đ**, **ž** or **š**, o becomes e once more:"
+      "If the adjective ends in č, ć, š, ž, đ or j, -om becomes **-em**. It's the same change as in *svježe* and *smeđeg*:"
      ],
      "table": [
       [
@@ -109,7 +116,7 @@
    "teach": [
     {
      "text": [
-      "**moja** behaves like velika:"
+      "**moj** takes the same endings. With feminine nouns, that makes **mojoj**, both for where something is and for who gets something:"
      ],
      "table": [
       [
@@ -134,7 +141,7 @@
     },
     {
      "text": [
-      "And **moj** gives you **mom**, short for *mojem*:"
+      "With masculine and neuter nouns, it's *mojem*, but most people shorten that to **mom**, just like mojeg to mog:"
      ],
      "table": [
       [
@@ -169,7 +176,7 @@
    "teach": [
     {
      "text": [
-      "Something is odd about the first two:"
+      "**Hrvatska** and **Njemačka** are really adjectives. Hrvatska is short for *the Croatian land*. So in DL, countries like these end in **-oj**, like velika. All other countries in -a are normal nouns, with **-i**:"
      ],
      "table": [
       [
@@ -198,7 +205,7 @@
       "answer": "Francuskoj",
       "explain": "-ska, -čka and -ška are adjective endings, so: -oj."
      },
-     "compare": "Hrvatska is short for *the Croatian (land)*. That's why it changes like an adjective: velika → velikoj."
+     "compare": "German has one like that: **die Schweiz**, in **der** Schweiz."
     }
    ],
    "goal": "Name your country"
@@ -210,7 +217,7 @@
    "teach": [
     {
      "text": [
-      "The languages are the masculine twins of the countries:"
+      "Languages are adjectives too, short for *the Croatian language*. *Language* is masculine, so they end in **-ski** or **-ki** and don't change as objects. You write them with a small letter:"
      ],
      "table": [
       [
@@ -225,19 +232,19 @@
       ]
      ],
      "question": {
-      "prompt": "*I'm learning Croatian.*",
+      "prompt": "*I speak Croatian.*",
       "options": [
-       "Učim Hrvatsku.",
-       "Učim hrvatski."
+       "Govorim Hrvatsku.",
+       "Govorim hrvatski."
       ],
-      "answer": "Učim hrvatski.",
+      "answer": "Govorim hrvatski.",
       "explain": "Hrvatska is the country. The language is hrvatski."
      },
      "compare": "Deutsch, Kroatisch. Croatian writes languages with a small letter, countries with a capital."
     },
     {
      "text": [
-      "*In* a language is **na** with the -om you've just learned. Your most useful question:"
+      "*In* a language is **na** and DL, so the language ends in **-om**. This is the question you'll need most:"
      ],
      "examples": [
       "ec17.s35"
@@ -262,7 +269,7 @@
  "tip": {
   "title": "Where and whose",
   "paragraphs": [
-   "Feminine: -oj on the adjective, -i on the noun: u velikoj kući. Masculine and neuter: -om and -u: u starom hotelu, u toplom moru.",
+   "Feminine nouns in DL: -oj on the adjective, -i on the noun: u velikoj kući. Masculine and neuter: -om and -u: u starom hotelu, u toplom moru.",
    "After č, ć, š, ž, đ, j it's -em: na svježem zraku.",
    "moj: u mojoj sobi, u mom autu (or mojem).",
    "Countries in -ska, -čka and -ška change like adjectives: u Hrvatskoj, u Njemačkoj. Italija and Austrija are normal nouns: u Italiji.",
@@ -603,6 +610,24 @@
    "hr": "U mojoj kuhinji nije toplo.",
    "en": "It isn't warm in my kitchen.",
    "taps": "|nije|toplo|u|mojoj|kuhinji"
+  },
+  {
+   "id": "ec17.s50",
+   "hr": "Govorim njemački, ali ne govorim dobro hrvatski.",
+   "en": "I speak German, but I don't speak Croatian well.",
+   "taps": "|govorim|njemački|ali||ne|govorim|hrvatski|dobro"
+  },
+  {
+   "id": "ec17.s51",
+   "hr": "Učim hrvatski jer moja baka živi u Hrvatskoj.",
+   "en": "I'm learning Croatian because my grandma lives in Croatia.",
+   "taps": "|učim|hrvatski|jer|moja|baka|živi|u|hrvatskoj"
+  },
+  {
+   "id": "ec17.s52",
+   "hr": "Živim u velikom gradu, ali radim u malom selu.",
+   "en": "I live in a big city, but I work in a small village.",
+   "taps": "|živim|u||velikom|gradu|ali||radim|u||malom|selu"
   }
  ],
  "exercises": [
@@ -615,12 +640,13 @@
    "kind": "meaning",
    "prompt": "Ana živi u velikoj kući.",
    "options": [
+    "Ana lives in a big apartment.",
+    "Ana lives in a small apartment.",
     "Ana lives in a small house.",
-    "Ana lives in a big house.",
-    "Ana lives in Croatia."
+    "Ana lives in a big house."
    ],
    "answer": "Ana lives in a big house.",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -637,7 +663,24 @@
     "velika"
    ],
    "answer": "velikoj",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
+  },
+  {
+   "points": [
+    "ec17.oj"
+   ],
+   "sentence": "ec17.s1",
+   "id": "ec17.s1.which",
+   "kind": "pickSentence",
+   "en": "Ana lives in a big house.",
+   "options": [
+    "Ana živi u veliku kući.",
+    "Ana živi u velikoj kući.",
+    "Ana živi u velikoj sobi.",
+    "Ana živi u veliku sobi."
+   ],
+   "answer": "Ana živi u velikoj kući.",
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -653,7 +696,7 @@
    "answers": [
     "Ana živi u velikoj kući."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -675,7 +718,7 @@
    "answers": [
     "Ana živi u velikoj kući."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -696,7 +739,7 @@
    "answers": [
     "Ana živi u velikoj kući."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -716,7 +759,7 @@
    "answers": [
     "Ana živi u velikoj kući."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -727,9 +770,10 @@
    "kind": "translate",
    "en": "Ana lives in a big house.",
    "answers": [
-    "Ana živi u velikoj kući."
+    "Ana živi u velikoj kući.",
+    "Ana stanuje u velikoj kući."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -741,7 +785,7 @@
    "answers": [
     "Ana živi u velikoj kući."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -753,7 +797,7 @@
    "answers": [
     "Ana živi u velikoj kući"
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -764,12 +808,13 @@
    "kind": "meaning",
    "prompt": "Pas spava u maloj sobi.",
    "options": [
-    "The dog is sleeping in the big room.",
-    "The dog is sleeping in the big drawer.",
-    "The dog is sleeping in the small room."
+    "The dog is sleeping in the small kitchen.",
+    "The dog is sleeping in the big kitchen.",
+    "The dog is sleeping in the small room.",
+    "The dog is sleeping in the big room."
    ],
    "answer": "The dog is sleeping in the small room.",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -786,7 +831,24 @@
     "maloj"
    ],
    "answer": "maloj",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
+  },
+  {
+   "points": [
+    "ec17.oj"
+   ],
+   "sentence": "ec17.s2",
+   "id": "ec17.s2.which",
+   "kind": "pickSentence",
+   "en": "The dog is sleeping in the small room.",
+   "options": [
+    "Pas spava u maloj sobi.",
+    "Pas spava u malu sobi.",
+    "Pas čita u malu sobi.",
+    "Pas čita u maloj sobi."
+   ],
+   "answer": "Pas spava u maloj sobi.",
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -802,7 +864,7 @@
    "answers": [
     "Pas spava u maloj sobi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -824,7 +886,7 @@
    "answers": [
     "Pas spava u maloj sobi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -845,7 +907,7 @@
    "answers": [
     "Pas spava u maloj sobi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -865,7 +927,7 @@
    "answers": [
     "Pas spava u maloj sobi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -878,7 +940,7 @@
    "answers": [
     "Pas spava u maloj sobi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -890,7 +952,7 @@
    "answers": [
     "Pas spava u maloj sobi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -902,7 +964,7 @@
    "answers": [
     "Pas spava u maloj sobi"
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -913,12 +975,13 @@
    "kind": "meaning",
    "prompt": "Baka je u toploj kuhinji.",
    "options": [
-    "Grandma is in the cold kitchen.",
+    "Grandma is in the warm drawer.",
     "Grandma is in the warm kitchen.",
-    "Grandma is in the cold drawer."
+    "Grandma is in the cold drawer.",
+    "Grandma is in the cold kitchen."
    ],
    "answer": "Grandma is in the warm kitchen.",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -935,7 +998,24 @@
     "topla"
    ],
    "answer": "toploj",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
+  },
+  {
+   "points": [
+    "ec17.oj"
+   ],
+   "sentence": "ec17.s3",
+   "id": "ec17.s3.which",
+   "kind": "pickSentence",
+   "en": "Grandma is in the warm kitchen.",
+   "options": [
+    "Baka je u toplu kuhinji.",
+    "Baka je u toploj kuhinji.",
+    "Baka nije u toplu kuhinji.",
+    "Baka nije u toploj kuhinji."
+   ],
+   "answer": "Baka je u toploj kuhinji.",
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -951,7 +1031,7 @@
    "answers": [
     "Baka je u toploj kuhinji."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -973,7 +1053,7 @@
    "answers": [
     "Baka je u toploj kuhinji."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -994,7 +1074,7 @@
    "answers": [
     "Baka je u toploj kuhinji."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1014,7 +1094,7 @@
    "answers": [
     "Baka je u toploj kuhinji."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1027,7 +1107,7 @@
    "answers": [
     "Baka je u toploj kuhinji."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1039,7 +1119,7 @@
    "answers": [
     "Baka je u toploj kuhinji."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1051,7 +1131,7 @@
    "answers": [
     "Baka je u toploj kuhinji"
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1062,12 +1142,13 @@
    "kind": "meaning",
    "prompt": "Novac je u crnoj torbi.",
    "options": [
-    "The key is in my bag.",
+    "The key is in the black bag.",
+    "The key is in the white bag.",
     "The money is in the white bag.",
     "The money is in the black bag."
    ],
    "answer": "The money is in the black bag.",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1084,7 +1165,24 @@
     "crnu"
    ],
    "answer": "crnoj",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
+  },
+  {
+   "points": [
+    "ec17.oj"
+   ],
+   "sentence": "ec17.s4",
+   "id": "ec17.s4.which",
+   "kind": "pickSentence",
+   "en": "The money is in the black bag.",
+   "options": [
+    "Novac nije u crnu torbi.",
+    "Novac je u crnoj torbi.",
+    "Novac nije u crnoj torbi.",
+    "Novac je u crnu torbi."
+   ],
+   "answer": "Novac je u crnoj torbi.",
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1100,7 +1198,7 @@
    "answers": [
     "Novac je u crnoj torbi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1122,7 +1220,7 @@
    "answers": [
     "Novac je u crnoj torbi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1143,7 +1241,7 @@
    "answers": [
     "Novac je u crnoj torbi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1163,7 +1261,7 @@
    "answers": [
     "Novac je u crnoj torbi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1176,7 +1274,7 @@
    "answers": [
     "Novac je u crnoj torbi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1188,7 +1286,7 @@
    "answers": [
     "Novac je u crnoj torbi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1200,7 +1298,7 @@
    "answers": [
     "Novac je u crnoj torbi"
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1211,12 +1309,13 @@
    "kind": "meaning",
    "prompt": "Goran spava na praznoj plaži.",
    "options": [
-    "Goran is studying on a long beach.",
+    "Goran is sleeping on a long beach.",
     "Goran is sleeping on an empty beach.",
-    "Goran is sleeping on a long beach."
+    "Goran is studying on a long beach.",
+    "Goran is studying on an empty beach."
    ],
    "answer": "Goran is sleeping on an empty beach.",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1233,7 +1332,24 @@
     "prazna"
    ],
    "answer": "praznoj",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
+  },
+  {
+   "points": [
+    "ec17.oj"
+   ],
+   "sentence": "ec17.s5",
+   "id": "ec17.s5.which",
+   "kind": "pickSentence",
+   "en": "Goran is sleeping on an empty beach.",
+   "options": [
+    "Goran čita na praznoj plaži.",
+    "Goran spava na praznu plaži.",
+    "Goran spava na praznoj plaži.",
+    "Goran čita na praznu plaži."
+   ],
+   "answer": "Goran spava na praznoj plaži.",
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1249,7 +1365,7 @@
    "answers": [
     "Goran spava na praznoj plaži."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1271,7 +1387,7 @@
    "answers": [
     "Goran spava na praznoj plaži."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1292,7 +1408,7 @@
    "answers": [
     "Goran spava na praznoj plaži."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1312,7 +1428,7 @@
    "answers": [
     "Goran spava na praznoj plaži."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1325,7 +1441,7 @@
    "answers": [
     "Goran spava na praznoj plaži."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1337,7 +1453,7 @@
    "answers": [
     "Goran spava na praznoj plaži."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1349,7 +1465,7 @@
    "answers": [
     "Goran spava na praznoj plaži"
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1361,11 +1477,29 @@
    "prompt": "Ivan radi u staroj školi.",
    "options": [
     "Ivan works in an old the hospital.",
-    "Ivan works in a new school.",
-    "Ivan works in an old school."
+    "Ivan works in an old school.",
+    "Ivan works in a new the hospital.",
+    "Ivan works in a new school."
    ],
    "answer": "Ivan works in an old school.",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
+  },
+  {
+   "points": [
+    "ec17.oj"
+   ],
+   "sentence": "ec17.s6",
+   "id": "ec17.s6.which",
+   "kind": "pickSentence",
+   "en": "Ivan works in an old school.",
+   "options": [
+    "Ivan radim u staru školi.",
+    "Ivan radi u staru školi.",
+    "Ivan radi u staroj školi.",
+    "Ivan radim u staroj školi."
+   ],
+   "answer": "Ivan radi u staroj školi.",
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1381,7 +1515,7 @@
    "answers": [
     "Ivan radi u staroj školi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1398,7 +1532,7 @@
     "oj"
    ],
    "answer": "oj",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1419,7 +1553,7 @@
    "answers": [
     "Ivan radi u staroj školi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1439,7 +1573,7 @@
    "answers": [
     "Ivan radi u staroj školi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1452,7 +1586,7 @@
    "answers": [
     "Ivan radi u staroj školi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1464,7 +1598,7 @@
    "answers": [
     "Ivan radi u staroj školi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1476,7 +1610,7 @@
    "answers": [
     "Ivan radi u staroj školi"
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -1487,12 +1621,13 @@
    "kind": "meaning",
    "prompt": "Ivan je u starom hotelu.",
    "options": [
-    "Ivan works in a new school.",
-    "Ivan works in an old school.",
-    "Ivan is at an old hotel."
+    "Ivan works at an old hotel.",
+    "Ivan is at an old hotel.",
+    "Ivan works at a new hotel.",
+    "Ivan is at a new hotel."
    ],
    "answer": "Ivan is at an old hotel.",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1509,7 +1644,24 @@
     "stari"
    ],
    "answer": "starom",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s7",
+   "id": "ec17.s7.which",
+   "kind": "pickSentence",
+   "en": "Ivan is at an old hotel.",
+   "options": [
+    "Ivan nije u stari hotelu.",
+    "Ivan je u stari hotelu.",
+    "Ivan nije u starom hotelu.",
+    "Ivan je u starom hotelu."
+   ],
+   "answer": "Ivan je u starom hotelu.",
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1525,7 +1677,7 @@
    "answers": [
     "Ivan je u starom hotelu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1547,7 +1699,7 @@
    "answers": [
     "Ivan je u starom hotelu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1568,7 +1720,7 @@
    "answers": [
     "Ivan je u starom hotelu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1588,7 +1740,7 @@
    "answers": [
     "Ivan je u starom hotelu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1601,7 +1753,7 @@
    "answers": [
     "Ivan je u starom hotelu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1613,7 +1765,7 @@
    "answers": [
     "Ivan je u starom hotelu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1625,7 +1777,7 @@
    "answers": [
     "Ivan je u starom hotelu"
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1637,11 +1789,12 @@
    "prompt": "Živim u velikom gradu.",
    "options": [
     "I live in a big city.",
-    "I live in a small house.",
-    "I live in a big house."
+    "I live in a big house.",
+    "I live in a small city.",
+    "I live in a small house."
    ],
    "answer": "I live in a big city.",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1658,7 +1811,24 @@
     "velikoj"
    ],
    "answer": "velikom",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s8",
+   "id": "ec17.s8.which",
+   "kind": "pickSentence",
+   "en": "I live in a big city.",
+   "options": [
+    "Živim u veliki hotelu.",
+    "Živim u veliki gradu.",
+    "Živim u velikom hotelu.",
+    "Živim u velikom gradu."
+   ],
+   "answer": "Živim u velikom gradu.",
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1674,7 +1844,7 @@
    "answers": [
     "Živim u velikom gradu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1695,7 +1865,7 @@
    "answers": [
     "Živim u velikom gradu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1715,7 +1885,7 @@
    "answers": [
     "Živim u velikom gradu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1734,7 +1904,7 @@
    "answers": [
     "Živim u velikom gradu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1746,9 +1916,11 @@
    "en": "I live in a big city.",
    "answers": [
     "Živim u velikom gradu.",
-    "Ja živim u velikom gradu."
+    "Ja živim u velikom gradu.",
+    "Stanujem u velikom gradu.",
+    "Ja stanujem u velikom gradu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1760,7 +1932,7 @@
    "answers": [
     "Živim u velikom gradu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1772,7 +1944,7 @@
    "answers": [
     "Živim u velikom gradu"
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1783,12 +1955,30 @@
    "kind": "meaning",
    "prompt": "Baka sjedi na velikom trgu.",
    "options": [
-    "Grandma is sitting in the small square.",
     "Grandma is sitting in the big square.",
-    "Grandma is standing in the small square."
+    "Grandma is standing in the big square.",
+    "Grandma is standing in the small square.",
+    "Grandma is sitting in the small square."
    ],
    "answer": "Grandma is sitting in the big square.",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s9",
+   "id": "ec17.s9.which",
+   "kind": "pickSentence",
+   "en": "Grandma is sitting in the big square.",
+   "options": [
+    "Baka sjedim na velikoj trgu.",
+    "Baka sjedi na velikoj trgu.",
+    "Baka sjedim na velikom trgu.",
+    "Baka sjedi na velikom trgu."
+   ],
+   "answer": "Baka sjedi na velikom trgu.",
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1804,7 +1994,7 @@
    "answers": [
     "Baka sjedi na velikom trgu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1821,7 +2011,7 @@
     "i"
    ],
    "answer": "om",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1842,7 +2032,7 @@
    "answers": [
     "Baka sjedi na velikom trgu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1862,7 +2052,7 @@
    "answers": [
     "Baka sjedi na velikom trgu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1875,7 +2065,7 @@
    "answers": [
     "Baka sjedi na velikom trgu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1887,7 +2077,7 @@
    "answers": [
     "Baka sjedi na velikom trgu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1899,7 +2089,7 @@
    "answers": [
     "Baka sjedi na velikom trgu"
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1910,12 +2100,13 @@
    "kind": "meaning",
    "prompt": "Goran pliva u toplom moru.",
    "options": [
-    "Goran is running in the warm sea.",
+    "Goran is swimming in the cold sea.",
     "Goran is swimming in the warm sea.",
-    "Goran is swimming in the cold sea."
+    "Goran is running in the warm sea.",
+    "Goran is running in the cold sea."
    ],
    "answer": "Goran is swimming in the warm sea.",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1932,7 +2123,24 @@
     "toplom"
    ],
    "answer": "toplom",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s10",
+   "id": "ec17.s10.which",
+   "kind": "pickSentence",
+   "en": "Goran is swimming in the warm sea.",
+   "options": [
+    "Goran pjeva u toplom moru.",
+    "Goran pliva u toplom moru.",
+    "Goran pjeva u toplo moru.",
+    "Goran pliva u toplo moru."
+   ],
+   "answer": "Goran pliva u toplom moru.",
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1948,7 +2156,7 @@
    "answers": [
     "Goran pliva u toplom moru."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1970,7 +2178,7 @@
    "answers": [
     "Goran pliva u toplom moru."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -1991,7 +2199,7 @@
    "answers": [
     "Goran pliva u toplom moru."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2011,7 +2219,7 @@
    "answers": [
     "Goran pliva u toplom moru."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2024,7 +2232,7 @@
    "answers": [
     "Goran pliva u toplom moru."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2036,7 +2244,7 @@
    "answers": [
     "Goran pliva u toplom moru."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2048,7 +2256,7 @@
    "answers": [
     "Goran pliva u toplom moru"
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2059,12 +2267,13 @@
    "kind": "meaning",
    "prompt": "Živimo u malom stanu.",
    "options": [
-    "We live in a big apartment.",
-    "I live in Germany.",
-    "We live in a small apartment."
+    "I live in a big apartment.",
+    "I live in a small apartment.",
+    "We live in a small apartment.",
+    "We live in a big apartment."
    ],
    "answer": "We live in a small apartment.",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2081,7 +2290,24 @@
     "malom"
    ],
    "answer": "malom",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s11",
+   "id": "ec17.s11.which",
+   "kind": "pickSentence",
+   "en": "We live in a small apartment.",
+   "options": [
+    "Živimo u malom stanu.",
+    "Živi u malom stanu.",
+    "Živimo u mali stanu.",
+    "Živi u mali stanu."
+   ],
+   "answer": "Živimo u malom stanu.",
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2097,7 +2323,7 @@
    "answers": [
     "Živimo u malom stanu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2118,7 +2344,7 @@
    "answers": [
     "Živimo u malom stanu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2138,7 +2364,7 @@
    "answers": [
     "Živimo u malom stanu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2157,7 +2383,7 @@
    "answers": [
     "Živimo u malom stanu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2169,9 +2395,11 @@
    "en": "We live in a small apartment.",
    "answers": [
     "Živimo u malom stanu.",
-    "Mi živimo u malom stanu."
+    "Mi živimo u malom stanu.",
+    "Stanujemo u malom stanu.",
+    "Mi stanujemo u malom stanu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2183,7 +2411,7 @@
    "answers": [
     "Živimo u malom stanu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2195,7 +2423,7 @@
    "answers": [
     "Živimo u malom stanu"
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2207,12 +2435,13 @@
    "kind": "meaning",
    "prompt": "Fleka spava u smeđem autu.",
    "options": [
-    "Fleka is sleeping in the black car.",
     "Fleka is sleeping in the brown car.",
-    "Fleka is studying in the brown car."
+    "Fleka is studying in the black car.",
+    "Fleka is studying in the brown car.",
+    "Fleka is sleeping in the black car."
    ],
    "answer": "Fleka is sleeping in the brown car.",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2230,7 +2459,25 @@
     "smeđom"
    ],
    "answer": "smeđem",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s12",
+   "bite": 2,
+   "id": "ec17.s12.which",
+   "kind": "pickSentence",
+   "en": "Fleka is sleeping in the brown car.",
+   "options": [
+    "Fleka spava u smeđem autu.",
+    "Fleka čita u smeđom autu.",
+    "Fleka čita u smeđem autu.",
+    "Fleka spava u smeđom autu."
+   ],
+   "answer": "Fleka spava u smeđem autu.",
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2247,7 +2494,7 @@
    "answers": [
     "Fleka spava u smeđem autu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2270,7 +2517,7 @@
    "answers": [
     "Fleka spava u smeđem autu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2292,7 +2539,7 @@
    "answers": [
     "Fleka spava u smeđem autu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2313,7 +2560,7 @@
    "answers": [
     "Fleka spava u smeđem autu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2325,9 +2572,10 @@
    "kind": "translate",
    "en": "Fleka is sleeping in the brown car.",
    "answers": [
-    "Fleka spava u smeđem autu."
+    "Fleka spava u smeđem autu.",
+    "Fleka spava u smeđem automobilu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2340,7 +2588,7 @@
    "answers": [
     "Fleka spava u smeđem autu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2353,7 +2601,7 @@
    "answers": [
     "Fleka spava u smeđem autu"
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2365,12 +2613,13 @@
    "kind": "meaning",
    "prompt": "Baka sjedi na svježem zraku.",
    "options": [
-    "Grandma is standing in the warm sun.",
+    "Grandma is sitting in the warm sun.",
+    "Grandma is standing in the fresh air.",
     "Grandma is sitting in the fresh air.",
-    "Grandma is sitting in the warm sun."
+    "Grandma is standing in the warm sun."
    ],
    "answer": "Grandma is sitting in the fresh air.",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2388,7 +2637,25 @@
     "svježem"
    ],
    "answer": "svježem",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s13",
+   "bite": 2,
+   "id": "ec17.s13.which",
+   "kind": "pickSentence",
+   "en": "Grandma is sitting in the fresh air.",
+   "options": [
+    "Baka sjedi na svježem zraku.",
+    "Baka sjedi na svježom zraku.",
+    "Baka sjedim na svježem zraku.",
+    "Baka sjedim na svježom zraku."
+   ],
+   "answer": "Baka sjedi na svježem zraku.",
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2405,7 +2672,7 @@
    "answers": [
     "Baka sjedi na svježem zraku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2428,7 +2695,7 @@
    "answers": [
     "Baka sjedi na svježem zraku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2450,7 +2717,7 @@
    "answers": [
     "Baka sjedi na svježem zraku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2471,7 +2738,7 @@
    "answers": [
     "Baka sjedi na svježem zraku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2485,7 +2752,7 @@
    "answers": [
     "Baka sjedi na svježem zraku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2498,7 +2765,7 @@
    "answers": [
     "Baka sjedi na svježem zraku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2511,7 +2778,7 @@
    "answers": [
     "Baka sjedi na svježem zraku"
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2523,12 +2790,13 @@
    "kind": "meaning",
    "prompt": "Ana je u lošem hotelu.",
    "options": [
-    "Ivana is at a bad hotel.",
+    "Ana is at a good hotel.",
     "Ana is at a bad hotel.",
-    "Ana is at a good hotel."
+    "Ana works at a bad hotel.",
+    "Ana works at a good hotel."
    ],
    "answer": "Ana is at a bad hotel.",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2546,7 +2814,25 @@
     "lošem"
    ],
    "answer": "lošem",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s14",
+   "bite": 2,
+   "id": "ec17.s14.which",
+   "kind": "pickSentence",
+   "en": "Ana is at a bad hotel.",
+   "options": [
+    "Ana je u lošem hotelu.",
+    "Ana nije u lošom hotelu.",
+    "Ana nije u lošem hotelu.",
+    "Ana je u lošom hotelu."
+   ],
+   "answer": "Ana je u lošem hotelu.",
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2563,7 +2849,7 @@
    "answers": [
     "Ana je u lošem hotelu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2586,7 +2872,7 @@
    "answers": [
     "Ana je u lošem hotelu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2608,7 +2894,7 @@
    "answers": [
     "Ana je u lošem hotelu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2629,7 +2915,7 @@
    "answers": [
     "Ana je u lošem hotelu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2643,7 +2929,7 @@
    "answers": [
     "Ana je u lošem hotelu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2656,7 +2942,7 @@
    "answers": [
     "Ana je u lošem hotelu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2669,7 +2955,7 @@
    "answers": [
     "Ana je u lošem hotelu"
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2683,10 +2969,11 @@
    "options": [
     "I'm cooking in the kitchen.",
     "We're cooking in the kitchen.",
+    "I'm cooking in the fresh air.",
     "We're cooking in the fresh air."
    ],
    "answer": "We're cooking in the fresh air.",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2704,7 +2991,25 @@
     "svježom"
    ],
    "answer": "svježem",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s15",
+   "bite": 2,
+   "id": "ec17.s15.which",
+   "kind": "pickSentence",
+   "en": "We're cooking in the fresh air.",
+   "options": [
+    "Kuha na svježem zraku.",
+    "Kuhamo na svježem zraku.",
+    "Kuha na svježom zraku.",
+    "Kuhamo na svježom zraku."
+   ],
+   "answer": "Kuhamo na svježem zraku.",
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2721,7 +3026,7 @@
    "answers": [
     "Kuhamo na svježem zraku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2743,7 +3048,7 @@
    "answers": [
     "Kuhamo na svježem zraku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2764,7 +3069,7 @@
    "answers": [
     "Kuhamo na svježem zraku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2784,7 +3089,7 @@
    "answers": [
     "Kuhamo na svježem zraku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2799,7 +3104,7 @@
     "Kuhamo na svježem zraku.",
     "Mi kuhamo na svježem zraku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2812,7 +3117,7 @@
    "answers": [
     "Kuhamo na svježem zraku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2825,7 +3130,7 @@
    "answers": [
     "Kuhamo na svježem zraku"
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -2837,8 +3142,9 @@
    "prompt": "Pas spava u mojoj sobi.",
    "options": [
     "The dog is sleeping in my room.",
+    "The dog is sleeping in my car.",
     "The dog is studying in my car.",
-    "The dog is sleeping in my car."
+    "The dog is studying in my room."
    ],
    "answer": "The dog is sleeping in my room.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -2858,6 +3164,23 @@
     "moja"
    ],
    "answer": "mojoj",
+   "explain": "moj follows along: u mojoj sobi, u mom autu."
+  },
+  {
+   "points": [
+    "ec17.mom"
+   ],
+   "sentence": "ec17.s16",
+   "id": "ec17.s16.which",
+   "kind": "pickSentence",
+   "en": "The dog is sleeping in my room.",
+   "options": [
+    "Pas čita u mojoj sobi.",
+    "Pas spava u moju sobi.",
+    "Pas spava u mojoj sobi.",
+    "Pas čita u moju sobi."
+   ],
+   "answer": "Pas spava u mojoj sobi.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
   {
@@ -2987,7 +3310,8 @@
    "options": [
     "The key is in my bag.",
     "The key is in my pocket.",
-    "The money is in the black bag."
+    "The key is in your pocket.",
+    "The key is in your bag."
    ],
    "answer": "The key is in my bag.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -3007,6 +3331,23 @@
     "mojoj"
    ],
    "answer": "mojoj",
+   "explain": "moj follows along: u mojoj sobi, u mom autu."
+  },
+  {
+   "points": [
+    "ec17.mom"
+   ],
+   "sentence": "ec17.s17",
+   "id": "ec17.s17.which",
+   "kind": "pickSentence",
+   "en": "The key is in my bag.",
+   "options": [
+    "Ključ je u mojoj torbi.",
+    "Ključ nije u moju torbi.",
+    "Ključ je u moju torbi.",
+    "Ključ nije u mojoj torbi."
+   ],
+   "answer": "Ključ je u mojoj torbi.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
   {
@@ -3064,7 +3405,8 @@
     "torbi"
    ],
    "answers": [
-    "Ključ je u mojoj torbi."
+    "Ključ je u mojoj torbi.",
+    "Ključ mi je u torbi."
    ],
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
@@ -3097,7 +3439,8 @@
    "kind": "translate",
    "en": "The key is in my bag.",
    "answers": [
-    "Ključ je u mojoj torbi."
+    "Ključ je u mojoj torbi.",
+    "Ključ mi je u torbi."
    ],
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
@@ -3135,7 +3478,7 @@
    "prompt": "Ana pomaže mojoj sestri.",
    "options": [
     "Ana is helping my sister.",
-    "My aunt is helping Ana.",
+    "Ana is helping my brother.",
     "My sister is helping Ana."
    ],
    "answer": "Ana is helping my sister.",
@@ -3156,6 +3499,23 @@
     "mojoj"
    ],
    "answer": "mojoj",
+   "explain": "moj follows along: u mojoj sobi, u mom autu."
+  },
+  {
+   "points": [
+    "ec17.mom"
+   ],
+   "sentence": "ec17.s18",
+   "id": "ec17.s18.which",
+   "kind": "pickSentence",
+   "en": "Ana is helping my sister.",
+   "options": [
+    "Ana čeka moju sestri.",
+    "Ana čeka mojoj sestri.",
+    "Ana pomaže moju sestri.",
+    "Ana pomaže mojoj sestri."
+   ],
+   "answer": "Ana pomaže mojoj sestri.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
   {
@@ -3282,7 +3642,8 @@
    "options": [
     "Goran is writing to my mom.",
     "My mom is writing to Goran.",
-    "My mom is reading to Goran."
+    "My mom is reading to Goran.",
+    "Goran is reading to my mom."
    ],
    "answer": "Goran is writing to my mom.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -3301,6 +3662,23 @@
     "mojoj"
    ],
    "answer": "mojoj",
+   "explain": "moj follows along: u mojoj sobi, u mom autu."
+  },
+  {
+   "points": [
+    "ec17.mom"
+   ],
+   "sentence": "ec17.s19",
+   "id": "ec17.s19.which",
+   "kind": "pickSentence",
+   "en": "Goran is writing to my mom.",
+   "options": [
+    "Goran piše mojoj mami.",
+    "Goran čita mojoj mami.",
+    "Goran piše moju mami.",
+    "Goran čita moju mami."
+   ],
+   "answer": "Goran piše mojoj mami.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
   {
@@ -3426,9 +3804,10 @@
    "kind": "meaning",
    "prompt": "Telefon je u mom autu.",
    "options": [
-    "The phone is in my room.",
+    "The phone is in your car.",
     "The phone is in my car.",
-    "Fleka is sleeping in the brown car."
+    "The phone is in your room.",
+    "The phone is in my room."
    ],
    "answer": "The phone is in my car.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -3449,6 +3828,24 @@
     "moj"
    ],
    "answer": "mom",
+   "explain": "moj follows along: u mojoj sobi, u mom autu."
+  },
+  {
+   "points": [
+    "ec17.mom"
+   ],
+   "sentence": "ec17.s20",
+   "bite": 2,
+   "id": "ec17.s20.which",
+   "kind": "pickSentence",
+   "en": "The phone is in my car.",
+   "options": [
+    "Telefon nije u mom autu.",
+    "Telefon nije u moj autu.",
+    "Telefon je u mom autu.",
+    "Telefon je u moj autu."
+   ],
+   "answer": "Telefon je u mom autu.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
   {
@@ -3511,7 +3908,8 @@
     "je"
    ],
    "answers": [
-    "Telefon je u mom autu."
+    "Telefon je u mom autu.",
+    "Telefon mi je u autu."
    ],
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
@@ -3547,7 +3945,17 @@
    "en": "The phone is in my car.",
    "answers": [
     "Telefon je u mom autu.",
-    "Telefon je u mojem autu."
+    "Telefon mi je u autu.",
+    "Telefon je u mom automobilu.",
+    "Telefon mi je u automobilu.",
+    "Telefon je u mojem autu.",
+    "Telefon je u mojem automobilu.",
+    "Mobitel je u mom autu.",
+    "Mobitel mi je u autu.",
+    "Mobitel je u mom automobilu.",
+    "Mobitel mi je u automobilu.",
+    "Mobitel je u mojem autu.",
+    "Mobitel je u mojem automobilu."
    ],
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
@@ -3587,9 +3995,10 @@
    "kind": "meaning",
    "prompt": "Ana piše mom bratu.",
    "options": [
+    "Ana is reading to my brother.",
     "My brother is writing to Ana.",
-    "Ana is writing to my brother.",
-    "My brother is reading to Ana."
+    "My brother is reading to Ana.",
+    "Ana is writing to my brother."
    ],
    "answer": "Ana is writing to my brother.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -3610,6 +4019,24 @@
     "mom"
    ],
    "answer": "mom",
+   "explain": "moj follows along: u mojoj sobi, u mom autu."
+  },
+  {
+   "points": [
+    "ec17.mom"
+   ],
+   "sentence": "ec17.s21",
+   "bite": 2,
+   "id": "ec17.s21.which",
+   "kind": "pickSentence",
+   "en": "Ana is writing to my brother.",
+   "options": [
+    "Ana piše mog bratu.",
+    "Ana piše mom bratu.",
+    "Ana čita mom bratu.",
+    "Ana čita mog bratu."
+   ],
+   "answer": "Ana piše mom bratu.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
   {
@@ -3747,6 +4174,7 @@
    "options": [
     "The cat is studying in my room.",
     "The cat is sleeping in my room.",
+    "The cat is studying on my table.",
     "The cat is sleeping on my table."
    ],
    "answer": "The cat is sleeping on my table.",
@@ -3768,6 +4196,24 @@
     "moj"
    ],
    "answer": "mom",
+   "explain": "moj follows along: u mojoj sobi, u mom autu."
+  },
+  {
+   "points": [
+    "ec17.mom"
+   ],
+   "sentence": "ec17.s22",
+   "bite": 2,
+   "id": "ec17.s22.which",
+   "kind": "pickSentence",
+   "en": "The cat is sleeping on my table.",
+   "options": [
+    "Mačka spava na mom stolu.",
+    "Mačka čita na mom stolu.",
+    "Mačka spava na moj stolu.",
+    "Mačka čita na moj stolu."
+   ],
+   "answer": "Mačka spava na mom stolu.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
   {
@@ -3907,7 +4353,7 @@
    "prompt": "Ivan pomaže mom prijatelju.",
    "options": [
     "Ivan is helping my friend.",
-    "Ana is helping my sister.",
+    "Ivan is helping your friend.",
     "My friend is helping Ivan."
    ],
    "answer": "Ivan is helping my friend.",
@@ -3929,6 +4375,24 @@
     "moj"
    ],
    "answer": "mom",
+   "explain": "moj follows along: u mojoj sobi, u mom autu."
+  },
+  {
+   "points": [
+    "ec17.mom"
+   ],
+   "sentence": "ec17.s23",
+   "bite": 2,
+   "id": "ec17.s23.which",
+   "kind": "pickSentence",
+   "en": "Ivan is helping my friend.",
+   "options": [
+    "Ivan čeka mom prijatelju.",
+    "Ivan pomaže mog prijatelju.",
+    "Ivan čeka mog prijatelju.",
+    "Ivan pomaže mom prijatelju."
+   ],
+   "answer": "Ivan pomaže mom prijatelju.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
   {
@@ -4064,9 +4528,10 @@
    "kind": "meaning",
    "prompt": "U mom stanu je toplo.",
    "options": [
+    "It's cold in your apartment.",
     "It's warm in my apartment.",
-    "It isn't warm in my kitchen.",
-    "It isn't cold in my kitchen."
+    "It's cold in my apartment.",
+    "It's warm in your apartment."
    ],
    "answer": "It's warm in my apartment.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -4086,6 +4551,24 @@
     "moj"
    ],
    "answer": "mom",
+   "explain": "moj follows along: u mojoj sobi, u mom autu."
+  },
+  {
+   "points": [
+    "ec17.mom"
+   ],
+   "sentence": "ec17.s24",
+   "bite": 2,
+   "id": "ec17.s24.which",
+   "kind": "pickSentence",
+   "en": "It's warm in my apartment.",
+   "options": [
+    "U moj stanu je toplo.",
+    "U mom stanu je toplo.",
+    "U moj stanu nije toplo.",
+    "U mom stanu nije toplo."
+   ],
+   "answer": "U mom stanu je toplo.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
   {
@@ -4228,7 +4711,7 @@
    "options": [
     "I live in Germany.",
     "I'm travelling to Germany.",
-    "My aunt lives in Germany."
+    "We live in Germany."
    ],
    "answer": "I live in Germany.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -4248,6 +4731,23 @@
     "Njemačkoj"
    ],
    "answer": "Njemačkoj",
+   "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
+  },
+  {
+   "points": [
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s25",
+   "id": "ec17.s25.which",
+   "kind": "pickSentence",
+   "en": "I live in Germany.",
+   "options": [
+    "Živim u Njemačkoj.",
+    "Živi u Njemačkoj.",
+    "Živim u Berlinu.",
+    "Živi u Berlinu."
+   ],
+   "answer": "Živim u Njemačkoj.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
   },
   {
@@ -4372,9 +4872,10 @@
    "kind": "meaning",
    "prompt": "Ana živi u Hrvatskoj.",
    "options": [
-    "Ana is travelling to Croatia.",
-    "Ana lives in a big house.",
-    "Ana lives in Croatia."
+    "Ana is travelling to Germany.",
+    "Ana lives in Germany.",
+    "Ana lives in Croatia.",
+    "Ana is travelling to Croatia."
    ],
    "answer": "Ana lives in Croatia.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -4394,6 +4895,23 @@
     "Hrvatski"
    ],
    "answer": "Hrvatskoj",
+   "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
+  },
+  {
+   "points": [
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s26",
+   "id": "ec17.s26.which",
+   "kind": "pickSentence",
+   "en": "Ana lives in Croatia.",
+   "options": [
+    "Ana živim u Zagrebu.",
+    "Ana živi u Hrvatskoj.",
+    "Ana živi u Zagrebu.",
+    "Ana živim u Hrvatskoj."
+   ],
+   "answer": "Ana živi u Hrvatskoj.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
   },
   {
@@ -4520,7 +5038,7 @@
    "options": [
     "My sister works in France.",
     "My brother works in France.",
-    "Ana is writing to my brother."
+    "My aunt works in France."
    ],
    "answer": "My brother works in France.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -4540,6 +5058,23 @@
     "Francuski"
    ],
    "answer": "Francuskoj",
+   "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
+  },
+  {
+   "points": [
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s27",
+   "id": "ec17.s27.which",
+   "kind": "pickSentence",
+   "en": "My brother works in France.",
+   "options": [
+    "Moja brat radi u Francuski.",
+    "Moj brat radi u Francuskoj.",
+    "Moja brat radi u Francuskoj.",
+    "Moj brat radi u Francuski."
+   ],
+   "answer": "Moj brat radi u Francuskoj.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
   },
   {
@@ -4668,8 +5203,9 @@
    "prompt": "Baka je u Austriji.",
    "options": [
     "Grandma is in Austria.",
-    "Dad is going to Austria.",
-    "Grandma is going to Austria."
+    "Mom is in Austria.",
+    "Grandma is going to Austria.",
+    "Mom is going to Austria."
    ],
    "answer": "Grandma is in Austria.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -4689,6 +5225,23 @@
     "Austriji"
    ],
    "answer": "Austriji",
+   "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
+  },
+  {
+   "points": [
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s28",
+   "id": "ec17.s28.which",
+   "kind": "pickSentence",
+   "en": "Grandma is in Austria.",
+   "options": [
+    "Baka je u Austrijoj.",
+    "Baka je u Austriji.",
+    "Baka nije u Austriji.",
+    "Baka nije u Austrijoj."
+   ],
+   "answer": "Baka je u Austriji.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
   },
   {
@@ -4813,9 +5366,10 @@
    "kind": "meaning",
    "prompt": "U Hrvatskoj je vruće.",
    "options": [
-    "Ana lives in Croatia.",
-    "It's cold in Croatia.",
-    "It's hot in Croatia."
+    "It's hot in Croatia.",
+    "It's cold in Germany.",
+    "It's hot in Germany.",
+    "It's cold in Croatia."
    ],
    "answer": "It's hot in Croatia.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -4834,6 +5388,23 @@
     "Hrvatsku"
    ],
    "answer": "Hrvatskoj",
+   "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
+  },
+  {
+   "points": [
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s29",
+   "id": "ec17.s29.which",
+   "kind": "pickSentence",
+   "en": "It's hot in Croatia.",
+   "options": [
+    "U Hrvatskoj je vruće.",
+    "U Hrvatsku nije vruće.",
+    "U Hrvatskoj nije vruće.",
+    "U Hrvatsku je vruće."
+   ],
+   "answer": "U Hrvatskoj je vruće.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
   },
   {
@@ -4962,7 +5533,7 @@
    "options": [
     "The train is in Germany.",
     "The train is going to Germany.",
-    "I live in Germany."
+    "The train is coming from Germany."
    ],
    "answer": "The train is going to Germany.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -4981,6 +5552,23 @@
     "Njemačku"
    ],
    "answer": "Njemačku",
+   "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
+  },
+  {
+   "points": [
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s30",
+   "id": "ec17.s30.which",
+   "kind": "pickSentence",
+   "en": "The train is going to Germany.",
+   "options": [
+    "Autobus ide u Njemačkoj.",
+    "Vlak ide u Njemačkoj.",
+    "Vlak ide u Njemačku.",
+    "Autobus ide u Njemačku."
+   ],
+   "answer": "Vlak ide u Njemačku.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
   },
   {
@@ -5068,7 +5656,8 @@
    "kind": "translate",
    "en": "The train is going to Germany.",
    "answers": [
-    "Vlak ide u Njemačku."
+    "Vlak ide u Njemačku.",
+    "Vlak vozi u Njemačku."
    ],
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
   },
@@ -5105,9 +5694,9 @@
    "kind": "meaning",
    "prompt": "Učim hrvatski.",
    "options": [
-    "I'm reading a book in Croatian.",
+    "I speak Croatian.",
     "I'm learning Croatian.",
-    "She's reading a book in Croatian."
+    "She's learning Croatian."
    ],
    "answer": "I'm learning Croatian.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -5127,6 +5716,23 @@
     "hrvatski"
    ],
    "answer": "hrvatski",
+   "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s31",
+   "id": "ec17.s31.which",
+   "kind": "pickSentence",
+   "en": "I'm learning Croatian.",
+   "options": [
+    "Kuham hrvatski.",
+    "Učim hrvatski.",
+    "Učim Hrvatsku.",
+    "Kuham Hrvatsku."
+   ],
+   "answer": "Učim hrvatski.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
   {
@@ -5248,8 +5854,9 @@
    "kind": "meaning",
    "prompt": "Govorim njemački.",
    "options": [
-    "I'm writing a message in German.",
-    "She's writing a message in German.",
+    "I speak Croatian.",
+    "I'm learning German.",
+    "I'm learning Croatian.",
     "I speak German."
    ],
    "answer": "I speak German.",
@@ -5270,6 +5877,23 @@
     "njemačkom"
    ],
    "answer": "njemački",
+   "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s32",
+   "id": "ec17.s32.which",
+   "kind": "pickSentence",
+   "en": "I speak German.",
+   "options": [
+    "Čitam Njemačku.",
+    "Govorim njemački.",
+    "Govorim Njemačku.",
+    "Čitam njemački."
+   ],
+   "answer": "Govorim njemački.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
   {
@@ -5391,9 +6015,9 @@
    "kind": "meaning",
    "prompt": "Ana govori engleski.",
    "options": [
-    "Ana is at a bad hotel.",
+    "Ana is learning English.",
     "Ana speaks English.",
-    "Ana is at a good hotel."
+    "Ana teaches English."
    ],
    "answer": "Ana speaks English.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -5412,6 +6036,23 @@
     "govori"
    ],
    "answer": "govori",
+   "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s33",
+   "id": "ec17.s33.which",
+   "kind": "pickSentence",
+   "en": "Ana speaks English.",
+   "options": [
+    "Ana govorim hrvatski.",
+    "Ana govorim engleski.",
+    "Ana govori hrvatski.",
+    "Ana govori engleski."
+   ],
+   "answer": "Ana govori engleski.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
   {
@@ -5535,9 +6176,10 @@
    "kind": "meaning",
    "prompt": "Goran dobro govori njemački.",
    "options": [
-    "Goran speaks English well.",
+    "Goran speaks German badly.",
     "Goran speaks English badly.",
-    "Goran speaks German well."
+    "Goran speaks German well.",
+    "Goran speaks English well."
    ],
    "answer": "Goran speaks German well.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -5556,6 +6198,23 @@
     "dobar"
    ],
    "answer": "dobro",
+   "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s34",
+   "id": "ec17.s34.which",
+   "kind": "pickSentence",
+   "en": "Goran speaks German well.",
+   "options": [
+    "Goran dobro uči njemački.",
+    "Goran dobar govori njemački.",
+    "Goran dobro govori njemački.",
+    "Goran dobar uči njemački."
+   ],
+   "answer": "Goran dobro govori njemački.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
   {
@@ -5685,9 +6344,10 @@
    "kind": "meaning",
    "prompt": "Kako se to kaže na hrvatskom?",
    "options": [
-    "How do you say that in English?",
+    "How do you write that in English?",
+    "How do you write that in Croatian?",
     "How do you say that in Croatian?",
-    "The song is in Croatian."
+    "How do you say that in English?"
    ],
    "answer": "How do you say that in Croatian?",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -5707,6 +6367,24 @@
     "hrvatskom"
    ],
    "answer": "hrvatskom",
+   "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s35",
+   "bite": 2,
+   "id": "ec17.s35.which",
+   "kind": "pickSentence",
+   "en": "How do you say that in Croatian?",
+   "options": [
+    "Kako se to kaže na hrvatski?",
+    "Što se to kaže na hrvatski?",
+    "Kako se to kaže na hrvatskom?",
+    "Što se to kaže na hrvatskom?"
+   ],
+   "answer": "Kako se to kaže na hrvatskom?",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
   {
@@ -5809,7 +6487,14 @@
    "answers": [
     "Kako se to kaže na hrvatskom?",
     "Kako se to kaže hrvatski?",
-    "Kako to kažeš na hrvatskom?"
+    "Kako to kažeš na hrvatskom?",
+    "Kako se ono kaže na hrvatskom?",
+    "Kako se ono kaže hrvatski?",
+    "Kako ono kažeš na hrvatskom?",
+    "Kako se to kaže na hrvatskom jeziku?",
+    "Kako to kažeš na hrvatskom jeziku?",
+    "Kako se ono kaže na hrvatskom jeziku?",
+    "Kako ono kažeš na hrvatskom jeziku?"
    ],
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
@@ -5824,8 +6509,9 @@
    "prompt": "Čitam knjigu na hrvatskom.",
    "options": [
     "I'm reading a book in Croatian.",
-    "She's reading a book in Croatia.",
-    "I'm reading a book in Croatia."
+    "I'm reading a book in Croatia.",
+    "She's reading a book in Croatian.",
+    "She's reading a book in Croatia."
    ],
    "answer": "I'm reading a book in Croatian.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -5845,6 +6531,24 @@
     "hrvatskom"
    ],
    "answer": "hrvatskom",
+   "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s36",
+   "bite": 2,
+   "id": "ec17.s36.which",
+   "kind": "pickSentence",
+   "en": "I'm reading a book in Croatian.",
+   "options": [
+    "Čitam knjigu na hrvatski.",
+    "Spavam knjigu na hrvatskom.",
+    "Čitam knjigu na hrvatskom.",
+    "Spavam knjigu na hrvatski."
+   ],
+   "answer": "Čitam knjigu na hrvatskom.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
   {
@@ -5938,7 +6642,9 @@
    "en": "I'm reading a book in Croatian.",
    "answers": [
     "Čitam knjigu na hrvatskom.",
-    "Ja čitam knjigu na hrvatskom."
+    "Ja čitam knjigu na hrvatskom.",
+    "Čitam knjigu na hrvatskom jeziku.",
+    "Ja čitam knjigu na hrvatskom jeziku."
    ],
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
@@ -5979,8 +6685,9 @@
    "prompt": "Film je na engleskom.",
    "options": [
     "The movie is in English.",
-    "The movie is in Croatian.",
-    "Ana speaks English."
+    "The song isn't in English.",
+    "The song is in English.",
+    "The movie isn't in English."
    ],
    "answer": "The movie is in English.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -6000,6 +6707,24 @@
     "engleski"
    ],
    "answer": "engleskom",
+   "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s37",
+   "bite": 2,
+   "id": "ec17.s37.which",
+   "kind": "pickSentence",
+   "en": "The movie is in English.",
+   "options": [
+    "Film je na engleski.",
+    "Film je na engleskom.",
+    "Film nije na engleski.",
+    "Film nije na engleskom."
+   ],
+   "answer": "Film je na engleskom.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
   {
@@ -6092,7 +6817,8 @@
    "kind": "translate",
    "en": "The movie is in English.",
    "answers": [
-    "Film je na engleskom."
+    "Film je na engleskom.",
+    "Film je na engleskom jeziku."
    ],
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
@@ -6132,9 +6858,10 @@
    "kind": "meaning",
    "prompt": "Pišem poruku na njemačkom.",
    "options": [
-    "I'm writing a message in English.",
+    "She's writing a message in German.",
+    "She's writing a message in English.",
     "I'm writing a message in German.",
-    "She's writing a message in English."
+    "I'm writing a message in English."
    ],
    "answer": "I'm writing a message in German.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -6154,6 +6881,24 @@
     "njemački"
    ],
    "answer": "njemačkom",
+   "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s38",
+   "bite": 2,
+   "id": "ec17.s38.which",
+   "kind": "pickSentence",
+   "en": "I'm writing a message in German.",
+   "options": [
+    "Pišem poruku na njemačkom.",
+    "Pišem poruku na njemački.",
+    "Čitam poruku na njemački.",
+    "Čitam poruku na njemačkom."
+   ],
+   "answer": "Pišem poruku na njemačkom.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
   {
@@ -6247,7 +6992,9 @@
    "en": "I'm writing a message in German.",
    "answers": [
     "Pišem poruku na njemačkom.",
-    "Ja pišem poruku na njemačkom."
+    "Ja pišem poruku na njemačkom.",
+    "Pišem poruku na njemačkom jeziku.",
+    "Ja pišem poruku na njemačkom jeziku."
    ],
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
@@ -6287,9 +7034,10 @@
    "kind": "meaning",
    "prompt": "Pjesma je na hrvatskom.",
    "options": [
-    "She's learning Croatian.",
-    "I'm learning Croatian.",
-    "The song is in Croatian."
+    "The movie is in Croatian.",
+    "The song is in Croatian.",
+    "The movie is in German.",
+    "The song is in German."
    ],
    "answer": "The song is in Croatian.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -6309,6 +7057,24 @@
     "hrvatskom"
    ],
    "answer": "hrvatskom",
+   "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s39",
+   "bite": 2,
+   "id": "ec17.s39.which",
+   "kind": "pickSentence",
+   "en": "The song is in Croatian.",
+   "options": [
+    "Pjesma nije na hrvatski.",
+    "Pjesma nije na hrvatskom.",
+    "Pjesma je na hrvatskom.",
+    "Pjesma je na hrvatski."
+   ],
+   "answer": "Pjesma je na hrvatskom.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
   {
@@ -6401,7 +7167,8 @@
    "kind": "translate",
    "en": "The song is in Croatian.",
    "answers": [
-    "Pjesma je na hrvatskom."
+    "Pjesma je na hrvatskom.",
+    "Pjesma je na hrvatskom jeziku."
    ],
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
@@ -6441,12 +7208,13 @@
    "kind": "meaning",
    "prompt": "Idem u staru školu, moj brat je u novoj školi.",
    "options": [
-    "I go to the new school, my brother is at the old school.",
+    "I go to the old school, my sister is at the new school.",
     "I go to the old school, my brother is at the new school.",
-    "I go to the old school, my brother is at the old school."
+    "I go to the new school, my sister is at the old school.",
+    "I go to the new school, my brother is at the old school."
    ],
    "answer": "I go to the old school, my brother is at the new school.",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6463,7 +7231,25 @@
     "novu"
    ],
    "answer": "novoj",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
+  },
+  {
+   "points": [
+    "ec17.oj"
+   ],
+   "sentence": "ec17.s40",
+   "extra": true,
+   "id": "ec17.s40.which",
+   "kind": "pickSentence",
+   "en": "I go to the old school, my brother is at the new school.",
+   "options": [
+    "Idem u staru školu, moj brat je u novoj školi.",
+    "Idem u staru školu, moj brat je u novu školi.",
+    "Čekam u staru školu, moj brat je u novu školi.",
+    "Čekam u staru školu, moj brat je u novoj školi."
+   ],
+   "answer": "Idem u staru školu, moj brat je u novoj školi.",
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6480,7 +7266,7 @@
    "answers": [
     "Idem u staru školu, moj brat je u novoj školi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6508,7 +7294,7 @@
    "answers": [
     "Idem u staru školu, moj brat je u novoj školi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6536,7 +7322,7 @@
     "Idem u staru školu, moj brat je u novoj školi.",
     "Idem u staru školu, a moj brat je u novoj školi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6552,7 +7338,7 @@
     "Idem u staru školu, a moj brat je u novoj školi.",
     "Ja idem u staru školu, moj brat je u novoj školi."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6564,12 +7350,13 @@
    "kind": "meaning",
    "prompt": "Kuća je na velikoj planini.",
    "options": [
-    "The house is in a big city.",
+    "The house is in a small city.",
+    "The house is on a big mountain.",
     "The house is on a small mountain.",
-    "The house is on a big mountain."
+    "The house is in a big city."
    ],
    "answer": "The house is on a big mountain.",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6586,7 +7373,25 @@
     "veliku"
    ],
    "answer": "velikoj",
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
+  },
+  {
+   "points": [
+    "ec17.oj"
+   ],
+   "sentence": "ec17.s41",
+   "extra": true,
+   "id": "ec17.s41.which",
+   "kind": "pickSentence",
+   "en": "The house is on a big mountain.",
+   "options": [
+    "Kuća je na veliku planini.",
+    "Kuća nije na veliku planini.",
+    "Kuća nije na velikoj planini.",
+    "Kuća je na velikoj planini."
+   ],
+   "answer": "Kuća je na velikoj planini.",
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6603,7 +7408,7 @@
    "answers": [
     "Kuća je na velikoj planini."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6626,7 +7431,7 @@
    "answers": [
     "Kuća je na velikoj planini."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6648,7 +7453,7 @@
    "answers": [
     "Kuća je na velikoj planini."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6669,7 +7474,7 @@
    "answers": [
     "Kuća je na velikoj planini."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6683,7 +7488,7 @@
    "answers": [
     "Kuća je na velikoj planini."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6696,7 +7501,7 @@
    "answers": [
     "Kuća je na velikoj planini."
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6709,7 +7514,7 @@
    "answers": [
     "Kuća je na velikoj planini"
    ],
-   "explain": "Where the noun ends in -i (u kući, sestri), its adjective ends in -oj: u velikoj kući, mojoj sestri."
+   "explain": "In DL, an adjective with a feminine noun ends in -oj: u velikoj kući, mojoj sestri."
   },
   {
    "points": [
@@ -6721,12 +7526,13 @@
    "kind": "meaning",
    "prompt": "Baka živi na malom otoku.",
    "options": [
-    "Grandma lives on a small island.",
     "Grandma lives on a big island.",
+    "Grandma lives on a small island.",
+    "Mom lives on a small island.",
     "Mom lives on a big island."
    ],
    "answer": "Grandma lives on a small island.",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6743,7 +7549,25 @@
     "malom"
    ],
    "answer": "malom",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s42",
+   "extra": true,
+   "id": "ec17.s42.which",
+   "kind": "pickSentence",
+   "en": "Grandma lives on a small island.",
+   "options": [
+    "Baka živim na malom otoku.",
+    "Baka živim na mali otoku.",
+    "Baka živi na mali otoku.",
+    "Baka živi na malom otoku."
+   ],
+   "answer": "Baka živi na malom otoku.",
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6760,7 +7584,7 @@
    "answers": [
     "Baka živi na malom otoku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6783,7 +7607,7 @@
    "answers": [
     "Baka živi na malom otoku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6805,7 +7629,7 @@
    "answers": [
     "Baka živi na malom otoku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6826,7 +7650,7 @@
    "answers": [
     "Baka živi na malom otoku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6838,9 +7662,10 @@
    "kind": "translate",
    "en": "Grandma lives on a small island.",
    "answers": [
-    "Baka živi na malom otoku."
+    "Baka živi na malom otoku.",
+    "Baka stanuje na malom otoku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6853,7 +7678,7 @@
    "answers": [
     "Baka živi na malom otoku."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6866,7 +7691,7 @@
    "answers": [
     "Baka živi na malom otoku"
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6878,12 +7703,13 @@
    "kind": "meaning",
    "prompt": "Goran daje crnom psu ribu.",
    "options": [
-    "Goran is giving the white dog a fruit.",
+    "Goran is giving the white dog a salad.",
+    "Goran is giving the black dog a salad.",
     "Goran is giving the white dog a fish.",
     "Goran is giving the black dog a fish."
    ],
    "answer": "Goran is giving the black dog a fish.",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6900,7 +7726,25 @@
     "crnog"
    ],
    "answer": "crnom",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s43",
+   "extra": true,
+   "id": "ec17.s43.which",
+   "kind": "pickSentence",
+   "en": "Goran is giving the black dog a fish.",
+   "options": [
+    "Goran daje crnom psu ribu.",
+    "Goran ima crnom psu ribu.",
+    "Goran daje crnog psu ribu.",
+    "Goran ima crnog psu ribu."
+   ],
+   "answer": "Goran daje crnom psu ribu.",
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6917,7 +7761,7 @@
    "answers": [
     "Goran daje crnom psu ribu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6940,7 +7784,7 @@
    "answers": [
     "Goran daje crnom psu ribu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6962,7 +7806,7 @@
    "answers": [
     "Goran daje crnom psu ribu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6983,7 +7827,7 @@
    "answers": [
     "Goran daje crnom psu ribu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -6997,7 +7841,7 @@
    "answers": [
     "Goran daje crnom psu ribu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -7010,7 +7854,7 @@
    "answers": [
     "Goran daje crnom psu ribu."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -7023,7 +7867,7 @@
    "answers": [
     "Goran daje crnom psu ribu"
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -7035,12 +7879,13 @@
    "kind": "meaning",
    "prompt": "Goran radi na autobusnom kolodvoru.",
    "options": [
+    "Goran works at the train station.",
     "Goran works at the bus station.",
-    "Marko works at the bus station.",
-    "Goran is waiting at the bus station."
+    "Goran is waiting at the bus station.",
+    "Goran is waiting at the train station."
    ],
    "answer": "Goran works at the bus station.",
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -7062,7 +7907,7 @@
    "answers": [
     "Goran radi na autobusnom kolodvoru."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -7083,7 +7928,7 @@
    "answers": [
     "Goran radi na autobusnom kolodvoru."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -7097,7 +7942,7 @@
    "answers": [
     "Goran radi na autobusnom kolodvoru."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -7110,7 +7955,7 @@
    "answers": [
     "Goran radi na autobusnom kolodvoru."
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -7123,7 +7968,7 @@
    "answers": [
     "Goran radi na autobusnom kolodvoru"
    ],
-   "explain": "With masculine and neuter nouns, the adjective ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
+   "explain": "In DL, an adjective with a masculine or neuter noun ends in -om: u starom hotelu. After č, ć, š, ž, đ, j it's -em: na svježem zraku."
   },
   {
    "points": [
@@ -7138,9 +7983,29 @@
    "options": [
     "It's beautiful in Montenegro.",
     "It's cold in Montenegro.",
-    "The money is in the black bag."
+    "It's cold in Croatia.",
+    "It's beautiful in Croatia."
    ],
    "answer": "It's beautiful in Montenegro.",
+   "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
+  },
+  {
+   "points": [
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s45",
+   "extra": true,
+   "note": "**Crna Gora** means *black mountain*, and both words change.",
+   "id": "ec17.s45.which",
+   "kind": "pickSentence",
+   "en": "It's beautiful in Montenegro.",
+   "options": [
+    "U Crnu Gori nije lijepo.",
+    "U Crnu Gori je lijepo.",
+    "U Crnoj Gori je lijepo.",
+    "U Crnoj Gori nije lijepo."
+   ],
+   "answer": "U Crnoj Gori je lijepo.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
   },
   {
@@ -7243,9 +8108,10 @@
    "kind": "meaning",
    "prompt": "Ivan uči njemački u školi.",
    "options": [
+    "Ivan is learning German at the cinema.",
+    "Ivan speaks German at the cinema.",
     "Ivan speaks German at school.",
-    "Ivan is learning German at school.",
-    "Ivan speaks German at the cinema."
+    "Ivan is learning German at school."
    ],
    "answer": "Ivan is learning German at school.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
@@ -7265,6 +8131,24 @@
     "njemački"
    ],
    "answer": "njemački",
+   "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s46",
+   "extra": true,
+   "id": "ec17.s46.which",
+   "kind": "pickSentence",
+   "en": "Ivan is learning German at school.",
+   "options": [
+    "Ivan kuha njemački u školi.",
+    "Ivan uči njemački u školi.",
+    "Ivan kuha njemačkom u školi.",
+    "Ivan uči njemačkom u školi."
+   ],
+   "answer": "Ivan uči njemački u školi.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
   {
@@ -7400,11 +8284,30 @@
    "kind": "meaning",
    "prompt": "Ne govorim dobro hrvatski.",
    "options": [
-    "I speak Croatian badly.",
-    "I speak Croatian well.",
-    "I don't speak Croatian well."
+    "I don't understand Croatian well.",
+    "I don't speak Croatian well.",
+    "I understand Croatian well.",
+    "I speak Croatian well."
    ],
    "answer": "I don't speak Croatian well.",
+   "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s47",
+   "extra": true,
+   "id": "ec17.s47.which",
+   "kind": "pickSentence",
+   "en": "I don't speak Croatian well.",
+   "options": [
+    "Ne govorim dobro hrvatski.",
+    "Ne govori dobro engleski.",
+    "Ne govori dobro hrvatski.",
+    "Ne govorim dobro engleski."
+   ],
+   "answer": "Ne govorim dobro hrvatski.",
    "explain": "Languages end in -ski and are written small: Učim hrvatski. In a language is na: na hrvatskom."
   },
   {
@@ -7502,9 +8405,10 @@
    "kind": "meaning",
    "prompt": "Moja teta živi u Njemačkoj.",
    "options": [
+    "My sister lives in Germany.",
     "My aunt is going to Germany.",
-    "My aunt lives in Germany.",
-    "My sister lives in Germany."
+    "My sister is going to Germany.",
+    "My aunt lives in Germany."
    ],
    "answer": "My aunt lives in Germany.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
@@ -7524,6 +8428,24 @@
     "Njemačku"
    ],
    "answer": "Njemačkoj",
+   "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
+  },
+  {
+   "points": [
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s48",
+   "extra": true,
+   "id": "ec17.s48.which",
+   "kind": "pickSentence",
+   "en": "My aunt lives in Germany.",
+   "options": [
+    "Moje teta živi u Njemačku.",
+    "Moja teta živi u Njemačku.",
+    "Moje teta živi u Njemačkoj.",
+    "Moja teta živi u Njemačkoj."
+   ],
+   "answer": "Moja teta živi u Njemačkoj.",
    "explain": "Hrvatska, Njemačka and Francuska are really adjectives: u Hrvatskoj. Others are normal nouns: u Italiji."
   },
   {
@@ -7659,9 +8581,10 @@
    "kind": "meaning",
    "prompt": "U mojoj kuhinji nije toplo.",
    "options": [
-    "It isn't cold in my drawer.",
+    "It isn't cold in my kitchen.",
     "It isn't warm in my kitchen.",
-    "It isn't cold in my kitchen."
+    "It isn't cold in my drawer.",
+    "It isn't warm in my drawer."
    ],
    "answer": "It isn't warm in my kitchen.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
@@ -7681,6 +8604,24 @@
     "moju"
    ],
    "answer": "mojoj",
+   "explain": "moj follows along: u mojoj sobi, u mom autu."
+  },
+  {
+   "points": [
+    "ec17.mom"
+   ],
+   "sentence": "ec17.s49",
+   "extra": true,
+   "id": "ec17.s49.which",
+   "kind": "pickSentence",
+   "en": "It isn't warm in my kitchen.",
+   "options": [
+    "U mojoj kuhinji ne toplo.",
+    "U moju kuhinji ne toplo.",
+    "U mojoj kuhinji nije toplo.",
+    "U moju kuhinji nije toplo."
+   ],
+   "answer": "U mojoj kuhinji nije toplo.",
    "explain": "moj follows along: u mojoj sobi, u mom autu."
   },
   {
@@ -7807,6 +8748,504 @@
     "U mojoj kuhinji nije toplo"
    ],
    "explain": "moj follows along: u mojoj sobi, u mom autu."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.meaning",
+   "kind": "meaning",
+   "prompt": "Govorim njemački, ali ne govorim dobro hrvatski.",
+   "options": [
+    "I speak German, but I don't speak Croatian well.",
+    "I speak German, but I don't speak English well.",
+    "I speak Croatian, but I don't speak German well."
+   ],
+   "answer": "I speak German, but I don't speak Croatian well.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.pick",
+   "kind": "pickForm",
+   "prompt": "Govorim njemački, ___ ne govorim dobro hrvatski.",
+   "en": "I speak German, but I don't speak Croatian well.",
+   "options": [
+    "ali",
+    "jer"
+   ],
+   "answer": "ali",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.which",
+   "kind": "pickSentence",
+   "en": "I speak German, but I don't speak Croatian well.",
+   "options": [
+    "Čitam njemački, ali ne govorim dobro hrvatski.",
+    "Govorim njemački, ali ne govorim dobro hrvatski.",
+    "Govorim njemački, jer ne govorim dobro hrvatski.",
+    "Čitam njemački, jer ne govorim dobro hrvatski."
+   ],
+   "answer": "Govorim njemački, ali ne govorim dobro hrvatski.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.fill",
+   "kind": "fill",
+   "prompt": "Govorim njemački, ___ ne govorim dobro hrvatski.",
+   "en": "I speak German, but I don't speak Croatian well.",
+   "answer": "ali",
+   "answers": [
+    "Govorim njemački, ali ne govorim dobro hrvatski.",
+    "Govorim njemački, a ne govorim dobro hrvatski."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.spot",
+   "kind": "spot",
+   "prompt": "Govorim njemački, jer ne govorim dobro hrvatski.",
+   "en": "I speak German, but I don't speak Croatian well.",
+   "tiles": [
+    "Govorim",
+    "njemački",
+    "jer",
+    "ne",
+    "govorim",
+    "dobro",
+    "hrvatski"
+   ],
+   "answer": "jer",
+   "answers": [
+    "Govorim njemački, ali ne govorim dobro hrvatski.",
+    "Govorim njemački, a ne govorim dobro hrvatski."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.build",
+   "kind": "build",
+   "en": "I speak German, but I don't speak Croatian well.",
+   "tiles": [
+    "njemački",
+    "dobro",
+    "jer",
+    "Govorim",
+    "ali",
+    "ne",
+    "hrvatski",
+    "govorim"
+   ],
+   "answers": [
+    "Govorim njemački, ali ne govorim dobro hrvatski.",
+    "Govorim njemački, ali ne govorim hrvatski dobro."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.hear",
+   "kind": "hear",
+   "tiles": [
+    "Govorim",
+    "ali",
+    "jer",
+    "njemački",
+    "govorim",
+    "hrvatski",
+    "dobro",
+    "ne"
+   ],
+   "answers": [
+    "Govorim njemački, ali ne govorim dobro hrvatski."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.translate",
+   "kind": "translate",
+   "en": "I speak German, but I don't speak Croatian well.",
+   "answers": [
+    "Govorim njemački, ali ne govorim dobro hrvatski.",
+    "Govorim njemački, ali ne govorim hrvatski dobro.",
+    "Govorim njemački, ali ja ne govorim dobro hrvatski.",
+    "Govorim njemački, ali ja ne govorim hrvatski dobro.",
+    "Ja govorim njemački, ali ne govorim dobro hrvatski.",
+    "Ja govorim njemački, ali ne govorim hrvatski dobro.",
+    "Ja govorim njemački, ali ja ne govorim dobro hrvatski.",
+    "Ja govorim njemački, ali ja ne govorim hrvatski dobro.",
+    "Govorim njemački, a ne govorim dobro hrvatski.",
+    "Govorim njemački, a ne govorim hrvatski dobro.",
+    "Govorim njemački, a ja ne govorim dobro hrvatski.",
+    "Govorim njemački, a ja ne govorim hrvatski dobro.",
+    "Ja govorim njemački, a ne govorim dobro hrvatski.",
+    "Ja govorim njemački, a ne govorim hrvatski dobro.",
+    "Ja govorim njemački, a ja ne govorim dobro hrvatski.",
+    "Ja govorim njemački, a ja ne govorim hrvatski dobro."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages"
+   ],
+   "sentence": "ec17.s50",
+   "extra": true,
+   "id": "ec17.s50.speak",
+   "kind": "speak",
+   "answers": [
+    "Govorim njemački ali ne govorim dobro hrvatski"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.meaning",
+   "kind": "meaning",
+   "prompt": "Učim hrvatski jer moja baka živi u Hrvatskoj.",
+   "options": [
+    "I'm learning Croatian because my grandma lives in Croatia.",
+    "I'm learning Croatian because I'm going to Croatia.",
+    "She's learning Croatian because my grandma lives in Croatia.",
+    "She's learning Croatian because I'm going to Croatia."
+   ],
+   "answer": "I'm learning Croatian because my grandma lives in Croatia.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.pick",
+   "kind": "pickForm",
+   "prompt": "Učim hrvatski jer moja baka živi u ___.",
+   "en": "I'm learning Croatian because my grandma lives in Croatia.",
+   "options": [
+    "Hrvatska",
+    "Hrvatsku",
+    "Hrvatskoj"
+   ],
+   "answer": "Hrvatskoj",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.which",
+   "kind": "pickSentence",
+   "en": "I'm learning Croatian because my grandma lives in Croatia.",
+   "options": [
+    "Kuham hrvatski jer moja baka živi u Hrvatskoj.",
+    "Učim hrvatski jer moja baka živi u Hrvatskoj.",
+    "Učim hrvatski jer moja baka živi u Hrvatsku.",
+    "Kuham hrvatski jer moja baka živi u Hrvatsku."
+   ],
+   "answer": "Učim hrvatski jer moja baka živi u Hrvatskoj.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.fill",
+   "kind": "fill",
+   "prompt": "Učim hrvatski jer moja baka živi u ___.",
+   "en": "I'm learning Croatian because my grandma lives in Croatia.",
+   "hint": "Hrvatska",
+   "answer": "Hrvatskoj",
+   "answers": [
+    "Učim hrvatski jer moja baka živi u Hrvatskoj."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.spot",
+   "kind": "spot",
+   "prompt": "Učim hrvatski jer moja baka živi u Hrvatsku.",
+   "en": "I'm learning Croatian because my grandma lives in Croatia.",
+   "tiles": [
+    "Učim",
+    "hrvatski",
+    "jer",
+    "moja",
+    "baka",
+    "živi",
+    "u",
+    "Hrvatsku"
+   ],
+   "answer": "Hrvatsku",
+   "answers": [
+    "Učim hrvatski jer moja baka živi u Hrvatskoj."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.build",
+   "kind": "build",
+   "en": "I'm learning Croatian because my grandma lives in Croatia.",
+   "tiles": [
+    "Hrvatskoj",
+    "baka",
+    "u",
+    "živi",
+    "Hrvatsku",
+    "moja",
+    "Učim",
+    "hrvatski",
+    "jer"
+   ],
+   "answers": [
+    "Učim hrvatski jer moja baka živi u Hrvatskoj."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.translate",
+   "kind": "translate",
+   "en": "I'm learning Croatian because my grandma lives in Croatia.",
+   "answers": [
+    "Učim hrvatski jer moja baka živi u Hrvatskoj.",
+    "Ja učim hrvatski jer moja baka živi u Hrvatskoj.",
+    "Učim hrvatski zato što moja baka živi u Hrvatskoj.",
+    "Ja učim hrvatski zato što moja baka živi u Hrvatskoj."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.languages",
+    "ec17.countries"
+   ],
+   "sentence": "ec17.s51",
+   "extra": true,
+   "id": "ec17.s51.speak",
+   "kind": "speak",
+   "answers": [
+    "Učim hrvatski jer moja baka živi u Hrvatskoj"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s52",
+   "extra": true,
+   "id": "ec17.s52.meaning",
+   "kind": "meaning",
+   "prompt": "Živim u velikom gradu, ali radim u malom selu.",
+   "options": [
+    "I live in a big city, but I work in a small village.",
+    "I work in a small city, but I live in a small village.",
+    "I work in a big city, but I live in a small village.",
+    "I live in a small city, but I work in a small village."
+   ],
+   "answer": "I live in a big city, but I work in a small village.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s52",
+   "extra": true,
+   "id": "ec17.s52.pick",
+   "kind": "pickForm",
+   "prompt": "Živim u velikom gradu, ali radim u ___ selu.",
+   "en": "I live in a big city, but I work in a small village.",
+   "options": [
+    "malo",
+    "maloj",
+    "malom"
+   ],
+   "answer": "malom",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s52",
+   "extra": true,
+   "id": "ec17.s52.which",
+   "kind": "pickSentence",
+   "en": "I live in a big city, but I work in a small village.",
+   "options": [
+    "Živim u velikom gradu, ali radim u maloj selu.",
+    "Živim u velikom hotelu, ali radim u maloj selu.",
+    "Živim u velikom hotelu, ali radim u malom selu.",
+    "Živim u velikom gradu, ali radim u malom selu."
+   ],
+   "answer": "Živim u velikom gradu, ali radim u malom selu.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s52",
+   "extra": true,
+   "id": "ec17.s52.fill",
+   "kind": "fill",
+   "prompt": "Živim u velikom gradu, ali radim u ___ selu.",
+   "en": "I live in a big city, but I work in a small village.",
+   "hint": "mali",
+   "answer": "malom",
+   "answers": [
+    "Živim u velikom gradu, ali radim u malom selu."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s52",
+   "extra": true,
+   "id": "ec17.s52.spot",
+   "kind": "spot",
+   "prompt": "Živim u velikom gradu, ali radim u maloj selu.",
+   "en": "I live in a big city, but I work in a small village.",
+   "tiles": [
+    "Živim",
+    "u",
+    "velikom",
+    "gradu",
+    "ali",
+    "radim",
+    "u",
+    "maloj",
+    "selu"
+   ],
+   "answer": "maloj",
+   "answers": [
+    "Živim u velikom gradu, ali radim u malom selu."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s52",
+   "extra": true,
+   "id": "ec17.s52.build",
+   "kind": "build",
+   "en": "I live in a big city, but I work in a small village.",
+   "tiles": [
+    "maloj",
+    "malom",
+    "Živim",
+    "velikom",
+    "ali",
+    "radim",
+    "u",
+    "gradu",
+    "selu",
+    "u"
+   ],
+   "answers": [
+    "Živim u velikom gradu, ali radim u malom selu."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec17.om"
+   ],
+   "sentence": "ec17.s52",
+   "extra": true,
+   "id": "ec17.s52.translate",
+   "kind": "translate",
+   "en": "I live in a big city, but I work in a small village.",
+   "answers": [
+    "Živim u velikom gradu, ali radim u malom selu.",
+    "Živim u velikom gradu, ali ja radim u malom selu.",
+    "Ja živim u velikom gradu, ali radim u malom selu.",
+    "Ja živim u velikom gradu, ali ja radim u malom selu.",
+    "Stanujem u velikom gradu, ali radim u malom selu.",
+    "Stanujem u velikom gradu, ali ja radim u malom selu.",
+    "Ja stanujem u velikom gradu, ali radim u malom selu.",
+    "Ja stanujem u velikom gradu, ali ja radim u malom selu.",
+    "Živim u velikom gradu, a radim u malom selu.",
+    "Živim u velikom gradu, a ja radim u malom selu.",
+    "Ja živim u velikom gradu, a radim u malom selu.",
+    "Ja živim u velikom gradu, a ja radim u malom selu.",
+    "Stanujem u velikom gradu, a radim u malom selu.",
+    "Stanujem u velikom gradu, a ja radim u malom selu.",
+    "Ja stanujem u velikom gradu, a radim u malom selu.",
+    "Ja stanujem u velikom gradu, a ja radim u malom selu."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
@@ -8447,6 +9886,20 @@
    ],
    [
     "hotelu",
+    "DL sg"
+   ]
+  ],
+  "selo": [
+   [
+    "selo",
+    "N/A sg"
+   ],
+   [
+    "sela",
+    "G sg"
+   ],
+   [
+    "selu",
     "DL sg"
    ]
   ],
@@ -9528,6 +10981,7 @@
    "lemma": "govoriti",
    "en": "to speak",
    "show": "govoriti (govori)",
+   "stress": 3,
    "pic": "speaking-head"
   },
   {
@@ -9540,6 +10994,7 @@
    "lemma": "govoriti",
    "en": "to speak",
    "show": "govoriti (govori)",
+   "stress": 3,
    "pic": "speaking-head"
   },
   {
@@ -9587,6 +11042,7 @@
    "form": "planini",
    "lemma": "planina",
    "en": "mountain",
+   "stress": 4,
    "g": "f",
    "pic": "snow-capped-mountain",
    "group": "place"
@@ -9602,6 +11058,13 @@
    "form": "na autobusnom kolodvoru",
    "lemma": "na autobusnom kolodvoru",
    "en": "at the bus station"
+  },
+  {
+   "form": "selu",
+   "lemma": "selo",
+   "en": "village",
+   "g": "n",
+   "pic": "houses"
   },
   {
    "form": "u crnoj gori",
@@ -9645,12 +11108,13 @@
   },
   {
    "id": "ec17.w2",
-   "task": "Say which languages you speak and which one you're learning.",
+   "task": "Which languages do you speak? Which one are you learning, and why?",
    "hint": [
     "Govorim",
-    "Učim"
+    "Učim",
+    "jer"
    ],
-   "example": "Govorim njemački i engleski. Učim hrvatski.",
+   "example": "Govorim njemački i engleski. Učim hrvatski jer moja baka živi u Hrvatskoj.",
    "points": [
     "ec17.languages"
    ]
@@ -9680,13 +11144,23 @@
      ],
      "answer": "the language",
      "explain": "Ne govori njemački: she doesn't speak German."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec17.story3",
     "hr": "Dobro sam! Sjedim u malom restoranu.",
     "en": "I'm fine! I'm sitting in a small restaurant.",
-    "who": "baka"
+    "who": "baka",
+    "ending": {
+     "start": "Dobro sam! Sjedim u malom",
+     "answer": "restoranu.",
+     "options": [
+      "restoranu.",
+      "restoran.",
+      "stolu."
+     ]
+    }
    },
    {
     "id": "ec17.story4",
@@ -9698,7 +11172,11 @@
     "id": "ec17.story5",
     "hr": "Ne znam. Imam sliku!",
     "en": "I don't know. I have a picture!",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "a picture",
+     "answer": "sliku"
+    }
    },
    {
     "id": "ec17.story6",
@@ -9719,7 +11197,20 @@
     "id": "ec17.story7",
     "hr": "Šaljem Fleki sliku.",
     "en": "I'm sending Fleka a picture.",
-    "who": "baka"
+    "who": "baka",
+    "build": {
+     "tiles": [
+      "Fleka",
+      "Fleki",
+      "sliku",
+      "slici",
+      "šaljem"
+     ],
+     "accept": [
+      "šaljem Fleki sliku",
+      "šaljem sliku Fleki"
+     ]
+    }
    },
    {
     "id": "ec17.story8",
@@ -9736,6 +11227,48 @@
      "explain": "Grandma got the fish, Fleka only the photo."
     }
    }
-  ]
+  ],
+  "scene": "ec17-scene",
+  "ending": "ec17-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Baka je u velikom",
+     "answer": "gradu",
+     "after": "."
+    },
+    {
+     "before": "Baka sjedi u",
+     "answer": "restoranu",
+     "after": "."
+    },
+    {
+     "before": "Na slici je velika",
+     "answer": "riba",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "restoranu",
+    "slici",
+    "riba",
+    "ribu",
+    "gradu"
+   ]
+  },
+  "order": {
+   "events": [
+    "Sjedim u malom restoranu.",
+    "Imam sliku!",
+    "Uskoro je riba na stolu.",
+    "Fleka gleda sliku i plače."
+   ],
+   "shown": [
+    "Fleka gleda sliku i plače.",
+    "Sjedim u malom restoranu.",
+    "Uskoro je riba na stolu.",
+    "Imam sliku!"
+   ]
+  }
  }
 }

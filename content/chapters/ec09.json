@@ -64,7 +64,7 @@
    "teach": [
     {
      "text": [
-      "Spot the pattern:"
+      "For 11 to 19, take the number and add **-naest**:"
      ],
      "table": [
       [
@@ -91,7 +91,7 @@
     },
     {
      "text": [
-      "A few get squeezed a little:"
+      "In three of them, the number gets a bit shorter:"
      ],
      "table": [
       [
@@ -130,7 +130,7 @@
    "teach": [
     {
      "text": [
-      "**deset** is ten. So what are these?"
+      "**deset** is ten, and the tens are built with it. *dva-deset* is two tens, so twenty:"
      ],
      "table": [
       [
@@ -185,7 +185,7 @@
    "teach": [
     {
      "text": [
-      "**u** does a second job. What does it mean here?"
+      "With the time of day, **u** means *at*. Just add the number. There's no word for *o'clock*:"
      ],
      "examples": [
       "ec09.s19"
@@ -237,7 +237,7 @@
    "teach": [
     {
      "text": [
-      "Trains aren't always on time:"
+      "**oko** is *around* and takes the place of u. **točno** is *exactly* and stands before the u:"
      ],
      "table": [
       [
@@ -262,7 +262,7 @@
     },
     {
      "text": [
-      "Early or late? **već** you know, **tek** is its opposite:"
+      "**već** says that it's early, *as early as*. **tek** says that it's late, *not until*:"
      ],
      "table": [
       [
@@ -336,7 +336,7 @@
   {
    "id": "ec09.days",
    "title": "Days of the week",
-   "rule": "On a day is u plus the object form: u srijedu, u petak.",
+   "rule": "On a day is u plus the accusative: u srijedu, u petak.",
    "teach": [
     {
      "text": [
@@ -369,7 +369,7 @@
     },
     {
      "text": [
-      "*On* a day is **u** again. What happens to the day?"
+      "*On* a day is **u** and the accusative. So days in -a change to **-u**, and the others stay the same:"
      ],
      "table": [
       [
@@ -391,7 +391,7 @@
        "subota"
       ],
       "answer": "subotu",
-      "explain": "It's the object form once more: subota → u subotu."
+      "explain": "The accusative once more: subota → u subot**u**."
      },
      "bite": 2
     },
@@ -420,7 +420,7 @@
    "teach": [
     {
      "text": [
-      "On the departures board:"
+      "A train or bus *to* a place takes **za** and the accusative. You yourself still go **u** Zagreb:"
      ],
      "table": [
       [
@@ -439,7 +439,7 @@
        "to Zagreb"
       ],
       "answer": "to Zagreb",
-      "explain": "za plus the object form names the destination of a train or bus. You yourself still go *u* Zagreb."
+      "explain": "za names the place a train or bus is going to."
      },
      "compare": "der Zug **nach** Rijeka."
     }
@@ -453,7 +453,7 @@
    "0 is nula. 11 to 19 end in -naest, the tens in -deset. In between, join with i: trideset i pet.",
    "At a time is u plus the number: u tri, u tri i dvadeset. Around two is oko dva, exactly at three točno u tri.",
    "Koliko je sati? Short answers are normal: Tri.",
-   "On a day is u plus the object form: u srijedu, u petak. The train to Split is vlak za Split."
+   "On a day is u plus the accusative: u srijedu, u petak. The train to Split is vlak za Split."
   ],
   "table": {
    "head": [
@@ -896,8 +896,8 @@
    "kind": "meaning",
    "prompt": "jedan",
    "options": [
-    "four",
-    "eight",
+    "fifteen",
+    "sixty",
     "one"
    ],
    "answer": "one",
@@ -967,8 +967,8 @@
    "prompt": "dva",
    "options": [
     "two",
-    "forty-nine",
-    "forty-two"
+    "fourteen",
+    "nineteen"
    ],
    "answer": "two",
    "explain": "jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset."
@@ -1019,9 +1019,9 @@
    "kind": "meaning",
    "prompt": "tri",
    "options": [
-    "six",
+    "fifteen",
     "three",
-    "ten"
+    "two"
    ],
    "answer": "three",
    "explain": "jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset."
@@ -1073,8 +1073,8 @@
    "prompt": "četiri",
    "options": [
     "four",
-    "forty-two",
-    "one"
+    "nineteen",
+    "forty-two"
    ],
    "answer": "four",
    "explain": "jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset."
@@ -1142,9 +1142,9 @@
    "kind": "meaning",
    "prompt": "pet",
    "options": [
-    "thirty-five",
+    "fifteen",
     "five",
-    "fifteen"
+    "sixty"
    ],
    "answer": "five",
    "explain": "jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset."
@@ -1197,8 +1197,8 @@
    "prompt": "šest",
    "options": [
     "six",
-    "four",
-    "seven"
+    "twenty-eight",
+    "four"
    ],
    "answer": "six",
    "explain": "jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset."
@@ -1253,9 +1253,9 @@
    "kind": "meaning",
    "prompt": "sedam",
    "options": [
-    "eight",
+    "sixteen",
     "seven",
-    "sixteen"
+    "twenty"
    ],
    "answer": "seven",
    "explain": "jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset."
@@ -1310,8 +1310,8 @@
    "kind": "meaning",
    "prompt": "osam",
    "options": [
-    "seven",
-    "twenty-eight",
+    "six",
+    "thirty",
     "eight"
    ],
    "answer": "eight",
@@ -1367,8 +1367,8 @@
    "kind": "meaning",
    "prompt": "devet",
    "options": [
-    "ten",
     "twelve",
+    "eleven",
     "nine"
    ],
    "answer": "nine",
@@ -1424,9 +1424,9 @@
    "kind": "meaning",
    "prompt": "deset",
    "options": [
-    "eight",
+    "fifteen",
     "ten",
-    "nine"
+    "eight"
    ],
    "answer": "ten",
    "explain": "jedan, dva, tri, četiri, pet, šest, sedam, osam, devet, deset."
@@ -1480,8 +1480,8 @@
    "kind": "meaning",
    "prompt": "dvanaest",
    "options": [
+    "fifty",
     "thirty-five",
-    "twenty",
     "twelve"
    ],
    "answer": "twelve",
@@ -1534,8 +1534,8 @@
    "prompt": "petnaest",
    "options": [
     "fifteen",
-    "nine",
-    "fifty"
+    "three",
+    "nine"
    ],
    "answer": "fifteen",
    "explain": "11 to 19 are the number plus -naest: petnaest. Three get squeezed: jedanaest, četrnaest, šesnaest."
@@ -1586,7 +1586,7 @@
    "kind": "meaning",
    "prompt": "trinaest",
    "options": [
-    "forty-nine",
+    "seven",
     "forty-two",
     "thirteen"
    ],
@@ -1639,8 +1639,8 @@
    "kind": "meaning",
    "prompt": "jedanaest",
    "options": [
+    "two",
     "twenty-eight",
-    "one",
     "eleven"
    ],
    "answer": "eleven",
@@ -1709,9 +1709,9 @@
    "kind": "meaning",
    "prompt": "četrnaest",
    "options": [
-    "forty",
+    "seven",
     "fourteen",
-    "seven"
+    "forty"
    ],
    "answer": "fourteen",
    "explain": "11 to 19 are the number plus -naest: petnaest. Three get squeezed: jedanaest, četrnaest, šesnaest."
@@ -1780,8 +1780,8 @@
    "prompt": "šesnaest",
    "options": [
     "sixteen",
-    "twenty-eight",
-    "sixty"
+    "nineteen",
+    "twenty-eight"
    ],
    "answer": "sixteen",
    "explain": "11 to 19 are the number plus -naest: petnaest. Three get squeezed: jedanaest, četrnaest, šesnaest."
@@ -1851,7 +1851,7 @@
    "prompt": "devetnaest",
    "options": [
     "eight",
-    "ten",
+    "one",
     "nineteen"
    ],
    "answer": "nineteen",
@@ -1906,8 +1906,8 @@
    "kind": "meaning",
    "prompt": "dvadeset",
    "options": [
-    "twenty-eight",
-    "twelve",
+    "fifteen",
+    "sixty",
     "twenty"
    ],
    "answer": "twenty",
@@ -1960,8 +1960,8 @@
    "prompt": "trideset",
    "options": [
     "thirty",
-    "thirty-five",
-    "thirteen"
+    "five",
+    "sixty"
    ],
    "answer": "thirty",
    "explain": "The tens end in -deset: dvadeset, trideset. In between, join with i: trideset i pet."
@@ -2012,8 +2012,8 @@
    "kind": "meaning",
    "prompt": "četrdeset",
    "options": [
-    "fourteen",
-    "forty-two",
+    "fifty",
+    "thirty",
     "forty"
    ],
    "answer": "forty",
@@ -2065,9 +2065,9 @@
    "kind": "meaning",
    "prompt": "pedeset",
    "options": [
-    "fifteen",
+    "six",
     "fifty",
-    "six"
+    "forty-two"
    ],
    "answer": "fifty",
    "explain": "The tens end in -deset: dvadeset, trideset. In between, join with i: trideset i pet."
@@ -2136,8 +2136,8 @@
    "kind": "meaning",
    "prompt": "trideset i pet",
    "options": [
+    "eight",
     "five",
-    "fifty-three",
     "thirty-five"
    ],
    "answer": "thirty-five",
@@ -2234,8 +2234,8 @@
    "kind": "meaning",
    "prompt": "četrdeset i dva",
    "options": [
-    "five",
-    "two",
+    "twelve",
+    "one",
     "forty-two"
    ],
    "answer": "forty-two",
@@ -2334,7 +2334,7 @@
    "options": [
     "twenty-eight",
     "ten",
-    "eight"
+    "two"
    ],
    "answer": "twenty-eight",
    "explain": "The tens end in -deset: dvadeset, trideset. In between, join with i: trideset i pet."
@@ -2430,9 +2430,9 @@
    "kind": "meaning",
    "prompt": "šezdeset",
    "options": [
-    "sixteen",
+    "nine",
     "sixty",
-    "nine"
+    "twenty-eight"
    ],
    "answer": "sixty",
    "explain": "The tens end in -deset: dvadeset, trideset. In between, join with i: trideset i pet."
@@ -2487,8 +2487,8 @@
    "prompt": "Vlak dolazi u tri.",
    "options": [
     "The train arrives at three.",
-    "The train arrives at exactly seven.",
-    "The train arrives at exactly three."
+    "The train arrives at six.",
+    "The train arrives at two."
    ],
    "answer": "The train arrives at three.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
@@ -2507,6 +2507,23 @@
     "u"
    ],
    "answer": "u",
+   "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
+  },
+  {
+   "points": [
+    "ec09.at"
+   ],
+   "sentence": "ec09.s19",
+   "id": "ec09.s19.which",
+   "kind": "pickSentence",
+   "en": "The train arrives at three.",
+   "options": [
+    "Vlak dolazi na tri.",
+    "Vlak dolazi u tri.",
+    "Autobus dolazi na tri.",
+    "Autobus dolazi u tri."
+   ],
+   "answer": "Vlak dolazi u tri.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
   {
@@ -2593,7 +2610,10 @@
    "kind": "translate",
    "en": "The train arrives at three.",
    "answers": [
-    "Vlak dolazi u tri."
+    "Vlak dolazi u tri.",
+    "Vlak dolazi u tri sata.",
+    "Vlak stiže u tri.",
+    "Vlak stiže u tri sata."
    ],
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
@@ -2632,7 +2652,8 @@
    "options": [
     "The bus arrives at seven.",
     "The bus leaves at seven.",
-    "The bus leaves at five."
+    "The bus leaves at two.",
+    "The bus arrives at two."
    ],
    "answer": "The bus arrives at seven.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
@@ -2651,6 +2672,23 @@
     "na"
    ],
    "answer": "u",
+   "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
+  },
+  {
+   "points": [
+    "ec09.at"
+   ],
+   "sentence": "ec09.s50",
+   "id": "ec09.s50.which",
+   "kind": "pickSentence",
+   "en": "The bus arrives at seven.",
+   "options": [
+    "Autobus dolazi na sedam.",
+    "Vlak dolazi na sedam.",
+    "Autobus dolazi u sedam.",
+    "Vlak dolazi u sedam."
+   ],
+   "answer": "Autobus dolazi u sedam.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
   {
@@ -2737,7 +2775,10 @@
    "kind": "translate",
    "en": "The bus arrives at seven.",
    "answers": [
-    "Autobus dolazi u sedam."
+    "Autobus dolazi u sedam.",
+    "Autobus dolazi u sedam sati.",
+    "Autobus stiže u sedam.",
+    "Autobus stiže u sedam sati."
    ],
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
@@ -2775,10 +2816,27 @@
    "prompt": "Ana se vraća u četiri.",
    "options": [
     "Ana is coming back at four.",
-    "Ivana is coming back at four.",
-    "Ivana is coming back at ten."
+    "Ana is coming back at five.",
+    "Ana is coming back at six."
    ],
    "answer": "Ana is coming back at four.",
+   "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
+  },
+  {
+   "points": [
+    "ec09.at"
+   ],
+   "sentence": "ec09.s26",
+   "id": "ec09.s26.which",
+   "kind": "pickSentence",
+   "en": "Ana is coming back at four.",
+   "options": [
+    "Ana me vraćam u četiri.",
+    "Ana se vraćam u četiri.",
+    "Ana se vraća u četiri.",
+    "Ana me vraća u četiri."
+   ],
+   "answer": "Ana se vraća u četiri.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
   {
@@ -2835,7 +2893,9 @@
    "answers": [
     "Ana se vraća u četiri.",
     "Ana se u četiri vraća.",
-    "U četiri se Ana vraća."
+    "U četiri se Ana vraća.",
+    "Ana se vraća u četiri sata.",
+    "U četiri sata se Ana vraća."
    ],
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
@@ -2872,11 +2932,28 @@
    "kind": "meaning",
    "prompt": "Film je u osam.",
    "options": [
-    "I'm going to the cinema at eight tomorrow.",
+    "The movie is at five.",
     "The movie is at eight.",
     "The movie is at seven."
    ],
    "answer": "The movie is at eight.",
+   "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
+  },
+  {
+   "points": [
+    "ec09.at"
+   ],
+   "sentence": "ec09.s51",
+   "id": "ec09.s51.which",
+   "kind": "pickSentence",
+   "en": "The movie is at eight.",
+   "options": [
+    "Film nije u osam.",
+    "Film je u sedam.",
+    "Film nije u sedam.",
+    "Film je u osam."
+   ],
+   "answer": "Film je u osam.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
   {
@@ -2929,7 +3006,9 @@
    "en": "The movie is at eight.",
    "answers": [
     "Film je u osam.",
-    "Film počinje u osam."
+    "Film počinje u osam.",
+    "Film je u osam sati.",
+    "Film počinje u osam sati."
    ],
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
@@ -2969,10 +3048,29 @@
    "prompt": "Vlak dolazi u tri i dvadeset.",
    "options": [
     "The train arrives at 3:20.",
-    "The train arrives at three.",
-    "The train arrives at two."
+    "The train arrives at 3:12.",
+    "The train arrives at three."
    ],
    "answer": "The train arrives at 3:20.",
+   "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
+  },
+  {
+   "points": [
+    "ec09.at",
+    "ec09.tens"
+   ],
+   "sentence": "ec09.s20",
+   "bite": 2,
+   "id": "ec09.s20.which",
+   "kind": "pickSentence",
+   "en": "The train arrives at 3:20.",
+   "options": [
+    "Vlak dolazi u tri i dvadeset.",
+    "Autobus dolazim u tri i dvadeset.",
+    "Vlak dolazim u tri i dvadeset.",
+    "Autobus dolazi u tri i dvadeset."
+   ],
+   "answer": "Vlak dolazi u tri i dvadeset.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
   {
@@ -3035,7 +3133,9 @@
    "en": "The train arrives at 3:20.",
    "answers": [
     "Vlak dolazi u tri i dvadeset.",
-    "Vlak dolazi u tri dvadeset."
+    "Vlak dolazi u tri dvadeset.",
+    "Vlak stiže u tri i dvadeset.",
+    "Vlak stiže u tri dvadeset."
    ],
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
@@ -3050,10 +3150,29 @@
    "prompt": "Autobus dolazi u tri i pol.",
    "options": [
     "The bus arrives at half past three.",
-    "The bus arrives at six.",
-    "The bus arrives at three."
+    "The bus arrives at four.",
+    "The bus arrives at three.",
+    "The bus arrives at half past four."
    ],
    "answer": "The bus arrives at half past three.",
+   "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
+  },
+  {
+   "points": [
+    "ec09.at"
+   ],
+   "sentence": "ec09.s52",
+   "bite": 2,
+   "id": "ec09.s52.which",
+   "kind": "pickSentence",
+   "en": "The bus arrives at half past three.",
+   "options": [
+    "Brod dolazim u tri i pol.",
+    "Autobus dolazi u tri i pol.",
+    "Brod dolazi u tri i pol.",
+    "Autobus dolazim u tri i pol."
+   ],
+   "answer": "Autobus dolazi u tri i pol.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
   {
@@ -3115,7 +3234,10 @@
    "answers": [
     "Autobus dolazi u tri i pol.",
     "Autobus dolazi u pola četiri.",
-    "Autobus dolazi u tri i trideset."
+    "Autobus dolazi u tri i trideset.",
+    "Autobus stiže u tri i pol.",
+    "Autobus stiže u pola četiri.",
+    "Autobus stiže u tri i trideset."
    ],
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
@@ -3130,10 +3252,29 @@
    "prompt": "Vlak odlazi u šest i deset.",
    "options": [
     "The train leaves at 6:10.",
-    "The train to Rijeka leaves at five.",
-    "The train arrives at 6:10."
+    "The train leaves at 10:06.",
+    "The train arrives at 6:10.",
+    "The train arrives at 10:06."
    ],
    "answer": "The train leaves at 6:10.",
+   "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
+  },
+  {
+   "points": [
+    "ec09.at"
+   ],
+   "sentence": "ec09.s53",
+   "bite": 2,
+   "id": "ec09.s53.which",
+   "kind": "pickSentence",
+   "en": "The train leaves at 6:10.",
+   "options": [
+    "Autobus odlazi u šest i deset.",
+    "Autobus odlazim u šest i deset.",
+    "Vlak odlazim u šest i deset.",
+    "Vlak odlazi u šest i deset."
+   ],
+   "answer": "Vlak odlazi u šest i deset.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
   {
@@ -3209,11 +3350,30 @@
    "kind": "meaning",
    "prompt": "Vlak dolazi oko dva.",
    "options": [
-    "The train arrives around one.",
+    "The train arrives at exactly one.",
     "The train arrives at exactly two.",
+    "The train arrives around one.",
     "The train arrives around two."
    ],
    "answer": "The train arrives around two.",
+   "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
+  },
+  {
+   "points": [
+    "ec09.about",
+    "ec09.at"
+   ],
+   "sentence": "ec09.s22",
+   "id": "ec09.s22.which",
+   "kind": "pickSentence",
+   "en": "The train arrives around two.",
+   "options": [
+    "Autobus dolazim oko dva.",
+    "Autobus dolazi oko dva.",
+    "Vlak dolazim oko dva.",
+    "Vlak dolazi oko dva."
+   ],
+   "answer": "Vlak dolazi oko dva.",
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
   },
   {
@@ -3267,7 +3427,10 @@
    "kind": "translate",
    "en": "The train arrives around two.",
    "answers": [
-    "Vlak dolazi oko dva."
+    "Vlak dolazi oko dva.",
+    "Vlak dolazi oko dva sata.",
+    "Vlak stiže oko dva.",
+    "Vlak stiže oko dva sata."
    ],
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
   },
@@ -3307,11 +3470,30 @@
    "kind": "meaning",
    "prompt": "Vlak dolazi točno u tri.",
    "options": [
+    "The train arrives at exactly three.",
     "The train arrives at exactly seven.",
-    "The train arrives around three.",
-    "The train arrives at exactly three."
+    "The train arrives around seven.",
+    "The train arrives around three."
    ],
    "answer": "The train arrives at exactly three.",
+   "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
+  },
+  {
+   "points": [
+    "ec09.about",
+    "ec09.at"
+   ],
+   "sentence": "ec09.s23",
+   "id": "ec09.s23.which",
+   "kind": "pickSentence",
+   "en": "The train arrives at exactly three.",
+   "options": [
+    "Autobus dolazim točno u tri.",
+    "Vlak dolazim točno u tri.",
+    "Vlak dolazi točno u tri.",
+    "Autobus dolazi točno u tri."
+   ],
+   "answer": "Vlak dolazi točno u tri.",
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
   },
   {
@@ -3367,7 +3549,10 @@
    "kind": "translate",
    "en": "The train arrives at exactly three.",
    "answers": [
-    "Vlak dolazi točno u tri."
+    "Vlak dolazi točno u tri.",
+    "Vlak dolazi točno u tri sata.",
+    "Vlak stiže točno u tri.",
+    "Vlak stiže točno u tri sata."
    ],
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
   },
@@ -3407,11 +3592,30 @@
    "kind": "meaning",
    "prompt": "Autobus odlazi točno u pet.",
    "options": [
-    "The bus leaves around eight.",
+    "The bus leaves around five.",
+    "The bus leaves at exactly seven.",
     "The bus leaves at exactly five.",
-    "The bus leaves around five."
+    "The bus leaves around seven."
    ],
    "answer": "The bus leaves at exactly five.",
+   "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
+  },
+  {
+   "points": [
+    "ec09.about",
+    "ec09.at"
+   ],
+   "sentence": "ec09.s54",
+   "id": "ec09.s54.which",
+   "kind": "pickSentence",
+   "en": "The bus leaves at exactly five.",
+   "options": [
+    "Autobus odlazim točno u pet.",
+    "Autobus odlazi točno u pet.",
+    "Vlak odlazi točno u pet.",
+    "Vlak odlazim točno u pet."
+   ],
+   "answer": "Autobus odlazi točno u pet.",
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
   },
   {
@@ -3467,7 +3671,8 @@
    "kind": "translate",
    "en": "The bus leaves at exactly five.",
    "answers": [
-    "Autobus odlazi točno u pet."
+    "Autobus odlazi točno u pet.",
+    "Autobus odlazi točno u pet sati."
    ],
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
   },
@@ -3508,9 +3713,10 @@
    "kind": "meaning",
    "prompt": "Vlak dolazi tek u osam.",
    "options": [
+    "The train doesn't arrive until three.",
+    "The train arrives as early as three.",
     "The train arrives as early as eight.",
-    "The train doesn't arrive until eight.",
-    "The train arrives as early as seven."
+    "The train doesn't arrive until eight."
    ],
    "answer": "The train doesn't arrive until eight.",
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
@@ -3531,6 +3737,25 @@
     "tek"
    ],
    "answer": "tek",
+   "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
+  },
+  {
+   "points": [
+    "ec09.about",
+    "ec09.at"
+   ],
+   "sentence": "ec09.s24",
+   "bite": 2,
+   "id": "ec09.s24.which",
+   "kind": "pickSentence",
+   "en": "The train doesn't arrive until eight.",
+   "options": [
+    "Autobus dolazi već u osam.",
+    "Autobus dolazi tek u osam.",
+    "Vlak dolazi već u osam.",
+    "Vlak dolazi tek u osam."
+   ],
+   "answer": "Vlak dolazi tek u osam.",
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
   },
   {
@@ -3576,7 +3801,8 @@
     "osam"
    ],
    "answers": [
-    "Vlak dolazi tek u osam."
+    "Vlak dolazi tek u osam.",
+    "Vlak ne dolazi do osam."
    ],
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
   },
@@ -3613,7 +3839,14 @@
    "kind": "translate",
    "en": "The train doesn't arrive until eight.",
    "answers": [
-    "Vlak dolazi tek u osam."
+    "Vlak dolazi tek u osam.",
+    "Vlak ne dolazi do osam.",
+    "Vlak dolazi tek u osam sati.",
+    "Vlak ne dolazi do osam sati.",
+    "Vlak stiže tek u osam.",
+    "Vlak ne stiže do osam.",
+    "Vlak stiže tek u osam sati.",
+    "Vlak ne stiže do osam sati."
    ],
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
   },
@@ -3657,8 +3890,9 @@
    "prompt": "Vlak dolazi već u dva.",
    "options": [
     "The train doesn't arrive until seven.",
+    "The train doesn't arrive until two.",
     "The train arrives as early as two.",
-    "The train doesn't arrive until two."
+    "The train arrives as early as seven."
    ],
    "answer": "The train arrives as early as two.",
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
@@ -3679,6 +3913,25 @@
     "već"
    ],
    "answer": "već",
+   "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
+  },
+  {
+   "points": [
+    "ec09.about",
+    "ec09.at"
+   ],
+   "sentence": "ec09.s25",
+   "bite": 2,
+   "id": "ec09.s25.which",
+   "kind": "pickSentence",
+   "en": "The train arrives as early as two.",
+   "options": [
+    "Vlak dolazi tek u dva.",
+    "Autobus dolazi već u dva.",
+    "Vlak dolazi već u dva.",
+    "Autobus dolazi tek u dva."
+   ],
+   "answer": "Vlak dolazi već u dva.",
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
   },
   {
@@ -3761,7 +4014,10 @@
    "kind": "translate",
    "en": "The train arrives as early as two.",
    "answers": [
-    "Vlak dolazi već u dva."
+    "Vlak dolazi već u dva.",
+    "Vlak dolazi već u dva sata.",
+    "Vlak stiže već u dva.",
+    "Vlak stiže već u dva sata."
    ],
    "explain": "oko is around, točno is exactly, već is as early as, tek is not until."
   },
@@ -3804,12 +4060,13 @@
    "kind": "meaning",
    "prompt": "Ana dolazi tek u subotu.",
    "options": [
-    "Ana is coming on Friday already.",
+    "Ana isn't leaving until Saturday.",
+    "Ana is leaving on Saturday already.",
     "Ana is coming on Saturday already.",
     "Ana isn't coming until Saturday."
    ],
    "answer": "Ana isn't coming until Saturday.",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -3827,7 +4084,26 @@
     "tek"
    ],
    "answer": "tek",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
+  },
+  {
+   "points": [
+    "ec09.days",
+    "ec09.about"
+   ],
+   "sentence": "ec09.s55",
+   "bite": 2,
+   "id": "ec09.s55.which",
+   "kind": "pickSentence",
+   "en": "Ana isn't coming until Saturday.",
+   "options": [
+    "Ana dolazi već u subotu.",
+    "Ana odlazi tek u subotu.",
+    "Ana odlazi već u subotu.",
+    "Ana dolazi tek u subotu."
+   ],
+   "answer": "Ana dolazi tek u subotu.",
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -3851,7 +4127,7 @@
    "answers": [
     "Ana dolazi tek u subotu."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -3875,7 +4151,7 @@
     "Ana dolazi tek u subotu.",
     "Ana tek u subotu dolazi."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -3897,7 +4173,7 @@
    "answers": [
     "Ana dolazi tek u subotu."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -3913,7 +4189,7 @@
     "Ana dolazi tek u subotu.",
     "Ana tek u subotu dolazi."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -3927,7 +4203,7 @@
    "answers": [
     "Ana dolazi tek u subotu."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -3941,7 +4217,7 @@
    "answers": [
     "Ana dolazi tek u subotu"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -3952,8 +4228,8 @@
    "kind": "meaning",
    "prompt": "Koliko je sati?",
    "options": [
-    "When does the train to Osijek arrive?",
-    "How is it?",
+    "What's the weather like?",
+    "What day is it?",
     "What time is it?"
    ],
    "answer": "What time is it?",
@@ -3989,6 +4265,23 @@
     "Kako"
    ],
    "answer": "Koliko",
+   "explain": "Ask Koliko je sati? and answer with the time: Tri. Skoro pet. Noon is podne, midnight ponoć."
+  },
+  {
+   "points": [
+    "ec09.time"
+   ],
+   "sentence": "ec09.s27",
+   "id": "ec09.s27.which",
+   "kind": "pickSentence",
+   "en": "What time is it?",
+   "options": [
+    "Koliko nije sati?",
+    "Koliko je sati?",
+    "Kako je sati?",
+    "Kako nije sati?"
+   ],
+   "answer": "Koliko je sati?",
    "explain": "Ask Koliko je sati? and answer with the time: Tri. Skoro pet. Noon is podne, midnight ponoć."
   },
   {
@@ -4111,9 +4404,10 @@
    "kind": "meaning",
    "prompt": "Skoro pet.",
    "options": [
+    "Already two.",
+    "Almost two.",
     "Already five.",
-    "Almost five.",
-    "Already six."
+    "Almost five."
    ],
    "answer": "Almost five.",
    "explain": "Ask Koliko je sati? and answer with the time: Tri. Skoro pet. Noon is podne, midnight ponoć."
@@ -4202,11 +4496,29 @@
    "kind": "meaning",
    "prompt": "Skoro je ponoć.",
    "options": [
+    "It's already noon.",
     "It's already midnight.",
-    "It's almost midnight.",
-    "Almost five."
+    "It's almost noon.",
+    "It's almost midnight."
    ],
    "answer": "It's almost midnight.",
+   "explain": "Ask Koliko je sati? and answer with the time: Tri. Skoro pet. Noon is podne, midnight ponoć."
+  },
+  {
+   "points": [
+    "ec09.time"
+   ],
+   "sentence": "ec09.s29",
+   "id": "ec09.s29.which",
+   "kind": "pickSentence",
+   "en": "It's almost midnight.",
+   "options": [
+    "Skoro je ponoć.",
+    "Skoro nije podne.",
+    "Skoro nije ponoć.",
+    "Skoro je podne."
+   ],
+   "answer": "Skoro je ponoć.",
    "explain": "Ask Koliko je sati? and answer with the time: Tri. Skoro pet. Noon is podne, midnight ponoć."
   },
   {
@@ -4297,9 +4609,26 @@
    "options": [
     "It's almost noon.",
     "It's already noon.",
-    "It's only noon."
+    "It's still noon."
    ],
    "answer": "It's already noon.",
+   "explain": "Ask Koliko je sati? and answer with the time: Tri. Skoro pet. Noon is podne, midnight ponoć."
+  },
+  {
+   "points": [
+    "ec09.time"
+   ],
+   "sentence": "ec09.s30",
+   "id": "ec09.s30.which",
+   "kind": "pickSentence",
+   "en": "It's already noon.",
+   "options": [
+    "Točno je podne.",
+    "Već je kasno.",
+    "Točno je kasno.",
+    "Već je podne."
+   ],
+   "answer": "Već je podne.",
    "explain": "Ask Koliko je sati? and answer with the time: Tri. Skoro pet. Noon is podne, midnight ponoć."
   },
   {
@@ -4399,6 +4728,23 @@
     "ec09.time"
    ],
    "sentence": "ec09.s32",
+   "id": "ec09.s32.which",
+   "kind": "pickSentence",
+   "en": "It's exactly noon.",
+   "options": [
+    "Točno je podne.",
+    "Tek je podne.",
+    "Točno nije podne.",
+    "Tek nije podne."
+   ],
+   "answer": "Točno je podne.",
+   "explain": "Ask Koliko je sati? and answer with the time: Tri. Skoro pet. Noon is podne, midnight ponoć."
+  },
+  {
+   "points": [
+    "ec09.time"
+   ],
+   "sentence": "ec09.s32",
    "id": "ec09.s32.build",
    "kind": "build",
    "en": "It's exactly noon.",
@@ -4480,11 +4826,12 @@
    "prompt": "Danas je srijeda.",
    "options": [
     "Tomorrow is Saturday.",
+    "Tomorrow is Wednesday.",
     "Today is Saturday.",
     "Today is Wednesday."
    ],
    "answer": "Today is Wednesday.",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4500,7 +4847,24 @@
     "srijedu"
    ],
    "answer": "srijeda",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
+  },
+  {
+   "points": [
+    "ec09.days"
+   ],
+   "sentence": "ec09.s33",
+   "id": "ec09.s33.which",
+   "kind": "pickSentence",
+   "en": "Today is Wednesday.",
+   "options": [
+    "Sutra je srijeda.",
+    "Sutra je srijedu.",
+    "Danas je srijedu.",
+    "Danas je srijeda."
+   ],
+   "answer": "Danas je srijeda.",
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4516,7 +4880,7 @@
    "answers": [
     "Danas je srijeda."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4536,7 +4900,7 @@
    "answers": [
     "Danas je srijeda."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4557,7 +4921,7 @@
     "Danas je srijeda.",
     "Srijeda je danas."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4576,7 +4940,7 @@
    "answers": [
     "Danas je srijeda."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4590,7 +4954,7 @@
     "Danas je srijeda.",
     "Srijeda je danas."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4602,7 +4966,7 @@
    "answers": [
     "Danas je srijeda."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4614,7 +4978,7 @@
    "answers": [
     "Danas je srijeda"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4626,11 +4990,29 @@
    "prompt": "Sutra je petak.",
    "options": [
     "Today is Friday.",
-    "Tomorrow is Friday.",
-    "Tomorrow is Wednesday."
+    "Today is Wednesday.",
+    "Tomorrow is Wednesday.",
+    "Tomorrow is Friday."
    ],
    "answer": "Tomorrow is Friday.",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
+  },
+  {
+   "points": [
+    "ec09.days"
+   ],
+   "sentence": "ec09.s56",
+   "id": "ec09.s56.which",
+   "kind": "pickSentence",
+   "en": "Tomorrow is Friday.",
+   "options": [
+    "Sutra je ponedjeljak.",
+    "Sutra je petak.",
+    "Danas je ponedjeljak.",
+    "Danas je petak."
+   ],
+   "answer": "Sutra je petak.",
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4651,7 +5033,7 @@
     "Sutra je petak.",
     "Petak je sutra."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4670,7 +5052,7 @@
    "answers": [
     "Sutra je petak."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4684,7 +5066,7 @@
     "Sutra je petak.",
     "Petak je sutra."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4696,7 +5078,7 @@
    "answers": [
     "Sutra je petak."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4708,7 +5090,7 @@
    "answers": [
     "Sutra je petak"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4719,12 +5101,30 @@
    "kind": "meaning",
    "prompt": "Danas je subota.",
    "options": [
-    "Today is Friday.",
     "Tomorrow is Friday.",
-    "Today is Saturday."
+    "Today is Saturday.",
+    "Tomorrow is Saturday.",
+    "Today is Friday."
    ],
    "answer": "Today is Saturday.",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
+  },
+  {
+   "points": [
+    "ec09.days"
+   ],
+   "sentence": "ec09.s57",
+   "id": "ec09.s57.which",
+   "kind": "pickSentence",
+   "en": "Today is Saturday.",
+   "options": [
+    "Danas je subota.",
+    "Sutra je srijeda.",
+    "Danas je srijeda.",
+    "Sutra je subota."
+   ],
+   "answer": "Danas je subota.",
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4745,7 +5145,7 @@
     "Danas je subota.",
     "Subota je danas."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4764,7 +5164,7 @@
    "answers": [
     "Danas je subota."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4778,7 +5178,7 @@
     "Danas je subota.",
     "Subota je danas."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4790,7 +5190,7 @@
    "answers": [
     "Danas je subota."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4802,7 +5202,7 @@
    "answers": [
     "Danas je subota"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4815,11 +5215,12 @@
    "prompt": "Ana odlazi u subotu.",
    "options": [
     "Ana is leaving on Wednesday.",
+    "Ana is coming on Saturday.",
     "Ana is coming on Wednesday.",
     "Ana is leaving on Saturday."
    ],
    "answer": "Ana is leaving on Saturday.",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4836,7 +5237,25 @@
     "subota"
    ],
    "answer": "subotu",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
+  },
+  {
+   "points": [
+    "ec09.days"
+   ],
+   "sentence": "ec09.s34",
+   "bite": 2,
+   "id": "ec09.s34.which",
+   "kind": "pickSentence",
+   "en": "Ana is leaving on Saturday.",
+   "options": [
+    "Ana odlazi u subotu.",
+    "Ana dolazi u subotu.",
+    "Ana dolazi u subota.",
+    "Ana odlazi u subota."
+   ],
+   "answer": "Ana odlazi u subotu.",
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4853,7 +5272,7 @@
    "answers": [
     "Ana odlazi u subotu."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4875,7 +5294,7 @@
    "answers": [
     "Ana odlazi u subotu."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4896,7 +5315,7 @@
    "answers": [
     "Ana odlazi u subotu."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4916,7 +5335,7 @@
    "answers": [
     "Ana odlazi u subotu."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4930,7 +5349,7 @@
    "answers": [
     "Ana odlazi u subotu."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4943,7 +5362,7 @@
    "answers": [
     "Ana odlazi u subotu."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4956,7 +5375,7 @@
    "answers": [
     "Ana odlazi u subotu"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4968,12 +5387,31 @@
    "kind": "meaning",
    "prompt": "U petak idem na koncert.",
    "options": [
+    "I'm going to a concert on Saturday.",
     "She's going to a concert on Saturday.",
     "I'm going to a concert on Friday.",
-    "I'm going to a concert on Saturday."
+    "She's going to a concert on Friday."
    ],
    "answer": "I'm going to a concert on Friday.",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
+  },
+  {
+   "points": [
+    "ec09.days"
+   ],
+   "sentence": "ec09.s38",
+   "bite": 2,
+   "id": "ec09.s38.which",
+   "kind": "pickSentence",
+   "en": "I'm going to a concert on Friday.",
+   "options": [
+    "U subotu idem na koncert.",
+    "U petak idem na koncert.",
+    "U subotu ide na koncert.",
+    "U petak ide na koncert."
+   ],
+   "answer": "U petak idem na koncert.",
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -4995,7 +5433,7 @@
    "answers": [
     "U petak idem na koncert."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -5016,7 +5454,7 @@
    "answers": [
     "U petak idem na koncert."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -5031,7 +5469,7 @@
     "U petak idem na koncert.",
     "Ja u petak idem na koncert."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -5044,7 +5482,7 @@
    "answers": [
     "U petak idem na koncert."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -5057,7 +5495,7 @@
    "answers": [
     "U petak idem na koncert"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -5069,12 +5507,31 @@
    "kind": "meaning",
    "prompt": "U srijedu se vraćamo u Zagreb.",
    "options": [
+    "I'm going back to Zagreb on Wednesday.",
     "We're going back to Zagreb on Wednesday.",
     "We're going back to Zagreb on Saturday.",
-    "I'm going back to Zagreb on Wednesday."
+    "I'm going back to Zagreb on Saturday."
    ],
    "answer": "We're going back to Zagreb on Wednesday.",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
+  },
+  {
+   "points": [
+    "ec09.days"
+   ],
+   "sentence": "ec09.s35",
+   "bite": 2,
+   "id": "ec09.s35.which",
+   "kind": "pickSentence",
+   "en": "We're going back to Zagreb on Wednesday.",
+   "options": [
+    "U srijeda se vraćamo u Zagreb.",
+    "U srijeda me vraćamo u Zagreb.",
+    "U srijedu se vraćamo u Zagreb.",
+    "U srijedu me vraćamo u Zagreb."
+   ],
+   "answer": "U srijedu se vraćamo u Zagreb.",
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -5101,7 +5558,7 @@
     "Mi se u srijedu vraćamo u Zagreb.",
     "Mi se vraćamo u Zagreb u srijedu."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -5123,7 +5580,7 @@
    "answers": [
     "U srijedu se vraćamo u Zagreb."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -5139,9 +5596,10 @@
     "Vraćamo se u Zagreb u srijedu.",
     "Vraćamo se u srijedu u Zagreb.",
     "Mi se u srijedu vraćamo u Zagreb.",
-    "Mi se vraćamo u Zagreb u srijedu."
+    "Mi se vraćamo u Zagreb u srijedu.",
+    "Mi se vraćamo u srijedu u Zagreb."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -5155,7 +5613,7 @@
    "options": [
     "The train to Rijeka leaves at seven.",
     "The train to Rijeka leaves at five.",
-    "The train to Zagreb leaves at five."
+    "The train to Rijeka leaves at nine."
    ],
    "answer": "The train to Rijeka leaves at five.",
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
@@ -5176,6 +5634,24 @@
     "na"
    ],
    "answer": "za",
+   "explain": "A train or bus to a place takes za: vlak za Rijeku."
+  },
+  {
+   "points": [
+    "ec09.za",
+    "ec09.at"
+   ],
+   "sentence": "ec09.s39",
+   "id": "ec09.s39.which",
+   "kind": "pickSentence",
+   "en": "The train to Rijeka leaves at five.",
+   "options": [
+    "Vlak za Rijeku odlazi u pet.",
+    "Vlak u Rijeku odlazi u pet.",
+    "Autobus za Rijeku odlazi u pet.",
+    "Autobus u Rijeku odlazi u pet."
+   ],
+   "answer": "Vlak za Rijeku odlazi u pet.",
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
   },
   {
@@ -5273,7 +5749,8 @@
    "kind": "translate",
    "en": "The train to Rijeka leaves at five.",
    "answers": [
-    "Vlak za Rijeku odlazi u pet."
+    "Vlak za Rijeku odlazi u pet.",
+    "Vlak za Rijeku odlazi u pet sati."
    ],
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
   },
@@ -5288,7 +5765,7 @@
    "prompt": "Autobus za Split odlazi u sedam.",
    "options": [
     "The bus to Split leaves at two.",
-    "The bus to Zadar leaves at seven.",
+    "The bus to Split leaves at one.",
     "The bus to Split leaves at seven."
    ],
    "answer": "The bus to Split leaves at seven.",
@@ -5309,6 +5786,24 @@
     "za"
    ],
    "answer": "za",
+   "explain": "A train or bus to a place takes za: vlak za Rijeku."
+  },
+  {
+   "points": [
+    "ec09.za",
+    "ec09.at"
+   ],
+   "sentence": "ec09.s40",
+   "id": "ec09.s40.which",
+   "kind": "pickSentence",
+   "en": "The bus to Split leaves at seven.",
+   "options": [
+    "Vlak za Split odlazi u sedam.",
+    "Vlak u Split odlazi u sedam.",
+    "Autobus u Split odlazi u sedam.",
+    "Autobus za Split odlazi u sedam."
+   ],
+   "answer": "Autobus za Split odlazi u sedam.",
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
   },
   {
@@ -5382,7 +5877,8 @@
    "kind": "translate",
    "en": "The bus to Split leaves at seven.",
    "answers": [
-    "Autobus za Split odlazi u sedam."
+    "Autobus za Split odlazi u sedam.",
+    "Autobus za Split odlazi u sedam sati."
    ],
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
   },
@@ -5395,9 +5891,10 @@
    "kind": "meaning",
    "prompt": "Čekam autobus za Zagreb.",
    "options": [
-    "She's waiting for the train to Zagreb.",
+    "I'm waiting for the train to Zagreb.",
     "I'm waiting for the bus to Zagreb.",
-    "I'm waiting for the train to Zagreb."
+    "She's waiting for the train to Zagreb.",
+    "She's waiting for the bus to Zagreb."
    ],
    "answer": "I'm waiting for the bus to Zagreb.",
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
@@ -5416,6 +5913,23 @@
     "za"
    ],
    "answer": "za",
+   "explain": "A train or bus to a place takes za: vlak za Rijeku."
+  },
+  {
+   "points": [
+    "ec09.za"
+   ],
+   "sentence": "ec09.s58",
+   "id": "ec09.s58.which",
+   "kind": "pickSentence",
+   "en": "I'm waiting for the bus to Zagreb.",
+   "options": [
+    "Tražim autobus za Zagreb.",
+    "Tražim autobus u Zagreb.",
+    "Čekam autobus u Zagreb.",
+    "Čekam autobus za Zagreb."
+   ],
+   "answer": "Čekam autobus za Zagreb.",
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
   },
   {
@@ -5541,10 +6055,28 @@
    "prompt": "Vlak za Split dolazi.",
    "options": [
     "The train to Split is coming.",
-    "The train to Zadar is leaving.",
-    "The train to Split is leaving."
+    "The train to Split is leaving.",
+    "The train from Split is leaving.",
+    "The train from Split is coming."
    ],
    "answer": "The train to Split is coming.",
+   "explain": "A train or bus to a place takes za: vlak za Rijeku."
+  },
+  {
+   "points": [
+    "ec09.za"
+   ],
+   "sentence": "ec09.s59",
+   "id": "ec09.s59.which",
+   "kind": "pickSentence",
+   "en": "The train to Split is coming.",
+   "options": [
+    "Autobus za Split dolazi.",
+    "Vlak za Split dolazim.",
+    "Vlak za Split dolazi.",
+    "Autobus za Split dolazim."
+   ],
+   "answer": "Vlak za Split dolazi.",
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
   },
   {
@@ -5634,9 +6166,10 @@
    "kind": "meaning",
    "prompt": "Tražim vlak za Rijeku.",
    "options": [
-    "I'm looking for the train to Rijeka.",
     "I'm waiting for the train to Rijeka.",
-    "She's waiting for the train to Rijeka."
+    "I'm looking for the train to Rijeka.",
+    "She's waiting for the train to Rijeka.",
+    "She's looking for the train to Rijeka."
    ],
    "answer": "I'm looking for the train to Rijeka.",
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
@@ -5655,6 +6188,23 @@
     "Rijeka"
    ],
    "answer": "Rijeku",
+   "explain": "A train or bus to a place takes za: vlak za Rijeku."
+  },
+  {
+   "points": [
+    "ec09.za"
+   ],
+   "sentence": "ec09.s60",
+   "id": "ec09.s60.which",
+   "kind": "pickSentence",
+   "en": "I'm looking for the train to Rijeka.",
+   "options": [
+    "Čekam vlak za Rijeku.",
+    "Tražim vlak za Rijeka.",
+    "Čekam vlak za Rijeka.",
+    "Tražim vlak za Rijeku."
+   ],
+   "answer": "Tražim vlak za Rijeku.",
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
   },
   {
@@ -5782,11 +6332,31 @@
    "kind": "meaning",
    "prompt": "Brod dolazi u tri i pol.",
    "options": [
-    "The ship arrives at seven.",
-    "The ship arrives at three.",
-    "The ship arrives at half past three."
+    "The ship arrives at half past three.",
+    "The ship arrives at half past four.",
+    "The ship arrives at four.",
+    "The ship arrives at three."
    ],
    "answer": "The ship arrives at half past three.",
+   "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
+  },
+  {
+   "points": [
+    "ec09.at"
+   ],
+   "sentence": "ec09.s21",
+   "bite": 2,
+   "extra": true,
+   "id": "ec09.s21.which",
+   "kind": "pickSentence",
+   "en": "The ship arrives at half past three.",
+   "options": [
+    "Brod dolazi u tri i pol.",
+    "Autobus dolazi u tri i pol.",
+    "Autobus dolazim u tri i pol.",
+    "Brod dolazim u tri i pol."
+   ],
+   "answer": "Brod dolazi u tri i pol.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
   {
@@ -5851,7 +6421,10 @@
    "answers": [
     "Brod dolazi u tri i pol.",
     "Brod dolazi u pola četiri.",
-    "Brod dolazi u tri i trideset."
+    "Brod dolazi u tri i trideset.",
+    "Brod stiže u tri i pol.",
+    "Brod stiže u pola četiri.",
+    "Brod stiže u tri i trideset."
    ],
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
@@ -5865,11 +6438,29 @@
    "kind": "meaning",
    "prompt": "Tek je podne.",
    "options": [
-    "Today is Saturday.",
-    "Tomorrow is Saturday.",
+    "It's already noon.",
+    "It's exactly noon.",
     "It's only noon."
    ],
    "answer": "It's only noon.",
+   "explain": "Ask Koliko je sati? and answer with the time: Tri. Skoro pet. Noon is podne, midnight ponoć."
+  },
+  {
+   "points": [
+    "ec09.time"
+   ],
+   "sentence": "ec09.s31",
+   "extra": true,
+   "id": "ec09.s31.which",
+   "kind": "pickSentence",
+   "en": "It's only noon.",
+   "options": [
+    "Točno je podne.",
+    "Tek nije podne.",
+    "Tek je podne.",
+    "Točno nije podne."
+   ],
+   "answer": "Tek je podne.",
    "explain": "Ask Koliko je sati? and answer with the time: Tri. Skoro pet. Noon is podne, midnight ponoć."
   },
   {
@@ -5964,12 +6555,13 @@
    "kind": "meaning",
    "prompt": "Kada Ana odlazi u Split?",
    "options": [
+    "When is Ana coming back from Split?",
     "When is Ana leaving for Split?",
-    "When is Ana leaving for Rijeka?",
-    "When is Ivana leaving for Split?"
+    "Why is Ana coming back from Split?",
+    "Why is Ana leaving for Split?"
    ],
    "answer": "When is Ana leaving for Split?",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6006,7 +6598,26 @@
     "Kada"
    ],
    "answer": "Kada",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
+  },
+  {
+   "points": [
+    "ec09.days"
+   ],
+   "sentence": "ec09.s37",
+   "bite": 2,
+   "extra": true,
+   "id": "ec09.s37.which",
+   "kind": "pickSentence",
+   "en": "When is Ana leaving for Split?",
+   "options": [
+    "Kamo Ana dolazi u Split?",
+    "Kada Ana dolazi u Split?",
+    "Kada Ana odlazi u Split?",
+    "Kamo Ana odlazi u Split?"
+   ],
+   "answer": "Kada Ana odlazi u Split?",
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6024,7 +6635,7 @@
     "Kada Ana odlazi u Split?",
     "Kad Ana odlazi u Split?"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6049,7 +6660,7 @@
     "Kada Ana odlazi u Split?",
     "Kad Ana odlazi u Split?"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6073,7 +6684,7 @@
     "Kada Ana odlazi u Split?",
     "Kada Ana ide u Split?"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6095,7 +6706,7 @@
    "answers": [
     "Kada Ana odlazi u Split?"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6113,7 +6724,7 @@
     "Kad Ana odlazi u Split?",
     "Kad Ana ide u Split?"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6127,7 +6738,7 @@
    "answers": [
     "Kada Ana odlazi u Split?"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6141,7 +6752,7 @@
    "answers": [
     "Kada Ana odlazi u Split"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6154,12 +6765,31 @@
    "kind": "meaning",
    "prompt": "Idemo na Brač za vikend.",
    "options": [
-    "I'm going to Krk at the weekend.",
+    "We're going to Brač for a week.",
+    "I'm going to Brač at the weekend.",
     "We're going to Brač at the weekend.",
-    "I'm going to Brač at the weekend."
+    "I'm going to Brač for a week."
    ],
    "answer": "We're going to Brač at the weekend.",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
+  },
+  {
+   "points": [
+    "ec09.days"
+   ],
+   "sentence": "ec09.s36",
+   "bite": 2,
+   "extra": true,
+   "id": "ec09.s36.which",
+   "kind": "pickSentence",
+   "en": "We're going to Brač at the weekend.",
+   "options": [
+    "Ide na Brač za vikend.",
+    "Idemo na Brač za vikend.",
+    "Idem na Brač za vikend."
+   ],
+   "answer": "Idemo na Brač za vikend.",
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6183,7 +6813,7 @@
     "Idemo na Brač za vikend.",
     "Za vikend idemo na Brač."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6205,7 +6835,7 @@
    "answers": [
     "Idemo na Brač za vikend."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6223,7 +6853,7 @@
     "Mi idemo na Brač za vikend.",
     "Mi za vikend idemo na Brač."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6237,7 +6867,7 @@
    "answers": [
     "Idemo na Brač za vikend."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6251,7 +6881,7 @@
    "answers": [
     "Idemo na Brač za vikend"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6265,10 +6895,29 @@
    "prompt": "Autobus za Zadar odlazi u jedan.",
    "options": [
     "The bus to Zadar leaves at one.",
-    "The bus to Zagreb leaves at nine.",
+    "The bus to Zadar leaves at two.",
     "The bus to Zadar leaves at nine."
    ],
    "answer": "The bus to Zadar leaves at one.",
+   "explain": "A train or bus to a place takes za: vlak za Rijeku."
+  },
+  {
+   "points": [
+    "ec09.za",
+    "ec09.at"
+   ],
+   "sentence": "ec09.s41",
+   "extra": true,
+   "id": "ec09.s41.which",
+   "kind": "pickSentence",
+   "en": "The bus to Zadar leaves at one.",
+   "options": [
+    "Autobus za Zadar odlazim u jedan.",
+    "Vlak za Zadar odlazi u jedan.",
+    "Autobus za Zadar odlazi u jedan.",
+    "Vlak za Zadar odlazim u jedan."
+   ],
+   "answer": "Autobus za Zadar odlazi u jedan.",
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
   },
   {
@@ -6329,7 +6978,8 @@
    "kind": "translate",
    "en": "The bus to Zadar leaves at one.",
    "answers": [
-    "Autobus za Zadar odlazi u jedan."
+    "Autobus za Zadar odlazi u jedan.",
+    "Autobus za Zadar odlazi u jedan sat."
    ],
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
   },
@@ -6345,8 +6995,9 @@
    "prompt": "Kada dolazi vlak za Osijek?",
    "options": [
     "When does the train to Osijek arrive?",
-    "When is Ana leaving for Rijeka?",
-    "When is Ana leaving for Split?"
+    "When does the train to Osijek leave?",
+    "Where does the train to Osijek leave?",
+    "Where does the train to Osijek arrive?"
    ],
    "answer": "When does the train to Osijek arrive?",
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
@@ -6369,6 +7020,25 @@
    ],
    "answer": "U dva.",
    "explain": "kada asks when: *at* two needs u."
+  },
+  {
+   "points": [
+    "ec09.za",
+    "ec09.at"
+   ],
+   "sentence": "ec09.s42",
+   "extra": true,
+   "id": "ec09.s42.which",
+   "kind": "pickSentence",
+   "en": "When does the train to Osijek arrive?",
+   "options": [
+    "Kada dolazi vlak za Osijek?",
+    "Kada dolazim autobus za Osijek?",
+    "Kada dolazi autobus za Osijek?",
+    "Kada dolazim vlak za Osijek?"
+   ],
+   "answer": "Kada dolazi vlak za Osijek?",
+   "explain": "A train or bus to a place takes za: vlak za Rijeku."
   },
   {
    "points": [
@@ -6427,7 +7097,9 @@
    "en": "When does the train to Osijek arrive?",
    "answers": [
     "Kada dolazi vlak za Osijek?",
-    "Kad dolazi vlak za Osijek?"
+    "Kad dolazi vlak za Osijek?",
+    "Kada stiže vlak za Osijek?",
+    "Kad stiže vlak za Osijek?"
    ],
    "explain": "A train or bus to a place takes za: vlak za Rijeku."
   },
@@ -6471,11 +7143,12 @@
    "prompt": "U nedjelju se ne brijem.",
    "options": [
     "I shave on Sunday.",
-    "Ana is leaving on Saturday.",
+    "I don't shave on Monday.",
+    "I shave on Monday.",
     "I don't shave on Sunday."
    ],
    "answer": "I don't shave on Sunday.",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6493,7 +7166,26 @@
     "nedjelja"
    ],
    "answer": "nedjelju",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
+  },
+  {
+   "points": [
+    "ec09.days"
+   ],
+   "sentence": "ec09.s61",
+   "bite": 2,
+   "extra": true,
+   "id": "ec09.s61.which",
+   "kind": "pickSentence",
+   "en": "I don't shave on Sunday.",
+   "options": [
+    "U nedjelju me ne brijem.",
+    "U nedjelju se ne brijem.",
+    "U nedjelja me ne brijem.",
+    "U nedjelja se ne brijem."
+   ],
+   "answer": "U nedjelju se ne brijem.",
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6511,7 +7203,7 @@
    "answers": [
     "U nedjelju se ne brijem."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6535,7 +7227,7 @@
    "answers": [
     "U nedjelju se ne brijem."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6559,7 +7251,7 @@
     "U nedjelju se ne brijem.",
     "Ne brijem se u nedjelju."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6581,7 +7273,7 @@
    "answers": [
     "U nedjelju se ne brijem."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6599,7 +7291,7 @@
     "Ja se u nedjelju ne brijem.",
     "Ja se ne brijem u nedjelju."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6613,7 +7305,7 @@
    "answers": [
     "U nedjelju se ne brijem."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6627,7 +7319,7 @@
    "answers": [
     "U nedjelju se ne brijem"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6641,10 +7333,29 @@
    "options": [
     "Tomorrow is Tuesday.",
     "Today is Tuesday.",
+    "Today is Monday.",
     "Tomorrow is Monday."
    ],
    "answer": "Tomorrow is Monday.",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
+  },
+  {
+   "points": [
+    "ec09.days"
+   ],
+   "sentence": "ec09.s62",
+   "extra": true,
+   "id": "ec09.s62.which",
+   "kind": "pickSentence",
+   "en": "Tomorrow is Monday.",
+   "options": [
+    "Danas je ponedjeljak.",
+    "Danas je petak.",
+    "Sutra je ponedjeljak.",
+    "Sutra je petak."
+   ],
+   "answer": "Sutra je ponedjeljak.",
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6666,7 +7377,7 @@
     "Sutra je ponedjeljak.",
     "Ponedjeljak je sutra."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6686,7 +7397,7 @@
    "answers": [
     "Sutra je ponedjeljak."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6701,7 +7412,7 @@
     "Sutra je ponedjeljak.",
     "Ponedjeljak je sutra."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6714,7 +7425,7 @@
    "answers": [
     "Sutra je ponedjeljak."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6727,7 +7438,7 @@
    "answers": [
     "Sutra je ponedjeljak"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6740,12 +7451,31 @@
    "kind": "meaning",
    "prompt": "U četvrtak putujemo na Krk.",
    "options": [
+    "I'm travelling to the island of Krk on Thursday.",
     "We're travelling to the island of Krk on Tuesday.",
-    "We're travelling to the island of Krk on Thursday.",
-    "I'm travelling to the island of Krk on Thursday."
+    "I'm travelling to the island of Krk on Tuesday.",
+    "We're travelling to the island of Krk on Thursday."
    ],
    "answer": "We're travelling to the island of Krk on Thursday.",
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
+  },
+  {
+   "points": [
+    "ec09.days"
+   ],
+   "sentence": "ec09.s63",
+   "bite": 2,
+   "extra": true,
+   "id": "ec09.s63.which",
+   "kind": "pickSentence",
+   "en": "We're travelling to the island of Krk on Thursday.",
+   "options": [
+    "U četvrtak putuje na Krk.",
+    "U četvrtak putujem na Krk.",
+    "U četvrtak putujemo na Krk."
+   ],
+   "answer": "U četvrtak putujemo na Krk.",
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6768,7 +7498,7 @@
    "answers": [
     "U četvrtak putujemo na Krk."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6790,7 +7520,7 @@
    "answers": [
     "U četvrtak putujemo na Krk."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6806,7 +7536,7 @@
     "U četvrtak putujemo na Krk.",
     "Mi u četvrtak putujemo na Krk."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6820,7 +7550,7 @@
    "answers": [
     "U četvrtak putujemo na Krk."
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6834,7 +7564,7 @@
    "answers": [
     "U četvrtak putujemo na Krk"
    ],
-   "explain": "On a day is u plus the object form: u srijedu, u petak."
+   "explain": "On a day is u plus the accusative: u srijedu, u petak."
   },
   {
    "points": [
@@ -6846,11 +7576,30 @@
    "kind": "meaning",
    "prompt": "Tata odlazi na posao u sedam.",
    "options": [
-    "Grandma leaves for work at eight.",
+    "Mom leaves for work at eight.",
+    "Mom leaves for work at seven.",
     "Dad leaves for work at eight.",
     "Dad leaves for work at seven."
    ],
    "answer": "Dad leaves for work at seven.",
+   "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
+  },
+  {
+   "points": [
+    "ec09.at"
+   ],
+   "sentence": "ec09.s64",
+   "extra": true,
+   "id": "ec09.s64.which",
+   "kind": "pickSentence",
+   "en": "Dad leaves for work at seven.",
+   "options": [
+    "Tata odlazi na posao u pet.",
+    "Tata odlazi na posao u sedam.",
+    "Tata odlazim na posao u pet.",
+    "Tata odlazim na posao u sedam."
+   ],
+   "answer": "Tata odlazi na posao u sedam.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
   {
@@ -6910,7 +7659,9 @@
    "en": "Dad leaves for work at seven.",
    "answers": [
     "Tata odlazi na posao u sedam.",
-    "Tata ide na posao u sedam."
+    "Tata ide na posao u sedam.",
+    "Tata odlazi na posao u sedam sati.",
+    "Tata ide na posao u sedam sati."
    ],
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
@@ -6924,11 +7675,30 @@
    "kind": "meaning",
    "prompt": "Sutra idem u kino u osam.",
    "options": [
-    "She's going to the cinema at seven tomorrow.",
+    "I'm going to the cinema at seven tomorrow.",
+    "She's going to the cinema at eight tomorrow.",
     "I'm going to the cinema at eight tomorrow.",
-    "I'm going to the cinema at seven tomorrow."
+    "She's going to the cinema at seven tomorrow."
    ],
    "answer": "I'm going to the cinema at eight tomorrow.",
+   "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
+  },
+  {
+   "points": [
+    "ec09.at"
+   ],
+   "sentence": "ec09.s65",
+   "extra": true,
+   "id": "ec09.s65.which",
+   "kind": "pickSentence",
+   "en": "I'm going to the cinema at eight tomorrow.",
+   "options": [
+    "Danas idem u kino u osam.",
+    "Sutra idem u kino u osam.",
+    "Danas ide u kino u osam.",
+    "Sutra ide u kino u osam."
+   ],
+   "answer": "Sutra idem u kino u osam.",
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   },
   {
@@ -6987,7 +7757,9 @@
    "en": "I'm going to the cinema at eight tomorrow.",
    "answers": [
     "Sutra idem u kino u osam.",
-    "Ja sutra idem u kino u osam."
+    "Ja sutra idem u kino u osam.",
+    "Sutra idem u kino u osam sati.",
+    "Ja sutra idem u kino u osam sati."
    ],
    "explain": "At a time is u plus the number: u tri, u tri i dvadeset. Half past is i pol: u tri i pol."
   }
@@ -7561,12 +8333,14 @@
   {
    "form": "jedanaest",
    "lemma": "jedanaest",
-   "en": "eleven"
+   "en": "eleven",
+   "stress": 3
   },
   {
    "form": "četrnaest",
    "lemma": "četrnaest",
-   "en": "fourteen"
+   "en": "fourteen",
+   "stress": 3
   },
   {
    "form": "šesnaest",
@@ -7586,17 +8360,20 @@
   {
    "form": "četrdeset",
    "lemma": "četrdeset",
-   "en": "forty"
+   "en": "forty",
+   "stress": 5
   },
   {
    "form": "pedeset",
    "lemma": "pedeset",
-   "en": "fifty"
+   "en": "fifty",
+   "stress": 3
   },
   {
    "form": "autobus",
    "lemma": "autobus",
    "en": "bus",
+   "stress": 3,
    "g": "m",
    "pic": "bus",
    "group": "ride"
@@ -7686,12 +8463,14 @@
   {
    "form": "devetnaest",
    "lemma": "devetnaest",
-   "en": "nineteen"
+   "en": "nineteen",
+   "stress": 3
   },
   {
    "form": "šezdeset",
    "lemma": "šezdeset",
-   "en": "sixty"
+   "en": "sixty",
+   "stress": 4
   },
   {
    "form": "brod",
@@ -7705,6 +8484,7 @@
    "form": "ponedjeljak",
    "lemma": "ponedjeljak",
    "en": "Monday",
+   "stress": 3,
    "g": "m"
   },
   {
@@ -7722,6 +8502,7 @@
    "form": "četvrtak",
    "lemma": "četvrtak",
    "en": "Thursday",
+   "stress": 4,
    "g": "m"
   },
   {
@@ -7798,12 +8579,25 @@
     "id": "ec09.story4",
     "hr": "Fleka traži kruh. Fleka, vlak dolazi točno u sedam!",
     "en": "Fleka is looking for bread. Fleka, the train comes at exactly seven!",
-    "who": "ivan"
+    "who": "ivan",
+    "tap": {
+     "en": "exactly",
+     "answer": "točno"
+    }
    },
    {
     "id": "ec09.story5",
     "hr": "Vlak dolazi. Vlak odlazi.",
-    "en": "The train arrives. The train leaves."
+    "en": "The train arrives. The train leaves.",
+    "ending": {
+     "start": "Vlak dolazi. Vlak",
+     "answer": "odlazi.",
+     "options": [
+      "spava.",
+      "odlazi.",
+      "jede."
+     ]
+    }
    },
    {
     "id": "ec09.story6",
@@ -7825,7 +8619,22 @@
     "id": "ec09.story7",
     "hr": "Kada dolazi vlak za Split?",
     "en": "When does the train to Split come?",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "kada",
+      "subotu",
+      "dolazi",
+      "za",
+      "vlak",
+      "Split",
+      "sati"
+     ],
+     "accept": [
+      "kada dolazi vlak za Split",
+      "kada vlak za Split dolazi"
+     ]
+    }
    },
    {
     "id": "ec09.story8",
@@ -7841,8 +8650,51 @@
      ],
      "answer": "until Saturday",
      "explain": "tek u subotu: not until Saturday."
-    }
+    },
+    "listen": true
    }
-  ]
+  ],
+  "scene": "ec09-scene",
+  "ending": "ec09-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Vlak dolazi u",
+     "answer": "sedam",
+     "after": "."
+    },
+    {
+     "before": "Fleka traži",
+     "answer": "kruh",
+     "after": "."
+    },
+    {
+     "before": "Fleka putuje u",
+     "answer": "Split",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "Split",
+    "sati",
+    "sedam",
+    "subotu",
+    "kruh"
+   ]
+  },
+  "order": {
+   "events": [
+    "Fleka traži kruh.",
+    "Vlak dolazi.",
+    "Vlak odlazi.",
+    "Fleka putuje u Split."
+   ],
+   "shown": [
+    "Fleka traži kruh.",
+    "Fleka putuje u Split.",
+    "Vlak dolazi.",
+    "Vlak odlazi."
+   ]
+  }
  }
 }

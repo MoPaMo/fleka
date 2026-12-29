@@ -1,6 +1,6 @@
 name: Voice check
 
-# Temporary, on this branch only: how loud are the voices, before anything is done to them?
+# Temporary, on this branch only: the loudness after the change, and whether the book opens the right chapter.
 on:
   push:
     branches: [voice-check]
@@ -14,34 +14,58 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: The Mac's Croatian voice
+      - name: Supertonic with the app's code
         run: |
-          sw_vers; xcodebuild -version
-          mkdir -p clips
-          swiftc -O tools/voicecheck/loudness/phone.swift -o phone-mac 2>&1 | grep -E "error" || true
-          ./phone-mac clips/mac 2>&1 | tee clips/mac.log
-      - name: Supertonic
-        run: |
+          mkdir -p clips lib-mac
           python3 tools/voicecheck/files.py model > /dev/null
-          swiftc -O tools/voicecheck/swift/Sources/Harness/SupertonicEngine.swift tools/voicecheck/loudness/supertonic.swift -o supertonic 2>&1 | grep -E "error" || true
-          ./supertonic model clips/supertonic 2>&1 | tee clips/supertonic.log
-      - name: The iPhone's Croatian voice, in the simulator
+          swiftc -O -target arm64-apple-macos14.0 -emit-module -emit-library -static -module-name FlekaCore -emit-module-path lib-mac/FlekaCore.swiftmodule Core/Sources/FlekaCore/*.swift -o lib-mac/libFlekaCore.a
+          swiftc -O -target arm64-apple-macos14.0 -I lib-mac -L lib-mac -lFlekaCore App/Services/SupertonicEngine.swift tools/voicecheck/loudness/supertonic.swift -o supertonic 2>&1 | tee clips/supertonic.log
+          ./supertonic model clips/supertonic 2>&1 | tee -a clips/supertonic.log
+      - name: The iPhone's voice with the app's code, in the simulator
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
-          xcrun simctl list runtimes
           xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b > /dev/null
-          xcrun -sdk iphonesimulator swiftc -O -target arm64-apple-ios17.0-simulator tools/voicecheck/loudness/phone.swift -o phone-sim 2>&1 | grep -E "error" || true
-          xcrun simctl spawn "$UDID" "$PWD/phone-sim" "$PWD/clips/sim" 2>&1 | tee clips/sim.log
+          mkdir -p lib-sim
+          T="-O -target arm64-apple-ios17.0-simulator"
+          xcrun -sdk iphonesimulator swiftc $T -emit-module -emit-library -static -module-name FlekaCore -emit-module-path lib-sim/FlekaCore.swiftmodule Core/Sources/FlekaCore/*.swift -o lib-sim/libFlekaCore.a
+          xcrun -sdk iphonesimulator swiftc $T -I lib-sim -L lib-sim -lFlekaCore App/Services/PhoneVoice.swift tools/voicecheck/loudness/after.swift -o after-sim 2>&1 | tee clips/after.log
+          xcrun simctl list devices | grep -B20 "$UDID" | grep -E "^--" | tail -1 | tee -a clips/after.log
+          xcrun simctl spawn "$UDID" "$PWD/after-sim" "$PWD/clips/after" 2>&1 | tee -a clips/after.log
       - name: Results to the ci-voice-check branch
         if: always()
         env:
           TOKEN: ${{ github.token }}
         run: |
           mkdir -p out && cp clips/*.log out/ || true
-          for d in mac sim; do for f in clips/$d/*.wav; do [ -f "$f" ] && afconvert -f flac -d flac "$f" "out/$d-$(basename "$f" .wav).flac"; done; done
+          for f in clips/after/*.wav; do [ -f "$f" ] && afconvert -f flac -d flac "$f" "out/after-$(basename "$f" .wav).flac"; done
           for f in clips/supertonic/*.wav; do [ -f "$f" ] && afconvert -f m4af -d aac -b 96000 "$f" "out/supertonic-$(basename "$f" .wav).m4a"; done
-          du -sh out
           cd out && git init -q -b ci-voice-check
           git config user.name "fleka-bot" && git config user.email "fleka-bot@users.noreply.github.com"
           git add -A && git commit -qm "Loudness check $GITHUB_RUN_NUMBER"
           git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-voice-check
+
+  book:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          brew install xcodegen > /dev/null
+          xcodegen generate
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b > /dev/null
+          set -o pipefail
+          xcodebuild test -project Fleka.xcodeproj -scheme Fleka -destination "id=$UDID" -derivedDataPath build CODE_SIGN_IDENTITY=- > test.log 2>&1 || echo "FAILED" >> test.log
+      - name: Results to the ci-voice-check2 branch
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out
+          grep -E "BOOK|error:|Test Case|FAILED|\*\*|XCTAssert" test.log | sort -u -s | head -200 > out/unsorted.txt || true
+          grep -E "BOOK|error:|Test Case|FAILED|\*\*" test.log | awk '!seen[$0]++' | head -200 > out/book.txt || true
+          rm -f out/unsorted.txt; tail -40 test.log > out/tail.txt
+          cd out && git init -q -b ci-voice-check2
+          git config user.name "fleka-bot" && git config user.email "fleka-bot@users.noreply.github.com"
+          git add -A && git commit -qm "Book check $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-voice-check2

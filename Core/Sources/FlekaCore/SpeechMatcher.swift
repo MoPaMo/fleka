@@ -21,7 +21,11 @@ public enum SpeechMatcher {
     /// The recognizer may write numbers as digits: "u 5" for "u pet". Turns them into the words the answer has.
     public static func spelled(_ transcript: String, like answers: [String]) -> String {
         let expected = Set(answers.flatMap(Normalizer.tokens))
-        func word(_ number: Int) -> String? { numbers[number]?.first(where: expected.contains) }
+        // 5 is pet, or 5. in petog svibnja.
+        func word(_ number: Int) -> String? {
+            numbers[number]?.first(where: expected.contains)
+                ?? ordinals[number].flatMap { stem in endings.map { stem + $0 }.first(where: expected.contains) }
+        }
         return transcript.split(separator: " ").map { part in
             guard let number = Int(part.trimmingCharacters(in: .punctuationCharacters)) else { return String(part) }
             if let match = word(number) { return match }
@@ -39,6 +43,9 @@ public enum SpeechMatcher {
         20: ["dvadeset"], 30: ["trideset"], 40: ["četrdeset"], 50: ["pedeset"], 60: ["šezdeset"], 70: ["sedamdeset"],
         80: ["osamdeset"], 90: ["devedeset"], 100: ["sto"],
     ]
+
+    private static let ordinals = [1: "prv", 2: "drug", 3: "treć", 4: "četvrt", 5: "pet", 6: "šest", 7: "sedm", 8: "osm", 9: "devet", 10: "deset"]
+    private static let endings = ["i", "a", "o", "e", "u", "og", "eg", "om", "em", "oj"]
 
     public static func best(transcript: String, answers: [String]) -> Score {
         let heard = Normalizer.foldedTokens(spelled(transcript, like: answers))

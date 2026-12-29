@@ -2,7 +2,7 @@ import SwiftUI
 import Charts
 import FlekaCore
 
-/// Me: your level, statistics, activity, passport of town stamps and achievements.
+/// Me: your level, what stays, activity, passport of town stamps and achievements.
 struct ProfileView: View {
     @EnvironmentObject var content: ContentStore
     @EnvironmentObject var store: ProgressStore
@@ -28,10 +28,10 @@ struct ProfileView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 26) {
                         header
-                        VStack(alignment: .leading, spacing: 14) {
-                            SectionTitle(text: "Statistics")
-                            statsGrid
+                        if !store.isDemo && (Backup.problem != nil || (Backup.folder == nil && progress.lessonsDone >= 10)) {
+                            BackupCard(problem: Backup.problem) { showSettings = true }
                         }
+                        MemoryCard(progress: progress)
                         ActivityCard(progress: progress)
                         passport.id("passport")
                         achievements
@@ -71,6 +71,12 @@ struct ProfileView: View {
         return "Joined \(date.formatted(.dateTime.month(.wide).year()))"
     }
 
+    /// "Joined December 2026 · 412 words met"
+    private var facts: String {
+        let words = progress.seenWords.count
+        return [joined, words == 0 ? nil : "\(words) word\(words == 1 ? "" : "s") met"].compactMap { $0 }.joined(separator: " · ")
+    }
+
     private var header: some View {
         let level = progress.playerLevel
         return VStack(alignment: .leading, spacing: 16) {
@@ -87,8 +93,8 @@ struct ProfileView: View {
                     Text(level.title).font(Theme.heading(28, relativeTo: .title)).foregroundStyle(Theme.ink)
                     Text("Level \(level.number) · \(level.titleEn)").font(Theme.font(16, .bold, relativeTo: .subheadline))
                         .foregroundStyle(Theme.inkSoft)
-                    if let joined {
-                        Text(joined).font(Theme.font(15, .medium, relativeTo: .footnote)).foregroundStyle(Theme.muted)
+                    if !facts.isEmpty {
+                        Text(facts).font(Theme.font(15, .medium, relativeTo: .footnote)).foregroundStyle(Theme.muted)
                     }
                     HStack(spacing: 6) {
                         Image("FlagHR").resizable().scaledToFit().frame(width: 26, height: 26)
@@ -103,21 +109,6 @@ struct ProfileView: View {
             }
         }
         .accessibilityElement(children: .combine)
-    }
-
-    // MARK: - Statistics
-
-    private var statsGrid: some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-            StatTile(icon: "flame.fill", value: "\(max(progress.bestStreak, progress.currentStreak(now: .now)))",
-                     label: "Best streak", color: Theme.orangeText)
-            StatTile(icon: "bolt.fill", value: "\(progress.xp)", label: "Total XP", color: Theme.goldText)
-            StatTile(icon: "book.fill", value: "\(progress.lessonsDone)", label: "Lessons", color: Theme.blueText)
-            StatTile(icon: "text.book.closed.fill", value: "\(progress.introducedPoints.count)", label: "Grammar points",
-                     color: Theme.purpleText)
-            StatTile(icon: "character.bubble.fill", value: "\(progress.seenWords.count)", label: "Words met", color: Theme.greenText)
-            StatTile(icon: "seal.fill", value: "\(progress.stamps.count)", label: "Town stamps", color: Theme.redText)
-        }
     }
 
     // MARK: - Passport
@@ -165,6 +156,53 @@ struct ProfileView: View {
 
     private func rank(_ status: AchievementStatus) -> Double {
         status.goal == nil ? -1 : status.fraction
+    }
+}
+
+/// What lasts, apart from all the counting: how many rules you still knew when they came up again after a week or more.
+struct MemoryCard: View {
+    let progress: CourseProgress
+
+    var body: some View {
+        let lasting = progress.lasting(now: .now)
+        let share = lasting.of == 0 ? 0 : Double(lasting.knew) / Double(lasting.of)
+        VStack(alignment: .leading, spacing: 14) {
+            SectionTitle(text: "What stays")
+            VStack(alignment: .leading, spacing: 10) {
+                // With only a few, one mistake would turn the figure upside down.
+                if lasting.of >= 10 {
+                    Text("\(Int((share * 100).rounded()))%").font(Theme.heading(34, relativeTo: .largeTitle)).foregroundStyle(Theme.purpleText)
+                    QuestBar(value: share, color: Theme.purple, height: 14)
+                    Text("You still knew \(lasting.knew) of \(lasting.of) rules that came up again after a week or more.")
+                } else {
+                    Text("When a rule comes up again after a week or more, Fleka notes whether you still know it. After ten, you'll see here how much stays.")
+                }
+            }
+            .font(Theme.font(16, .medium, relativeTo: .subheadline))
+            .foregroundStyle(Theme.ink)
+            .fixedSize(horizontal: false, vertical: true)
+            .card()
+            .accessibilityElement(children: .combine)
+        }
+    }
+}
+
+/// Shown until there is a backup, since a reinstall would take everything with it, and when the last one didn't work.
+struct BackupCard: View {
+    let problem: String?
+    let open: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label(problem == nil ? "Your progress is only on this iPhone" : "The last backup didn't work", systemImage: "externaldrive.badge.exclamationmark")
+                .font(Theme.font(17, .heavy, relativeTo: .headline)).foregroundStyle(Theme.orangeText)
+            Text(problem ?? "If Fleka has to be reinstalled, it's gone. Pick a folder once, and there's a copy after every lesson.")
+                .font(Theme.font(16, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Button(problem == nil ? "Set up the backup" : "Open the settings", action: open)
+                .buttonStyle(OutlineButtonStyle(text: Theme.orangeText))
+        }
+        .card(border: Theme.orange.opacity(0.6))
     }
 }
 
@@ -227,7 +265,7 @@ struct AllAchievementsView: View {
     }
 }
 
-// MARK: - Activity: XP over the last two weeks and a five-week calendar
+// MARK: - Activity: XP over the last two weeks
 
 struct ActivityCard: View {
     let progress: CourseProgress
@@ -277,75 +315,8 @@ struct ActivityCard: View {
                 }
                 .frame(height: 150)
                 .accessibilityLabel("XP per day for the last 14 days, \(total) in total")
-                CalendarGrid(progress: progress)
             }
             .card()
-        }
-    }
-}
-
-/// Five weeks of days: practised (orange), frozen (ice), missed (grey).
-struct CalendarGrid: View {
-    let progress: CourseProgress
-
-    var body: some View {
-        let calendar = Calendar.current
-        let today = calendar.startOfDay(for: .now)
-        let weekday = (calendar.component(.weekday, from: today) + 5) % 7
-        let start = calendar.date(byAdding: .day, value: -(weekday + 28), to: today) ?? today
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 5) {
-                ForEach(0..<7, id: \.self) { column in
-                    let date = calendar.date(byAdding: .day, value: column, to: start) ?? today
-                    Text(date.formatted(.dateTime.weekday(.narrow)))
-                        .font(Theme.font(12, .heavy, relativeTo: .caption2)).foregroundStyle(Theme.muted)
-                        .frame(maxWidth: .infinity)
-                }
-            }
-            ForEach(0..<5, id: \.self) { week in
-                HStack(spacing: 5) {
-                    ForEach(0..<7, id: \.self) { column in
-                        let date = calendar.date(byAdding: .day, value: week * 7 + column, to: start) ?? today
-                        let key = CourseProgress.day(date, calendar)
-                        let xp = progress.days[key]?.xp ?? 0
-                        let games = progress.days[key]?.games ?? 0
-                        let frozen = progress.frozenDays.contains(key)
-                        let future = date > today
-                        RoundedRectangle(cornerRadius: 7, style: .continuous)
-                            .fill(cellColor(xp: xp, games: games, frozen: frozen, future: future))
-                            .overlay {
-                                if calendar.isDate(date, inSameDayAs: today) {
-                                    RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(Theme.ink, lineWidth: 2)
-                                }
-                            }
-                            .frame(maxWidth: .infinity)
-                            .aspectRatio(1, contentMode: .fit)
-                    }
-                }
-            }
-            HStack(spacing: 14) {
-                legend(Theme.orange, "Goal met")
-                legend(Theme.orange.opacity(0.5), "Practised")
-                legend(Theme.ice.opacity(0.5), "Frozen")
-            }
-            .padding(.top, 4)
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Calendar of the last five weeks")
-    }
-
-    private func cellColor(xp: Int, games: Int, frozen: Bool, future: Bool) -> Color {
-        if future { return .clear }
-        if xp >= progress.dailyGoal { return Theme.orange }
-        if xp > 0 || games > 0 { return Theme.orange.opacity(0.5) }
-        if frozen { return Theme.ice.opacity(0.5) }
-        return Theme.stone
-    }
-
-    private func legend(_ color: Color, _ text: String) -> some View {
-        HStack(spacing: 5) {
-            RoundedRectangle(cornerRadius: 3).fill(color).frame(width: 12, height: 12)
-            Text(text).font(Theme.font(12, .bold, relativeTo: .caption2)).foregroundStyle(Theme.inkSoft)
         }
     }
 }

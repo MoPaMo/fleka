@@ -13,7 +13,8 @@
    "teach": [
     {
      "text": [
-      "Something happens to the noun when you do something with it:"
+      "What you read, drink or cook is the **object** of the sentence. Croatian gives it an ending of its own: nouns in **-a** change to **-u**.",
+      "This form is called the **accusative**, A for short:"
      ],
      "table": [
       [
@@ -40,12 +41,12 @@
        "juhu"
       ],
       "answer": "juhu",
-      "explain": "What you drink, read or cook is the **object**, and there -a becomes **-u**. This form is the accusative, A for short."
+      "explain": "You cook it, so it's the object: juha → juh**u**."
      }
     },
     {
      "text": [
-      "The dictionary form (*knjiga*) is the nominative, N. It's for whoever does something: **Knjiga** can't read, so it's Ana čita knjig**u**."
+      "The dictionary form (*knjiga*) is the **nominative**, N for short. It's for whoever does something. In *Ana čita knjigu*, Ana does the reading, so she keeps her -a. The book gets read, so it takes the **-u**."
      ],
      "question": {
       "prompt": "Mama čita ___.",
@@ -91,7 +92,7 @@
    "teach": [
     {
      "text": [
-      "Three more verbs with an object. The rule is the same as before:"
+      "What you have, need or watch is an object too. So it takes the accusative, with -u instead of -a:"
      ],
      "table": [
       [
@@ -129,7 +130,7 @@
    "teach": [
     {
      "text": [
-      "English puts a small word after some verbs. Croatian doesn't:"
+      "In English you wait **for** someone and listen **to** something. Croatian has no extra word here. The object follows the verb directly, in the accusative:"
      ],
      "table": [
       [
@@ -167,7 +168,7 @@
    "teach": [
     {
      "text": [
-      "Names aren't safe either:"
+      "Names are nouns, so they change as well. As an object, every name in **-a** ends in **-u**, men's names too. Women's names without an -a, like Ines, stay as they are:"
      ],
      "table": [
       [
@@ -197,7 +198,7 @@
     },
     {
      "text": [
-      "Because the ending shows the object, the words can swap places:"
+      "English shows who does what by the order of the words. Croatian shows it by the ending, so the words may swap places. Whoever has the **-u** is the object, wherever it stands:"
      ],
      "table": [
       [
@@ -657,9 +658,10 @@
    "kind": "meaning",
    "prompt": "Pijem kavu.",
    "options": [
-    "She's drinking milk.",
-    "She's drinking coffee.",
-    "I'm drinking coffee."
+    "I'm drinking coffee.",
+    "She's drinking wine.",
+    "I'm drinking wine.",
+    "She's drinking coffee."
    ],
    "answer": "I'm drinking coffee.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
@@ -678,6 +680,23 @@
     "kavu"
    ],
    "answer": "kavu",
+   "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s30",
+   "id": "ec03.s30.which",
+   "kind": "pickSentence",
+   "en": "I'm drinking coffee.",
+   "options": [
+    "Trebam kava.",
+    "Pijem kavu.",
+    "Pijem kava.",
+    "Trebam kavu."
+   ],
+   "answer": "Pijem kavu.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
   },
   {
@@ -799,9 +818,10 @@
    "kind": "meaning",
    "prompt": "Ana čita knjigu.",
    "options": [
-    "Ana is reading a book.",
     "Ana is writing a letter.",
-    "Ana is reading a letter."
+    "Ana is reading a book.",
+    "Ana is reading a letter.",
+    "Ana is writing a book."
    ],
    "answer": "Ana is reading a book.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
@@ -820,6 +840,23 @@
     "knjigu"
    ],
    "answer": "knjigu",
+   "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s1",
+   "id": "ec03.s1.which",
+   "kind": "pickSentence",
+   "en": "Ana is reading a book.",
+   "options": [
+    "Tata čita knjigu.",
+    "Ana čita knjigu.",
+    "Ana čita knjiga.",
+    "Tata čita knjiga."
+   ],
+   "answer": "Ana čita knjigu.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
   },
   {
@@ -944,10 +981,28 @@
    "prompt": "Kuham juhu.",
    "options": [
     "I'm cooking fruit.",
-    "She's cooking soup.",
-    "I'm cooking soup."
+    "I'm cooking soup.",
+    "She's cooking fruit.",
+    "She's cooking soup."
    ],
    "answer": "I'm cooking soup.",
+   "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s2",
+   "id": "ec03.s2.which",
+   "kind": "pickSentence",
+   "en": "I'm cooking soup.",
+   "options": [
+    "Učim juha.",
+    "Učim juhu.",
+    "Kuham juhu.",
+    "Kuham juha."
+   ],
+   "answer": "Kuham juhu.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
   },
   {
@@ -1066,9 +1121,10 @@
    "kind": "meaning",
    "prompt": "Pijem vodu.",
    "options": [
-    "She's drinking water.",
+    "I'm drinking beer.",
     "I'm drinking water.",
-    "I'm drinking beer."
+    "She's drinking beer.",
+    "She's drinking water."
    ],
    "answer": "I'm drinking water.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
@@ -1087,6 +1143,23 @@
     "vodu"
    ],
    "answer": "vodu",
+   "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s5",
+   "id": "ec03.s5.which",
+   "kind": "pickSentence",
+   "en": "I'm drinking water.",
+   "options": [
+    "Pijem vodu.",
+    "Jedem voda.",
+    "Pijem voda.",
+    "Jedem vodu."
+   ],
+   "answer": "Pijem vodu.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
   },
   {
@@ -1209,10 +1282,27 @@
    "prompt": "Ivan pije kavu.",
    "options": [
     "Ivan is drinking coffee.",
-    "I'm drinking wine.",
-    "I'm drinking coffee."
+    "Ivan is drinking milk.",
+    "Ivan is drinking beer."
    ],
    "answer": "Ivan is drinking coffee.",
+   "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s3",
+   "id": "ec03.s3.which",
+   "kind": "pickSentence",
+   "en": "Ivan is drinking coffee.",
+   "options": [
+    "Ivan jede kavu.",
+    "Ivan jede kava.",
+    "Ivan pije kavu.",
+    "Ivan pije kava."
+   ],
+   "answer": "Ivan pije kavu.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
   },
   {
@@ -1332,11 +1422,29 @@
    "kind": "meaning",
    "prompt": "Čitam knjigu.",
    "options": [
+    "I'm reading a book.",
     "She's reading a letter.",
-    "She's reading a book.",
-    "I'm reading a book."
+    "I'm reading a letter.",
+    "She's reading a book."
    ],
    "answer": "I'm reading a book.",
+   "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s20",
+   "id": "ec03.s20.which",
+   "kind": "pickSentence",
+   "en": "I'm reading a book.",
+   "options": [
+    "Tražim knjiga.",
+    "Tražim knjigu.",
+    "Čitam knjigu.",
+    "Čitam knjiga."
+   ],
+   "answer": "Čitam knjigu.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
   },
   {
@@ -1424,11 +1532,30 @@
    "kind": "meaning",
    "prompt": "Tata čita knjigu.",
    "options": [
-    "Dad is reading a letter.",
     "Dad is writing a letter.",
-    "Dad is reading a book."
+    "Dad is writing a book.",
+    "Dad is reading a book.",
+    "Dad is reading a letter."
    ],
    "answer": "Dad is reading a book.",
+   "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s22",
+   "bite": 2,
+   "id": "ec03.s22.which",
+   "kind": "pickSentence",
+   "en": "Dad is reading a book.",
+   "options": [
+    "Tata čitam knjigu.",
+    "Tata čita knjigu.",
+    "Ana čitam knjigu.",
+    "Ana čita knjigu."
+   ],
+   "answer": "Tata čita knjigu.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
   },
   {
@@ -1522,9 +1649,10 @@
    "kind": "meaning",
    "prompt": "Mama kuha juhu.",
    "options": [
-    "Mom is cooking soup.",
     "Mom is cooking fruit.",
-    "Mom is eating soup."
+    "Mom is cooking soup.",
+    "Mom is eating soup.",
+    "Mom is eating fruit."
    ],
    "answer": "Mom is cooking soup.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
@@ -1544,6 +1672,24 @@
     "juhu"
    ],
    "answer": "juhu",
+   "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s31",
+   "bite": 2,
+   "id": "ec03.s31.which",
+   "kind": "pickSentence",
+   "en": "Mom is cooking soup.",
+   "options": [
+    "Mama kuha juha.",
+    "Mama uči juha.",
+    "Mama uči juhu.",
+    "Mama kuha juhu."
+   ],
+   "answer": "Mama kuha juhu.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
   },
   {
@@ -1677,7 +1823,8 @@
    "prompt": "Sestra pije vodu.",
    "options": [
     "My sister is drinking beer.",
-    "My aunt is drinking beer.",
+    "My brother is drinking water.",
+    "My brother is drinking beer.",
     "My sister is drinking water."
    ],
    "answer": "My sister is drinking water.",
@@ -1699,6 +1846,25 @@
     "Sestra"
    ],
    "answer": "Sestra",
+   "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s32",
+   "bite": 2,
+   "note": "No word for *my*: with family it's clear whose sister.",
+   "id": "ec03.s32.which",
+   "kind": "pickSentence",
+   "en": "My sister is drinking water.",
+   "options": [
+    "Sestru jede vodu.",
+    "Sestru pije vodu.",
+    "Sestra jede vodu.",
+    "Sestra pije vodu."
+   ],
+   "answer": "Sestra pije vodu.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
   },
   {
@@ -1839,9 +2005,10 @@
    "kind": "meaning",
    "prompt": "Sestra jede jabuku.",
    "options": [
-    "My sister is eating a salad.",
+    "My sister is cooking an apple.",
     "My sister is cooking a salad.",
-    "My sister is eating an apple."
+    "My sister is eating an apple.",
+    "My sister is eating a salad."
    ],
    "answer": "My sister is eating an apple.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
@@ -1861,6 +2028,24 @@
     "jabuka"
    ],
    "answer": "jabuku",
+   "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
+  },
+  {
+   "points": [
+    "ec03.have-need",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s23",
+   "id": "ec03.s23.which",
+   "kind": "pickSentence",
+   "en": "My sister is eating an apple.",
+   "options": [
+    "Sestra pije jabuka.",
+    "Sestra jede jabuku.",
+    "Sestra pije jabuku.",
+    "Sestra jede jabuka."
+   ],
+   "answer": "Sestra jede jabuku.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
   },
   {
@@ -1994,9 +2179,9 @@
    "kind": "meaning",
    "prompt": "Trebam kavu.",
    "options": [
-    "She's drinking coffee.",
+    "I need juice.",
     "I need coffee.",
-    "I'm drinking coffee."
+    "I need beer."
    ],
    "answer": "I need coffee.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
@@ -2016,6 +2201,24 @@
     "kavu"
    ],
    "answer": "kavu",
+   "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
+  },
+  {
+   "points": [
+    "ec03.have-need",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s7",
+   "id": "ec03.s7.which",
+   "kind": "pickSentence",
+   "en": "I need coffee.",
+   "options": [
+    "Pijem kavu.",
+    "Pijem kava.",
+    "Trebam kava.",
+    "Trebam kavu."
+   ],
+   "answer": "Trebam kavu.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
   },
   {
@@ -2146,10 +2349,29 @@
    "prompt": "Ivan ima knjigu.",
    "options": [
     "Ivan has a book.",
-    "I'm reading a book.",
-    "Ivan has a letter."
+    "Ivan needs a letter.",
+    "Ivan has a letter.",
+    "Ivan needs a book."
    ],
    "answer": "Ivan has a book.",
+   "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
+  },
+  {
+   "points": [
+    "ec03.have-need",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s11",
+   "id": "ec03.s11.which",
+   "kind": "pickSentence",
+   "en": "Ivan has a book.",
+   "options": [
+    "Ivan treba knjiga.",
+    "Ivan ima knjiga.",
+    "Ivan ima knjigu.",
+    "Ivan treba knjigu."
+   ],
+   "answer": "Ivan ima knjigu.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
   },
   {
@@ -2277,11 +2499,29 @@
    "kind": "meaning",
    "prompt": "Gledam televiziju.",
    "options": [
-    "Dad is watching TV.",
+    "We're watching TV.",
     "She's watching TV.",
     "I'm watching TV."
    ],
    "answer": "I'm watching TV.",
+   "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
+  },
+  {
+   "points": [
+    "ec03.have-need",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s33",
+   "id": "ec03.s33.which",
+   "kind": "pickSentence",
+   "en": "I'm watching TV.",
+   "options": [
+    "Gledam televiziju.",
+    "Gledam televizija.",
+    "Čitam televizija.",
+    "Čitam televiziju."
+   ],
+   "answer": "Gledam televiziju.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
   },
   {
@@ -2411,9 +2651,10 @@
    "kind": "meaning",
    "prompt": "Imam sestru.",
    "options": [
+    "I need a brother.",
+    "I have a brother.",
     "I have a sister.",
-    "I'm waiting for my sister.",
-    "She's waiting for my sister."
+    "I need a sister."
    ],
    "answer": "I have a sister.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
@@ -2433,6 +2674,24 @@
     "sestru"
    ],
    "answer": "sestru",
+   "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
+  },
+  {
+   "points": [
+    "ec03.have-need",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s34",
+   "id": "ec03.s34.which",
+   "kind": "pickSentence",
+   "en": "I have a sister.",
+   "options": [
+    "Imam sestra.",
+    "Čekam sestru.",
+    "Imam sestru.",
+    "Čekam sestra."
+   ],
+   "answer": "Imam sestru.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
   },
   {
@@ -2562,11 +2821,29 @@
    "kind": "meaning",
    "prompt": "Ana gleda televiziju.",
    "options": [
-    "I'm watching TV.",
-    "We're watching TV.",
+    "Ana is looking for a TV.",
+    "Ana is on TV.",
     "Ana is watching TV."
    ],
    "answer": "Ana is watching TV.",
+   "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
+  },
+  {
+   "points": [
+    "ec03.have-need",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s6",
+   "id": "ec03.s6.which",
+   "kind": "pickSentence",
+   "en": "Ana is watching TV.",
+   "options": [
+    "Ana gledam televiziju.",
+    "Ana gleda televiziju.",
+    "Tata gledam televiziju.",
+    "Tata gleda televiziju."
+   ],
+   "answer": "Ana gleda televiziju.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
   },
   {
@@ -2662,7 +2939,7 @@
    "prompt": "Goran treba vodu.",
    "options": [
     "Goran needs water.",
-    "Luka needs water.",
+    "Goran needs coffee.",
     "Goran needs milk."
    ],
    "answer": "Goran needs water.",
@@ -2683,6 +2960,24 @@
     "vodu"
    ],
    "answer": "vodu",
+   "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
+  },
+  {
+   "points": [
+    "ec03.have-need",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s35",
+   "id": "ec03.s35.which",
+   "kind": "pickSentence",
+   "en": "Goran needs water.",
+   "options": [
+    "Goran ima vodu.",
+    "Goran ima voda.",
+    "Goran treba vodu.",
+    "Goran treba voda."
+   ],
+   "answer": "Goran treba vodu.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
   },
   {
@@ -2817,9 +3112,10 @@
    "kind": "meaning",
    "prompt": "Ivan čeka baku.",
    "options": [
-    "Ivan is waiting for Ines.",
-    "Ivan is looking for his grandma.",
-    "Ivan is waiting for his grandma."
+    "Ivan is waiting for his grandma.",
+    "Ivan is looking for Ana.",
+    "Ivan is waiting for Ana.",
+    "Ivan is looking for his grandma."
    ],
    "answer": "Ivan is waiting for his grandma.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
@@ -2840,6 +3136,25 @@
     "baku"
    ],
    "answer": "baku",
+   "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
+  },
+  {
+   "points": [
+    "ec03.no-prep",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s8",
+   "note": "No word for *his*: with family it's clear whose grandma.",
+   "id": "ec03.s8.which",
+   "kind": "pickSentence",
+   "en": "Ivan is waiting for his grandma.",
+   "options": [
+    "Ivan traži baka.",
+    "Ivan čeka baka.",
+    "Ivan čeka baku.",
+    "Ivan traži baku."
+   ],
+   "answer": "Ivan čeka baku.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
   },
   {
@@ -2980,9 +3295,10 @@
    "kind": "meaning",
    "prompt": "Tražim knjigu.",
    "options": [
-    "She's looking for the letter.",
+    "I'm looking for the letter.",
+    "She's looking for the book.",
     "I'm looking for the book.",
-    "She's looking for the book."
+    "She's looking for the letter."
    ],
    "answer": "I'm looking for the book.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
@@ -3002,6 +3318,24 @@
     "knjigu"
    ],
    "answer": "knjigu",
+   "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
+  },
+  {
+   "points": [
+    "ec03.no-prep",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s36",
+   "id": "ec03.s36.which",
+   "kind": "pickSentence",
+   "en": "I'm looking for the book.",
+   "options": [
+    "Tražim knjigu.",
+    "Čitam knjiga.",
+    "Čitam knjigu.",
+    "Tražim knjiga."
+   ],
+   "answer": "Tražim knjigu.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
   },
   {
@@ -3131,11 +3465,30 @@
    "kind": "meaning",
    "prompt": "Slušam pjesmu.",
    "options": [
-    "She's listening to a song.",
+    "I'm looking for a song.",
     "I'm listening to a song.",
-    "She's looking for a song."
+    "She's looking for a song.",
+    "She's listening to a song."
    ],
    "answer": "I'm listening to a song.",
+   "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
+  },
+  {
+   "points": [
+    "ec03.no-prep",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s9",
+   "id": "ec03.s9.which",
+   "kind": "pickSentence",
+   "en": "I'm listening to a song.",
+   "options": [
+    "Slušam pjesmu.",
+    "Čekam pjesma.",
+    "Čekam pjesmu.",
+    "Slušam pjesma."
+   ],
+   "answer": "Slušam pjesmu.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
   },
   {
@@ -3262,11 +3615,30 @@
    "kind": "meaning",
    "prompt": "Goran traži knjigu.",
    "options": [
-    "Goran is looking for the book.",
     "Goran is listening to the book.",
-    "Goran is looking for the letter."
+    "Goran is looking for the book.",
+    "Goran is looking for the letter.",
+    "Goran is listening to the letter."
    ],
    "answer": "Goran is looking for the book.",
+   "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
+  },
+  {
+   "points": [
+    "ec03.no-prep",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s10",
+   "id": "ec03.s10.which",
+   "kind": "pickSentence",
+   "en": "Goran is looking for the book.",
+   "options": [
+    "Goran čeka knjigu.",
+    "Goran čeka knjiga.",
+    "Goran traži knjiga.",
+    "Goran traži knjigu."
+   ],
+   "answer": "Goran traži knjigu.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
   },
   {
@@ -3360,7 +3732,7 @@
    "kind": "meaning",
    "prompt": "Goran čeka tatu.",
    "options": [
-    "Luka is waiting for his dad.",
+    "Goran is listening to his dad.",
     "Goran is waiting for his dad.",
     "Goran is looking for his dad."
    ],
@@ -3382,6 +3754,24 @@
     "tatu"
    ],
    "answer": "tatu",
+   "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
+  },
+  {
+   "points": [
+    "ec03.no-prep",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s26",
+   "id": "ec03.s26.which",
+   "kind": "pickSentence",
+   "en": "Goran is waiting for his dad.",
+   "options": [
+    "Goran čeka tatu.",
+    "Goran čeka tata.",
+    "Goran traži tatu.",
+    "Goran traži tata."
+   ],
+   "answer": "Goran čeka tatu.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
   },
   {
@@ -3517,11 +3907,30 @@
    "kind": "meaning",
    "prompt": "Čekam sestru.",
    "options": [
-    "I'm waiting for my aunt.",
+    "She's waiting for my sister.",
+    "She's waiting for my aunt.",
     "I'm waiting for my sister.",
-    "She's waiting for my sister."
+    "I'm waiting for my aunt."
    ],
    "answer": "I'm waiting for my sister.",
+   "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
+  },
+  {
+   "points": [
+    "ec03.no-prep",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s37",
+   "id": "ec03.s37.which",
+   "kind": "pickSentence",
+   "en": "I'm waiting for my sister.",
+   "options": [
+    "Imam sestru.",
+    "Imam sestra.",
+    "Čekam sestra.",
+    "Čekam sestru."
+   ],
+   "answer": "Čekam sestru.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
   },
   {
@@ -3654,9 +4063,10 @@
    "kind": "meaning",
    "prompt": "Ivan čeka Anu.",
    "options": [
-    "Ana is waiting for Ivan.",
-    "Ana is listening to Ivan.",
-    "Ivan is waiting for Ana."
+    "Ana is looking for Ivan.",
+    "Ivan is waiting for Ana.",
+    "Ivan is looking for Ana.",
+    "Ana is waiting for Ivan."
    ],
    "answer": "Ivan is waiting for Ana.",
    "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
@@ -3693,6 +4103,24 @@
     "Ana"
    ],
    "answer": "Anu",
+   "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
+  },
+  {
+   "points": [
+    "ec03.names",
+    "ec03.no-prep"
+   ],
+   "sentence": "ec03.s13",
+   "id": "ec03.s13.which",
+   "kind": "pickSentence",
+   "en": "Ivan is waiting for Ana.",
+   "options": [
+    "Ivan traži Anu.",
+    "Ivan čeka Anu.",
+    "Ivan čeka Ana.",
+    "Ivan traži Ana."
+   ],
+   "answer": "Ivan čeka Anu.",
    "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
   },
   {
@@ -3824,9 +4252,10 @@
    "kind": "meaning",
    "prompt": "Goran sluša Ivanu.",
    "options": [
-    "Goran is listening to Ivana.",
     "Goran is waiting for Ivana.",
-    "Ivana is listening to Goran."
+    "Goran is listening to Ivana.",
+    "Ivana is listening to Goran.",
+    "Ivana is waiting for Goran."
    ],
    "answer": "Goran is listening to Ivana.",
    "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
@@ -3846,6 +4275,24 @@
     "Ivana"
    ],
    "answer": "Ivanu",
+   "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
+  },
+  {
+   "points": [
+    "ec03.names",
+    "ec03.no-prep"
+   ],
+   "sentence": "ec03.s14",
+   "id": "ec03.s14.which",
+   "kind": "pickSentence",
+   "en": "Goran is listening to Ivana.",
+   "options": [
+    "Goran sluša Ivana.",
+    "Goran čeka Ivanu.",
+    "Goran sluša Ivanu.",
+    "Goran čeka Ivana."
+   ],
+   "answer": "Goran sluša Ivanu.",
    "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
   },
   {
@@ -3977,9 +4424,10 @@
    "kind": "meaning",
    "prompt": "Ana traži Luku.",
    "options": [
-    "Ana is looking for Luka.",
+    "Luka is listening to Ana.",
     "Luka is looking for Ana.",
-    "Luka is waiting for Ana."
+    "Ana is looking for Luka.",
+    "Ana is listening to Luka."
    ],
    "answer": "Ana is looking for Luka.",
    "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
@@ -3999,6 +4447,24 @@
     "Luka"
    ],
    "answer": "Luku",
+   "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
+  },
+  {
+   "points": [
+    "ec03.names",
+    "ec03.no-prep"
+   ],
+   "sentence": "ec03.s15",
+   "id": "ec03.s15.which",
+   "kind": "pickSentence",
+   "en": "Ana is looking for Luka.",
+   "options": [
+    "Ana čeka Luku.",
+    "Ana traži Luku.",
+    "Ana čeka Luka.",
+    "Ana traži Luka."
+   ],
+   "answer": "Ana traži Luku.",
    "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
   },
   {
@@ -4130,9 +4596,10 @@
    "kind": "meaning",
    "prompt": "Ivan čeka Ines.",
    "options": [
-    "Ines is waiting for Ivan.",
     "Ivan is listening to Ines.",
-    "Ivan is waiting for Ines."
+    "Ines is listening to Ivan.",
+    "Ivan is waiting for Ines.",
+    "Ines is waiting for Ivan."
    ],
    "answer": "Ivan is waiting for Ines.",
    "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
@@ -4152,6 +4619,24 @@
     "Ines"
    ],
    "answer": "Ines",
+   "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
+  },
+  {
+   "points": [
+    "ec03.names",
+    "ec03.no-prep"
+   ],
+   "sentence": "ec03.s16",
+   "id": "ec03.s16.which",
+   "kind": "pickSentence",
+   "en": "Ivan is waiting for Ines.",
+   "options": [
+    "Ivan čeka Ines.",
+    "Ivan čeka Inesu.",
+    "Ivan traži Ines.",
+    "Ivan traži Inesu."
+   ],
+   "answer": "Ivan čeka Ines.",
    "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
   },
   {
@@ -4266,9 +4751,10 @@
    "kind": "meaning",
    "prompt": "Ana sluša mamu.",
    "options": [
-    "Ana is listening to Dad.",
+    "Ana is looking for Mom.",
+    "Mom is listening to Ana.",
     "Ana is listening to Mom.",
-    "Mom is listening to Ana."
+    "Mom is looking for Ana."
    ],
    "answer": "Ana is listening to Mom.",
    "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
@@ -4288,6 +4774,24 @@
     "mama"
    ],
    "answer": "mamu",
+   "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
+  },
+  {
+   "points": [
+    "ec03.names",
+    "ec03.no-prep"
+   ],
+   "sentence": "ec03.s24",
+   "id": "ec03.s24.which",
+   "kind": "pickSentence",
+   "en": "Ana is listening to Mom.",
+   "options": [
+    "Ana čeka mama.",
+    "Ana čeka mamu.",
+    "Ana sluša mamu.",
+    "Ana sluša mama."
+   ],
+   "answer": "Ana sluša mamu.",
    "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
   },
   {
@@ -4420,9 +4924,10 @@
    "kind": "meaning",
    "prompt": "Anu čeka Ivan.",
    "options": [
-    "Ana is listening to Ivan.",
+    "Ana is looking for Ivan.",
+    "Ana is waiting for Ivan.",
     "Ivan is waiting for Ana.",
-    "Ana is waiting for Ivan."
+    "Ivan is looking for Ana."
    ],
    "answer": "Ivan is waiting for Ana.",
    "explain": "An**u** is the object, so Ivan is the one waiting, wherever Anu stands."
@@ -4444,6 +4949,25 @@
    ],
    "answer": "Ivan",
    "explain": "An**u** is the object, so Ivan is the one waiting."
+  },
+  {
+   "points": [
+    "ec03.names",
+    "ec03.no-prep"
+   ],
+   "sentence": "ec03.s28",
+   "bite": 2,
+   "id": "ec03.s28.which",
+   "kind": "pickSentence",
+   "en": "Ivan is waiting for Ana.",
+   "options": [
+    "Ana traži Ivan.",
+    "Anu traži Ivan.",
+    "Anu čeka Ivan.",
+    "Ana čeka Ivan."
+   ],
+   "answer": "Anu čeka Ivan.",
+   "explain": "An**u** is the object, so Ivan is the one waiting, wherever Anu stands."
   },
   {
    "points": [
@@ -4530,9 +5054,10 @@
    "kind": "meaning",
    "prompt": "Mamu sluša Ana.",
    "options": [
-    "Ana is listening to Mom.",
+    "Mom is looking for Ana.",
     "Mom is listening to Ana.",
-    "Mom is looking for Ana."
+    "Ana is listening to Mom.",
+    "Ana is looking for Mom."
    ],
    "answer": "Ana is listening to Mom.",
    "explain": "Mam**u** is the object: Ana listens to Mom."
@@ -4554,6 +5079,25 @@
    ],
    "answer": "Ana",
    "explain": "Mam**u** has the -u, so Mom is being listened to."
+  },
+  {
+   "points": [
+    "ec03.names",
+    "ec03.no-prep"
+   ],
+   "sentence": "ec03.s29",
+   "bite": 2,
+   "id": "ec03.s29.which",
+   "kind": "pickSentence",
+   "en": "Ana is listening to Mom.",
+   "options": [
+    "Mama čeka Ana.",
+    "Mama sluša Ana.",
+    "Mamu čeka Ana.",
+    "Mamu sluša Ana."
+   ],
+   "answer": "Mamu sluša Ana.",
+   "explain": "Mam**u** is the object: Ana listens to Mom."
   },
   {
    "points": [
@@ -4640,8 +5184,9 @@
    "kind": "meaning",
    "prompt": "Ivanu traži Goran.",
    "options": [
-    "Ivana is looking for Goran.",
     "Goran is listening to Ivana.",
+    "Ivana is looking for Goran.",
+    "Ivana is listening to Goran.",
     "Goran is looking for Ivana."
    ],
    "answer": "Goran is looking for Ivana.",
@@ -4664,6 +5209,25 @@
    ],
    "answer": "Goran",
    "explain": "Ivan**u** is the object: Goran does the looking."
+  },
+  {
+   "points": [
+    "ec03.names",
+    "ec03.no-prep"
+   ],
+   "sentence": "ec03.s38",
+   "bite": 2,
+   "id": "ec03.s38.which",
+   "kind": "pickSentence",
+   "en": "Goran is looking for Ivana.",
+   "options": [
+    "Ivanu traži Goran.",
+    "Ivana traži Goran.",
+    "Ivanu čeka Goran.",
+    "Ivana čeka Goran."
+   ],
+   "answer": "Ivanu traži Goran.",
+   "explain": "Ivan**u** is the object: Goran is the one looking."
   },
   {
    "points": [
@@ -4748,8 +5312,8 @@
    "kind": "meaning",
    "prompt": "Što Ana radi?",
    "options": [
-    "What are you reading?",
-    "What are you writing?",
+    "What is Ana drinking?",
+    "What is Ana watching?",
     "What is Ana doing?"
    ],
    "answer": "What is Ana doing?",
@@ -4787,6 +5351,22 @@
     "radi"
    ],
    "answer": "radi",
+   "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
+  },
+  {
+   "points": [
+    "ec03.sto"
+   ],
+   "sentence": "ec03.s17",
+   "id": "ec03.s17.which",
+   "kind": "pickSentence",
+   "en": "What is Ana doing?",
+   "options": [
+    "Što Ana radiš?",
+    "Što Ana radi?",
+    "Što Ana radim?"
+   ],
+   "answer": "Što Ana radi?",
    "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
   },
   {
@@ -4915,7 +5495,7 @@
    "prompt": "Što Ivan pije?",
    "options": [
     "What is Ivan drinking?",
-    "What are you drinking?",
+    "Who is Ivan waiting for?",
     "What is Ivan eating?"
    ],
    "answer": "What is Ivan drinking?",
@@ -4936,6 +5516,22 @@
    ],
    "answer": "Vodu.",
    "explain": "The answer is still the object: vod**u**."
+  },
+  {
+   "points": [
+    "ec03.sto"
+   ],
+   "sentence": "ec03.s39",
+   "id": "ec03.s39.which",
+   "kind": "pickSentence",
+   "en": "What is Ivan drinking?",
+   "options": [
+    "Što Ivan jede?",
+    "Što Ivan pijem?",
+    "Što Ivan pije?"
+   ],
+   "answer": "Što Ivan pije?",
+   "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
   },
   {
    "points": [
@@ -5028,9 +5624,25 @@
    "options": [
     "What is Goran drinking?",
     "What is Goran eating?",
-    "What is Goran watching?"
+    "What is Goran cooking?"
    ],
    "answer": "What is Goran eating?",
+   "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
+  },
+  {
+   "points": [
+    "ec03.sto"
+   ],
+   "sentence": "ec03.s40",
+   "id": "ec03.s40.which",
+   "kind": "pickSentence",
+   "en": "What is Goran eating?",
+   "options": [
+    "Što Goran gleda?",
+    "Što Goran jedem?",
+    "Što Goran jede?"
+   ],
+   "answer": "Što Goran jede?",
    "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
   },
   {
@@ -5125,7 +5737,8 @@
    "options": [
     "What are you doing?",
     "What is she doing?",
-    "What is Ana doing?"
+    "What are you reading?",
+    "What is she reading?"
    ],
    "answer": "What are you doing?",
    "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
@@ -5163,6 +5776,23 @@
     "radim"
    ],
    "answer": "radiš",
+   "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
+  },
+  {
+   "points": [
+    "ec03.sto"
+   ],
+   "sentence": "ec03.s19",
+   "bite": 2,
+   "id": "ec03.s19.which",
+   "kind": "pickSentence",
+   "en": "What are you doing?",
+   "options": [
+    "Što radiš?",
+    "Što radi?",
+    "Što radim?"
+   ],
+   "answer": "Što radiš?",
    "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
   },
   {
@@ -5296,8 +5926,9 @@
    "prompt": "Što čitaš?",
    "options": [
     "What are you reading?",
+    "What is he reading?",
     "What is he writing?",
-    "What is he reading?"
+    "What are you writing?"
    ],
    "answer": "What are you reading?",
    "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
@@ -5318,6 +5949,23 @@
     "čitaš"
    ],
    "answer": "čitaš",
+   "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
+  },
+  {
+   "points": [
+    "ec03.sto"
+   ],
+   "sentence": "ec03.s41",
+   "bite": 2,
+   "id": "ec03.s41.which",
+   "kind": "pickSentence",
+   "en": "What are you reading?",
+   "options": [
+    "Što čita?",
+    "Što čitaš?",
+    "Što čitam?"
+   ],
+   "answer": "Što čitaš?",
    "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
   },
   {
@@ -5447,9 +6095,10 @@
    "kind": "meaning",
    "prompt": "Što piješ?",
    "options": [
-    "What is Ivan drinking?",
+    "What is she drinking?",
     "What are you drinking?",
-    "What is she drinking?"
+    "What are you doing?",
+    "What is she doing?"
    ],
    "answer": "What are you drinking?",
    "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
@@ -5470,6 +6119,23 @@
     "pijem"
    ],
    "answer": "piješ",
+   "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
+  },
+  {
+   "points": [
+    "ec03.sto"
+   ],
+   "sentence": "ec03.s42",
+   "bite": 2,
+   "id": "ec03.s42.which",
+   "kind": "pickSentence",
+   "en": "What are you drinking?",
+   "options": [
+    "Što piješ?",
+    "Što pije?",
+    "Što pijem?"
+   ],
+   "answer": "Što piješ?",
    "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
   },
   {
@@ -5599,9 +6265,10 @@
    "kind": "meaning",
    "prompt": "Mama kuha večeru.",
    "options": [
+    "Mom is eating supper.",
     "Mom is cooking lunch.",
-    "Mom is cooking supper.",
-    "Mom is eating lunch."
+    "Mom is eating lunch.",
+    "Mom is cooking supper."
    ],
    "answer": "Mom is cooking supper.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
@@ -5621,6 +6288,24 @@
     "večera"
    ],
    "answer": "večeru",
+   "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s21",
+   "extra": true,
+   "id": "ec03.s21.which",
+   "kind": "pickSentence",
+   "en": "Mom is cooking supper.",
+   "options": [
+    "Mama kuha večeru.",
+    "Mama uči večeru.",
+    "Mama kuha večera.",
+    "Mama uči večera."
+   ],
+   "answer": "Mama kuha večeru.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
   },
   {
@@ -5753,10 +6438,29 @@
    "prompt": "Jedem večeru.",
    "options": [
     "I'm eating supper.",
-    "She's eating lunch.",
-    "She's eating supper."
+    "I'm eating lunch.",
+    "She's eating supper.",
+    "She's eating lunch."
    ],
    "answer": "I'm eating supper.",
+   "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s4",
+   "extra": true,
+   "id": "ec03.s4.which",
+   "kind": "pickSentence",
+   "en": "I'm eating supper.",
+   "options": [
+    "Jedem večeru.",
+    "Pijem večeru.",
+    "Jedem večera.",
+    "Pijem večera."
+   ],
+   "answer": "Jedem večeru.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
   },
   {
@@ -5884,10 +6588,28 @@
    "prompt": "Goran jede pizzu.",
    "options": [
     "Goran is eating a pizza.",
-    "Goran is eating a salad.",
-    "Goran is cooking a salad."
+    "Goran is cooking a pizza.",
+    "Goran is buying a pizza."
    ],
    "answer": "Goran is eating a pizza.",
+   "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s12",
+   "extra": true,
+   "id": "ec03.s12.which",
+   "kind": "pickSentence",
+   "en": "Goran is eating a pizza.",
+   "options": [
+    "Goran jede pizzu.",
+    "Goran pije pizzu.",
+    "Goran pije pizza.",
+    "Goran jede pizza."
+   ],
+   "answer": "Goran jede pizzu.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
   },
   {
@@ -6016,10 +6738,29 @@
    "prompt": "Teta kuha ribu.",
    "options": [
     "My aunt is cooking meat.",
-    "My aunt is cooking fish.",
-    "My aunt is eating fish."
+    "My aunt is eating fish.",
+    "My aunt is eating meat.",
+    "My aunt is cooking fish."
    ],
    "answer": "My aunt is cooking fish.",
+   "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
+  },
+  {
+   "points": [
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s25",
+   "extra": true,
+   "id": "ec03.s25.which",
+   "kind": "pickSentence",
+   "en": "My aunt is cooking fish.",
+   "options": [
+    "Teta kuha riba.",
+    "Teta uči riba.",
+    "Teta kuha ribu.",
+    "Teta uči ribu."
+   ],
+   "answer": "Teta kuha ribu.",
    "explain": "What you read, drink or cook is the object, and there a noun in -a ends in -u: knjiga → knjigu."
   },
   {
@@ -6150,11 +6891,30 @@
    "kind": "meaning",
    "prompt": "Gleda televiziju.",
    "options": [
-    "Dad is watching TV.",
+    "We're watching TV.",
     "I'm watching TV.",
     "She's watching TV."
    ],
    "answer": "She's watching TV.",
+   "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
+  },
+  {
+   "points": [
+    "ec03.have-need",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s18",
+   "extra": true,
+   "id": "ec03.s18.which",
+   "kind": "pickSentence",
+   "en": "She's watching TV.",
+   "options": [
+    "Čita televiziju.",
+    "Gleda televizija.",
+    "Gleda televiziju.",
+    "Čita televizija."
+   ],
+   "answer": "Gleda televiziju.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
   },
   {
@@ -6256,9 +7016,10 @@
    "kind": "meaning",
    "prompt": "Ivana traži vodu.",
    "options": [
-    "Ivana is looking for water.",
     "Ivana is looking for coffee.",
-    "Ivana is waiting for coffee."
+    "Ivana is listening to coffee.",
+    "Ivana is looking for water.",
+    "Ivana is listening to water."
    ],
    "answer": "Ivana is looking for water.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
@@ -6279,6 +7040,25 @@
     "voda"
    ],
    "answer": "vodu",
+   "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
+  },
+  {
+   "points": [
+    "ec03.no-prep",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s27",
+   "extra": true,
+   "id": "ec03.s27.which",
+   "kind": "pickSentence",
+   "en": "Ivana is looking for water.",
+   "options": [
+    "Ivana traži vodu.",
+    "Ivana čeka voda.",
+    "Ivana traži voda.",
+    "Ivana čeka vodu."
+   ],
+   "answer": "Ivana traži vodu.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
   },
   {
@@ -6418,11 +7198,30 @@
    "kind": "meaning",
    "prompt": "Trebam čašu.",
    "options": [
-    "I need coffee.",
-    "I need beer.",
+    "I need a cup.",
+    "I need a mug.",
     "I need a glass."
    ],
    "answer": "I need a glass.",
+   "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
+  },
+  {
+   "points": [
+    "ec03.have-need",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s43",
+   "extra": true,
+   "id": "ec03.s43.which",
+   "kind": "pickSentence",
+   "en": "I need a glass.",
+   "options": [
+    "Trebam čašu.",
+    "Imam čaša.",
+    "Trebam čaša.",
+    "Imam čašu."
+   ],
+   "answer": "Trebam čašu.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
   },
   {
@@ -6560,8 +7359,9 @@
    "prompt": "Mama traži šalicu.",
    "options": [
     "Mom is looking for a cup.",
-    "Mom is waiting for a cup.",
-    "Mom is looking for a glass."
+    "Mom is waiting for a glass.",
+    "Mom is looking for a glass.",
+    "Mom is waiting for a cup."
    ],
    "answer": "Mom is looking for a cup.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
@@ -6582,6 +7382,25 @@
     "šalicu"
    ],
    "answer": "šalicu",
+   "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
+  },
+  {
+   "points": [
+    "ec03.no-prep",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s44",
+   "extra": true,
+   "id": "ec03.s44.which",
+   "kind": "pickSentence",
+   "en": "Mom is looking for a cup.",
+   "options": [
+    "Mama traži šalicu.",
+    "Mama čeka šalicu.",
+    "Mama traži šalica.",
+    "Mama čeka šalica."
+   ],
+   "answer": "Mama traži šalicu.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
   },
   {
@@ -6721,7 +7540,7 @@
    "kind": "meaning",
    "prompt": "Tata gleda televiziju.",
    "options": [
-    "I'm watching TV.",
+    "Mom is watching TV.",
     "Dad is watching TV.",
     "Grandma is watching TV."
    ],
@@ -6744,6 +7563,25 @@
     "Tatu"
    ],
    "answer": "Tata",
+   "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
+  },
+  {
+   "points": [
+    "ec03.have-need",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s45",
+   "extra": true,
+   "id": "ec03.s45.which",
+   "kind": "pickSentence",
+   "en": "Dad is watching TV.",
+   "options": [
+    "Tata čita televiziju.",
+    "Tatu gleda televiziju.",
+    "Tatu čita televiziju.",
+    "Tata gleda televiziju."
+   ],
+   "answer": "Tata gleda televiziju.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
   },
   {
@@ -6885,10 +7723,30 @@
    "prompt": "Baka sluša pjesmu.",
    "options": [
     "Mom is looking for a song.",
+    "Mom is listening to a song.",
     "Grandma is looking for a song.",
     "Grandma is listening to a song."
    ],
    "answer": "Grandma is listening to a song.",
+   "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
+  },
+  {
+   "points": [
+    "ec03.no-prep",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s46",
+   "extra": true,
+   "id": "ec03.s46.which",
+   "kind": "pickSentence",
+   "en": "Grandma is listening to a song.",
+   "options": [
+    "Baka sluša pjesma.",
+    "Baka sluša pjesmu.",
+    "Baka čeka pjesma.",
+    "Baka čeka pjesmu."
+   ],
+   "answer": "Baka sluša pjesmu.",
    "explain": "čekati, slušati and tražiti take the object directly, with no word for for or to: Čekam baku."
   },
   {
@@ -6989,6 +7847,7 @@
    "prompt": "Imam jabuku.",
    "options": [
     "I have a cake.",
+    "I need a cake.",
     "I need an apple.",
     "I have an apple."
    ],
@@ -7011,6 +7870,25 @@
     "jabuku"
    ],
    "answer": "jabuku",
+   "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
+  },
+  {
+   "points": [
+    "ec03.have-need",
+    "ec03.a-u"
+   ],
+   "sentence": "ec03.s47",
+   "extra": true,
+   "id": "ec03.s47.which",
+   "kind": "pickSentence",
+   "en": "I have an apple.",
+   "options": [
+    "Imam jabuka.",
+    "Imam jabuku.",
+    "Trebam jabuku.",
+    "Trebam jabuka."
+   ],
+   "answer": "Imam jabuku.",
    "explain": "imati, trebati and gledati take an object too: Imam knjigu. Trebam kavu. Gledam televiziju."
   },
   {
@@ -7148,9 +8026,10 @@
    "kind": "meaning",
    "prompt": "Sestra čeka Luku.",
    "options": [
+    "My sister is looking for Luka.",
     "My sister is waiting for Luka.",
     "Luka is waiting for my sister.",
-    "My sister is looking for Luka."
+    "Luka is looking for my sister."
    ],
    "answer": "My sister is waiting for Luka.",
    "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
@@ -7171,6 +8050,25 @@
     "Luku"
    ],
    "answer": "Luku",
+   "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
+  },
+  {
+   "points": [
+    "ec03.names",
+    "ec03.no-prep"
+   ],
+   "sentence": "ec03.s48",
+   "extra": true,
+   "id": "ec03.s48.which",
+   "kind": "pickSentence",
+   "en": "My sister is waiting for Luka.",
+   "options": [
+    "Sestra čeka Luku.",
+    "Sestra traži Luka.",
+    "Sestra traži Luku.",
+    "Sestra čeka Luka."
+   ],
+   "answer": "Sestra čeka Luku.",
    "explain": "Names in -a change like any noun: Ana → Anu, Luka → Luku. Look for the -u to see who is the object."
   },
   {
@@ -7313,11 +8211,32 @@
    "kind": "meaning",
    "prompt": "Sestru čeka Marko.",
    "options": [
-    "My sister is waiting for Marko.",
     "My sister is listening to Marko.",
-    "Marko is waiting for my sister."
+    "Marko is waiting for my sister.",
+    "Marko is listening to my sister.",
+    "My sister is waiting for Marko."
    ],
    "answer": "Marko is waiting for my sister.",
+   "explain": "Sestr**u** is the object: Marko is the one waiting."
+  },
+  {
+   "points": [
+    "ec03.names",
+    "ec03.no-prep"
+   ],
+   "sentence": "ec03.s49",
+   "bite": 2,
+   "extra": true,
+   "id": "ec03.s49.which",
+   "kind": "pickSentence",
+   "en": "Marko is waiting for my sister.",
+   "options": [
+    "Sestra čeka Marko.",
+    "Sestru čeka Marko.",
+    "Sestra traži Marko.",
+    "Sestru traži Marko."
+   ],
+   "answer": "Sestru čeka Marko.",
    "explain": "Sestr**u** is the object: Marko is the one waiting."
   },
   {
@@ -7425,6 +8344,24 @@
    ],
    "sentence": "ec03.s50",
    "extra": true,
+   "id": "ec03.s50.which",
+   "kind": "pickSentence",
+   "en": "What is Goran watching?",
+   "options": [
+    "Što Goran gledam?",
+    "Što Goran jede?",
+    "Što Goran gleda?"
+   ],
+   "answer": "Što Goran gleda?",
+   "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
+  },
+  {
+   "points": [
+    "ec03.sto",
+    "ec03.have-need"
+   ],
+   "sentence": "ec03.s50",
+   "extra": true,
    "id": "ec03.s50.build",
    "kind": "build",
    "en": "What is Goran watching?",
@@ -7520,8 +8457,8 @@
    "kind": "meaning",
    "prompt": "Što trebaš?",
    "options": [
-    "What are you reading?",
-    "What are you writing?",
+    "What do you have?",
+    "What do you see?",
     "What do you need?"
    ],
    "answer": "What do you need?",
@@ -7545,6 +8482,25 @@
     "treba"
    ],
    "answer": "trebaš",
+   "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
+  },
+  {
+   "points": [
+    "ec03.sto",
+    "ec03.have-need"
+   ],
+   "sentence": "ec03.s51",
+   "bite": 2,
+   "extra": true,
+   "id": "ec03.s51.which",
+   "kind": "pickSentence",
+   "en": "What do you need?",
+   "options": [
+    "Što trebaš?",
+    "Što treba?",
+    "Što trebam?"
+   ],
+   "answer": "Što trebaš?",
    "explain": "Put što first and leave the rest as it is: Što Ana radi? To a friend, the verb ends in -š: Što radiš?"
   },
   {
@@ -8408,6 +9364,7 @@
    "form": "televiziju",
    "lemma": "televizija",
    "en": "TV",
+   "stress": 5,
    "g": "f",
    "pic": "television",
    "group": "thing"
@@ -8630,7 +9587,11 @@
     "id": "ec03.story1",
     "hr": "Ana, što radiš?",
     "en": "Ana, what are you doing?",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "are you doing",
+     "answer": "radiš"
+    }
    },
    {
     "id": "ec03.story2",
@@ -8646,7 +9607,8 @@
      ],
      "answer": "Luka",
      "explain": "Čekam Luk**u**: Ana is waiting for Luka."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec03.story3",
@@ -8668,12 +9630,34 @@
     "id": "ec03.story4",
     "hr": "Što Fleka radi?",
     "en": "What is Fleka doing?",
-    "who": "ana"
+    "who": "ana",
+    "build": {
+     "tiles": [
+      "ribu",
+      "radi",
+      "radiš",
+      "što",
+      "Fleka"
+     ],
+     "accept": [
+      "što Fleka radi",
+      "što radi Fleka"
+     ]
+    }
    },
    {
     "id": "ec03.story5",
     "hr": "Fleka jede ribu.",
-    "en": "Fleka is eating the fish."
+    "en": "Fleka is eating the fish.",
+    "ending": {
+     "start": "Fleka jede",
+     "answer": "ribu.",
+     "options": [
+      "ribu.",
+      "juhu.",
+      "knjigu."
+     ]
+    }
    },
    {
     "id": "ec03.story6",
@@ -8691,6 +9675,48 @@
      "explain": "Fleka jede ribu. So there's soup for supper."
     }
    }
-  ]
+  ],
+  "scene": "ec03-scene",
+  "ending": "ec03-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Ana čeka",
+     "answer": "Luku",
+     "after": "."
+    },
+    {
+     "before": "Baka traži",
+     "answer": "ribu",
+     "after": "."
+    },
+    {
+     "before": "Ana čita",
+     "answer": "knjigu",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "knjigu",
+    "juhu",
+    "ribu",
+    "večeru",
+    "Luku"
+   ]
+  },
+  "order": {
+   "events": [
+    "Ana čita knjigu.",
+    "Baka traži ribu.",
+    "Fleka jede ribu.",
+    "Baka kuha juhu."
+   ],
+   "shown": [
+    "Baka traži ribu.",
+    "Ana čita knjigu.",
+    "Baka kuha juhu.",
+    "Fleka jede ribu."
+   ]
+  }
  }
 }

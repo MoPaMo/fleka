@@ -9,11 +9,11 @@
   {
    "id": "ec27.hurt",
    "title": "My head hurts: Boli me glava",
-   "rule": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno.",
+   "rule": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno.",
    "teach": [
     {
      "text": [
-      "In Croatian, *the head hurts me*. The person is the object, so you need **me, te, ga, ju**:"
+      "In Croatian, *the head hurts me*. The body part is the subject, and the person is the object, in the accusative: **me, te, ga, ju**. The verb usually comes first:"
      ],
      "table": [
       [
@@ -38,7 +38,7 @@
     },
     {
      "text": [
-      "With a name, use its object form. It usually comes first: **Anu** boli glava."
+      "A name stands in the accusative too, and it usually comes first: **Anu** boli glava. Ana has a headache."
      ],
      "question": {
       "prompt": "*Grandma's leg hurts.* ___ boli noga.",
@@ -47,7 +47,7 @@
        "Baki"
       ],
       "answer": "Baku",
-      "explain": "Object: bak**u**. *Baki* is for feelings, as in Baki je hladno."
+      "explain": "Grandma is the object, so it's the accusative: bak**u**. *Baki* is DL, for feelings, as in Baki je hladno."
      },
      "bite": 2
     },
@@ -76,7 +76,7 @@
    "teach": [
     {
      "text": [
-      "If more than one thing hurts, the verb is **bole**:"
+      "The verb goes with the body part, not with the person. If several parts hurt, you need its *they* form, **bole**:"
      ],
      "table": [
       [
@@ -101,7 +101,7 @@
     },
     {
      "text": [
-      "One ear is **uho**, two are **uši**. Eyes are **oči**. Both are feminine when there are two: velik**e** uši, lijep**e** oči."
+      "Eyes and ears have special plurals: **oči** are eyes, **uši** are ears (one ear is **uho**). Both are feminine, so the adjective ends in **-e**: velik**e** uši, lijep**e** oči."
      ],
      "question": {
       "prompt": "Moje oči su ___.",
@@ -117,7 +117,7 @@
     },
     {
      "text": [
-      "**leđa** and **usta** (mouth) take -a like jezera: Fleka ima velik**a** usta."
+      "**leđa** (back) and **usta** (mouth) are always plural, like vrata. They're neuter, so the adjective ends in **-a**: Fleka ima velik**a** usta."
      ],
      "question": {
       "prompt": "*His mouth is big.* Njegova usta ___.",
@@ -140,7 +140,7 @@
    "teach": [
     {
      "text": [
-      "Who hurt whom? The head did it, so the verb copies the head, not you:"
+      "In the past, the verb copies the subject. That's the body part, not you:"
      ],
      "table": [
       [
@@ -168,7 +168,7 @@
     },
     {
      "text": [
-      "Several parts take **su**, and the helper goes before me:"
+      "For several parts, the helper is **su**. It goes before me, te and the others, since only je goes last:"
      ],
      "table": [
       [
@@ -197,11 +197,11 @@
   {
    "id": "ec27.my-hair",
    "title": "Your hair is wet: Kosa ti je mokra",
-   "rule": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava.",
+   "rule": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava.",
    "teach": [
     {
      "text": [
-      "*Your hair is wet*. You could say **Tvoja kosa je mokra**. But Croatians mostly take the little words for *to whom*:"
+      "For how a part of you is **right now**, Croatians mostly don't say *my* or *your*. They use DL, *to me* or *to you*. **Tvoja kosa je mokra** isn't wrong, but this is what you'll hear:"
      ],
      "table": [
       [
@@ -225,7 +225,7 @@
     },
     {
      "text": [
-      "What you're wearing counts as a part of you: **Majica ti je prljava.** Your T-shirt is dirty."
+      "It's the same with clothes you're wearing: **Majica ti je prljava.** Your T-shirt is dirty."
      ],
      "question": {
       "prompt": "*My shoes are wet.* Cipele ___ mokre.",
@@ -248,7 +248,7 @@
    "teach": [
     {
      "text": [
-      "Long hair and blue eyes don't change by tomorrow. For these, Croatian uses *have*, like English:"
+      "For how someone **always** looks, use **imati**, *have*, just like in English. What they have is the object, in the accusative:"
      ],
      "table": [
       [
@@ -653,6 +653,28 @@
    "hr": "Psu su noge mokre.",
    "en": "The dog's legs are wet.",
    "taps": "|psu|noge|su|mokre"
+  },
+  {
+   "id": "ec27.s49",
+   "hr": "Ne idem na posao jer me boli glava.",
+   "en": "I'm not going to work because I have a headache.",
+   "taps": "|ne|idem|na|posao|jer|me|||boli+glava"
+  },
+  {
+   "id": "ec27.s50",
+   "hr": "Boljela me je glava, ali sam radio.",
+   "en": "I had a headache, but I worked. (a man speaking)",
+   "senses": {
+    "je": "je³",
+    "sam": "sam³"
+   },
+   "taps": "me|je³||boljela+glava|ali||radio|||"
+  },
+  {
+   "id": "ec27.s51",
+   "hr": "Fleka ima male noge, ali velike uši.",
+   "en": "Fleka has small legs but big ears.",
+   "taps": "|ima|male|noge|ali|velike|uši"
   }
  ],
  "exercises": [
@@ -665,12 +687,13 @@
    "kind": "meaning",
    "prompt": "Boli me glava.",
    "options": [
-    "My head is big.",
-    "Ana's head hurts.",
-    "My head hurts."
+    "My tooth is big.",
+    "My head hurts.",
+    "My tooth hurts.",
+    "My head is big."
    ],
    "answer": "My head hurts.",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -687,7 +710,24 @@
     "mi"
    ],
    "answer": "me",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s1",
+   "id": "ec27.s1.which",
+   "kind": "pickSentence",
+   "en": "My head hurts.",
+   "options": [
+    "Bole mi glava.",
+    "Bole me glava.",
+    "Boli mi glava.",
+    "Boli me glava."
+   ],
+   "answer": "Boli me glava.",
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -702,7 +742,7 @@
    "answers": [
     "Boli me glava."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -722,7 +762,7 @@
    "answers": [
     "Boli me glava."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -743,7 +783,7 @@
     "Boli me glava.",
     "Glava me boli."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -762,7 +802,7 @@
    "answers": [
     "Boli me glava."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -776,7 +816,7 @@
     "Boli me glava.",
     "Glava me boli."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -788,7 +828,7 @@
    "answers": [
     "Boli me glava."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -800,7 +840,7 @@
    "answers": [
     "Boli me glava"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -811,12 +851,12 @@
    "kind": "meaning",
    "prompt": "Boli me zub.",
    "options": [
-    "My hand hurts and I'm not reading.",
+    "My head hurts.",
     "My tooth hurts.",
-    "My hand hurts and I'm not writing."
+    "I'm at the dentist's."
    ],
    "answer": "My tooth hurts.",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -833,7 +873,24 @@
     "zubu"
    ],
    "answer": "zub",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s2",
+   "id": "ec27.s2.which",
+   "kind": "pickSentence",
+   "en": "My tooth hurts.",
+   "options": [
+    "Bole me zuba.",
+    "Boli me zuba.",
+    "Bole me zub.",
+    "Boli me zub."
+   ],
+   "answer": "Boli me zub.",
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -849,7 +906,7 @@
    "answers": [
     "Boli me zub."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -869,7 +926,7 @@
    "answers": [
     "Boli me zub."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -890,7 +947,7 @@
     "Boli me zub.",
     "Zub me boli."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -909,7 +966,7 @@
    "answers": [
     "Boli me zub."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -923,7 +980,7 @@
     "Boli me zub.",
     "Zub me boli."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -935,7 +992,7 @@
    "answers": [
     "Boli me zub."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -947,7 +1004,7 @@
    "answers": [
     "Boli me zub"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -958,12 +1015,12 @@
    "kind": "meaning",
    "prompt": "Boli me trbuh.",
    "options": [
-    "My hand hurts and I'm not writing.",
-    "My hand hurts and I'm not reading.",
+    "I'm hungry. (a man)",
+    "My head hurts.",
     "My stomach hurts."
    ],
    "answer": "My stomach hurts.",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -980,7 +1037,24 @@
     "Boli"
    ],
    "answer": "Boli",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s3",
+   "id": "ec27.s3.which",
+   "kind": "pickSentence",
+   "en": "My stomach hurts.",
+   "options": [
+    "Boli me zub.",
+    "Boli me trbuh.",
+    "Bole me zub.",
+    "Bole me trbuh."
+   ],
+   "answer": "Boli me trbuh.",
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -996,7 +1070,7 @@
    "answers": [
     "Boli me trbuh."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1016,7 +1090,7 @@
    "answers": [
     "Boli me trbuh."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1037,7 +1111,7 @@
     "Boli me trbuh.",
     "Trbuh me boli."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1056,7 +1130,7 @@
    "answers": [
     "Boli me trbuh."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1070,7 +1144,7 @@
     "Boli me trbuh.",
     "Trbuh me boli."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1082,7 +1156,7 @@
    "answers": [
     "Boli me trbuh."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1094,7 +1168,7 @@
    "answers": [
     "Boli me trbuh"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1110,7 +1184,7 @@
     "Grandma's knee hurts."
    ],
    "answer": "His knee hurts.",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1127,7 +1201,24 @@
     "mu"
    ],
    "answer": "ga",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s4",
+   "id": "ec27.s4.which",
+   "kind": "pickSentence",
+   "en": "His knee hurts.",
+   "options": [
+    "Bole ga koljeno.",
+    "Boli ga koljeno.",
+    "Boli mu koljeno.",
+    "Bole mu koljeno."
+   ],
+   "answer": "Boli ga koljeno.",
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1142,7 +1233,7 @@
    "answers": [
     "Boli ga koljeno."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1162,7 +1253,7 @@
    "answers": [
     "Boli ga koljeno."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1183,7 +1274,7 @@
     "Boli ga koljeno.",
     "Koljeno ga boli."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1202,7 +1293,7 @@
    "answers": [
     "Boli ga koljeno."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1216,7 +1307,7 @@
     "Boli ga koljeno.",
     "Koljeno ga boli."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1228,7 +1319,7 @@
    "answers": [
     "Boli ga koljeno."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1240,7 +1331,7 @@
    "answers": [
     "Boli ga koljeno"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1251,12 +1342,13 @@
    "kind": "meaning",
    "prompt": "Boli ju noga.",
    "options": [
-    "My hand hurts and I'm not writing.",
-    "My hand hurts and I'm not reading.",
+    "His leg hurts.",
+    "His arm hurts.",
+    "Her arm hurts.",
     "Her leg hurts."
    ],
    "answer": "Her leg hurts.",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1273,7 +1365,24 @@
     "ju"
    ],
    "answer": "ju",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s5",
+   "id": "ec27.s5.which",
+   "kind": "pickSentence",
+   "en": "Her leg hurts.",
+   "options": [
+    "Bole joj noga.",
+    "Boli joj noga.",
+    "Boli ju noga.",
+    "Bole ju noga."
+   ],
+   "answer": "Boli ju noga.",
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1289,7 +1398,7 @@
     "Boli ju noga.",
     "Boli je noga."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1310,7 +1419,7 @@
     "Boli ju noga.",
     "Boli je noga."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1332,7 +1441,7 @@
     "Boli je noga.",
     "Noga ju boli."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1351,7 +1460,7 @@
    "answers": [
     "Boli ju noga."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1364,9 +1473,10 @@
    "answers": [
     "Boli ju noga.",
     "Boli je noga.",
-    "Noga ju boli."
+    "Noga ju boli.",
+    "Noga je boli."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1378,7 +1488,7 @@
    "answers": [
     "Boli ju noga."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1390,7 +1500,7 @@
    "answers": [
     "Boli ju noga"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1401,12 +1511,13 @@
    "kind": "meaning",
    "prompt": "Boli li te glava?",
    "options": [
-    "My hands are cold.",
-    "Does your head hurt? (to a friend)",
-    "My hands are warm."
+    "Does your tooth hurt? (to a friend)",
+    "Does his head hurt?",
+    "Does his tooth hurt?",
+    "Does your head hurt? (to a friend)"
    ],
    "answer": "Does your head hurt? (to a friend)",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1423,7 +1534,24 @@
     "ti"
    ],
    "answer": "te",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s6",
+   "id": "ec27.s6.which",
+   "kind": "pickSentence",
+   "en": "Does your head hurt? (to a friend)",
+   "options": [
+    "Bole li ti glava?",
+    "Boli li te glava?",
+    "Bole li te glava?",
+    "Boli li ti glava?"
+   ],
+   "answer": "Boli li te glava?",
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1438,7 +1566,7 @@
    "answers": [
     "Boli li te glava?"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1459,7 +1587,7 @@
    "answers": [
     "Boli li te glava?"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1479,7 +1607,7 @@
    "answers": [
     "Boli li te glava?"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1498,7 +1626,7 @@
    "answers": [
     "Boli li te glava?"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1513,7 +1641,7 @@
     "Boli te glava?",
     "Da li te boli glava?"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1525,7 +1653,7 @@
    "answers": [
     "Boli li te glava?"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1537,7 +1665,7 @@
    "answers": [
     "Boli li te glava"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1549,12 +1677,12 @@
    "kind": "meaning",
    "prompt": "Anu boli glava.",
    "options": [
-    "My hand hurts and I'm not writing.",
+    "Ana has a small head.",
     "Ana's head hurts.",
-    "My hand hurts and I'm not reading."
+    "Ana's leg hurts."
    ],
    "answer": "Ana's head hurts.",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1572,7 +1700,25 @@
     "Ani"
    ],
    "answer": "Anu",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s7",
+   "bite": 2,
+   "id": "ec27.s7.which",
+   "kind": "pickSentence",
+   "en": "Ana's head hurts.",
+   "options": [
+    "Ana boli glava.",
+    "Anu boli glava.",
+    "Anu bole glava.",
+    "Ana bole glava."
+   ],
+   "answer": "Anu boli glava.",
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1589,7 +1735,7 @@
    "answers": [
     "Anu boli glava."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1610,7 +1756,7 @@
    "answers": [
     "Anu boli glava."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1631,7 +1777,7 @@
    "answers": [
     "Anu boli glava."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1651,7 +1797,7 @@
    "answers": [
     "Anu boli glava."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1665,7 +1811,7 @@
    "answers": [
     "Anu boli glava."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1678,7 +1824,7 @@
    "answers": [
     "Anu boli glava."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1691,7 +1837,7 @@
    "answers": [
     "Anu boli glava"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1703,12 +1849,13 @@
    "kind": "meaning",
    "prompt": "Baku boli koljeno.",
    "options": [
-    "His knee hurts.",
+    "His hand hurts.",
+    "Grandma's hand hurts.",
     "Grandma's knee hurts.",
-    "Grandma's hand hurts."
+    "His knee hurts."
    ],
    "answer": "Grandma's knee hurts.",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1726,7 +1873,25 @@
     "Baki"
    ],
    "answer": "Baku",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s8",
+   "bite": 2,
+   "id": "ec27.s8.which",
+   "kind": "pickSentence",
+   "en": "Grandma's knee hurts.",
+   "options": [
+    "Baki bole koljeno.",
+    "Baki boli koljeno.",
+    "Baku boli koljeno.",
+    "Baku bole koljeno."
+   ],
+   "answer": "Baku boli koljeno.",
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1743,7 +1908,7 @@
    "answers": [
     "Baku boli koljeno."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1764,7 +1929,7 @@
    "answers": [
     "Baku boli koljeno."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1785,7 +1950,7 @@
    "answers": [
     "Baku boli koljeno."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1805,7 +1970,7 @@
    "answers": [
     "Baku boli koljeno."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1819,7 +1984,7 @@
    "answers": [
     "Baku boli koljeno."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1832,7 +1997,7 @@
    "answers": [
     "Baku boli koljeno."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1845,7 +2010,7 @@
    "answers": [
     "Baku boli koljeno"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1857,12 +2022,12 @@
    "kind": "meaning",
    "prompt": "Gorana boli zub.",
    "options": [
-    "My tooth hurts.",
+    "Goran's leg hurts.",
     "Goran's tooth hurts.",
     "Goran has a new tooth."
    ],
    "answer": "Goran's tooth hurts.",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1880,7 +2045,25 @@
     "Gorana"
    ],
    "answer": "Gorana",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s9",
+   "bite": 2,
+   "id": "ec27.s9.which",
+   "kind": "pickSentence",
+   "en": "Goran's tooth hurts.",
+   "options": [
+    "Goran bole zub.",
+    "Gorana boli zub.",
+    "Gorana bole zub.",
+    "Goran boli zub."
+   ],
+   "answer": "Gorana boli zub.",
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1897,7 +2080,7 @@
    "answers": [
     "Gorana boli zub."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1918,7 +2101,7 @@
    "answers": [
     "Gorana boli zub."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1939,7 +2122,7 @@
    "answers": [
     "Gorana boli zub."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1959,7 +2142,7 @@
    "answers": [
     "Gorana boli zub."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1973,7 +2156,7 @@
    "answers": [
     "Gorana boli zub."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1986,7 +2169,7 @@
    "answers": [
     "Gorana boli zub."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -1999,7 +2182,7 @@
    "answers": [
     "Gorana boli zub"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2011,12 +2194,12 @@
    "kind": "meaning",
    "prompt": "Psa boli uho.",
    "options": [
-    "My hand hurts and I'm not reading.",
+    "The dog's leg hurts.",
     "The dog's ear hurts.",
-    "My hand hurts and I'm not writing."
+    "The dog has big ears."
    ],
    "answer": "The dog's ear hurts.",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2034,7 +2217,25 @@
     "Psu"
    ],
    "answer": "Psa",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s10",
+   "bite": 2,
+   "id": "ec27.s10.which",
+   "kind": "pickSentence",
+   "en": "The dog's ear hurts.",
+   "options": [
+    "Psa boli uho.",
+    "Pas boli uho.",
+    "Psa bole uho.",
+    "Pas bole uho."
+   ],
+   "answer": "Psa boli uho.",
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2051,7 +2252,7 @@
    "answers": [
     "Psa boli uho."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2072,7 +2273,7 @@
    "answers": [
     "Psa boli uho."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2093,7 +2294,7 @@
    "answers": [
     "Psa boli uho."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2113,7 +2314,7 @@
    "answers": [
     "Psa boli uho."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2127,7 +2328,7 @@
    "answers": [
     "Psa boli uho."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2140,7 +2341,7 @@
    "answers": [
     "Psa boli uho."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2153,7 +2354,7 @@
    "answers": [
     "Psa boli uho"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2165,12 +2366,13 @@
    "kind": "meaning",
    "prompt": "Što te boli?",
    "options": [
-    "What hurts? (to a friend)",
     "What do you need? (to a friend)",
-    "My stomach hurts."
+    "What hurts? (polite)",
+    "What hurts? (to a friend)",
+    "What do you need? (polite)"
    ],
    "answer": "What hurts? (to a friend)",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2205,7 +2407,25 @@
     "te"
    ],
    "answer": "te",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s11",
+   "bite": 2,
+   "id": "ec27.s11.which",
+   "kind": "pickSentence",
+   "en": "What hurts? (to a friend)",
+   "options": [
+    "Što te boli?",
+    "Tko te boli?",
+    "Tko ti boli?",
+    "Što ti boli?"
+   ],
+   "answer": "Što te boli?",
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2221,7 +2441,7 @@
    "answers": [
     "Što te boli?"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2242,7 +2462,7 @@
    "answers": [
     "Što te boli?"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2264,7 +2484,7 @@
     "Što te boli?",
     "Gdje te boli?"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2284,7 +2504,7 @@
    "answers": [
     "Što te boli?"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2300,7 +2520,7 @@
     "Gdje te boli?",
     "Šta te boli?"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2313,7 +2533,7 @@
    "answers": [
     "Što te boli?"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2326,7 +2546,7 @@
    "answers": [
     "Što te boli"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -2359,6 +2579,23 @@
     "Bole"
    ],
    "answer": "Bole",
+   "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
+  },
+  {
+   "points": [
+    "ec27.pairs"
+   ],
+   "sentence": "ec27.s12",
+   "id": "ec27.s12.which",
+   "kind": "pickSentence",
+   "en": "My legs hurt.",
+   "options": [
+    "Boli te noge.",
+    "Bole te noge.",
+    "Boli me noge.",
+    "Bole me noge."
+   ],
+   "answer": "Bole me noge.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
   {
@@ -2485,6 +2722,7 @@
    "prompt": "Bole me leđa.",
    "options": [
     "My legs hurt.",
+    "Grandma's legs hurt.",
     "Grandma's back hurts.",
     "My back hurts."
    ],
@@ -2506,6 +2744,23 @@
     "Bole"
    ],
    "answer": "Bole",
+   "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
+  },
+  {
+   "points": [
+    "ec27.pairs"
+   ],
+   "sentence": "ec27.s13",
+   "id": "ec27.s13.which",
+   "kind": "pickSentence",
+   "en": "My back hurts.",
+   "options": [
+    "Boli me leđa.",
+    "Bole me leđa.",
+    "Bole te leđa.",
+    "Boli te leđa."
+   ],
+   "answer": "Bole me leđa.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
   {
@@ -2633,7 +2888,8 @@
    "options": [
     "Her hands hurt.",
     "Her hand hurts.",
-    "Her back hurt last night."
+    "His hands hurt.",
+    "His hand hurts."
    ],
    "answer": "Her hands hurt.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
@@ -2653,6 +2909,23 @@
     "ruku"
    ],
    "answer": "ruke",
+   "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
+  },
+  {
+   "points": [
+    "ec27.pairs"
+   ],
+   "sentence": "ec27.s14",
+   "id": "ec27.s14.which",
+   "kind": "pickSentence",
+   "en": "Her hands hurt.",
+   "options": [
+    "Boli ju ruke.",
+    "Bole ju ruke.",
+    "Bole ju ruka.",
+    "Boli ju ruka."
+   ],
+   "answer": "Bole ju ruke.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
   {
@@ -2743,7 +3016,8 @@
    "answers": [
     "Bole ju ruke.",
     "Bole je ruke.",
-    "Ruke ju bole."
+    "Ruke ju bole.",
+    "Ruke je bole."
    ],
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
@@ -2780,9 +3054,10 @@
    "kind": "meaning",
    "prompt": "Baku bole leđa.",
    "options": [
-    "My hand hurts and I'm not writing.",
-    "My hand hurts and I'm not reading.",
-    "Grandma's back hurts."
+    "My knee hurts.",
+    "My back hurts.",
+    "Grandma's back hurts.",
+    "Grandma's knee hurts."
    ],
    "answer": "Grandma's back hurts.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
@@ -2802,6 +3077,23 @@
     "Baku"
    ],
    "answer": "Baku",
+   "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
+  },
+  {
+   "points": [
+    "ec27.pairs"
+   ],
+   "sentence": "ec27.s15",
+   "id": "ec27.s15.which",
+   "kind": "pickSentence",
+   "en": "Grandma's back hurts.",
+   "options": [
+    "Baku boli leđa.",
+    "Baku bole leđa.",
+    "Baki boli leđa.",
+    "Baki bole leđa."
+   ],
+   "answer": "Baku bole leđa.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
   {
@@ -2926,7 +3218,8 @@
    "kind": "meaning",
    "prompt": "Bole li te oči?",
    "options": [
-    "Does your head hurt? (to a friend)",
+    "Do your eyes hurt? (polite)",
+    "Do your ears hurt? (polite)",
     "Do your ears hurt? (to a friend)",
     "Do your eyes hurt? (to a friend)"
    ],
@@ -2949,6 +3242,24 @@
     "Boli"
    ],
    "answer": "Bole",
+   "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
+  },
+  {
+   "points": [
+    "ec27.pairs"
+   ],
+   "sentence": "ec27.s16",
+   "bite": 2,
+   "id": "ec27.s16.which",
+   "kind": "pickSentence",
+   "en": "Do your eyes hurt? (to a friend)",
+   "options": [
+    "Boli li te oči?",
+    "Bole li me oči?",
+    "Bole li te oči?",
+    "Boli li me oči?"
+   ],
+   "answer": "Bole li te oči?",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
   {
@@ -3083,9 +3394,10 @@
    "kind": "meaning",
    "prompt": "Moje oči su umorne.",
    "options": [
+    "His eyes are blue.",
+    "His eyes are tired.",
     "My eyes are blue.",
-    "My eyes are tired.",
-    "My eyes hurt yesterday."
+    "My eyes are tired."
    ],
    "answer": "My eyes are tired.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
@@ -3106,6 +3418,24 @@
     "umorna"
    ],
    "answer": "umorne",
+   "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
+  },
+  {
+   "points": [
+    "ec27.pairs"
+   ],
+   "sentence": "ec27.s17",
+   "bite": 2,
+   "id": "ec27.s17.which",
+   "kind": "pickSentence",
+   "en": "My eyes are tired.",
+   "options": [
+    "Moja oči su umorne.",
+    "Moje oči su umorne.",
+    "Moja oči su umorna.",
+    "Moje oči su umorna."
+   ],
+   "answer": "Moje oči su umorne.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
   {
@@ -3242,9 +3572,10 @@
    "kind": "meaning",
    "prompt": "Njegove uši su crvene.",
    "options": [
+    "His ears are green.",
     "His ears are red.",
     "His ear is red.",
-    "His ears are green."
+    "His ear is green."
    ],
    "answer": "His ears are red.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
@@ -3265,6 +3596,24 @@
     "crvene"
    ],
    "answer": "crvene",
+   "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
+  },
+  {
+   "points": [
+    "ec27.pairs"
+   ],
+   "sentence": "ec27.s18",
+   "bite": 2,
+   "id": "ec27.s18.which",
+   "kind": "pickSentence",
+   "en": "His ears are red.",
+   "options": [
+    "Njegove uši su crvene.",
+    "Njegovu uši su crvene.",
+    "Njegovu uši su crvena.",
+    "Njegove uši su crvena."
+   ],
+   "answer": "Njegove uši su crvene.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
   {
@@ -3401,9 +3750,10 @@
    "kind": "meaning",
    "prompt": "Fleka ima velika usta.",
    "options": [
-    "Fleka has a big nose.",
     "Fleka has a big mouth.",
-    "Fleka has a small nose."
+    "Fleka has a small nose.",
+    "Fleka has a small mouth.",
+    "Fleka has a big nose."
    ],
    "answer": "Fleka has a big mouth.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
@@ -3424,6 +3774,24 @@
     "veliko"
    ],
    "answer": "velika",
+   "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
+  },
+  {
+   "points": [
+    "ec27.pairs"
+   ],
+   "sentence": "ec27.s19",
+   "bite": 2,
+   "id": "ec27.s19.which",
+   "kind": "pickSentence",
+   "en": "Fleka has a big mouth.",
+   "options": [
+    "Fleka daje velike usta.",
+    "Fleka ima velika usta.",
+    "Fleka ima velike usta.",
+    "Fleka daje velika usta."
+   ],
+   "answer": "Fleka ima velika usta.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
   {
@@ -3555,9 +3923,10 @@
    "kind": "meaning",
    "prompt": "Boljela me je glava.",
    "options": [
-    "My head was hurting.",
     "My head hurts.",
-    "My tooth was hurting."
+    "My head was hurting.",
+    "My tooth was hurting.",
+    "My tooth hurts."
    ],
    "answer": "My head was hurting.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
@@ -3577,6 +3946,23 @@
     "Boljelo"
    ],
    "answer": "Boljela",
+   "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s20",
+   "id": "ec27.s20.which",
+   "kind": "pickSentence",
+   "en": "My head was hurting.",
+   "options": [
+    "Bolio me je glava.",
+    "Boljela te je glava.",
+    "Bolio te je glava.",
+    "Boljela me je glava."
+   ],
+   "answer": "Boljela me je glava.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
   {
@@ -3666,7 +4052,8 @@
    "en": "My head was hurting.",
    "answers": [
     "Boljela me je glava.",
-    "Glava me je boljela."
+    "Glava me je boljela.",
+    "Glava me boljela."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -3704,8 +4091,9 @@
    "prompt": "Bolio me je zub.",
    "options": [
     "My tooth was hurting.",
-    "My head was hurting.",
-    "My tooth hurts."
+    "My tooth hurts.",
+    "My head hurts.",
+    "My head was hurting."
    ],
    "answer": "My tooth was hurting.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
@@ -3725,6 +4113,23 @@
     "Boljelo"
    ],
    "answer": "Bolio",
+   "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s21",
+   "id": "ec27.s21.which",
+   "kind": "pickSentence",
+   "en": "My tooth was hurting.",
+   "options": [
+    "Bolio me je zub.",
+    "Bolio te je zub.",
+    "Boljela me je zub.",
+    "Boljela te je zub."
+   ],
+   "answer": "Bolio me je zub.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
   {
@@ -3814,7 +4219,8 @@
    "en": "My tooth was hurting.",
    "answers": [
     "Bolio me je zub.",
-    "Zub me je bolio."
+    "Zub me je bolio.",
+    "Zub me bolio."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -3851,9 +4257,10 @@
    "kind": "meaning",
    "prompt": "Jučer ga je boljela noga.",
    "options": [
-    "My eyes hurt yesterday.",
-    "Her leg hurt yesterday.",
-    "His leg hurt yesterday."
+    "His leg hurts today.",
+    "His leg hurt yesterday.",
+    "Her leg hurts today.",
+    "Her leg hurt yesterday."
    ],
    "answer": "His leg hurt yesterday.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
@@ -3873,6 +4280,23 @@
     "boli"
    ],
    "answer": "boljela",
+   "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s22",
+   "id": "ec27.s22.which",
+   "kind": "pickSentence",
+   "en": "His leg hurt yesterday.",
+   "options": [
+    "Sutra ga je bolio noga.",
+    "Sutra ga je boljela noga.",
+    "Jučer ga je bolio noga.",
+    "Jučer ga je boljela noga."
+   ],
+   "answer": "Jučer ga je boljela noga.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
   {
@@ -3932,7 +4356,8 @@
    "answers": [
     "Jučer ga je boljela noga.",
     "Jučer ga je noga boljela.",
-    "Boljela ga je noga jučer."
+    "Boljela ga je noga jučer.",
+    "Boljela ga je jučer noga."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -3967,7 +4392,10 @@
    "answers": [
     "Jučer ga je boljela noga.",
     "Jučer ga je noga boljela.",
-    "Boljela ga je noga jučer."
+    "Boljela ga je noga jučer.",
+    "Boljela ga je jučer noga.",
+    "Noga ga je boljela jučer.",
+    "Noga ga je jučer boljela."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -4004,9 +4432,10 @@
    "kind": "meaning",
    "prompt": "Anu je boljelo koljeno.",
    "options": [
+    "Ana's head hurts.",
     "Ana's knee was hurting.",
-    "Ana has short hair.",
-    "Ana has long hair."
+    "Ana's knee hurts.",
+    "Ana's head was hurting."
    ],
    "answer": "Ana's knee was hurting.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
@@ -4026,6 +4455,23 @@
     "boljela"
    ],
    "answer": "boljelo",
+   "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s23",
+   "id": "ec27.s23.which",
+   "kind": "pickSentence",
+   "en": "Ana's knee was hurting.",
+   "options": [
+    "Anu nije boljela koljeno.",
+    "Anu je boljelo koljeno.",
+    "Anu nije boljelo koljeno.",
+    "Anu je boljela koljeno."
+   ],
+   "answer": "Anu je boljelo koljeno.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
   {
@@ -4153,7 +4599,7 @@
    "options": [
     "My legs were hurting.",
     "My leg was hurting.",
-    "My legs hurt."
+    "My eyes were hurting."
    ],
    "answer": "My legs were hurting.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
@@ -4174,6 +4620,24 @@
     "Boljele"
    ],
    "answer": "Boljele",
+   "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s24",
+   "bite": 2,
+   "id": "ec27.s24.which",
+   "kind": "pickSentence",
+   "en": "My legs were hurting.",
+   "options": [
+    "Boljele su me noge.",
+    "Boljela su te noge.",
+    "Boljele su te noge.",
+    "Boljela su me noge."
+   ],
+   "answer": "Boljele su me noge.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
   {
@@ -4309,8 +4773,9 @@
    "prompt": "Jučer su me boljele oči.",
    "options": [
     "My eyes hurt yesterday.",
-    "Grandma has blue eyes.",
-    "Grandma has green eyes."
+    "My ears hurt yesterday.",
+    "My ears hurt today.",
+    "My eyes hurt today."
    ],
    "answer": "My eyes hurt yesterday.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
@@ -4331,6 +4796,24 @@
     "boljela"
    ],
    "answer": "boljele",
+   "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s25",
+   "bite": 2,
+   "id": "ec27.s25.which",
+   "kind": "pickSentence",
+   "en": "My eyes hurt yesterday.",
+   "options": [
+    "Sutra su me boljeli oči.",
+    "Sutra su me boljele oči.",
+    "Jučer su me boljele oči.",
+    "Jučer su me boljeli oči."
+   ],
+   "answer": "Jučer su me boljele oči.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
   {
@@ -4392,7 +4875,8 @@
    ],
    "answers": [
     "Jučer su me boljele oči.",
-    "Boljele su me oči jučer."
+    "Boljele su me oči jučer.",
+    "Boljele su me jučer oči."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -4428,7 +4912,8 @@
    "en": "My eyes hurt yesterday.",
    "answers": [
     "Jučer su me boljele oči.",
-    "Boljele su me oči jučer."
+    "Boljele su me oči jučer.",
+    "Boljele su me jučer oči."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -4468,9 +4953,10 @@
    "kind": "meaning",
    "prompt": "Sinoć su ju boljela leđa.",
    "options": [
-    "Her hands hurt.",
+    "His back hurt last night.",
     "Her back hurt last night.",
-    "His back hurt last night."
+    "His leg hurt last night.",
+    "Her leg hurt last night."
    ],
    "answer": "Her back hurt last night.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
@@ -4491,6 +4977,24 @@
     "boljele"
    ],
    "answer": "boljela",
+   "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s26",
+   "bite": 2,
+   "id": "ec27.s26.which",
+   "kind": "pickSentence",
+   "en": "Her back hurt last night.",
+   "options": [
+    "Večeras su ju boljele leđa.",
+    "Sinoć su ju boljela leđa.",
+    "Večeras su ju boljela leđa.",
+    "Sinoć su ju boljele leđa."
+   ],
+   "answer": "Sinoć su ju boljela leđa.",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
   {
@@ -4553,7 +5057,8 @@
    "answers": [
     "Sinoć su ju boljela leđa.",
     "Sinoć su je boljela leđa.",
-    "Boljela su ju leđa sinoć."
+    "Boljela su ju leđa sinoć.",
+    "Boljela su ju sinoć leđa."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -4590,7 +5095,10 @@
    "answers": [
     "Sinoć su ju boljela leđa.",
     "Sinoć su je boljela leđa.",
-    "Boljela su ju leđa sinoć."
+    "Boljela su ju leđa sinoć.",
+    "Boljela su ju sinoć leđa.",
+    "Boljela su je leđa sinoć.",
+    "Boljela su je sinoć leđa."
    ],
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
@@ -4629,12 +5137,13 @@
    "kind": "meaning",
    "prompt": "Kosa ti je mokra.",
    "options": [
-    "Ana has short hair.",
+    "Your hair is dirty. (to a friend)",
+    "My hair is dirty.",
     "Your hair is wet. (to a friend)",
-    "Ana has long hair."
+    "My hair is wet."
    ],
    "answer": "Your hair is wet. (to a friend)",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4651,7 +5160,24 @@
     "te"
    ],
    "answer": "ti",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+  },
+  {
+   "points": [
+    "ec27.my-hair"
+   ],
+   "sentence": "ec27.s27",
+   "id": "ec27.s27.which",
+   "kind": "pickSentence",
+   "en": "Your hair is wet. (to a friend)",
+   "options": [
+    "Kosa te je mokra.",
+    "Kosa te nije mokra.",
+    "Kosa ti je mokra.",
+    "Kosa ti nije mokra."
+   ],
+   "answer": "Kosa ti je mokra.",
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4666,7 +5192,7 @@
    "answers": [
     "Kosa ti je mokra."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4687,7 +5213,7 @@
    "answers": [
     "Kosa ti je mokra."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4709,7 +5235,7 @@
     "Tvoja kosa je mokra.",
     "Mokra ti je kosa."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4728,7 +5254,7 @@
    "answers": [
     "Kosa ti je mokra."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4741,9 +5267,10 @@
    "answers": [
     "Kosa ti je mokra.",
     "Tvoja kosa je mokra.",
-    "Mokra ti je kosa."
+    "Mokra ti je kosa.",
+    "Tvoja je kosa mokra."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4755,7 +5282,7 @@
    "answers": [
     "Kosa ti je mokra."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4767,7 +5294,7 @@
    "answers": [
     "Kosa ti je mokra"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4779,11 +5306,11 @@
    "prompt": "Ruke su mi hladne.",
    "options": [
     "My hands are cold.",
-    "My nose is cold.",
-    "My nose is warm."
+    "My hands are dirty.",
+    "My hands are warm."
    ],
    "answer": "My hands are cold.",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4800,7 +5327,24 @@
     "sam"
    ],
    "answer": "mi",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+  },
+  {
+   "points": [
+    "ec27.my-hair"
+   ],
+   "sentence": "ec27.s28",
+   "id": "ec27.s28.which",
+   "kind": "pickSentence",
+   "en": "My hands are cold.",
+   "options": [
+    "Ruka su mi hladne.",
+    "Ruke su me hladne.",
+    "Ruka su me hladne.",
+    "Ruke su mi hladne."
+   ],
+   "answer": "Ruke su mi hladne.",
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4815,7 +5359,7 @@
    "answers": [
     "Ruke su mi hladne."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4836,7 +5380,7 @@
    "answers": [
     "Ruke su mi hladne."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4858,7 +5402,7 @@
     "Moje ruke su hladne.",
     "Hladne su mi ruke."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4877,7 +5421,7 @@
    "answers": [
     "Ruke su mi hladne."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4890,9 +5434,10 @@
    "answers": [
     "Ruke su mi hladne.",
     "Moje ruke su hladne.",
-    "Hladne su mi ruke."
+    "Hladne su mi ruke.",
+    "Moje su ruke hladne."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4904,7 +5449,7 @@
    "answers": [
     "Ruke su mi hladne."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4916,7 +5461,7 @@
    "answers": [
     "Ruke su mi hladne"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4928,11 +5473,11 @@
    "prompt": "Nos mi je hladan.",
    "options": [
     "My nose is cold.",
-    "My hands are cold.",
-    "My hands are warm."
+    "My nose is big.",
+    "My nose is warm."
    ],
    "answer": "My nose is cold.",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4949,7 +5494,24 @@
     "hladna"
    ],
    "answer": "hladan",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+  },
+  {
+   "points": [
+    "ec27.my-hair"
+   ],
+   "sentence": "ec27.s29",
+   "id": "ec27.s29.which",
+   "kind": "pickSentence",
+   "en": "My nose is cold.",
+   "options": [
+    "Nos mi je hladan.",
+    "Nos mi je hladna.",
+    "Nos me je hladna.",
+    "Nos me je hladan."
+   ],
+   "answer": "Nos mi je hladan.",
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4965,7 +5527,7 @@
    "answers": [
     "Nos mi je hladan."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -4986,7 +5548,7 @@
    "answers": [
     "Nos mi je hladan."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5008,7 +5570,7 @@
     "Moj nos je hladan.",
     "Hladan mi je nos."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5027,7 +5589,7 @@
    "answers": [
     "Nos mi je hladan."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5040,9 +5602,10 @@
    "answers": [
     "Nos mi je hladan.",
     "Moj nos je hladan.",
-    "Hladan mi je nos."
+    "Hladan mi je nos.",
+    "Moj je nos hladan."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5054,7 +5617,7 @@
    "answers": [
     "Nos mi je hladan."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5066,7 +5629,7 @@
    "answers": [
     "Nos mi je hladan"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5077,12 +5640,13 @@
    "kind": "meaning",
    "prompt": "Ruke su ti prljave.",
    "options": [
-    "Are your hands clean? (to a friend)",
+    "Your hands are clean. (to a friend)",
+    "Your T-shirt is dirty. (to a friend)",
     "Your hands are dirty. (to a friend)",
-    "Your hands are clean. (to a friend)"
+    "Your T-shirt is clean. (to a friend)"
    ],
    "answer": "Your hands are dirty. (to a friend)",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5099,7 +5663,24 @@
     "prljave"
    ],
    "answer": "prljave",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+  },
+  {
+   "points": [
+    "ec27.my-hair"
+   ],
+   "sentence": "ec27.s30",
+   "id": "ec27.s30.which",
+   "kind": "pickSentence",
+   "en": "Your hands are dirty. (to a friend)",
+   "options": [
+    "Ruke su ti prljava.",
+    "Ruke su ti prljave.",
+    "Ruke su te prljava.",
+    "Ruke su te prljave."
+   ],
+   "answer": "Ruke su ti prljave.",
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5115,7 +5696,7 @@
    "answers": [
     "Ruke su ti prljave."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5136,7 +5717,7 @@
    "answers": [
     "Ruke su ti prljave."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5158,7 +5739,7 @@
     "Tvoje ruke su prljave.",
     "Prljave su ti ruke."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5177,7 +5758,7 @@
    "answers": [
     "Ruke su ti prljave."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5190,9 +5771,10 @@
    "answers": [
     "Ruke su ti prljave.",
     "Tvoje ruke su prljave.",
-    "Prljave su ti ruke."
+    "Prljave su ti ruke.",
+    "Tvoje su ruke prljave."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5204,7 +5786,7 @@
    "answers": [
     "Ruke su ti prljave."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5216,7 +5798,7 @@
    "answers": [
     "Ruke su ti prljave"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5228,12 +5810,13 @@
    "kind": "meaning",
    "prompt": "Majica ti je prljava.",
    "options": [
-    "Ana has short hair.",
-    "Ana has long hair.",
+    "Your hands are new. (to a friend)",
+    "Your hands are dirty. (to a friend)",
+    "Your T-shirt is new. (to a friend)",
     "Your T-shirt is dirty. (to a friend)"
    ],
    "answer": "Your T-shirt is dirty. (to a friend)",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5251,7 +5834,25 @@
     "prljava"
    ],
    "answer": "prljava",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+  },
+  {
+   "points": [
+    "ec27.my-hair"
+   ],
+   "sentence": "ec27.s31",
+   "bite": 2,
+   "id": "ec27.s31.which",
+   "kind": "pickSentence",
+   "en": "Your T-shirt is dirty. (to a friend)",
+   "options": [
+    "Majica ti je prljava.",
+    "Majica te je prljav.",
+    "Majica ti je prljav.",
+    "Majica te je prljava."
+   ],
+   "answer": "Majica ti je prljava.",
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5268,7 +5869,7 @@
    "answers": [
     "Majica ti je prljava."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5290,7 +5891,7 @@
    "answers": [
     "Majica ti je prljava."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5312,7 +5913,7 @@
     "Majica ti je prljava.",
     "Tvoja majica je prljava."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5332,7 +5933,7 @@
    "answers": [
     "Majica ti je prljava."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5345,9 +5946,10 @@
    "en": "Your T-shirt is dirty. (to a friend)",
    "answers": [
     "Majica ti je prljava.",
-    "Tvoja majica je prljava."
+    "Tvoja majica je prljava.",
+    "Tvoja je majica prljava."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5360,7 +5962,7 @@
    "answers": [
     "Majica ti je prljava."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5373,7 +5975,7 @@
    "answers": [
     "Majica ti je prljava"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5386,11 +5988,12 @@
    "prompt": "Cipele su mi mokre.",
    "options": [
     "My shoes are wet.",
-    "My hand hurts and I'm not reading.",
-    "My hand hurts and I'm not writing."
+    "My shoes are red.",
+    "His shoes are red.",
+    "His shoes are wet."
    ],
    "answer": "My shoes are wet.",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5408,7 +6011,25 @@
     "mokre"
    ],
    "answer": "mokre",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+  },
+  {
+   "points": [
+    "ec27.my-hair"
+   ],
+   "sentence": "ec27.s32",
+   "bite": 2,
+   "id": "ec27.s32.which",
+   "kind": "pickSentence",
+   "en": "My shoes are wet.",
+   "options": [
+    "Cipele su mi mokre.",
+    "Cipele su mi mokra.",
+    "Cipele su me mokra.",
+    "Cipele su me mokre."
+   ],
+   "answer": "Cipele su mi mokre.",
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5425,7 +6046,7 @@
    "answers": [
     "Cipele su mi mokre."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5447,7 +6068,7 @@
    "answers": [
     "Cipele su mi mokre."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5470,7 +6091,7 @@
     "Moje cipele su mokre.",
     "Mokre su mi cipele."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5490,7 +6111,7 @@
    "answers": [
     "Cipele su mi mokre."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5504,9 +6125,10 @@
    "answers": [
     "Cipele su mi mokre.",
     "Moje cipele su mokre.",
-    "Mokre su mi cipele."
+    "Mokre su mi cipele.",
+    "Moje su cipele mokre."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5519,7 +6141,7 @@
    "answers": [
     "Cipele su mi mokre."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5532,7 +6154,7 @@
    "answers": [
     "Cipele su mi mokre"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5544,12 +6166,13 @@
    "kind": "meaning",
    "prompt": "Hlače su mu čiste.",
    "options": [
+    "His trousers are wet.",
     "His trousers are clean.",
-    "His ears are green.",
-    "His ears are red."
+    "Her trousers are clean.",
+    "Her trousers are wet."
    ],
    "answer": "His trousers are clean.",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5567,7 +6190,25 @@
     "ga"
    ],
    "answer": "mu",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+  },
+  {
+   "points": [
+    "ec27.my-hair"
+   ],
+   "sentence": "ec27.s33",
+   "bite": 2,
+   "id": "ec27.s33.which",
+   "kind": "pickSentence",
+   "en": "His trousers are clean.",
+   "options": [
+    "Hlače su ga čistu.",
+    "Hlače su mu čistu.",
+    "Hlače su ga čiste.",
+    "Hlače su mu čiste."
+   ],
+   "answer": "Hlače su mu čiste.",
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5583,7 +6224,7 @@
    "answers": [
     "Hlače su mu čiste."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5605,7 +6246,7 @@
    "answers": [
     "Hlače su mu čiste."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5627,7 +6268,7 @@
     "Hlače su mu čiste.",
     "Njegove hlače su čiste."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5647,7 +6288,7 @@
    "answers": [
     "Hlače su mu čiste."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5660,9 +6301,10 @@
    "en": "His trousers are clean.",
    "answers": [
     "Hlače su mu čiste.",
-    "Njegove hlače su čiste."
+    "Njegove hlače su čiste.",
+    "Njegove su hlače čiste."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5675,7 +6317,7 @@
    "answers": [
     "Hlače su mu čiste."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5688,7 +6330,7 @@
    "answers": [
     "Hlače su mu čiste"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5700,12 +6342,13 @@
    "kind": "meaning",
    "prompt": "Jakna mi je mokra.",
    "options": [
-    "My jacket is new.",
+    "My T-shirt is new.",
+    "My T-shirt is wet.",
     "My jacket is wet.",
-    "My shoes are wet."
+    "My jacket is new."
    ],
    "answer": "My jacket is wet.",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5723,7 +6366,25 @@
     "me"
    ],
    "answer": "mi",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+  },
+  {
+   "points": [
+    "ec27.my-hair"
+   ],
+   "sentence": "ec27.s34",
+   "bite": 2,
+   "id": "ec27.s34.which",
+   "kind": "pickSentence",
+   "en": "My jacket is wet.",
+   "options": [
+    "Jakna me nije mokra.",
+    "Jakna mi je mokra.",
+    "Jakna me je mokra.",
+    "Jakna mi nije mokra."
+   ],
+   "answer": "Jakna mi je mokra.",
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5739,7 +6400,7 @@
    "answers": [
     "Jakna mi je mokra."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5761,7 +6422,7 @@
    "answers": [
     "Jakna mi je mokra."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5783,7 +6444,7 @@
     "Jakna mi je mokra.",
     "Moja jakna je mokra."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5803,7 +6464,7 @@
    "answers": [
     "Jakna mi je mokra."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5816,9 +6477,10 @@
    "en": "My jacket is wet.",
    "answers": [
     "Jakna mi je mokra.",
-    "Moja jakna je mokra."
+    "Moja jakna je mokra.",
+    "Moja je jakna mokra."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5831,7 +6493,7 @@
    "answers": [
     "Jakna mi je mokra."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5844,7 +6506,7 @@
    "answers": [
     "Jakna mi je mokra"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -5856,8 +6518,9 @@
    "prompt": "Ana ima dugu kosu.",
    "options": [
     "Ana has long hair.",
-    "Ivana has long hair.",
-    "Ana has short hair."
+    "Ana has short hair.",
+    "Ana has short legs.",
+    "Ana has long legs."
    ],
    "answer": "Ana has long hair.",
    "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
@@ -5877,6 +6540,23 @@
     "duge"
    ],
    "answer": "dugu",
+   "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s35",
+   "id": "ec27.s35.which",
+   "kind": "pickSentence",
+   "en": "Ana has long hair.",
+   "options": [
+    "Ana ima dugu kosu.",
+    "Ana daje duga kosu.",
+    "Ana ima duga kosu.",
+    "Ana daje dugu kosu."
+   ],
+   "answer": "Ana ima dugu kosu.",
    "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
   },
   {
@@ -6001,9 +6681,10 @@
    "kind": "meaning",
    "prompt": "Baka ima plave oči.",
    "options": [
-    "Grandma has green eyes.",
-    "Mom has green eyes.",
-    "Grandma has blue eyes."
+    "Dad has green eyes.",
+    "Dad has blue eyes.",
+    "Grandma has blue eyes.",
+    "Grandma has green eyes."
    ],
    "answer": "Grandma has blue eyes.",
    "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
@@ -6023,6 +6704,23 @@
     "plavi"
    ],
    "answer": "plave",
+   "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s36",
+   "id": "ec27.s36.which",
+   "kind": "pickSentence",
+   "en": "Grandma has blue eyes.",
+   "options": [
+    "Baka daje plave oči.",
+    "Baka ima plave oči.",
+    "Baka daje plava oči.",
+    "Baka ima plava oči."
+   ],
+   "answer": "Baka ima plave oči.",
    "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
   },
   {
@@ -6147,9 +6845,10 @@
    "kind": "meaning",
    "prompt": "Fleka ima velike uši.",
    "options": [
-    "Fleka has small ears.",
-    "Fleka has a big mouth.",
-    "Fleka has big ears."
+    "Fleka has small eyes.",
+    "Fleka has big ears.",
+    "Fleka has big eyes.",
+    "Fleka has small ears."
    ],
    "answer": "Fleka has big ears.",
    "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
@@ -6169,6 +6868,23 @@
     "velika"
    ],
    "answer": "velike",
+   "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s37",
+   "id": "ec27.s37.which",
+   "kind": "pickSentence",
+   "en": "Fleka has big ears.",
+   "options": [
+    "Fleka daje velika uši.",
+    "Fleka daje velike uši.",
+    "Fleka ima velike uši.",
+    "Fleka ima velika uši."
+   ],
+   "answer": "Fleka ima velike uši.",
    "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
   },
   {
@@ -6293,9 +7009,10 @@
    "kind": "meaning",
    "prompt": "Moj brat ima duge noge.",
    "options": [
-    "My brother has a long leg.",
-    "My brother has short legs.",
-    "My brother has long legs."
+    "My aunt has a long leg.",
+    "My brother has long legs.",
+    "My aunt has long legs.",
+    "My brother has a long leg."
    ],
    "answer": "My brother has long legs.",
    "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
@@ -6315,6 +7032,23 @@
     "dugu"
    ],
    "answer": "duge",
+   "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s38",
+   "id": "ec27.s38.which",
+   "kind": "pickSentence",
+   "en": "My brother has long legs.",
+   "options": [
+    "Moja brat ima duge noge.",
+    "Moja brat ima dugu noge.",
+    "Moj brat ima duge noge.",
+    "Moj brat ima dugu noge."
+   ],
+   "answer": "Moj brat ima duge noge.",
    "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
   },
   {
@@ -6442,9 +7176,10 @@
    "kind": "meaning",
    "prompt": "Imaš lijepe oči.",
    "options": [
-    "I have beautiful eyes.",
-    "Do your eyes hurt? (to a friend)",
-    "You have beautiful eyes. (to a friend)"
+    "You have beautiful hair. (to a friend)",
+    "I have beautiful hair.",
+    "You have beautiful eyes. (to a friend)",
+    "I have beautiful eyes."
    ],
    "answer": "You have beautiful eyes. (to a friend)",
    "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
@@ -6464,6 +7199,23 @@
     "lijepa"
    ],
    "answer": "lijepe",
+   "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s39",
+   "id": "ec27.s39.which",
+   "kind": "pickSentence",
+   "en": "You have beautiful eyes. (to a friend)",
+   "options": [
+    "Imaš lijepa oči.",
+    "Ima lijepa oči.",
+    "Ima lijepe oči.",
+    "Imaš lijepe oči."
+   ],
+   "answer": "Imaš lijepe oči.",
    "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
   },
   {
@@ -6594,12 +7346,13 @@
    "kind": "meaning",
    "prompt": "Boli me ruka i ne pišem.",
    "options": [
-    "My hands are cold and I'm not writing.",
     "My hands are cold and I'm not reading.",
-    "My hand hurts and I'm not writing."
+    "My hand hurts and I'm not reading.",
+    "My hand hurts and I'm not writing.",
+    "My hands are cold and I'm not writing."
    ],
    "answer": "My hand hurts and I'm not writing.",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6616,7 +7369,25 @@
     "ruku"
    ],
    "answer": "ruka",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s40",
+   "extra": true,
+   "id": "ec27.s40.which",
+   "kind": "pickSentence",
+   "en": "My hand hurts and I'm not writing.",
+   "options": [
+    "Bole me ruka i ne pišem.",
+    "Boli me ruku i ne pišem.",
+    "Bole me ruku i ne pišem.",
+    "Boli me ruka i ne pišem."
+   ],
+   "answer": "Boli me ruka i ne pišem.",
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6633,7 +7404,7 @@
    "answers": [
     "Boli me ruka i ne pišem."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6657,7 +7428,7 @@
    "answers": [
     "Boli me ruka i ne pišem."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6680,7 +7451,7 @@
    "answers": [
     "Boli me ruka i ne pišem."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6702,7 +7473,7 @@
    "answers": [
     "Boli me ruka i ne pišem."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6716,7 +7487,7 @@
    "answers": [
     "Boli me ruka i ne pišem."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6730,11 +7501,11 @@
    "prompt": "Tatu opet boli trbuh.",
    "options": [
     "Dad's stomach hurts again.",
-    "My stomach hurts.",
+    "Dad's head hurts again.",
     "Dad is very hungry."
    ],
    "answer": "Dad's stomach hurts again.",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6752,7 +7523,26 @@
     "Tati"
    ],
    "answer": "Tatu",
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s48",
+   "bite": 2,
+   "extra": true,
+   "id": "ec27.s48.which",
+   "kind": "pickSentence",
+   "en": "Dad's stomach hurts again.",
+   "options": [
+    "Tatu opet boli trbuh.",
+    "Tati opet boli trbuh.",
+    "Tatu još boli trbuh.",
+    "Tati još boli trbuh."
+   ],
+   "answer": "Tatu opet boli trbuh.",
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6770,7 +7560,7 @@
    "answers": [
     "Tatu opet boli trbuh."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6793,7 +7583,7 @@
    "answers": [
     "Tatu opet boli trbuh."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6816,7 +7606,7 @@
     "Tatu opet boli trbuh.",
     "Tatu boli trbuh opet."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6837,7 +7627,7 @@
    "answers": [
     "Tatu opet boli trbuh."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6857,7 +7647,7 @@
     "Tatu ponovo boli trbuh.",
     "Tatu boli trbuh ponovo."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6871,7 +7661,7 @@
    "answers": [
     "Tatu opet boli trbuh."
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6885,7 +7675,7 @@
    "answers": [
     "Tatu opet boli trbuh"
    ],
-   "explain": "The body part does the hurting, and the person is the object: Boli me glava. Anu boli koljeno."
+   "explain": "The body part does the hurting, and the person stands in the accusative: Boli me glava. Anu boli koljeno."
   },
   {
    "points": [
@@ -6897,12 +7687,13 @@
    "kind": "meaning",
    "prompt": "Jesu li ti ruke čiste?",
    "options": [
+    "Are your hands cold? (to a friend)",
     "Are your hands clean? (to a friend)",
-    "My hands are cold.",
-    "My hands are warm."
+    "Are your shoes cold? (to a friend)",
+    "Are your shoes clean? (to a friend)"
    ],
    "answer": "Are your hands clean? (to a friend)",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -6919,7 +7710,25 @@
     "te"
    ],
    "answer": "ti",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+  },
+  {
+   "points": [
+    "ec27.my-hair"
+   ],
+   "sentence": "ec27.s42",
+   "extra": true,
+   "id": "ec27.s42.which",
+   "kind": "pickSentence",
+   "en": "Are your hands clean? (to a friend)",
+   "options": [
+    "Jesu li ti ruke čiste?",
+    "Jesi li ti ruke čiste?",
+    "Jesu li te ruke čiste?",
+    "Jesi li te ruke čiste?"
+   ],
+   "answer": "Jesu li ti ruke čiste?",
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -6936,7 +7745,7 @@
     "Jesu li ti ruke čiste?",
     "Jesu li tvoje ruke čiste?"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -6960,7 +7769,7 @@
     "Jesu li ti ruke čiste?",
     "Jesu li tvoje ruke čiste?"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -6983,7 +7792,7 @@
     "Jesu li ti ruke čiste?",
     "Jesu li tvoje ruke čiste?"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7004,7 +7813,7 @@
    "answers": [
     "Jesu li ti ruke čiste?"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7018,10 +7827,11 @@
    "answers": [
     "Jesu li ti ruke čiste?",
     "Jesu li tvoje ruke čiste?",
+    "Jesu li ti čiste ruke?",
     "Jesu ti ruke čiste?",
     "Da li su ti ruke čiste?"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7034,7 +7844,7 @@
    "answers": [
     "Jesu li ti ruke čiste?"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7047,7 +7857,7 @@
    "answers": [
     "Jesu li ti ruke čiste"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7060,12 +7870,12 @@
    "kind": "meaning",
    "prompt": "Naočale su mi prljave.",
    "options": [
-    "Your hands are dirty. (to a friend)",
+    "My shoes are dirty.",
     "Where are my glasses?",
     "My glasses are dirty."
    ],
    "answer": "My glasses are dirty.",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7083,7 +7893,26 @@
     "prljave"
    ],
    "answer": "prljave",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+  },
+  {
+   "points": [
+    "ec27.my-hair"
+   ],
+   "sentence": "ec27.s43",
+   "bite": 2,
+   "extra": true,
+   "id": "ec27.s43.which",
+   "kind": "pickSentence",
+   "en": "My glasses are dirty.",
+   "options": [
+    "Naočale su mi prljave.",
+    "Naočale su me prljavi.",
+    "Naočale su mi prljavi.",
+    "Naočale su me prljave."
+   ],
+   "answer": "Naočale su mi prljave.",
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7101,7 +7930,7 @@
    "answers": [
     "Naočale su mi prljave."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7124,7 +7953,7 @@
    "answers": [
     "Naočale su mi prljave."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7147,7 +7976,7 @@
     "Naočale su mi prljave.",
     "Moje naočale su prljave."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7168,7 +7997,7 @@
    "answers": [
     "Naočale su mi prljave."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7182,9 +8011,10 @@
    "en": "My glasses are dirty.",
    "answers": [
     "Naočale su mi prljave.",
-    "Moje naočale su prljave."
+    "Moje naočale su prljave.",
+    "Moje su naočale prljave."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7198,7 +8028,7 @@
    "answers": [
     "Naočale su mi prljave."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7212,7 +8042,7 @@
    "answers": [
     "Naočale su mi prljave"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7225,8 +8055,9 @@
    "prompt": "Luka ima velik nos.",
    "options": [
     "Luka has a big nose.",
-    "Marko has a big nose.",
-    "Marko has a small nose."
+    "Luka has a small mouth.",
+    "Luka has a small nose.",
+    "Luka has a big mouth."
    ],
    "answer": "Luka has a big nose.",
    "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
@@ -7246,6 +8077,24 @@
     "velika"
    ],
    "answer": "velik",
+   "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s44",
+   "extra": true,
+   "id": "ec27.s44.which",
+   "kind": "pickSentence",
+   "en": "Luka has a big nose.",
+   "options": [
+    "Luka ima velika nos.",
+    "Luka daje velika nos.",
+    "Luka daje velik nos.",
+    "Luka ima velik nos."
+   ],
+   "answer": "Luka ima velik nos.",
    "explain": "For what someone always looks like, use imati: Ana ima dugu kosu. Fleka ima velike uši."
   },
   {
@@ -7382,9 +8231,10 @@
    "kind": "meaning",
    "prompt": "Je li te jučer boljela glava?",
    "options": [
-    "Does your head hurt? (to a friend)",
+    "Does your head hurt today? (to a friend)",
+    "Did your tooth hurt yesterday? (to a friend)",
     "Did your head hurt yesterday? (to a friend)",
-    "Does your head hurt today? (to a friend)"
+    "Does your tooth hurt today? (to a friend)"
    ],
    "answer": "Did your head hurt yesterday? (to a friend)",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
@@ -7404,6 +8254,24 @@
     "te"
    ],
    "answer": "te",
+   "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s45",
+   "extra": true,
+   "id": "ec27.s45.which",
+   "kind": "pickSentence",
+   "en": "Did your head hurt yesterday? (to a friend)",
+   "options": [
+    "Nije li ti jučer boljela glava?",
+    "Nije li te jučer boljela glava?",
+    "Je li te jučer boljela glava?",
+    "Je li ti jučer boljela glava?"
+   ],
+   "answer": "Je li te jučer boljela glava?",
    "explain": "In the past, the verb copies the body part: Boljela me je glava. Bolio me je zub. Boljela su me leđa."
   },
   {
@@ -7520,7 +8388,7 @@
    "options": [
     "After work my back hurts.",
     "After work I feel good.",
-    "My back hurts."
+    "After work my legs hurt."
    ],
    "answer": "After work my back hurts.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
@@ -7540,6 +8408,24 @@
     "posla"
    ],
    "answer": "posla",
+   "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
+  },
+  {
+   "points": [
+    "ec27.pairs"
+   ],
+   "sentence": "ec27.s46",
+   "extra": true,
+   "id": "ec27.s46.which",
+   "kind": "pickSentence",
+   "en": "After work my back hurts.",
+   "options": [
+    "Prije posao me bole leđa.",
+    "Prije posla me bole leđa.",
+    "Poslije posao me bole leđa.",
+    "Poslije posla me bole leđa."
+   ],
+   "answer": "Poslije posla me bole leđa.",
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
   {
@@ -7602,7 +8488,8 @@
    "answers": [
     "Poslije posla me bole leđa.",
     "Bole me leđa poslije posla.",
-    "Nakon posla me bole leđa."
+    "Nakon posla me bole leđa.",
+    "Bole me poslije posla leđa."
    ],
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
@@ -7639,7 +8526,10 @@
    "answers": [
     "Poslije posla me bole leđa.",
     "Bole me leđa poslije posla.",
-    "Nakon posla me bole leđa."
+    "Nakon posla me bole leđa.",
+    "Bole me poslije posla leđa.",
+    "Bole me leđa nakon posla.",
+    "Bole me nakon posla leđa."
    ],
    "explain": "Several parts need bole: Bole me noge. Eyes are oči, ears uši. leđa (back) and usta (mouth) are always plural."
   },
@@ -7679,12 +8569,13 @@
    "kind": "meaning",
    "prompt": "Psu su noge mokre.",
    "options": [
+    "The dog's ears are long.",
     "The dog's legs are wet.",
     "The dog's legs are long.",
-    "My shoes are wet."
+    "The dog's ears are wet."
    ],
    "answer": "The dog's legs are wet.",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7701,7 +8592,25 @@
     "Psu"
    ],
    "answer": "Psu",
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+  },
+  {
+   "points": [
+    "ec27.my-hair"
+   ],
+   "sentence": "ec27.s47",
+   "extra": true,
+   "id": "ec27.s47.which",
+   "kind": "pickSentence",
+   "en": "The dog's legs are wet.",
+   "options": [
+    "Pas su noga mokre.",
+    "Pas su noge mokre.",
+    "Psu su noge mokre.",
+    "Psu su noga mokre."
+   ],
+   "answer": "Psu su noge mokre.",
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7718,7 +8627,7 @@
    "answers": [
     "Psu su noge mokre."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7740,7 +8649,7 @@
    "answers": [
     "Psu su noge mokre."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7762,7 +8671,7 @@
     "Psu su noge mokre.",
     "Noge su psu mokre."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7782,7 +8691,7 @@
    "answers": [
     "Psu su noge mokre."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7797,7 +8706,7 @@
     "Psu su noge mokre.",
     "Noge su psu mokre."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7810,7 +8719,7 @@
    "answers": [
     "Psu su noge mokre."
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
   },
   {
    "points": [
@@ -7823,7 +8732,523 @@
    "answers": [
     "Psu su noge mokre"
    ],
-   "explain": "For how a part of you is right now, use to me, to you: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+   "explain": "For how a part of you is right now, use DL: Kosa ti je mokra. It also works for clothes: Majica mi je prljava."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.meaning",
+   "kind": "meaning",
+   "prompt": "Ne idem na posao jer me boli glava.",
+   "options": [
+    "I'm not going to work because I have a headache.",
+    "She's not going to work because I have a headache.",
+    "I'm going to work, but I have a headache.",
+    "She's going to work, but I have a headache."
+   ],
+   "answer": "I'm not going to work because I have a headache.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.pick",
+   "kind": "pickForm",
+   "prompt": "Ne idem na posao jer ___ boli glava.",
+   "en": "I'm not going to work because I have a headache.",
+   "options": [
+    "mi",
+    "me",
+    "moja"
+   ],
+   "answer": "me",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.which",
+   "kind": "pickSentence",
+   "en": "I'm not going to work because I have a headache.",
+   "options": [
+    "Ne idem na posao jer mi boli glava.",
+    "Ne idem na posao jer me boli glava.",
+    "Ne čekam na posao jer me boli glava.",
+    "Ne čekam na posao jer mi boli glava."
+   ],
+   "answer": "Ne idem na posao jer me boli glava.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.fill",
+   "kind": "fill",
+   "prompt": "Ne idem na posao jer ___ boli glava.",
+   "en": "I'm not going to work because I have a headache.",
+   "answer": "me",
+   "answers": [
+    "Ne idem na posao jer me boli glava."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.spot",
+   "kind": "spot",
+   "prompt": "Ne idem na posao jer mi boli glava.",
+   "en": "I'm not going to work because I have a headache.",
+   "tiles": [
+    "Ne",
+    "idem",
+    "na",
+    "posao",
+    "jer",
+    "mi",
+    "boli",
+    "glava"
+   ],
+   "answer": "mi",
+   "answers": [
+    "Ne idem na posao jer me boli glava."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.build",
+   "kind": "build",
+   "en": "I'm not going to work because I have a headache.",
+   "tiles": [
+    "mi",
+    "posao",
+    "glava",
+    "idem",
+    "jer",
+    "na",
+    "Ne",
+    "boli",
+    "me"
+   ],
+   "answers": [
+    "Ne idem na posao jer me boli glava.",
+    "Ne idem na posao jer me glava boli."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.translate",
+   "kind": "translate",
+   "en": "I'm not going to work because I have a headache.",
+   "answers": [
+    "Ne idem na posao jer me boli glava.",
+    "Ne idem na posao jer me glava boli.",
+    "Ja ne idem na posao jer me boli glava.",
+    "Ja ne idem na posao jer me glava boli.",
+    "Ne idem na posao zato što me boli glava.",
+    "Ne idem na posao zato što me glava boli.",
+    "Ja ne idem na posao zato što me boli glava.",
+    "Ja ne idem na posao zato što me glava boli.",
+    "Ne idem na posao jer imam glavobolju."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt"
+   ],
+   "sentence": "ec27.s49",
+   "extra": true,
+   "id": "ec27.s49.speak",
+   "kind": "speak",
+   "answers": [
+    "Ne idem na posao jer me boli glava"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.meaning",
+   "kind": "meaning",
+   "prompt": "Boljela me je glava, ali sam radio.",
+   "options": [
+    "I had a headache, but I slept. (a man speaking)",
+    "I had a headache, but I worked. (a man speaking)",
+    "I had a headache, so I didn't work. (a man speaking)"
+   ],
+   "answer": "I had a headache, but I worked. (a man speaking)",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.pick",
+   "kind": "pickForm",
+   "prompt": "___ me je glava, ali sam radio.",
+   "en": "I had a headache, but I worked. (a man speaking)",
+   "options": [
+    "Boljela",
+    "Bolio",
+    "Boljelo"
+   ],
+   "answer": "Boljela",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.which",
+   "kind": "pickSentence",
+   "en": "I had a headache, but I worked. (a man speaking)",
+   "options": [
+    "Boljela me je glava, ali sam radio.",
+    "Bolio me je glava, ali sam radio.",
+    "Bolio te je glava, ali sam radio.",
+    "Boljela te je glava, ali sam radio."
+   ],
+   "answer": "Boljela me je glava, ali sam radio.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.fill",
+   "kind": "fill",
+   "prompt": "___ me je glava, ali sam radio.",
+   "en": "I had a headache, but I worked. (a man speaking)",
+   "hint": "boljeti (boli)",
+   "answer": "Boljela",
+   "answers": [
+    "Boljela me je glava, ali sam radio."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.spot",
+   "kind": "spot",
+   "prompt": "Bolio me je glava, ali sam radio.",
+   "en": "I had a headache, but I worked. (a man speaking)",
+   "tiles": [
+    "Bolio",
+    "me",
+    "je",
+    "glava",
+    "ali",
+    "sam",
+    "radio"
+   ],
+   "answer": "Bolio",
+   "answers": [
+    "Boljela me je glava, ali sam radio."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.build",
+   "kind": "build",
+   "en": "I had a headache, but I worked. (a man speaking)",
+   "tiles": [
+    "sam",
+    "Bolio",
+    "je",
+    "ali",
+    "radio",
+    "glava",
+    "me",
+    "Boljela"
+   ],
+   "answers": [
+    "Boljela me je glava, ali sam radio.",
+    "Boljela me je glava, ali radio sam.",
+    "Glava me je boljela, ali sam radio.",
+    "Glava me je boljela, ali radio sam."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.hear",
+   "kind": "hear",
+   "tiles": [
+    "radio",
+    "me",
+    "Boljela",
+    "glava",
+    "je",
+    "ali",
+    "sam",
+    "Bolio"
+   ],
+   "answers": [
+    "Boljela me je glava, ali sam radio."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.translate",
+   "kind": "translate",
+   "en": "I had a headache, but I worked. (a man speaking)",
+   "answers": [
+    "Boljela me je glava, ali sam radio.",
+    "Boljela me je glava, ali radio sam.",
+    "Boljela me je glava, ali sam ja radio.",
+    "Boljela me je glava, ali ja sam radio.",
+    "Glava me je boljela, ali sam radio.",
+    "Glava me je boljela, ali radio sam.",
+    "Glava me je boljela, ali sam ja radio.",
+    "Glava me je boljela, ali ja sam radio.",
+    "Glava me boljela, ali sam radio.",
+    "Glava me boljela, ali radio sam.",
+    "Glava me boljela, ali sam ja radio.",
+    "Glava me boljela, ali ja sam radio.",
+    "Boljela me je glava, a radio sam.",
+    "Boljela me je glava, a ja sam radio.",
+    "Glava me je boljela, a radio sam.",
+    "Glava me je boljela, a ja sam radio.",
+    "Glava me boljela, a radio sam.",
+    "Glava me boljela, a ja sam radio."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.hurt-past"
+   ],
+   "sentence": "ec27.s50",
+   "extra": true,
+   "id": "ec27.s50.speak",
+   "kind": "speak",
+   "answers": [
+    "Boljela me je glava ali sam radio"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.meaning",
+   "kind": "meaning",
+   "prompt": "Fleka ima male noge, ali velike uši.",
+   "options": [
+    "Fleka has big legs but small ears.",
+    "Fleka has small legs but big ears.",
+    "Fleka has big legs but big ears."
+   ],
+   "answer": "Fleka has small legs but big ears.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.pick",
+   "kind": "pickForm",
+   "prompt": "Fleka ima male noge, ali ___ uši.",
+   "en": "Fleka has small legs but big ears.",
+   "options": [
+    "velike",
+    "velika",
+    "veliki"
+   ],
+   "answer": "velike",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.which",
+   "kind": "pickSentence",
+   "en": "Fleka has small legs but big ears.",
+   "options": [
+    "Fleka daje male noge, ali velika uši.",
+    "Fleka ima male noge, ali velike uši.",
+    "Fleka daje male noge, ali velike uši.",
+    "Fleka ima male noge, ali velika uši."
+   ],
+   "answer": "Fleka ima male noge, ali velike uši.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.fill",
+   "kind": "fill",
+   "prompt": "Fleka ima male noge, ali ___ uši.",
+   "en": "Fleka has small legs but big ears.",
+   "hint": "velik",
+   "answer": "velike",
+   "answers": [
+    "Fleka ima male noge, ali velike uši."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.spot",
+   "kind": "spot",
+   "prompt": "Fleka ima male noge, ali velika uši.",
+   "en": "Fleka has small legs but big ears.",
+   "tiles": [
+    "Fleka",
+    "ima",
+    "male",
+    "noge",
+    "ali",
+    "velika",
+    "uši"
+   ],
+   "answer": "velika",
+   "answers": [
+    "Fleka ima male noge, ali velike uši."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.build",
+   "kind": "build",
+   "en": "Fleka has small legs but big ears.",
+   "tiles": [
+    "ali",
+    "Fleka",
+    "velika",
+    "male",
+    "ima",
+    "uši",
+    "velike",
+    "noge"
+   ],
+   "answers": [
+    "Fleka ima male noge, ali velike uši."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.hear",
+   "kind": "hear",
+   "tiles": [
+    "uši",
+    "ali",
+    "male",
+    "Fleka",
+    "velika",
+    "noge",
+    "velike",
+    "ima"
+   ],
+   "answers": [
+    "Fleka ima male noge, ali velike uši."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.translate",
+   "kind": "translate",
+   "en": "Fleka has small legs but big ears.",
+   "answers": [
+    "Fleka ima male noge, ali velike uši.",
+    "Fleka ima male noge, ali ima velike uši."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec27.has-hair"
+   ],
+   "sentence": "ec27.s51",
+   "extra": true,
+   "id": "ec27.s51.speak",
+   "kind": "speak",
+   "answers": [
+    "Fleka ima male noge ali velike uši"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
@@ -8003,6 +9428,56 @@
     "pres-3pl"
    ]
   ],
+  "raditi": [
+   [
+    "raditi",
+    "inf"
+   ],
+   [
+    "radi",
+    "pres-3"
+   ],
+   [
+    "radim",
+    "pres-1"
+   ],
+   [
+    "radimo",
+    "pres-1pl"
+   ],
+   [
+    "radiš",
+    "pres-2"
+   ],
+   [
+    "radite",
+    "pres-2pl"
+   ],
+   [
+    "radio",
+    "past, he"
+   ],
+   [
+    "radila",
+    "past, she"
+   ],
+   [
+    "radilo",
+    "past, it"
+   ],
+   [
+    "radili",
+    "past, men or mixed"
+   ],
+   [
+    "radile",
+    "past, women"
+   ],
+   [
+    "rade",
+    "pres-3pl"
+   ]
+  ],
   "brat": [
    [
     "brat",
@@ -8057,6 +9532,56 @@
    [
     "poslu",
     "DL sg"
+   ]
+  ],
+  "ići": [
+   [
+    "ići",
+    "inf"
+   ],
+   [
+    "ide",
+    "pres-3"
+   ],
+   [
+    "idem",
+    "pres-1"
+   ],
+   [
+    "idemo",
+    "pres-1pl"
+   ],
+   [
+    "ideš",
+    "pres-2"
+   ],
+   [
+    "idete",
+    "pres-2pl"
+   ],
+   [
+    "išao",
+    "past, he"
+   ],
+   [
+    "išla",
+    "past, she"
+   ],
+   [
+    "išlo",
+    "past, it"
+   ],
+   [
+    "išli",
+    "past, men or mixed"
+   ],
+   [
+    "išle",
+    "past, women"
+   ],
+   [
+    "idu",
+    "pres-3pl"
    ]
   ],
   "majica": [
@@ -8192,6 +9717,36 @@
    ],
    [
     "lijepom",
+    "masc or neut DL"
+   ]
+  ],
+  "mali": [
+   [
+    "mali",
+    "masc"
+   ],
+   [
+    "mala",
+    "fem, or neut plural"
+   ],
+   [
+    "malu",
+    "fem A"
+   ],
+   [
+    "malog",
+    "A, male person or animal, or G"
+   ],
+   [
+    "male",
+    "fem G, or fem plural"
+   ],
+   [
+    "maloj",
+    "fem DL"
+   ],
+   [
+    "malom",
     "masc or neut DL"
    ]
   ],
@@ -9210,6 +10765,11 @@
    "group": "body"
   },
   {
+   "form": "male",
+   "lemma": "mali",
+   "en": "small, little"
+  },
+  {
    "form": "mokar",
    "lemma": "mokar",
    "en": "wet"
@@ -9256,7 +10816,23 @@
     "id": "ec27.story1",
     "hr": "Fleka ne jede! Boli li ga trbuh?",
     "en": "Fleka isn't eating! Does his stomach hurt?",
-    "who": "baka"
+    "who": "baka",
+    "build": {
+     "tiles": [
+      "zub",
+      "ne",
+      "li",
+      "Fleka",
+      "jede",
+      "trbuh",
+      "ga",
+      "mu",
+      "boli"
+     ],
+     "accept": [
+      "Fleka ne jede boli li ga trbuh"
+     ]
+    }
    },
    {
     "id": "ec27.story2",
@@ -9271,13 +10847,18 @@
      ],
      "answer": "a tooth",
      "explain": "Boli **ga** zub: his tooth hurts."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec27.story3",
     "hr": "Uši su mu hladne, a nos mu je mokar.",
     "en": "His ears are cold, and his nose is wet.",
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "ears",
+     "answer": "Uši"
+    }
    },
    {
     "id": "ec27.story4",
@@ -9322,8 +10903,59 @@
    {
     "id": "ec27.story7",
     "hr": "Sada Fleku stvarno boli trbuh.",
-    "en": "Now Fleka's stomach really hurts."
+    "en": "Now Fleka's stomach really hurts.",
+    "ending": {
+     "start": "Sada Fleku stvarno boli",
+     "answer": "trbuh.",
+     "options": [
+      "trbuh.",
+      "zub.",
+      "nos."
+     ]
+    }
    }
-  ]
+  ],
+  "scene": "ec27-scene",
+  "ending": "ec27-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Možda ga boli",
+     "answer": "zub",
+     "after": "."
+    },
+    {
+     "before": "Nos mu je",
+     "answer": "mokar",
+     "after": "."
+    },
+    {
+     "before": "Usta su mu",
+     "answer": "crvena",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "hladne",
+    "mokar",
+    "prljave",
+    "zub",
+    "crvena"
+   ]
+  },
+  "order": {
+   "events": [
+    "Boli li ga trbuh?",
+    "Uši su mu hladne.",
+    "Usta su mu crvena!",
+    "Sada Fleku stvarno boli trbuh."
+   ],
+   "shown": [
+    "Sada Fleku stvarno boli trbuh.",
+    "Boli li ga trbuh?",
+    "Uši su mu hladne.",
+    "Usta su mu crvena!"
+   ]
+  }
  }
 }

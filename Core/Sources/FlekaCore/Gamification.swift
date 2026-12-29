@@ -110,6 +110,8 @@ public enum Achievements {
                     template: "Score %d in one speed round", metric: { $0.counter("speedBest") }),
         Achievement(id: "sorter", title: "On, ona, ono", icon: "square.stack.3d.up.fill", tiers: [20, 100, 500],
                     template: "Sort %d nouns by gender", metric: { $0.counter("sorted") }),
+        Achievement(id: "stars", title: "Star player", icon: "star.circle.fill", tiers: [3, 15, 45],
+                    template: "Win %d stars in games", metric: { $0.allStars }),
         Achievement(id: "writer", title: "Pen pal", icon: "pencil.line", tiers: [1, 10, 50],
                     template: "Write %d answers for Fleka to check", metric: { $0.counter("written") }),
         Achievement(id: "fixer", title: "Second chance", icon: "bandage.fill", tiers: [10, 50, 200],
@@ -201,30 +203,13 @@ public enum Journey {
     ]
 }
 
-// MARK: - Monthly challenge
-
-public struct MonthlyChallenge: Sendable, Equatable {
-    /// "2026-12"
-    public let id: String
-    /// The month in Croatian, e.g. Prosinac.
-    public let name: String
-    public let target: Int
-    public let progress: Int
-
-    public var done: Bool { progress >= target }
-    public var fraction: Double { target == 0 ? 1 : min(1, Double(progress) / Double(target)) }
-}
-
 // MARK: - Progress: levels, achievements, stamps, activities
 
 public enum Activity: String, Sendable {
-    case speed, sort, writing
+    case speed, sort, pairs, ear, sprint, reading
 }
 
 extension CourseProgress {
-    public static let monthNames = ["Siječanj", "Veljača", "Ožujak", "Travanj", "Svibanj", "Lipanj",
-                                    "Srpanj", "Kolovoz", "Rujan", "Listopad", "Studeni", "Prosinac"]
-
     public func counter(_ key: String) -> Int { counters[key] ?? 0 }
 
     public var playerLevel: PlayerLevel { PlayerLevel.of(xp: xp) }
@@ -254,24 +239,7 @@ extension CourseProgress {
         return unlocked
     }
 
-    /// This month's challenge: earn fifteen days' worth of your daily goal.
-    public func monthlyChallenge(now: Date, calendar: Calendar = .current) -> MonthlyChallenge {
-        let parts = calendar.dateComponents([.year, .month], from: now)
-        let id = String(format: "%04d-%02d", parts.year ?? 0, parts.month ?? 1)
-        let progress = days.filter { $0.key.hasPrefix(id) }.reduce(0) { $0 + $1.value.xp }
-        let name = CourseProgress.monthNames[max(0, min(11, (parts.month ?? 1) - 1))]
-        return MonthlyChallenge(id: id, name: name, target: dailyGoal * 15, progress: progress)
-    }
-
-    /// Keeps this month's badge once the challenge is done; returns it the first time.
-    public mutating func claimMonthlyBadge(now: Date, calendar: Calendar = .current) -> MonthlyChallenge? {
-        let challenge = monthlyChallenge(now: now, calendar: calendar)
-        guard challenge.done, !monthlyBadges.contains(challenge.id) else { return nil }
-        monthlyBadges.insert(challenge.id)
-        return challenge
-    }
-
-    /// Books a mini-game or a writing task: it counts for your streak and daily goal.
+    /// Books a mini-game or a round of Cyrillic: it counts for your streak and daily goal.
     public mutating func finishActivity(_ activity: Activity, score: Int, xp gained: Int, now: Date,
                                         calendar: Calendar = .current) {
         bookDay(now: now, calendar: calendar)
@@ -279,7 +247,7 @@ extension CourseProgress {
         let today = CourseProgress.day(now, calendar)
         var stats = days[today] ?? DayStats()
         stats.xp += gained
-        stats.games += 1
+        if activity != .reading { stats.games += 1 }
         days[today] = stats
         switch activity {
         case .speed:
@@ -288,8 +256,10 @@ extension CourseProgress {
         case .sort:
             counters["sorted", default: 0] += score
             counters["sortBest"] = max(counter("sortBest"), score)
-        case .writing:
-            counters["written", default: 0] += 1
+        case .pairs, .ear, .sprint:
+            counters["\(activity.rawValue)Rounds", default: 0] += 1
+        case .reading:
+            counters["cyrillicRounds", default: 0] += 1
         }
         pruneDays(now: now, calendar: calendar)
     }

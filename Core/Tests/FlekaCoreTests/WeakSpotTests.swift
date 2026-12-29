@@ -41,6 +41,18 @@ final class WeakSpotTests: XCTestCase {
         XCTAssertEqual(find("Riba je gladana.", for: "Riba je gladna.", points: ["ec11.fleeting"]).map(\.key), ["agree-fem"])
     }
 
+    func testNamesTheCauseForLongPronounsAndWith() {
+        XCTAssertEqual(find("Kolač je za ju.", for: "Kolač je za nju.", points: ["ec34.za-mene"]).map(\.key), ["pron-long"])
+        XCTAssertEqual(find("Večeras smo kod nju.", for: "Večeras smo kod nje.", points: ["ec34.za-mene"]).map(\.key), ["pron-long"])
+        XCTAssertEqual(find("Putujemo vlak.", for: "Putujemo vlakom.", points: ["ec35.by"]).map(\.key), ["with"])
+        XCTAssertEqual(find("Idemo s vas.", for: "Idemo s vama.", points: ["ec35.with-me"]).map(\.key), ["with"])
+        XCTAssertEqual(find("Goran pleše s mojim sestrom.", for: "Goran pleše s mojom sestrom.", points: ["ec35.adj-i"]).map(\.key), ["with"])
+        // The same ending says where in EC 17, and the little s means from in EC 21.
+        XCTAssertEqual(find("Radim u novi hotelu.", for: "Radim u novom hotelu.", points: ["ec17.om"]).map(\.key), ["adj-dl"])
+        XCTAssertEqual(find("Vraćam se iz mora.", for: "Vraćam se s mora.", points: ["ec21.s"]).map(\.key), ["from"])
+        XCTAssertEqual(find("Živim bratom.", for: "Živim s bratom.", points: ["ec35.with"]).map(\.key), ["with"])
+    }
+
     func testAMadeUpFormCountsAgainstTheRuleThatWarnsOfIt() {
         let gladana = find("Ana je gladana.", for: "Ana je gladna.", points: ["ec11.fleeting"])
         XCTAssertEqual(gladana.map(\.key), ["agree-fem"])
@@ -292,6 +304,66 @@ final class WeakSpotTests: XCTestCase {
         let lesson = LessonPlanner.weakSpot(spot, chapters: Self.chapters, progress: progress, analyzer: analyzer, seed: 5)
         XCTAssertTrue(Set(lesson.compactMap(\.sentence)).isDisjoint(with: known.compactMap(\.sentence)))
         XCTAssertTrue(lesson.contains { analyzer.tested($0).contains("nom") && !analyzer.tested($0).contains("acc-fem") }, "contrast items")
+    }
+
+    /// Flags these skills by getting two sentences wrong on each.
+    func weak(_ keys: [String], on n: Int, in progress: inout CourseProgress) {
+        var summary = LessonSummary()
+        summary.attempts = keys.flatMap { key in
+            ["a", "b"].map { id in
+                Attempt(exercise: typed("Imam brata.", points: ["ec05.add-a"], id: "\(key)-\(id)"), right: false,
+                        findings: [Finding(key: key, cause: .form)])
+            }
+        }
+        progress.finish(summary, now: day(n), calendar: calendar)
+    }
+
+    func mixed(_ progress: CourseProgress, on n: Int, seed: UInt64 = 3) -> [Exercise] {
+        LessonPlanner.weakSpots(chapters: Self.chapters, progress: progress, analyzer: analyzer, now: day(n), seed: seed,
+                                speaking: false, calendar: calendar)
+    }
+
+    func testOneSessionCoversAllWeakSpots() {
+        var progress = finished()
+        let keys = Array(Skill.all.map(\.id).prefix(9))
+        weak(keys, on: 0, in: &progress)
+        XCTAssertEqual(Set(progress.openSpots(now: day(1), calendar: calendar).map(\.key)), Set(keys))
+        for seed in 1...5 as ClosedRange<UInt64> {
+            let lesson = mixed(progress, on: 1, seed: seed)
+            XCTAssertEqual(lesson.count, LessonPlanner.weakSpotLength)
+            for key in keys { XCTAssertTrue(lesson.contains { analyzer.tested($0).contains(key) }, "\(key) is left out") }
+            XCTAssertEqual(Set(lesson.compactMap(\.sentence)).count, lesson.count, "repeats a sentence")
+            XCTAssertEqual(lesson.map(\.bucket), lesson.map(\.bucket).sorted())
+            XCTAssertFalse(lesson.contains { $0.mode == .listen || $0.mode == .speak })
+        }
+    }
+
+    func testASpotThatOnlyNeedsAnotherDayWaits() {
+        var progress = CourseProgress()
+        lesson(["a", "b"], right: false, on: 0, into: &progress)
+        XCTAssertEqual(progress.neededToday(for: "acc-live", now: day(0), calendar: calendar), 3)
+        lesson(["d", "e"], right: true, on: 0, into: &progress)
+        XCTAssertEqual(progress.neededToday(for: "acc-live", now: day(0), calendar: calendar), 1)
+        lesson(["f"], right: true, on: 0, into: &progress)
+        XCTAssertEqual(progress.weakSpots(calendar: calendar).count, 1)
+        XCTAssertTrue(progress.openSpots(now: day(0), calendar: calendar).isEmpty, "more on the same day changes nothing")
+        XCTAssertEqual(progress.neededToday(for: "acc-live", now: day(1), calendar: calendar), 1, "the next day, one is enough")
+
+        var picker = CourseProgress()
+        lesson(["a", "b"], right: false, on: 0, into: &picker)
+        lesson(["d", "e", "f"], right: true, kind: .pickForm, on: 0, into: &picker)
+        XCTAssertEqual(picker.neededToday(for: "acc-live", now: day(0), calendar: calendar), 1, "it still has to be typed")
+    }
+
+    func testMixedPracticeLeavesOutWhatIsDoneForToday() {
+        var progress = finished()
+        weak(["acc-fem", "acc-live"], on: 0, in: &progress)
+        lesson(["d", "e", "f"], right: true, on: 1, into: &progress)
+        XCTAssertEqual(progress.openSpots(now: day(1), calendar: calendar).map(\.key), ["acc-fem"])
+        let session = mixed(progress, on: 1)
+        XCTAssertFalse(session.isEmpty)
+        XCTAssertTrue(session.allSatisfy { analyzer.tested($0).contains("acc-fem") })
+        XCTAssertTrue(mixed(CourseProgress(), on: 1).isEmpty, "no weak spots, no session")
     }
 
     func testEveryFormTagBelongsToASkill() {

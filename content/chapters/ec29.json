@@ -9,11 +9,11 @@
   {
    "id": "ec29.i-e",
    "title": "Windows and friends: -i, -e",
-   "rule": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje.",
+   "rule": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje.",
    "teach": [
     {
      "text": [
-      "The last piece of the puzzle: several *masculine* things. They add **-i**, and so does the adjective:"
+      "In the plural, masculine nouns take **-i**, and so do their adjectives. That's the nominative, for whoever does something:"
      ],
      "table": [
       [
@@ -44,7 +44,7 @@
     },
     {
      "text": [
-      "As the object, they swap -i for **-e**. It doesn't matter if they're alive or not:"
+      "In the accusative, they take **-e** instead. In the plural, it doesn't matter if they're alive or not:"
      ],
      "table": [
       [
@@ -64,7 +64,7 @@
        "koncerti"
       ],
       "answer": "koncerte",
-      "explain": "What you like is the object: koncert**e**."
+      "explain": "What you like is the object, so it's the accusative: koncert**e**."
      },
      "bite": 2
     }
@@ -78,7 +78,7 @@
    "teach": [
     {
      "text": [
-      "Words with only one syllable feel too short. They put **-ov-** in between:"
+      "Most masculine nouns with just **one syllable** get longer in the plural. They put **-ov-** before the ending:"
      ],
      "table": [
       [
@@ -109,7 +109,7 @@
     },
     {
      "text": [
-      "After the soft letters, o turns into e as always: ključ – ključ**evi**. And the object still ends in **-e**: Tražim ključev**e**."
+      "After č, ž, š and j, -ov- becomes **-ev-**: ključ, ključ**evi**. The last letter works as before, **-i** in the nominative and **-e** in the accusative:"
      ],
      "table": [
       [
@@ -142,7 +142,7 @@
    "teach": [
     {
      "text": [
-      "You know this trick from *Rijeka – u Rijeci*. Before **-i**, k becomes **c**. Before -e, nothing happens:"
+      "If the noun ends in **k**, that becomes **c** before the -i. You know the change from *Rijeka – u Rijeci*. Before **-e**, it stays a k:"
      ],
      "table": [
       [
@@ -168,7 +168,7 @@
     },
     {
      "text": [
-      "Some everyday words are short and still don't take -ov-. Learn them as a set:"
+      "A few short nouns take no -ov-, just **-i**. There's no rule for it, so learn them as a set:"
      ],
      "table": [
       [
@@ -218,7 +218,7 @@
    "teach": [
     {
      "text": [
-      "The words in front copy the noun: **-i** with -i."
+      "The words in front copy the noun. If the noun ends in **-i**, then **moj, ovaj** and all adjectives end in **-i** too:"
      ],
      "table": [
       [
@@ -244,7 +244,7 @@
     },
     {
      "text": [
-      "And **-e** with -e. For the object, masculine and feminine sound the same at last:"
+      "In the accusative, both end in **-e**. Feminine nouns have the same ending, so here the two sound alike:"
      ],
      "table": [
       [
@@ -278,7 +278,7 @@
    "teach": [
     {
      "text": [
-      "One person is **čovjek**. Several are a different word, which you know already: **ljudi**."
+      "One person, or one man, is **čovjek**. For several, Croatian has a different word, **ljudi**. It ends in -i in the nominative and in **-e** in the accusative:"
      ],
      "table": [
       [
@@ -685,6 +685,24 @@
    "hr": "Ljudi vole mog psa.",
    "en": "People love my dog.",
    "taps": "ljudi|vole|mog|psa"
+  },
+  {
+   "id": "ec29.s52",
+   "hr": "Ljudi čekaju autobus, ali autobus ne dolazi.",
+   "en": "People are waiting for the bus, but the bus isn't coming.",
+   "taps": "ljudi||čekaju|čekaju||autobus|ali||autobus|ne|dolazi"
+  },
+  {
+   "id": "ec29.s53",
+   "hr": "Baka peče kolače jer gosti dolaze.",
+   "en": "Grandma is baking cakes because guests are coming.",
+   "taps": "baka||peče|kolače|jer|gosti||dolaze"
+  },
+  {
+   "id": "ec29.s54",
+   "hr": "Otoci su lijepi, ali restorani su preskupi.",
+   "en": "The islands are beautiful, but the restaurants are too expensive.",
+   "taps": "|otoci|su|lijepi|ali||restorani|su|preskupi|preskupi"
   }
  ],
  "exercises": [
@@ -697,12 +715,13 @@
    "kind": "meaning",
    "prompt": "Prozori su otvoreni.",
    "options": [
-    "The windows are open.",
+    "The windows are closed.",
     "The window is open.",
+    "The windows are open.",
     "The window is closed."
    ],
    "answer": "The windows are open.",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -719,7 +738,24 @@
     "Prozor"
    ],
    "answer": "Prozori",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
+  },
+  {
+   "points": [
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s1",
+   "id": "ec29.s1.which",
+   "kind": "pickSentence",
+   "en": "The windows are open.",
+   "options": [
+    "Prozori su otvoreni.",
+    "Prozore su otvoreni.",
+    "Prozore su otvoren.",
+    "Prozori su otvoren."
+   ],
+   "answer": "Prozori su otvoreni.",
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -735,7 +771,7 @@
    "answers": [
     "Prozori su otvoreni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -755,7 +791,7 @@
    "answers": [
     "Prozori su otvoreni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -775,7 +811,7 @@
    "answers": [
     "Prozori su otvoreni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -794,7 +830,7 @@
    "answers": [
     "Prozori su otvoreni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -807,7 +843,7 @@
    "answers": [
     "Prozori su otvoreni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -819,7 +855,7 @@
    "answers": [
     "Prozori su otvoreni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -831,7 +867,7 @@
    "answers": [
     "Prozori su otvoreni"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -842,12 +878,13 @@
    "kind": "meaning",
    "prompt": "Studenti su umorni.",
    "options": [
+    "The student is hungry.",
+    "The students are tired.",
     "The student is tired.",
-    "The actors are tired.",
-    "The students are tired."
+    "The students are hungry."
    ],
    "answer": "The students are tired.",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -864,7 +901,24 @@
     "umorni"
    ],
    "answer": "umorni",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
+  },
+  {
+   "points": [
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s2",
+   "id": "ec29.s2.which",
+   "kind": "pickSentence",
+   "en": "The students are tired.",
+   "options": [
+    "Glumci su umorni.",
+    "Studenti su umorni.",
+    "Glumci su umorne.",
+    "Studenti su umorne."
+   ],
+   "answer": "Studenti su umorni.",
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -880,7 +934,7 @@
    "answers": [
     "Studenti su umorni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -900,7 +954,7 @@
    "answers": [
     "Studenti su umorni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -920,7 +974,7 @@
    "answers": [
     "Studenti su umorni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -939,7 +993,7 @@
    "answers": [
     "Studenti su umorni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -952,7 +1006,7 @@
    "answers": [
     "Studenti su umorni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -964,7 +1018,7 @@
    "answers": [
     "Studenti su umorni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -976,7 +1030,7 @@
    "answers": [
     "Studenti su umorni"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -987,12 +1041,13 @@
    "kind": "meaning",
    "prompt": "Kolači su slatki.",
    "options": [
+    "The cakes are sweet.",
     "The cakes are salty.",
-    "The cake is sweet.",
-    "The cakes are sweet."
+    "The cake is salty.",
+    "The cake is sweet."
    ],
    "answer": "The cakes are sweet.",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1009,7 +1064,24 @@
     "Kolači"
    ],
    "answer": "Kolači",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
+  },
+  {
+   "points": [
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s3",
+   "id": "ec29.s3.which",
+   "kind": "pickSentence",
+   "en": "The cakes are sweet.",
+   "options": [
+    "Kolači su slatki.",
+    "Kolači su sladak.",
+    "Kolače su sladak.",
+    "Kolače su slatki."
+   ],
+   "answer": "Kolači su slatki.",
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1025,7 +1097,7 @@
    "answers": [
     "Kolači su slatki."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1045,7 +1117,7 @@
    "answers": [
     "Kolači su slatki."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1066,7 +1138,7 @@
     "Kolači su slatki.",
     "Torte su slatke."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1085,7 +1157,7 @@
    "answers": [
     "Kolači su slatki."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1099,7 +1171,7 @@
     "Kolači su slatki.",
     "Torte su slatke."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1111,7 +1183,7 @@
    "answers": [
     "Kolači su slatki."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1123,7 +1195,7 @@
    "answers": [
     "Kolači su slatki"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1134,12 +1206,13 @@
    "kind": "meaning",
    "prompt": "Telefoni su skupi.",
    "options": [
-    "The phone is expensive.",
+    "The phone is cheap.",
+    "Phones are expensive.",
     "Phones are cheap.",
-    "Phones are expensive."
+    "The phone is expensive."
    ],
    "answer": "Phones are expensive.",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1156,7 +1229,23 @@
     "skup"
    ],
    "answer": "skupi",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
+  },
+  {
+   "points": [
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s4",
+   "id": "ec29.s4.which",
+   "kind": "pickSentence",
+   "en": "Phones are expensive.",
+   "options": [
+    "Telefoni su skup.",
+    "Telefoni su skupi.",
+    "Telefoni su skupe."
+   ],
+   "answer": "Telefoni su skupi.",
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1172,7 +1261,7 @@
    "answers": [
     "Telefoni su skupi."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1192,7 +1281,7 @@
    "answers": [
     "Telefoni su skupi."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1212,7 +1301,7 @@
    "answers": [
     "Telefoni su skupi."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1231,7 +1320,7 @@
    "answers": [
     "Telefoni su skupi."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1244,7 +1333,7 @@
    "answers": [
     "Telefoni su skupi."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1256,7 +1345,7 @@
    "answers": [
     "Telefoni su skupi."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1268,7 +1357,7 @@
    "answers": [
     "Telefoni su skupi"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1279,12 +1368,13 @@
    "kind": "meaning",
    "prompt": "Restorani su puni.",
    "options": [
+    "The restaurants are empty.",
     "The restaurant is empty.",
     "The restaurants are full.",
     "The restaurant is full."
    ],
    "answer": "The restaurants are full.",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1301,7 +1391,24 @@
     "smo"
    ],
    "answer": "su",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
+  },
+  {
+   "points": [
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s5",
+   "id": "ec29.s5.which",
+   "kind": "pickSentence",
+   "en": "The restaurants are full.",
+   "options": [
+    "Restorani su puni.",
+    "Restorani je puni.",
+    "Restorani su pun.",
+    "Restorani je pun."
+   ],
+   "answer": "Restorani su puni.",
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1316,7 +1423,7 @@
    "answers": [
     "Restorani su puni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1336,7 +1443,7 @@
    "answers": [
     "Restorani su puni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1356,7 +1463,7 @@
    "answers": [
     "Restorani su puni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1375,7 +1482,7 @@
    "answers": [
     "Restorani su puni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1388,7 +1495,7 @@
    "answers": [
     "Restorani su puni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1400,7 +1507,7 @@
    "answers": [
     "Restorani su puni."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1412,7 +1519,7 @@
    "answers": [
     "Restorani su puni"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1424,12 +1531,13 @@
    "kind": "meaning",
    "prompt": "Čekam prijatelje.",
    "options": [
-    "I'm waiting for a friend.",
     "She's waiting for a friend.",
-    "I'm waiting for friends."
+    "She's waiting for friends.",
+    "I'm waiting for friends.",
+    "I'm waiting for a friend."
    ],
    "answer": "I'm waiting for friends.",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1447,7 +1555,25 @@
     "prijatelji"
    ],
    "answer": "prijatelje",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
+  },
+  {
+   "points": [
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s6",
+   "bite": 2,
+   "id": "ec29.s6.which",
+   "kind": "pickSentence",
+   "en": "I'm waiting for friends.",
+   "options": [
+    "Tražim prijatelji.",
+    "Čekam prijatelje.",
+    "Čekam prijatelji.",
+    "Tražim prijatelje."
+   ],
+   "answer": "Čekam prijatelje.",
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1464,7 +1590,7 @@
    "answers": [
     "Čekam prijatelje."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1484,7 +1610,7 @@
    "answers": [
     "Čekam prijatelje."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1504,7 +1630,7 @@
    "answers": [
     "Čekam prijatelje."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1523,7 +1649,7 @@
    "answers": [
     "Čekam prijatelje."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1538,7 +1664,7 @@
     "Čekam prijatelje.",
     "Ja čekam prijatelje."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1551,7 +1677,7 @@
    "answers": [
     "Čekam prijatelje."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1564,7 +1690,7 @@
    "answers": [
     "Čekam prijatelje"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1576,12 +1702,12 @@
    "kind": "meaning",
    "prompt": "Volim koncerte.",
    "options": [
-    "I'm at a concert.",
+    "I like this concert.",
     "I like concerts.",
-    "I like islands."
+    "I'm going to a concert."
    ],
    "answer": "I like concerts.",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1599,7 +1725,25 @@
     "koncerti"
    ],
    "answer": "koncerte",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
+  },
+  {
+   "points": [
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s7",
+   "bite": 2,
+   "id": "ec29.s7.which",
+   "kind": "pickSentence",
+   "en": "I like concerts.",
+   "options": [
+    "Voli koncerte.",
+    "Volim otoke.",
+    "Voli otoke.",
+    "Volim koncerte."
+   ],
+   "answer": "Volim koncerte.",
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1616,7 +1760,7 @@
    "answers": [
     "Volim koncerte."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1636,7 +1780,7 @@
    "answers": [
     "Volim koncerte."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1656,7 +1800,7 @@
    "answers": [
     "Volim koncerte."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1675,7 +1819,7 @@
    "answers": [
     "Volim koncerte."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1690,7 +1834,7 @@
     "Volim koncerte.",
     "Ja volim koncerte."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1703,7 +1847,7 @@
    "answers": [
     "Volim koncerte."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1716,7 +1860,7 @@
    "answers": [
     "Volim koncerte"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1728,12 +1872,13 @@
    "kind": "meaning",
    "prompt": "Baka peče kolače.",
    "options": [
-    "Grandma is baking a cake.",
+    "Dad is baking a cake.",
+    "Grandma is baking cakes.",
     "Dad is baking cakes.",
-    "Grandma is baking cakes."
+    "Grandma is baking a cake."
    ],
    "answer": "Grandma is baking cakes.",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1751,7 +1896,25 @@
     "kolače"
    ],
    "answer": "kolače",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
+  },
+  {
+   "points": [
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s8",
+   "bite": 2,
+   "id": "ec29.s8.which",
+   "kind": "pickSentence",
+   "en": "Grandma is baking cakes.",
+   "options": [
+    "Baka kuha kolači.",
+    "Baka kuha kolače.",
+    "Baka peče kolače.",
+    "Baka peče kolači."
+   ],
+   "answer": "Baka peče kolače.",
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1769,7 +1932,7 @@
     "Baka peče kolače.",
     "Baka peče torte."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1791,7 +1954,7 @@
     "Baka peče kolače.",
     "Baka peče torte."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1813,7 +1976,7 @@
     "Baka peče kolače.",
     "Baka peče torte."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1833,7 +1996,7 @@
    "answers": [
     "Baka peče kolače."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1848,7 +2011,7 @@
     "Baka peče kolače.",
     "Baka peče torte."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1861,7 +2024,7 @@
    "answers": [
     "Baka peče kolače."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1874,7 +2037,7 @@
    "answers": [
     "Baka peče kolače"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1886,12 +2049,13 @@
    "kind": "meaning",
    "prompt": "Ana otvara prozore.",
    "options": [
-    "Ana is opening the window.",
-    "Ivana is opening the windows.",
-    "Ana is opening the windows."
+    "Ana is closing the windows.",
+    "Ana is closing the window.",
+    "Ana is opening the windows.",
+    "Ana is opening the window."
    ],
    "answer": "Ana is opening the windows.",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1909,7 +2073,25 @@
     "prozor"
    ],
    "answer": "prozore",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
+  },
+  {
+   "points": [
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s9",
+   "bite": 2,
+   "id": "ec29.s9.which",
+   "kind": "pickSentence",
+   "en": "Ana is opening the windows.",
+   "options": [
+    "Ana vraća prozori.",
+    "Ana vraća prozore.",
+    "Ana otvara prozori.",
+    "Ana otvara prozore."
+   ],
+   "answer": "Ana otvara prozore.",
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1926,7 +2108,7 @@
    "answers": [
     "Ana otvara prozore."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1947,7 +2129,7 @@
    "answers": [
     "Ana otvara prozore."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1968,7 +2150,7 @@
    "answers": [
     "Ana otvara prozore."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -1988,7 +2170,7 @@
    "answers": [
     "Ana otvara prozore."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -2002,7 +2184,7 @@
    "answers": [
     "Ana otvara prozore."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -2015,7 +2197,7 @@
    "answers": [
     "Ana otvara prozore."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -2028,7 +2210,7 @@
    "answers": [
     "Ana otvara prozore"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -2040,12 +2222,13 @@
    "kind": "meaning",
    "prompt": "Goran šalje poklone.",
    "options": [
-    "Luka is sending presents.",
+    "Goran is sending a present.",
+    "Goran is buying presents.",
     "Goran is sending presents.",
-    "Goran is sending a present."
+    "Goran is buying a present."
    ],
    "answer": "Goran is sending presents.",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -2063,7 +2246,25 @@
     "poklone"
    ],
    "answer": "poklone",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
+  },
+  {
+   "points": [
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s10",
+   "bite": 2,
+   "id": "ec29.s10.which",
+   "kind": "pickSentence",
+   "en": "Goran is sending presents.",
+   "options": [
+    "Goran šaljem pokloni.",
+    "Goran šalje poklone.",
+    "Goran šaljem poklone.",
+    "Goran šalje pokloni."
+   ],
+   "answer": "Goran šalje poklone.",
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -2080,7 +2281,7 @@
    "answers": [
     "Goran šalje poklone."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -2101,7 +2302,7 @@
    "answers": [
     "Goran šalje poklone."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -2122,7 +2323,7 @@
    "answers": [
     "Goran šalje poklone."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -2142,7 +2343,7 @@
    "answers": [
     "Goran šalje poklone."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -2156,7 +2357,7 @@
    "answers": [
     "Goran šalje poklone."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -2169,7 +2370,7 @@
    "answers": [
     "Goran šalje poklone."
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -2182,7 +2383,7 @@
    "answers": [
     "Goran šalje poklone"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -2193,9 +2394,10 @@
    "kind": "meaning",
    "prompt": "Gradovi su veliki.",
    "options": [
+    "The city is small.",
+    "The cities are small.",
     "The city is big.",
-    "The cities are big.",
-    "The city is small."
+    "The cities are big."
    ],
    "answer": "The cities are big.",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
@@ -2215,6 +2417,23 @@
     "Gradovi"
    ],
    "answer": "Gradovi",
+   "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
+  },
+  {
+   "points": [
+    "ec29.ovi"
+   ],
+   "sentence": "ec29.s11",
+   "id": "ec29.s11.which",
+   "kind": "pickSentence",
+   "en": "The cities are big.",
+   "options": [
+    "Gradove su velik.",
+    "Gradove su veliki.",
+    "Gradovi su velik.",
+    "Gradovi su veliki."
+   ],
+   "answer": "Gradovi su veliki.",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
   },
   {
@@ -2338,8 +2557,9 @@
    "kind": "meaning",
    "prompt": "Vlakovi su spori.",
    "options": [
-    "The trains are fast.",
+    "The train is fast.",
     "The train is slow.",
+    "The trains are fast.",
     "The trains are slow."
    ],
    "answer": "The trains are slow.",
@@ -2360,6 +2580,22 @@
     "spor"
    ],
    "answer": "spori",
+   "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
+  },
+  {
+   "points": [
+    "ec29.ovi"
+   ],
+   "sentence": "ec29.s12",
+   "id": "ec29.s12.which",
+   "kind": "pickSentence",
+   "en": "The trains are slow.",
+   "options": [
+    "Vlakovi su spori.",
+    "Vlakovi su spore.",
+    "Vlakovi su spor."
+   ],
+   "answer": "Vlakovi su spori.",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
   },
   {
@@ -2483,8 +2719,9 @@
    "kind": "meaning",
    "prompt": "Stolovi su prljavi.",
    "options": [
+    "The tables are clean.",
     "The table is dirty.",
-    "People are waiting for the bus.",
+    "The table is clean.",
     "The tables are dirty."
    ],
    "answer": "The tables are dirty.",
@@ -2505,6 +2742,23 @@
     "Stolovi"
    ],
    "answer": "Stolovi",
+   "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
+  },
+  {
+   "points": [
+    "ec29.ovi"
+   ],
+   "sentence": "ec29.s13",
+   "id": "ec29.s13.which",
+   "kind": "pickSentence",
+   "en": "The tables are dirty.",
+   "options": [
+    "Stolove su prljavi.",
+    "Stolovi su prljav.",
+    "Stolove su prljav.",
+    "Stolovi su prljavi."
+   ],
+   "answer": "Stolovi su prljavi.",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
   },
   {
@@ -2628,9 +2882,10 @@
    "kind": "meaning",
    "prompt": "Filmovi su dugi.",
    "options": [
-    "The movie is short.",
+    "The movie is long.",
+    "The movies are short.",
     "The movies are long.",
-    "The movie is long."
+    "The movie is short."
    ],
    "answer": "The movies are long.",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
@@ -2650,6 +2905,23 @@
     "dug"
    ],
    "answer": "dugi",
+   "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
+  },
+  {
+   "points": [
+    "ec29.ovi"
+   ],
+   "sentence": "ec29.s14",
+   "id": "ec29.s14.which",
+   "kind": "pickSentence",
+   "en": "The movies are long.",
+   "options": [
+    "Sastanci su duge.",
+    "Filmovi su dugi.",
+    "Sastanci su dugi.",
+    "Filmovi su duge."
+   ],
+   "answer": "Filmovi su dugi.",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
   },
   {
@@ -2773,9 +3045,10 @@
    "kind": "meaning",
    "prompt": "Brodovi su na moru.",
    "options": [
+    "The ships are in the lake.",
+    "The ship is in the lake.",
     "The ship is at sea.",
-    "The ships are at sea.",
-    "I can see ships."
+    "The ships are at sea."
    ],
    "answer": "The ships are at sea.",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
@@ -2795,6 +3068,23 @@
     "je"
    ],
    "answer": "su",
+   "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
+  },
+  {
+   "points": [
+    "ec29.ovi"
+   ],
+   "sentence": "ec29.s15",
+   "id": "ec29.s15.which",
+   "kind": "pickSentence",
+   "en": "The ships are at sea.",
+   "options": [
+    "Brodovi je na more.",
+    "Brodovi su na moru.",
+    "Brodovi su na more.",
+    "Brodovi je na moru."
+   ],
+   "answer": "Brodovi su na moru.",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
   },
   {
@@ -2920,8 +3210,8 @@
    "prompt": "Gdje su ključevi?",
    "options": [
     "Where are the keys?",
-    "Are the buses full?",
-    "Are the buses empty?"
+    "Where is the key?",
+    "Where are the books?"
    ],
    "answer": "Where are the keys?",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
@@ -2942,6 +3232,24 @@
     "ključ"
    ],
    "answer": "ključevi",
+   "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
+  },
+  {
+   "points": [
+    "ec29.ovi"
+   ],
+   "sentence": "ec29.s16",
+   "bite": 2,
+   "id": "ec29.s16.which",
+   "kind": "pickSentence",
+   "en": "Where are the keys?",
+   "options": [
+    "Kamo su ključevi?",
+    "Kamo su ključeve?",
+    "Gdje su ključevi?",
+    "Gdje su ključeve?"
+   ],
+   "answer": "Gdje su ključevi?",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
   },
   {
@@ -3073,6 +3381,7 @@
    "kind": "meaning",
    "prompt": "Tražim ključeve.",
    "options": [
+    "She's looking for the keys.",
     "She's looking for the key.",
     "I'm looking for the key.",
     "I'm looking for the keys."
@@ -3096,6 +3405,24 @@
     "ključ"
    ],
    "answer": "ključeve",
+   "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
+  },
+  {
+   "points": [
+    "ec29.ovi"
+   ],
+   "sentence": "ec29.s17",
+   "bite": 2,
+   "id": "ec29.s17.which",
+   "kind": "pickSentence",
+   "en": "I'm looking for the keys.",
+   "options": [
+    "Čekam ključeve.",
+    "Tražim ključeve.",
+    "Tražim ključevi.",
+    "Čekam ključevi."
+   ],
+   "answer": "Tražim ključeve.",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
   },
   {
@@ -3225,8 +3552,8 @@
    "kind": "meaning",
    "prompt": "Volim gradove.",
    "options": [
-    "The cities are big.",
-    "The cities are small.",
+    "I like this city.",
+    "I like concerts.",
     "I like cities."
    ],
    "answer": "I like cities.",
@@ -3248,6 +3575,24 @@
     "gradovi"
    ],
    "answer": "gradove",
+   "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
+  },
+  {
+   "points": [
+    "ec29.ovi"
+   ],
+   "sentence": "ec29.s18",
+   "bite": 2,
+   "id": "ec29.s18.which",
+   "kind": "pickSentence",
+   "en": "I like cities.",
+   "options": [
+    "Voli gradove.",
+    "Volim gradove.",
+    "Voli koncerte.",
+    "Volim koncerte."
+   ],
+   "answer": "Volim gradove.",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
   },
   {
@@ -3379,7 +3724,7 @@
    "options": [
     "We're watching a movie.",
     "We often watch movies.",
-    "The movies are long."
+    "We rarely watch movies."
    ],
    "answer": "We often watch movies.",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
@@ -3400,6 +3745,24 @@
     "film"
    ],
    "answer": "filmove",
+   "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
+  },
+  {
+   "points": [
+    "ec29.ovi"
+   ],
+   "sentence": "ec29.s19",
+   "bite": 2,
+   "id": "ec29.s19.which",
+   "kind": "pickSentence",
+   "en": "We often watch movies.",
+   "options": [
+    "Često gledamo filmove.",
+    "Rijetko gledamo filmovi.",
+    "Često gledamo filmovi.",
+    "Rijetko gledamo filmove."
+   ],
+   "answer": "Često gledamo filmove.",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
   },
   {
@@ -3536,7 +3899,7 @@
    "prompt": "Vidim brodove.",
    "options": [
     "I can see ships.",
-    "Can you see those ships over there? (to a friend)",
+    "I can see islands.",
     "I can see a ship."
    ],
    "answer": "I can see ships.",
@@ -3558,6 +3921,24 @@
     "brod"
    ],
    "answer": "brodove",
+   "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
+  },
+  {
+   "points": [
+    "ec29.ovi"
+   ],
+   "sentence": "ec29.s20",
+   "bite": 2,
+   "id": "ec29.s20.which",
+   "kind": "pickSentence",
+   "en": "I can see ships.",
+   "options": [
+    "Gledam brodovi.",
+    "Vidim brodove.",
+    "Gledam brodove.",
+    "Vidim brodovi."
+   ],
+   "answer": "Vidim brodove.",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
   },
   {
@@ -3687,7 +4068,7 @@
    "prompt": "Otoci su lijepi.",
    "options": [
     "The islands are beautiful.",
-    "I like islands.",
+    "The lakes are beautiful.",
     "The island is beautiful."
    ],
    "answer": "The islands are beautiful.",
@@ -3708,6 +4089,23 @@
     "Otoci"
    ],
    "answer": "Otoci",
+   "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
+  },
+  {
+   "points": [
+    "ec29.change"
+   ],
+   "sentence": "ec29.s21",
+   "id": "ec29.s21.which",
+   "kind": "pickSentence",
+   "en": "The islands are beautiful.",
+   "options": [
+    "Otoci su lijepi.",
+    "Otoke su lijep.",
+    "Otoci su lijep.",
+    "Otoke su lijepi."
+   ],
+   "answer": "Otoci su lijepi.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
   },
   {
@@ -3832,7 +4230,7 @@
    "prompt": "Volim otoke.",
    "options": [
     "I live on an island.",
-    "The islands are beautiful.",
+    "I like concerts.",
     "I like islands."
    ],
    "answer": "I like islands.",
@@ -3853,6 +4251,23 @@
     "otoci"
    ],
    "answer": "otoke",
+   "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
+  },
+  {
+   "points": [
+    "ec29.change"
+   ],
+   "sentence": "ec29.s22",
+   "id": "ec29.s22.which",
+   "kind": "pickSentence",
+   "en": "I like islands.",
+   "options": [
+    "Voli otoke.",
+    "Volim otoke.",
+    "Volim gradove.",
+    "Voli gradove."
+   ],
+   "answer": "Volim otoke.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
   },
   {
@@ -3976,6 +4391,7 @@
    "options": [
     "The meeting is short.",
     "The meeting is long.",
+    "The meetings are short.",
     "The meetings are long."
    ],
    "answer": "The meetings are long.",
@@ -3996,6 +4412,23 @@
     "Sastanci"
    ],
    "answer": "Sastanci",
+   "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
+  },
+  {
+   "points": [
+    "ec29.change"
+   ],
+   "sentence": "ec29.s23",
+   "id": "ec29.s23.which",
+   "kind": "pickSentence",
+   "en": "The meetings are long.",
+   "options": [
+    "Filmovi su dug.",
+    "Sastanci su dugi.",
+    "Sastanci su dug.",
+    "Filmovi su dugi."
+   ],
+   "answer": "Sastanci su dugi.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
   },
   {
@@ -4119,9 +4552,10 @@
    "kind": "meaning",
    "prompt": "Ne volim sastanke.",
    "options": [
-    "I like cities.",
+    "I have a meeting.",
+    "I don't have a meeting.",
     "I don't like meetings.",
-    "I don't have a meeting."
+    "I like meetings."
    ],
    "answer": "I don't like meetings.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
@@ -4141,6 +4575,23 @@
     "sastanak"
    ],
    "answer": "sastanke",
+   "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
+  },
+  {
+   "points": [
+    "ec29.change"
+   ],
+   "sentence": "ec29.s24",
+   "id": "ec29.s24.which",
+   "kind": "pickSentence",
+   "en": "I don't like meetings.",
+   "options": [
+    "Ne volim sastanci.",
+    "Ne volim sastanke.",
+    "Ne voli sastanci.",
+    "Ne voli sastanke."
+   ],
+   "answer": "Ne volim sastanke.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
   },
   {
@@ -4294,6 +4745,23 @@
     "ec29.change"
    ],
    "sentence": "ec29.s25",
+   "id": "ec29.s25.which",
+   "kind": "pickSentence",
+   "en": "The actors are tired.",
+   "options": [
+    "Glumce su gladni.",
+    "Glumci su umorni.",
+    "Glumci su gladni.",
+    "Glumce su umorni."
+   ],
+   "answer": "Glumci su umorni.",
+   "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
+  },
+  {
+   "points": [
+    "ec29.change"
+   ],
+   "sentence": "ec29.s25",
    "id": "ec29.s25.fill",
    "kind": "fill",
    "prompt": "___ su umorni.",
@@ -4411,9 +4879,10 @@
    "kind": "meaning",
    "prompt": "Psi su gladni.",
    "options": [
+    "The dogs are hungry.",
+    "The dogs are thirsty.",
     "The dog is thirsty.",
-    "The dog is hungry.",
-    "The dogs are hungry."
+    "The dog is hungry."
    ],
    "answer": "The dogs are hungry.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
@@ -4434,6 +4903,24 @@
     "Pas"
    ],
    "answer": "Psi",
+   "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
+  },
+  {
+   "points": [
+    "ec29.change"
+   ],
+   "sentence": "ec29.s26",
+   "bite": 2,
+   "id": "ec29.s26.which",
+   "kind": "pickSentence",
+   "en": "The dogs are hungry.",
+   "options": [
+    "Pse su umorni.",
+    "Psi su umorni.",
+    "Psi su gladni.",
+    "Pse su gladni."
+   ],
+   "answer": "Psi su gladni.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
   },
   {
@@ -4567,7 +5054,7 @@
    "options": [
     "Ana loves her dog.",
     "Ana loves dogs.",
-    "Ivana loves dogs."
+    "Ana loves cats."
    ],
    "answer": "Ana loves dogs.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
@@ -4588,6 +5075,24 @@
     "psi"
    ],
    "answer": "pse",
+   "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
+  },
+  {
+   "points": [
+    "ec29.change"
+   ],
+   "sentence": "ec29.s27",
+   "bite": 2,
+   "id": "ec29.s27.which",
+   "kind": "pickSentence",
+   "en": "Ana loves dogs.",
+   "options": [
+    "Ana voli pse.",
+    "Ana pije pse.",
+    "Ana voli psi.",
+    "Ana pije psi."
+   ],
+   "answer": "Ana voli pse.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
   },
   {
@@ -4720,8 +5225,9 @@
    "prompt": "Dani su kratki.",
    "options": [
     "The days are long.",
+    "The day is short.",
     "The days are short.",
-    "The day is short."
+    "The day is long."
    ],
    "answer": "The days are short.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
@@ -4742,6 +5248,24 @@
     "Dan"
    ],
    "answer": "Dani",
+   "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
+  },
+  {
+   "points": [
+    "ec29.change"
+   ],
+   "sentence": "ec29.s28",
+   "bite": 2,
+   "id": "ec29.s28.which",
+   "kind": "pickSentence",
+   "en": "The days are short.",
+   "options": [
+    "Dane su kratki.",
+    "Dani su kratki.",
+    "Dani su kratak.",
+    "Dane su kratak."
+   ],
+   "answer": "Dani su kratki.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
   },
   {
@@ -4875,7 +5399,7 @@
    "options": [
     "My tooth hurts.",
     "My teeth hurt.",
-    "Our neighbors have a dog."
+    "My legs hurt."
    ],
    "answer": "My teeth hurt.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
@@ -4896,6 +5420,24 @@
     "zub"
    ],
    "answer": "zubi",
+   "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
+  },
+  {
+   "points": [
+    "ec29.change"
+   ],
+   "sentence": "ec29.s29",
+   "bite": 2,
+   "id": "ec29.s29.which",
+   "kind": "pickSentence",
+   "en": "My teeth hurt.",
+   "options": [
+    "Bole me zubi.",
+    "Bole me zube.",
+    "Boli me zube.",
+    "Boli me zubi."
+   ],
+   "answer": "Bole me zubi.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
   },
   {
@@ -5029,9 +5571,10 @@
    "kind": "meaning",
    "prompt": "Gosti dolaze.",
    "options": [
+    "The guests are leaving.",
     "The guests are coming.",
-    "The guest is leaving.",
-    "The guest is coming."
+    "The guest is coming.",
+    "The guest is leaving."
    ],
    "answer": "The guests are coming.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
@@ -5052,6 +5595,23 @@
     "dolazi"
    ],
    "answer": "dolaze",
+   "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
+  },
+  {
+   "points": [
+    "ec29.change"
+   ],
+   "sentence": "ec29.s30",
+   "bite": 2,
+   "id": "ec29.s30.which",
+   "kind": "pickSentence",
+   "en": "The guests are coming.",
+   "options": [
+    "Gosti dolaze.",
+    "Gosti dolazi.",
+    "Gosti dolazim."
+   ],
+   "answer": "Gosti dolaze.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
   },
   {
@@ -5179,9 +5739,10 @@
    "kind": "meaning",
    "prompt": "Moji prijatelji su iz Splita.",
    "options": [
+    "My friends are in Split.",
     "My friends are from Split.",
-    "My friend is from Zagreb.",
-    "My friend is from Split."
+    "My friend is from Split.",
+    "My friend is in Split."
    ],
    "answer": "My friends are from Split.",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
@@ -5201,6 +5762,23 @@
     "Moj"
    ],
    "answer": "Moji",
+   "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
+  },
+  {
+   "points": [
+    "ec29.adj-m"
+   ],
+   "sentence": "ec29.s31",
+   "id": "ec29.s31.which",
+   "kind": "pickSentence",
+   "en": "My friends are from Split.",
+   "options": [
+    "Moje prijatelji su iz Splita.",
+    "Moji prijatelji su u Splita.",
+    "Moji prijatelji su iz Splita.",
+    "Moje prijatelji su u Splita."
+   ],
+   "answer": "Moji prijatelji su iz Splita.",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
   },
   {
@@ -5330,6 +5908,7 @@
    "kind": "meaning",
    "prompt": "Ovi kolači su dobri.",
    "options": [
+    "These cakes are bad.",
     "This cake is bad.",
     "This cake is good.",
     "These cakes are good."
@@ -5352,6 +5931,23 @@
     "Ove"
    ],
    "answer": "Ovi",
+   "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
+  },
+  {
+   "points": [
+    "ec29.adj-m"
+   ],
+   "sentence": "ec29.s32",
+   "id": "ec29.s32.which",
+   "kind": "pickSentence",
+   "en": "These cakes are good.",
+   "options": [
+    "Ove kolači su dobar.",
+    "Ovi kolači su dobri.",
+    "Ove kolači su dobri.",
+    "Ovi kolači su dobar."
+   ],
+   "answer": "Ovi kolači su dobri.",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
   },
   {
@@ -5483,7 +6079,7 @@
    "prompt": "Čiji su ovi ključevi?",
    "options": [
     "Where are my keys?",
-    "Where are the keys?",
+    "Whose is this key?",
     "Whose are these keys?"
    ],
    "answer": "Whose are these keys?",
@@ -5504,6 +6100,23 @@
     "Čiji"
    ],
    "answer": "Čiji",
+   "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
+  },
+  {
+   "points": [
+    "ec29.adj-m"
+   ],
+   "sentence": "ec29.s33",
+   "id": "ec29.s33.which",
+   "kind": "pickSentence",
+   "en": "Whose are these keys?",
+   "options": [
+    "Čiji su ovi ključevi?",
+    "Čiji su ovaj ključevi?",
+    "Čije su ovaj ključevi?",
+    "Čije su ovi ključevi?"
+   ],
+   "answer": "Čiji su ovi ključevi?",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
   },
   {
@@ -5628,9 +6241,10 @@
    "kind": "meaning",
    "prompt": "Naši susjedi imaju psa.",
    "options": [
-    "Our neighbor has a dog.",
     "Our neighbors have a dog.",
-    "Our neighbors have a horse."
+    "Our neighbors have a horse.",
+    "Our neighbor has a horse.",
+    "Our neighbor has a dog."
    ],
    "answer": "Our neighbors have a dog.",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
@@ -5650,6 +6264,23 @@
     "susjede"
    ],
    "answer": "susjedi",
+   "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
+  },
+  {
+   "points": [
+    "ec29.adj-m"
+   ],
+   "sentence": "ec29.s34",
+   "id": "ec29.s34.which",
+   "kind": "pickSentence",
+   "en": "Our neighbors have a dog.",
+   "options": [
+    "Naši susjedi imaju psa.",
+    "Naši susjede imaju psa.",
+    "Naš susjede imaju psa.",
+    "Naš susjedi imaju psa."
+   ],
+   "answer": "Naši susjedi imaju psa.",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
   },
   {
@@ -5775,7 +6406,7 @@
    "kind": "meaning",
    "prompt": "Imam dobre prijatelje.",
    "options": [
-    "I have a bad friend.",
+    "I have bad friends.",
     "I have a good friend.",
     "I have good friends."
    ],
@@ -5798,6 +6429,24 @@
     "dobre"
    ],
    "answer": "dobre",
+   "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
+  },
+  {
+   "points": [
+    "ec29.adj-m"
+   ],
+   "sentence": "ec29.s35",
+   "bite": 2,
+   "id": "ec29.s35.which",
+   "kind": "pickSentence",
+   "en": "I have good friends.",
+   "options": [
+    "Imam dobre prijatelje.",
+    "Trebam dobre prijatelje.",
+    "Trebam dobri prijatelje.",
+    "Imam dobri prijatelje."
+   ],
+   "answer": "Imam dobre prijatelje.",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
   },
   {
@@ -5932,7 +6581,7 @@
    "options": [
     "I like old movies.",
     "I like that old movie.",
-    "I like that new movie."
+    "I like new movies."
    ],
    "answer": "I like old movies.",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
@@ -5953,6 +6602,24 @@
     "star"
    ],
    "answer": "stare",
+   "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
+  },
+  {
+   "points": [
+    "ec29.adj-m"
+   ],
+   "sentence": "ec29.s36",
+   "bite": 2,
+   "id": "ec29.s36.which",
+   "kind": "pickSentence",
+   "en": "I like old movies.",
+   "options": [
+    "Voli stari filmove.",
+    "Volim stare filmove.",
+    "Volim stari filmove.",
+    "Voli stare filmove."
+   ],
+   "answer": "Volim stare filmove.",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
   },
   {
@@ -6087,6 +6754,7 @@
    "options": [
     "I'm looking for my key.",
     "She's looking for my key.",
+    "She's looking for my keys.",
     "I'm looking for my keys."
    ],
    "answer": "I'm looking for my keys.",
@@ -6108,6 +6776,24 @@
     "svoje"
    ],
    "answer": "svoje",
+   "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
+  },
+  {
+   "points": [
+    "ec29.adj-m"
+   ],
+   "sentence": "ec29.s37",
+   "bite": 2,
+   "id": "ec29.s37.which",
+   "kind": "pickSentence",
+   "en": "I'm looking for my keys.",
+   "options": [
+    "Čekam svoji ključeve.",
+    "Tražim svoje ključeve.",
+    "Tražim svoji ključeve.",
+    "Čekam svoje ključeve."
+   ],
+   "answer": "Tražim svoje ključeve.",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
   },
   {
@@ -6248,8 +6934,8 @@
    "kind": "meaning",
    "prompt": "Vidiš li one brodove?",
    "options": [
-    "I can see people in the beach.",
-    "I can see people in the square.",
+    "Can you see those houses over there? (to a friend)",
+    "Can you see that ship over there? (to a friend)",
     "Can you see those ships over there? (to a friend)"
    ],
    "answer": "Can you see those ships over there? (to a friend)",
@@ -6271,6 +6957,24 @@
     "oni"
    ],
    "answer": "one",
+   "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
+  },
+  {
+   "points": [
+    "ec29.adj-m"
+   ],
+   "sentence": "ec29.s38",
+   "bite": 2,
+   "id": "ec29.s38.which",
+   "kind": "pickSentence",
+   "en": "Can you see those ships over there? (to a friend)",
+   "options": [
+    "Vidiš li oni brodove?",
+    "Vidiš li one brodove?",
+    "Vidi li oni brodove?",
+    "Vidi li one brodove?"
+   ],
+   "answer": "Vidiš li one brodove?",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
   },
   {
@@ -6410,7 +7114,8 @@
    "options": [
     "People are waiting for the bus.",
     "The man is looking for the bus.",
-    "The man is waiting for the bus."
+    "The man is waiting for the bus.",
+    "People are looking for the bus."
    ],
    "answer": "People are waiting for the bus.",
    "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
@@ -6430,6 +7135,23 @@
     "čekaju"
    ],
    "answer": "čekaju",
+   "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s39",
+   "id": "ec29.s39.which",
+   "kind": "pickSentence",
+   "en": "People are waiting for the bus.",
+   "options": [
+    "Ljude čekaju autobus.",
+    "Ljudi čeka autobus.",
+    "Ljudi čekaju autobus.",
+    "Ljude čeka autobus."
+   ],
+   "answer": "Ljudi čekaju autobus.",
    "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
   },
   {
@@ -6554,7 +7276,7 @@
    "prompt": "Taj čovjek je moj susjed.",
    "options": [
     "Those people are my neighbors.",
-    "Those people are tired.",
+    "That man is my friend.",
     "That man is my neighbor."
    ],
    "answer": "That man is my neighbor.",
@@ -6575,6 +7297,23 @@
     "čovjeka"
    ],
    "answer": "čovjek",
+   "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s40",
+   "id": "ec29.s40.which",
+   "kind": "pickSentence",
+   "en": "That man is my neighbor.",
+   "options": [
+    "Taj čovjek je moj susjed.",
+    "Taj čovjek nije moj susjed.",
+    "Taj čovjeka nije moj susjed.",
+    "Taj čovjeka je moj susjed."
+   ],
+   "answer": "Taj čovjek je moj susjed.",
    "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
   },
   {
@@ -6667,7 +7406,11 @@
    "en": "That man is my neighbor.",
    "answers": [
     "Taj čovjek je moj susjed.",
-    "Taj je čovjek moj susjed."
+    "Taj je čovjek moj susjed.",
+    "Onaj čovjek je moj susjed.",
+    "Onaj je čovjek moj susjed.",
+    "Taj čovjek mi je susjed.",
+    "Onaj čovjek mi je susjed."
    ],
    "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
   },
@@ -6704,9 +7447,10 @@
    "kind": "meaning",
    "prompt": "Vidim ljude na trgu.",
    "options": [
-    "I can see a man in the square.",
+    "I can see a man on the beach.",
     "I can see people on the beach.",
-    "I can see people in the square."
+    "I can see people in the square.",
+    "I can see a man in the square."
    ],
    "answer": "I can see people in the square.",
    "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
@@ -6726,6 +7470,23 @@
     "ljudi"
    ],
    "answer": "ljude",
+   "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s41",
+   "id": "ec29.s41.which",
+   "kind": "pickSentence",
+   "en": "I can see people in the square.",
+   "options": [
+    "Gledam ljudi na trgu.",
+    "Gledam ljude na trgu.",
+    "Vidim ljudi na trgu.",
+    "Vidim ljude na trgu."
+   ],
+   "answer": "Vidim ljude na trgu.",
    "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
   },
   {
@@ -6851,8 +7612,9 @@
    "kind": "meaning",
    "prompt": "Ne poznajem te ljude.",
    "options": [
-    "People are waiting for the bus.",
-    "People are looking for the bus.",
+    "I don't like those people.",
+    "Those people don't know me.",
+    "Those people don't like me.",
     "I don't know those people."
    ],
    "answer": "I don't know those people.",
@@ -6873,6 +7635,23 @@
     "čovjek"
    ],
    "answer": "ljude",
+   "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s42",
+   "id": "ec29.s42.which",
+   "kind": "pickSentence",
+   "en": "I don't know those people.",
+   "options": [
+    "Ne čekam te ljude.",
+    "Ne čekam te ljudi.",
+    "Ne poznajem te ljude.",
+    "Ne poznajem te ljudi."
+   ],
+   "answer": "Ne poznajem te ljude.",
    "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
   },
   {
@@ -7002,8 +7781,9 @@
    "prompt": "Ti ljudi su umorni.",
    "options": [
     "Those people are tired.",
-    "People are looking for the bus.",
-    "People are waiting for the bus."
+    "Those people are hungry.",
+    "That man is tired.",
+    "That man is hungry."
    ],
    "answer": "Those people are tired.",
    "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
@@ -7023,6 +7803,23 @@
     "umorni"
    ],
    "answer": "umorni",
+   "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s43",
+   "id": "ec29.s43.which",
+   "kind": "pickSentence",
+   "en": "Those people are tired.",
+   "options": [
+    "Ti ljudi su umorne.",
+    "Ti ljudi su umorni.",
+    "Te ljudi su umorne.",
+    "Te ljudi su umorni."
+   ],
+   "answer": "Ti ljudi su umorni.",
    "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
   },
   {
@@ -7151,9 +7948,10 @@
    "kind": "meaning",
    "prompt": "Psi su spavali na plaži.",
    "options": [
-    "The dogs are sleeping on the beach.",
     "The dogs were sleeping on the beach.",
-    "The dogs are sleeping on the square."
+    "The cats were sleeping on the beach.",
+    "The cats are sleeping on the beach.",
+    "The dogs are sleeping on the beach."
    ],
    "answer": "The dogs were sleeping on the beach.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
@@ -7174,6 +7972,25 @@
     "spavale"
    ],
    "answer": "spavali",
+   "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
+  },
+  {
+   "points": [
+    "ec29.change"
+   ],
+   "sentence": "ec29.s44",
+   "bite": 2,
+   "extra": true,
+   "id": "ec29.s44.which",
+   "kind": "pickSentence",
+   "en": "The dogs were sleeping on the beach.",
+   "options": [
+    "Psi su spavale na plaži.",
+    "Psi su spavali na plaža.",
+    "Psi su spavali na plaži.",
+    "Psi su spavale na plaža."
+   ],
+   "answer": "Psi su spavali na plaži.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
   },
   {
@@ -7318,6 +8135,7 @@
    "options": [
     "Your guest is hungry. (polite)",
     "Your guest is thirsty. (polite)",
+    "Your guests are thirsty. (polite)",
     "Your guests are hungry. (polite)"
    ],
    "answer": "Your guests are hungry. (polite)",
@@ -7338,6 +8156,24 @@
     "Vaši"
    ],
    "answer": "Vaši",
+   "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
+  },
+  {
+   "points": [
+    "ec29.adj-m"
+   ],
+   "sentence": "ec29.s45",
+   "extra": true,
+   "id": "ec29.s45.which",
+   "kind": "pickSentence",
+   "en": "Your guests are hungry. (polite)",
+   "options": [
+    "Vaše gosti su gladni.",
+    "Vaši gosti su gladni.",
+    "Vaše gosti su umorni.",
+    "Vaši gosti su umorni."
+   ],
+   "answer": "Vaši gosti su gladni.",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
   },
   {
@@ -7473,11 +8309,12 @@
    "prompt": "Jesu li autobusi puni?",
    "options": [
     "Are the buses full?",
-    "Is the bus empty?",
-    "Is the bus full?"
+    "Is the bus full?",
+    "Are the buses empty?",
+    "Is the bus empty?"
    ],
    "answer": "Are the buses full?",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -7494,7 +8331,25 @@
     "autobusi"
    ],
    "answer": "autobusi",
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
+  },
+  {
+   "points": [
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s46",
+   "extra": true,
+   "id": "ec29.s46.which",
+   "kind": "pickSentence",
+   "en": "Are the buses full?",
+   "options": [
+    "Jesu li autobusi puni?",
+    "Jesu li autobuse puni?",
+    "Jesi li autobusi puni?",
+    "Jesi li autobuse puni?"
+   ],
+   "answer": "Jesu li autobusi puni?",
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -7511,7 +8366,7 @@
    "answers": [
     "Jesu li autobusi puni?"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -7533,7 +8388,7 @@
    "answers": [
     "Jesu li autobusi puni?"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -7554,7 +8409,7 @@
    "answers": [
     "Jesu li autobusi puni?"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -7574,7 +8429,7 @@
    "answers": [
     "Jesu li autobusi puni?"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -7587,10 +8442,11 @@
    "en": "Are the buses full?",
    "answers": [
     "Jesu li autobusi puni?",
+    "Jesu li puni autobusi?",
     "Jesu autobusi puni?",
     "Da li su autobusi puni?"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -7603,7 +8459,7 @@
    "answers": [
     "Jesu li autobusi puni?"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -7616,7 +8472,7 @@
    "answers": [
     "Jesu li autobusi puni"
    ],
-   "explain": "Several masculine things take -i when they do something, and -e when they're the object: prozori su otvoreni, čekam prijatelje."
+   "explain": "Several masculine things take -i in the nominative, and -e in the accusative: prozori su otvoreni, čekam prijatelje."
   },
   {
    "points": [
@@ -7629,9 +8485,10 @@
    "kind": "meaning",
    "prompt": "Nemam nove filmove.",
    "options": [
-    "I don't have any new movies.",
     "I don't have the new movie.",
-    "I don't have any old movies."
+    "I don't have any old movies.",
+    "I don't have any new movies.",
+    "I don't have the old movie."
    ],
    "answer": "I don't have any new movies.",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
@@ -7652,6 +8509,25 @@
     "nove"
    ],
    "answer": "nove",
+   "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
+  },
+  {
+   "points": [
+    "ec29.adj-m"
+   ],
+   "sentence": "ec29.s47",
+   "bite": 2,
+   "extra": true,
+   "id": "ec29.s47.which",
+   "kind": "pickSentence",
+   "en": "I don't have any new movies.",
+   "options": [
+    "Imam novi filmove.",
+    "Nemam novi filmove.",
+    "Nemam nove filmove.",
+    "Imam nove filmove."
+   ],
+   "answer": "Nemam nove filmove.",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
   },
   {
@@ -7791,9 +8667,10 @@
    "kind": "meaning",
    "prompt": "Galebovi jedu našu ribu!",
    "options": [
-    "The seagulls are eating our soup!",
+    "The seagull is eating our soup!",
+    "The seagull is eating our fish!",
     "The seagulls are eating our fish!",
-    "The seagull is eating our fish!"
+    "The seagulls are eating our soup!"
    ],
    "answer": "The seagulls are eating our fish!",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
@@ -7813,6 +8690,24 @@
     "Galebovi"
    ],
    "answer": "Galebovi",
+   "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
+  },
+  {
+   "points": [
+    "ec29.ovi"
+   ],
+   "sentence": "ec29.s48",
+   "extra": true,
+   "id": "ec29.s48.which",
+   "kind": "pickSentence",
+   "en": "The seagulls are eating our fish!",
+   "options": [
+    "Galebovi jedu našu juhu!",
+    "Galebove jedu našu juhu!",
+    "Galebove jedu našu ribu!",
+    "Galebovi jedu našu ribu!"
+   ],
+   "answer": "Galebovi jedu našu ribu!",
    "explain": "Short words get longer: grad – gradovi, vlak – vlakovi. After č, ž, š, j it's -evi: ključ – ključevi."
   },
   {
@@ -7947,8 +8842,8 @@
    "prompt": "Gosti dolaze iz Njemačke.",
    "options": [
     "The guests are coming from Germany.",
-    "The guests are leaving.",
-    "The guests are coming."
+    "The guests are in Germany.",
+    "The guests are going to Germany."
    ],
    "answer": "The guests are coming from Germany.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
@@ -7969,6 +8864,25 @@
     "Gosti"
    ],
    "answer": "Gosti",
+   "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
+  },
+  {
+   "points": [
+    "ec29.change"
+   ],
+   "sentence": "ec29.s49",
+   "bite": 2,
+   "extra": true,
+   "id": "ec29.s49.which",
+   "kind": "pickSentence",
+   "en": "The guests are coming from Germany.",
+   "options": [
+    "Gosti dolaze iz Njemačke.",
+    "Gosti dolaze u Njemačke.",
+    "Goste dolaze u Njemačke.",
+    "Goste dolaze iz Njemačke."
+   ],
+   "answer": "Gosti dolaze iz Njemačke.",
    "explain": "Before -i, k turns into c: otok – otoci. A few short words skip -ov-: psi, dani, zubi, konji, gosti."
   },
   {
@@ -8110,7 +9024,7 @@
    "prompt": "Poznaješ li moje susjede?",
    "options": [
     "Do my neighbors know you? (to a friend)",
-    "Our neighbors have a dog.",
+    "Do you know my friends? (to a friend)",
     "Do you know my neighbors? (to a friend)"
    ],
    "answer": "Do you know my neighbors? (to a friend)",
@@ -8132,6 +9046,25 @@
     "susjedi"
    ],
    "answer": "susjede",
+   "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
+  },
+  {
+   "points": [
+    "ec29.adj-m"
+   ],
+   "sentence": "ec29.s50",
+   "bite": 2,
+   "extra": true,
+   "id": "ec29.s50.which",
+   "kind": "pickSentence",
+   "en": "Do you know my neighbors? (to a friend)",
+   "options": [
+    "Poznaješ li moje susjede?",
+    "Poznaješ li moja susjede?",
+    "Poznaješ li moja susjedi?",
+    "Poznaješ li moje susjedi?"
+   ],
+   "answer": "Poznaješ li moje susjede?",
    "explain": "Adjectives copy the ending: moji dobri prijatelji (who does it), moje dobre prijatelje (the object)."
   },
   {
@@ -8273,9 +9206,9 @@
    "kind": "meaning",
    "prompt": "Ljudi vole mog psa.",
    "options": [
-    "People are looking for the bus.",
+    "People love my cat.",
     "People love my dog.",
-    "People are waiting for the bus."
+    "My dog loves people."
    ],
    "answer": "People love my dog.",
    "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
@@ -8295,6 +9228,24 @@
     "Ljudi"
    ],
    "answer": "Ljudi",
+   "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s51",
+   "extra": true,
+   "id": "ec29.s51.which",
+   "kind": "pickSentence",
+   "en": "People love my dog.",
+   "options": [
+    "Ljude vole moj psa.",
+    "Ljudi vole mog psa.",
+    "Ljude vole mog psa.",
+    "Ljudi vole moj psa."
+   ],
+   "answer": "Ljudi vole mog psa.",
    "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
   },
   {
@@ -8417,6 +9368,540 @@
     "Ljudi vole mog psa"
    ],
    "explain": "čovjek is a person or a man, and several are ljudi. The object is ljude: Vidim ljude na trgu."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.meaning",
+   "kind": "meaning",
+   "prompt": "Ljudi čekaju autobus, ali autobus ne dolazi.",
+   "options": [
+    "People are waiting for the bus, but the bus isn't leaving.",
+    "People are waiting for the bus, and the bus is leaving.",
+    "People are waiting for the bus, but the bus isn't coming.",
+    "People are waiting for the bus, and the bus is coming."
+   ],
+   "answer": "People are waiting for the bus, but the bus isn't coming.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.pick",
+   "kind": "pickForm",
+   "prompt": "Ljudi ___ autobus, ali autobus ne dolazi.",
+   "en": "People are waiting for the bus, but the bus isn't coming.",
+   "options": [
+    "čekaju",
+    "čeka",
+    "čekam"
+   ],
+   "answer": "čekaju",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.which",
+   "kind": "pickSentence",
+   "en": "People are waiting for the bus, but the bus isn't coming.",
+   "options": [
+    "Ljudi čeka autobus, ali autobus ne dolazi.",
+    "Ljudi čekaju autobus, ali autobus ne dolazi.",
+    "Ljude čeka autobus, ali autobus ne dolazi.",
+    "Ljude čekaju autobus, ali autobus ne dolazi."
+   ],
+   "answer": "Ljudi čekaju autobus, ali autobus ne dolazi.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.fill",
+   "kind": "fill",
+   "prompt": "Ljudi ___ autobus, ali autobus ne dolazi.",
+   "en": "People are waiting for the bus, but the bus isn't coming.",
+   "hint": "čekati",
+   "answer": "čekaju",
+   "answers": [
+    "Ljudi čekaju autobus, ali autobus ne dolazi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.spot",
+   "kind": "spot",
+   "prompt": "Ljudi čeka autobus, ali autobus ne dolazi.",
+   "en": "People are waiting for the bus, but the bus isn't coming.",
+   "tiles": [
+    "Ljudi",
+    "čeka",
+    "autobus",
+    "ali",
+    "autobus",
+    "ne",
+    "dolazi"
+   ],
+   "answer": "čeka",
+   "answers": [
+    "Ljudi čekaju autobus, ali autobus ne dolazi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.build",
+   "kind": "build",
+   "en": "People are waiting for the bus, but the bus isn't coming.",
+   "tiles": [
+    "Ljudi",
+    "ali",
+    "čeka",
+    "ne",
+    "dolazi",
+    "autobus",
+    "čekaju",
+    "autobus"
+   ],
+   "answers": [
+    "Ljudi čekaju autobus, ali autobus ne dolazi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.hear",
+   "kind": "hear",
+   "tiles": [
+    "autobus",
+    "dolazi",
+    "čekaju",
+    "autobus",
+    "ali",
+    "Ljudi",
+    "ne",
+    "čeka"
+   ],
+   "answers": [
+    "Ljudi čekaju autobus, ali autobus ne dolazi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.translate",
+   "kind": "translate",
+   "en": "People are waiting for the bus, but the bus isn't coming.",
+   "answers": [
+    "Ljudi čekaju autobus, ali autobus ne dolazi.",
+    "Ljudi čekaju autobus, a autobus ne dolazi.",
+    "Ljudi čekaju autobus, ali on ne dolazi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.people"
+   ],
+   "sentence": "ec29.s52",
+   "extra": true,
+   "id": "ec29.s52.speak",
+   "kind": "speak",
+   "answers": [
+    "Ljudi čekaju autobus ali autobus ne dolazi"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.meaning",
+   "kind": "meaning",
+   "prompt": "Baka peče kolače jer gosti dolaze.",
+   "options": [
+    "Grandma is baking cakes, but no guests are leaving.",
+    "Grandma is baking cakes because guests are coming.",
+    "Grandma is baking cakes, but no guests are coming.",
+    "Grandma is baking cakes because guests are leaving."
+   ],
+   "answer": "Grandma is baking cakes because guests are coming.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.pick",
+   "kind": "pickForm",
+   "prompt": "Baka peče ___ jer gosti dolaze.",
+   "en": "Grandma is baking cakes because guests are coming.",
+   "options": [
+    "kolač",
+    "kolači",
+    "kolače"
+   ],
+   "answer": "kolače",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.which",
+   "kind": "pickSentence",
+   "en": "Grandma is baking cakes because guests are coming.",
+   "options": [
+    "Baka kuha kolače jer gosti dolaze.",
+    "Baka peče kolače jer gosti dolaze.",
+    "Baka kuha kolači jer gosti dolaze.",
+    "Baka peče kolači jer gosti dolaze."
+   ],
+   "answer": "Baka peče kolače jer gosti dolaze.",
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.fill",
+   "kind": "fill",
+   "prompt": "Baka peče ___ jer gosti dolaze.",
+   "en": "Grandma is baking cakes because guests are coming.",
+   "hint": "kolač",
+   "answer": "kolače",
+   "answers": [
+    "Baka peče kolače jer gosti dolaze.",
+    "Baka peče torte jer gosti dolaze."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.spot",
+   "kind": "spot",
+   "prompt": "Baka peče kolači jer gosti dolaze.",
+   "en": "Grandma is baking cakes because guests are coming.",
+   "tiles": [
+    "Baka",
+    "peče",
+    "kolači",
+    "jer",
+    "gosti",
+    "dolaze"
+   ],
+   "answer": "kolači",
+   "answers": [
+    "Baka peče kolače jer gosti dolaze.",
+    "Baka peče torte jer gosti dolaze."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.build",
+   "kind": "build",
+   "en": "Grandma is baking cakes because guests are coming.",
+   "tiles": [
+    "dolaze",
+    "gosti",
+    "jer",
+    "Baka",
+    "kolači",
+    "kolače",
+    "peče"
+   ],
+   "answers": [
+    "Baka peče kolače jer gosti dolaze."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.hear",
+   "kind": "hear",
+   "tiles": [
+    "kolače",
+    "jer",
+    "gosti",
+    "peče",
+    "Baka",
+    "kolači",
+    "dolaze"
+   ],
+   "answers": [
+    "Baka peče kolače jer gosti dolaze."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.translate",
+   "kind": "translate",
+   "en": "Grandma is baking cakes because guests are coming.",
+   "answers": [
+    "Baka peče kolače jer gosti dolaze.",
+    "Baka peče torte jer gosti dolaze.",
+    "Baka peče kolače zato što gosti dolaze.",
+    "Baka peče torte zato što gosti dolaze."
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.change",
+    "ec29.i-e"
+   ],
+   "sentence": "ec29.s53",
+   "extra": true,
+   "id": "ec29.s53.speak",
+   "kind": "speak",
+   "answers": [
+    "Baka peče kolače jer gosti dolaze"
+   ],
+   "explain": "**jer** is *because*. Little words follow it at once: jer **sam** umoran."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.meaning",
+   "kind": "meaning",
+   "prompt": "Otoci su lijepi, ali restorani su preskupi.",
+   "options": [
+    "The islands are beautiful, but the restaurants are too cheap.",
+    "The islands are beautiful, and the restaurants are cheap.",
+    "The islands are beautiful, but the restaurants are too expensive."
+   ],
+   "answer": "The islands are beautiful, but the restaurants are too expensive.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.pick",
+   "kind": "pickForm",
+   "prompt": "Otoci su lijepi, ali restorani su ___.",
+   "en": "The islands are beautiful, but the restaurants are too expensive.",
+   "options": [
+    "preskupi",
+    "preskup",
+    "preskupe"
+   ],
+   "answer": "preskupi",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.which",
+   "kind": "pickSentence",
+   "en": "The islands are beautiful, but the restaurants are too expensive.",
+   "options": [
+    "Otoci su lijep, ali restorani su preskup.",
+    "Otoci su lijepi, ali restorani su preskupi.",
+    "Otoci su lijepi, ali restorani su preskup.",
+    "Otoci su lijep, ali restorani su preskupi."
+   ],
+   "answer": "Otoci su lijepi, ali restorani su preskupi.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.fill",
+   "kind": "fill",
+   "prompt": "Otoci su lijepi, ali restorani su ___.",
+   "en": "The islands are beautiful, but the restaurants are too expensive.",
+   "hint": "preskup",
+   "answer": "preskupi",
+   "answers": [
+    "Otoci su lijepi, ali restorani su preskupi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.spot",
+   "kind": "spot",
+   "prompt": "Otoci su lijepi, ali restorani su preskup.",
+   "en": "The islands are beautiful, but the restaurants are too expensive.",
+   "tiles": [
+    "Otoci",
+    "su",
+    "lijepi",
+    "ali",
+    "restorani",
+    "su",
+    "preskup"
+   ],
+   "answer": "preskup",
+   "answers": [
+    "Otoci su lijepi, ali restorani su preskupi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.build",
+   "kind": "build",
+   "en": "The islands are beautiful, but the restaurants are too expensive.",
+   "tiles": [
+    "preskup",
+    "restorani",
+    "ali",
+    "Otoci",
+    "su",
+    "su",
+    "lijepi",
+    "preskupi"
+   ],
+   "answers": [
+    "Otoci su lijepi, ali restorani su preskupi.",
+    "Otoci su lijepi, ali su restorani preskupi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.hear",
+   "kind": "hear",
+   "tiles": [
+    "Otoci",
+    "restorani",
+    "ali",
+    "su",
+    "su",
+    "lijepi",
+    "preskupi",
+    "preskup"
+   ],
+   "answers": [
+    "Otoci su lijepi, ali restorani su preskupi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.translate",
+   "kind": "translate",
+   "en": "The islands are beautiful, but the restaurants are too expensive.",
+   "answers": [
+    "Otoci su lijepi, ali restorani su preskupi.",
+    "Otoci su lijepi, ali su restorani preskupi.",
+    "Otoci su lijepi, a restorani su preskupi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec29.adj-m",
+    "ec29.change"
+   ],
+   "sentence": "ec29.s54",
+   "extra": true,
+   "id": "ec29.s54.speak",
+   "kind": "speak",
+   "answers": [
+    "Otoci su lijepi ali restorani su preskupi"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
@@ -9664,6 +11149,44 @@
     "masc or neut DL"
    ]
   ],
+  "preskup": [
+   [
+    "preskup",
+    "masc"
+   ],
+   [
+    "preskupa",
+    "fem, or neut plural"
+   ],
+   [
+    "preskupo",
+    "neut"
+   ],
+   [
+    "preskupi",
+    "masc before a noun, or plural (men or mixed)"
+   ],
+   [
+    "preskupu",
+    "fem A"
+   ],
+   [
+    "preskupog",
+    "A, male person or animal, or G"
+   ],
+   [
+    "preskupe",
+    "fem G, or fem plural"
+   ],
+   [
+    "preskupoj",
+    "fem DL"
+   ],
+   [
+    "preskupom",
+    "masc or neut DL"
+   ]
+  ],
   "lijep": [
    [
     "lijep",
@@ -10844,6 +12367,7 @@
    "form": "telefoni",
    "lemma": "telefon",
    "en": "phone",
+   "stress": 3,
    "g": "m",
    "pic": "mobile-phone",
    "group": "thing"
@@ -10857,6 +12381,7 @@
    "form": "restorani",
    "lemma": "restoran",
    "en": "restaurant",
+   "stress": 4,
    "g": "m",
    "pic": "fork-and-knife-with-plate"
   },
@@ -11156,6 +12681,7 @@
    "form": "autobusi",
    "lemma": "autobus",
    "en": "bus",
+   "stress": 3,
    "g": "m",
    "pic": "bus",
    "group": "ride"
@@ -11185,6 +12711,11 @@
    "form": "vaši",
    "lemma": "vaš",
    "en": "your (polite, several)"
+  },
+  {
+   "form": "preskupi",
+   "lemma": "preskup",
+   "en": "too expensive"
   },
   {
    "form": "susjede",
@@ -11229,7 +12760,11 @@
     "id": "ec29.story1",
     "hr": "Danas dolaze gosti! Kolači su već na stolu.",
     "en": "Guests are coming today! The cakes are already on the table.",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "guests",
+     "answer": "gosti"
+    }
    },
    {
     "id": "ec29.story2",
@@ -11250,13 +12785,28 @@
      ],
      "answer": "the neighbors and their dogs",
      "explain": "**Moji susjedi**, with velik**e** ps**e**."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec29.story4",
     "hr": "Fleka ne voli velike pse.",
     "en": "Fleka doesn't like big dogs.",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "veliki",
+      "velike",
+      "ne",
+      "voli",
+      "Fleka",
+      "pse",
+      "psi"
+     ],
+     "accept": [
+      "Fleka ne voli velike pse"
+     ]
+    }
    },
    {
     "id": "ec29.story5",
@@ -11282,8 +12832,59 @@
    {
     "id": "ec29.story7",
     "hr": "Fleka sada ima nove prijatelje.",
-    "en": "Fleka now has new friends."
+    "en": "Fleka now has new friends.",
+    "ending": {
+     "start": "Fleka sada ima nove",
+     "answer": "prijatelje.",
+     "options": [
+      "prijatelja.",
+      "prijatelji.",
+      "prijatelje."
+     ]
+    }
    }
-  ]
+  ],
+  "scene": "ec29-scene",
+  "ending": "ec29-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Danas dolaze",
+     "answer": "gosti",
+     "after": "."
+    },
+    {
+     "before": "Susjedi imaju velike",
+     "answer": "pse",
+     "after": "."
+    },
+    {
+     "before": "Fleka i psi jedu",
+     "answer": "kolače",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "pse",
+    "gosti",
+    "kolači",
+    "kolače",
+    "psi"
+   ]
+  },
+  "order": {
+   "events": [
+    "Danas dolaze gosti!",
+    "Gosti su ovdje!",
+    "A gdje su kolači?",
+    "Fleka sada ima nove prijatelje."
+   ],
+   "shown": [
+    "Danas dolaze gosti!",
+    "Fleka sada ima nove prijatelje.",
+    "A gdje su kolači?",
+    "Gosti su ovdje!"
+   ]
+  }
  }
 }

@@ -14,7 +14,7 @@ struct FlagButton: View {
             Haptics.tap()
             asking = true
         } label: {
-            Image(systemName: model.isCurrentFlagged ? "flag.fill" : "flag")
+            Image(systemName: model.isCurrentFlagged || model.isCurrentReported ? "flag.fill" : "flag")
                 .font(.system(size: 20, weight: .bold))
                 .foregroundStyle(color)
                 .frame(width: 44, height: 44)
@@ -22,11 +22,11 @@ struct FlagButton: View {
         .disabled(model.isCurrentFlagged)
         .accessibilityLabel(model.isCurrentFlagged ? "Flagged" : "Report a problem")
         .sheet(isPresented: $asking) {
-            FlagSheet(canContest: model.canContest) { reason, note in
+            FlagSheet(reasons: reasons) { reason, note in
                 asking = false
                 send(reason, note)
             }
-            .presentationDetents([.fraction(0.74), .large])
+            .presentationDetents([.fraction(0.8), .large])
         }
         .onAppear {
             // CI screenshots: -showFlag opens the sheet, -sendFlag flags the item.
@@ -38,7 +38,21 @@ struct FlagButton: View {
         }
     }
 
+    private var reasons: [ItemFlag.Reason] {
+        var reasons: [ItemFlag.Reason] = [.croatian, .english]
+        if model.canContest { reasons.insert(.answer, at: 0) }
+        if !model.shownExplanation.isEmpty { reasons.append(.explanation) }
+        return reasons + [.other]
+    }
+
     private func send(_ reason: ItemFlag.Reason, _ note: String) {
+        if reason == .explanation {
+            guard let flag = model.report(model.shownExplanation, by: .fleka, note: note) else { return }
+            store.add(flag: flag)
+            Haptics.success()
+            AccessibilityNotification.Announcement(FlagButton.reported).post()
+            return
+        }
         guard let flag = model.flagCurrent(reason, note: note) else { return }
         store.add(flag: flag)
         content.hide(store.progress.flags)
@@ -47,30 +61,33 @@ struct FlagButton: View {
     }
 
     static let thanks = "Flagged. It doesn't count, and it stays out of practice for now."
+    static let reported = "Reported, for the next update. The question itself still counts."
 }
 
+/// What's wrong, and a note. With a single reason there's nothing to choose.
 struct FlagSheet: View {
-    let canContest: Bool
+    let reasons: [ItemFlag.Reason]
     let send: (ItemFlag.Reason, String) -> Void
-    @State private var reason: ItemFlag.Reason?
+    @State private var picked: ItemFlag.Reason?
     @State private var note = ""
 
-    private var reasons: [ItemFlag.Reason] {
-        canContest ? [.answer, .croatian, .english, .other] : [.croatian, .english, .other]
-    }
+    private var reason: ItemFlag.Reason? { reasons.count == 1 ? reasons[0] : picked }
 
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("What's wrong?").font(Theme.heading(26, relativeTo: .title2)).foregroundStyle(Theme.ink)
+                    Text(reasons == [.explanation] ? "What's wrong with it?" : "What's wrong?")
+                        .font(Theme.heading(26, relativeTo: .title2)).foregroundStyle(Theme.ink)
                         .padding(.bottom, 4)
-                    ForEach(reasons, id: \.self) { item in
-                        OptionCard(selected: reason == item) {
-                            reason = item
-                        } label: {
-                            Text(item.title).font(Theme.font(17, .bold, relativeTo: .headline))
-                                .frame(maxWidth: .infinity, alignment: .leading)
+                    if reasons.count > 1 {
+                        ForEach(reasons, id: \.self) { item in
+                            OptionCard(selected: reason == item) {
+                                picked = item
+                            } label: {
+                                Text(item.title).font(Theme.font(17, .bold, relativeTo: .headline))
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                            }
                         }
                     }
                     TextField("Add a note (optional)", text: $note, axis: .vertical)
@@ -79,14 +96,15 @@ struct FlagSheet: View {
                         .padding(14)
                         .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.surface))
                         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.line, lineWidth: 2))
-                    Text("It won't count against you, and it stays out of practice until an update fixes it.")
+                    Text(reason == .explanation ? "The explanation goes on your list of flagged items, word for word. The question still counts."
+                         : "It won't count against you, and it stays out of practice until an update fixes it.")
                         .font(Theme.font(15, .medium, relativeTo: .footnote)).foregroundStyle(Theme.inkSoft)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(20)
                 .padding(.top, 8)
             }
-            Button("Flag it") { if let reason { send(reason, note) } }
+            Button(reason == .explanation ? "Report it" : "Flag it") { if let reason { send(reason, note) } }
                 .buttonStyle(ChunkyButtonStyle())
                 .disabled(reason == nil)
                 .padding(20)
@@ -107,7 +125,7 @@ struct FlagsView: View {
             VStack(alignment: .leading, spacing: 14) {
                 if flags.isEmpty {
                     SpeakerLine(cast: .fleka, height: 140) {
-                        Text("Nothing flagged. If a sentence looks wrong, tap the flag next to the result.")
+                        Text("Nothing flagged. If a sentence or an explanation looks wrong, tap the flag next to it.")
                             .font(Theme.font(17, .medium, relativeTo: .body)).foregroundStyle(Theme.ink)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -135,10 +153,18 @@ struct FlagsView: View {
 
     private func row(_ flag: ItemFlag, fixed: Bool) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(fixed ? "Fixed, back in practice" : flag.reason.title).capsLabel(fixed ? Theme.greenText : Theme.orangeText, size: 13)
-            Text(flag.hr).font(Theme.font(18, .heavy, relativeTo: .headline)).foregroundStyle(Theme.ink)
-            Text(flag.en).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
-            if let typed = flag.typed, flag.reason == .answer {
+            Text(fixed ? (flag.reason == .explanation ? "Changed since" : "Fixed, back in practice") : flag.reason.title)
+                .capsLabel(fixed ? Theme.greenText : Theme.orangeText, size: 13)
+            Text(rich(flag.hr)).font(Theme.font(18, .heavy, relativeTo: .headline)).foregroundStyle(Theme.ink)
+            if !flag.en.isEmpty {
+                Text(flag.en).font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.inkSoft)
+            }
+            if let text = flag.explanation {
+                Text(rich((flag.author == .gemini ? "Gemini: " : "Fleka: ") + text, style: .subheadline))
+                    .font(Theme.font(15, .medium, relativeTo: .subheadline)).foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let typed = flag.typed, flag.reason == .answer || flag.reason == .explanation {
                 Text("Your answer: \(typed)").font(Theme.font(15, .bold, relativeTo: .subheadline)).foregroundStyle(Theme.ink)
             }
             if !flag.note.isEmpty {
@@ -146,7 +172,7 @@ struct FlagsView: View {
             }
             Button(fixed ? "Remove from this list" : "Take the flag back") {
                 Haptics.tap()
-                withAnimation { store.removeFlag(flag.exercise) }
+                withAnimation { store.removeFlag(flag.id) }
                 content.hide(store.progress.flags)
             }
             .font(Theme.font(15, .heavy, relativeTo: .subheadline)).foregroundStyle(Theme.blueText)

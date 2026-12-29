@@ -13,7 +13,8 @@
    "teach": [
     {
      "text": [
-      "*velik* is big, *nov* is new. What happens to them here?"
+      "Every noun has a **gender**: feminine, neuter or masculine. Its last letter usually tells you which. Nouns in **-a** are feminine.",
+      "An adjective copies the gender. With a feminine noun, it ends in **-a** too. *velik* is big, *nov* is new:"
      ],
      "table": [
       [
@@ -25,6 +26,11 @@
        "sob**a**",
        "Soba je velik**a**.",
        "The room is big."
+      ],
+      [
+       "majic**a**",
+       "Majica je nov**a**.",
+       "The T-shirt is new."
       ]
      ],
      "question": {
@@ -41,7 +47,7 @@
     },
     {
      "text": [
-      "With people, the ending even tells you who it is:"
+      "It works for people too. The ending already shows that it's a woman, so you leave out *she*:"
      ],
      "table": [
       [
@@ -74,7 +80,7 @@
    "teach": [
     {
      "text": [
-      "Now with nouns in **-o** and **-e**:"
+      "Nouns in **-o** and **-e** are **neuter**. The adjective ends in **-o** with both of them:"
      ],
      "table": [
       [
@@ -102,7 +108,7 @@
     },
     {
      "text": [
-      "**svjež** is fresh. After a letter like **ž**, that -o turns into **-e**. The others are č, ć, š, đ and j:"
+      "If an adjective ends in **č, ć, š, ž, đ** or **j**, its neuter form takes **-e** instead of -o. **svjež**, fresh, is one of them:"
      ],
      "examples": [
       "ec10.s16"
@@ -121,7 +127,7 @@
     },
     {
      "text": [
-      "On signs, you'll see neuter adjectives all by themselves:"
+      "Signs often have just one word, a neuter adjective. The *this is* before it is left out:"
      ],
      "examples": [
       "ec10.s20",
@@ -148,7 +154,7 @@
    "teach": [
     {
      "text": [
-      "The last group is the easiest:"
+      "Nouns that end in a **consonant** are **masculine**. After *je*, their adjective has **no ending**, so it looks just like in the dictionary:"
      ],
      "table": [
       [
@@ -170,12 +176,12 @@
        "nov"
       ],
       "answer": "nov",
-      "explain": "Nouns in a consonant are masculine, and the adjective stays bare, as in the dictionary."
+      "explain": "Nouns in a consonant are masculine, so the adjective has no ending: nov."
      }
     },
     {
      "text": [
-      "Same with people: **Visok je.** He's tall. And **tata** ends in -a, but he's a man, so: Tata je zdrav."
+      "It's the same with men: **Visok je.** He's tall. **tata** ends in -a, but he's a man, so his adjective has no ending either: Tata je zdrav."
      ],
      "examples": [
       "ec10.s28",
@@ -194,7 +200,7 @@
     },
     {
      "text": [
-      "**auto** is a rebel: it ends in -o but is masculine. Auto je **nov**."
+      "**auto** is an exception. It ends in -o, but it's masculine, so its adjective has no ending: Auto je **nov**."
      ],
      "examples": [
       "ec10.s30"
@@ -222,7 +228,7 @@
    "teach": [
     {
      "text": [
-      "Something is odd here. What?"
+      "A few nouns end in a consonant but are **feminine**. The noun doesn't show it, only the adjective does, with its **-a**. The most common are noć, obitelj, večer (evening), ljubav (love) and riječ (word):"
      ],
      "table": [
       [
@@ -237,13 +243,13 @@
       ]
      ],
      "question": {
-      "prompt": "Which gender is *noć*?",
+      "prompt": "*The word is new.* Riječ je ___.",
       "options": [
-       "masculine",
-       "feminine"
+       "nov",
+       "nova"
       ],
-      "answer": "feminine",
-      "explain": "It ends in a consonant but is feminine; the adjective gives it away. Others are večer (evening), ljubav (love) and riječ (word)."
+      "answer": "nova",
+      "explain": "riječ is one of the feminine nouns without -a, so the adjective gets its -a."
      },
      "compare": "**die** Nacht, **die** Liebe, **die** Familie: for these, German is a good guide."
     }
@@ -257,7 +263,7 @@
    "teach": [
     {
      "text": [
-      "Move the adjective in front of the noun:"
+      "An adjective can also stand **before** its noun, as in *a new car*. Feminine and neuter keep the endings you know. Only the masculine changes: it usually adds **-i**:"
      ],
      "table": [
       [
@@ -286,7 +292,7 @@
     },
     {
      "text": [
-      "You'll also see it without -i, as in *nov auto*. That isn't wrong, just less common. And **mali** has its -i everywhere: Stol je mali."
+      "You'll also hear it without the -i, as in *nov auto*. That isn't wrong, just less common. **mali** (small) is special, because it always has its -i: Stol je mali."
      ],
      "question": {
       "prompt": "*my little brother*",
@@ -308,7 +314,7 @@
    "teach": [
     {
      "text": [
-      "**jako** you know. Here are two more, and none of them care about gender:"
+      "Words for *how much* stand right before the adjective and **never change**. Only the adjective copies the noun. You know **jako**, very. **dosta** is *quite*, **strašno** is *terribly*:"
      ],
      "table": [
       [
@@ -332,7 +338,7 @@
     },
     {
      "text": [
-      "*Too* is **pre-** again, as in prevruće:"
+      "*Too* is **pre-** again, as in prevruće. It's glued to the front, and the ending still copies the noun:"
      ],
      "table": [
       [
@@ -807,6 +813,24 @@
    "hr": "Goran je visok, Ana je mala.",
    "en": "Goran is tall, Ana is small.",
    "taps": "|je|visok|||mala"
+  },
+  {
+   "id": "ec10.s68",
+   "hr": "Kuća je stara, ali jako lijepa.",
+   "en": "The house is old but very beautiful.",
+   "taps": "|kuća|je|stara|ali|jako|lijepa"
+  },
+  {
+   "id": "ec10.s69",
+   "hr": "Auto je nov, ali strašno spor.",
+   "en": "The car is new but awfully slow.",
+   "taps": "|auto|je|nov|ali|strašno|spor"
+  },
+  {
+   "id": "ec10.s70",
+   "hr": "Pivo je hladno, ali kava je topla.",
+   "en": "The beer is cold, but the coffee is warm.",
+   "taps": "|pivo|je|hladno|ali||kava|je|topla"
   }
  ],
  "exercises": [
@@ -819,8 +843,9 @@
    "kind": "meaning",
    "prompt": "Kuća je nova.",
    "options": [
-    "The old house is big.",
-    "The new house is big.",
+    "The table is old.",
+    "The table is new.",
+    "The house is old.",
     "The house is new."
    ],
    "answer": "The house is new.",
@@ -841,6 +866,23 @@
     "nov"
    ],
    "answer": "nova",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s2",
+   "id": "ec10.s2.which",
+   "kind": "pickSentence",
+   "en": "The house is new.",
+   "options": [
+    "Kuća nije nov.",
+    "Kuća je nov.",
+    "Kuća nije nova.",
+    "Kuća je nova."
+   ],
+   "answer": "Kuća je nova.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
@@ -964,9 +1006,10 @@
    "kind": "meaning",
    "prompt": "Soba je velika.",
    "options": [
+    "The room is big.",
+    "The drawer is big.",
     "The drawer is small.",
-    "The room is small.",
-    "The room is big."
+    "The room is small."
    ],
    "answer": "The room is big.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
@@ -986,6 +1029,23 @@
     "velik"
    ],
    "answer": "velika",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s49",
+   "id": "ec10.s49.which",
+   "kind": "pickSentence",
+   "en": "The room is big.",
+   "options": [
+    "Riba je velik.",
+    "Riba je velika.",
+    "Soba je velika.",
+    "Soba je velik."
+   ],
+   "answer": "Soba je velika.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
@@ -1109,6 +1169,7 @@
    "kind": "meaning",
    "prompt": "Soba je mala.",
    "options": [
+    "The drawer is small.",
     "The room is small.",
     "The room is big.",
     "The drawer is big."
@@ -1131,6 +1192,23 @@
     "malo"
    ],
    "answer": "mala",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s3",
+   "id": "ec10.s3.which",
+   "kind": "pickSentence",
+   "en": "The room is small.",
+   "options": [
+    "Soba je mala.",
+    "Soba je mali.",
+    "Soba nije mala.",
+    "Soba nije mali."
+   ],
+   "answer": "Soba je mala.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
@@ -1254,11 +1332,29 @@
    "kind": "meaning",
    "prompt": "Kuća je stara.",
    "options": [
-    "The house is really old.",
-    "The house is really new.",
+    "The house is new.",
+    "The book is new.",
+    "The book is old.",
     "The house is old."
    ],
    "answer": "The house is old.",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s50",
+   "id": "ec10.s50.which",
+   "kind": "pickSentence",
+   "en": "The house is old.",
+   "options": [
+    "Knjiga je stara.",
+    "Kuća je stara.",
+    "Knjiga je staro.",
+    "Kuća je staro."
+   ],
+   "answer": "Kuća je stara.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
@@ -1379,7 +1475,8 @@
    "kind": "meaning",
    "prompt": "Riba je velika.",
    "options": [
-    "The bread is small.",
+    "The dog is small.",
+    "The dog is big.",
     "The fish is small.",
     "The fish is big."
    ],
@@ -1401,6 +1498,23 @@
     "velik"
    ],
    "answer": "velika",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s1",
+   "id": "ec10.s1.which",
+   "kind": "pickSentence",
+   "en": "The fish is big.",
+   "options": [
+    "Riba je velik.",
+    "Soba je velik.",
+    "Soba je velika.",
+    "Riba je velika."
+   ],
+   "answer": "Riba je velika.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
@@ -1524,9 +1638,10 @@
    "kind": "meaning",
    "prompt": "Knjiga je stara.",
    "options": [
+    "The house is old.",
     "The book is new.",
-    "The book is old.",
-    "The village is old."
+    "The house is new.",
+    "The book is old."
    ],
    "answer": "The book is old.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
@@ -1546,6 +1661,23 @@
     "stara"
    ],
    "answer": "stara",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s51",
+   "id": "ec10.s51.which",
+   "kind": "pickSentence",
+   "en": "The book is old.",
+   "options": [
+    "Kuća je star.",
+    "Knjiga je stara.",
+    "Kuća je stara.",
+    "Knjiga je star."
+   ],
+   "answer": "Knjiga je stara.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
@@ -1670,9 +1802,10 @@
    "kind": "meaning",
    "prompt": "Zdrava je.",
    "options": [
-    "He's healthy.",
+    "He's sick.",
+    "She's sick.",
     "She's healthy.",
-    "She's sick."
+    "He's healthy."
    ],
    "answer": "She's healthy.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
@@ -1693,6 +1826,24 @@
    ],
    "answer": "a woman",
    "explain": "-a means feminine."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s7",
+   "bite": 2,
+   "id": "ec10.s7.which",
+   "kind": "pickSentence",
+   "en": "She's healthy.",
+   "options": [
+    "Zdrava nije.",
+    "Zdrav nije.",
+    "Zdrav je.",
+    "Zdrava je."
+   ],
+   "answer": "Zdrava je.",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
    "points": [
@@ -1785,11 +1936,30 @@
    "kind": "meaning",
    "prompt": "Visoka je.",
    "options": [
-    "He's tall.",
     "He's short.",
-    "She's tall."
+    "She's short.",
+    "She's tall.",
+    "He's tall."
    ],
    "answer": "She's tall.",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s8",
+   "bite": 2,
+   "id": "ec10.s8.which",
+   "kind": "pickSentence",
+   "en": "She's tall.",
+   "options": [
+    "Visoka je.",
+    "Visok nije.",
+    "Visoka nije.",
+    "Visok je."
+   ],
+   "answer": "Visoka je.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
@@ -1884,8 +2054,8 @@
    "prompt": "Ana je zdrava.",
    "options": [
     "Ana is healthy.",
-    "Ivana is healthy.",
-    "Ivana is sick."
+    "Ana is sick.",
+    "Ana is hungry."
    ],
    "answer": "Ana is healthy.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
@@ -1906,6 +2076,24 @@
     "zdrava"
    ],
    "answer": "zdrava",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s6",
+   "bite": 2,
+   "id": "ec10.s6.which",
+   "kind": "pickSentence",
+   "en": "Ana is healthy.",
+   "options": [
+    "Ana je zdrava.",
+    "Ana nije zdrava.",
+    "Ana nije zdrav.",
+    "Ana je zdrav."
+   ],
+   "answer": "Ana je zdrava.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
@@ -2037,9 +2225,10 @@
    "kind": "meaning",
    "prompt": "Mama je visoka.",
    "options": [
+    "Mom is tall.",
     "Dad is tall.",
-    "Mom is short.",
-    "Mom is tall."
+    "Dad is short.",
+    "Mom is short."
    ],
    "answer": "Mom is tall.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
@@ -2060,6 +2249,24 @@
     "visoka"
    ],
    "answer": "visoka",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s52",
+   "bite": 2,
+   "id": "ec10.s52.which",
+   "kind": "pickSentence",
+   "en": "Mom is tall.",
+   "options": [
+    "Mama je visok.",
+    "Mama je visoka.",
+    "Mama nije visok.",
+    "Mama nije visoka."
+   ],
+   "answer": "Mama je visoka.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
@@ -2191,8 +2398,9 @@
    "prompt": "Pivo je hladno.",
    "options": [
     "The beer is cold.",
-    "The wine is warm.",
-    "The beer is warm."
+    "The milk is cold.",
+    "The beer is warm.",
+    "The milk is warm."
    ],
    "answer": "The beer is cold.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
@@ -2212,6 +2420,23 @@
     "hladna"
    ],
    "answer": "hladno",
+   "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
+  },
+  {
+   "points": [
+    "ec10.neut"
+   ],
+   "sentence": "ec10.s12",
+   "id": "ec10.s12.which",
+   "kind": "pickSentence",
+   "en": "The beer is cold.",
+   "options": [
+    "Mlijeko je hladno.",
+    "Mlijeko je hladan.",
+    "Pivo je hladan.",
+    "Pivo je hladno."
+   ],
+   "answer": "Pivo je hladno.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
   },
   {
@@ -2335,9 +2560,10 @@
    "kind": "meaning",
    "prompt": "More je toplo.",
    "options": [
-    "The sea is warm.",
     "The sea is cold.",
-    "The night is warm."
+    "The sea is warm.",
+    "The evening is warm.",
+    "The evening is cold."
    ],
    "answer": "The sea is warm.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
@@ -2357,6 +2583,23 @@
     "topla"
    ],
    "answer": "toplo",
+   "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
+  },
+  {
+   "points": [
+    "ec10.neut"
+   ],
+   "sentence": "ec10.s15",
+   "id": "ec10.s15.which",
+   "kind": "pickSentence",
+   "en": "The sea is warm.",
+   "options": [
+    "More je topla.",
+    "More je toplo.",
+    "More nije topla.",
+    "More nije toplo."
+   ],
+   "answer": "More je toplo.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
   },
   {
@@ -2480,8 +2723,9 @@
    "kind": "meaning",
    "prompt": "Selo je staro.",
    "options": [
+    "The house is old.",
     "The village is new.",
-    "The village is small.",
+    "The house is new.",
     "The village is old."
    ],
    "answer": "The village is old.",
@@ -2502,6 +2746,23 @@
     "star"
    ],
    "answer": "staro",
+   "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
+  },
+  {
+   "points": [
+    "ec10.neut"
+   ],
+   "sentence": "ec10.s14",
+   "id": "ec10.s14.which",
+   "kind": "pickSentence",
+   "en": "The village is old.",
+   "options": [
+    "Selo je star.",
+    "Selo nije staro.",
+    "Selo nije star.",
+    "Selo je staro."
+   ],
+   "answer": "Selo je staro.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
   },
   {
@@ -2625,9 +2886,10 @@
    "kind": "meaning",
    "prompt": "Jezero je veliko.",
    "options": [
-    "The lake is small.",
+    "The room is big.",
+    "The room is small.",
     "The lake is big.",
-    "The family is big."
+    "The lake is small."
    ],
    "answer": "The lake is big.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
@@ -2647,6 +2909,23 @@
     "velik"
    ],
    "answer": "veliko",
+   "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
+  },
+  {
+   "points": [
+    "ec10.neut"
+   ],
+   "sentence": "ec10.s53",
+   "id": "ec10.s53.which",
+   "kind": "pickSentence",
+   "en": "The lake is big.",
+   "options": [
+    "Jezero nije velika.",
+    "Jezero nije veliko.",
+    "Jezero je veliko.",
+    "Jezero je velika."
+   ],
+   "answer": "Jezero je veliko.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
   },
   {
@@ -2770,9 +3049,10 @@
    "kind": "meaning",
    "prompt": "Selo je malo.",
    "options": [
+    "The village is big.",
     "The room is small.",
     "The village is small.",
-    "The village is big."
+    "The room is big."
    ],
    "answer": "The village is small.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
@@ -2792,6 +3072,23 @@
     "mali"
    ],
    "answer": "malo",
+   "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
+  },
+  {
+   "points": [
+    "ec10.neut"
+   ],
+   "sentence": "ec10.s54",
+   "id": "ec10.s54.which",
+   "kind": "pickSentence",
+   "en": "The village is small.",
+   "options": [
+    "Selo nije mala.",
+    "Selo je mala.",
+    "Selo je malo.",
+    "Selo nije malo."
+   ],
+   "answer": "Selo je malo.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
   },
   {
@@ -2917,8 +3214,9 @@
    "prompt": "Mlijeko je svježe.",
    "options": [
     "The milk is fresh.",
-    "The milk isn't fresh.",
-    "The coffee is fresh."
+    "The coffee is fresh.",
+    "The coffee isn't fresh.",
+    "The milk isn't fresh."
    ],
    "answer": "The milk is fresh.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
@@ -2939,6 +3237,24 @@
     "svježe"
    ],
    "answer": "svježe",
+   "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
+  },
+  {
+   "points": [
+    "ec10.neut"
+   ],
+   "sentence": "ec10.s16",
+   "bite": 2,
+   "id": "ec10.s16.which",
+   "kind": "pickSentence",
+   "en": "The milk is fresh.",
+   "options": [
+    "Mlijeko je svježo.",
+    "Mlijeko je svježe.",
+    "Voće je svježe.",
+    "Voće je svježo."
+   ],
+   "answer": "Mlijeko je svježe.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
   },
   {
@@ -3070,11 +3386,29 @@
    "kind": "meaning",
    "prompt": "Voće je svježe.",
    "options": [
-    "The milk isn't fresh.",
+    "The soup is fresh.",
     "The fruit is fresh.",
-    "The tea isn't fresh."
+    "The salad is fresh."
    ],
    "answer": "The fruit is fresh.",
+   "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
+  },
+  {
+   "points": [
+    "ec10.neut"
+   ],
+   "sentence": "ec10.s55",
+   "bite": 2,
+   "id": "ec10.s55.which",
+   "kind": "pickSentence",
+   "en": "The fruit is fresh.",
+   "options": [
+    "Mlijeko je svježo.",
+    "Mlijeko je svježe.",
+    "Voće je svježe.",
+    "Voće je svježo."
+   ],
+   "answer": "Voće je svježe.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
   },
   {
@@ -3205,7 +3539,7 @@
    "options": [
     "Closed (on a sign).",
     "Open (on a sign).",
-    "The train is slow."
+    "Sold out (on a sign)."
    ],
    "answer": "Open (on a sign).",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
@@ -3261,7 +3595,7 @@
    "prompt": "Zatvoreno.",
    "options": [
     "Open (on a sign).",
-    "I'm drinking a cold beer.",
+    "Sold out (on a sign).",
     "Closed (on a sign)."
    ],
    "answer": "Closed (on a sign).",
@@ -3316,9 +3650,10 @@
    "kind": "meaning",
    "prompt": "Stol je velik.",
    "options": [
-    "We have a big table.",
-    "We have a small table.",
-    "The table is big."
+    "The room is small.",
+    "The room is big.",
+    "The table is big.",
+    "The table is small."
    ],
    "answer": "The table is big.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
@@ -3338,6 +3673,23 @@
     "velika"
    ],
    "answer": "velik",
+   "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
+  },
+  {
+   "points": [
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s22",
+   "id": "ec10.s22.which",
+   "kind": "pickSentence",
+   "en": "The table is big.",
+   "options": [
+    "Stol nije velika.",
+    "Stol nije velik.",
+    "Stol je velika.",
+    "Stol je velik."
+   ],
+   "answer": "Stol je velik.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
   },
   {
@@ -3461,9 +3813,10 @@
    "kind": "meaning",
    "prompt": "Vlak je spor.",
    "options": [
-    "The train is slow.",
     "The old train is slow.",
-    "The train is fast."
+    "The train is slow.",
+    "The train is fast.",
+    "The old train is fast."
    ],
    "answer": "The train is slow.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
@@ -3483,6 +3836,23 @@
     "spor"
    ],
    "answer": "spor",
+   "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
+  },
+  {
+   "points": [
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s23",
+   "id": "ec10.s23.which",
+   "kind": "pickSentence",
+   "en": "The train is slow.",
+   "options": [
+    "Vlak je spora.",
+    "Autobus je spor.",
+    "Vlak je spor.",
+    "Autobus je spora."
+   ],
+   "answer": "Vlak je spor.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
   },
   {
@@ -3606,9 +3976,10 @@
    "kind": "meaning",
    "prompt": "Stol je nov.",
    "options": [
-    "The table is old.",
-    "I need a new table.",
-    "The table is new."
+    "The house is new.",
+    "The house is old.",
+    "The table is new.",
+    "The table is old."
    ],
    "answer": "The table is new.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
@@ -3628,6 +3999,23 @@
     "nov"
    ],
    "answer": "nov",
+   "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
+  },
+  {
+   "points": [
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s56",
+   "id": "ec10.s56.which",
+   "kind": "pickSentence",
+   "en": "The table is new.",
+   "options": [
+    "Auto je nova.",
+    "Stol je nova.",
+    "Auto je nov.",
+    "Stol je nov."
+   ],
+   "answer": "Stol je nov.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
   },
   {
@@ -3751,9 +4139,10 @@
    "kind": "meaning",
    "prompt": "Ručak je gotov.",
    "options": [
-    "Lunch is ready.",
     "Lunch isn't ready yet.",
-    "The beer is cold."
+    "Lunch is ready.",
+    "Supper isn't ready yet.",
+    "Supper is ready."
    ],
    "answer": "Lunch is ready.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
@@ -3773,6 +4162,23 @@
     "gotova"
    ],
    "answer": "gotov",
+   "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
+  },
+  {
+   "points": [
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s27",
+   "id": "ec10.s27.which",
+   "kind": "pickSentence",
+   "en": "Lunch is ready.",
+   "options": [
+    "Ručak je gotov.",
+    "Ručak je gotova.",
+    "Ručak nije gotov.",
+    "Ručak nije gotova."
+   ],
+   "answer": "Ručak je gotov.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
   },
   {
@@ -3896,9 +4302,10 @@
    "kind": "meaning",
    "prompt": "Pas je velik.",
    "options": [
+    "The cat is big.",
     "The dog is big.",
-    "The cat is small.",
-    "The dog is small."
+    "The dog is small.",
+    "The cat is small."
    ],
    "answer": "The dog is big.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
@@ -3918,6 +4325,23 @@
     "veliko"
    ],
    "answer": "velik",
+   "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
+  },
+  {
+   "points": [
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s57",
+   "id": "ec10.s57.which",
+   "kind": "pickSentence",
+   "en": "The dog is big.",
+   "options": [
+    "Pas je velika.",
+    "Pas je velik.",
+    "Pas nije velik.",
+    "Pas nije velika."
+   ],
+   "answer": "Pas je velik.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
   },
   {
@@ -4044,7 +4468,8 @@
    "options": [
     "He's tall.",
     "She's tall.",
-    "She's short."
+    "She's short.",
+    "He's short."
    ],
    "answer": "He's tall.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
@@ -4065,6 +4490,24 @@
    ],
    "answer": "a man",
    "explain": "No ending means masculine."
+  },
+  {
+   "points": [
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s28",
+   "bite": 2,
+   "id": "ec10.s28.which",
+   "kind": "pickSentence",
+   "en": "He's tall.",
+   "options": [
+    "Visoka nije.",
+    "Visok je.",
+    "Visoka je.",
+    "Visok nije."
+   ],
+   "answer": "Visok je.",
+   "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
   },
   {
    "points": [
@@ -4158,8 +4601,9 @@
    "prompt": "Tata je zdrav.",
    "options": [
     "Dad is healthy.",
-    "Mom is sick.",
-    "Dad is sick."
+    "Dad is sick.",
+    "Mom is healthy.",
+    "Mom is sick."
    ],
    "answer": "Dad is healthy.",
    "explain": "tata ends in -a, but he's a man: zdrav."
@@ -4179,6 +4623,24 @@
     "zdrav"
    ],
    "answer": "zdrav",
+   "explain": "tata ends in -a, but he's a man: zdrav."
+  },
+  {
+   "points": [
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s29",
+   "bite": 2,
+   "id": "ec10.s29.which",
+   "kind": "pickSentence",
+   "en": "Dad is healthy.",
+   "options": [
+    "Tata je zdrav.",
+    "Tata je zdrava.",
+    "Tata nije zdrava.",
+    "Tata nije zdrav."
+   ],
+   "answer": "Tata je zdrav.",
    "explain": "tata ends in -a, but he's a man: zdrav."
   },
   {
@@ -4310,9 +4772,10 @@
    "kind": "meaning",
    "prompt": "Auto je nov.",
    "options": [
+    "The house is new.",
+    "The house is old.",
     "The car is old.",
-    "The car is new.",
-    "I'm driving a new car."
+    "The car is new."
    ],
    "answer": "The car is new.",
    "explain": "auto ends in -o but is masculine: nov."
@@ -4333,6 +4796,24 @@
     "nova"
    ],
    "answer": "nov",
+   "explain": "auto ends in -o but is masculine: nov."
+  },
+  {
+   "points": [
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s30",
+   "bite": 2,
+   "id": "ec10.s30.which",
+   "kind": "pickSentence",
+   "en": "The car is new.",
+   "options": [
+    "Auto je nov.",
+    "Auto je nova.",
+    "Stol je nova.",
+    "Stol je nov."
+   ],
+   "answer": "Auto je nov.",
    "explain": "auto ends in -o but is masculine: nov."
   },
   {
@@ -4465,7 +4946,7 @@
    "kind": "meaning",
    "prompt": "Goran je visok.",
    "options": [
-    "Goran is tall, Ana is small.",
+    "Goran is big.",
     "Goran is short.",
     "Goran is tall."
    ],
@@ -4487,6 +4968,24 @@
     "visok"
    ],
    "answer": "visok",
+   "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
+  },
+  {
+   "points": [
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s58",
+   "bite": 2,
+   "id": "ec10.s58.which",
+   "kind": "pickSentence",
+   "en": "Goran is tall.",
+   "options": [
+    "Goran je visoka.",
+    "Goran nije visok.",
+    "Goran nije visoka.",
+    "Goran je visok."
+   ],
+   "answer": "Goran je visok.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
   },
   {
@@ -4617,9 +5116,10 @@
    "kind": "meaning",
    "prompt": "Noć je duga.",
    "options": [
-    "The night is warm.",
-    "The night is short.",
-    "The night is long."
+    "The word is long.",
+    "The night is long.",
+    "The word is short.",
+    "The night is short."
    ],
    "answer": "The night is long.",
    "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
@@ -4639,6 +5139,23 @@
     "dugo"
    ],
    "answer": "duga",
+   "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
+  },
+  {
+   "points": [
+    "ec10.i-nouns"
+   ],
+   "sentence": "ec10.s32",
+   "id": "ec10.s32.which",
+   "kind": "pickSentence",
+   "en": "The night is long.",
+   "options": [
+    "Riječ je dug.",
+    "Noć je dug.",
+    "Riječ je duga.",
+    "Noć je duga."
+   ],
+   "answer": "Noć je duga.",
    "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
   },
   {
@@ -4762,9 +5279,10 @@
    "kind": "meaning",
    "prompt": "Obitelj je velika.",
    "options": [
-    "The fish is big.",
-    "The family is small.",
-    "The family is big."
+    "The room is big.",
+    "The family is big.",
+    "The room is small.",
+    "The family is small."
    ],
    "answer": "The family is big.",
    "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
@@ -4784,6 +5302,23 @@
     "velik"
    ],
    "answer": "velika",
+   "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
+  },
+  {
+   "points": [
+    "ec10.i-nouns"
+   ],
+   "sentence": "ec10.s33",
+   "id": "ec10.s33.which",
+   "kind": "pickSentence",
+   "en": "The family is big.",
+   "options": [
+    "Obitelj nije velik.",
+    "Obitelj je velika.",
+    "Obitelj nije velika.",
+    "Obitelj je velik."
+   ],
+   "answer": "Obitelj je velika.",
    "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
   },
   {
@@ -4907,9 +5442,10 @@
    "kind": "meaning",
    "prompt": "Večer je topla.",
    "options": [
-    "The evening is nice and cold.",
+    "The sea is warm.",
+    "The evening is cold.",
     "The evening is warm.",
-    "The evening is nice and warm."
+    "The sea is cold."
    ],
    "answer": "The evening is warm.",
    "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
@@ -4929,6 +5465,23 @@
     "topla"
    ],
    "answer": "topla",
+   "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
+  },
+  {
+   "points": [
+    "ec10.i-nouns"
+   ],
+   "sentence": "ec10.s34",
+   "id": "ec10.s34.which",
+   "kind": "pickSentence",
+   "en": "The evening is warm.",
+   "options": [
+    "Noć je topao.",
+    "Večer je topao.",
+    "Večer je topla.",
+    "Noć je topla."
+   ],
+   "answer": "Večer je topla.",
    "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
   },
   {
@@ -5052,11 +5605,29 @@
    "kind": "meaning",
    "prompt": "Riječ je duga.",
    "options": [
-    "The night is short.",
     "The night is long.",
+    "The night is short.",
+    "The word is short.",
     "The word is long."
    ],
    "answer": "The word is long.",
+   "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
+  },
+  {
+   "points": [
+    "ec10.i-nouns"
+   ],
+   "sentence": "ec10.s35",
+   "id": "ec10.s35.which",
+   "kind": "pickSentence",
+   "en": "The word is long.",
+   "options": [
+    "Riječ je dug.",
+    "Noć je dug.",
+    "Noć je duga.",
+    "Riječ je duga."
+   ],
+   "answer": "Riječ je duga.",
    "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
   },
   {
@@ -5144,9 +5715,10 @@
    "kind": "meaning",
    "prompt": "Ljubav je slijepa.",
    "options": [
-    "The village is old.",
-    "Love is deep.",
-    "Love is blind."
+    "Love is blind.",
+    "The dog is blind.",
+    "The dog is deep.",
+    "Love is deep."
    ],
    "answer": "Love is blind.",
    "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
@@ -5166,6 +5738,23 @@
     "slijepo"
    ],
    "answer": "slijepa",
+   "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
+  },
+  {
+   "points": [
+    "ec10.i-nouns"
+   ],
+   "sentence": "ec10.s36",
+   "id": "ec10.s36.which",
+   "kind": "pickSentence",
+   "en": "Love is blind.",
+   "options": [
+    "Ljubav je slijepa.",
+    "Ljubav nije slijepa.",
+    "Ljubav je slijep.",
+    "Ljubav nije slijep."
+   ],
+   "answer": "Ljubav je slijepa.",
    "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
   },
   {
@@ -5289,11 +5878,29 @@
    "kind": "meaning",
    "prompt": "Noć je topla.",
    "options": [
-    "The night is cold.",
+    "The sea is warm.",
+    "The sea is cold.",
     "The night is warm.",
-    "The evening is warm."
+    "The night is cold."
    ],
    "answer": "The night is warm.",
+   "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
+  },
+  {
+   "points": [
+    "ec10.i-nouns"
+   ],
+   "sentence": "ec10.s59",
+   "id": "ec10.s59.which",
+   "kind": "pickSentence",
+   "en": "The night is warm.",
+   "options": [
+    "Večer je toplo.",
+    "Noć je topla.",
+    "Večer je topla.",
+    "Noć je toplo."
+   ],
+   "answer": "Noć je topla.",
    "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
   },
   {
@@ -5414,9 +6021,10 @@
    "kind": "meaning",
    "prompt": "Vozim novi auto.",
    "options": [
-    "I'm driving a new car.",
     "She's driving an old car.",
-    "She's driving a new car."
+    "I'm driving a new car.",
+    "She's driving a new car.",
+    "I'm driving an old car."
    ],
    "answer": "I'm driving a new car.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
@@ -5436,6 +6044,23 @@
     "novi"
    ],
    "answer": "novi",
+   "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
+  },
+  {
+   "points": [
+    "ec10.before"
+   ],
+   "sentence": "ec10.s39",
+   "id": "ec10.s39.which",
+   "kind": "pickSentence",
+   "en": "I'm driving a new car.",
+   "options": [
+    "Vozim nova auto.",
+    "Vozim novi vlak.",
+    "Vozim novi auto.",
+    "Vozim nova vlak."
+   ],
+   "answer": "Vozim novi auto.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
   },
   {
@@ -5569,9 +6194,10 @@
    "kind": "meaning",
    "prompt": "Pijem hladno pivo.",
    "options": [
-    "She's drinking a cold beer.",
     "I'm drinking a cold beer.",
-    "She's drinking a warm beer."
+    "She's drinking a warm beer.",
+    "I'm drinking a warm beer.",
+    "She's drinking a cold beer."
    ],
    "answer": "I'm drinking a cold beer.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
@@ -5591,6 +6217,23 @@
     "hladni"
    ],
    "answer": "hladno",
+   "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
+  },
+  {
+   "points": [
+    "ec10.before"
+   ],
+   "sentence": "ec10.s40",
+   "id": "ec10.s40.which",
+   "kind": "pickSentence",
+   "en": "I'm drinking a cold beer.",
+   "options": [
+    "Jedem hladni pivo.",
+    "Pijem hladni pivo.",
+    "Jedem hladno pivo.",
+    "Pijem hladno pivo."
+   ],
+   "answer": "Pijem hladno pivo.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
   },
   {
@@ -5715,11 +6358,29 @@
    "kind": "meaning",
    "prompt": "Nova kuća je velika.",
    "options": [
-    "The house is new.",
+    "The old house is small.",
+    "The old house is big.",
     "The new house is big.",
-    "The old house is big."
+    "The new house is small."
    ],
    "answer": "The new house is big.",
+   "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
+  },
+  {
+   "points": [
+    "ec10.before"
+   ],
+   "sentence": "ec10.s42",
+   "id": "ec10.s42.which",
+   "kind": "pickSentence",
+   "en": "The new house is big.",
+   "options": [
+    "Nov kuća je velika.",
+    "Nova kuća je velika.",
+    "Nova kuća nije velika.",
+    "Nov kuća nije velika."
+   ],
+   "answer": "Nova kuća je velika.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
   },
   {
@@ -5810,8 +6471,9 @@
    "prompt": "Mali brat spava.",
    "options": [
     "My big brother is studying.",
+    "My big brother is sleeping.",
     "My little brother is sleeping.",
-    "My big brother is sleeping."
+    "My little brother is studying."
    ],
    "answer": "My little brother is sleeping.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
@@ -5831,6 +6493,23 @@
     "Malo"
    ],
    "answer": "Mali",
+   "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
+  },
+  {
+   "points": [
+    "ec10.before"
+   ],
+   "sentence": "ec10.s41",
+   "id": "ec10.s41.which",
+   "kind": "pickSentence",
+   "en": "My little brother is sleeping.",
+   "options": [
+    "Mali brat spava.",
+    "Mali brat čita.",
+    "Mala brat spava.",
+    "Mala brat čita."
+   ],
+   "answer": "Mali brat spava.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
   },
   {
@@ -5957,8 +6636,9 @@
    "prompt": "Velika riba jede kruh.",
    "options": [
     "The big fish is eating bread.",
-    "The small fish is eating meat.",
-    "The small fish is eating bread."
+    "The small fish is eating bread.",
+    "The big fish is eating fruit.",
+    "The small fish is eating fruit."
    ],
    "answer": "The big fish is eating bread.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
@@ -5978,6 +6658,23 @@
     "Veliki"
    ],
    "answer": "Velika",
+   "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
+  },
+  {
+   "points": [
+    "ec10.before"
+   ],
+   "sentence": "ec10.s37",
+   "id": "ec10.s37.which",
+   "kind": "pickSentence",
+   "en": "The big fish is eating bread.",
+   "options": [
+    "Velika riba pije kruh.",
+    "Veliki riba jede kruh.",
+    "Veliki riba pije kruh.",
+    "Velika riba jede kruh."
+   ],
+   "answer": "Velika riba jede kruh.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
   },
   {
@@ -6102,9 +6799,10 @@
    "kind": "meaning",
    "prompt": "Trebam novi stol.",
    "options": [
-    "The table is old.",
-    "The table is new.",
-    "I need a new table."
+    "I need a new table.",
+    "I have an old table.",
+    "I have a new table.",
+    "I need an old table."
    ],
    "answer": "I need a new table.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
@@ -6124,6 +6822,23 @@
     "novi"
    ],
    "answer": "novi",
+   "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
+  },
+  {
+   "points": [
+    "ec10.before"
+   ],
+   "sentence": "ec10.s60",
+   "id": "ec10.s60.which",
+   "kind": "pickSentence",
+   "en": "I need a new table.",
+   "options": [
+    "Imam nova stol.",
+    "Trebam novi stol.",
+    "Imam novi stol.",
+    "Trebam nova stol."
+   ],
+   "answer": "Trebam novi stol.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
   },
   {
@@ -6284,6 +6999,23 @@
     "ec10.before"
    ],
    "sentence": "ec10.s61",
+   "id": "ec10.s61.which",
+   "kind": "pickSentence",
+   "en": "The old train is slow.",
+   "options": [
+    "Stara vlak je spor.",
+    "Stara autobus je spor.",
+    "Stari vlak je spor.",
+    "Stari autobus je spor."
+   ],
+   "answer": "Stari vlak je spor.",
+   "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
+  },
+  {
+   "points": [
+    "ec10.before"
+   ],
+   "sentence": "ec10.s61",
    "id": "ec10.s61.fill",
    "kind": "fill",
    "prompt": "___ vlak je spor.",
@@ -6335,7 +7067,8 @@
    ],
    "answers": [
     "Stari vlak je spor.",
-    "Star vlak je spor."
+    "Star vlak je spor.",
+    "Stari je vlak spor."
    ],
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
   },
@@ -6368,7 +7101,8 @@
    "en": "The old train is slow.",
    "answers": [
     "Stari vlak je spor.",
-    "Star vlak je spor."
+    "Star vlak je spor.",
+    "Stari je vlak spor."
    ],
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
   },
@@ -6406,10 +7140,28 @@
    "prompt": "Riba je jako velika.",
    "options": [
     "The fish is very small.",
-    "The fish is quite big.",
-    "The fish is very big."
+    "The fish is very big.",
+    "The fish is quite small.",
+    "The fish is quite big."
    ],
    "answer": "The fish is very big.",
+   "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
+  },
+  {
+   "points": [
+    "ec10.very"
+   ],
+   "sentence": "ec10.s43",
+   "id": "ec10.s43.which",
+   "kind": "pickSentence",
+   "en": "The fish is very big.",
+   "options": [
+    "Riba je jako velika.",
+    "Riba nije jako velik.",
+    "Riba je jako velik.",
+    "Riba nije jako velika."
+   ],
+   "answer": "Riba je jako velika.",
    "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
   },
   {
@@ -6499,10 +7251,27 @@
    "prompt": "Vlak je strašno spor.",
    "options": [
     "The train is terribly slow.",
-    "The train is slow.",
+    "The train is terribly fast.",
     "The train is very fast."
    ],
    "answer": "The train is terribly slow.",
+   "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
+  },
+  {
+   "points": [
+    "ec10.very"
+   ],
+   "sentence": "ec10.s45",
+   "id": "ec10.s45.which",
+   "kind": "pickSentence",
+   "en": "The train is terribly slow.",
+   "options": [
+    "Vlak je strašno spor.",
+    "Vlak je strašno spora.",
+    "Autobus je strašno spor.",
+    "Autobus je strašno spora."
+   ],
+   "answer": "Vlak je strašno spor.",
    "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
   },
   {
@@ -6591,11 +7360,29 @@
    "kind": "meaning",
    "prompt": "Jezero je dosta duboko.",
    "options": [
-    "The lake is very deep.",
+    "The lake is very shallow.",
     "The lake is quite shallow.",
-    "The lake is quite deep."
+    "The lake is quite deep.",
+    "The lake is very deep."
    ],
    "answer": "The lake is quite deep.",
+   "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
+  },
+  {
+   "points": [
+    "ec10.very"
+   ],
+   "sentence": "ec10.s44",
+   "id": "ec10.s44.which",
+   "kind": "pickSentence",
+   "en": "The lake is quite deep.",
+   "options": [
+    "Jezero nije dosta dubok.",
+    "Jezero je dosta duboko.",
+    "Jezero nije dosta duboko.",
+    "Jezero je dosta dubok."
+   ],
+   "answer": "Jezero je dosta duboko.",
    "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
   },
   {
@@ -6685,10 +7472,28 @@
    "prompt": "Kuća je stvarno stara.",
    "options": [
     "The house is old.",
+    "The house is new.",
     "The house is really new.",
     "The house is really old."
    ],
    "answer": "The house is really old.",
+   "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
+  },
+  {
+   "points": [
+    "ec10.very"
+   ],
+   "sentence": "ec10.s62",
+   "id": "ec10.s62.which",
+   "kind": "pickSentence",
+   "en": "The house is really old.",
+   "options": [
+    "Kuća nije stvarno star.",
+    "Kuća je stvarno star.",
+    "Kuća nije stvarno stara.",
+    "Kuća je stvarno stara."
+   ],
+   "answer": "Kuća je stvarno stara.",
    "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
   },
   {
@@ -6779,8 +7584,9 @@
    "prompt": "Vino je preskupo.",
    "options": [
     "The wine is too expensive.",
-    "The milk is too cheap.",
-    "The wine is too cheap."
+    "The water is too cheap.",
+    "The wine is too cheap.",
+    "The water is too expensive."
    ],
    "answer": "The wine is too expensive.",
    "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
@@ -6801,6 +7607,24 @@
     "preskupa"
    ],
    "answer": "preskupo",
+   "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
+  },
+  {
+   "points": [
+    "ec10.very"
+   ],
+   "sentence": "ec10.s48",
+   "bite": 2,
+   "id": "ec10.s48.which",
+   "kind": "pickSentence",
+   "en": "The wine is too expensive.",
+   "options": [
+    "Vino je preskupo.",
+    "Pivo je preskupo.",
+    "Pivo je preskup.",
+    "Vino je preskup."
+   ],
+   "answer": "Vino je preskupo.",
    "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
   },
   {
@@ -6934,9 +7758,10 @@
    "kind": "meaning",
    "prompt": "Auto je preskup.",
    "options": [
+    "The car is very cheap.",
     "The car is very expensive.",
-    "The car is too expensive.",
-    "The car is too cheap."
+    "The car is too cheap.",
+    "The car is too expensive."
    ],
    "answer": "The car is too expensive.",
    "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
@@ -6957,6 +7782,24 @@
     "preskupo"
    ],
    "answer": "preskup",
+   "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
+  },
+  {
+   "points": [
+    "ec10.very"
+   ],
+   "sentence": "ec10.s63",
+   "bite": 2,
+   "id": "ec10.s63.which",
+   "kind": "pickSentence",
+   "en": "The car is too expensive.",
+   "options": [
+    "Auto je preskup.",
+    "Vlak je preskupa.",
+    "Vlak je preskup.",
+    "Auto je preskupa."
+   ],
+   "answer": "Auto je preskup.",
    "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
   },
   {
@@ -7092,11 +7935,30 @@
    "kind": "meaning",
    "prompt": "Restoran nije preskup.",
    "options": [
+    "The restaurant isn't too cheap.",
     "The restaurant is too expensive.",
-    "The restaurant isn't too expensive.",
-    "The restaurant is too cheap."
+    "The restaurant is too cheap.",
+    "The restaurant isn't too expensive."
    ],
    "answer": "The restaurant isn't too expensive.",
+   "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
+  },
+  {
+   "points": [
+    "ec10.very"
+   ],
+   "sentence": "ec10.s46",
+   "bite": 2,
+   "id": "ec10.s46.which",
+   "kind": "pickSentence",
+   "en": "The restaurant isn't too expensive.",
+   "options": [
+    "Restoran nije preskup.",
+    "Restoran ne preskup.",
+    "Restoran ne preskupa.",
+    "Restoran nije preskupa."
+   ],
+   "answer": "Restoran nije preskup.",
    "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
   },
   {
@@ -7192,11 +8054,30 @@
    "kind": "meaning",
    "prompt": "Knjiga je poznata.",
    "options": [
-    "The book is old.",
-    "The book is new.",
-    "The book is well-known."
+    "The movie is well-known.",
+    "The book is well-known.",
+    "The movie is new.",
+    "The book is new."
    ],
    "answer": "The book is well-known.",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s4",
+   "extra": true,
+   "id": "ec10.s4.which",
+   "kind": "pickSentence",
+   "en": "The book is well-known.",
+   "options": [
+    "Knjiga nije poznato.",
+    "Knjiga nije poznata.",
+    "Knjiga je poznato.",
+    "Knjiga je poznata."
+   ],
+   "answer": "Knjiga je poznata.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
@@ -7326,11 +8207,31 @@
    "kind": "meaning",
    "prompt": "Plaža je jako lijepa.",
    "options": [
-    "The evening is nice and warm.",
+    "The square is quite nice.",
+    "The beach is quite nice.",
     "The beach is very nice.",
-    "The beach is quite nice."
+    "The square is very nice."
    ],
    "answer": "The beach is very nice.",
+   "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s5",
+   "extra": true,
+   "id": "ec10.s5.which",
+   "kind": "pickSentence",
+   "en": "The beach is very nice.",
+   "options": [
+    "Plaža je jako lijep.",
+    "Plaža nije jako lijepa.",
+    "Plaža nije jako lijep.",
+    "Plaža je jako lijepa."
+   ],
+   "answer": "Plaža je jako lijepa.",
    "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
   },
   {
@@ -7432,6 +8333,7 @@
    "options": [
     "The coffee is weak.",
     "The milk is strong.",
+    "The milk is weak.",
     "The coffee is strong."
    ],
    "answer": "The coffee is strong.",
@@ -7452,6 +8354,24 @@
     "jaka"
    ],
    "answer": "jaka",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s9",
+   "extra": true,
+   "id": "ec10.s9.which",
+   "kind": "pickSentence",
+   "en": "The coffee is strong.",
+   "options": [
+    "Kava je jaka.",
+    "Kava nije jak.",
+    "Kava nije jaka.",
+    "Kava je jak."
+   ],
+   "answer": "Kava je jaka.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
@@ -7583,9 +8503,9 @@
    "kind": "meaning",
    "prompt": "Salata je svježa.",
    "options": [
-    "The meat is fresh.",
+    "The salad is warm.",
     "The salad is fresh.",
-    "The milk is fresh."
+    "The salad is ready."
    ],
    "answer": "The salad is fresh.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
@@ -7606,6 +8526,24 @@
     "svježe"
    ],
    "answer": "svježa",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s10",
+   "extra": true,
+   "id": "ec10.s10.which",
+   "kind": "pickSentence",
+   "en": "The salad is fresh.",
+   "options": [
+    "Salata je svježa.",
+    "Salata je svjež.",
+    "Salata nije svježa.",
+    "Salata nije svjež."
+   ],
+   "answer": "Salata je svježa.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
@@ -7737,11 +8675,29 @@
    "kind": "meaning",
    "prompt": "Pizza je slana.",
    "options": [
-    "The soup is salty.",
+    "The pizza is sweet.",
     "The pizza is cold.",
     "The pizza is salty."
    ],
    "answer": "The pizza is salty.",
+   "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
+  },
+  {
+   "points": [
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s11",
+   "extra": true,
+   "id": "ec10.s11.which",
+   "kind": "pickSentence",
+   "en": "The pizza is salty.",
+   "options": [
+    "Pizza nije slan.",
+    "Pizza je slan.",
+    "Pizza nije slana.",
+    "Pizza je slana."
+   ],
+   "answer": "Pizza je slana.",
    "explain": "A noun in -a is feminine, and its adjective ends in -a too: Kuća je nova."
   },
   {
@@ -7835,7 +8791,7 @@
    "kind": "meaning",
    "prompt": "Jezero je duboko.",
    "options": [
-    "The lake is quite deep.",
+    "The lake is big.",
     "The lake is deep.",
     "The lake is shallow."
    ],
@@ -7858,6 +8814,24 @@
     "duboko"
    ],
    "answer": "duboko",
+   "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
+  },
+  {
+   "points": [
+    "ec10.neut"
+   ],
+   "sentence": "ec10.s13",
+   "extra": true,
+   "id": "ec10.s13.which",
+   "kind": "pickSentence",
+   "en": "The lake is deep.",
+   "options": [
+    "Jezero je duboko.",
+    "Jezero nije dubok.",
+    "Jezero nije duboko.",
+    "Jezero je dubok."
+   ],
+   "answer": "Jezero je duboko.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
   },
   {
@@ -7989,11 +8963,30 @@
    "kind": "meaning",
    "prompt": "Vino je skupo.",
    "options": [
-    "The coffee is cheap.",
+    "The milk is expensive.",
+    "The milk is cheap.",
     "The wine is cheap.",
     "The wine is expensive."
    ],
    "answer": "The wine is expensive.",
+   "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
+  },
+  {
+   "points": [
+    "ec10.neut"
+   ],
+   "sentence": "ec10.s17",
+   "extra": true,
+   "id": "ec10.s17.which",
+   "kind": "pickSentence",
+   "en": "The wine is expensive.",
+   "options": [
+    "Vino je skupo.",
+    "Pivo je skupo.",
+    "Pivo je skupa.",
+    "Vino je skupa."
+   ],
+   "answer": "Vino je skupo.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
   },
   {
@@ -8122,11 +9115,30 @@
    "kind": "meaning",
    "prompt": "Pivo je jeftino.",
    "options": [
-    "The beer is expensive.",
+    "The juice is cheap.",
+    "The juice is expensive.",
     "The beer is cheap.",
-    "The juice is cheap."
+    "The beer is expensive."
    ],
    "answer": "The beer is cheap.",
+   "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
+  },
+  {
+   "points": [
+    "ec10.neut"
+   ],
+   "sentence": "ec10.s18",
+   "extra": true,
+   "id": "ec10.s18.which",
+   "kind": "pickSentence",
+   "en": "The beer is cheap.",
+   "options": [
+    "Pivo je jeftino.",
+    "Pivo je jeftin.",
+    "Mlijeko je jeftin.",
+    "Mlijeko je jeftino."
+   ],
+   "answer": "Pivo je jeftino.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
   },
   {
@@ -8220,11 +9232,29 @@
    "kind": "meaning",
    "prompt": "Selo je daleko.",
    "options": [
-    "The village is small.",
+    "The village is very old.",
     "The village is far away.",
-    "The village is big."
+    "The village is old."
    ],
    "answer": "The village is far away.",
+   "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
+  },
+  {
+   "points": [
+    "ec10.neut"
+   ],
+   "sentence": "ec10.s19",
+   "extra": true,
+   "id": "ec10.s19.which",
+   "kind": "pickSentence",
+   "en": "The village is far away.",
+   "options": [
+    "Selo je daleko.",
+    "Selo je dalek.",
+    "Selo nije dalek.",
+    "Selo nije daleko."
+   ],
+   "answer": "Selo je daleko.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
   },
   {
@@ -8318,9 +9348,10 @@
    "kind": "meaning",
    "prompt": "Most je dug.",
    "options": [
+    "The bridge is long.",
     "The night is long.",
-    "The bridge is short.",
-    "The bridge is long."
+    "The night is short.",
+    "The bridge is short."
    ],
    "answer": "The bridge is long.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
@@ -8341,6 +9372,24 @@
     "dugo"
    ],
    "answer": "dug",
+   "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
+  },
+  {
+   "points": [
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s24",
+   "extra": true,
+   "id": "ec10.s24.which",
+   "kind": "pickSentence",
+   "en": "The bridge is long.",
+   "options": [
+    "Most nije dug.",
+    "Most je duga.",
+    "Most je dug.",
+    "Most nije duga."
+   ],
+   "answer": "Most je dug.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
   },
   {
@@ -8472,7 +9521,7 @@
    "kind": "meaning",
    "prompt": "Hotel je pun.",
    "options": [
-    "The car is new.",
+    "The hotel is new.",
     "The hotel is full.",
     "The hotel is empty."
    ],
@@ -8495,6 +9544,24 @@
     "puno"
    ],
    "answer": "pun",
+   "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
+  },
+  {
+   "points": [
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s25",
+   "extra": true,
+   "id": "ec10.s25.which",
+   "kind": "pickSentence",
+   "en": "The hotel is full.",
+   "options": [
+    "Hotel je pun.",
+    "Hotel nije pun.",
+    "Hotel je puna.",
+    "Hotel nije puna."
+   ],
+   "answer": "Hotel je pun.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
   },
   {
@@ -8657,6 +9724,24 @@
    ],
    "sentence": "ec10.s26",
    "extra": true,
+   "id": "ec10.s26.which",
+   "kind": "pickSentence",
+   "en": "The restaurant isn't expensive.",
+   "options": [
+    "Restoran ne skup.",
+    "Restoran nije skup.",
+    "Restoran nije skupa.",
+    "Restoran ne skupa."
+   ],
+   "answer": "Restoran nije skup.",
+   "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
+  },
+  {
+   "points": [
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s26",
+   "extra": true,
    "id": "ec10.s26.fill",
    "kind": "fill",
    "prompt": "Restoran nije ___.",
@@ -8780,11 +9865,30 @@
    "kind": "meaning",
    "prompt": "Hrast je star.",
    "options": [
-    "The oak is new.",
-    "The old oak is still growing.",
-    "The oak is old."
+    "The house is old.",
+    "The house is new.",
+    "The oak is old.",
+    "The oak is new."
    ],
    "answer": "The oak is old.",
+   "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
+  },
+  {
+   "points": [
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s31",
+   "extra": true,
+   "id": "ec10.s31.which",
+   "kind": "pickSentence",
+   "en": "The oak is old.",
+   "options": [
+    "Hrast nije stara.",
+    "Hrast nije star.",
+    "Hrast je star.",
+    "Hrast je stara."
+   ],
+   "answer": "Hrast je star.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
   },
   {
@@ -8878,9 +9982,10 @@
    "kind": "meaning",
    "prompt": "Stari hrast još raste.",
    "options": [
-    "The old oak is still growing.",
     "The new oak is still growing.",
-    "The new oak is already growing."
+    "The old oak is still growing.",
+    "The new oak is already growing.",
+    "The old oak is already growing."
    ],
    "answer": "The old oak is still growing.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
@@ -8901,6 +10006,24 @@
     "Stara"
    ],
    "answer": "Stari",
+   "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
+  },
+  {
+   "points": [
+    "ec10.before"
+   ],
+   "sentence": "ec10.s38",
+   "extra": true,
+   "id": "ec10.s38.which",
+   "kind": "pickSentence",
+   "en": "The old oak is still growing.",
+   "options": [
+    "Stara hrast već raste.",
+    "Stara hrast još raste.",
+    "Stari hrast već raste.",
+    "Stari hrast još raste."
+   ],
+   "answer": "Stari hrast još raste.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
   },
   {
@@ -9039,11 +10162,30 @@
    "kind": "meaning",
    "prompt": "Kava je stvarno jaka.",
    "options": [
-    "The juice is really strong.",
+    "The juice is really weak.",
+    "The coffee is really weak.",
     "The coffee is really strong.",
-    "The coffee is really weak."
+    "The juice is really strong."
    ],
    "answer": "The coffee is really strong.",
+   "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
+  },
+  {
+   "points": [
+    "ec10.very"
+   ],
+   "sentence": "ec10.s47",
+   "extra": true,
+   "id": "ec10.s47.which",
+   "kind": "pickSentence",
+   "en": "The coffee is really strong.",
+   "options": [
+    "Kava nije stvarno jaka.",
+    "Kava je stvarno jaka.",
+    "Kava nije stvarno jak.",
+    "Kava je stvarno jak."
+   ],
+   "answer": "Kava je stvarno jaka.",
    "explain": "jako, dosta, stvarno and strašno go right before the adjective and never change. pre- means too: preskup."
   },
   {
@@ -9138,11 +10280,30 @@
    "kind": "meaning",
    "prompt": "Večer je lijepa i topla.",
    "options": [
+    "The evening is cold.",
+    "The evening is nice and cold.",
     "The evening is nice and warm.",
-    "The evening is warm.",
-    "The evening is cold."
+    "The evening is warm."
    ],
    "answer": "The evening is nice and warm.",
+   "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
+  },
+  {
+   "points": [
+    "ec10.i-nouns"
+   ],
+   "sentence": "ec10.s64",
+   "extra": true,
+   "id": "ec10.s64.which",
+   "kind": "pickSentence",
+   "en": "The evening is nice and warm.",
+   "options": [
+    "Večer nije lijep i topla.",
+    "Večer je lijepa i topla.",
+    "Večer nije lijepa i topla.",
+    "Večer je lijep i topla."
+   ],
+   "answer": "Večer je lijepa i topla.",
    "explain": "A few feminine nouns end in a consonant: noć, večer, obitelj, ljubav, riječ. Their adjective still ends in -a: Noć je duga."
   },
   {
@@ -9238,9 +10399,10 @@
    "kind": "meaning",
    "prompt": "Imamo veliki stol.",
    "options": [
-    "We have a small table.",
-    "The table is big.",
-    "We have a big table."
+    "I have a big table.",
+    "I have a small table.",
+    "We have a big table.",
+    "We have a small table."
    ],
    "answer": "We have a big table.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
@@ -9261,6 +10423,24 @@
     "veliko"
    ],
    "answer": "veliki",
+   "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
+  },
+  {
+   "points": [
+    "ec10.before"
+   ],
+   "sentence": "ec10.s65",
+   "extra": true,
+   "id": "ec10.s65.which",
+   "kind": "pickSentence",
+   "en": "We have a big table.",
+   "options": [
+    "Ima veliki stol.",
+    "Imamo veliki stol.",
+    "Ima velika stol.",
+    "Imamo velika stol."
+   ],
+   "answer": "Imamo veliki stol.",
    "explain": "Before the noun, a masculine adjective usually adds -i: novi auto. Feminine and neuter stay: nova kuća, hladno pivo."
   },
   {
@@ -9398,9 +10578,10 @@
    "kind": "meaning",
    "prompt": "Mlijeko nije svježe.",
    "options": [
-    "The milk is fresh.",
-    "The coffee is fresh.",
-    "The milk isn't fresh."
+    "The tea is fresh.",
+    "The milk isn't fresh.",
+    "The tea isn't fresh.",
+    "The milk is fresh."
    ],
    "answer": "The milk isn't fresh.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
@@ -9421,6 +10602,24 @@
     "svježa"
    ],
    "answer": "svježe",
+   "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
+  },
+  {
+   "points": [
+    "ec10.neut"
+   ],
+   "sentence": "ec10.s66",
+   "extra": true,
+   "id": "ec10.s66.which",
+   "kind": "pickSentence",
+   "en": "The milk isn't fresh.",
+   "options": [
+    "Mlijeko nije svježe.",
+    "Mlijeko je svježe.",
+    "Mlijeko nije svježo.",
+    "Mlijeko je svježo."
+   ],
+   "answer": "Mlijeko nije svježe.",
    "explain": "A noun in -o or -e is neuter, and its adjective ends in -o: Selo je staro. After č, ć, š, ž, đ, j it ends in -e: svježe."
   },
   {
@@ -9553,11 +10752,30 @@
    "kind": "meaning",
    "prompt": "Goran je visok, Ana je mala.",
    "options": [
-    "Goran is big, Ana is tall.",
+    "Goran is short, Ana is small.",
     "Goran is tall, Ana is small.",
     "Goran is small, Ana is tall."
    ],
    "answer": "Goran is tall, Ana is small.",
+   "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
+  },
+  {
+   "points": [
+    "ec10.masc",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s67",
+   "extra": true,
+   "id": "ec10.s67.which",
+   "kind": "pickSentence",
+   "en": "Goran is tall, Ana is small.",
+   "options": [
+    "Goran je visoka, Ana je mala.",
+    "Goran je visok, Ana je mala.",
+    "Goran nije visok, Ana je mala.",
+    "Goran nije visoka, Ana je mala."
+   ],
+   "answer": "Goran je visok, Ana je mala.",
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
   },
   {
@@ -9623,6 +10841,557 @@
     "Goran je visok, a Ana je mala."
    ],
    "explain": "A noun in a consonant is masculine, and after je its adjective has no ending: Stol je velik."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.meaning",
+   "kind": "meaning",
+   "prompt": "Kuća je stara, ali jako lijepa.",
+   "options": [
+    "The house is new but very small.",
+    "The house is new but very beautiful.",
+    "The house is old but very beautiful."
+   ],
+   "answer": "The house is old but very beautiful.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.pick",
+   "kind": "pickForm",
+   "prompt": "Kuća je stara, ali jako ___.",
+   "en": "The house is old but very beautiful.",
+   "options": [
+    "lijepa",
+    "lijepo",
+    "lijep"
+   ],
+   "answer": "lijepa",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.which",
+   "kind": "pickSentence",
+   "en": "The house is old but very beautiful.",
+   "options": [
+    "Kuća nije stara, ali jako lijepa.",
+    "Kuća nije stara, ali jako lijep.",
+    "Kuća je stara, ali jako lijep.",
+    "Kuća je stara, ali jako lijepa."
+   ],
+   "answer": "Kuća je stara, ali jako lijepa.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.fill",
+   "kind": "fill",
+   "prompt": "Kuća je stara, ali jako ___.",
+   "en": "The house is old but very beautiful.",
+   "hint": "lijep",
+   "answer": "lijepa",
+   "answers": [
+    "Kuća je stara, ali jako lijepa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.spot",
+   "kind": "spot",
+   "prompt": "Kuća je stara, ali jako lijep.",
+   "en": "The house is old but very beautiful.",
+   "tiles": [
+    "Kuća",
+    "je",
+    "stara",
+    "ali",
+    "jako",
+    "lijep"
+   ],
+   "answer": "lijep",
+   "answers": [
+    "Kuća je stara, ali jako lijepa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.build",
+   "kind": "build",
+   "en": "The house is old but very beautiful.",
+   "tiles": [
+    "lijep",
+    "je",
+    "Kuća",
+    "stara",
+    "ali",
+    "lijepa",
+    "jako"
+   ],
+   "answers": [
+    "Kuća je stara, ali jako lijepa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.hear",
+   "kind": "hear",
+   "tiles": [
+    "Kuća",
+    "je",
+    "jako",
+    "stara",
+    "lijepa",
+    "ali",
+    "lijep"
+   ],
+   "answers": [
+    "Kuća je stara, ali jako lijepa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.translate",
+   "kind": "translate",
+   "en": "The house is old but very beautiful.",
+   "answers": [
+    "Kuća je stara, ali jako lijepa.",
+    "Kuća je stara, ali je jako lijepa.",
+    "Kuća je stara, ali vrlo lijepa.",
+    "Kuća je stara, ali je vrlo lijepa."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s68",
+   "extra": true,
+   "note": "**ali** is *but*, always with a comma in front.",
+   "id": "ec10.s68.speak",
+   "kind": "speak",
+   "answers": [
+    "Kuća je stara ali jako lijepa"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.meaning",
+   "kind": "meaning",
+   "prompt": "Auto je nov, ali strašno spor.",
+   "options": [
+    "The car is new but awfully slow.",
+    "The car is old but awfully slow.",
+    "The car is old but awfully fast."
+   ],
+   "answer": "The car is new but awfully slow.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.pick",
+   "kind": "pickForm",
+   "prompt": "Auto je nov, ali strašno ___.",
+   "en": "The car is new but awfully slow.",
+   "options": [
+    "spora",
+    "sporo",
+    "spor"
+   ],
+   "answer": "spor",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.which",
+   "kind": "pickSentence",
+   "en": "The car is new but awfully slow.",
+   "options": [
+    "Vlak je nov, ali strašno spor.",
+    "Auto je nov, ali strašno spora.",
+    "Auto je nov, ali strašno spor.",
+    "Vlak je nov, ali strašno spora."
+   ],
+   "answer": "Auto je nov, ali strašno spor.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.fill",
+   "kind": "fill",
+   "prompt": "Auto je nov, ali strašno ___.",
+   "en": "The car is new but awfully slow.",
+   "hint": "spor",
+   "answer": "spor",
+   "answers": [
+    "Auto je nov, ali strašno spor."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.spot",
+   "kind": "spot",
+   "prompt": "Auto je nov, ali strašno spora.",
+   "en": "The car is new but awfully slow.",
+   "tiles": [
+    "Auto",
+    "je",
+    "nov",
+    "ali",
+    "strašno",
+    "spora"
+   ],
+   "answer": "spora",
+   "answers": [
+    "Auto je nov, ali strašno spor."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.build",
+   "kind": "build",
+   "en": "The car is new but awfully slow.",
+   "tiles": [
+    "spor",
+    "ali",
+    "Auto",
+    "spora",
+    "je",
+    "strašno",
+    "nov"
+   ],
+   "answers": [
+    "Auto je nov, ali strašno spor."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.hear",
+   "kind": "hear",
+   "tiles": [
+    "nov",
+    "strašno",
+    "spora",
+    "ali",
+    "je",
+    "Auto",
+    "spor"
+   ],
+   "answers": [
+    "Auto je nov, ali strašno spor."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.translate",
+   "kind": "translate",
+   "en": "The car is new but awfully slow.",
+   "answers": [
+    "Auto je nov, ali strašno spor.",
+    "Auto je nov, ali je strašno spor.",
+    "Auto je nov, ali užasno spor.",
+    "Auto je nov, ali je užasno spor.",
+    "Automobil je nov, ali strašno spor.",
+    "Automobil je nov, ali je strašno spor.",
+    "Automobil je nov, ali užasno spor.",
+    "Automobil je nov, ali je užasno spor."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.very",
+    "ec10.masc"
+   ],
+   "sentence": "ec10.s69",
+   "extra": true,
+   "id": "ec10.s69.speak",
+   "kind": "speak",
+   "answers": [
+    "Auto je nov ali strašno spor"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.meaning",
+   "kind": "meaning",
+   "prompt": "Pivo je hladno, ali kava je topla.",
+   "options": [
+    "The beer is cold, but the coffee is warm.",
+    "The beer is warm, but the coffee is cold.",
+    "The beer is warm, but the milk is cold.",
+    "The beer is cold, but the milk is warm."
+   ],
+   "answer": "The beer is cold, but the coffee is warm.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.pick",
+   "kind": "pickForm",
+   "prompt": "Pivo je ___, ali kava je topla.",
+   "en": "The beer is cold, but the coffee is warm.",
+   "options": [
+    "hladna",
+    "hladno",
+    "hladan"
+   ],
+   "answer": "hladno",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.which",
+   "kind": "pickSentence",
+   "en": "The beer is cold, but the coffee is warm.",
+   "options": [
+    "Mlijeko je hladno, ali kava je topla.",
+    "Mlijeko je hladna, ali kava je topla.",
+    "Pivo je hladna, ali kava je topla.",
+    "Pivo je hladno, ali kava je topla."
+   ],
+   "answer": "Pivo je hladno, ali kava je topla.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.fill",
+   "kind": "fill",
+   "prompt": "Pivo je ___, ali kava je topla.",
+   "en": "The beer is cold, but the coffee is warm.",
+   "hint": "hladan",
+   "answer": "hladno",
+   "answers": [
+    "Pivo je hladno, ali kava je topla."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.spot",
+   "kind": "spot",
+   "prompt": "Pivo je hladna, ali kava je topla.",
+   "en": "The beer is cold, but the coffee is warm.",
+   "tiles": [
+    "Pivo",
+    "je",
+    "hladna",
+    "ali",
+    "kava",
+    "je",
+    "topla"
+   ],
+   "answer": "hladna",
+   "answers": [
+    "Pivo je hladno, ali kava je topla."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.build",
+   "kind": "build",
+   "en": "The beer is cold, but the coffee is warm.",
+   "tiles": [
+    "je",
+    "Pivo",
+    "je",
+    "kava",
+    "hladno",
+    "topla",
+    "ali",
+    "hladna"
+   ],
+   "answers": [
+    "Pivo je hladno, ali kava je topla.",
+    "Pivo je hladno, ali je kava topla."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.hear",
+   "kind": "hear",
+   "tiles": [
+    "hladna",
+    "topla",
+    "hladno",
+    "kava",
+    "je",
+    "je",
+    "ali",
+    "Pivo"
+   ],
+   "answers": [
+    "Pivo je hladno, ali kava je topla."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.translate",
+   "kind": "translate",
+   "en": "The beer is cold, but the coffee is warm.",
+   "answers": [
+    "Pivo je hladno, ali kava je topla.",
+    "Pivo je hladno, ali je kava topla.",
+    "Pivo je hladno, a kava je topla."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec10.neut",
+    "ec10.fem"
+   ],
+   "sentence": "ec10.s70",
+   "extra": true,
+   "id": "ec10.s70.speak",
+   "kind": "speak",
+   "answers": [
+    "Pivo je hladno ali kava je topla"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
@@ -11147,6 +12916,7 @@
    "form": "obitelj",
    "lemma": "obitelj",
    "en": "family",
+   "stress": 2,
    "g": "f"
   },
   {
@@ -11231,6 +13001,7 @@
    "form": "salata",
    "lemma": "salata",
    "en": "salad, lettuce",
+   "stress": 3,
    "g": "f",
    "pic": "green-salad",
    "group": "food"
@@ -11267,6 +13038,11 @@
    "form": "daleko",
    "lemma": "dalek",
    "en": "far"
+  },
+  {
+   "form": "ali",
+   "lemma": "ali",
+   "en": "but"
   },
   {
    "form": "most",
@@ -11361,13 +13137,14 @@
  "writing": [
   {
    "id": "ec10.w1",
-   "task": "Describe a house and a room in two sentences.",
+   "task": "What's good about your home, and what isn't?",
    "hint": [
     "kuća",
     "soba",
+    "ali",
     "-a for feminine"
    ],
-   "example": "Kuća je stara. Soba je mala i lijepa.",
+   "example": "Kuća je stara, ali lijepa. Soba je mala.",
    "points": [
     "ec10.fem"
    ]
@@ -11395,7 +13172,22 @@
     "id": "ec10.story1",
     "hr": "Kuća je velika i stara.",
     "en": "The house is big and old.",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "nov",
+      "lijepa",
+      "kuća",
+      "je",
+      "stara",
+      "velika",
+      "i"
+     ],
+     "accept": [
+      "kuća je velika i stara",
+      "kuća je stara i velika"
+     ]
+    }
    },
    {
     "id": "ec10.story2",
@@ -11411,13 +13203,18 @@
      ],
      "answer": "the room",
      "explain": "Soba je jako lijepa."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec10.story3",
     "hr": "Kuća je jako jeftina.",
     "en": "The house is very cheap.",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "cheap",
+     "answer": "jeftina"
+    }
    },
    {
     "id": "ec10.story4",
@@ -11439,7 +13236,16 @@
     "id": "ec10.story5",
     "hr": "Vlak dolazi svaki dan. Točno u ponoć.",
     "en": "A train comes every day. At exactly midnight.",
-    "who": "baka"
+    "who": "baka",
+    "ending": {
+     "start": "Vlak dolazi svaki dan. Točno",
+     "answer": "u ponoć.",
+     "options": [
+      "u sobu.",
+      "u ponoć.",
+      "na stol."
+     ]
+    }
    },
    {
     "id": "ec10.story6",
@@ -11456,6 +13262,48 @@
      "explain": "He sings along with the train."
     }
    }
-  ]
+  ],
+  "scene": "ec10-scene",
+  "ending": "ec10-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Kuća je",
+     "answer": "stara",
+     "after": "."
+    },
+    {
+     "before": "Stol je",
+     "answer": "nov",
+     "after": "."
+    },
+    {
+     "before": "Soba je",
+     "answer": "lijepa",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "skupa",
+    "nov",
+    "ponoć",
+    "stara",
+    "lijepa"
+   ]
+  },
+  "order": {
+   "events": [
+    "Soba je jako lijepa!",
+    "Kuća je jako jeftina.",
+    "Vlak dolazi svaki dan.",
+    "Fleka pjeva."
+   ],
+   "shown": [
+    "Vlak dolazi svaki dan.",
+    "Soba je jako lijepa!",
+    "Fleka pjeva.",
+    "Kuća je jako jeftina."
+   ]
+  }
  }
 }

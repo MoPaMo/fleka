@@ -13,7 +13,7 @@
    "teach": [
     {
      "text": [
-      "Hello depends on the time of day:"
+      "The greeting depends on the time of day. *Good* is **dobar**, and like every adjective, it copies the word after it:"
      ],
      "table": [
       [
@@ -42,7 +42,7 @@
     },
     {
      "text": [
-      "And when you leave:"
+      "When you leave, it depends on who you're talking to. **Bok** is for friends, **Do viđenja** for everyone else:"
      ],
      "table": [
       [
@@ -84,7 +84,7 @@
    "teach": [
     {
      "text": [
-      "**ti** is for a friend, **vi** for several people, and for anyone you'd be polite to. The verb shows which:"
+      "Croatian has two words for *you*. **ti** is for one friend, and its verb ends in **-š**. **vi** is for several people, or for one person you're polite to. Its verb ends in **-te**:"
      ],
      "table": [
       [
@@ -112,7 +112,18 @@
     },
     {
      "text": [
-      "Like ja, the words ti and vi mostly stay out: **Kamo ideš?** is enough."
+      "Like ja, the words ti and vi mostly stay out, since the ending already shows them: **Kamo ideš?** is enough.",
+      "**izgledati** is *to look*. The word after it says *how* someone looks, so it takes the neuter form, as in *vozi sporo*, even if the person is **umoran**:"
+     ],
+     "table": [
+      [
+       "Izgledaš **odlično**.",
+       "You look great."
+      ],
+      [
+       "Izgledate **umorno**.",
+       "You look tired. (polite)"
+      ]
      ],
      "question": {
       "prompt": "*Kamo idete?* Who could you be asking?",
@@ -134,7 +145,7 @@
    "teach": [
     {
      "text": [
-      "You need two new forms of *to be*:"
+      "For *How are you?* you need the *you* forms of *to be*. They're **si** for a friend and **ste** to be polite:"
      ],
      "table": [
       [
@@ -185,7 +196,7 @@
    "teach": [
     {
      "text": [
-      "You already have the answer: **Zovem se** … And the question?"
+      "You know the answer, **Zovem se** … The question has the same verb with an ending for *you*, -š or -te. **kako** is *how*, so you ask: *How do you call yourself?*"
      ],
      "table": [
       [
@@ -236,7 +247,7 @@
    "teach": [
     {
      "text": [
-      "In a café, you name what you want. In which form?"
+      "In a café, you just name what you want. You leave out *I want*, but it's still the object, so it stands in the accusative:"
      ],
      "examples": [
       "ec12.s29",
@@ -256,7 +267,7 @@
     },
     {
      "text": [
-      "*Please* is **molim te** to a friend and **molim Vas** to everyone else."
+      "*Please* comes after it. It's **molim te** to a friend and **molim Vas** to everyone else."
      ],
      "question": {
       "prompt": "You order from a waiter.",
@@ -270,7 +281,7 @@
     },
     {
      "text": [
-      "The waiter brings it: **Izvolite!** You say: **Hvala!** or **Hvala lijepo!**"
+      "When you hand something over, you say **izvolite**, or **izvoli** to a friend. The other person says **Hvala!** or **Hvala lijepo!**"
      ],
      "table": [
       [
@@ -304,7 +315,7 @@
    "teach": [
     {
      "text": [
-      "Croatian has a wish for every occasion:"
+      "Croatian has a set phrase for each of these moments. Learn it as a whole:"
      ],
      "table": [
       [
@@ -340,6 +351,7 @@
   "paragraphs": [
    "Dobro jutro, dobar dan, dobra večer, laku noć. Bok among friends, do viđenja to leave politely.",
    "ti for one friend (verb -š, biti: si); vi for several people or politely (verb -te, biti: ste).",
+   "izgledati is to look. What follows says how, in the neuter form: Izgledaš umorno.",
    "Kako si? / Kako ste? Dobro, hvala. A kako si ti? Kako se zoveš? Zovem se Ivana. Drago mi je.",
    "Molim te / molim Vas is please, with what you want as the object: jednu kavu. Izvoli / izvolite is here you are."
   ],
@@ -648,6 +660,24 @@
    "hr": "Čaj i vodu, molim Vas.",
    "en": "A tea and a water, please. (polite)",
    "taps": "|čaj|i||vodu|molim vas|"
+  },
+  {
+   "id": "ec12.s45",
+   "hr": "Što pijete, kavu ili čaj?",
+   "en": "What are you drinking, coffee or tea? (polite)",
+   "taps": "što|||pijete|kavu|ili|čaj|"
+  },
+  {
+   "id": "ec12.s46",
+   "hr": "Kamo ideš, u Zagreb ili u Split?",
+   "en": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "taps": "kamo|||ideš|u|zagreb|ili|u|split|||"
+  },
+  {
+   "id": "ec12.s48",
+   "hr": "Ana je dobro, a Ivan je umoran.",
+   "en": "Ana is fine, but Ivan is tired.",
+   "taps": "|je|dobro|a||je|umoran"
   }
  ],
  "exercises": [
@@ -661,8 +691,8 @@
    "prompt": "Dobro jutro!",
    "options": [
     "Good morning!",
-    "Good evening, how are you? (polite)",
-    "Good morning, how are you? (polite)"
+    "Good night!",
+    "Good evening!"
    ],
    "answer": "Good morning!",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
@@ -682,6 +712,22 @@
     "Dobro"
    ],
    "answer": "Dobro",
+   "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
+  },
+  {
+   "points": [
+    "ec12.greet"
+   ],
+   "sentence": "ec12.s1",
+   "id": "ec12.s1.which",
+   "kind": "pickSentence",
+   "en": "Good morning!",
+   "options": [
+    "Dobro jutro!",
+    "Dobra jutro!",
+    "Dobar jutro!"
+   ],
+   "answer": "Dobro jutro!",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
   },
   {
@@ -804,7 +850,7 @@
    "options": [
     "Good evening!",
     "Hello! (during the day)",
-    "Hello, Ana! (during the day)"
+    "Goodbye!"
    ],
    "answer": "Hello! (during the day)",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
@@ -824,6 +870,23 @@
     "Dobra"
    ],
    "answer": "Dobar",
+   "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
+  },
+  {
+   "points": [
+    "ec12.greet"
+   ],
+   "sentence": "ec12.s2",
+   "id": "ec12.s2.which",
+   "kind": "pickSentence",
+   "en": "Hello! (during the day)",
+   "options": [
+    "Dobar tek!",
+    "Dobra tek!",
+    "Dobar dan!",
+    "Dobra dan!"
+   ],
+   "answer": "Dobar dan!",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
   },
   {
@@ -944,8 +1007,8 @@
    "kind": "meaning",
    "prompt": "Dobra večer!",
    "options": [
-    "Good morning, how are you? (polite)",
-    "Good evening, how are you? (polite)",
+    "Good morning!",
+    "Good night!",
     "Good evening!"
    ],
    "answer": "Good evening!",
@@ -966,6 +1029,22 @@
     "Dobro"
    ],
    "answer": "Dobra",
+   "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
+  },
+  {
+   "points": [
+    "ec12.greet"
+   ],
+   "sentence": "ec12.s3",
+   "id": "ec12.s3.which",
+   "kind": "pickSentence",
+   "en": "Good evening!",
+   "options": [
+    "Dobar večer!",
+    "Dobro večer!",
+    "Dobra večer!"
+   ],
+   "answer": "Dobra večer!",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
   },
   {
@@ -1087,7 +1166,7 @@
    "prompt": "Dobar dan, Ana!",
    "options": [
     "Hello, Ana! (during the day)",
-    "Hello! (during the day)",
+    "Goodbye, Ana!",
     "Good evening, Ana!"
    ],
    "answer": "Hello, Ana! (during the day)",
@@ -1181,7 +1260,7 @@
    "options": [
     "Hi, Ana!",
     "Thanks, Ana!",
-    "Hi, Ivana!"
+    "Good night, Ana!"
    ],
    "answer": "Hi, Ana!",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
@@ -1279,9 +1358,8 @@
    "kind": "meaning",
    "prompt": "Do viđenja!",
    "options": [
-    "See you!",
-    "Goodbye!",
-    "You're waiting for the train. (polite)"
+    "Welcome!",
+    "Goodbye!"
    ],
    "answer": "Goodbye!",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
@@ -1378,7 +1456,7 @@
    "prompt": "Laku noć!",
    "options": [
     "Good evening!",
-    "Have a good trip!",
+    "Good morning!",
     "Good night!"
    ],
    "answer": "Good night!",
@@ -1473,11 +1551,29 @@
    "kind": "meaning",
    "prompt": "Vidimo se sutra!",
    "options": [
-    "Bye, see you on Saturday!",
+    "See you on Saturday!",
     "See you tomorrow!",
-    "Bye, see you on Friday!"
+    "See you today!"
    ],
    "answer": "See you tomorrow!",
+   "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
+  },
+  {
+   "points": [
+    "ec12.greet"
+   ],
+   "sentence": "ec12.s7",
+   "bite": 2,
+   "id": "ec12.s7.which",
+   "kind": "pickSentence",
+   "en": "See you tomorrow!",
+   "options": [
+    "Vidi se sutra!",
+    "Vidi me sutra!",
+    "Vidimo me sutra!",
+    "Vidimo se sutra!"
+   ],
+   "answer": "Vidimo se sutra!",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
   },
   {
@@ -1498,6 +1594,7 @@
    ],
    "answers": [
     "Vidimo se sutra!",
+    "Do sutra!",
     "Sutra se vidimo!"
    ],
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
@@ -1533,6 +1630,7 @@
    "en": "See you tomorrow!",
    "answers": [
     "Vidimo se sutra!",
+    "Do sutra!",
     "Sutra se vidimo!",
     "Mi se vidimo sutra!"
    ],
@@ -1573,8 +1671,9 @@
    "kind": "meaning",
    "prompt": "Čekaš vlak.",
    "options": [
-    "You're waiting for the train. (polite)",
     "You're looking for the train. (to a friend)",
+    "You're waiting for the train. (polite)",
+    "You're looking for the train. (polite)",
     "You're waiting for the train. (to a friend)"
    ],
    "answer": "You're waiting for the train. (to a friend)",
@@ -1595,6 +1694,23 @@
     "Čekate"
    ],
    "answer": "Čekaš",
+   "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s10",
+   "id": "ec12.s10.which",
+   "kind": "pickSentence",
+   "en": "You're waiting for the train. (to a friend)",
+   "options": [
+    "Čekaš autobus.",
+    "Čekaš vlak.",
+    "Čekate autobus.",
+    "Čekate vlak."
+   ],
+   "answer": "Čekaš vlak.",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
   },
   {
@@ -1718,7 +1834,7 @@
    "options": [
     "You're listening to the train. (polite)",
     "You're waiting for the train. (polite)",
-    "You're waiting for the train. (to a friend)"
+    "You're looking for the train. (polite)"
    ],
    "answer": "You're waiting for the train. (polite)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -1738,6 +1854,23 @@
     "Čekate"
    ],
    "answer": "Čekate",
+   "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s11",
+   "id": "ec12.s11.which",
+   "kind": "pickSentence",
+   "en": "You're waiting for the train. (polite)",
+   "options": [
+    "Čekate autobus.",
+    "Čekaš autobus.",
+    "Čekate vlak.",
+    "Čekaš vlak."
+   ],
+   "answer": "Čekate vlak.",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
   },
   {
@@ -1860,7 +1993,7 @@
    "prompt": "Kamo idete?",
    "options": [
     "Where are you going? (polite)",
-    "Here you are. (polite)",
+    "Where are we going?",
     "Where are you going? (to a friend)"
    ],
    "answer": "Where are you going? (polite)",
@@ -1881,6 +2014,23 @@
     "idete"
    ],
    "answer": "idete",
+   "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s13",
+   "id": "ec12.s13.which",
+   "kind": "pickSentence",
+   "en": "Where are you going? (polite)",
+   "options": [
+    "Kamo ideš?",
+    "Kamo idete?",
+    "Što idete?",
+    "Što ideš?"
+   ],
+   "answer": "Kamo idete?",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
   },
   {
@@ -2003,9 +2153,10 @@
    "kind": "meaning",
    "prompt": "Što radite?",
    "options": [
+    "What are you drinking? (polite)",
     "What are you doing? (polite)",
     "What are you doing? (to a friend)",
-    "What are you drinking? (polite)"
+    "What are you drinking? (to a friend)"
    ],
    "answer": "What are you doing? (polite)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -2041,6 +2192,22 @@
     "radi"
    ],
    "answer": "radite",
+   "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s38",
+   "id": "ec12.s38.which",
+   "kind": "pickSentence",
+   "en": "What are you doing? (polite)",
+   "options": [
+    "Što radi?",
+    "Što radite?",
+    "Što radiš?"
+   ],
+   "answer": "Što radite?",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
   },
   {
@@ -2162,11 +2329,28 @@
    "kind": "meaning",
    "prompt": "Što pijete?",
    "options": [
-    "You're waiting for the train. (polite)",
+    "What are you doing? (polite)",
+    "What are you doing? (to a friend)",
     "What are you drinking? (polite)",
-    "You're listening to the train. (polite)"
+    "What are you drinking? (to a friend)"
    ],
    "answer": "What are you drinking? (polite)",
+   "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s15",
+   "id": "ec12.s15.which",
+   "kind": "pickSentence",
+   "en": "What are you drinking? (polite)",
+   "options": [
+    "Što pijete?",
+    "Što pijemo?",
+    "Što piješ?"
+   ],
+   "answer": "Što pijete?",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
   },
   {
@@ -2290,8 +2474,8 @@
    "prompt": "Izgledaš odlično.",
    "options": [
     "You look great. (to a friend)",
-    "You like coffee. (to a friend)",
-    "You like juice. (to a friend)"
+    "You look tired. (to a friend)",
+    "You like coffee. (to a friend)"
    ],
    "answer": "You look great. (to a friend)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -2311,6 +2495,23 @@
     "Izgleda"
    ],
    "answer": "Izgledaš",
+   "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s17",
+   "id": "ec12.s17.which",
+   "kind": "pickSentence",
+   "en": "You look great. (to a friend)",
+   "options": [
+    "Izgledaš odlično.",
+    "Izgledaš odličan.",
+    "Izgledate odličan.",
+    "Izgledate odlično."
+   ],
+   "answer": "Izgledaš odlično.",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
   },
   {
@@ -2428,13 +2629,15 @@
     "ec12.ti-vi"
    ],
    "sentence": "ec12.s18",
+   "note": "After **izgledati**, say *how* someone looks: **umorno**, not **umoran**.",
    "id": "ec12.s18.meaning",
    "kind": "meaning",
    "prompt": "Izgledate umorno.",
    "options": [
+    "You look great. (to a friend)",
+    "You look great. (polite)",
     "You look tired. (to a friend)",
-    "You look tired. (polite)",
-    "How are you? (polite)"
+    "You look tired. (polite)"
    ],
    "answer": "You look tired. (polite)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -2444,6 +2647,25 @@
     "ec12.ti-vi"
    ],
    "sentence": "ec12.s18",
+   "note": "After **izgledati**, say *how* someone looks: **umorno**, not **umoran**.",
+   "id": "ec12.s18.which",
+   "kind": "pickSentence",
+   "en": "You look tired. (polite)",
+   "options": [
+    "Izgledate umorno.",
+    "Izgledate umoran.",
+    "Izgleda umorno.",
+    "Izgleda umoran."
+   ],
+   "answer": "Izgledate umorno.",
+   "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s18",
+   "note": "After **izgledati**, say *how* someone looks: **umorno**, not **umoran**.",
    "id": "ec12.s18.build",
    "kind": "build",
    "en": "You look tired. (polite)",
@@ -2463,6 +2685,7 @@
     "ec12.ti-vi"
    ],
    "sentence": "ec12.s18",
+   "note": "After **izgledati**, say *how* someone looks: **umorno**, not **umoran**.",
    "id": "ec12.s18.hear",
    "kind": "hear",
    "tiles": [
@@ -2481,6 +2704,7 @@
     "ec12.ti-vi"
    ],
    "sentence": "ec12.s18",
+   "note": "After **izgledati**, say *how* someone looks: **umorno**, not **umoran**.",
    "id": "ec12.s18.translate",
    "kind": "translate",
    "en": "You look tired. (polite)",
@@ -2495,6 +2719,7 @@
     "ec12.ti-vi"
    ],
    "sentence": "ec12.s18",
+   "note": "After **izgledati**, say *how* someone looks: **umorno**, not **umoran**.",
    "id": "ec12.s18.listen",
    "kind": "listen",
    "answers": [
@@ -2507,6 +2732,7 @@
     "ec12.ti-vi"
    ],
    "sentence": "ec12.s18",
+   "note": "After **izgledati**, say *how* someone looks: **umorno**, not **umoran**.",
    "id": "ec12.s18.speak",
    "kind": "speak",
    "answers": [
@@ -2523,9 +2749,10 @@
    "kind": "meaning",
    "prompt": "Kako si?",
    "options": [
-    "You're waiting for the train. (to a friend)",
-    "How are you? (to a friend)",
-    "You're looking for the train. (to a friend)"
+    "And how are you? (to a friend)",
+    "How are you? (polite)",
+    "And how are you? (polite)",
+    "How are you? (to a friend)"
    ],
    "answer": "How are you? (to a friend)",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
@@ -2562,6 +2789,23 @@
     "je"
    ],
    "answer": "si",
+   "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s19",
+   "id": "ec12.s19.which",
+   "kind": "pickSentence",
+   "en": "How are you? (to a friend)",
+   "options": [
+    "Kako ste?",
+    "Što si?",
+    "Što ste?",
+    "Kako si?"
+   ],
+   "answer": "Kako si?",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
   },
   {
@@ -2681,9 +2925,10 @@
    "kind": "meaning",
    "prompt": "Kako ste?",
    "options": [
-    "How are you? (to a friend)",
-    "Good morning, how are you? (polite)",
-    "How are you? (polite)"
+    "Where are you? (to a friend)",
+    "How are you? (polite)",
+    "Where are you? (polite)",
+    "How are you? (to a friend)"
    ],
    "answer": "How are you? (polite)",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
@@ -2703,6 +2948,23 @@
     "si"
    ],
    "answer": "ste",
+   "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s20",
+   "id": "ec12.s20.which",
+   "kind": "pickSentence",
+   "en": "How are you? (polite)",
+   "options": [
+    "Kako si?",
+    "Što si?",
+    "Kako ste?",
+    "Što ste?"
+   ],
+   "answer": "Kako ste?",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
   },
   {
@@ -2822,11 +3084,28 @@
    "kind": "meaning",
    "prompt": "Dobro, hvala.",
    "options": [
-    "I'm fine.",
+    "Good night.",
     "Fine, thanks.",
-    "She's fine."
+    "Good evening."
    ],
    "answer": "Fine, thanks.",
+   "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s21",
+   "id": "ec12.s21.which",
+   "kind": "pickSentence",
+   "en": "Fine, thanks.",
+   "options": [
+    "Dobar, molim.",
+    "Dobar, hvala.",
+    "Dobro, molim.",
+    "Dobro, hvala."
+   ],
+   "answer": "Dobro, hvala.",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
   },
   {
@@ -2915,10 +3194,28 @@
    "prompt": "A kako si ti?",
    "options": [
     "And how is she?",
-    "And how are you? (to a friend)",
-    "How are you? (to a friend)"
+    "How are you? (to a friend)",
+    "How is she?",
+    "And how are you? (to a friend)"
    ],
    "answer": "And how are you? (to a friend)",
+   "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s22",
+   "id": "ec12.s22.which",
+   "kind": "pickSentence",
+   "en": "And how are you? (to a friend)",
+   "options": [
+    "A kako si ti?",
+    "A što je ti?",
+    "A što si ti?",
+    "A kako je ti?"
+   ],
+   "answer": "A kako si ti?",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
   },
   {
@@ -3013,8 +3310,9 @@
    "prompt": "Kako je Ana?",
    "options": [
     "How is Ana?",
-    "How are you, Ana?",
-    "Where is Ana?"
+    "Where are you, Ana?",
+    "Where is Ana?",
+    "How are you, Ana?"
    ],
    "answer": "How is Ana?",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
@@ -3034,6 +3332,23 @@
    ],
    "answer": "Dobro je.",
    "explain": "She's fine: je for she."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s23",
+   "id": "ec12.s23.which",
+   "kind": "pickSentence",
+   "en": "How is Ana?",
+   "options": [
+    "Što je Ana?",
+    "Kako je Ana?",
+    "Što sam Ana?",
+    "Kako sam Ana?"
+   ],
+   "answer": "Kako je Ana?",
+   "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
   },
   {
    "points": [
@@ -3122,9 +3437,27 @@
    "options": [
     "I'm tired.",
     "She's tired.",
+    "I'm fine.",
     "She's fine."
    ],
    "answer": "She's fine.",
+   "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s24",
+   "id": "ec12.s24.which",
+   "kind": "pickSentence",
+   "en": "She's fine.",
+   "options": [
+    "Dobro je.",
+    "Dobro nije.",
+    "Dobar je.",
+    "Dobar nije."
+   ],
+   "answer": "Dobro je.",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
   },
   {
@@ -3212,6 +3545,7 @@
    "kind": "meaning",
    "prompt": "Kako se zoveš?",
    "options": [
+    "How are you? (polite)",
     "What's your name? (polite)",
     "How are you? (to a friend)",
     "What's your name? (to a friend)"
@@ -3250,6 +3584,23 @@
     "zoveš"
    ],
    "answer": "zoveš",
+   "explain": "Kako se zoveš? to a friend, Kako se zovete? politely. Then: Drago mi je."
+  },
+  {
+   "points": [
+    "ec12.name"
+   ],
+   "sentence": "ec12.s25",
+   "id": "ec12.s25.which",
+   "kind": "pickSentence",
+   "en": "What's your name? (to a friend)",
+   "options": [
+    "Što se zovete?",
+    "Kako se zoveš?",
+    "Što se zoveš?",
+    "Kako se zovete?"
+   ],
+   "answer": "Kako se zoveš?",
    "explain": "Kako se zoveš? to a friend, Kako se zovete? politely. Then: Drago mi je."
   },
   {
@@ -3379,7 +3730,8 @@
    "options": [
     "What's your name? (to a friend)",
     "What's your name? (polite)",
-    "My name is Ivana."
+    "How are you? (to a friend)",
+    "How are you? (polite)"
    ],
    "answer": "What's your name? (polite)",
    "explain": "Kako se zoveš? to a friend, Kako se zovete? politely. Then: Drago mi je."
@@ -3399,6 +3751,23 @@
     "zovem"
    ],
    "answer": "zovete",
+   "explain": "Kako se zoveš? to a friend, Kako se zovete? politely. Then: Drago mi je."
+  },
+  {
+   "points": [
+    "ec12.name"
+   ],
+   "sentence": "ec12.s26",
+   "id": "ec12.s26.which",
+   "kind": "pickSentence",
+   "en": "What's your name? (polite)",
+   "options": [
+    "Što se zoveš?",
+    "Što se zovete?",
+    "Kako se zovete?",
+    "Kako se zoveš?"
+   ],
+   "answer": "Kako se zovete?",
    "explain": "Kako se zoveš? to a friend, Kako se zovete? politely. Then: Drago mi je."
   },
   {
@@ -3527,7 +3896,7 @@
    "prompt": "Zovem se Ivana.",
    "options": [
     "My name is Ivana.",
-    "My name is Ana.",
+    "Her name is Ivana.",
     "I'm calling Ivana."
    ],
    "answer": "My name is Ivana.",
@@ -3547,6 +3916,23 @@
     "Ivana"
    ],
    "answer": "Ivana",
+   "explain": "Kako se zoveš? to a friend, Kako se zovete? politely. Then: Drago mi je."
+  },
+  {
+   "points": [
+    "ec12.name"
+   ],
+   "sentence": "ec12.s27",
+   "id": "ec12.s27.which",
+   "kind": "pickSentence",
+   "en": "My name is Ivana.",
+   "options": [
+    "Zovem se Ivana.",
+    "Zovem se Ivanu.",
+    "Vraćam se Ivana.",
+    "Vraćam se Ivanu."
+   ],
+   "answer": "Zovem se Ivana.",
    "explain": "Kako se zoveš? to a friend, Kako se zovete? politely. Then: Drago mi je."
   },
   {
@@ -3677,11 +4063,27 @@
    "kind": "meaning",
    "prompt": "Drago mi je.",
    "options": [
-    "What are you doing? (polite)",
+    "See you.",
     "Nice to meet you.",
     "Enjoy your meal."
    ],
    "answer": "Nice to meet you.",
+   "explain": "Kako se zoveš? to a friend, Kako se zovete? politely. Then: Drago mi je."
+  },
+  {
+   "points": [
+    "ec12.name"
+   ],
+   "sentence": "ec12.s35",
+   "id": "ec12.s35.which",
+   "kind": "pickSentence",
+   "en": "Nice to meet you.",
+   "options": [
+    "Drago mi nije.",
+    "Drago mi sam.",
+    "Drago mi je."
+   ],
+   "answer": "Drago mi je.",
    "explain": "Kako se zoveš? to a friend, Kako se zovete? politely. Then: Drago mi je."
   },
   {
@@ -3769,9 +4171,10 @@
    "kind": "meaning",
    "prompt": "Jednu kavu, molim Vas.",
    "options": [
-    "A coffee, please. (to a friend)",
-    "A juice, please. (to a friend)",
-    "A coffee, please. (polite)"
+    "A beer, please. (to a friend)",
+    "A coffee, please. (polite)",
+    "A beer, please. (polite)",
+    "A coffee, please. (to a friend)"
    ],
    "answer": "A coffee, please. (polite)",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
@@ -3791,6 +4194,23 @@
     "Jedan"
    ],
    "answer": "Jednu",
+   "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
+  },
+  {
+   "points": [
+    "ec12.please"
+   ],
+   "sentence": "ec12.s29",
+   "id": "ec12.s29.which",
+   "kind": "pickSentence",
+   "en": "A coffee, please. (polite)",
+   "options": [
+    "Jedna vodu, molim Vas.",
+    "Jedna kavu, molim Vas.",
+    "Jednu kavu, molim Vas.",
+    "Jednu vodu, molim Vas."
+   ],
+   "answer": "Jednu kavu, molim Vas.",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
   },
   {
@@ -3928,9 +4348,10 @@
    "kind": "meaning",
    "prompt": "Čašu vode, molim te.",
    "options": [
+    "A glass of milk, please. (to a friend)",
     "A glass of water, please. (to a friend)",
     "A glass of water, please. (polite)",
-    "A glass of tea, please. (polite)"
+    "A glass of milk, please. (polite)"
    ],
    "answer": "A glass of water, please. (to a friend)",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
@@ -3950,6 +4371,24 @@
     "Čašu"
    ],
    "answer": "Čašu",
+   "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
+  },
+  {
+   "points": [
+    "ec12.please"
+   ],
+   "sentence": "ec12.s30",
+   "note": "**vode** is *of water*. You'll meet that form in EC 20.",
+   "id": "ec12.s30.which",
+   "kind": "pickSentence",
+   "en": "A glass of water, please. (to a friend)",
+   "options": [
+    "Čaša voda, molim te.",
+    "Čašu voda, molim te.",
+    "Čaša vode, molim te.",
+    "Čašu vode, molim te."
+   ],
+   "answer": "Čašu vode, molim te.",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
   },
   {
@@ -4048,7 +4487,11 @@
     "Čašu vode, molim te.",
     "Čašu vode, molim.",
     "Molim te čašu vode.",
-    "Molim čašu vode."
+    "Molim čašu vode.",
+    "Jednu čašu vode, molim te.",
+    "Jednu čašu vode, molim.",
+    "Molim te jednu čašu vode.",
+    "Molim jednu čašu vode."
    ],
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
   },
@@ -4087,9 +4530,10 @@
    "kind": "meaning",
    "prompt": "Kartu za Split, molim Vas.",
    "options": [
+    "A ticket from Split, please. (to a friend)",
     "A ticket to Split, please. (polite)",
-    "A ticket to Zagreb, please. (polite)",
-    "The train to Split, please. (polite)"
+    "A ticket to Split, please. (to a friend)",
+    "A ticket from Split, please. (polite)"
    ],
    "answer": "A ticket to Split, please. (polite)",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
@@ -4186,7 +4630,13 @@
     "Kartu za Split, molim.",
     "Jednu kartu za Split, molim.",
     "Molim Vas kartu za Split.",
-    "Molim Vas jednu kartu za Split."
+    "Molim Vas jednu kartu za Split.",
+    "Kartu do Splita, molim Vas.",
+    "Jednu kartu do Splita, molim Vas.",
+    "Kartu do Splita, molim.",
+    "Jednu kartu do Splita, molim.",
+    "Molim Vas kartu do Splita.",
+    "Molim Vas jednu kartu do Splita."
    ],
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
   },
@@ -4223,9 +4673,10 @@
    "kind": "meaning",
    "prompt": "Pivo, molim Vas.",
    "options": [
+    "A milk, please. (polite)",
     "A beer, please. (polite)",
     "A beer, please. (to a friend)",
-    "A milk, please. (polite)"
+    "A milk, please. (to a friend)"
    ],
    "answer": "A beer, please. (polite)",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
@@ -4330,6 +4781,7 @@
    "options": [
     "Thank you. (polite)",
     "Here you are. (to a friend)",
+    "Thank you. (to a friend)",
     "Here you are. (polite)"
    ],
    "answer": "Here you are. (polite)",
@@ -4387,7 +4839,7 @@
    "options": [
     "Thanks!",
     "Here you are. (to a friend)",
-    "How are you? (to a friend)"
+    "Here you are. (polite)"
    ],
    "answer": "Here you are. (to a friend)",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
@@ -4442,11 +4894,29 @@
    "kind": "meaning",
    "prompt": "Hvala lijepo!",
    "options": [
-    "A glass of wine, please. (to a friend)",
-    "A glass of water, please. (to a friend)",
+    "Here you are!",
+    "Very nice!",
     "Thank you very much!"
    ],
    "answer": "Thank you very much!",
+   "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
+  },
+  {
+   "points": [
+    "ec12.please"
+   ],
+   "sentence": "ec12.s34",
+   "bite": 2,
+   "id": "ec12.s34.which",
+   "kind": "pickSentence",
+   "en": "Thank you very much!",
+   "options": [
+    "Hvala lijepo!",
+    "Molim lijepo!",
+    "Molim lijep!",
+    "Hvala lijep!"
+   ],
+   "answer": "Hvala lijepo!",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
   },
   {
@@ -4548,10 +5018,27 @@
    "prompt": "Dobar tek!",
    "options": [
     "Enjoy your meal!",
-    "What's your name? (to a friend)",
+    "Have a good trip!",
     "Good day!"
    ],
    "answer": "Enjoy your meal!",
+   "explain": "Dobar tek! before a meal, Sretan put! before a trip, Dobro došli! as a welcome."
+  },
+  {
+   "points": [
+    "ec12.wishes"
+   ],
+   "sentence": "ec12.s8",
+   "id": "ec12.s8.which",
+   "kind": "pickSentence",
+   "en": "Enjoy your meal!",
+   "options": [
+    "Dobar tek!",
+    "Dobra tek!",
+    "Dobar dan!",
+    "Dobra dan!"
+   ],
+   "answer": "Dobar tek!",
    "explain": "Dobar tek! before a meal, Sretan put! before a trip, Dobro došli! as a welcome."
   },
   {
@@ -4638,10 +5125,26 @@
    "prompt": "Sretan put!",
    "options": [
     "Have a good trip!",
-    "Good morning!",
+    "Good night!",
     "Enjoy your meal!"
    ],
    "answer": "Have a good trip!",
+   "explain": "Dobar tek! before a meal, Sretan put! before a trip, Dobro došli! as a welcome."
+  },
+  {
+   "points": [
+    "ec12.wishes"
+   ],
+   "sentence": "ec12.s9",
+   "id": "ec12.s9.which",
+   "kind": "pickSentence",
+   "en": "Have a good trip!",
+   "options": [
+    "Sretan put!",
+    "Sretna put!",
+    "Tužan put!"
+   ],
+   "answer": "Sretan put!",
    "explain": "Dobar tek! before a meal, Sretan put! before a trip, Dobro došli! as a welcome."
   },
   {
@@ -4729,8 +5232,7 @@
    "kind": "meaning",
    "prompt": "Dobro došli!",
    "options": [
-    "Bye, see you on Saturday!",
-    "Bye, see you on Friday!",
+    "Goodbye!",
     "Welcome!"
    ],
    "answer": "Welcome!",
@@ -4823,7 +5325,8 @@
    "options": [
     "Welcome to Croatia!",
     "Welcome to Zagreb!",
-    "Goodbye, Croatia!"
+    "Goodbye, Croatia!",
+    "Goodbye, Zagreb!"
    ],
    "answer": "Welcome to Croatia!",
    "explain": "Dobar tek! before a meal, Sretan put! before a trip, Dobro došli! as a welcome."
@@ -4842,6 +5345,23 @@
     "Hrvatsku"
    ],
    "answer": "Hrvatsku",
+   "explain": "Dobar tek! before a meal, Sretan put! before a trip, Dobro došli! as a welcome."
+  },
+  {
+   "points": [
+    "ec12.wishes"
+   ],
+   "sentence": "ec12.s36",
+   "id": "ec12.s36.which",
+   "kind": "pickSentence",
+   "en": "Welcome to Croatia!",
+   "options": [
+    "Dobar došli u Hrvatsku!",
+    "Dobar došli u Hrvatska!",
+    "Dobro došli u Hrvatsku!",
+    "Dobro došli u Hrvatska!"
+   ],
+   "answer": "Dobro došli u Hrvatsku!",
    "explain": "Dobar tek! before a meal, Sretan put! before a trip, Dobro došli! as a welcome."
   },
   {
@@ -4970,8 +5490,9 @@
    "prompt": "Kamo ideš?",
    "options": [
     "Where are you going? (to a friend)",
-    "You like juice. (to a friend)",
-    "You like coffee. (to a friend)"
+    "Where are you? (to a friend)",
+    "Where are you? (polite)",
+    "Where are you going? (polite)"
    ],
    "answer": "Where are you going? (to a friend)",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
@@ -4992,6 +5513,24 @@
     "ide"
    ],
    "answer": "ideš",
+   "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s12",
+   "extra": true,
+   "id": "ec12.s12.which",
+   "kind": "pickSentence",
+   "en": "Where are you going? (to a friend)",
+   "options": [
+    "Kamo idete?",
+    "Kamo ideš?",
+    "Što ideš?",
+    "Što idete?"
+   ],
+   "answer": "Kamo ideš?",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
   },
   {
@@ -5123,10 +5662,27 @@
    "prompt": "Što radiš?",
    "options": [
     "What are you doing? (to a friend)",
-    "You're waiting for the train. (to a friend)",
-    "You're looking for the train. (to a friend)"
+    "What are you doing? (polite)",
+    "What is he doing?"
    ],
    "answer": "What are you doing? (to a friend)",
+   "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s14",
+   "extra": true,
+   "id": "ec12.s14.which",
+   "kind": "pickSentence",
+   "en": "What are you doing? (to a friend)",
+   "options": [
+    "Što radi?",
+    "Što trebaš?",
+    "Što radiš?"
+   ],
+   "answer": "Što radiš?",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
   },
   {
@@ -5222,11 +5778,29 @@
    "kind": "meaning",
    "prompt": "Voliš kavu.",
    "options": [
-    "I like wine.",
+    "You like coffee. (polite)",
     "You like coffee. (to a friend)",
     "I like coffee."
    ],
    "answer": "You like coffee. (to a friend)",
+   "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s16",
+   "extra": true,
+   "id": "ec12.s16.which",
+   "kind": "pickSentence",
+   "en": "You like coffee. (to a friend)",
+   "options": [
+    "Voli kavu.",
+    "Voli vodu.",
+    "Voliš kavu.",
+    "Voliš vodu."
+   ],
+   "answer": "Voliš kavu.",
    "explain": "To a friend, the verb ends in -š: čekaš. To several people, or politely, in -te: čekate."
   },
   {
@@ -5319,11 +5893,29 @@
    "kind": "meaning",
    "prompt": "Ne znam.",
    "options": [
-    "A glass of water, please. (to a friend)",
-    "I know.",
-    "I don't know."
+    "I don't want to.",
+    "I don't know.",
+    "I want to.",
+    "I know."
    ],
    "answer": "I don't know.",
+   "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s28",
+   "extra": true,
+   "id": "ec12.s28.which",
+   "kind": "pickSentence",
+   "en": "I don't know.",
+   "options": [
+    "Ne znam.",
+    "Ne spavam.",
+    "Ne zna."
+   ],
+   "answer": "Ne znam.",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
   },
   {
@@ -5417,11 +6009,31 @@
    "kind": "meaning",
    "prompt": "Dobro jutro, kako ste?",
    "options": [
-    "Good morning, how are you? (polite)",
     "Good evening, how are you? (polite)",
-    "How are you? (polite)"
+    "Good evening, how are you? (to a friend)",
+    "Good morning, how are you? (polite)",
+    "Good morning, how are you? (to a friend)"
    ],
    "answer": "Good morning, how are you? (polite)",
+   "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
+  },
+  {
+   "points": [
+    "ec12.kako",
+    "ec12.greet"
+   ],
+   "sentence": "ec12.s41",
+   "extra": true,
+   "id": "ec12.s41.which",
+   "kind": "pickSentence",
+   "en": "Good morning, how are you? (polite)",
+   "options": [
+    "Dobar jutro, kako ste?",
+    "Dobro jutro, kako ste?",
+    "Dobar jutro, što ste?",
+    "Dobro jutro, što ste?"
+   ],
+   "answer": "Dobro jutro, kako ste?",
    "explain": "Kako si? to a friend, Kako ste? politely. The answer: Dobro, hvala."
   },
   {
@@ -5522,10 +6134,29 @@
    "prompt": "Bok, vidimo se u petak!",
    "options": [
     "Bye, see you on Saturday!",
-    "See you tomorrow!",
+    "Bye, see you on Wednesday!",
     "Bye, see you on Friday!"
    ],
    "answer": "Bye, see you on Friday!",
+   "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
+  },
+  {
+   "points": [
+    "ec12.greet"
+   ],
+   "sentence": "ec12.s42",
+   "bite": 2,
+   "extra": true,
+   "id": "ec12.s42.which",
+   "kind": "pickSentence",
+   "en": "Bye, see you on Friday!",
+   "options": [
+    "Bok, vidimo se u petak!",
+    "Bok, vidi se u petak!",
+    "Bok, vidimo me u petak!",
+    "Bok, vidi me u petak!"
+   ],
+   "answer": "Bok, vidimo se u petak!",
    "explain": "Dobro jutro, dobar dan, dobra večer, laku noć. Among friends bok, politely do viđenja."
   },
   {
@@ -5626,7 +6257,7 @@
    "kind": "meaning",
    "prompt": "Kako se zove pas?",
    "options": [
-    "What's your name? (polite)",
+    "Where is the dog?",
     "What's the dog's name?",
     "How is the dog?"
    ],
@@ -5649,6 +6280,24 @@
    ],
    "answer": "Fleka.",
    "explain": "zvati se keeps the dictionary form."
+  },
+  {
+   "points": [
+    "ec12.name"
+   ],
+   "sentence": "ec12.s43",
+   "extra": true,
+   "id": "ec12.s43.which",
+   "kind": "pickSentence",
+   "en": "What's the dog's name?",
+   "options": [
+    "Što se zove pas?",
+    "Kako se zovem pas?",
+    "Što se zovem pas?",
+    "Kako se zove pas?"
+   ],
+   "answer": "Kako se zove pas?",
+   "explain": "Kako se zoveš? to a friend, Kako se zovete? politely. Then: Drago mi je."
   },
   {
    "points": [
@@ -5741,11 +6390,29 @@
    "kind": "meaning",
    "prompt": "Čaj i vodu, molim Vas.",
    "options": [
-    "A coffee and a water, please. (polite)",
     "A tea and a water, please. (polite)",
-    "A tea and a beer, please. (polite)"
+    "A coffee and a beer, please. (polite)",
+    "A tea and a beer, please. (polite)",
+    "A coffee and a water, please. (polite)"
    ],
    "answer": "A tea and a water, please. (polite)",
+   "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
+  },
+  {
+   "points": [
+    "ec12.please"
+   ],
+   "sentence": "ec12.s44",
+   "extra": true,
+   "id": "ec12.s44.which",
+   "kind": "pickSentence",
+   "en": "A tea and a water, please. (polite)",
+   "options": [
+    "Čaj i voda, molim Vas.",
+    "Čaj i kavu, molim Vas.",
+    "Čaj i vodu, molim Vas."
+   ],
+   "answer": "Čaj i vodu, molim Vas.",
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
   },
   {
@@ -5840,6 +6507,550 @@
     "Čaj i vodu molim Vas"
    ],
    "explain": "What you want is the object: Jednu kavu, molim Vas. Here you are is izvolite, to a friend izvoli."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.meaning",
+   "kind": "meaning",
+   "prompt": "Što pijete, kavu ili čaj?",
+   "options": [
+    "What are you drinking, coffee or tea? (polite)",
+    "What are you drinking, wine or tea? (polite)",
+    "What are you drinking, beer or wine? (polite)"
+   ],
+   "answer": "What are you drinking, coffee or tea? (polite)",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.pick",
+   "kind": "pickForm",
+   "prompt": "Što ___, kavu ili čaj?",
+   "en": "What are you drinking, coffee or tea? (polite)",
+   "options": [
+    "pijete",
+    "pije",
+    "piješ"
+   ],
+   "answer": "pijete",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.which",
+   "kind": "pickSentence",
+   "en": "What are you drinking, coffee or tea? (polite)",
+   "options": [
+    "Što piješ, vodu ili čaj?",
+    "Što pijete, vodu ili čaj?",
+    "Što pijete, kavu ili čaj?",
+    "Što piješ, kavu ili čaj?"
+   ],
+   "answer": "Što pijete, kavu ili čaj?",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.fill",
+   "kind": "fill",
+   "prompt": "Što ___, kavu ili čaj?",
+   "en": "What are you drinking, coffee or tea? (polite)",
+   "hint": "piti (pije)",
+   "answer": "pijete",
+   "answers": [
+    "Što pijete, kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.spot",
+   "kind": "spot",
+   "prompt": "Što piješ, kavu ili čaj?",
+   "en": "What are you drinking, coffee or tea? (polite)",
+   "tiles": [
+    "Što",
+    "piješ",
+    "kavu",
+    "ili",
+    "čaj"
+   ],
+   "answer": "piješ",
+   "answers": [
+    "Što pijete, kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.build",
+   "kind": "build",
+   "en": "What are you drinking, coffee or tea? (polite)",
+   "tiles": [
+    "ili",
+    "pijete",
+    "piješ",
+    "kavu",
+    "Što",
+    "čaj"
+   ],
+   "answers": [
+    "Što pijete, kavu ili čaj?",
+    "Što pijete, čaj ili kavu?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.hear",
+   "kind": "hear",
+   "tiles": [
+    "čaj",
+    "ili",
+    "Što",
+    "kavu",
+    "pijete",
+    "piješ"
+   ],
+   "answers": [
+    "Što pijete, kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.translate",
+   "kind": "translate",
+   "en": "What are you drinking, coffee or tea? (polite)",
+   "answers": [
+    "Što pijete, kavu ili čaj?",
+    "Što pijete, čaj ili kavu?",
+    "Što Vi pijete, kavu ili čaj?",
+    "Šta pijete, kavu ili čaj?",
+    "Šta pijete, čaj ili kavu?",
+    "Šta Vi pijete, kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.listen",
+   "kind": "listen",
+   "answers": [
+    "Što pijete, kavu ili čaj?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s45",
+   "extra": true,
+   "note": "**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**",
+   "id": "ec12.s45.speak",
+   "kind": "speak",
+   "answers": [
+    "Što pijete kavu ili čaj"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.meaning",
+   "kind": "meaning",
+   "prompt": "Kamo ideš, u Zagreb ili u Split?",
+   "options": [
+    "Where are you going, to Zagreb or to Split? (polite)",
+    "Where are you going, to Zagreb or to Split? (to a friend)",
+    "Where do you live, in Zagreb or in Split? (to a friend)",
+    "Where do you live, in Zagreb or in Split? (polite)"
+   ],
+   "answer": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.pick",
+   "kind": "pickForm",
+   "prompt": "Kamo ___, u Zagreb ili u Split?",
+   "en": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "options": [
+    "idete",
+    "ide",
+    "ideš"
+   ],
+   "answer": "ideš",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.which",
+   "kind": "pickSentence",
+   "en": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "options": [
+    "Što ideš, u Zagreb ili u Split?",
+    "Kamo ideš, u Zagreb ili u Split?",
+    "Kamo idete, u Zagreb ili u Split?",
+    "Što idete, u Zagreb ili u Split?"
+   ],
+   "answer": "Kamo ideš, u Zagreb ili u Split?",
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.fill",
+   "kind": "fill",
+   "prompt": "Kamo ___, u Zagreb ili u Split?",
+   "en": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "hint": "ići (ide)",
+   "answer": "ideš",
+   "answers": [
+    "Kamo ideš, u Zagreb ili u Split?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.spot",
+   "kind": "spot",
+   "prompt": "Kamo idete, u Zagreb ili u Split?",
+   "en": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "tiles": [
+    "Kamo",
+    "idete",
+    "u",
+    "Zagreb",
+    "ili",
+    "u",
+    "Split"
+   ],
+   "answer": "idete",
+   "answers": [
+    "Kamo ideš, u Zagreb ili u Split?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.build",
+   "kind": "build",
+   "en": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "tiles": [
+    "u",
+    "u",
+    "ili",
+    "Split",
+    "ideš",
+    "Kamo",
+    "Zagreb",
+    "idete"
+   ],
+   "answers": [
+    "Kamo ideš, u Zagreb ili u Split?",
+    "Kamo ideš, u Split ili u Zagreb?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.hear",
+   "kind": "hear",
+   "tiles": [
+    "ili",
+    "ideš",
+    "Split",
+    "Kamo",
+    "Zagreb",
+    "u",
+    "u",
+    "idete"
+   ],
+   "answers": [
+    "Kamo ideš, u Zagreb ili u Split?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.translate",
+   "kind": "translate",
+   "en": "Where are you going, to Zagreb or to Split? (to a friend)",
+   "answers": [
+    "Kamo ideš, u Zagreb ili u Split?",
+    "Kamo ideš, u Split ili u Zagreb?",
+    "Kamo ideš, u Zagreb ili Split?"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.ti-vi"
+   ],
+   "sentence": "ec12.s46",
+   "extra": true,
+   "id": "ec12.s46.speak",
+   "kind": "speak",
+   "answers": [
+    "Kamo ideš u Zagreb ili u Split"
+   ],
+   "explain": "**ili** is *or*."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.meaning",
+   "kind": "meaning",
+   "prompt": "Ana je dobro, a Ivan je umoran.",
+   "options": [
+    "Ana is fine, but Ivan is hungry.",
+    "Ana is tired, but Ivan is fine.",
+    "Ana is fine, but Ivan is tired."
+   ],
+   "answer": "Ana is fine, but Ivan is tired.",
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.pick",
+   "kind": "pickForm",
+   "prompt": "Ana je ___, a Ivan je umoran.",
+   "en": "Ana is fine, but Ivan is tired.",
+   "options": [
+    "dobra",
+    "dobro"
+   ],
+   "answer": "dobro",
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.which",
+   "kind": "pickSentence",
+   "en": "Ana is fine, but Ivan is tired.",
+   "options": [
+    "Ana nije dobra, a Ivan je umoran.",
+    "Ana nije dobro, a Ivan je umoran.",
+    "Ana je dobro, a Ivan je umoran.",
+    "Ana je dobra, a Ivan je umoran."
+   ],
+   "answer": "Ana je dobro, a Ivan je umoran.",
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.fill",
+   "kind": "fill",
+   "prompt": "Ana je ___, a Ivan je umoran.",
+   "en": "Ana is fine, but Ivan is tired.",
+   "hint": "dobar",
+   "answer": "dobro",
+   "answers": [
+    "Ana je dobro, a Ivan je umoran."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.spot",
+   "kind": "spot",
+   "prompt": "Ana je dobra, a Ivan je umoran.",
+   "en": "Ana is fine, but Ivan is tired.",
+   "tiles": [
+    "Ana",
+    "je",
+    "dobra",
+    "a",
+    "Ivan",
+    "je",
+    "umoran"
+   ],
+   "answer": "dobra",
+   "answers": [
+    "Ana je dobro, a Ivan je umoran."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.build",
+   "kind": "build",
+   "en": "Ana is fine, but Ivan is tired.",
+   "tiles": [
+    "je",
+    "dobra",
+    "a",
+    "umoran",
+    "je",
+    "Ivan",
+    "Ana",
+    "dobro"
+   ],
+   "answers": [
+    "Ana je dobro, a Ivan je umoran."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.hear",
+   "kind": "hear",
+   "tiles": [
+    "dobro",
+    "a",
+    "umoran",
+    "je",
+    "Ana",
+    "je",
+    "Ivan",
+    "dobra"
+   ],
+   "answers": [
+    "Ana je dobro, a Ivan je umoran."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.translate",
+   "kind": "translate",
+   "en": "Ana is fine, but Ivan is tired.",
+   "answers": [
+    "Ana je dobro, a Ivan je umoran.",
+    "Ana je dobro, ali je Ivan umoran.",
+    "Ana je dobro, ali Ivan je umoran."
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
+  },
+  {
+   "points": [
+    "ec12.kako"
+   ],
+   "sentence": "ec12.s48",
+   "extra": true,
+   "note": "**a** compares two people or things. **ali** works as well, but it sounds more like *still*.",
+   "id": "ec12.s48.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana je dobro a Ivan je umoran"
+   ],
+   "explain": "**a** compares two people or things, with a comma in front. Little words never follow it at once."
   }
  ],
  "forms": {
@@ -6160,6 +7371,20 @@
    ],
    [
     "Hrvatskoj",
+    "DL sg"
+   ]
+  ],
+  "Zagreb": [
+   [
+    "Zagreb",
+    "N/A sg"
+   ],
+   [
+    "Zagreba",
+    "G sg"
+   ],
+   [
+    "Zagrebu",
     "DL sg"
    ]
   ],
@@ -6594,12 +7819,14 @@
   {
    "form": "izgledaš",
    "lemma": "izgledati",
-   "en": "to look, to seem"
+   "en": "to look, to seem",
+   "stress": 4
   },
   {
    "form": "izgledate",
    "lemma": "izgledati",
-   "en": "to look, to seem"
+   "en": "to look, to seem",
+   "stress": 4
   },
   {
    "form": "umorno",
@@ -6712,6 +7939,11 @@
    "show": "voljeti (voli)"
   },
   {
+   "form": "ili",
+   "lemma": "ili",
+   "en": "or"
+  },
+  {
    "form": "čaj",
    "lemma": "čaj",
    "en": "tea",
@@ -6778,13 +8010,30 @@
     "id": "ec12.story3",
     "hr": "Čašu vode, molim Vas.",
     "en": "A glass of water, please.",
-    "who": "ana"
+    "who": "ana",
+    "tap": {
+     "en": "a glass",
+     "answer": "Čašu"
+    }
    },
    {
     "id": "ec12.story4",
     "hr": "Bok, Ana! Kako si?",
     "en": "Hi, Ana! How are you?",
-    "who": "ivan"
+    "who": "ivan",
+    "build": {
+     "tiles": [
+      "si",
+      "bok",
+      "Ana",
+      "dan",
+      "hvala",
+      "kako"
+     ],
+     "accept": [
+      "bok Ana kako si"
+     ]
+    }
    },
    {
     "id": "ec12.story5",
@@ -6799,7 +8048,8 @@
      ],
      "answer": "Yes, they say ti.",
      "explain": "Kako si? is what you ask a friend."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec12.story6",
@@ -6811,7 +8061,16 @@
     "id": "ec12.story7",
     "hr": "Još trebam kavu.",
     "en": "I still need my coffee.",
-    "who": "ana"
+    "who": "ana",
+    "ending": {
+     "start": "Još trebam",
+     "answer": "kavu.",
+     "options": [
+      "dan.",
+      "psa.",
+      "kavu."
+     ]
+    }
    },
    {
     "id": "ec12.story8",
@@ -6828,6 +8087,48 @@
      "explain": "Fleka took her coffee, so only the glass of water is left."
     }
    }
-  ]
+  ],
+  "scene": "ec12-scene",
+  "ending": "ec12-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Jednu",
+     "answer": "kavu",
+     "after": ", molim Vas."
+    },
+    {
+     "before": "",
+     "answer": "Čašu",
+     "after": " vode, molim Vas."
+    },
+    {
+     "before": "Izgledaš",
+     "answer": "umorno",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "hvala",
+    "dobro",
+    "Čašu",
+    "umorno",
+    "kavu"
+   ]
+  },
+  "order": {
+   "events": [
+    "Jednu kavu, molim Vas.",
+    "Čašu vode, molim Vas.",
+    "Bok, Ana! Kako si?",
+    "Fleka pije kavu."
+   ],
+   "shown": [
+    "Čašu vode, molim Vas.",
+    "Bok, Ana! Kako si?",
+    "Fleka pije kavu.",
+    "Jednu kavu, molim Vas."
+   ]
+  }
  }
 }

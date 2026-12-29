@@ -113,7 +113,7 @@ final class ContentPackTests: XCTestCase {
     }
 
     func testAPackCantWriteElsewhere() {
-        for path in ["../chapters.json", "chapters/../x.json", "chapters/.json", "pictures/a.json", "chapters/a/b.json", "x.json", "/chapters/a.json"] {
+        for path in ["../chapters.json", "chapters/../x.json", "chapters/.json", "pictures/a.json", "grammar/a.png", "chapters/a/b.json", "x.json", "/chapters/a.json"] {
             XCTAssertFalse(ContentPack(format: 1, version: 1, files: [path: .init(sha256: "", size: 1)]).isSafe, path)
         }
         XCTAssertTrue(ContentPack(format: 1, version: 1, files: ["pictures/t-shirt.png": .init(sha256: "", size: 1)]).isSafe)
@@ -131,6 +131,13 @@ final class ContentPackTests: XCTestCase {
         let words = try shipped.chapters().flatMap { $0.words ?? [] }
         for name in Set(words.compactMap(\.pic)) {
             XCTAssertNotNil(shipped.pack.files["pictures/\(name).png"], "no picture \(name)")
+        }
+        for chapter in chapters {
+            guard let story = chapter.story else { continue }
+            for name in [story.scene, story.ending] {
+                let name = try XCTUnwrap(name, "\(chapter.id) has no pictures")
+                XCTAssertNotNil(shipped.pack.files["pictures/\(name).png"], "no picture \(name)")
+            }
         }
     }
 

@@ -13,7 +13,7 @@
    "teach": [
     {
      "text": [
-      "Four colours in action:"
+      "Colours are adjectives, so they copy the noun just like *velik* and *nov*. That's **-a** for feminine, **-o** for neuter, and no ending for masculine:"
      ],
      "table": [
       [
@@ -46,7 +46,7 @@
     },
     {
      "text": [
-      "And four more:"
+      "Four more colours. This is the dictionary form, the masculine one without an ending:"
      ],
      "table": [
       [
@@ -87,7 +87,7 @@
    "teach": [
     {
      "text": [
-      "Dark is **tamno-**, light is **svjetlo-**, written in one word:"
+      "Dark is **tamno-**, light is **svjetlo-**. You write them in one word with the colour. Only the end of that word copies the noun:"
      ],
      "table": [
       [
@@ -115,7 +115,7 @@
     },
     {
      "text": [
-      "Two surprises. What colour is Croatian red wine?"
+      "Two things have another colour in Croatian. Red wine is *black*, and blond hair is *blue*:"
      ],
      "table": [
       [
@@ -148,7 +148,7 @@
    "teach": [
     {
      "text": [
-      "Look at the last two letters:"
+      "Many adjectives have an **a** before their last letter that's only there while nothing follows. With an ending, it drops out, just as in pas → psa:"
      ],
      "table": [
       [
@@ -180,7 +180,7 @@
     },
     {
      "text": [
-      "In a few words, the letters around it change too:"
+      "In a few words, a letter next to that a changes too. Learn both forms together:"
      ],
      "table": [
       [
@@ -220,7 +220,7 @@
    "teach": [
     {
      "text": [
-      "Same word, two jobs:"
+      "To say **how** someone does something, use the adjective's neuter form, in **-o** or **-e**. It belongs to the verb, not to a noun, so it never changes:"
      ],
      "table": [
       [
@@ -241,11 +241,11 @@
       "answer": "dobro",
       "explain": "*How* someone does it is always the -o form, even for Ana."
      },
-     "compare": "Er fährt **langsam**: German uses the bare adjective. Croatian uses the -o form."
+     "compare": "Er fährt **langsam**: German uses the adjective without an ending. Croatian uses the -o form."
     },
     {
      "text": [
-      "How much? **puno** is a lot, **malo** a little:"
+      "**puno** is *a lot*, **malo** is *a little*. They say how much you do something, and stand before the verb:"
      ],
      "examples": [
       "ec11.s31",
@@ -272,7 +272,7 @@
    "teach": [
     {
      "text": [
-      "Croatian loves comparisons:"
+      "**kao** is *like*. The word after it stays in its dictionary form:"
      ],
      "table": [
       [
@@ -665,6 +665,30 @@
    "hr": "Kosa je crna, majica je bijela.",
    "en": "The hair is black, the T-shirt is white.",
    "taps": "|kosa|je|crna||majica||bijela"
+  },
+  {
+   "id": "ec11.s53",
+   "hr": "Juha je topla, ali pivo je hladno.",
+   "en": "The soup is warm, but the beer is cold.",
+   "taps": "|juha|je|topla|ali||pivo|je|hladno"
+  },
+  {
+   "id": "ec11.s54",
+   "hr": "Goran dobro kuha, ali loše vozi.",
+   "en": "Goran cooks well but drives badly.",
+   "taps": "|kuha|dobro|ali|vozi|loše"
+  },
+  {
+   "id": "ec11.s55",
+   "hr": "Pas je mali, ali jako gladan.",
+   "en": "The dog is small but very hungry.",
+   "taps": "|pas|je|mali|ali|jako|gladan"
+  },
+  {
+   "id": "ec11.s56",
+   "hr": "Ana je umorna, ali puno radi.",
+   "en": "Ana is tired, but she's working a lot.",
+   "taps": "|je|umorna|ali||radi||puno"
   }
  ],
  "exercises": [
@@ -678,7 +702,7 @@
    "prompt": "Jabuka je crvena.",
    "options": [
     "The apple is red.",
-    "The apple is as red as blood.",
+    "The apple is sweet.",
     "The apple is green."
    ],
    "answer": "The apple is red.",
@@ -699,6 +723,23 @@
     "crven"
    ],
    "answer": "crvena",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s1",
+   "id": "ec11.s1.which",
+   "kind": "pickSentence",
+   "en": "The apple is red.",
+   "options": [
+    "Jabuka nije crvena.",
+    "Jabuka je crven.",
+    "Jabuka je crvena.",
+    "Jabuka nije crven."
+   ],
+   "answer": "Jabuka je crvena.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
   },
   {
@@ -823,6 +864,7 @@
    "prompt": "More je plavo.",
    "options": [
     "The sea is green.",
+    "The car is green.",
     "The car is blue.",
     "The sea is blue."
    ],
@@ -844,6 +886,23 @@
     "plav"
    ],
    "answer": "plavo",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s2",
+   "id": "ec11.s2.which",
+   "kind": "pickSentence",
+   "en": "The sea is blue.",
+   "options": [
+    "More je plavo.",
+    "More nije plava.",
+    "More je plava.",
+    "More nije plavo."
+   ],
+   "answer": "More je plavo.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
   },
   {
@@ -969,7 +1028,8 @@
    "options": [
     "The sky is yellow.",
     "The sun is yellow.",
-    "The sky is red."
+    "The sky is red.",
+    "The sun is red."
    ],
    "answer": "The sun is yellow.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
@@ -989,6 +1049,23 @@
     "žut"
    ],
    "answer": "žuto",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s4",
+   "id": "ec11.s4.which",
+   "kind": "pickSentence",
+   "en": "The sun is yellow.",
+   "options": [
+    "Sunce nije žut.",
+    "Sunce nije žuto.",
+    "Sunce je žuto.",
+    "Sunce je žut."
+   ],
+   "answer": "Sunce je žuto.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
   },
   {
@@ -1113,10 +1190,28 @@
    "prompt": "Majica je zelena.",
    "options": [
     "The T-shirt is green.",
-    "The T-shirt is orange.",
-    "The T-shirt is red."
+    "The T-shirt is red.",
+    "The grass is green.",
+    "The grass is red."
    ],
    "answer": "The T-shirt is green.",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s38",
+   "id": "ec11.s38.which",
+   "kind": "pickSentence",
+   "en": "The T-shirt is green.",
+   "options": [
+    "Majica je zelena.",
+    "Trava je zeleno.",
+    "Majica je zeleno.",
+    "Trava je zelena."
+   ],
+   "answer": "Majica je zelena.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
   },
   {
@@ -1237,9 +1332,10 @@
    "kind": "meaning",
    "prompt": "Auto je plav.",
    "options": [
-    "The car is red.",
-    "The car is dark blue.",
-    "The car is blue."
+    "The sea is red.",
+    "The sea is blue.",
+    "The car is blue.",
+    "The car is red."
    ],
    "answer": "The car is blue.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
@@ -1259,6 +1355,23 @@
     "plav"
    ],
    "answer": "plav",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s39",
+   "id": "ec11.s39.which",
+   "kind": "pickSentence",
+   "en": "The car is blue.",
+   "options": [
+    "Vlak je plav.",
+    "Vlak je plava.",
+    "Auto je plav.",
+    "Auto je plava."
+   ],
+   "answer": "Auto je plav.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
   },
   {
@@ -1384,9 +1497,10 @@
    "kind": "meaning",
    "prompt": "Mačka je crna.",
    "options": [
-    "The cat is white.",
+    "The dog is white.",
+    "The dog is black.",
     "The cat is black.",
-    "The dog is black."
+    "The cat is white."
    ],
    "answer": "The cat is black.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
@@ -1407,6 +1521,24 @@
     "crno"
    ],
    "answer": "crna",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s10",
+   "bite": 2,
+   "id": "ec11.s10.which",
+   "kind": "pickSentence",
+   "en": "The cat is black.",
+   "options": [
+    "Mačka nije crna.",
+    "Mačka nije crn.",
+    "Mačka je crn.",
+    "Mačka je crna."
+   ],
+   "answer": "Mačka je crna.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
   },
   {
@@ -1538,8 +1670,9 @@
    "kind": "meaning",
    "prompt": "Mlijeko je bijelo.",
    "options": [
-    "The juice is white.",
+    "The juice is black.",
     "The milk is black.",
+    "The juice is white.",
     "The milk is white."
    ],
    "answer": "The milk is white.",
@@ -1561,6 +1694,24 @@
     "bijelo"
    ],
    "answer": "bijelo",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s6",
+   "bite": 2,
+   "id": "ec11.s6.which",
+   "kind": "pickSentence",
+   "en": "The milk is white.",
+   "options": [
+    "Pivo je bijel.",
+    "Mlijeko je bijel.",
+    "Pivo je bijelo.",
+    "Mlijeko je bijelo."
+   ],
+   "answer": "Mlijeko je bijelo.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
   },
   {
@@ -1692,6 +1843,7 @@
    "kind": "meaning",
    "prompt": "Pas je smeđ.",
    "options": [
+    "The cat is brown.",
     "The dog is black.",
     "The cat is black.",
     "The dog is brown."
@@ -1715,6 +1867,24 @@
     "smeđ"
    ],
    "answer": "smeđ",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s5",
+   "bite": 2,
+   "id": "ec11.s5.which",
+   "kind": "pickSentence",
+   "en": "The dog is brown.",
+   "options": [
+    "Pas nije smeđ.",
+    "Pas je smeđ.",
+    "Pas je smeđa.",
+    "Pas nije smeđa."
+   ],
+   "answer": "Pas je smeđ.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
   },
   {
@@ -1848,9 +2018,27 @@
    "options": [
     "The sky is grey today.",
     "The sky is blue today.",
-    "The sky is grey."
+    "The sky is white today."
    ],
    "answer": "The sky is grey today.",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s40",
+   "bite": 2,
+   "id": "ec11.s40.which",
+   "kind": "pickSentence",
+   "en": "The sky is grey today.",
+   "options": [
+    "Sutra je nebo siv.",
+    "Danas je nebo siv.",
+    "Sutra je nebo sivo.",
+    "Danas je nebo sivo."
+   ],
+   "answer": "Danas je nebo sivo.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
   },
   {
@@ -1947,11 +2135,29 @@
    "kind": "meaning",
    "prompt": "Majica je tamnoplava.",
    "options": [
-    "The T-shirt is light blue.",
     "The T-shirt is dark blue.",
-    "The T-shirt is orange."
+    "The car is light blue.",
+    "The car is dark blue.",
+    "The T-shirt is light blue."
    ],
    "answer": "The T-shirt is dark blue.",
+   "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
+  },
+  {
+   "points": [
+    "ec11.shades"
+   ],
+   "sentence": "ec11.s11",
+   "id": "ec11.s11.which",
+   "kind": "pickSentence",
+   "en": "The T-shirt is dark blue.",
+   "options": [
+    "Majica nije tamnoplav.",
+    "Majica je tamnoplava.",
+    "Majica je tamnoplav.",
+    "Majica nije tamnoplava."
+   ],
+   "answer": "Majica je tamnoplava.",
    "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
   },
   {
@@ -2039,11 +2245,29 @@
    "kind": "meaning",
    "prompt": "Soba je svjetlozelena.",
    "options": [
-    "The room is dark green.",
     "The kitchen is dark green.",
-    "The room is light green."
+    "The room is light green.",
+    "The kitchen is light green.",
+    "The room is dark green."
    ],
    "answer": "The room is light green.",
+   "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
+  },
+  {
+   "points": [
+    "ec11.shades"
+   ],
+   "sentence": "ec11.s12",
+   "id": "ec11.s12.which",
+   "kind": "pickSentence",
+   "en": "The room is light green.",
+   "options": [
+    "Soba je svjetlozelen.",
+    "Soba nije svjetlozelena.",
+    "Soba je svjetlozelena.",
+    "Soba nije svjetlozelen."
+   ],
+   "answer": "Soba je svjetlozelena.",
    "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
   },
   {
@@ -2132,7 +2356,8 @@
    "prompt": "Auto je tamnoplav.",
    "options": [
     "The car is light blue.",
-    "The car is blue.",
+    "The T-shirt is light blue.",
+    "The T-shirt is dark blue.",
     "The car is dark blue."
    ],
    "answer": "The car is dark blue.",
@@ -2153,6 +2378,23 @@
     "tamnoplava"
    ],
    "answer": "tamnoplav",
+   "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
+  },
+  {
+   "points": [
+    "ec11.shades"
+   ],
+   "sentence": "ec11.s41",
+   "id": "ec11.s41.which",
+   "kind": "pickSentence",
+   "en": "The car is dark blue.",
+   "options": [
+    "Vlak je tamnoplav.",
+    "Auto je tamnoplav.",
+    "Vlak je tamnoplava.",
+    "Auto je tamnoplava."
+   ],
+   "answer": "Auto je tamnoplav.",
    "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
   },
   {
@@ -2279,10 +2521,28 @@
    "prompt": "Kosa je plava.",
    "options": [
     "The hair is blond.",
-    "The hair is blue.",
-    "The hair is black, the T-shirt is white."
+    "The hair is black.",
+    "The hair is brown."
    ],
    "answer": "The hair is blond.",
+   "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
+  },
+  {
+   "points": [
+    "ec11.shades"
+   ],
+   "sentence": "ec11.s13",
+   "bite": 2,
+   "id": "ec11.s13.which",
+   "kind": "pickSentence",
+   "en": "The hair is blond.",
+   "options": [
+    "Kosa je plava.",
+    "Kosa nije plav.",
+    "Kosa je plav.",
+    "Kosa nije plava."
+   ],
+   "answer": "Kosa je plava.",
    "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
   },
   {
@@ -2377,8 +2637,9 @@
    "prompt": "Pijem crno vino.",
    "options": [
     "I'm drinking red wine.",
-    "She's drinking white wine.",
-    "I'm drinking white wine."
+    "She's drinking red wine.",
+    "I'm drinking white wine.",
+    "She's drinking white wine."
    ],
    "answer": "I'm drinking red wine.",
    "explain": "Croatians call red wine crno vino, black wine."
@@ -2398,6 +2659,24 @@
     "crveno"
    ],
    "answer": "crno",
+   "explain": "Croatians call red wine crno vino, black wine."
+  },
+  {
+   "points": [
+    "ec11.shades"
+   ],
+   "sentence": "ec11.s14",
+   "bite": 2,
+   "id": "ec11.s14.which",
+   "kind": "pickSentence",
+   "en": "I'm drinking red wine.",
+   "options": [
+    "Jedem crno vino.",
+    "Jedem crveno vino.",
+    "Pijem crveno vino.",
+    "Pijem crno vino."
+   ],
+   "answer": "Pijem crno vino.",
    "explain": "Croatians call red wine crno vino, black wine."
   },
   {
@@ -2513,11 +2792,30 @@
    "kind": "meaning",
    "prompt": "Ivan pije bijelo vino.",
    "options": [
-    "Ivan is drinking white water.",
+    "Ivan is drinking red wine.",
     "Ivan is drinking white wine.",
-    "Ivan is drinking red wine."
+    "Ivan is drinking white water.",
+    "Ivan is drinking red water."
    ],
    "answer": "Ivan is drinking white wine.",
+   "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
+  },
+  {
+   "points": [
+    "ec11.shades"
+   ],
+   "sentence": "ec11.s15",
+   "bite": 2,
+   "id": "ec11.s15.which",
+   "kind": "pickSentence",
+   "en": "Ivan is drinking white wine.",
+   "options": [
+    "Ivan pijem crno vino.",
+    "Ivan pije bijelo vino.",
+    "Ivan pije crno vino.",
+    "Ivan pijem bijelo vino."
+   ],
+   "answer": "Ivan pije bijelo vino.",
    "explain": "tamno- and svjetlo- are glued on: tamnoplav, svjetlozelen. Red wine is crno vino, blond hair is plava kosa."
   },
   {
@@ -2612,7 +2910,8 @@
    "options": [
     "The coffee is good.",
     "The coffee is bad.",
-    "The milk is bad."
+    "The water is good.",
+    "The water is bad."
    ],
    "answer": "The coffee is good.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -2632,6 +2931,23 @@
     "dobar"
    ],
    "answer": "dobra",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s16",
+   "id": "ec11.s16.which",
+   "kind": "pickSentence",
+   "en": "The coffee is good.",
+   "options": [
+    "Kava je dobra.",
+    "Kava nije dobar.",
+    "Kava nije dobra.",
+    "Kava je dobar."
+   ],
+   "answer": "Kava je dobra.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -2756,8 +3072,8 @@
    "prompt": "Ana je umorna.",
    "options": [
     "Ana is tired.",
-    "Dad is tired and hungry.",
-    "Dad is tired and thirsty."
+    "Ana is hungry.",
+    "Ana is sad."
    ],
    "answer": "Ana is tired.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -2777,6 +3093,23 @@
     "umorna"
    ],
    "answer": "umorna",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s21",
+   "id": "ec11.s21.which",
+   "kind": "pickSentence",
+   "en": "Ana is tired.",
+   "options": [
+    "Ana je umorna.",
+    "Ana nije umorna.",
+    "Ana nije umoran.",
+    "Ana je umoran."
+   ],
+   "answer": "Ana je umorna.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -2900,6 +3233,7 @@
    "kind": "meaning",
    "prompt": "Pas je gladan.",
    "options": [
+    "The cat is hungry.",
     "The cat is thirsty.",
     "The dog is thirsty.",
     "The dog is hungry."
@@ -2922,6 +3256,23 @@
     "gladno"
    ],
    "answer": "gladan",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s22",
+   "id": "ec11.s22.which",
+   "kind": "pickSentence",
+   "en": "The dog is hungry.",
+   "options": [
+    "Pas je gladna.",
+    "Pas je gladan.",
+    "Pas nije gladna.",
+    "Pas nije gladan."
+   ],
+   "answer": "Pas je gladan.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -3045,7 +3396,7 @@
    "kind": "meaning",
    "prompt": "Ivana je gladna.",
    "options": [
-    "Ana is hungry.",
+    "Ivana is sad.",
     "Ivana is thirsty.",
     "Ivana is hungry."
    ],
@@ -3067,6 +3418,23 @@
     "gladana"
    ],
    "answer": "gladna",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s42",
+   "id": "ec11.s42.which",
+   "kind": "pickSentence",
+   "en": "Ivana is hungry.",
+   "options": [
+    "Ivana nije gladna.",
+    "Ivana nije gladan.",
+    "Ivana je gladna.",
+    "Ivana je gladan."
+   ],
+   "answer": "Ivana je gladna.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -3190,9 +3558,10 @@
    "kind": "meaning",
    "prompt": "Film je dobar.",
    "options": [
-    "The movie is short.",
-    "The movie is bad.",
-    "The movie is good."
+    "The coffee is good.",
+    "The movie is good.",
+    "The coffee is bad.",
+    "The movie is bad."
    ],
    "answer": "The movie is good.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -3212,6 +3581,23 @@
     "dobra"
    ],
    "answer": "dobar",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s43",
+   "id": "ec11.s43.which",
+   "kind": "pickSentence",
+   "en": "The movie is good.",
+   "options": [
+    "Film je dobar.",
+    "Film je dobra.",
+    "Film nije dobar.",
+    "Film nije dobra."
+   ],
+   "answer": "Film je dobar.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -3335,6 +3721,7 @@
    "kind": "meaning",
    "prompt": "Mačka je žedna.",
    "options": [
+    "The dog is thirsty.",
     "The cat is hungry.",
     "The dog is hungry.",
     "The cat is thirsty."
@@ -3356,6 +3743,23 @@
     "žedna"
    ],
    "answer": "žedna",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s23",
+   "id": "ec11.s23.which",
+   "kind": "pickSentence",
+   "en": "The cat is thirsty.",
+   "options": [
+    "Mačka je žedan.",
+    "Mačka je žedna.",
+    "Mačka nije žedan.",
+    "Mačka nije žedna."
+   ],
+   "answer": "Mačka je žedna.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -3480,9 +3884,10 @@
    "kind": "meaning",
    "prompt": "Juha je topla.",
    "options": [
-    "The soup is warm.",
     "The soup is cold.",
-    "The pizza is cold."
+    "The meat is warm.",
+    "The soup is warm.",
+    "The meat is cold."
    ],
    "answer": "The soup is warm.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -3503,6 +3908,24 @@
     "topala"
    ],
    "answer": "topla",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s17",
+   "bite": 2,
+   "id": "ec11.s17.which",
+   "kind": "pickSentence",
+   "en": "The soup is warm.",
+   "options": [
+    "Kava je topla.",
+    "Juha je topao.",
+    "Juha je topla.",
+    "Kava je topao."
+   ],
+   "answer": "Juha je topla.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -3634,9 +4057,10 @@
    "kind": "meaning",
    "prompt": "Torta je slatka.",
    "options": [
-    "The soup is sweet.",
+    "The soup is good.",
+    "The cake is good.",
     "The cake is sweet.",
-    "The cake is good."
+    "The soup is sweet."
    ],
    "answer": "The cake is sweet.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -3657,6 +4081,24 @@
     "sladka"
    ],
    "answer": "slatka",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s18",
+   "bite": 2,
+   "id": "ec11.s18.which",
+   "kind": "pickSentence",
+   "en": "The cake is sweet.",
+   "options": [
+    "Torta nije slatka.",
+    "Torta je slatka.",
+    "Torta je sladka.",
+    "Torta nije sladka."
+   ],
+   "answer": "Torta je slatka.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -3791,8 +4233,9 @@
    "prompt": "Knjiga je teška.",
    "options": [
     "The book is heavy.",
-    "The table is light.",
-    "The table is heavy."
+    "The book is light.",
+    "The table is heavy.",
+    "The table is light."
    ],
    "answer": "The book is heavy.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -3813,6 +4256,24 @@
     "težak"
    ],
    "answer": "teška",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s19",
+   "bite": 2,
+   "id": "ec11.s19.which",
+   "kind": "pickSentence",
+   "en": "The book is heavy.",
+   "options": [
+    "Knjiga je težka.",
+    "Knjiga nije teška.",
+    "Knjiga je teška.",
+    "Knjiga nije težka."
+   ],
+   "answer": "Knjiga je teška.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -3945,8 +4406,9 @@
    "prompt": "Stol je težak.",
    "options": [
     "The table is heavy.",
-    "The book is heavy.",
-    "The table is light."
+    "The book is light.",
+    "The table is light.",
+    "The book is heavy."
    ],
    "answer": "The table is heavy.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
@@ -3967,6 +4429,24 @@
     "teška"
    ],
    "answer": "težak",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s44",
+   "bite": 2,
+   "id": "ec11.s44.which",
+   "kind": "pickSentence",
+   "en": "The table is heavy.",
+   "options": [
+    "Stol nije težak.",
+    "Stol nije teška.",
+    "Stol je težak.",
+    "Stol je teška."
+   ],
+   "answer": "Stol je težak.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -4097,9 +4577,10 @@
    "kind": "meaning",
    "prompt": "Ivan vozi sporo.",
    "options": [
-    "Ivan works a lot.",
-    "Ivan works a little.",
-    "Ivan drives slowly."
+    "Ivan runs slowly.",
+    "Ivan runs fast.",
+    "Ivan drives slowly.",
+    "Ivan drives fast."
    ],
    "answer": "Ivan drives slowly.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
@@ -4119,6 +4600,23 @@
     "sporo"
    ],
    "answer": "sporo",
+   "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s27",
+   "id": "ec11.s27.which",
+   "kind": "pickSentence",
+   "en": "Ivan drives slowly.",
+   "options": [
+    "Ivan vozi sporo.",
+    "Ivan vozim brzo.",
+    "Ivan vozi brzo.",
+    "Ivan vozim sporo."
+   ],
+   "answer": "Ivan vozi sporo.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
   },
   {
@@ -4247,7 +4745,7 @@
    "prompt": "Ana trči brzo.",
    "options": [
     "Ana runs slowly.",
-    "Ivana runs fast.",
+    "Ana runs a lot.",
     "Ana runs fast."
    ],
    "answer": "Ana runs fast.",
@@ -4268,6 +4766,23 @@
     "brz"
    ],
    "answer": "brzo",
+   "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s28",
+   "id": "ec11.s28.which",
+   "kind": "pickSentence",
+   "en": "Ana runs fast.",
+   "options": [
+    "Ana pleše brz.",
+    "Ana trči brz.",
+    "Ana pleše brzo.",
+    "Ana trči brzo."
+   ],
+   "answer": "Ana trči brzo.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
   },
   {
@@ -4391,8 +4906,8 @@
    "kind": "meaning",
    "prompt": "Goran dobro kuha.",
    "options": [
+    "Goran cooks badly.",
     "Goran cooks really well.",
-    "Goran cooks really badly.",
     "Goran cooks well."
    ],
    "answer": "Goran cooks well.",
@@ -4413,6 +4928,23 @@
     "dobro"
    ],
    "answer": "dobro",
+   "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s45",
+   "id": "ec11.s45.which",
+   "kind": "pickSentence",
+   "en": "Goran cooks well.",
+   "options": [
+    "Goran dobro kuha.",
+    "Goran dobar peče.",
+    "Goran dobar kuha.",
+    "Goran dobro peče."
+   ],
+   "answer": "Goran dobro kuha.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
   },
   {
@@ -4538,7 +5070,7 @@
    "kind": "meaning",
    "prompt": "Pas loše vidi.",
    "options": [
-    "The cat doesn't see well.",
+    "The dog can't see the cat.",
     "The dog sees well.",
     "The dog doesn't see well."
    ],
@@ -4560,6 +5092,23 @@
     "loša"
    ],
    "answer": "loše",
+   "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s33",
+   "id": "ec11.s33.which",
+   "kind": "pickSentence",
+   "en": "The dog doesn't see well.",
+   "options": [
+    "Pas loše gleda.",
+    "Pas loš vidi.",
+    "Pas loš gleda.",
+    "Pas loše vidi."
+   ],
+   "answer": "Pas loše vidi.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
   },
   {
@@ -4685,9 +5234,10 @@
    "kind": "meaning",
    "prompt": "Ana pjeva lijepo.",
    "options": [
+    "Ana dances badly.",
     "Ana sings beautifully.",
     "Ana sings badly.",
-    "Ivana sings beautifully."
+    "Ana dances beautifully."
    ],
    "answer": "Ana sings beautifully.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
@@ -4706,6 +5256,23 @@
     "lijepo"
    ],
    "answer": "lijepo",
+   "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s30",
+   "id": "ec11.s30.which",
+   "kind": "pickSentence",
+   "en": "Ana sings beautifully.",
+   "options": [
+    "Ana pjeva lijepo.",
+    "Ana pjeva lijepa.",
+    "Ana pliva lijepo.",
+    "Ana pliva lijepa."
+   ],
+   "answer": "Ana pjeva lijepo.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
   },
   {
@@ -4830,11 +5397,30 @@
    "kind": "meaning",
    "prompt": "Ivan puno radi.",
    "options": [
-    "Ivan drives slowly.",
-    "Ivan works a little.",
-    "Ivan works a lot."
+    "Ivan works a lot.",
+    "Ivan sleeps a little.",
+    "Ivan sleeps a lot.",
+    "Ivan works a little."
    ],
    "answer": "Ivan works a lot.",
+   "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s31",
+   "bite": 2,
+   "id": "ec11.s31.which",
+   "kind": "pickSentence",
+   "en": "Ivan works a lot.",
+   "options": [
+    "Ivan puno radi.",
+    "Ivan malo radim.",
+    "Ivan puno radim.",
+    "Ivan malo radi."
+   ],
+   "answer": "Ivan puno radi.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
   },
   {
@@ -4931,10 +5517,28 @@
    "prompt": "Malo spavam.",
    "options": [
     "I sleep a little.",
-    "The dog doesn't see well.",
-    "The cat doesn't see well."
+    "I sleep a lot.",
+    "I sleep well."
    ],
    "answer": "I sleep a little.",
+   "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s32",
+   "bite": 2,
+   "id": "ec11.s32.which",
+   "kind": "pickSentence",
+   "en": "I sleep a little.",
+   "options": [
+    "Ne spavam.",
+    "Ne spava.",
+    "Malo spavam.",
+    "Malo spava."
+   ],
+   "answer": "Malo spavam.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
   },
   {
@@ -5028,11 +5632,30 @@
    "kind": "meaning",
    "prompt": "Danas puno čitam.",
    "options": [
-    "I'm reading a little today.",
+    "She's reading a lot today.",
     "She's reading a little today.",
-    "I'm reading a lot today."
+    "I'm reading a lot today.",
+    "I'm reading a little today."
    ],
    "answer": "I'm reading a lot today.",
+   "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s46",
+   "bite": 2,
+   "id": "ec11.s46.which",
+   "kind": "pickSentence",
+   "en": "I'm reading a lot today.",
+   "options": [
+    "Sutra puno čitam.",
+    "Danas puno čitam.",
+    "Danas puno čita.",
+    "Sutra puno čita."
+   ],
+   "answer": "Danas puno čitam.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
   },
   {
@@ -5130,7 +5753,7 @@
    "prompt": "Ana pliva kao riba.",
    "options": [
     "Ana swims like a fish.",
-    "Ivana swims like a fish.",
+    "Ana swims like a fruit.",
     "Ana swims like a meat."
    ],
    "answer": "Ana swims like a fish.",
@@ -5150,6 +5773,23 @@
     "kako"
    ],
    "answer": "kao",
+   "explain": "kao is like or as: Ana pliva kao riba."
+  },
+  {
+   "points": [
+    "ec11.kao"
+   ],
+   "sentence": "ec11.s34",
+   "id": "ec11.s34.which",
+   "kind": "pickSentence",
+   "en": "Ana swims like a fish.",
+   "options": [
+    "Ana pliva kao riba.",
+    "Ana pliva kako riba.",
+    "Ana pjeva kako riba.",
+    "Ana pjeva kao riba."
+   ],
+   "answer": "Ana pliva kao riba.",
    "explain": "kao is like or as: Ana pliva kao riba."
   },
   {
@@ -5258,11 +5898,29 @@
    "kind": "meaning",
    "prompt": "Goran jede kao svinja.",
    "options": [
+    "Goran eats like a horse.",
     "Goran eats like a pig.",
-    "Goran is happy.",
-    "Goran is sad."
+    "Goran sleeps like a pig.",
+    "Goran sleeps like a horse."
    ],
    "answer": "Goran eats like a pig.",
+   "explain": "kao is like or as: Ana pliva kao riba."
+  },
+  {
+   "points": [
+    "ec11.kao"
+   ],
+   "sentence": "ec11.s35",
+   "id": "ec11.s35.which",
+   "kind": "pickSentence",
+   "en": "Goran eats like a pig.",
+   "options": [
+    "Goran jede kao svinja.",
+    "Goran jede kako svinja.",
+    "Goran jedem kako svinja.",
+    "Goran jedem kao svinja."
+   ],
+   "answer": "Goran jede kao svinja.",
    "explain": "kao is like or as: Ana pliva kao riba."
   },
   {
@@ -5350,9 +6008,10 @@
    "kind": "meaning",
    "prompt": "Ivan je jak kao konj.",
    "options": [
-    "Ivan is as weak as a rabbit.",
+    "Ivan is as strong as a rabbit.",
+    "Ivan is as weak as a horse.",
     "Ivan is as strong as a horse.",
-    "Ivan is as weak as a horse."
+    "Ivan is as weak as a rabbit."
    ],
    "answer": "Ivan is as strong as a horse.",
    "explain": "kao is like or as: Ana pliva kao riba."
@@ -5372,6 +6031,23 @@
     "jako"
    ],
    "answer": "jak",
+   "explain": "kao is like or as: Ana pliva kao riba."
+  },
+  {
+   "points": [
+    "ec11.kao"
+   ],
+   "sentence": "ec11.s37",
+   "id": "ec11.s37.which",
+   "kind": "pickSentence",
+   "en": "Ivan is as strong as a horse.",
+   "options": [
+    "Ivan nije jaka kao konj.",
+    "Ivan nije jak kao konj.",
+    "Ivan je jaka kao konj.",
+    "Ivan je jak kao konj."
+   ],
+   "answer": "Ivan je jak kao konj.",
    "explain": "kao is like or as: Ana pliva kao riba."
   },
   {
@@ -5499,9 +6175,10 @@
    "kind": "meaning",
    "prompt": "Kava je crna kao noć.",
    "options": [
-    "The coffee is as white as night.",
+    "The juice is as white as night.",
     "The juice is as black as night.",
-    "The coffee is as black as night."
+    "The coffee is as black as night.",
+    "The coffee is as white as night."
    ],
    "answer": "The coffee is as black as night.",
    "explain": "kao is like or as: Ana pliva kao riba."
@@ -5521,6 +6198,23 @@
     "crno"
    ],
    "answer": "crna",
+   "explain": "kao is like or as: Ana pliva kao riba."
+  },
+  {
+   "points": [
+    "ec11.kao"
+   ],
+   "sentence": "ec11.s47",
+   "id": "ec11.s47.which",
+   "kind": "pickSentence",
+   "en": "The coffee is as black as night.",
+   "options": [
+    "Kava nije crna kao noć.",
+    "Kava je crna kao noć.",
+    "Kava je crn kao noć.",
+    "Kava nije crn kao noć."
+   ],
+   "answer": "Kava je crna kao noć.",
    "explain": "kao is like or as: Ana pliva kao riba."
   },
   {
@@ -5660,6 +6354,23 @@
     "ec11.kao"
    ],
    "sentence": "ec11.s48",
+   "id": "ec11.s48.which",
+   "kind": "pickSentence",
+   "en": "The dog sings like a train.",
+   "options": [
+    "Pas pjeva kako vlak.",
+    "Pas pjevam kako vlak.",
+    "Pas pjeva kao vlak.",
+    "Pas pjevam kao vlak."
+   ],
+   "answer": "Pas pjeva kao vlak.",
+   "explain": "kao is like or as: Ana pliva kao riba."
+  },
+  {
+   "points": [
+    "ec11.kao"
+   ],
+   "sentence": "ec11.s48",
    "id": "ec11.s48.build",
    "kind": "build",
    "en": "The dog sings like a train.",
@@ -5741,11 +6452,30 @@
    "kind": "meaning",
    "prompt": "Trava je zelena.",
    "options": [
+    "The T-shirt is yellow.",
     "The grass is green.",
-    "The room is light green.",
-    "The grass is yellow."
+    "The grass is yellow.",
+    "The T-shirt is green."
    ],
    "answer": "The grass is green.",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s3",
+   "extra": true,
+   "id": "ec11.s3.which",
+   "kind": "pickSentence",
+   "en": "The grass is green.",
+   "options": [
+    "Trava je zelena.",
+    "Majica je zelena.",
+    "Majica je zelen.",
+    "Trava je zelen."
+   ],
+   "answer": "Trava je zelena.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
   },
   {
@@ -5841,10 +6571,29 @@
    "prompt": "Nebo je sivo.",
    "options": [
     "The sky is grey.",
-    "The sky is grey today.",
+    "The sky is white.",
     "The sky is blue."
    ],
    "answer": "The sky is grey.",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s7",
+   "bite": 2,
+   "extra": true,
+   "id": "ec11.s7.which",
+   "kind": "pickSentence",
+   "en": "The sky is grey.",
+   "options": [
+    "Nebo je sivo.",
+    "Nebo nije siv.",
+    "Nebo nije sivo.",
+    "Nebo je siv."
+   ],
+   "answer": "Nebo je sivo.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
   },
   {
@@ -5944,10 +6693,28 @@
    "prompt": "Majica je narančasta.",
    "options": [
     "The T-shirt is orange.",
-    "The T-shirt is red.",
+    "The T-shirt is dark blue.",
     "The T-shirt is green."
    ],
    "answer": "The T-shirt is orange.",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s8",
+   "extra": true,
+   "id": "ec11.s8.which",
+   "kind": "pickSentence",
+   "en": "The T-shirt is orange.",
+   "options": [
+    "Majica nije narančasto.",
+    "Majica je narančasto.",
+    "Majica je narančasta.",
+    "Majica nije narančasta."
+   ],
+   "answer": "Majica je narančasta.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
   },
   {
@@ -6077,6 +6844,7 @@
    "prompt": "Pivo je loše.",
    "options": [
     "The beer is bad.",
+    "The juice is good.",
     "The beer is good.",
     "The juice is bad."
    ],
@@ -6099,6 +6867,24 @@
     "loš"
    ],
    "answer": "loše",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s9",
+   "extra": true,
+   "id": "ec11.s9.which",
+   "kind": "pickSentence",
+   "en": "The beer is bad.",
+   "options": [
+    "Mlijeko je loše.",
+    "Pivo je loše.",
+    "Mlijeko je lošo.",
+    "Pivo je lošo."
+   ],
+   "answer": "Pivo je loše.",
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
   },
   {
@@ -6230,8 +7016,8 @@
    "kind": "meaning",
    "prompt": "Čaša je prazna.",
    "options": [
-    "Goran cooks really well.",
-    "Goran cooks really badly.",
+    "The glass is full.",
+    "The glass is new.",
     "The glass is empty."
    ],
    "answer": "The glass is empty.",
@@ -6253,6 +7039,24 @@
     "prazana"
    ],
    "answer": "prazna",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s20",
+   "extra": true,
+   "id": "ec11.s20.which",
+   "kind": "pickSentence",
+   "en": "The glass is empty.",
+   "options": [
+    "Čaša nije prazana.",
+    "Čaša je prazna.",
+    "Čaša je prazana.",
+    "Čaša nije prazna."
+   ],
+   "answer": "Čaša je prazna.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -6385,10 +7189,28 @@
    "prompt": "Goran je sretan.",
    "options": [
     "Goran is happy.",
-    "Marko is happy.",
+    "Goran is hungry.",
     "Goran is sad."
    ],
    "answer": "Goran is happy.",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s24",
+   "extra": true,
+   "id": "ec11.s24.which",
+   "kind": "pickSentence",
+   "en": "Goran is happy.",
+   "options": [
+    "Goran nije sretna.",
+    "Goran je sretan.",
+    "Goran nije sretan.",
+    "Goran je sretna."
+   ],
+   "answer": "Goran je sretan.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -6483,10 +7305,28 @@
    "prompt": "Ivana je tužna.",
    "options": [
     "Ivana is sad.",
-    "Ana is sad.",
+    "Ivana is hungry.",
     "Ivana is happy."
    ],
    "answer": "Ivana is sad.",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s25",
+   "extra": true,
+   "id": "ec11.s25.which",
+   "kind": "pickSentence",
+   "en": "Ivana is sad.",
+   "options": [
+    "Ivana nije tužna.",
+    "Ivana nije tužan.",
+    "Ivana je tužna.",
+    "Ivana je tužan."
+   ],
+   "answer": "Ivana je tužna.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -6603,6 +7443,24 @@
     "kratak"
    ],
    "answer": "kratak",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s26",
+   "extra": true,
+   "id": "ec11.s26.which",
+   "kind": "pickSentence",
+   "en": "The movie is short.",
+   "options": [
+    "Film nije kratak.",
+    "Film nije kratka.",
+    "Film je kratka.",
+    "Film je kratak."
+   ],
+   "answer": "Film je kratak.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -6734,11 +7592,29 @@
    "kind": "meaning",
    "prompt": "Goran kuha odlično.",
    "options": [
-    "Goran cooks well.",
     "Goran cooks badly.",
+    "Goran cooks really badly.",
     "Goran cooks really well."
    ],
    "answer": "Goran cooks really well.",
+   "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s29",
+   "extra": true,
+   "id": "ec11.s29.which",
+   "kind": "pickSentence",
+   "en": "Goran cooks really well.",
+   "options": [
+    "Goran kuham loše.",
+    "Goran kuham odlično.",
+    "Goran kuha odlično.",
+    "Goran kuha loše."
+   ],
+   "answer": "Goran kuha odlično.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
   },
   {
@@ -6839,11 +7715,30 @@
    "kind": "meaning",
    "prompt": "Jabuka je crvena kao krv.",
    "options": [
-    "The apple is red.",
+    "The apple is as green as blood.",
     "The apple is as red as blood.",
     "The apple is as green as grass."
    ],
    "answer": "The apple is as red as blood.",
+   "explain": "kao is like or as: Ana pliva kao riba."
+  },
+  {
+   "points": [
+    "ec11.kao",
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s36",
+   "extra": true,
+   "id": "ec11.s36.which",
+   "kind": "pickSentence",
+   "en": "The apple is as red as blood.",
+   "options": [
+    "Jabuka je crvena kao krv.",
+    "Jabuka nije crven kao krv.",
+    "Jabuka nije crvena kao krv.",
+    "Jabuka je crven kao krv."
+   ],
+   "answer": "Jabuka je crvena kao krv.",
    "explain": "kao is like or as: Ana pliva kao riba."
   },
   {
@@ -6945,10 +7840,29 @@
    "prompt": "Baka jako dobro kuha.",
    "options": [
     "Grandma cooks very well.",
+    "Grandma cooks quite well.",
     "Grandma cooks quite badly.",
-    "Grandma cooks quite well."
+    "Grandma cooks very badly."
    ],
    "answer": "Grandma cooks very well.",
+   "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s49",
+   "extra": true,
+   "id": "ec11.s49.which",
+   "kind": "pickSentence",
+   "en": "Grandma cooks very well.",
+   "options": [
+    "Baka malo dobar kuha.",
+    "Baka jako dobar kuha.",
+    "Baka jako dobro kuha.",
+    "Baka malo dobro kuha."
+   ],
+   "answer": "Baka jako dobro kuha.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
   },
   {
@@ -7046,11 +7960,30 @@
    "kind": "meaning",
    "prompt": "Tata je umoran i gladan.",
    "options": [
-    "Dad is tired and hungry.",
     "Mom is tired and thirsty.",
-    "Dad is tired and thirsty."
+    "Dad is tired and hungry.",
+    "Dad is tired and thirsty.",
+    "Mom is tired and hungry."
    ],
    "answer": "Dad is tired and hungry.",
+   "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s50",
+   "extra": true,
+   "id": "ec11.s50.which",
+   "kind": "pickSentence",
+   "en": "Dad is tired and hungry.",
+   "options": [
+    "Tata je umorna i gladan.",
+    "Tata nije umorna i gladan.",
+    "Tata je umoran i gladan.",
+    "Tata nije umoran i gladan."
+   ],
+   "answer": "Tata je umoran i gladan.",
    "explain": "Many adjectives lose their last a when an ending comes: dobar → dobra, umoran → umorna, gladan → gladna."
   },
   {
@@ -7146,11 +8079,29 @@
    "kind": "meaning",
    "prompt": "Ivana brzo piše.",
    "options": [
-    "Ana writes fast.",
-    "Ana writes slow.",
+    "Ivana writes slowly.",
+    "Ivana writes a lot.",
     "Ivana writes fast."
    ],
    "answer": "Ivana writes fast.",
+   "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s51",
+   "extra": true,
+   "id": "ec11.s51.which",
+   "kind": "pickSentence",
+   "en": "Ivana writes fast.",
+   "options": [
+    "Ivana brzo piše.",
+    "Ivana brz piše.",
+    "Ivana brzo čita.",
+    "Ivana brz čita."
+   ],
+   "answer": "Ivana brzo piše.",
    "explain": "To say how, use the neuter form: sporo, brzo, dobro, loše. It never changes."
   },
   {
@@ -7261,6 +8212,25 @@
    "sentence": "ec11.s52",
    "bite": 2,
    "extra": true,
+   "id": "ec11.s52.which",
+   "kind": "pickSentence",
+   "en": "The hair is black, the T-shirt is white.",
+   "options": [
+    "Kosa nije crna, majica je bijela.",
+    "Kosa je crna, majica je bijela.",
+    "Kosa nije crn, majica je bijela.",
+    "Kosa je crn, majica je bijela."
+   ],
+   "answer": "Kosa je crna, majica je bijela.",
+   "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.colors"
+   ],
+   "sentence": "ec11.s52",
+   "bite": 2,
+   "extra": true,
    "id": "ec11.s52.build",
    "kind": "build",
    "en": "The hair is black, the T-shirt is white.",
@@ -7317,6 +8287,692 @@
     "Kosa je crna, a majica je bijela."
    ],
    "explain": "Colours are adjectives and copy the gender: crvena jabuka, plavo more, smeđi pas."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.meaning",
+   "kind": "meaning",
+   "prompt": "Juha je topla, ali pivo je hladno.",
+   "options": [
+    "The soup is warm, but the tea is cold.",
+    "The soup is warm, but the beer is cold.",
+    "The soup is cold, but the tea is warm.",
+    "The soup is cold, but the beer is warm."
+   ],
+   "answer": "The soup is warm, but the beer is cold.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.pick",
+   "kind": "pickForm",
+   "prompt": "Juha je ___, ali pivo je hladno.",
+   "en": "The soup is warm, but the beer is cold.",
+   "options": [
+    "topla",
+    "topala",
+    "topao"
+   ],
+   "answer": "topla",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.which",
+   "kind": "pickSentence",
+   "en": "The soup is warm, but the beer is cold.",
+   "options": [
+    "Juha je topala, ali pivo je hladno.",
+    "Kava je topla, ali pivo je hladno.",
+    "Kava je topala, ali pivo je hladno.",
+    "Juha je topla, ali pivo je hladno."
+   ],
+   "answer": "Juha je topla, ali pivo je hladno.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.fill",
+   "kind": "fill",
+   "prompt": "Juha je ___, ali pivo je hladno.",
+   "en": "The soup is warm, but the beer is cold.",
+   "hint": "topao",
+   "answer": "topla",
+   "answers": [
+    "Juha je topla, ali pivo je hladno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.spot",
+   "kind": "spot",
+   "prompt": "Juha je topala, ali pivo je hladno.",
+   "en": "The soup is warm, but the beer is cold.",
+   "tiles": [
+    "Juha",
+    "je",
+    "topala",
+    "ali",
+    "pivo",
+    "je",
+    "hladno"
+   ],
+   "answer": "topala",
+   "answers": [
+    "Juha je topla, ali pivo je hladno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.build",
+   "kind": "build",
+   "en": "The soup is warm, but the beer is cold.",
+   "tiles": [
+    "hladno",
+    "topala",
+    "pivo",
+    "je",
+    "je",
+    "topla",
+    "ali",
+    "Juha"
+   ],
+   "answers": [
+    "Juha je topla, ali pivo je hladno.",
+    "Juha je topla, ali je pivo hladno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.hear",
+   "kind": "hear",
+   "tiles": [
+    "pivo",
+    "Juha",
+    "topala",
+    "topla",
+    "hladno",
+    "je",
+    "je",
+    "ali"
+   ],
+   "answers": [
+    "Juha je topla, ali pivo je hladno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.translate",
+   "kind": "translate",
+   "en": "The soup is warm, but the beer is cold.",
+   "answers": [
+    "Juha je topla, ali pivo je hladno.",
+    "Juha je topla, ali je pivo hladno.",
+    "Juha je topla, a pivo je hladno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s53",
+   "extra": true,
+   "id": "ec11.s53.speak",
+   "kind": "speak",
+   "answers": [
+    "Juha je topla ali pivo je hladno"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.meaning",
+   "kind": "meaning",
+   "prompt": "Goran dobro kuha, ali loše vozi.",
+   "options": [
+    "Goran cooks well but drives badly.",
+    "Goran cooks badly but drives well.",
+    "Goran cooks badly but drives badly."
+   ],
+   "answer": "Goran cooks well but drives badly.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.pick",
+   "kind": "pickForm",
+   "prompt": "Goran ___ kuha, ali loše vozi.",
+   "en": "Goran cooks well but drives badly.",
+   "options": [
+    "dobar",
+    "dobro",
+    "dobra"
+   ],
+   "answer": "dobro",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.which",
+   "kind": "pickSentence",
+   "en": "Goran cooks well but drives badly.",
+   "options": [
+    "Goran dobro peče, ali loše vozi.",
+    "Goran dobar kuha, ali loše vozi.",
+    "Goran dobro kuha, ali loše vozi.",
+    "Goran dobar peče, ali loše vozi."
+   ],
+   "answer": "Goran dobro kuha, ali loše vozi.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.fill",
+   "kind": "fill",
+   "prompt": "Goran ___ kuha, ali loše vozi.",
+   "en": "Goran cooks well but drives badly.",
+   "hint": "dobar",
+   "answer": "dobro",
+   "answers": [
+    "Goran dobro kuha, ali loše vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.spot",
+   "kind": "spot",
+   "prompt": "Goran dobar kuha, ali loše vozi.",
+   "en": "Goran cooks well but drives badly.",
+   "tiles": [
+    "Goran",
+    "dobar",
+    "kuha",
+    "ali",
+    "loše",
+    "vozi"
+   ],
+   "answer": "dobar",
+   "answers": [
+    "Goran dobro kuha, ali loše vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.build",
+   "kind": "build",
+   "en": "Goran cooks well but drives badly.",
+   "tiles": [
+    "dobro",
+    "vozi",
+    "kuha",
+    "Goran",
+    "dobar",
+    "loše",
+    "ali"
+   ],
+   "answers": [
+    "Goran dobro kuha, ali loše vozi.",
+    "Goran kuha dobro, ali loše vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.hear",
+   "kind": "hear",
+   "tiles": [
+    "vozi",
+    "ali",
+    "loše",
+    "dobar",
+    "kuha",
+    "dobro",
+    "Goran"
+   ],
+   "answers": [
+    "Goran dobro kuha, ali loše vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.translate",
+   "kind": "translate",
+   "en": "Goran cooks well but drives badly.",
+   "answers": [
+    "Goran dobro kuha, ali loše vozi.",
+    "Goran kuha dobro, ali loše vozi.",
+    "Goran dobro kuha, a loše vozi.",
+    "Goran kuha dobro, a loše vozi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s54",
+   "extra": true,
+   "id": "ec11.s54.speak",
+   "kind": "speak",
+   "answers": [
+    "Goran dobro kuha ali loše vozi"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.meaning",
+   "kind": "meaning",
+   "prompt": "Pas je mali, ali jako gladan.",
+   "options": [
+    "The cat is small but very hungry.",
+    "The dog is small but very hungry.",
+    "The dog is big but not hungry.",
+    "The cat is big but not hungry."
+   ],
+   "answer": "The dog is small but very hungry.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.pick",
+   "kind": "pickForm",
+   "prompt": "Pas je mali, ali jako ___.",
+   "en": "The dog is small but very hungry.",
+   "options": [
+    "gladn",
+    "gladan",
+    "gladna"
+   ],
+   "answer": "gladan",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.which",
+   "kind": "pickSentence",
+   "en": "The dog is small but very hungry.",
+   "options": [
+    "Pas nije mali, ali jako gladna.",
+    "Pas je mali, ali jako gladna.",
+    "Pas nije mali, ali jako gladan.",
+    "Pas je mali, ali jako gladan."
+   ],
+   "answer": "Pas je mali, ali jako gladan.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.fill",
+   "kind": "fill",
+   "prompt": "Pas je mali, ali jako ___.",
+   "en": "The dog is small but very hungry.",
+   "hint": "gladan",
+   "answer": "gladan",
+   "answers": [
+    "Pas je mali, ali jako gladan."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.spot",
+   "kind": "spot",
+   "prompt": "Pas je mali, ali jako gladna.",
+   "en": "The dog is small but very hungry.",
+   "tiles": [
+    "Pas",
+    "je",
+    "mali",
+    "ali",
+    "jako",
+    "gladna"
+   ],
+   "answer": "gladna",
+   "answers": [
+    "Pas je mali, ali jako gladan."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.build",
+   "kind": "build",
+   "en": "The dog is small but very hungry.",
+   "tiles": [
+    "ali",
+    "mali",
+    "gladan",
+    "Pas",
+    "je",
+    "jako",
+    "gladna"
+   ],
+   "answers": [
+    "Pas je mali, ali jako gladan."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.hear",
+   "kind": "hear",
+   "tiles": [
+    "gladna",
+    "je",
+    "gladan",
+    "mali",
+    "ali",
+    "Pas",
+    "jako"
+   ],
+   "answers": [
+    "Pas je mali, ali jako gladan."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.translate",
+   "kind": "translate",
+   "en": "The dog is small but very hungry.",
+   "answers": [
+    "Pas je mali, ali jako gladan.",
+    "Pas je mali, ali je jako gladan.",
+    "Pas je mali, ali vrlo gladan.",
+    "Pas je mali, ali je vrlo gladan."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.fleeting"
+   ],
+   "sentence": "ec11.s55",
+   "extra": true,
+   "id": "ec11.s55.speak",
+   "kind": "speak",
+   "answers": [
+    "Pas je mali ali jako gladan"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.meaning",
+   "kind": "meaning",
+   "prompt": "Ana je umorna, ali puno radi.",
+   "options": [
+    "Ana is tired, but she isn't sleeping.",
+    "Ana is tired, but she's working a lot.",
+    "Ana is tired, but she's working a little."
+   ],
+   "answer": "Ana is tired, but she's working a lot.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.pick",
+   "kind": "pickForm",
+   "prompt": "Ana je umorna, ali ___ radi.",
+   "en": "Ana is tired, but she's working a lot.",
+   "options": [
+    "pun",
+    "puna",
+    "puno"
+   ],
+   "answer": "puno",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.which",
+   "kind": "pickSentence",
+   "en": "Ana is tired, but she's working a lot.",
+   "options": [
+    "Ana je umorna, ali puna radi.",
+    "Ana nije umorna, ali puno radi.",
+    "Ana nije umorna, ali puna radi.",
+    "Ana je umorna, ali puno radi."
+   ],
+   "answer": "Ana je umorna, ali puno radi.",
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.fill",
+   "kind": "fill",
+   "prompt": "Ana je umorna, ali ___ radi.",
+   "en": "Ana is tired, but she's working a lot.",
+   "hint": "pun",
+   "answer": "puno",
+   "answers": [
+    "Ana je umorna, ali puno radi.",
+    "Ana je umorna, ali mnogo radi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.spot",
+   "kind": "spot",
+   "prompt": "Ana je umorna, ali puna radi.",
+   "en": "Ana is tired, but she's working a lot.",
+   "tiles": [
+    "Ana",
+    "je",
+    "umorna",
+    "ali",
+    "puna",
+    "radi"
+   ],
+   "answer": "puna",
+   "answers": [
+    "Ana je umorna, ali puno radi.",
+    "Ana je umorna, ali mnogo radi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.build",
+   "kind": "build",
+   "en": "Ana is tired, but she's working a lot.",
+   "tiles": [
+    "je",
+    "radi",
+    "puna",
+    "Ana",
+    "ali",
+    "umorna",
+    "puno"
+   ],
+   "answers": [
+    "Ana je umorna, ali puno radi.",
+    "Ana je umorna, ali radi puno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.hear",
+   "kind": "hear",
+   "tiles": [
+    "umorna",
+    "ali",
+    "puno",
+    "je",
+    "radi",
+    "Ana",
+    "puna"
+   ],
+   "answers": [
+    "Ana je umorna, ali puno radi."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.translate",
+   "kind": "translate",
+   "en": "Ana is tired, but she's working a lot.",
+   "answers": [
+    "Ana je umorna, ali puno radi.",
+    "Ana je umorna, ali mnogo radi.",
+    "Ana je umorna, a puno radi.",
+    "Ana je umorna, a mnogo radi.",
+    "Ana je umorna, ali radi puno."
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
+  },
+  {
+   "points": [
+    "ec11.how"
+   ],
+   "sentence": "ec11.s56",
+   "extra": true,
+   "id": "ec11.s56.speak",
+   "kind": "speak",
+   "answers": [
+    "Ana je umorna ali puno radi"
+   ],
+   "explain": "**ali** is *but*, with a comma in front."
   }
  ],
  "forms": {
@@ -8090,6 +9746,28 @@
     "plural (only women)"
    ]
   ],
+  "mali": [
+   [
+    "mali",
+    "masc"
+   ],
+   [
+    "mala",
+    "fem"
+   ],
+   [
+    "malu",
+    "fem A"
+   ],
+   [
+    "malog",
+    "A, male person or animal"
+   ],
+   [
+    "male",
+    "plural (only women)"
+   ]
+  ],
   "jak": [
    [
     "jak",
@@ -8113,6 +9791,62 @@
    ],
    [
     "jake",
+    "plural (only women)"
+   ]
+  ],
+  "pun": [
+   [
+    "pun",
+    "masc"
+   ],
+   [
+    "puna",
+    "fem"
+   ],
+   [
+    "puni",
+    "masc before a noun, or plural (men or mixed)"
+   ],
+   [
+    "punu",
+    "fem A"
+   ],
+   [
+    "punog",
+    "A, male person or animal"
+   ],
+   [
+    "pune",
+    "plural (only women)"
+   ]
+  ],
+  "hladan": [
+   [
+    "hladan",
+    "masc"
+   ],
+   [
+    "hladna",
+    "fem"
+   ],
+   [
+    "hladno",
+    "neut"
+   ],
+   [
+    "hladni",
+    "masc before a noun, or plural (men or mixed)"
+   ],
+   [
+    "hladnu",
+    "fem A"
+   ],
+   [
+    "hladnog",
+    "A, male person or animal"
+   ],
+   [
+    "hladne",
     "plural (only women)"
    ]
   ],
@@ -9284,7 +11018,19 @@
     "id": "ec11.story1",
     "hr": "Torta je gotova!",
     "en": "The cake is ready!",
-    "who": "baka"
+    "who": "baka",
+    "build": {
+     "tiles": [
+      "crna",
+      "je",
+      "gladna",
+      "torta",
+      "gotova"
+     ],
+     "accept": [
+      "torta je gotova"
+     ]
+    }
    },
    {
     "id": "ec11.story2",
@@ -9300,13 +11046,18 @@
      ],
      "answer": "It was in the oven too long.",
      "explain": "crna kao noć: as black as night."
-    }
+    },
+    "listen": true
    },
    {
     "id": "ec11.story3",
     "hr": "Crna? Večer je, loše vidim.",
     "en": "Black? It's evening, I can't see well.",
-    "who": "baka"
+    "who": "baka",
+    "tap": {
+     "en": "badly",
+     "answer": "loše"
+    }
    },
    {
     "id": "ec11.story4",
@@ -9317,7 +11068,16 @@
    {
     "id": "ec11.story5",
     "hr": "Fleka brzo jede. Torta je teška i slatka.",
-    "en": "Fleka is eating fast. The cake is heavy and sweet."
+    "en": "Fleka is eating fast. The cake is heavy and sweet.",
+    "ending": {
+     "start": "Fleka brzo jede. Torta je teška i",
+     "answer": "slatka.",
+     "options": [
+      "slatka.",
+      "gladan.",
+      "gladna."
+     ]
+    }
    },
    {
     "id": "ec11.story6",
@@ -9335,6 +11095,48 @@
      "explain": "Fleka brzo jede: he's gobbling it up."
     }
    }
-  ]
+  ],
+  "scene": "ec11-scene",
+  "ending": "ec11-ending",
+  "gaps": {
+   "sentences": [
+    {
+     "before": "Torta je",
+     "answer": "crna",
+     "after": "."
+    },
+    {
+     "before": "Ana je",
+     "answer": "gladna",
+     "after": "."
+    },
+    {
+     "before": "Fleka je",
+     "answer": "sretan",
+     "after": "."
+    }
+   ],
+   "bank": [
+    "crna",
+    "gladan",
+    "sretan",
+    "gladna",
+    "dobra"
+   ]
+  },
+  "order": {
+   "events": [
+    "Torta je gotova.",
+    "Baka loše vidi.",
+    "Fleka brzo jede.",
+    "Fleka je sretan."
+   ],
+   "shown": [
+    "Fleka brzo jede.",
+    "Torta je gotova.",
+    "Baka loše vidi.",
+    "Fleka je sretan."
+   ]
+  }
  }
 }

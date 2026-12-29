@@ -1,14 +1,20 @@
 import SwiftUI
 import FlekaCore
 
-/// "What does this mean?", with a NEW WORD tag when the sentence brings a word you just met.
+/// "What does this mean?", with a NEW WORD tag when the sentence brings a word you just met, or a tag that says that a mistake
+/// brought this question.
 struct ExerciseTitle: View {
     let title: String
     var isNew = false
+    @Environment(\.comeback) private var comeback
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            if isNew { Tag(text: "New word") }
+            switch comeback {
+            case .similar?: Tag(text: "One more like it", symbol: "arrow.turn.down.right", color: Theme.orangeText)
+            case .again?: Tag(text: "Once more", symbol: "arrow.counterclockwise", color: Theme.orangeText)
+            case nil: if isNew { Tag(text: "New word") }
+            }
             Text(title)
                 .font(Theme.heading(26, relativeTo: .title2))
                 .foregroundStyle(Theme.ink)
@@ -16,6 +22,18 @@ struct ExerciseTitle: View {
                 .accessibilityAddTraits(.isHeader)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+private struct ComebackKey: EnvironmentKey {
+    static let defaultValue: Comeback? = nil
+}
+
+extension EnvironmentValues {
+    /// Why the exercise on screen is there, if a mistake brought it.
+    var comeback: Comeback? {
+        get { self[ComebackKey.self] }
+        set { self[ComebackKey.self] = newValue }
     }
 }
 
@@ -40,7 +58,7 @@ struct SentenceBubble: View {
                     HintText(text: text, senses: model.sentence(for: exercise)?.senses, vocabulary: model.vocabulary, newWords: model.newWords,
                              only: model.tappable(in: exercise), hidden: hidden, gap: gap, lookUp: { spoken, words in
                                  model.lookUp(words)
-                                 speaker.say(spoken)
+                                 speaker.say(spoken, by: model.speaker(for: exercise))
                              }, closed: closed)
                 }
                 if let english {
@@ -65,7 +83,7 @@ struct EnglishBubble: View {
                 HintText(english: sentence, vocabulary: model.vocabulary, newWords: model.newWords,
                          only: model.tappable(in: exercise), lookUp: { spoken, words in
                              model.lookUp(words)
-                             speaker.say(spoken)
+                             speaker.say(spoken, by: model.speaker(for: exercise))
                          }, closed: closed)
             } else {
                 Text(text)
@@ -188,10 +206,10 @@ struct ChoiceExercise: View {
     private func play() {
         let text = exercise.answer.map { Blank.fill(exercise.prompt ?? "", with: $0).sentence } ?? sentence?.hr ?? ""
         if model.isShowingFeedback || isSpelling {
-            speaker.say(text, recording: content.audioURL(for: exercise.sentence))
+            speaker.say(text, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence))
         } else {
             // Before answering, read the sentence with a pause where the gap is.
-            speaker.say((exercise.prompt ?? "").replacingOccurrences(of: Blank.marker, with: "…"))
+            speaker.say((exercise.prompt ?? "").replacingOccurrences(of: Blank.marker, with: "…"), by: model.speaker(for: exercise))
         }
     }
 
@@ -201,7 +219,7 @@ struct ChoiceExercise: View {
         let expected = Blank.fill(prompt, with: answer)
         if selected == answer {
             model.submit(correct: true)
-            speaker.say(expected.sentence, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+            speaker.say(expected.sentence, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
         } else {
             let typed = Blank.fill(prompt, with: selected)
             let result = AnswerChecker.check(typed.sentence, accepted: [expected.sentence], lexicon: model.lexicon)
@@ -277,7 +295,7 @@ struct MeaningExercise: View {
 
     private func play(slow: Bool = false) {
         guard let sentence else { return }
-        speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id), slow: slow)
+        speaker.say(sentence.hr, by: model.speaker(for: exercise), recording: content.audioURL(for: sentence.id), slow: slow)
     }
 
     private func look(_ option: String) -> OptionButton.Look {
@@ -296,6 +314,66 @@ struct MeaningExercise: View {
             model.submit(correct: true, lines: exercise.type == .ask ? why : [])
         } else {
             model.submit(correct: false, solution: exercise.answer, lines: why, picked: selected)
+        }
+    }
+}
+
+// MARK: - Which one says it?
+
+/// The English, and Croatian sentences that are an ending or a word apart.
+struct SentenceChoiceExercise: View {
+    let exercise: Exercise
+    @ObservedObject var model: LessonModel
+    @EnvironmentObject var speaker: Speaker
+    @EnvironmentObject var content: ContentStore
+    @State var selected: String?
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    ExerciseTitle(title: "How do you say this?")
+                    EnglishBubble(exercise: exercise, text: exercise.en ?? "", model: model)
+                    VStack(spacing: 12) {
+                        ForEach(exercise.options ?? [], id: \.self) { option in
+                            OptionButton(text: option, look: look(option)) { answer(option) }
+                                .accessibilityHint("Answers right away")
+                        }
+                    }
+                    .allowsHitTesting(!model.isShowingFeedback)
+                }
+                .padding(20)
+            }
+            CheckBar(model: model, canCheck: selected != nil, autoCheck: true, giveUp: {
+                model.giveUp(solution: exercise.answer)
+            }, check: check)
+        }
+    }
+
+    /// One tap answers.
+    private func answer(_ option: String) {
+        guard selected == nil, !model.isShowingFeedback else { return }
+        withAnimation(.easeOut(duration: 0.1)) { selected = option }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { check() }
+    }
+
+    private func look(_ option: String) -> OptionButton.Look {
+        if model.isShowingFeedback {
+            if option == exercise.answer { return .correct }
+            return option == selected ? .wrong : .idle
+        }
+        return option == selected ? .selected : .idle
+    }
+
+    private func check() {
+        guard let selected, let answer = exercise.answer else { return }
+        if selected == answer {
+            model.submit(correct: true)
+            speaker.say(answer, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+        } else {
+            let result = AnswerChecker.check(selected, accepted: [answer], lexicon: model.lexicon)
+            model.submit(correct: false, solution: answer, typed: selected,
+                         lines: result.diagnoses.map(\.message) + [exercise.explain].compactMap { $0 }, picked: selected, result: result)
         }
     }
 }
@@ -323,22 +401,7 @@ struct BuildExercise: View {
                     } else if let en = exercise.en {
                         EnglishBubble(exercise: exercise, text: en, model: model)
                     }
-                    answerLines
-                    FlowLayout(spacing: 10, lineSpacing: 12, centered: true) {
-                        ForEach(tiles.indices, id: \.self) { index in
-                            let used = picked.contains(index)
-                            Button {
-                                picked.append(index)
-                                Haptics.tap()
-                                SoundFX.shared.play(.tap)
-                            } label: {
-                                WordTile(text: tiles[index], hidden: used)
-                            }
-                            .buttonStyle(PressableStyle())
-                            .disabled(used)
-                        }
-                    }
-                    .padding(.top, 8)
+                    TileBuilder(tiles: tiles, picked: $picked)
                     if listening { CantListenButton(model: model) }
                 }
                 .padding(20)
@@ -350,6 +413,49 @@ struct BuildExercise: View {
         }
         .onAppear {
             if listening { play(slow: false) }
+        }
+    }
+
+    private func play(slow: Bool) {
+        guard let sentence else { return }
+        speaker.say(sentence.hr, by: model.speaker(for: exercise), recording: content.audioURL(for: sentence.id), slow: slow)
+    }
+
+    private func check() {
+        let built = picked.map { tiles[$0] }.joined(separator: " ")
+        let result = AnswerChecker.check(built, accepted: exercise.acceptedAnswers, lexicon: model.lexicon)
+        let feedback = model.feedback(for: result, exercise: exercise)
+        model.submit(correct: result.accepted, solution: feedback.solution, typed: built, lines: feedback.lines,
+                     result: result)
+        if result.accepted {
+            speaker.say(result.closestAnswer, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+        }
+    }
+}
+
+/// Tiles to put a sentence together. The ones you pick move up to two ruled lines, and a tap there puts them back.
+struct TileBuilder: View {
+    let tiles: [String]
+    @Binding var picked: [Int]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 22) {
+            answerLines
+            FlowLayout(spacing: 10, lineSpacing: 12, centered: true) {
+                ForEach(tiles.indices, id: \.self) { index in
+                    let used = picked.contains(index)
+                    Button {
+                        picked.append(index)
+                        Haptics.tap()
+                        SoundFX.shared.play(.tap)
+                    } label: {
+                        WordTile(text: tiles[index], hidden: used)
+                    }
+                    .buttonStyle(PressableStyle())
+                    .disabled(used)
+                }
+            }
+            .padding(.top, 8)
         }
     }
 
@@ -377,22 +483,6 @@ struct BuildExercise: View {
             }
         }
         .accessibilityLabel(picked.isEmpty ? "Your answer, empty" : "Your answer: " + picked.map { tiles[$0] }.joined(separator: " "))
-    }
-
-    private func play(slow: Bool) {
-        guard let sentence else { return }
-        speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id), slow: slow)
-    }
-
-    private func check() {
-        let built = picked.map { tiles[$0] }.joined(separator: " ")
-        let result = AnswerChecker.check(built, accepted: exercise.acceptedAnswers, lexicon: model.lexicon)
-        let feedback = model.feedback(for: result, exercise: exercise)
-        model.submit(correct: result.accepted, solution: feedback.solution, typed: built, lines: feedback.lines,
-                     result: result)
-        if result.accepted {
-            speaker.say(result.closestAnswer, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
-        }
     }
 }
 
@@ -458,7 +548,7 @@ struct TypeExercise: View {
 
     private func play(slow: Bool) {
         guard let sentence else { return }
-        speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id), slow: slow)
+        speaker.say(sentence.hr, by: model.speaker(for: exercise), recording: content.audioURL(for: sentence.id), slow: slow)
     }
 
     private func check() {
@@ -468,7 +558,7 @@ struct TypeExercise: View {
         model.submit(correct: result.accepted, solution: feedback.solution ?? (result.accepted ? nil : result.closestAnswer),
                      typed: text, lines: feedback.lines, result: result)
         if result.accepted && !isListening {
-            speaker.say(result.closestAnswer, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+            speaker.say(result.closestAnswer, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
         }
     }
 }
@@ -518,9 +608,9 @@ struct FillExercise: View {
 
     private func play() {
         if model.isShowingFeedback {
-            speaker.say(exercise.acceptedAnswers.first ?? "", recording: content.audioURL(for: exercise.sentence))
+            speaker.say(exercise.acceptedAnswers.first ?? "", by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence))
         } else {
-            speaker.say(prompt.replacingOccurrences(of: Blank.marker, with: "…"))
+            speaker.say(prompt.replacingOccurrences(of: Blank.marker, with: "…"), by: model.speaker(for: exercise))
         }
     }
 
@@ -533,7 +623,7 @@ struct FillExercise: View {
         let feedback = model.feedback(for: result, exercise: exercise)
         model.submit(correct: result.accepted, solution: feedback.solution, typed: typed, lines: feedback.lines, result: result)
         if result.accepted {
-            speaker.say(result.closestAnswer, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+            speaker.say(result.closestAnswer, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
         }
     }
 }
@@ -614,7 +704,7 @@ struct SpeakExercise: View {
                             EnglishBubble(exercise: exercise, text: en, model: model)
                         } else if let sentence {
                             SentenceBubble(exercise: exercise, text: sentence.hr, model: model, english: sentence.en) {
-                                speaker.say(sentence.hr, recording: content.audioURL(for: sentence.id))
+                                speaker.say(sentence.hr, by: model.speaker(for: exercise), recording: content.audioURL(for: sentence.id))
                             }
                         }
                     }
@@ -627,6 +717,7 @@ struct SpeakExercise: View {
                             .buttonStyle(ChunkyButtonStyle(.danger, height: 64))
                         } else {
                             Button {
+                                speaker.stop()  // a sentence still on its way would cut off the microphone
                                 Task { await recognizer.start() }
                             } label: {
                                 Label(recognizer.transcript.isEmpty ? "Tap to speak" : "Say it again", systemImage: "mic.fill")
@@ -691,7 +782,7 @@ struct SpeakExercise: View {
     }
 
     private func playAnswer() {
-        speaker.say(exercise.acceptedAnswers.first ?? "", recording: content.audioURL(for: exercise.sentence), delay: 0.5)
+        speaker.say(exercise.acceptedAnswers.first ?? "", by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.5)
     }
 
     private func check() {
@@ -963,7 +1054,7 @@ struct SpotExercise: View {
     }
 
     private func play(_ sentence: String) {
-        speaker.say(sentence, recording: content.audioURL(for: exercise.sentence), delay: 0.35)
+        speaker.say(sentence, by: model.speaker(for: exercise), recording: content.audioURL(for: exercise.sentence), delay: 0.35)
     }
 }
 

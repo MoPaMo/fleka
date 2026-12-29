@@ -40,12 +40,7 @@ struct RootView: View {
         .fullScreenCover(item: $router.lesson) { plan in
             LessonView(plan: plan, vocabulary: content.vocabulary, progress: progress)
         }
-        .fullScreenCover(item: $router.game) { game in
-            switch game {
-            case .speed: SpeedRoundView()
-            case .sort: GenderSortView()
-            }
-        }
+        .fullScreenCover(item: $router.game) { GameView(start: $0) }
         .fullScreenCover(isPresented: $showOnboarding) {
             OnboardingView { showOnboarding = false }
         }
@@ -139,9 +134,10 @@ struct RootView: View {
         if arguments.contains("-screenshotLesson") {
             let wanted = value(after: "-screenshotChapter").flatMap(Int.init) ?? 3
             if let chapter = content.chapters.first(where: { $0.number == wanted }) {
-                // -screenshotStep takes a number, or "story" for the last step.
-                let last = LessonPlanner.steps(for: chapter).count - 1
-                let step = value(after: "-screenshotStep").map { $0 == "story" ? last : Int($0) ?? 0 } ?? 0
+                // -screenshotStep takes a number, "story", or "last" for your turn.
+                let steps = LessonPlanner.steps(for: chapter)
+                let story = steps.firstIndex(where: \.isStory) ?? 0
+                let step = value(after: "-screenshotStep").map { $0 == "story" ? story : $0 == "last" ? steps.count - 1 : Int($0) ?? 0 } ?? 0
                 router.lesson = .lesson(chapter, step: step, in: content.chapters, progress: store.progress,
                                         vocabulary: content.vocabulary, seed: 1)
             }
@@ -159,11 +155,7 @@ struct RootView: View {
             router.lesson = .weakSpot(spot, chapters: content.chapters, progress: progress, vocabulary: content.vocabulary,
                                       analyzer: content.analyzer)
         }
-        switch value(after: "-screenshotGame") {
-        case "speed": router.game = .speed
-        case "sort": router.game = .sort
-        default: break
-        }
+        if let game = value(after: "-screenshotGame").flatMap(MiniGame.init(rawValue:)) { router.game = .practice(game) }
         refreshReminders()
     }
 }

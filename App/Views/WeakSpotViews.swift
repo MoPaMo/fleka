@@ -270,6 +270,8 @@ struct SpotsPage: View {
     let fixed: [String]
     let found: [String]
     let practised: WeakSpot?
+    /// What a session on all weak spots practised.
+    var mixed: [WeakSpot] = []
     let chapters: [Chapter]
 
     var body: some View {
@@ -290,6 +292,24 @@ struct SpotsPage: View {
                     note("One more right answer on another day and it's fixed.")
                 }
             }
+            if !mixed.isEmpty {
+                VStack(alignment: .leading, spacing: 14) {
+                    ForEach(mixed) { spot in
+                        HStack(spacing: 12) {
+                            Text(name(spot.key)).font(Theme.font(16, .bold, relativeTo: .subheadline)).foregroundStyle(Theme.ink)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: 4)
+                            FixPips(right: spot.fix.right)
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("\(name(spot.key)), \(spot.fix.right) of \(WeakSpot.rightsToFix) steps to fix it")
+                    }
+                }
+                .card()
+                if mixed.contains(where: { $0.fix.right >= WeakSpot.rightsToFix && $0.fix.days < WeakSpot.daysToFix }) {
+                    note("Three green dots: one more right answer on another day and it's fixed.")
+                }
+            }
             if !found.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(found, id: \.self) { key in
@@ -306,8 +326,9 @@ struct SpotsPage: View {
 
     private var title: String {
         if !fixed.isEmpty { return fixed.count == 1 ? "Weak spot fixed!" : "\(fixed.count) weak spots fixed!" }
-        guard let practised else { return "Fleka noticed a pattern" }
-        return practised.fix.right > 0 ? "Getting stronger" : "Keep at it"
+        let spots = mixed + (practised.map { [$0] } ?? [])
+        guard !spots.isEmpty else { return "Fleka noticed a pattern" }
+        return spots.contains { $0.fix.right > 0 } ? "Getting stronger" : "Keep at it"
     }
 
     private func note(_ text: String) -> some View {
