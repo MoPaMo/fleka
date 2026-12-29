@@ -1,0 +1,50 @@
+Test Case '-[BookTests.BookTests testArrowComesBack]' started.
+BOOK arrow after 2 swipes: there false, towns ["EC 26 at -618", "EC 27 at 420"]
+BOOK arrow after 4 swipes: there false, towns ["EC 23 at -1265", "EC 24 at 104", "EC 25 at 1365"]
+Test Case '-[BookTests.BookTests testArrowComesBack]' passed (45.440 seconds).
+Test Case '-[BookTests.BookTests testStartsA]' started.
+BOOK start EC 10 step 2: towns ["EC 9 at -1559", "EC 10 at 125"], next at [456, 569], seen ec10, window 874
+BOOK book at EC 10 step 2: want EC 10, tabs end at 169, titles ["EC 8 at -688", "EC 8 at -672", "EC 9 at 179", "EC 9 at 195", "EC 10 at 1256", "EC 10 at 1272"]
+/Users/runner/work/fleka/fleka/tools/voicecheck/uitests/BookTests.swift:43: error: -[BookTests.BookTests testStartsA] : XCTAssertEqualWithAccuracy failed: ("1256.3333740234375") is not equal to ("179.0") +/- ("12.0") - book at EC 10 step 2
+BOOK start EC 12 step 4: towns ["EC 11 at -1352", "EC 12 at -93", "EC 13 at 1301"], next at [456, 569], seen ec12, window 874
+BOOK book at EC 12 step 4: want EC 12, tabs end at 169, titles ["EC 11 at -598", "EC 11 at -582", "EC 12 at 179", "EC 12 at 194", "EC 13 at 980", "EC 13 at 996"]
+BOOK start EC 15 step 1: towns ["EC 14 at -799", "EC 15 at 238"], next at [456, 569], seen ec15, window 874
+BOOK book at EC 15 step 1: want EC 15, tabs end at 169, titles ["EC 14 at -483", "EC 14 at -466", "EC 15 at 179", "EC 15 at 195", "EC 16 at 926", "EC 16 at 942"]
+BOOK start EC 17 step 0: towns ["EC 16 at -805", "EC 17 at 344"], next at [456, 569], seen ec17, window 874
+BOOK book at EC 17 step 0: want EC 17, tabs end at 169, titles ["EC 16 at -616", "EC 16 at -599", "EC 17 at 179", "EC 17 at 195", "EC 18 at 913", "EC 18 at 929"]
+BOOK start EC 19 step 6: towns ["EC 18 at -1466", "EC 19 at -313", "EC 20 at 1175"], next at [456, 569], seen ec19, window 874
+BOOK book at EC 19 step 6: want EC 19, tabs end at 169, titles ["EC 18 at -609", "EC 18 at -593", "EC 19 at 179", "EC 19 at 194", "EC 20 at 985", "EC 20 at 1001"]
+BOOK start EC 21 step 3: towns ["EC 20 at -1129", "EC 21 at 18", "EC 22 at 1300"], next at [456], seen ec21, window 874
+BOOK book at EC 21 step 3: want EC 21, tabs end at 169, titles ["EC 20 at -645", "EC 20 at -629", "EC 21 at 179", "EC 21 at 194", "EC 22 at 926", "EC 22 at 942"]
+Test Case '-[BookTests.BookTests testStartsA]' failed (132.035 seconds).
+Test Case '-[BookTests.BookTests testStartsB]' started.
+BOOK start EC 23 step 1: towns ["EC 22 at -1020", "EC 23 at 237"], next at [456, 569], seen ec23, window 874
+BOOK book at EC 23 step 1: want EC 23, tabs end at 169, titles ["EC 22 at -681", "EC 22 at -665", "EC 23 at 179", "EC 23 at 195", "EC 24 at 995", "EC 24 at 1011"]
+BOOK start EC 23 step 5: towns ["EC 22 at -1460", "EC 23 at -202", "EC 24 at 1301"], next at [456, 569], seen ec23, window 874
+BOOK book at EC 23 step 5: want EC 23, tabs end at 169, titles ["EC 22 at -681", "EC 22 at -665", "EC 23 at 179", "EC 23 at 195", "EC 24 at 1054", "EC 24 at 1070"]
+BOOK start EC 25 step 2: towns ["EC 24 at -1134", "EC 25 at 127"], next at [456, 569], seen ec25, window 874
+BOOK book at EC 25 step 2: want EC 25, tabs end at 169, titles ["EC 24 at -735", "EC 24 at -719", "EC 25 at 179", "EC 25 at 195", "EC 26 at 906", "EC 26 at 922", "EC 27 at 1507", "EC 27 at 1523"]
+BOOK start EC 26 step 7: towns ["EC 25 at -1682", "EC 26 at -422", "EC 27 at 749"], next at [456, 569, 837], seen ec26, window 874
+BOOK book at EC 26 step 7: want EC 26, tabs end at 169, titles ["EC 25 at -627", "EC 25 at -611", "EC 26 at 179", "EC 26 at 194", "EC 27 at 859", "EC 27 at 874"]
+BOOK start EC 28 step 3: towns ["EC 27 at -1240", "EC 28 at 17", "EC 29 at 1300"], next at [456, 569], seen ec28, window 874
+BOOK book at EC 28 step 3: want EC 28, tabs end at 169, titles ["EC 27 at -627", "EC 27 at -611", "EC 28 at 179", "EC 28 at 194", "EC 29 at 908", "EC 29 at 924"]
+BOOK start EC 28 step 6: towns ["EC 27 at -1570", "EC 28 at -312", "EC 29 at 970"], next at [456, 569], seen ec28, window 874
+BOOK book at EC 28 step 6: want EC 28, tabs end at 169, titles ["EC 27 at -627", "EC 27 at -611", "EC 28 at 179", "EC 28 at 194", "EC 29 at 967", "EC 29 at 983"]
+Test Case '-[BookTests.BookTests testStartsB]' passed (112.451 seconds).
+Test Case '-[BookTests.BookTests testStartsC]' started.
+BOOK start EC 30 step 0: towns ["EC 29 at -1006", "EC 30 at 347"], next at [456, 569], seen ec30, window 874
+BOOK book at EC 30 step 0: want EC 30, tabs end at 169, titles ["EC 28 at -609", "EC 28 at -593", "EC 29 at 179", "EC 29 at 194", "EC 30 at 1010", "EC 30 at 1026"]
+/Users/runner/work/fleka/fleka/tools/voicecheck/uitests/BookTests.swift:43: error: -[BookTests.BookTests testStartsC] : XCTAssertEqualWithAccuracy failed: ("1010.3333129882812") is not equal to ("179.0") +/- ("12.0") - book at EC 30 step 0
+BOOK start EC 31 step 3: towns ["EC 30 at -1131", "EC 31 at 17", "EC 32 at 1301"], next at [456], seen ec31, window 874
+BOOK book at EC 31 step 3: want EC 31, tabs end at 169, titles ["EC 30 at -591", "EC 30 at -575", "EC 31 at 179", "EC 31 at 194", "EC 32 at 969", "EC 32 at 984"]
+BOOK start EC 32 step 5: towns ["EC 31 at -1463", "EC 32 at -203", "EC 33 at 1190"], next at [456, 569], seen ec32, window 874
+BOOK book at EC 32 step 5: want EC 32, tabs end at 169, titles ["EC 31 at -670", "EC 31 at -653", "EC 32 at 179", "EC 32 at 195", "EC 33 at 1107", "EC 33 at 1123"]
+BOOK start EC 33 step 8: towns ["EC 33 at -532", "EC 34 at 860"], next at [456, 569, 947], seen ec33, window 874
+BOOK book at EC 33 step 8: want EC 33, tabs end at 169, titles ["EC 32 at -789", "EC 32 at -773", "EC 33 at 179", "EC 33 at 194", "EC 34 at 1010", "EC 34 at 1026"]
+BOOK start EC 34 step 1: towns ["EC 33 at -1020", "EC 34 at 237"], next at [456, 569], seen ec34, window 874
+BOOK book at EC 34 step 1: want EC 34, tabs end at 169, titles ["EC 33 at -652", "EC 33 at -636", "EC 34 at 179", "EC 34 at 194", "EC 35 at 962", "EC 35 at 978"]
+BOOK start EC 35 step 2: towns ["EC 34 at -1022", "EC 35 at 126"], next at [456, 569], seen ec35, window 874
+BOOK book at EC 35 step 2: want EC 35, tabs end at 169, titles ["EC 34 at -683", "EC 34 at -667", "EC 35 at 179", "EC 35 at 194"]
+Test Case '-[BookTests.BookTests testStartsC]' failed (115.706 seconds).
+** TEST FAILED **
+FAILED
