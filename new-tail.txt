@@ -1,28 +1,28 @@
-    t =   112.52s Find the Any (Element at index 2)
-    t =   112.75s Find the "EC 34 · DUBROVNIK" StaticText
-    t =   113.18s Find the Any (Element at index 3)
-    t =   113.45s Find the "EC 35 · CAVTAT" StaticText
-    t =   113.73s Find the SegmentedControl (First Match)
-BOOK book at EC 35 step 2: want EC 35, tabs end at 169, titles ["EC 34 at -683", "EC 34 at -667", "EC 35 at 179", "EC 35 at 194"]
-    t =   114.15s Terminate com.mopamo.fleka:28005
-    t =   115.24s Tear Down
-Test Case '-[BookTests.BookTests testStartsC]' failed (115.706 seconds).
-Test Suite 'BookTests' failed at 2026-12-29 09:25:27.144.
-	 Executed 4 tests, with 2 failures (0 unexpected) in 405.632 (405.645) seconds
-Test Suite 'BookTests.xctest' failed at 2026-12-29 09:25:27.145.
-	 Executed 4 tests, with 2 failures (0 unexpected) in 405.632 (405.646) seconds
-Test Suite 'All tests' failed at 2026-12-29 09:25:27.145.
-	 Executed 4 tests, with 2 failures (0 unexpected) in 405.632 (405.649) seconds
-2026-12-29 09:26:48.862 xcodebuild[2845:12676] [MT] IDETestOperationsObserverDebug: 544.842 elapsed -- Testing started completed.
-2026-12-29 09:26:48.866 xcodebuild[2845:12676] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-29 09:26:48.866 xcodebuild[2845:12676] [MT] IDETestOperationsObserverDebug: 544.845 sec, +544.845 sec -- end
+    t =   100.68s Find the Any (Element at index 4)
+    t =   100.80s Find the "EC 30 · KORČULA" StaticText
+    t =   100.90s Find the Any (Element at index 5)
+    t =   101.05s Find the "EC 31 · LASTOVO" StaticText
+    t =   101.21s Find the SegmentedControl (First Match)
+BOOK banner 2 at EC 30 step 0: want EC 30, tabs end at 169, titles ["EC 29 at -652", "EC 29 at -636", "EC 30 at 179", "EC 30 at 195", "EC 31 at 870", "EC 31 at 886"]
+    t =   101.34s Terminate com.mopamo.fleka:25976
+    t =   102.39s Tear Down
+Test Case '-[BookTests.BookTests testWhereAUnitBegins]' failed (102.675 seconds).
+Test Suite 'BookTests' failed at 2026-12-29 09:42:25.362.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 296.909 (296.913) seconds
+Test Suite 'BookTests.xctest' failed at 2026-12-29 09:42:25.363.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 296.909 (296.915) seconds
+Test Suite 'All tests' failed at 2026-12-29 09:42:25.363.
+	 Executed 3 tests, with 2 failures (0 unexpected) in 296.909 (296.918) seconds
+2026-12-29 09:43:33.141 xcodebuild[2964:13314] [MT] IDETestOperationsObserverDebug: 410.725 elapsed -- Testing started completed.
+2026-12-29 09:43:33.143 xcodebuild[2964:13314] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-29 09:43:33.143 xcodebuild[2964:13314] [MT] IDETestOperationsObserverDebug: 410.725 sec, +410.725 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/work/fleka/fleka/build/Logs/Test/Test-Fleka-2026.12.29_09-15-41-+0000.xcresult
+	/Users/runner/work/fleka/fleka/build/Logs/Test/Test-Fleka-2026.12.29_09-33-55-+0000.xcresult
 
 Failing tests:
-	BookTests.testStartsA()
-	BookTests.testStartsC()
+	BookTests.testWhereAUnitBegins()
+	BookTests.testWhereAUnitBegins()
 
 ** TEST FAILED **
 

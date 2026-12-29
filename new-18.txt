@@ -1,0 +1,28 @@
+Test Case '-[BookTests.BookTests testBookFollowsYourScrolling]' started.
+BOOK scroll 1: towns ["EC 26 at -1492", "EC 27 at -454", "EC 28 at 803"], seen EC 27
+BOOK scroll 1: want EC 27, tabs end at 169, titles ["EC 26 at -501", "EC 26 at -485", "EC 27 at 179", "EC 27 at 194", "EC 28 at 985", "EC 28 at 1001"]
+BOOK scroll 2: towns ["EC 26 at -626", "EC 27 at 412"], seen EC 27
+BOOK scroll 2: want EC 27, tabs end at 169, titles ["EC 26 at -501", "EC 26 at -485", "EC 27 at 179", "EC 27 at 194", "EC 28 at 985", "EC 28 at 1001"]
+BOOK scroll 3: towns ["EC 25 at -1012", "EC 26 at 246", "EC 27 at 1285"], seen EC 26
+BOOK scroll 3: want EC 26, tabs end at 169, titles ["EC 25 at -627", "EC 25 at -611", "EC 26 at 179", "EC 26 at 194", "EC 27 at 859", "EC 27 at 874"]
+Test Case '-[BookTests.BookTests testBookFollowsYourScrolling]' passed (96.121 seconds).
+Test Case '-[BookTests.BookTests testFlagAndTables]' started.
+BOOK flag at EC 23, after scrolling away: want EC 23, tabs end at 169, titles ["EC 22 at -681", "EC 22 at -665", "EC 23 at 179", "EC 23 at 195", "EC 24 at 1054", "EC 24 at 1070"]
+BOOK back from the tables: want EC 23, tabs end at 169, titles ["EC 22 at -681", "EC 22 at -665", "EC 23 at 179", "EC 23 at 194", "EC 24 at 1054", "EC 24 at 1070"]
+Test Case '-[BookTests.BookTests testFlagAndTables]' passed (98.112 seconds).
+Test Case '-[BookTests.BookTests testWhereAUnitBegins]' started.
+BOOK unit start EC 10 step 2: banners ["Grammar for unit 2 at 118"]
+BOOK banner 1 at EC 10 step 2: want EC 10, tabs end at 169, titles ["EC 9 at -898", "EC 9 at -882", "EC 10 at 179", "EC 10 at 195", "EC 11 at 995", "EC 11 at 1011"]
+BOOK unit start EC 20 step 0: banners ["Grammar for unit 2 at 118", "Grammar for unit 3 at 234"]
+BOOK banner 1 at EC 20 step 0: want EC 19, tabs end at 169, titles ["EC 18 at -609", "EC 18 at -593", "EC 19 at 179", "EC 19 at 194", "EC 20 at 985", "EC 20 at 1001"]
+BOOK banner 2 at EC 20 step 0: want EC 20, tabs end at 169, titles ["EC 19 at -627", "EC 19 at -611", "EC 20 at 179", "EC 20 at 195", "EC 21 at 924", "EC 21 at 940"]
+BOOK unit start EC 20 step 3: banners ["Grammar for unit 4 at 118"]
+BOOK banner 1 at EC 20 step 3: want EC 20, tabs end at 169, titles ["EC 29 at -554", "EC 29 at -537", "EC 30 at 179", "EC 30 at 195", "EC 31 at 850", "EC 31 at 866"]
+/Users/runner/work/fleka/fleka/tools/voicecheck/uitests/BookTests.swift:42: error: -[BookTests.BookTests testWhereAUnitBegins] : XCTAssertNotNil failed - banner 1 at EC 20 step 3
+/Users/runner/work/fleka/fleka/tools/voicecheck/uitests/BookTests.swift:43: error: -[BookTests.BookTests testWhereAUnitBegins] : XCTAssertEqualWithAccuracy failed: ("0.0") is not equal to ("179.0") +/- ("12.0") - banner 1 at EC 20 step 3
+BOOK unit start EC 30 step 0: banners ["Grammar for unit 3 at 117", "Grammar for unit 4 at 234"]
+BOOK banner 1 at EC 30 step 0: want EC 29, tabs end at 169, titles ["EC 28 at -609", "EC 28 at -593", "EC 29 at 179", "EC 29 at 194", "EC 30 at 1010", "EC 30 at 1026"]
+BOOK banner 2 at EC 30 step 0: want EC 30, tabs end at 169, titles ["EC 29 at -652", "EC 29 at -636", "EC 30 at 179", "EC 30 at 195", "EC 31 at 870", "EC 31 at 886"]
+Test Case '-[BookTests.BookTests testWhereAUnitBegins]' failed (102.675 seconds).
+** TEST FAILED **
+FAILED
