@@ -140,9 +140,9 @@ public struct ChestReward: Sendable, Equatable {
 
 /// Everything Fleka remembers about you; saved as one JSON file on the phone.
 public struct CourseProgress: Codable, Sendable, Equatable {
-    /// 4 = a review step in every other chapter; 3 = more, smaller grammar points and a story per chapter;
+    /// 5 = a phrase step in EC 12, 13 and 15; 4 = a review step in every other chapter; 3 = more, smaller grammar points and a story per chapter;
     /// 2 = steps per grammar point; 1 = the first three-level builds.
-    public static let currentVersion = 4
+    public static let currentVersion = 5
     public static let maxFreezes = 2
 
     public var version = CourseProgress.currentVersion
@@ -267,7 +267,7 @@ public struct CourseProgress: Codable, Sendable, Equatable {
                 case let .learn(point): learned.append(point)
                 case .practice: practice = true
                 case let .review(range): reviews.append(range)
-                case .story, .yourTurn: break
+                case .phrases, .story, .yourTurn: break
                 }
             }
             // A practice round goes over the whole chapter, so skipping one takes all of it.
@@ -325,12 +325,20 @@ public struct CourseProgress: Codable, Sendable, Equatable {
         guard version < CourseProgress.currentVersion, !chapters.isEmpty else { return }
         if version < 3 { fitToSmallerPoints(chapters) }
         // Whoever is past the place of a new review step has it behind them.
-        for chapter in chapters where LessonPlanner.reviewRange(in: chapter) != nil {
+        if version < 4 {
+            for chapter in chapters where LessonPlanner.reviewRange(in: chapter) != nil {
+                let done = level(chapter.id)
+                if done > LessonPlanner.reviewPosition(in: chapter) { levels[chapter.id] = done + 1 }
+            }
+        }
+        // The same for a phrase step. Whoever has only practised the chapter gets it next.
+        for chapter in chapters {
             let done = level(chapter.id)
-            if done > LessonPlanner.reviewPosition(in: chapter) { levels[chapter.id] = done + 1 }
+            let place = LessonPlanner.steps(for: chapter).firstIndex { if case .phrases = $0 { return true } else { return false } }
+            if let place, done > place { levels[chapter.id] = done + 1 }
         }
         // Chapters you had jumped over, before that took a test, count as known.
-        if let home = chapters.lastIndex(where: { chapter in chapter.grammarPoints.filter { memory[$0.id] != nil }.count >= 3 }) {
+        if version < 4, let home = chapters.lastIndex(where: { chapter in chapter.grammarPoints.filter { memory[$0.id] != nil }.count >= 3 }) {
             for chapter in chapters[..<home] where !isPractised(chapter) { markDone(chapter, now: now) }
         }
         version = CourseProgress.currentVersion

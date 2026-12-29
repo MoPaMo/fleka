@@ -58,7 +58,8 @@ final class ProgressTests: XCTestCase {
         XCTAssertFalse(learner.isDone(chapters[1]))
     }
 
-    /// Progress is saved as a number of steps, so the order of a chapter's steps is a promise: a new kind goes at the end.
+    /// Progress is saved as a number of steps, so the order of a chapter's steps is a promise: a new step goes at the end,
+    /// or saved progress has to be moved, as `testPhraseStepsMoveWhatComesAfterThem` checks.
     func testStepsKeepTheirPlaces() throws {
         for chapter in try ContentTests.loadChapters() {
             var expected = chapter.grammarPoints.map(Step.learn)
@@ -66,9 +67,56 @@ final class ProgressTests: XCTestCase {
                 expected.insert(.review((chapter.number - 4)...(chapter.number - 1)), at: (chapter.grammarPoints.count + 1) / 2)
             }
             expected += [.practice(1), .practice(2)]
+            if let set = chapter.phrases { expected.append(.phrases(set)) }
             if let story = chapter.story { expected.append(.story(story)) }
             expected.append(.yourTurn(try XCTUnwrap(chapter.writing)))
             XCTAssertEqual(LessonPlanner.steps(for: chapter), expected, chapter.id)
+        }
+    }
+
+    func testPhraseStepsMoveWhatComesAfterThem() throws {
+        let chapters = try ContentTests.loadChapters()
+        let with = chapters.filter { $0.phrases != nil }
+        XCTAssertEqual(with.map(\.id), ["ec12", "ec13", "ec15"])
+        let ec12 = with[0], ec13 = with[1], ec15 = with[2]
+        func place(_ chapter: Chapter) throws -> Int {
+            try XCTUnwrap(LessonPlanner.steps(for: chapter).firstIndex { if case .phrases = $0 { return true } else { return false } })
+        }
+        var progress = CourseProgress()
+        progress.version = 4
+        // As saved before: EC 12 all done, EC 13 practised with the story still open, EC 15 in the middle of its rules.
+        progress.levels = [ec12.id: LessonPlanner.steps(for: ec12).count - 1, ec13.id: try place(ec13), ec15.id: 2]
+        progress.upgrade(for: chapters)
+        XCTAssertEqual(progress.version, CourseProgress.currentVersion)
+        XCTAssertTrue(progress.isDone(ec12), "what was finished stays finished")
+        XCTAssertEqual(progress.level(ec13.id), try place(ec13), "the phrases come next")
+        XCTAssertTrue(progress.isPractised(ec13), "and hold nothing up")
+        XCTAssertEqual(progress.level(ec15.id), 2)
+    }
+
+    func testPhraseStepsShowEveryPhraseOnACardBeforeAskingForIt() throws {
+        let chapters = try ContentTests.loadChapters()
+        let vocabulary = Vocabulary(chapters: chapters)
+        for chapter in chapters {
+            guard let set = chapter.phrases, let index = LessonPlanner.steps(for: chapter).firstIndex(of: .phrases(set)) else { continue }
+            let lesson = LessonPlanner.lesson(chapter: chapter, step: index, seed: 1, vocabulary: vocabulary)
+            XCTAssertEqual(lesson, set.exercises, chapter.id)
+            XCTAssertEqual(lesson.count, 16, chapter.id)
+            let quiet = LessonPlanner.lesson(chapter: chapter, step: index, seed: 1, vocabulary: vocabulary, speaking: false)
+            XCTAssertEqual(quiet.count, 14, chapter.id)
+            let cards = set.point.cards(after: 0, upTo: set.point.bites)
+            for exercise in set.exercises {
+                let id = try XCTUnwrap(exercise.sentence, exercise.id)
+                XCTAssertTrue(cards.contains { $0.part <= exercise.part && ($0.examples ?? []).contains(id) }, "\(exercise.id): no card")
+                XCTAssertNotNil(exercise.type, exercise.id)
+                XCTAssertEqual(exercise.points, [set.point.id], exercise.id)
+                // Wrong options are phrases of this step and nothing else.
+                let own = Set(set.sentences.flatMap { [$0.hr, $0.en] })
+                XCTAssertTrue((exercise.options ?? []).allSatisfy(own.contains), exercise.id)
+            }
+            // None of it is where practice, reviews or games would draw on it.
+            XCTAssertFalse(chapter.exercises.contains { $0.points?.contains(set.point.id) == true }, chapter.id)
+            XCTAssertFalse(chapter.grammarPoints.contains { $0.id == set.point.id }, chapter.id)
         }
     }
 

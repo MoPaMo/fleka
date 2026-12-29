@@ -158,13 +158,14 @@ public struct SeededGenerator: RandomNumberGenerator, Sendable {
     }
 }
 
-/// One node of a chapter's path: learn one grammar point, repeat earlier chapters, practise this one, read its story, or say
-/// something of your own.
+/// One node of a chapter's path: learn one grammar point, repeat earlier chapters, practise this one, learn some set phrases,
+/// read its story, or say something of your own.
 public enum Step: Equatable, Sendable {
     case learn(GrammarPoint)
     /// Repeats the rules of these chapters, such as EC 7 to 10 in EC 11.
     case review(ClosedRange<Int>)
     case practice(Int)
+    case phrases(PhraseSet)
     case story(Story)
     /// The chapter's writing tasks, to say or to write.
     case yourTurn([WritingPrompt])
@@ -174,6 +175,7 @@ public enum Step: Equatable, Sendable {
         case let .learn(point): return point.title
         case let .review(range): return "Review: EC \(range.lowerBound)–\(range.upperBound)"
         case let .practice(round): return round == 1 ? "Practice: mix it up" : "Practice: write and speak"
+        case let .phrases(set): return "Phrases: \(set.point.title)"
         case let .story(story): return "Story: \(story.title)"
         case .yourTurn: return "Your turn"
         }
@@ -184,10 +186,10 @@ public enum Step: Equatable, Sendable {
         return false
     }
 
-    /// The next chapter opens without the story and your turn.
+    /// The next chapter opens without the phrases, the story and your turn.
     public var isOptional: Bool {
         switch self {
-        case .story, .yourTurn: return true
+        case .phrases, .story, .yourTurn: return true
         default: return false
         }
     }
@@ -243,11 +245,13 @@ public enum LessonPlanner {
     static let warmUp: Set<ExerciseKind> = recall.subtracting([.translate])
 
     /// One learn step per grammar point, with a review of earlier chapters among them in every other chapter, then two
-    /// practice rounds, the story, and your turn. Progress is saved as a number of steps: a new kind of step goes at the end.
+    /// practice rounds, the phrases, the story, and your turn. Progress is saved as a number of steps: a new step goes at the end,
+    /// or `CourseProgress.upgrade` moves whoever is past it, as for the reviews and the phrases.
     public static func steps(for chapter: Chapter) -> [Step] {
         var steps = chapter.grammarPoints.map(Step.learn)
         if let range = reviewRange(in: chapter) { steps.insert(.review(range), at: reviewPosition(in: chapter)) }
         steps += (1...practiceRounds).map(Step.practice)
+        if let set = chapter.phrases { steps.append(.phrases(set)) }
         if let story = chapter.story { steps.append(.story(story)) }
         if let tasks = chapter.writing, !tasks.isEmpty { steps.append(.yourTurn(tasks)) }
         return steps
@@ -277,6 +281,9 @@ public enum LessonPlanner {
         var picker = Picker(learner: learner, vocabulary: vocabulary)
         var lesson: [Exercise]
         switch all[index] {
+        case let .phrases(set):
+            // Written in order, card by card: nothing to pick or shuffle.
+            return set.exercises.filter { $0.type != nil && (speaking || $0.stage < 3) }
         case let .review(range):
             return lookBack(at: earlier.filter { range.contains($0.number) }, seed: seed, learner: learner,
                             vocabulary: vocabulary, speaking: speaking)

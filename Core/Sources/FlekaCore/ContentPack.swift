@@ -134,7 +134,8 @@ public struct ContentInstaller: Sendable {
 
     /// Progress is saved as steps done per chapter, so the steps of chapters you have must stay the same.
     static func fits(_ new: [Chapter], over old: [Chapter]) -> Bool {
-        let steps = Dictionary(uniqueKeysWithValues: new.map { ($0.id, $0.grammarPoints.map(\.id)) })
-        return old.allSatisfy { steps[$0.id] == $0.grammarPoints.map(\.id) }
+        func shape(_ chapter: Chapter) -> [String] { chapter.grammarPoints.map(\.id) + (chapter.phrases.map { [$0.point.id] } ?? []) }
+        let steps = Dictionary(uniqueKeysWithValues: new.map { ($0.id, shape($0)) })
+        return old.allSatisfy { steps[$0.id] == shape($0) }
     }
 }

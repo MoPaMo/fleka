@@ -28,6 +28,8 @@ final class CurriculumTests: XCTestCase {
                                                  earlier: Array(chapters.prefix(number)), vocabulary: vocabulary)
                 lessons.append(Lesson(chapter: chapter, index: index, step: step, items: items, learner: learner))
                 if case let .learn(point) = step { learner.points.insert(point.id) }
+                // The phrase step can be left out, so no later lesson leans on its words.
+                if case .phrases = step { continue }
                 learner.words.formUnion(items.flatMap { vocabulary.lemmas(of: $0) })
                 learner.sentences.formUnion(items.compactMap(\.sentence))
                 if case let .story(story) = step { learner.words.formUnion(story.lines.flatMap { vocabulary.lemmas(in: $0.hr, senses: $0.senses) }) }
@@ -161,7 +163,7 @@ final class CurriculumTests: XCTestCase {
             case .review:
                 XCTAssertTrue(kinds.contains(.say), lesson.label)
                 XCTAssertTrue(kinds.isDisjoint(with: [.speak, .heard]), "\(lesson.label): too easy")
-            case .story, .yourTurn: break
+            case .phrases, .story, .yourTurn: break
             }
         }
         XCTAssertGreaterThan(Double(ended) / Double(learned), 0.95, "nearly every rule ends with a sentence said aloud")

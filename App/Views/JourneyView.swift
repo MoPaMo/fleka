@@ -509,6 +509,7 @@ struct StepButton: View {
         case .learn: return "star.fill"
         case .review: return "arrow.triangle.2.circlepath"
         case let .practice(round): return round == 1 ? "dumbbell.fill" : "trophy.fill"
+        case .phrases: return "quote.bubble.fill"
         case .story: return "book.fill"
         case .yourTurn: return "bubble.left.and.bubble.right.fill"
         }
@@ -721,6 +722,7 @@ struct StepCard: View {
         case let .learn(point): return point.goal ?? point.title
         case .review: return "Review"
         case let .practice(round): return round == 1 ? "Mixed practice" : "Write and speak"
+        case let .phrases(set): return set.point.title
         case let .story(story): return story.title
         case .yourTurn: return "Your turn"
         }

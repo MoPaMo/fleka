@@ -19,6 +19,8 @@ public struct Chapter: Codable, Sendable, Identifiable, Equatable {
     public let writing: [WritingPrompt]?
     /// A short story in the chapter's words and grammar: its last step.
     public var story: Story?
+    /// Set phrases that get you by, as a step of their own before the story.
+    public var phrases: PhraseSet? = nil
 
     public func sentence(_ id: String?) -> Sentence? {
         guard let id else { return nil }
@@ -46,6 +48,14 @@ public struct Chapter: Codable, Sendable, Identifiable, Equatable {
         }
         return out
     }
+}
+
+/// Phrases learned whole. They're kept apart from the chapter's sentences and exercises, so that nothing else draws on them.
+public struct PhraseSet: Codable, Sendable, Equatable {
+    /// Holds the title and the cards. It isn't one of the chapter's grammar points, and no review asks for it.
+    public let point: GrammarPoint
+    public let sentences: [Sentence]
+    public let exercises: [Exercise]
 }
 
 public struct GrammarPoint: Codable, Sendable, Identifiable, Equatable {
@@ -377,7 +387,8 @@ extension Chapter {
 
     func with(exercises: [Exercise]) -> Chapter {
         Chapter(id: id, number: number, title: title, unit: unit, unitName: unitName, ecUrl: ecUrl, grammarPoints: grammarPoints, tip: tip,
-                sentences: sentences, exercises: exercises, forms: forms, words: words, writing: writing, story: story)
+                sentences: sentences, exercises: exercises, forms: forms, words: words, writing: writing, story: story,
+                phrases: phrases)
     }
 }
 
@@ -398,6 +409,11 @@ public enum Blank {
 }
 
 public extension Chapter {
+    /// The grammar points and the phrase step's: everything a lesson of this chapter can show a card for.
+    var cardPoints: [GrammarPoint] { grammarPoints + (phrases.map { [$0.point] } ?? []) }
+    /// The chapter's sentences and the phrases.
+    var allSentences: [Sentence] { sentences + (phrases?.sentences ?? []) }
+
     /// A few words for the path and the stamps; `title` is the long one from Easy Croatian.
     var shortTitle: String { tip?.title ?? title }
 }

@@ -13932,5 +13932,355 @@
     "Idem na plažu!"
    ]
   }
+ },
+ "phrases": {
+  "point": {
+   "id": "ec15.phrases",
+   "title": "Ask the way",
+   "goal": "Ask the way and follow the answer.",
+   "rule": "A set phrase is learned whole.",
+   "teach": [
+    {
+     "title": "Ask the way",
+     "text": [
+      "**Oprostite** (excuse me) opens a question to a stranger.",
+      "Learn each one whole, as it is. The grammar inside comes later."
+     ],
+     "examples": [
+      "ec15.p1",
+      "ec15.p2",
+      "ec15.p3",
+      "ec15.p4"
+     ]
+    },
+    {
+     "title": "Ask the way",
+     "text": [
+      "What you'll hear back."
+     ],
+     "examples": [
+      "ec15.p5",
+      "ec15.p6",
+      "ec15.p7",
+      "ec15.p8"
+     ],
+     "bite": 2
+    }
+   ]
+  },
+  "sentences": [
+   {
+    "id": "ec15.p1",
+    "hr": "Oprostite, gdje je kolodvor?",
+    "en": "Excuse me, where's the station?"
+   },
+   {
+    "id": "ec15.p2",
+    "hr": "Gdje je izlaz?",
+    "en": "Where's the exit?"
+   },
+   {
+    "id": "ec15.p3",
+    "hr": "Gdje je zahod?",
+    "en": "Where's the toilet?"
+   },
+   {
+    "id": "ec15.p4",
+    "hr": "Je li daleko?",
+    "en": "Is it far?"
+   },
+   {
+    "id": "ec15.p5",
+    "hr": "Skrenite lijevo.",
+    "en": "Turn left."
+   },
+   {
+    "id": "ec15.p6",
+    "hr": "Idite ravno.",
+    "en": "Go straight on."
+   },
+   {
+    "id": "ec15.p7",
+    "hr": "Lijevo, pa desno.",
+    "en": "Left, then right."
+   },
+   {
+    "id": "ec15.p8",
+    "hr": "Ne, blizu je.",
+    "en": "No, it's close."
+   }
+  ],
+  "exercises": [
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p1",
+    "id": "ec15.p1.meaning",
+    "kind": "meaning",
+    "prompt": "Oprostite, gdje je kolodvor?",
+    "options": [
+     "Where's the toilet?",
+     "Excuse me, where's the station?",
+     "Is it far?",
+     "Where's the exit?"
+    ],
+    "answer": "Excuse me, where's the station?",
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p2",
+    "id": "ec15.p2.pickSentence",
+    "kind": "pickSentence",
+    "en": "Where's the exit?",
+    "options": [
+     "Oprostite, gdje je kolodvor?",
+     "Je li daleko?",
+     "Gdje je izlaz?"
+    ],
+    "answer": "Gdje je izlaz?",
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p3",
+    "id": "ec15.p3.meaning",
+    "kind": "meaning",
+    "prompt": "Gdje je zahod?",
+    "options": [
+     "Where's the exit?",
+     "Where's the toilet?",
+     "Is it far?",
+     "Excuse me, where's the station?"
+    ],
+    "answer": "Where's the toilet?",
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p4",
+    "id": "ec15.p4.pickSentence",
+    "kind": "pickSentence",
+    "en": "Is it far?",
+    "options": [
+     "Je li daleko?",
+     "Oprostite, gdje je kolodvor?",
+     "Gdje je zahod?"
+    ],
+    "answer": "Je li daleko?",
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p1",
+    "id": "ec15.p1.build",
+    "kind": "build",
+    "en": "Excuse me, where's the station?",
+    "tiles": [
+     "kolodvor",
+     "daleko",
+     "izlaz",
+     "Oprostite",
+     "gdje",
+     "je"
+    ],
+    "answers": [
+     "Oprostite, gdje je kolodvor?"
+    ],
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p3",
+    "id": "ec15.p3.hear",
+    "kind": "hear",
+    "tiles": [
+     "zahod",
+     "Oprostite",
+     "Gdje",
+     "je",
+     "kolodvor"
+    ],
+    "answers": [
+     "Gdje je zahod?"
+    ],
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p5",
+    "id": "ec15.p5.meaning",
+    "kind": "meaning",
+    "prompt": "Skrenite lijevo.",
+    "options": [
+     "Go straight on.",
+     "Turn left.",
+     "No, it's close.",
+     "Left, then right."
+    ],
+    "answer": "Turn left.",
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p6",
+    "id": "ec15.p6.pickSentence",
+    "kind": "pickSentence",
+    "en": "Go straight on.",
+    "options": [
+     "Skrenite lijevo.",
+     "Idite ravno.",
+     "Ne, blizu je."
+    ],
+    "answer": "Idite ravno.",
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p7",
+    "id": "ec15.p7.meaning",
+    "kind": "meaning",
+    "prompt": "Lijevo, pa desno.",
+    "options": [
+     "Turn left.",
+     "No, it's close.",
+     "Left, then right.",
+     "Go straight on."
+    ],
+    "answer": "Left, then right.",
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p8",
+    "id": "ec15.p8.pickSentence",
+    "kind": "pickSentence",
+    "en": "No, it's close.",
+    "options": [
+     "Ne, blizu je.",
+     "Skrenite lijevo.",
+     "Idite ravno."
+    ],
+    "answer": "Ne, blizu je.",
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p5",
+    "id": "ec15.p5.build",
+    "kind": "build",
+    "en": "Turn left.",
+    "tiles": [
+     "Ne",
+     "desno",
+     "Skrenite",
+     "lijevo"
+    ],
+    "answers": [
+     "Skrenite lijevo."
+    ],
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p7",
+    "id": "ec15.p7.hear",
+    "kind": "hear",
+    "tiles": [
+     "pa",
+     "Ne",
+     "ravno",
+     "desno",
+     "Lijevo"
+    ],
+    "answers": [
+     "Lijevo, pa desno."
+    ],
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p2",
+    "id": "ec15.p2.translate",
+    "kind": "translate",
+    "en": "Where's the exit?",
+    "answers": [
+     "Gdje je izlaz?"
+    ],
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p6",
+    "id": "ec15.p6.translate",
+    "kind": "translate",
+    "en": "Go straight on.",
+    "answers": [
+     "Idite ravno."
+    ],
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p4",
+    "id": "ec15.p4.say",
+    "kind": "say",
+    "en": "Is it far?",
+    "answers": [
+     "Je li daleko?"
+    ],
+    "explain": "A set phrase: learn it as it is."
+   },
+   {
+    "points": [
+     "ec15.phrases"
+    ],
+    "sentence": "ec15.p8",
+    "id": "ec15.p8.say",
+    "kind": "say",
+    "en": "No, it's close.",
+    "answers": [
+     "Ne, blizu je."
+    ],
+    "explain": "A set phrase: learn it as it is.",
+    "bite": 2
+   }
+  ]
  }
 }
