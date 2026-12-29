@@ -1,60 +1,34 @@
 name: Voice check
 
-# Temporary, on this branch only: do the voices picked for the characters speak clean Croatian?
+# Temporary, on this branch only: how loud are the voices, before anything is done to them?
 on:
   push:
     branches: [voice-check]
 
-permissions:
-  contents: write
-
 jobs:
-  speak:
+  loudness:
     runs-on: macos-15
-    timeout-minutes: 40
-    strategy:
-      matrix: { voices: ["M4@1.2@1.13 M1@1.12@1.06 M1@0.94@0.9 F1@1.3@1.22", "M5@1.12@1.06 M4@1.06@1 F3@1.3@1.22 F4@1.22@1.15", "F1@1.15@1.08 F5@1.1@1.04 F4@1.1@1.04"] }
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          python3 tools/voicecheck/files.py model
-          cd tools/voicecheck/swift && swift build -c release 2>&1 | grep -E "error|Build" | tail -30
-          .build/release/Harness ../lines.json "$GITHUB_WORKSPACE/clips" "$GITHUB_WORKSPACE/model" ${{ matrix.voices }}
-          [ "${{ strategy.job-index }}" != 0 ] || .build/release/Harness ../clips.json "$GITHUB_WORKSPACE/clips/page" "$GITHUB_WORKSPACE/model"
-      - uses: actions/upload-artifact@v4
-        with: { name: "voices-${{ strategy.job-index }}", path: clips }
-
-  page:
-    needs: speak
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { name: voices-0, path: clips }
-      - env:
-          TOKEN: ${{ github.token }}
+      - name: The Mac's Croatian voice
         run: |
-          sudo apt-get install -yq ffmpeg > /dev/null
-          mkdir out
-          for f in clips/page/*.wav; do ffmpeg -v error -y -i "$f" -af "silenceremove=start_periods=1:start_threshold=-45dB,loudnorm=I=-18:TP=-2:LRA=7" -ac 1 -ar 24000 -b:a 48k "out/$(basename "$f" .wav).mp3"; done
-          ls out | wc -l
-          cd out && git init -q -b ci-voice-check
-          git config user.name "fleka-bot" && git config user.email "fleka-bot@users.noreply.github.com"
-          git add -A && git commit -qm "Voice check $GITHUB_RUN_NUMBER"
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-voice-check
-
-  quick:
-    needs: speak
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - uses: actions/download-artifact@v4
-        with: { pattern: "voices-*", merge-multiple: true, path: clips }
-      - run: |
-          sudo apt-get install -yq ffmpeg > /dev/null
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "transformers<5" praat-parselmouth soundfile
-          python3 tools/voicecheck/quick.py clips tools/voicecheck/lines.json tools/voicecheck/clips.json
+          sw_vers; xcodebuild -version
+          mkdir -p clips
+          swiftc -O tools/voicecheck/loudness/phone.swift -o phone-mac 2>&1 | grep -E "error" || true
+          ./phone-mac clips/mac 2>&1 | tee clips/mac.log
+      - name: Supertonic
+        run: |
+          python3 tools/voicecheck/files.py model > /dev/null
+          swiftc -O tools/voicecheck/swift/Sources/Harness/SupertonicEngine.swift tools/voicecheck/loudness/supertonic.swift -o supertonic 2>&1 | grep -E "error" || true
+          ./supertonic model clips/supertonic 2>&1 | tee clips/supertonic.log
+      - name: The iPhone's Croatian voice, in the simulator
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcrun simctl list runtimes
+          xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b > /dev/null
+          xcrun -sdk iphonesimulator swiftc -O -target arm64-apple-ios17.0-simulator tools/voicecheck/loudness/phone.swift -o phone-sim 2>&1 | grep -E "error" || true
+          xcrun simctl spawn "$UDID" "$PWD/phone-sim" "$PWD/clips/sim" 2>&1 | tee clips/sim.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: clips, path: clips }
