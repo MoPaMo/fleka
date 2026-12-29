@@ -22,11 +22,14 @@ private extension View {
     }
 }
 
-private func later(_ seconds: Double, _ action: @escaping () -> Void) {
-    DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: action)
+@MainActor private func later(_ seconds: Double, _ action: @escaping @MainActor () -> Void) {
+    Task { @MainActor in
+        try? await Task.sleep(for: .seconds(seconds))
+        action()
+    }
 }
 
-private func sound(_ right: Bool) {
+@MainActor private func sound(_ right: Bool) {
     SoundFX.shared.play(right ? .correct : .wrong)
     if right { Haptics.tap() } else { Haptics.error() }
 }
