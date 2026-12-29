@@ -255,8 +255,8 @@
       ]
      ],
      "question": {
-      "prompt": "Baka reže ___ kosu. (Ivan)",
-      "en": "Grandma is cutting Ivan's hair.",
+      "prompt": "Baka pere ___ kosu. (Ivan)",
+      "en": "Grandma is washing Ivan's hair.",
       "options": [
        "Ivanu",
        "Ivana"
@@ -551,21 +551,21 @@
   },
   {
    "id": "ec16.s38",
-   "hr": "Baka reže Ivanu kosu.",
-   "en": "Grandma is cutting Ivan's hair.",
-   "taps": "baka||reže||kosu"
+   "hr": "Baka pere Ivanu kosu.",
+   "en": "Grandma is washing Ivan's hair.",
+   "taps": "baka||pere||kosu"
   },
   {
    "id": "ec16.s39",
-   "hr": "Ivan reže bratu kosu.",
-   "en": "Ivan is cutting his brother's hair.",
-   "taps": "||reže||bratu|kosu"
+   "hr": "Ivan pere bratu kosu.",
+   "en": "Ivan is washing his brother's hair.",
+   "taps": "||pere||bratu|kosu"
   },
   {
    "id": "ec16.s40",
-   "hr": "Teta reže Ani kosu.",
-   "en": "My aunt is cutting Ana's hair.",
-   "taps": "|teta||reže||kosu"
+   "hr": "Teta pere Ani kosu.",
+   "en": "My aunt is washing Ana's hair.",
+   "taps": "|teta||pere||kosu"
   },
   {
    "id": "ec16.s41",
@@ -6826,13 +6826,13 @@
    "sentence": "ec16.s38",
    "id": "ec16.s38.meaning",
    "kind": "meaning",
-   "prompt": "Baka reže Ivanu kosu.",
+   "prompt": "Baka pere Ivanu kosu.",
    "options": [
-    "Mom is cutting Ivan's hair.",
-    "Ivan is cutting Grandma's hair.",
-    "Grandma is cutting Ivan's hair."
+    "Dad is washing Ivan's hair.",
+    "Ivan is washing Grandma's hair.",
+    "Grandma is washing Ivan's hair."
    ],
-   "answer": "Grandma is cutting Ivan's hair.",
+   "answer": "Grandma is washing Ivan's hair.",
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
   {
@@ -6842,8 +6842,8 @@
    "sentence": "ec16.s38",
    "id": "ec16.s38.pick",
    "kind": "pickForm",
-   "prompt": "Baka reže ___ kosu.",
-   "en": "Grandma is cutting Ivan's hair.",
+   "prompt": "Baka pere ___ kosu.",
+   "en": "Grandma is washing Ivan's hair.",
    "options": [
     "Ivana",
     "Ivanu"
@@ -6858,14 +6858,14 @@
    "sentence": "ec16.s38",
    "id": "ec16.s38.which",
    "kind": "pickSentence",
-   "en": "Grandma is cutting Ivan's hair.",
+   "en": "Grandma is washing Ivan's hair.",
    "options": [
-    "Baka režem Ivanu kosu.",
-    "Baka reže Ivana kosu.",
-    "Baka reže Ivanu kosu.",
-    "Baka režem Ivana kosu."
+    "Baka brije Ivanu kosu.",
+    "Baka pere Ivana kosu.",
+    "Baka pere Ivanu kosu.",
+    "Baka brije Ivana kosu."
    ],
-   "answer": "Baka reže Ivanu kosu.",
+   "answer": "Baka pere Ivanu kosu.",
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
   {
@@ -6875,12 +6875,12 @@
    "sentence": "ec16.s38",
    "id": "ec16.s38.fill",
    "kind": "fill",
-   "prompt": "Baka reže ___ kosu.",
-   "en": "Grandma is cutting Ivan's hair.",
+   "prompt": "Baka pere ___ kosu.",
+   "en": "Grandma is washing Ivan's hair.",
    "hint": "Ivan",
    "answer": "Ivanu",
    "answers": [
-    "Baka reže Ivanu kosu."
+    "Baka pere Ivanu kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -6891,17 +6891,17 @@
    "sentence": "ec16.s38",
    "id": "ec16.s38.spot",
    "kind": "spot",
-   "prompt": "Baka reže Ivana kosu.",
-   "en": "Grandma is cutting Ivan's hair.",
+   "prompt": "Baka pere Ivana kosu.",
+   "en": "Grandma is washing Ivan's hair.",
    "tiles": [
     "Baka",
-    "reže",
+    "pere",
     "Ivana",
     "kosu"
    ],
    "answer": "Ivana",
    "answers": [
-    "Baka reže Ivanu kosu."
+    "Baka pere Ivanu kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -6912,16 +6912,16 @@
    "sentence": "ec16.s38",
    "id": "ec16.s38.build",
    "kind": "build",
-   "en": "Grandma is cutting Ivan's hair.",
+   "en": "Grandma is washing Ivan's hair.",
    "tiles": [
     "Baka",
     "kosu",
     "Ivanu",
     "Ivana",
-    "reže"
+    "pere"
    ],
    "answers": [
-    "Baka reže Ivanu kosu."
+    "Baka pere Ivanu kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -6933,14 +6933,14 @@
    "id": "ec16.s38.hear",
    "kind": "hear",
    "tiles": [
-    "reže",
+    "pere",
     "Ivana",
     "kosu",
     "Baka",
     "Ivanu"
    ],
    "answers": [
-    "Baka reže Ivanu kosu."
+    "Baka pere Ivanu kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -6951,9 +6951,9 @@
    "sentence": "ec16.s38",
    "id": "ec16.s38.translate",
    "kind": "translate",
-   "en": "Grandma is cutting Ivan's hair.",
+   "en": "Grandma is washing Ivan's hair.",
    "answers": [
-    "Baka reže Ivanu kosu."
+    "Baka pere Ivanu kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -6965,7 +6965,7 @@
    "id": "ec16.s38.listen",
    "kind": "listen",
    "answers": [
-    "Baka reže Ivanu kosu."
+    "Baka pere Ivanu kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -6977,7 +6977,7 @@
    "id": "ec16.s38.speak",
    "kind": "speak",
    "answers": [
-    "Baka reže Ivanu kosu"
+    "Baka pere Ivanu kosu"
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -6988,14 +6988,13 @@
    "sentence": "ec16.s39",
    "id": "ec16.s39.meaning",
    "kind": "meaning",
-   "prompt": "Ivan reže bratu kosu.",
+   "prompt": "Ivan pere bratu kosu.",
    "options": [
-    "Ivan is cutting his brother's hair.",
-    "Ivan's brother is washing his hair.",
     "Ivan is washing his brother's hair.",
-    "Ivan's brother is cutting his hair."
+    "Ivan is washing his own hair.",
+    "Ivan's brother is washing Ivan's hair."
    ],
-   "answer": "Ivan is cutting his brother's hair.",
+   "answer": "Ivan is washing his brother's hair.",
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
   {
@@ -7005,8 +7004,8 @@
    "sentence": "ec16.s39",
    "id": "ec16.s39.pick",
    "kind": "pickForm",
-   "prompt": "Ivan reže ___ kosu.",
-   "en": "Ivan is cutting his brother's hair.",
+   "prompt": "Ivan pere ___ kosu.",
+   "en": "Ivan is washing his brother's hair.",
    "options": [
     "bratu",
     "brata"
@@ -7021,14 +7020,14 @@
    "sentence": "ec16.s39",
    "id": "ec16.s39.which",
    "kind": "pickSentence",
-   "en": "Ivan is cutting his brother's hair.",
+   "en": "Ivan is washing his brother's hair.",
    "options": [
-    "Ivan režem sestri kosu.",
-    "Ivan reže sestri kosu.",
-    "Ivan režem bratu kosu.",
-    "Ivan reže bratu kosu."
+    "Ivan brije brata kosu.",
+    "Ivan brije bratu kosu.",
+    "Ivan pere brata kosu.",
+    "Ivan pere bratu kosu."
    ],
-   "answer": "Ivan reže bratu kosu.",
+   "answer": "Ivan pere bratu kosu.",
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
   {
@@ -7038,12 +7037,12 @@
    "sentence": "ec16.s39",
    "id": "ec16.s39.fill",
    "kind": "fill",
-   "prompt": "Ivan reže ___ kosu.",
-   "en": "Ivan is cutting his brother's hair.",
+   "prompt": "Ivan pere ___ kosu.",
+   "en": "Ivan is washing his brother's hair.",
    "hint": "brat",
    "answer": "bratu",
    "answers": [
-    "Ivan reže bratu kosu."
+    "Ivan pere bratu kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7054,17 +7053,17 @@
    "sentence": "ec16.s39",
    "id": "ec16.s39.spot",
    "kind": "spot",
-   "prompt": "Ivan reže brata kosu.",
-   "en": "Ivan is cutting his brother's hair.",
+   "prompt": "Ivan pere brata kosu.",
+   "en": "Ivan is washing his brother's hair.",
    "tiles": [
     "Ivan",
-    "reže",
+    "pere",
     "brata",
     "kosu"
    ],
    "answer": "brata",
    "answers": [
-    "Ivan reže bratu kosu."
+    "Ivan pere bratu kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7075,17 +7074,17 @@
    "sentence": "ec16.s39",
    "id": "ec16.s39.build",
    "kind": "build",
-   "en": "Ivan is cutting his brother's hair.",
+   "en": "Ivan is washing his brother's hair.",
    "tiles": [
     "kosu",
-    "reže",
+    "pere",
     "brata",
     "Ivan",
     "bratu"
    ],
    "answers": [
-    "Ivan reže bratu kosu.",
-    "Ivan reže svom bratu kosu."
+    "Ivan pere bratu kosu.",
+    "Ivan pere svom bratu kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7098,13 +7097,13 @@
    "kind": "hear",
    "tiles": [
     "brata",
-    "reže",
+    "pere",
     "Ivan",
     "bratu",
     "kosu"
    ],
    "answers": [
-    "Ivan reže bratu kosu."
+    "Ivan pere bratu kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7115,11 +7114,11 @@
    "sentence": "ec16.s39",
    "id": "ec16.s39.translate",
    "kind": "translate",
-   "en": "Ivan is cutting his brother's hair.",
+   "en": "Ivan is washing his brother's hair.",
    "answers": [
-    "Ivan reže bratu kosu.",
-    "Ivan reže svom bratu kosu.",
-    "Ivan reže svojem bratu kosu."
+    "Ivan pere bratu kosu.",
+    "Ivan pere svom bratu kosu.",
+    "Ivan pere svojem bratu kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7131,7 +7130,7 @@
    "id": "ec16.s39.listen",
    "kind": "listen",
    "answers": [
-    "Ivan reže bratu kosu."
+    "Ivan pere bratu kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7143,7 +7142,7 @@
    "id": "ec16.s39.speak",
    "kind": "speak",
    "answers": [
-    "Ivan reže bratu kosu"
+    "Ivan pere bratu kosu"
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7154,13 +7153,13 @@
    "sentence": "ec16.s40",
    "id": "ec16.s40.meaning",
    "kind": "meaning",
-   "prompt": "Teta reže Ani kosu.",
+   "prompt": "Teta pere Ani kosu.",
    "options": [
     "Ana is cutting my aunt's hair.",
-    "My aunt is cutting Ana's hair.",
-    "My brother is cutting Ana's hair."
+    "My aunt is washing Ana's hair.",
+    "My sister is washing Ana's hair."
    ],
-   "answer": "My aunt is cutting Ana's hair.",
+   "answer": "My aunt is washing Ana's hair.",
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
   {
@@ -7170,8 +7169,8 @@
    "sentence": "ec16.s40",
    "id": "ec16.s40.pick",
    "kind": "pickForm",
-   "prompt": "Teta reže ___ kosu.",
-   "en": "My aunt is cutting Ana's hair.",
+   "prompt": "Teta pere ___ kosu.",
+   "en": "My aunt is washing Ana's hair.",
    "options": [
     "Ana",
     "Ani",
@@ -7187,14 +7186,14 @@
    "sentence": "ec16.s40",
    "id": "ec16.s40.which",
    "kind": "pickSentence",
-   "en": "My aunt is cutting Ana's hair.",
+   "en": "My aunt is washing Ana's hair.",
    "options": [
-    "Teta reže Ani kosu.",
-    "Teta režem Anu kosu.",
-    "Teta reže Anu kosu.",
-    "Teta režem Ani kosu."
+    "Teta pere Ani kosu.",
+    "Teta brije Anu kosu.",
+    "Teta pere Anu kosu.",
+    "Teta brije Ani kosu."
    ],
-   "answer": "Teta reže Ani kosu.",
+   "answer": "Teta pere Ani kosu.",
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
   {
@@ -7204,12 +7203,12 @@
    "sentence": "ec16.s40",
    "id": "ec16.s40.fill",
    "kind": "fill",
-   "prompt": "Teta reže ___ kosu.",
-   "en": "My aunt is cutting Ana's hair.",
+   "prompt": "Teta pere ___ kosu.",
+   "en": "My aunt is washing Ana's hair.",
    "hint": "Ana",
    "answer": "Ani",
    "answers": [
-    "Teta reže Ani kosu."
+    "Teta pere Ani kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7220,17 +7219,17 @@
    "sentence": "ec16.s40",
    "id": "ec16.s40.spot",
    "kind": "spot",
-   "prompt": "Teta reže Anu kosu.",
-   "en": "My aunt is cutting Ana's hair.",
+   "prompt": "Teta pere Anu kosu.",
+   "en": "My aunt is washing Ana's hair.",
    "tiles": [
     "Teta",
-    "reže",
+    "pere",
     "Anu",
     "kosu"
    ],
    "answer": "Anu",
    "answers": [
-    "Teta reže Ani kosu."
+    "Teta pere Ani kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7241,17 +7240,17 @@
    "sentence": "ec16.s40",
    "id": "ec16.s40.build",
    "kind": "build",
-   "en": "My aunt is cutting Ana's hair.",
+   "en": "My aunt is washing Ana's hair.",
    "tiles": [
-    "reže",
+    "pere",
     "kosu",
     "Ani",
     "Teta",
     "Anu"
    ],
    "answers": [
-    "Teta reže Ani kosu.",
-    "Moja teta reže Ani kosu."
+    "Teta pere Ani kosu.",
+    "Moja teta pere Ani kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7265,12 +7264,12 @@
    "tiles": [
     "Anu",
     "kosu",
-    "reže",
+    "pere",
     "Teta",
     "Ani"
    ],
    "answers": [
-    "Teta reže Ani kosu."
+    "Teta pere Ani kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7281,10 +7280,10 @@
    "sentence": "ec16.s40",
    "id": "ec16.s40.translate",
    "kind": "translate",
-   "en": "My aunt is cutting Ana's hair.",
+   "en": "My aunt is washing Ana's hair.",
    "answers": [
-    "Teta reže Ani kosu.",
-    "Moja teta reže Ani kosu."
+    "Teta pere Ani kosu.",
+    "Moja teta pere Ani kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7296,7 +7295,7 @@
    "id": "ec16.s40.listen",
    "kind": "listen",
    "answers": [
-    "Teta reže Ani kosu."
+    "Teta pere Ani kosu."
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7308,7 +7307,7 @@
    "id": "ec16.s40.speak",
    "kind": "speak",
    "answers": [
-    "Teta reže Ani kosu"
+    "Teta pere Ani kosu"
    ],
    "explain": "For someone's hair or hands, the person stands in DL: Ana pere Goranu kosu."
   },
@@ -7378,7 +7377,8 @@
    "hint": "profesor",
    "answer": "profesoru",
    "answers": [
-    "Pišem pismo profesoru."
+    "Pišem pismo profesoru.",
+    "Pišem pismo profesorici."
    ],
    "explain": "Whoever gets something stands in DL, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
   },
@@ -7399,7 +7399,8 @@
    ],
    "answer": "profesora",
    "answers": [
-    "Pišem pismo profesoru."
+    "Pišem pismo profesoru.",
+    "Pišem pismo profesorici."
    ],
    "explain": "Whoever gets something stands in DL, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
   },
@@ -7423,7 +7424,10 @@
     "Pišem pismo profesoru.",
     "Pišem profesoru pismo.",
     "Pišem pismo svom profesoru.",
-    "Pišem pismo mom profesoru."
+    "Pišem pismo mom profesoru.",
+    "Pišem pismo profesorici.",
+    "Pišem profesorici pismo.",
+    "Pišem pismo svojoj profesorici."
    ],
    "explain": "Whoever gets something stands in DL, without u or na: Ana daje psu ribu. Names and family words keep their k: baka → baki."
   },
@@ -7461,10 +7465,16 @@
     "Pišem profesoru pismo.",
     "Pišem pismo svom profesoru.",
     "Pišem pismo mom profesoru.",
+    "Pišem pismo profesorici.",
+    "Pišem profesorici pismo.",
+    "Pišem pismo svojoj profesorici.",
     "Ja pišem pismo profesoru.",
     "Ja pišem profesoru pismo.",
     "Ja pišem pismo svom profesoru.",
     "Ja pišem pismo mom profesoru.",
+    "Ja pišem pismo profesorici.",
+    "Ja pišem profesorici pismo.",
+    "Ja pišem pismo svojoj profesorici.",
     "Pišem pismo mojem profesoru.",
     "Ja pišem pismo mojem profesoru.",
     "Pišem pismo svojem profesoru.",
@@ -8909,7 +8919,9 @@
     "nisam"
    ],
    "answers": [
-    "Više nisam na poslu, doma sam."
+    "Više nisam na poslu, doma sam.",
+    "Nisam više na poslu, doma sam.",
+    "Nisam više na poslu, ja sam doma."
    ],
    "explain": "Going to a person takes DL, without u or na: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
@@ -8948,7 +8960,11 @@
    "en": "I'm not at work anymore, I'm at home.",
    "answers": [
     "Više nisam na poslu, doma sam.",
-    "Više nisam na poslu, kod kuće sam."
+    "Nisam više na poslu, doma sam.",
+    "Nisam više na poslu, ja sam doma.",
+    "Više nisam na poslu, kod kuće sam.",
+    "Nisam više na poslu, kod kuće sam.",
+    "Nisam više na poslu, ja sam kod kuće."
    ],
    "explain": "Going to a person takes DL, without u or na: Idem baki. Going home is Idem kući or Idem doma, being there is Doma sam."
   },
@@ -9913,32 +9929,6 @@
     "DL sg"
    ]
   ],
-  "rezati": [
-   [
-    "rezati",
-    "inf"
-   ],
-   [
-    "reže",
-    "pres-3"
-   ],
-   [
-    "režem",
-    "pres-1"
-   ],
-   [
-    "režemo",
-    "pres-1pl"
-   ],
-   [
-    "režeš",
-    "pres-2"
-   ],
-   [
-    "režete",
-    "pres-2pl"
-   ]
-  ],
   "posao": [
    [
     "posao",
@@ -10606,12 +10596,6 @@
    "lemma": "kosa",
    "en": "hair",
    "g": "f"
-  },
-  {
-   "form": "reže",
-   "lemma": "rezati",
-   "en": "to cut",
-   "show": "rezati (reže)"
   },
   {
    "form": "profesoru",

@@ -124,7 +124,7 @@
    "teach": [
     {
      "text": [
-      "**kod** means *at someone's place*, so at their home, shop or practice. The noun after it always stands in the **genitive**, even though there's no *of* in English:"
+      "**kod** means *at someone's place*, so at their home, shop or practice. The noun after it always stands in the **genitive**, even though there's no *of* in English. In everyday speech people also say kod for **going** there: *Idem kod zubara.* The textbook way is *Idem zubaru.*"
      ],
      "table": [
       [
@@ -206,7 +206,7 @@
      ],
      "question": {
       "prompt": "Ne spavam zbog ___. (kava)",
-      "en": "I can't sleep because of the coffee.",
+      "en": "I'm not sleeping because of the coffee.",
       "options": [
        "kavu",
        "kave"
@@ -454,8 +454,8 @@
   {
    "id": "ec20.s1",
    "hr": "Želim šalicu kave.",
-   "en": "I'd like a cup of coffee.",
-   "taps": "želim|želim||šalicu||kave"
+   "en": "I want a cup of coffee.",
+   "taps": "|želim||šalicu||kave"
   },
   {
    "id": "ec20.s2",
@@ -484,8 +484,8 @@
   {
    "id": "ec20.s6",
    "hr": "Želim čašu vina.",
-   "en": "I'd like a glass of wine.",
-   "taps": "želim|želim||čašu||vina"
+   "en": "I want a glass of wine.",
+   "taps": "|želim||čašu||vina"
   },
   {
    "id": "ec20.s7",
@@ -586,7 +586,7 @@
   {
    "id": "ec20.s23",
    "hr": "Ne spavam zbog kave.",
-   "en": "I can't sleep because of the coffee.",
+   "en": "I'm not sleeping because of the coffee.",
    "taps": "|ne|spavam|zbog|zbog||kave"
   },
   {
@@ -598,7 +598,7 @@
   {
    "id": "ec20.s25",
    "hr": "Goran ne spava zbog psa.",
-   "en": "Goran can't sleep because of the dog.",
+   "en": "Goran isn't sleeping because of the dog.",
    "taps": "|ne|spava|zbog|zbog||psa"
   },
   {
@@ -682,8 +682,8 @@
   {
    "id": "ec20.s39",
    "hr": "Želim čašu hladne vode.",
-   "en": "I'd like a glass of cold water.",
-   "taps": "želim|želim||čašu||hladne|vode"
+   "en": "I want a glass of cold water.",
+   "taps": "|želim||čašu||hladne|vode"
   },
   {
    "id": "ec20.s40",
@@ -718,8 +718,8 @@
   {
    "id": "ec20.s45",
    "hr": "Želim čašu crnog vina.",
-   "en": "I'd like a glass of red wine.",
-   "taps": "želim|želim||čašu||crnog|vina"
+   "en": "I want a glass of red wine.",
+   "taps": "|želim||čašu||crnog|vina"
   },
   {
    "id": "ec20.s46",
@@ -792,11 +792,11 @@
    "kind": "meaning",
    "prompt": "Želim šalicu kave.",
    "options": [
-    "I'd like a cup of coffee.",
-    "I'd like a cup of beer.",
-    "I'd like a glass of water."
+    "I want a cup of coffee.",
+    "I want a cup of juice.",
+    "I want a glass of water."
    ],
-   "answer": "I'd like a cup of coffee.",
+   "answer": "I want a cup of coffee.",
    "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
@@ -807,7 +807,7 @@
    "id": "ec20.s1.pick",
    "kind": "pickForm",
    "prompt": "Želim šalicu ___.",
-   "en": "I'd like a cup of coffee.",
+   "en": "I want a cup of coffee.",
    "options": [
     "kava",
     "kave",
@@ -823,7 +823,7 @@
    "sentence": "ec20.s1",
    "id": "ec20.s1.which",
    "kind": "pickSentence",
-   "en": "I'd like a cup of coffee.",
+   "en": "I want a cup of coffee.",
    "options": [
     "Želim šalicu kavu.",
     "Trebam šalicu kave.",
@@ -841,7 +841,7 @@
    "id": "ec20.s1.fill",
    "kind": "fill",
    "prompt": "Želim šalicu ___.",
-   "en": "I'd like a cup of coffee.",
+   "en": "I want a cup of coffee.",
    "hint": "kava",
    "answer": "kave",
    "answers": [
@@ -857,7 +857,7 @@
    "id": "ec20.s1.spot",
    "kind": "spot",
    "prompt": "Želim šalicu kavu.",
-   "en": "I'd like a cup of coffee.",
+   "en": "I want a cup of coffee.",
    "tiles": [
     "Želim",
     "šalicu",
@@ -876,7 +876,7 @@
    "sentence": "ec20.s1",
    "id": "ec20.s1.build",
    "kind": "build",
-   "en": "I'd like a cup of coffee.",
+   "en": "I want a cup of coffee.",
    "tiles": [
     "kavu",
     "Želim",
@@ -915,7 +915,7 @@
    "sentence": "ec20.s1",
    "id": "ec20.s1.translate",
    "kind": "translate",
-   "en": "I'd like a cup of coffee.",
+   "en": "I want a cup of coffee.",
    "answers": [
     "Želim šalicu kave.",
     "Ja želim šalicu kave.",
@@ -928,7 +928,11 @@
     "Želio bih jednu šalicu kave.",
     "Željela bih jednu šalicu kave.",
     "Htio bih jednu šalicu kave.",
-    "Htjela bih jednu šalicu kave."
+    "Htjela bih jednu šalicu kave.",
+    "Hoću šalicu kave.",
+    "Ja hoću šalicu kave.",
+    "Hoću jednu šalicu kave.",
+    "Ja hoću jednu šalicu kave."
    ],
    "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
@@ -1628,12 +1632,12 @@
    "kind": "meaning",
    "prompt": "Želim čašu vina.",
    "options": [
-    "I'd like a glass of wine.",
-    "I'd like a glass of water.",
-    "I'd like a cup of water.",
-    "I'd like a cup of wine."
+    "I want a glass of wine.",
+    "I want a glass of water.",
+    "I want a cup of water.",
+    "I want a cup of wine."
    ],
-   "answer": "I'd like a glass of wine.",
+   "answer": "I want a glass of wine.",
    "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
   {
@@ -1645,7 +1649,7 @@
    "id": "ec20.s6.pick",
    "kind": "pickForm",
    "prompt": "Želim čašu ___.",
-   "en": "I'd like a glass of wine.",
+   "en": "I want a glass of wine.",
    "options": [
     "vinu",
     "vina",
@@ -1662,7 +1666,7 @@
    "bite": 2,
    "id": "ec20.s6.which",
    "kind": "pickSentence",
-   "en": "I'd like a glass of wine.",
+   "en": "I want a glass of wine.",
    "options": [
     "Želim čašu vina.",
     "Trebam čašu vina.",
@@ -1681,7 +1685,7 @@
    "id": "ec20.s6.fill",
    "kind": "fill",
    "prompt": "Želim čašu ___.",
-   "en": "I'd like a glass of wine.",
+   "en": "I want a glass of wine.",
    "hint": "vino",
    "answer": "vina",
    "answers": [
@@ -1698,7 +1702,7 @@
    "id": "ec20.s6.spot",
    "kind": "spot",
    "prompt": "Želim čašu vino.",
-   "en": "I'd like a glass of wine.",
+   "en": "I want a glass of wine.",
    "tiles": [
     "Želim",
     "čašu",
@@ -1718,7 +1722,7 @@
    "bite": 2,
    "id": "ec20.s6.build",
    "kind": "build",
-   "en": "I'd like a glass of wine.",
+   "en": "I want a glass of wine.",
    "tiles": [
     "vina",
     "vode",
@@ -1759,7 +1763,7 @@
    "bite": 2,
    "id": "ec20.s6.translate",
    "kind": "translate",
-   "en": "I'd like a glass of wine.",
+   "en": "I want a glass of wine.",
    "answers": [
     "Želim čašu vina.",
     "Ja želim čašu vina.",
@@ -1772,7 +1776,11 @@
     "Želio bih jednu čašu vina.",
     "Željela bih jednu čašu vina.",
     "Htio bih jednu čašu vina.",
-    "Htjela bih jednu čašu vina."
+    "Htjela bih jednu čašu vina.",
+    "Hoću čašu vina.",
+    "Ja hoću čašu vina.",
+    "Hoću jednu čašu vina.",
+    "Ja hoću jednu čašu vina."
    ],
    "explain": "of is an ending, the genitive. Nouns in -a take -e, other masculine and neuter ones -a, feminine ones without -a add -i: šalica kave, čaša vina, kraj filma, kraj noći."
   },
@@ -4576,11 +4584,12 @@
    "kind": "meaning",
    "prompt": "Ne spavam zbog kave.",
    "options": [
-    "I can't sleep because of the coffee.",
-    "I can't sleep because of the water.",
-    "I can't sleep because of the dog."
+    "She's not sleeping because of the coffee.",
+    "I'm not sleeping because of the coffee.",
+    "I'm not sleeping because of the dog.",
+    "She's not sleeping because of the dog."
    ],
-   "answer": "I can't sleep because of the coffee.",
+   "answer": "I'm not sleeping because of the coffee.",
    "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
@@ -4591,7 +4600,7 @@
    "id": "ec20.s23.pick",
    "kind": "pickForm",
    "prompt": "Ne spavam zbog ___.",
-   "en": "I can't sleep because of the coffee.",
+   "en": "I'm not sleeping because of the coffee.",
    "options": [
     "kavi",
     "kave",
@@ -4607,7 +4616,7 @@
    "sentence": "ec20.s23",
    "id": "ec20.s23.which",
    "kind": "pickSentence",
-   "en": "I can't sleep because of the coffee.",
+   "en": "I'm not sleeping because of the coffee.",
    "options": [
     "Ne čitam zbog kave.",
     "Ne spavam zbog kavu.",
@@ -4625,7 +4634,7 @@
    "id": "ec20.s23.fill",
    "kind": "fill",
    "prompt": "Ne spavam zbog ___.",
-   "en": "I can't sleep because of the coffee.",
+   "en": "I'm not sleeping because of the coffee.",
    "hint": "kava",
    "answer": "kave",
    "answers": [
@@ -4641,7 +4650,7 @@
    "id": "ec20.s23.spot",
    "kind": "spot",
    "prompt": "Ne spavam zbog kavu.",
-   "en": "I can't sleep because of the coffee.",
+   "en": "I'm not sleeping because of the coffee.",
    "tiles": [
     "Ne",
     "spavam",
@@ -4661,7 +4670,7 @@
    "sentence": "ec20.s23",
    "id": "ec20.s23.build",
    "kind": "build",
-   "en": "I can't sleep because of the coffee.",
+   "en": "I'm not sleeping because of the coffee.",
    "tiles": [
     "zbog",
     "kavu",
@@ -4671,8 +4680,7 @@
    ],
    "answers": [
     "Ne spavam zbog kave.",
-    "Zbog kave ne spavam.",
-    "Ne mogu spavati zbog kave."
+    "Zbog kave ne spavam."
    ],
    "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
@@ -4702,11 +4710,10 @@
    "sentence": "ec20.s23",
    "id": "ec20.s23.translate",
    "kind": "translate",
-   "en": "I can't sleep because of the coffee.",
+   "en": "I'm not sleeping because of the coffee.",
    "answers": [
     "Ne spavam zbog kave.",
     "Zbog kave ne spavam.",
-    "Ne mogu spavati zbog kave.",
     "Ja ne spavam zbog kave.",
     "Ja zbog kave ne spavam."
    ],
@@ -4911,11 +4918,11 @@
    "kind": "meaning",
    "prompt": "Goran ne spava zbog psa.",
    "options": [
-    "Goran can't sleep because of the dog.",
+    "Goran isn't sleeping because of the dog.",
     "The dog can't sleep because of Goran.",
     "Goran can't sleep because of the coffee."
    ],
-   "answer": "Goran can't sleep because of the dog.",
+   "answer": "Goran isn't sleeping because of the dog.",
    "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
   {
@@ -4926,7 +4933,7 @@
    "id": "ec20.s25.pick",
    "kind": "pickForm",
    "prompt": "Goran ne spava zbog ___.",
-   "en": "Goran can't sleep because of the dog.",
+   "en": "Goran isn't sleeping because of the dog.",
    "options": [
     "pas",
     "psu",
@@ -4942,7 +4949,7 @@
    "sentence": "ec20.s25",
    "id": "ec20.s25.which",
    "kind": "pickSentence",
-   "en": "Goran can't sleep because of the dog.",
+   "en": "Goran isn't sleeping because of the dog.",
    "options": [
     "Goran ne čita zbog psu.",
     "Goran ne spava zbog psa.",
@@ -4960,7 +4967,7 @@
    "id": "ec20.s25.fill",
    "kind": "fill",
    "prompt": "Goran ne spava zbog ___.",
-   "en": "Goran can't sleep because of the dog.",
+   "en": "Goran isn't sleeping because of the dog.",
    "hint": "pas",
    "answer": "psa",
    "answers": [
@@ -4976,7 +4983,7 @@
    "id": "ec20.s25.spot",
    "kind": "spot",
    "prompt": "Goran ne spava zbog psu.",
-   "en": "Goran can't sleep because of the dog.",
+   "en": "Goran isn't sleeping because of the dog.",
    "tiles": [
     "Goran",
     "ne",
@@ -4997,7 +5004,7 @@
    "sentence": "ec20.s25",
    "id": "ec20.s25.build",
    "kind": "build",
-   "en": "Goran can't sleep because of the dog.",
+   "en": "Goran isn't sleeping because of the dog.",
    "tiles": [
     "psa",
     "psu",
@@ -5008,8 +5015,7 @@
    ],
    "answers": [
     "Goran ne spava zbog psa.",
-    "Zbog psa Goran ne spava.",
-    "Goran ne može spavati zbog psa."
+    "Zbog psa Goran ne spava."
    ],
    "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
@@ -5040,11 +5046,10 @@
    "sentence": "ec20.s25",
    "id": "ec20.s25.translate",
    "kind": "translate",
-   "en": "Goran can't sleep because of the dog.",
+   "en": "Goran isn't sleeping because of the dog.",
    "answers": [
     "Goran ne spava zbog psa.",
-    "Zbog psa Goran ne spava.",
-    "Goran ne može spavati zbog psa."
+    "Zbog psa Goran ne spava."
    ],
    "explain": "zbog (because of) and bojati se (be afraid of) take the genitive too: zbog kiše. Bojim se psa."
   },
@@ -7390,12 +7395,12 @@
    "kind": "meaning",
    "prompt": "Želim čašu hladne vode.",
    "options": [
-    "I'd like a glass of cold milk.",
-    "I'd like a glass of warm water.",
-    "I'd like a glass of cold water.",
-    "I'd like a glass of warm milk."
+    "I want a glass of cold milk.",
+    "I want a glass of warm water.",
+    "I want a glass of cold water.",
+    "I want a glass of warm milk."
    ],
-   "answer": "I'd like a glass of cold water.",
+   "answer": "I want a glass of cold water.",
    "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
@@ -7406,7 +7411,7 @@
    "id": "ec20.s39.pick",
    "kind": "pickForm",
    "prompt": "Želim čašu ___ vode.",
-   "en": "I'd like a glass of cold water.",
+   "en": "I want a glass of cold water.",
    "options": [
     "hladne",
     "hladna",
@@ -7422,7 +7427,7 @@
    "sentence": "ec20.s39",
    "id": "ec20.s39.which",
    "kind": "pickSentence",
-   "en": "I'd like a glass of cold water.",
+   "en": "I want a glass of cold water.",
    "options": [
     "Trebam čašu hladne vode.",
     "Želim čašu hladne vode.",
@@ -7440,7 +7445,7 @@
    "id": "ec20.s39.fill",
    "kind": "fill",
    "prompt": "Želim čašu ___ vode.",
-   "en": "I'd like a glass of cold water.",
+   "en": "I want a glass of cold water.",
    "hint": "hladan",
    "answer": "hladne",
    "answers": [
@@ -7456,7 +7461,7 @@
    "id": "ec20.s39.spot",
    "kind": "spot",
    "prompt": "Želim čašu hladnu vode.",
-   "en": "I'd like a glass of cold water.",
+   "en": "I want a glass of cold water.",
    "tiles": [
     "Želim",
     "čašu",
@@ -7476,7 +7481,7 @@
    "sentence": "ec20.s39",
    "id": "ec20.s39.build",
    "kind": "build",
-   "en": "I'd like a glass of cold water.",
+   "en": "I want a glass of cold water.",
    "tiles": [
     "hladnu",
     "hladne",
@@ -7515,7 +7520,7 @@
    "sentence": "ec20.s39",
    "id": "ec20.s39.translate",
    "kind": "translate",
-   "en": "I'd like a glass of cold water.",
+   "en": "I want a glass of cold water.",
    "answers": [
     "Želim čašu hladne vode.",
     "Ja želim čašu hladne vode.",
@@ -7528,7 +7533,11 @@
     "Želio bih jednu čašu hladne vode.",
     "Željela bih jednu čašu hladne vode.",
     "Htio bih jednu čašu hladne vode.",
-    "Htjela bih jednu čašu hladne vode."
+    "Htjela bih jednu čašu hladne vode.",
+    "Hoću čašu hladne vode.",
+    "Ja hoću čašu hladne vode.",
+    "Hoću jednu čašu hladne vode.",
+    "Ja hoću jednu čašu hladne vode."
    ],
    "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
@@ -8377,12 +8386,12 @@
    "kind": "meaning",
    "prompt": "Želim čašu crnog vina.",
    "options": [
-    "I'd like a glass of red juice.",
-    "I'd like a glass of red wine.",
-    "I'd like a glass of white wine.",
-    "I'd like a glass of white juice."
+    "I want a glass of red juice.",
+    "I want a glass of red wine.",
+    "I want a glass of white wine.",
+    "I want a glass of white juice."
    ],
-   "answer": "I'd like a glass of red wine.",
+   "answer": "I want a glass of red wine.",
    "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
   {
@@ -8394,7 +8403,7 @@
    "id": "ec20.s45.pick",
    "kind": "pickForm",
    "prompt": "Želim čašu ___ vina.",
-   "en": "I'd like a glass of red wine.",
+   "en": "I want a glass of red wine.",
    "options": [
     "crno",
     "crnog",
@@ -8411,7 +8420,7 @@
    "extra": true,
    "id": "ec20.s45.which",
    "kind": "pickSentence",
-   "en": "I'd like a glass of red wine.",
+   "en": "I want a glass of red wine.",
    "options": [
     "Trebam čašu crnog vina.",
     "Trebam čašu crno vina.",
@@ -8430,7 +8439,7 @@
    "id": "ec20.s45.fill",
    "kind": "fill",
    "prompt": "Želim čašu ___ vina.",
-   "en": "I'd like a glass of red wine.",
+   "en": "I want a glass of red wine.",
    "hint": "crn",
    "answer": "crnog",
    "answers": [
@@ -8447,7 +8456,7 @@
    "id": "ec20.s45.spot",
    "kind": "spot",
    "prompt": "Želim čašu crno vina.",
-   "en": "I'd like a glass of red wine.",
+   "en": "I want a glass of red wine.",
    "tiles": [
     "Želim",
     "čašu",
@@ -8468,7 +8477,7 @@
    "extra": true,
    "id": "ec20.s45.build",
    "kind": "build",
-   "en": "I'd like a glass of red wine.",
+   "en": "I want a glass of red wine.",
    "tiles": [
     "vina",
     "Želim",
@@ -8509,7 +8518,7 @@
    "extra": true,
    "id": "ec20.s45.translate",
    "kind": "translate",
-   "en": "I'd like a glass of red wine.",
+   "en": "I want a glass of red wine.",
    "answers": [
     "Želim čašu crnog vina.",
     "Ja želim čašu crnog vina.",
@@ -8522,7 +8531,11 @@
     "Želio bih jednu čašu crnog vina.",
     "Željela bih jednu čašu crnog vina.",
     "Htio bih jednu čašu crnog vina.",
-    "Htjela bih jednu čašu crnog vina."
+    "Htjela bih jednu čašu crnog vina.",
+    "Hoću čašu crnog vina.",
+    "Ja hoću čašu crnog vina.",
+    "Hoću jednu čašu crnog vina.",
+    "Ja hoću jednu čašu crnog vina."
    ],
    "explain": "In the genitive, adjectives end in -e for feminine nouns and in -og for the others: čaša hladne vode, kraj dobrog filma."
   },
@@ -10136,7 +10149,8 @@
     "Naš je pas velik, ali se boji vode.",
     "Naš je pas velik, ali boji se vode.",
     "Naš pas je velik, a boji se vode.",
-    "Naš je pas velik, a boji se vode."
+    "Naš je pas velik, a boji se vode.",
+    "Naš pas je velik, ali on se boji vode."
    ],
    "explain": "**ali** is *but*, with a comma in front."
   },

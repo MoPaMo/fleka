@@ -76,7 +76,7 @@
   {
    "id": "ec32.like-many",
    "title": "I like the shoes: sviđaju",
-   "rule": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga.",
+   "rule": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga.",
    "teach": [
     {
      "text": [
@@ -105,19 +105,19 @@
     },
     {
      "text": [
-      "In the past, the verb copies the thing you liked, as in *Boljela me je glava*:"
+      "About one time, Croatians use **svidjeti se** (to appeal to, once) in the past. It copies the thing you liked, as in *Boljela me je glava*. (*Sviđao mi se* is a liking that went on.)"
      ],
      "table": [
       [
-       "Sviđa**o** mi se film.",
+       "Svidi**o** mi se film.",
        "I liked the movie."
       ],
       [
-       "Sviđa**la** mi se knjiga.",
+       "Svidje**la** mi se knjiga.",
        "I liked the book."
       ],
       [
-       "Sviđa**le** su mi se cipele.",
+       "Svidje**le** su mi se cipele.",
        "I liked the shoes."
       ]
      ],
@@ -125,20 +125,20 @@
       "prompt": "Ivan says: ___ mi se pjesma.",
       "en": "I liked the song.",
       "options": [
-       "Sviđala",
-       "Sviđao"
+       "Svidjela",
+       "Svidio"
       ],
-      "answer": "Sviđala",
-      "explain": "pjesma is feminine: sviđa**la**. That Ivan is a man doesn't matter."
+      "answer": "Svidjela",
+      "explain": "pjesma is feminine: svidje**la**. That Ivan is a man doesn't matter."
      },
      "bite": 2
     },
     {
      "text": [
-      "With one thing, **je** disappears next to **se**, as always. With several, **su** stays, and stands in front: Sviđale **su mi se**."
+      "With one thing, **je** disappears next to **se**, as always. With several, **su** stays, and stands in front: Svidjele **su mi se**."
      ],
      "question": {
-      "prompt": "*I liked the pictures.* Sviđale ___ slike.",
+      "prompt": "*I liked the pictures.* Svidjele ___ slike.",
       "options": [
        "mi se su",
        "su mi se"
@@ -396,7 +396,7 @@
   "paragraphs": [
    "volim: people you love, and what you like again and again. Volim kavu. Volim svoju baku.",
    "sviđa mi se: what you've just seen, heard or tried, and people you find attractive. The thing is the subject.",
-   "Several things: Sviđaju mi se cipele. Past: Sviđao mi se film. You'll also hear Svidio mi se film, about a single time.",
+   "Several things: Sviđaju mi se cipele. Past, about one time: Svidio mi se film. Sviđao mi se film is a liking that went on.",
    "An action stays in its dictionary form: Volim plivati. Znam kuhati.",
    "zanimati takes the accusative: Zanima me nogomet.",
    "In Serbia, people say Volim da plivam instead of Volim plivati."
@@ -506,11 +506,11 @@
   {
    "id": "ec32.s9",
    "hr": "Sviđaš mi se.",
-   "en": "I like you. (to a friend)",
+   "en": "I like you. (a friend you fancy)",
    "senses": {
     "mi": "mi²"
    },
-   "taps": "mi²+se|sviđaš||||"
+   "taps": "mi²+se|sviđaš|||||"
   },
   {
    "id": "ec32.s10",
@@ -568,50 +568,50 @@
   },
   {
    "id": "ec32.s17",
-   "hr": "Sviđao mi se film.",
+   "hr": "Svidio mi se film.",
    "en": "I liked the movie.",
    "senses": {
     "mi": "mi²"
    },
-   "taps": "mi²+se|sviđao||film"
+   "taps": "mi²+se|svidio||film"
   },
   {
    "id": "ec32.s18",
-   "hr": "Sviđala mi se knjiga.",
+   "hr": "Svidjela mi se knjiga.",
    "en": "I liked the book.",
    "senses": {
     "mi": "mi²"
    },
-   "taps": "mi²+se|sviđala||knjiga"
+   "taps": "mi²+se|svidjela||knjiga"
   },
   {
    "id": "ec32.s19",
-   "hr": "Sviđale su mi se cipele.",
+   "hr": "Svidjele su mi se cipele.",
    "en": "I liked the shoes.",
    "senses": {
     "mi": "mi²",
     "su": "su³"
    },
-   "taps": "mi²+se|sviđale||cipele"
+   "taps": "mi²+se|svidjele||cipele"
   },
   {
    "id": "ec32.s20",
-   "hr": "Nije joj se sviđao koncert.",
+   "hr": "Nije joj se svidio koncert.",
    "en": "She didn't like the concert.",
    "senses": {
     "nije": "nije³"
    },
-   "taps": "joj+se|nije³|sviđao||koncert"
+   "taps": "joj+se|nije³|svidio||koncert"
   },
   {
    "id": "ec32.s21",
-   "hr": "Je li ti se sviđala torta?",
+   "hr": "Je li ti se svidjela torta?",
    "en": "Did you like the cake? (to a friend)",
    "senses": {
     "ti": "ti²",
     "je": "je³"
    },
-   "taps": "je³|ti²+se|sviđala||torta|||"
+   "taps": "je³|ti²+se|svidjela||torta|||"
   },
   {
    "id": "ec32.s22",
@@ -855,12 +855,12 @@
   },
   {
    "id": "ec32.s58",
-   "hr": "Ivanu se nije sviđala juha.",
+   "hr": "Ivanu se nije svidjela juha.",
    "en": "Ivan didn't like the soup.",
    "senses": {
     "nije": "nije³"
    },
-   "taps": "|nije³|sviđala+se||juha"
+   "taps": "|nije³|svidjela+se||juha"
   },
   {
    "id": "ec32.s59",
@@ -2251,11 +2251,11 @@
    "kind": "meaning",
    "prompt": "Sviđaš mi se.",
    "options": [
-    "I like you. (to a friend)",
-    "I like your jacket. (to a friend)",
-    "You like me. (to a friend)"
+    "I like you. (a friend you fancy)",
+    "I like your jacket. (a friend you fancy)",
+    "You like me. (a friend you fancy)"
    ],
-   "answer": "I like you. (to a friend)",
+   "answer": "I like you. (a friend you fancy)",
    "explain": "What you like is the subject, in the nominative, and you stand in DL: Sviđa mi se film. Literally, the movie appeals to me."
   },
   {
@@ -2267,7 +2267,7 @@
    "id": "ec32.s9.pick",
    "kind": "pickForm",
    "prompt": "___ mi se.",
-   "en": "I like you. (to a friend)",
+   "en": "I like you. (a friend you fancy)",
    "options": [
     "Sviđam",
     "Sviđaš",
@@ -2284,7 +2284,7 @@
    "bite": 2,
    "id": "ec32.s9.which",
    "kind": "pickSentence",
-   "en": "I like you. (to a friend)",
+   "en": "I like you. (a friend you fancy)",
    "options": [
     "Sviđa me se.",
     "Sviđaš mi se.",
@@ -2303,7 +2303,7 @@
    "id": "ec32.s9.fill",
    "kind": "fill",
    "prompt": "___ mi se.",
-   "en": "I like you. (to a friend)",
+   "en": "I like you. (a friend you fancy)",
    "hint": "sviđati se (sviđa se)",
    "answer": "Sviđaš",
    "answers": [
@@ -2320,7 +2320,7 @@
    "id": "ec32.s9.spot",
    "kind": "spot",
    "prompt": "Sviđa mi se.",
-   "en": "I like you. (to a friend)",
+   "en": "I like you. (a friend you fancy)",
    "tiles": [
     "Sviđa",
     "mi",
@@ -2340,7 +2340,7 @@
    "bite": 2,
    "id": "ec32.s9.build",
    "kind": "build",
-   "en": "I like you. (to a friend)",
+   "en": "I like you. (a friend you fancy)",
    "tiles": [
     "me",
     "mi",
@@ -2381,7 +2381,7 @@
    "bite": 2,
    "id": "ec32.s9.translate",
    "kind": "translate",
-   "en": "I like you. (to a friend)",
+   "en": "I like you. (a friend you fancy)",
    "answers": [
     "Sviđaš mi se.",
     "Ti mi se sviđaš."
@@ -2785,7 +2785,7 @@
     "You like my shoes. (to a friend)"
    ],
    "answer": "I like your shoes. (to a friend)",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -2802,7 +2802,7 @@
     "Sviđa"
    ],
    "answer": "Sviđaju",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -2819,7 +2819,7 @@
     "Sviđa me se tvoje cipele."
    ],
    "answer": "Sviđaju mi se tvoje cipele.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -2835,7 +2835,7 @@
    "answers": [
     "Sviđaju mi se tvoje cipele."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -2857,7 +2857,7 @@
    "answers": [
     "Sviđaju mi se tvoje cipele."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -2880,7 +2880,7 @@
     "Tvoje cipele mi se sviđaju.",
     "Tvoje mi se cipele sviđaju."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -2900,7 +2900,7 @@
    "answers": [
     "Sviđaju mi se tvoje cipele."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -2915,7 +2915,7 @@
     "Tvoje cipele mi se sviđaju.",
     "Tvoje mi se cipele sviđaju."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -2927,7 +2927,7 @@
    "answers": [
     "Sviđaju mi se tvoje cipele."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -2939,7 +2939,7 @@
    "answers": [
     "Sviđaju mi se tvoje cipele"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -2955,7 +2955,7 @@
     "I like your jacket. (to a friend)"
    ],
    "answer": "I like your eyes. (to a friend)",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -2972,7 +2972,7 @@
     "tvoji"
    ],
    "answer": "tvoje",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -2989,7 +2989,7 @@
     "Sviđaju mi se tvoja oči."
    ],
    "answer": "Sviđaju mi se tvoje oči.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3005,7 +3005,7 @@
    "answers": [
     "Sviđaju mi se tvoje oči."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3027,7 +3027,7 @@
    "answers": [
     "Sviđaju mi se tvoje oči."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3050,7 +3050,7 @@
     "Tvoje oči mi se sviđaju.",
     "Tvoje mi se oči sviđaju."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3070,7 +3070,7 @@
    "answers": [
     "Sviđaju mi se tvoje oči."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3085,7 +3085,7 @@
     "Tvoje oči mi se sviđaju.",
     "Tvoje mi se oči sviđaju."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3097,7 +3097,7 @@
    "answers": [
     "Sviđaju mi se tvoje oči."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3109,7 +3109,7 @@
    "answers": [
     "Sviđaju mi se tvoje oči"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3126,7 +3126,7 @@
     "Grandma likes the presents."
    ],
    "answer": "Grandma likes the presents.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3143,7 +3143,7 @@
     "Baku"
    ],
    "answer": "Baki",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3160,7 +3160,7 @@
     "Baka me sviđaju pokloni."
    ],
    "answer": "Baki se sviđaju pokloni.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3176,7 +3176,7 @@
    "answers": [
     "Baki se sviđaju pokloni."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3197,7 +3197,7 @@
    "answers": [
     "Baki se sviđaju pokloni."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3218,7 +3218,7 @@
     "Baki se sviđaju pokloni.",
     "Pokloni se sviđaju baki."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3237,7 +3237,7 @@
    "answers": [
     "Baki se sviđaju pokloni."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3251,7 +3251,7 @@
     "Baki se sviđaju pokloni.",
     "Pokloni se sviđaju baki."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3263,7 +3263,7 @@
    "answers": [
     "Baki se sviđaju pokloni."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3275,7 +3275,7 @@
    "answers": [
     "Baki se sviđaju pokloni"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3292,7 +3292,7 @@
     "Ana is buying these shoes."
    ],
    "answer": "Ana likes these trousers.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3309,7 +3309,7 @@
     "sviđaju"
    ],
    "answer": "sviđaju",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3326,7 +3326,7 @@
     "Ani se sviđaju ove hlače."
    ],
    "answer": "Ani se sviđaju ove hlače.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3342,7 +3342,7 @@
    "answers": [
     "Ani se sviđaju ove hlače."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3364,7 +3364,7 @@
    "answers": [
     "Ani se sviđaju ove hlače."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3387,7 +3387,7 @@
     "Ove hlače se sviđaju Ani.",
     "Ove se hlače sviđaju Ani."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3407,7 +3407,7 @@
    "answers": [
     "Ani se sviđaju ove hlače."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3422,7 +3422,7 @@
     "Ove hlače se sviđaju Ani.",
     "Ove se hlače sviđaju Ani."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3434,7 +3434,7 @@
    "answers": [
     "Ani se sviđaju ove hlače."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3446,7 +3446,7 @@
    "answers": [
     "Ani se sviđaju ove hlače"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3462,7 +3462,7 @@
     "Do you like these pictures? (to a friend)"
    ],
    "answer": "Do you like these pictures? (to a friend)",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3479,7 +3479,7 @@
     "slike"
    ],
    "answer": "slike",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3496,7 +3496,7 @@
     "Sviđa li ti se ove slika?"
    ],
    "answer": "Sviđaju li ti se ove slike?",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3512,7 +3512,7 @@
    "answers": [
     "Sviđaju li ti se ove slike?"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3535,7 +3535,7 @@
    "answers": [
     "Sviđaju li ti se ove slike?"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3557,7 +3557,7 @@
    "answers": [
     "Sviđaju li ti se ove slike?"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3578,7 +3578,7 @@
    "answers": [
     "Sviđaju li ti se ove slike?"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3593,7 +3593,7 @@
     "Sviđaju ti se ove slike?",
     "Da li ti se sviđaju ove slike?"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3603,7 +3603,7 @@
    "bite": 2,
    "id": "ec32.s17.meaning",
    "kind": "meaning",
-   "prompt": "Sviđao mi se film.",
+   "prompt": "Svidio mi se film.",
    "options": [
     "I didn't like the song.",
     "I didn't like the movie.",
@@ -3611,7 +3611,7 @@
     "I liked the song."
    ],
    "answer": "I liked the movie.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3624,12 +3624,12 @@
    "prompt": "___ mi se film.",
    "en": "I liked the movie.",
    "options": [
-    "Sviđalo",
-    "Sviđala",
-    "Sviđao"
+    "Svidjelo",
+    "Svidjela",
+    "Svidio"
    ],
-   "answer": "Sviđao",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "answer": "Svidio",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3641,13 +3641,13 @@
    "kind": "pickSentence",
    "en": "I liked the movie.",
    "options": [
-    "Sviđala me se film.",
-    "Sviđao mi se film.",
-    "Sviđao me se film.",
-    "Sviđala mi se film."
+    "Svidjela me se film.",
+    "Svidio mi se film.",
+    "Svidio me se film.",
+    "Svidjela mi se film."
    ],
-   "answer": "Sviđao mi se film.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "answer": "Svidio mi se film.",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3659,13 +3659,13 @@
    "kind": "fill",
    "prompt": "___ mi se film.",
    "en": "I liked the movie.",
-   "hint": "sviđati se (sviđa se)",
-   "answer": "Sviđao",
+   "hint": "svidjeti",
+   "answer": "Svidio",
    "answers": [
-    "Sviđao mi se film.",
-    "Svidio mi se film."
+    "Svidio mi se film.",
+    "Sviđao mi se film."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3675,20 +3675,20 @@
    "bite": 2,
    "id": "ec32.s17.spot",
    "kind": "spot",
-   "prompt": "Sviđala mi se film.",
+   "prompt": "Svidjela mi se film.",
    "en": "I liked the movie.",
    "tiles": [
-    "Sviđala",
+    "Svidjela",
     "mi",
     "se",
     "film"
    ],
-   "answer": "Sviđala",
+   "answer": "Svidjela",
    "answers": [
-    "Sviđao mi se film.",
-    "Svidio mi se film."
+    "Svidio mi se film.",
+    "Sviđao mi se film."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3700,19 +3700,19 @@
    "kind": "build",
    "en": "I liked the movie.",
    "tiles": [
-    "Sviđao",
+    "Svidio",
     "mi",
     "film",
     "se",
-    "Sviđala"
+    "Svidjela"
    ],
    "answers": [
-    "Sviđao mi se film.",
-    "Film mi se sviđao.",
     "Svidio mi se film.",
-    "Film mi se svidio."
+    "Film mi se svidio.",
+    "Sviđao mi se film.",
+    "Film mi se sviđao."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3723,16 +3723,16 @@
    "id": "ec32.s17.hear",
    "kind": "hear",
    "tiles": [
-    "Sviđao",
+    "Svidio",
     "film",
     "se",
-    "Sviđala",
+    "Svidjela",
     "mi"
    ],
    "answers": [
-    "Sviđao mi se film."
+    "Svidio mi se film."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3744,12 +3744,12 @@
    "kind": "translate",
    "en": "I liked the movie.",
    "answers": [
-    "Sviđao mi se film.",
-    "Film mi se sviđao.",
     "Svidio mi se film.",
-    "Film mi se svidio."
+    "Film mi se svidio.",
+    "Sviđao mi se film.",
+    "Film mi se sviđao."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3760,9 +3760,9 @@
    "id": "ec32.s17.listen",
    "kind": "listen",
    "answers": [
-    "Sviđao mi se film."
+    "Svidio mi se film."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3773,9 +3773,9 @@
    "id": "ec32.s17.speak",
    "kind": "speak",
    "answers": [
-    "Sviđao mi se film"
+    "Svidio mi se film"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3785,7 +3785,7 @@
    "bite": 2,
    "id": "ec32.s18.meaning",
    "kind": "meaning",
-   "prompt": "Sviđala mi se knjiga.",
+   "prompt": "Svidjela mi se knjiga.",
    "options": [
     "She liked the letter.",
     "She liked the book.",
@@ -3793,7 +3793,7 @@
     "I liked the book."
    ],
    "answer": "I liked the book.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3806,12 +3806,12 @@
    "prompt": "___ mi se knjiga.",
    "en": "I liked the book.",
    "options": [
-    "Sviđala",
-    "Sviđale",
-    "Sviđao"
+    "Svidjela",
+    "Svidjele",
+    "Svidio"
    ],
-   "answer": "Sviđala",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "answer": "Svidjela",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3823,13 +3823,13 @@
    "kind": "pickSentence",
    "en": "I liked the book.",
    "options": [
-    "Sviđao mi se knjiga.",
-    "Sviđala mi se knjiga.",
-    "Sviđala me se knjiga.",
-    "Sviđao me se knjiga."
+    "Svidio mi se knjiga.",
+    "Svidjela mi se knjiga.",
+    "Svidjela me se knjiga.",
+    "Svidio me se knjiga."
    ],
-   "answer": "Sviđala mi se knjiga.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "answer": "Svidjela mi se knjiga.",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3841,13 +3841,13 @@
    "kind": "fill",
    "prompt": "___ mi se knjiga.",
    "en": "I liked the book.",
-   "hint": "sviđati se (sviđa se)",
-   "answer": "Sviđala",
+   "hint": "svidjeti se (svidio se)",
+   "answer": "Svidjela",
    "answers": [
-    "Sviđala mi se knjiga.",
-    "Svidjela mi se knjiga."
+    "Svidjela mi se knjiga.",
+    "Sviđala mi se knjiga."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3857,20 +3857,20 @@
    "bite": 2,
    "id": "ec32.s18.spot",
    "kind": "spot",
-   "prompt": "Sviđao mi se knjiga.",
+   "prompt": "Svidio mi se knjiga.",
    "en": "I liked the book.",
    "tiles": [
-    "Sviđao",
+    "Svidio",
     "mi",
     "se",
     "knjiga"
    ],
-   "answer": "Sviđao",
+   "answer": "Svidio",
    "answers": [
-    "Sviđala mi se knjiga.",
-    "Svidjela mi se knjiga."
+    "Svidjela mi se knjiga.",
+    "Sviđala mi se knjiga."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3882,19 +3882,19 @@
    "kind": "build",
    "en": "I liked the book.",
    "tiles": [
-    "Sviđao",
-    "Sviđala",
+    "Svidio",
+    "Svidjela",
     "se",
     "mi",
     "knjiga"
    ],
    "answers": [
-    "Sviđala mi se knjiga.",
-    "Knjiga mi se sviđala.",
     "Svidjela mi se knjiga.",
-    "Knjiga mi se svidjela."
+    "Knjiga mi se svidjela.",
+    "Sviđala mi se knjiga.",
+    "Knjiga mi se sviđala."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3907,14 +3907,14 @@
    "tiles": [
     "knjiga",
     "se",
-    "Sviđao",
-    "Sviđala",
+    "Svidio",
+    "Svidjela",
     "mi"
    ],
    "answers": [
-    "Sviđala mi se knjiga."
+    "Svidjela mi se knjiga."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3926,12 +3926,12 @@
    "kind": "translate",
    "en": "I liked the book.",
    "answers": [
-    "Sviđala mi se knjiga.",
-    "Knjiga mi se sviđala.",
     "Svidjela mi se knjiga.",
-    "Knjiga mi se svidjela."
+    "Knjiga mi se svidjela.",
+    "Sviđala mi se knjiga.",
+    "Knjiga mi se sviđala."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3942,9 +3942,9 @@
    "id": "ec32.s18.listen",
    "kind": "listen",
    "answers": [
-    "Sviđala mi se knjiga."
+    "Svidjela mi se knjiga."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3955,9 +3955,9 @@
    "id": "ec32.s18.speak",
    "kind": "speak",
    "answers": [
-    "Sviđala mi se knjiga"
+    "Svidjela mi se knjiga"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3967,7 +3967,7 @@
    "bite": 2,
    "id": "ec32.s19.meaning",
    "kind": "meaning",
-   "prompt": "Sviđale su mi se cipele.",
+   "prompt": "Svidjele su mi se cipele.",
    "options": [
     "They liked the movie.",
     "I liked the shoes.",
@@ -3975,7 +3975,7 @@
     "I liked the movie."
    ],
    "answer": "I liked the shoes.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -3988,12 +3988,12 @@
    "prompt": "___ su mi se cipele.",
    "en": "I liked the shoes.",
    "options": [
-    "Sviđali",
-    "Sviđale",
-    "Sviđala"
+    "Svidjeli",
+    "Svidjele",
+    "Svidjela"
    ],
-   "answer": "Sviđale",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "answer": "Svidjele",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4005,13 +4005,13 @@
    "kind": "pickSentence",
    "en": "I liked the shoes.",
    "options": [
-    "Sviđale su mi se cipele.",
-    "Sviđala su me se cipele.",
-    "Sviđala su mi se cipele.",
-    "Sviđale su me se cipele."
+    "Svidjele su mi se cipele.",
+    "Svidjela su me se cipele.",
+    "Svidjela su mi se cipele.",
+    "Svidjele su me se cipele."
    ],
-   "answer": "Sviđale su mi se cipele.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "answer": "Svidjele su mi se cipele.",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4023,13 +4023,13 @@
    "kind": "fill",
    "prompt": "___ su mi se cipele.",
    "en": "I liked the shoes.",
-   "hint": "sviđati se (sviđa se)",
-   "answer": "Sviđale",
+   "hint": "svidjeti se (svidio se)",
+   "answer": "Svidjele",
    "answers": [
-    "Sviđale su mi se cipele.",
-    "Svidjele su mi se cipele."
+    "Svidjele su mi se cipele.",
+    "Sviđale su mi se cipele."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4039,21 +4039,21 @@
    "bite": 2,
    "id": "ec32.s19.spot",
    "kind": "spot",
-   "prompt": "Sviđala su mi se cipele.",
+   "prompt": "Svidjela su mi se cipele.",
    "en": "I liked the shoes.",
    "tiles": [
-    "Sviđala",
+    "Svidjela",
     "su",
     "mi",
     "se",
     "cipele"
    ],
-   "answer": "Sviđala",
+   "answer": "Svidjela",
    "answers": [
-    "Sviđale su mi se cipele.",
-    "Svidjele su mi se cipele."
+    "Svidjele su mi se cipele.",
+    "Sviđale su mi se cipele."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4067,18 +4067,18 @@
    "tiles": [
     "su",
     "se",
-    "Sviđale",
-    "Sviđala",
+    "Svidjele",
+    "Svidjela",
     "cipele",
     "mi"
    ],
    "answers": [
-    "Sviđale su mi se cipele.",
-    "Cipele su mi se sviđale.",
     "Svidjele su mi se cipele.",
-    "Cipele su mi se svidjele."
+    "Cipele su mi se svidjele.",
+    "Sviđale su mi se cipele.",
+    "Cipele su mi se sviđale."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4090,16 +4090,16 @@
    "kind": "hear",
    "tiles": [
     "cipele",
-    "Sviđale",
+    "Svidjele",
     "se",
     "su",
     "mi",
-    "Sviđala"
+    "Svidjela"
    ],
    "answers": [
-    "Sviđale su mi se cipele."
+    "Svidjele su mi se cipele."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4111,12 +4111,12 @@
    "kind": "translate",
    "en": "I liked the shoes.",
    "answers": [
-    "Sviđale su mi se cipele.",
-    "Cipele su mi se sviđale.",
     "Svidjele su mi se cipele.",
-    "Cipele su mi se svidjele."
+    "Cipele su mi se svidjele.",
+    "Sviđale su mi se cipele.",
+    "Cipele su mi se sviđale."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4127,9 +4127,9 @@
    "id": "ec32.s19.listen",
    "kind": "listen",
    "answers": [
-    "Sviđale su mi se cipele."
+    "Svidjele su mi se cipele."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4140,9 +4140,9 @@
    "id": "ec32.s19.speak",
    "kind": "speak",
    "answers": [
-    "Sviđale su mi se cipele"
+    "Svidjele su mi se cipele"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4152,7 +4152,7 @@
    "bite": 2,
    "id": "ec32.s20.meaning",
    "kind": "meaning",
-   "prompt": "Nije joj se sviđao koncert.",
+   "prompt": "Nije joj se svidio koncert.",
    "options": [
     "She didn't like the concert.",
     "He didn't like the concert.",
@@ -4160,7 +4160,7 @@
     "He liked the concert."
    ],
    "answer": "She didn't like the concert.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4173,12 +4173,12 @@
    "prompt": "Nije joj se ___ koncert.",
    "en": "She didn't like the concert.",
    "options": [
-    "sviđao",
-    "sviđala",
-    "sviđalo"
+    "svidio",
+    "svidjela",
+    "svidjelo"
    ],
-   "answer": "sviđao",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "answer": "svidio",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4190,13 +4190,13 @@
    "kind": "pickSentence",
    "en": "She didn't like the concert.",
    "options": [
-    "Ne joj se sviđao koncert.",
-    "Ne joj se sviđala koncert.",
-    "Nije joj se sviđala koncert.",
-    "Nije joj se sviđao koncert."
+    "Ne joj se svidio koncert.",
+    "Ne joj se svidjela koncert.",
+    "Nije joj se svidjela koncert.",
+    "Nije joj se svidio koncert."
    ],
-   "answer": "Nije joj se sviđao koncert.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "answer": "Nije joj se svidio koncert.",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4208,13 +4208,13 @@
    "kind": "fill",
    "prompt": "Nije joj se ___ koncert.",
    "en": "She didn't like the concert.",
-   "hint": "sviđati se (sviđa se)",
-   "answer": "sviđao",
+   "hint": "svidjeti",
+   "answer": "svidio",
    "answers": [
-    "Nije joj se sviđao koncert.",
-    "Nije joj se svidio koncert."
+    "Nije joj se svidio koncert.",
+    "Nije joj se sviđao koncert."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4224,21 +4224,21 @@
    "bite": 2,
    "id": "ec32.s20.spot",
    "kind": "spot",
-   "prompt": "Nije joj se sviđala koncert.",
+   "prompt": "Nije joj se svidjela koncert.",
    "en": "She didn't like the concert.",
    "tiles": [
     "Nije",
     "joj",
     "se",
-    "sviđala",
+    "svidjela",
     "koncert"
    ],
-   "answer": "sviđala",
+   "answer": "svidjela",
    "answers": [
-    "Nije joj se sviđao koncert.",
-    "Nije joj se svidio koncert."
+    "Nije joj se svidio koncert.",
+    "Nije joj se sviđao koncert."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4253,17 +4253,17 @@
     "se",
     "koncert",
     "Nije",
-    "sviđala",
+    "svidjela",
     "joj",
-    "sviđao"
+    "svidio"
    ],
    "answers": [
-    "Nije joj se sviđao koncert.",
-    "Koncert joj se nije sviđao.",
     "Nije joj se svidio koncert.",
-    "Koncert joj se nije svidio."
+    "Koncert joj se nije svidio.",
+    "Nije joj se sviđao koncert.",
+    "Koncert joj se nije sviđao."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4274,17 +4274,17 @@
    "id": "ec32.s20.hear",
    "kind": "hear",
    "tiles": [
-    "sviđala",
+    "svidjela",
     "se",
     "Nije",
-    "sviđao",
+    "svidio",
     "joj",
     "koncert"
    ],
    "answers": [
-    "Nije joj se sviđao koncert."
+    "Nije joj se svidio koncert."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4296,12 +4296,12 @@
    "kind": "translate",
    "en": "She didn't like the concert.",
    "answers": [
-    "Nije joj se sviđao koncert.",
-    "Koncert joj se nije sviđao.",
     "Nije joj se svidio koncert.",
-    "Koncert joj se nije svidio."
+    "Koncert joj se nije svidio.",
+    "Nije joj se sviđao koncert.",
+    "Koncert joj se nije sviđao."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4312,9 +4312,9 @@
    "id": "ec32.s20.listen",
    "kind": "listen",
    "answers": [
-    "Nije joj se sviđao koncert."
+    "Nije joj se svidio koncert."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4325,9 +4325,9 @@
    "id": "ec32.s20.speak",
    "kind": "speak",
    "answers": [
-    "Nije joj se sviđao koncert"
+    "Nije joj se svidio koncert"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4337,14 +4337,14 @@
    "bite": 2,
    "id": "ec32.s21.meaning",
    "kind": "meaning",
-   "prompt": "Je li ti se sviđala torta?",
+   "prompt": "Je li ti se svidjela torta?",
    "options": [
     "Did you bake the cake? (to a friend)",
     "Did you eat the cake? (to a friend)",
     "Did you like the cake? (to a friend)"
    ],
    "answer": "Did you like the cake? (to a friend)",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4354,7 +4354,7 @@
    "bite": 2,
    "id": "ec32.s21.pick",
    "kind": "pickForm",
-   "prompt": "Je li ti se sviđala ___?",
+   "prompt": "Je li ti se svidjela ___?",
    "en": "Did you like the cake? (to a friend)",
    "options": [
     "torte",
@@ -4362,7 +4362,7 @@
     "torta"
    ],
    "answer": "torta",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4374,13 +4374,13 @@
    "kind": "pickSentence",
    "en": "Did you like the cake? (to a friend)",
    "options": [
-    "Nije li ti se sviđala torta?",
-    "Je li ti se sviđala tortu?",
-    "Je li ti se sviđala torta?",
-    "Nije li ti se sviđala tortu?"
+    "Nije li ti se svidjela torta?",
+    "Je li ti se svidjela tortu?",
+    "Je li ti se svidjela torta?",
+    "Nije li ti se svidjela tortu?"
    ],
-   "answer": "Je li ti se sviđala torta?",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "answer": "Je li ti se svidjela torta?",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4390,14 +4390,14 @@
    "bite": 2,
    "id": "ec32.s21.fill",
    "kind": "fill",
-   "prompt": "Je li ti se sviđala ___?",
+   "prompt": "Je li ti se svidjela ___?",
    "en": "Did you like the cake? (to a friend)",
    "hint": "torta",
    "answer": "torta",
    "answers": [
-    "Je li ti se sviđala torta?"
+    "Je li ti se svidjela torta?"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4407,21 +4407,21 @@
    "bite": 2,
    "id": "ec32.s21.spot",
    "kind": "spot",
-   "prompt": "Je li ti se sviđala tortu?",
+   "prompt": "Je li ti se svidjela tortu?",
    "en": "Did you like the cake? (to a friend)",
    "tiles": [
     "Je",
     "li",
     "ti",
     "se",
-    "sviđala",
+    "svidjela",
     "tortu"
    ],
    "answer": "tortu",
    "answers": [
-    "Je li ti se sviđala torta?"
+    "Je li ti se svidjela torta?"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4438,16 +4438,16 @@
     "tortu",
     "Je",
     "ti",
-    "sviđala",
+    "svidjela",
     "torta"
    ],
    "answers": [
-    "Je li ti se sviđala torta?",
     "Je li ti se svidjela torta?",
-    "Je li ti se sviđao kolač?",
-    "Je li ti se svidio kolač?"
+    "Je li ti se sviđala torta?",
+    "Je li ti se svidio kolač?",
+    "Je li ti se sviđao kolač?"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4460,16 +4460,16 @@
    "tiles": [
     "Je",
     "tortu",
-    "sviđala",
+    "svidjela",
     "ti",
     "li",
     "se",
     "torta"
    ],
    "answers": [
-    "Je li ti se sviđala torta?"
+    "Je li ti se svidjela torta?"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -4481,14 +4481,14 @@
    "kind": "translate",
    "en": "Did you like the cake? (to a friend)",
    "answers": [
-    "Je li ti se sviđala torta?",
     "Je li ti se svidjela torta?",
-    "Je li ti se sviđao kolač?",
+    "Je li ti se sviđala torta?",
     "Je li ti se svidio kolač?",
-    "Je li ti se torta sviđala?",
-    "Da li ti se sviđala torta?"
+    "Je li ti se sviđao kolač?",
+    "Je li ti se torta svidjela?",
+    "Da li ti se svidjela torta?"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -9781,9 +9781,9 @@
    "kind": "pickSentence",
    "en": "What are you interested in? (to a friend)",
    "options": [
-    "Što ti boli?",
+    "Čega ti zanima?",
     "Što ti zanima?",
-    "Što te boli?",
+    "Čega te zanima?",
     "Što te zanima?"
    ],
    "answer": "Što te zanima?",
@@ -10616,7 +10616,7 @@
    "extra": true,
    "id": "ec32.s58.meaning",
    "kind": "meaning",
-   "prompt": "Ivanu se nije sviđala juha.",
+   "prompt": "Ivanu se nije svidjela juha.",
    "options": [
     "Ivan doesn't like the soup.",
     "Ivan didn't like the soup.",
@@ -10624,7 +10624,7 @@
     "Ivan didn't cook the soup."
    ],
    "answer": "Ivan didn't like the soup.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -10638,11 +10638,11 @@
    "prompt": "Ivanu se nije ___ juha.",
    "en": "Ivan didn't like the soup.",
    "options": [
-    "sviđao",
-    "sviđala"
+    "svidio",
+    "svidjela"
    ],
-   "answer": "sviđala",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "answer": "svidjela",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -10655,13 +10655,13 @@
    "kind": "pickSentence",
    "en": "Ivan didn't like the soup.",
    "options": [
-    "Ivanu me nije sviđao juha.",
-    "Ivanu me nije sviđala juha.",
-    "Ivanu se nije sviđala juha.",
-    "Ivanu se nije sviđao juha."
+    "Ivanu me nije svidio juha.",
+    "Ivanu me nije svidjela juha.",
+    "Ivanu se nije svidjela juha.",
+    "Ivanu se nije svidio juha."
    ],
-   "answer": "Ivanu se nije sviđala juha.",
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "answer": "Ivanu se nije svidjela juha.",
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -10674,13 +10674,13 @@
    "kind": "fill",
    "prompt": "Ivanu se nije ___ juha.",
    "en": "Ivan didn't like the soup.",
-   "hint": "sviđati se (sviđa se)",
-   "answer": "sviđala",
+   "hint": "svidjeti se (svidio se)",
+   "answer": "svidjela",
    "answers": [
-    "Ivanu se nije sviđala juha.",
-    "Ivanu se nije svidjela juha."
+    "Ivanu se nije svidjela juha.",
+    "Ivanu se nije sviđala juha."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -10691,21 +10691,21 @@
    "extra": true,
    "id": "ec32.s58.spot",
    "kind": "spot",
-   "prompt": "Ivanu se nije sviđao juha.",
+   "prompt": "Ivanu se nije svidio juha.",
    "en": "Ivan didn't like the soup.",
    "tiles": [
     "Ivanu",
     "se",
     "nije",
-    "sviđao",
+    "svidio",
     "juha"
    ],
-   "answer": "sviđao",
+   "answer": "svidio",
    "answers": [
-    "Ivanu se nije sviđala juha.",
-    "Ivanu se nije svidjela juha."
+    "Ivanu se nije svidjela juha.",
+    "Ivanu se nije sviđala juha."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -10718,20 +10718,22 @@
    "kind": "build",
    "en": "Ivan didn't like the soup.",
    "tiles": [
-    "sviđao",
-    "sviđala",
+    "svidio",
+    "svidjela",
     "se",
     "juha",
     "Ivanu",
     "nije"
    ],
    "answers": [
+    "Ivanu se nije svidjela juha.",
     "Ivanu se nije sviđala juha.",
     "Juha se Ivanu nije sviđala.",
     "Juha se nije sviđala Ivanu.",
-    "Ivanu se nije svidjela juha."
+    "Juha se Ivanu nije svidjela.",
+    "Juha se nije svidjela Ivanu."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -10745,15 +10747,15 @@
    "tiles": [
     "juha",
     "Ivanu",
-    "sviđao",
+    "svidio",
     "nije",
-    "sviđala",
+    "svidjela",
     "se"
    ],
    "answers": [
-    "Ivanu se nije sviđala juha."
+    "Ivanu se nije svidjela juha."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -10766,12 +10768,14 @@
    "kind": "translate",
    "en": "Ivan didn't like the soup.",
    "answers": [
+    "Ivanu se nije svidjela juha.",
     "Ivanu se nije sviđala juha.",
     "Juha se Ivanu nije sviđala.",
     "Juha se nije sviđala Ivanu.",
-    "Ivanu se nije svidjela juha."
+    "Juha se Ivanu nije svidjela.",
+    "Juha se nije svidjela Ivanu."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -10783,9 +10787,9 @@
    "id": "ec32.s58.listen",
    "kind": "listen",
    "answers": [
-    "Ivanu se nije sviđala juha."
+    "Ivanu se nije svidjela juha."
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -10797,9 +10801,9 @@
    "id": "ec32.s58.speak",
    "kind": "speak",
    "answers": [
-    "Ivanu se nije sviđala juha"
+    "Ivanu se nije svidjela juha"
    ],
-   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Sviđala mi se knjiga."
+   "explain": "If you like several things, it's sviđaju: Sviđaju mi se cipele. The past copies the thing too: Svidjela mi se knjiga."
   },
   {
    "points": [
@@ -11618,7 +11622,8 @@
    ],
    "answers": [
     "Djetetu je lijepo na plaži.",
-    "Na plaži je djetetu lijepo."
+    "Na plaži je djetetu lijepo.",
+    "Dijete se lijepo zabavlja na plaži."
    ],
    "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
   },
@@ -11657,6 +11662,7 @@
    "answers": [
     "Djetetu je lijepo na plaži.",
     "Na plaži je djetetu lijepo.",
+    "Dijete se lijepo zabavlja na plaži.",
     "Djetetu je na plaži lijepo."
    ],
    "explain": "volim is for what you always love or like. sviđa mi se is for what you've just seen or tried, and for places: Ovdje mi se sviđa."
@@ -13846,6 +13852,32 @@
     "sladoledu",
     "DL sg"
    ]
+  ],
+  "svidjeti": [
+   [
+    "svidjeti",
+    "inf"
+   ],
+   [
+    "svidio",
+    "past, he"
+   ],
+   [
+    "svidjela",
+    "past, she"
+   ],
+   [
+    "svidjelo",
+    "past, it"
+   ],
+   [
+    "svidjeli",
+    "past, men or mixed"
+   ],
+   [
+    "svidjele",
+    "past, women"
+   ]
   ]
  },
  "words": [
@@ -13892,22 +13924,22 @@
    "group": "thing"
   },
   {
-   "form": "sviđao",
-   "lemma": "sviđati",
-   "en": "to appeal to",
-   "show": "sviđati se (sviđa se)"
+   "form": "svidio",
+   "lemma": "svidjeti",
+   "en": "to appeal to (once)",
+   "show": "svidjeti se (svidio se)"
   },
   {
-   "form": "sviđala",
-   "lemma": "sviđati",
-   "en": "to appeal to",
-   "show": "sviđati se (sviđa se)"
+   "form": "svidjela",
+   "lemma": "svidjeti",
+   "en": "to appeal to (once)",
+   "show": "svidjeti se (svidio se)"
   },
   {
-   "form": "sviđale",
-   "lemma": "sviđati",
-   "en": "to appeal to",
-   "show": "sviđati se (sviđa se)"
+   "form": "svidjele",
+   "lemma": "svidjeti",
+   "en": "to appeal to (once)",
+   "show": "svidjeti se (svidio se)"
   },
   {
    "form": "voljela",

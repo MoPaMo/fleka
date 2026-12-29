@@ -834,12 +834,12 @@
   },
   {
    "id": "ec22.s48",
-   "hr": "Ana mi reže kosu.",
-   "en": "Ana is cutting my hair.",
+   "hr": "Ana mi pere kosu.",
+   "en": "Ana is washing my hair.",
    "senses": {
     "mi": "mi²"
    },
-   "taps": "||reže|mi²|kosu"
+   "taps": "||pere|mi²|kosu"
   },
   {
    "id": "ec22.s49",
@@ -8731,14 +8731,13 @@
    "extra": true,
    "id": "ec22.s48.meaning",
    "kind": "meaning",
-   "prompt": "Ana mi reže kosu.",
+   "prompt": "Ana mi pere kosu.",
    "options": [
-    "Ana is cutting my hair.",
-    "I'm cutting Ana's hair.",
     "Ana is washing my hair.",
+    "Ana is waiting for me.",
     "I'm washing Ana's hair."
    ],
-   "answer": "Ana is cutting my hair.",
+   "answer": "Ana is washing my hair.",
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
   {
@@ -8749,8 +8748,8 @@
    "extra": true,
    "id": "ec22.s48.pick",
    "kind": "pickForm",
-   "prompt": "Ana ___ reže kosu.",
-   "en": "Ana is cutting my hair.",
+   "prompt": "Ana ___ pere kosu.",
+   "en": "Ana is washing my hair.",
    "options": [
     "mi",
     "me"
@@ -8766,14 +8765,14 @@
    "extra": true,
    "id": "ec22.s48.which",
    "kind": "pickSentence",
-   "en": "Ana is cutting my hair.",
+   "en": "Ana is washing my hair.",
    "options": [
-    "Ana me režem kosu.",
-    "Ana me reže kosu.",
-    "Ana mi režem kosu.",
-    "Ana mi reže kosu."
+    "Ana me brije kosu.",
+    "Ana mi brije kosu.",
+    "Ana me pere kosu.",
+    "Ana mi pere kosu."
    ],
-   "answer": "Ana mi reže kosu.",
+   "answer": "Ana mi pere kosu.",
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
   {
@@ -8784,11 +8783,11 @@
    "extra": true,
    "id": "ec22.s48.fill",
    "kind": "fill",
-   "prompt": "Ana ___ reže kosu.",
-   "en": "Ana is cutting my hair.",
+   "prompt": "Ana ___ pere kosu.",
+   "en": "Ana is washing my hair.",
    "answer": "mi",
    "answers": [
-    "Ana mi reže kosu."
+    "Ana mi pere kosu."
    ],
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
@@ -8800,17 +8799,17 @@
    "extra": true,
    "id": "ec22.s48.spot",
    "kind": "spot",
-   "prompt": "Ana me reže kosu.",
-   "en": "Ana is cutting my hair.",
+   "prompt": "Ana me pere kosu.",
+   "en": "Ana is washing my hair.",
    "tiles": [
     "Ana",
     "me",
-    "reže",
+    "pere",
     "kosu"
    ],
    "answer": "me",
    "answers": [
-    "Ana mi reže kosu."
+    "Ana mi pere kosu."
    ],
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
@@ -8822,16 +8821,16 @@
    "extra": true,
    "id": "ec22.s48.build",
    "kind": "build",
-   "en": "Ana is cutting my hair.",
+   "en": "Ana is washing my hair.",
    "tiles": [
     "kosu",
     "mi",
     "me",
-    "reže",
+    "pere",
     "Ana"
    ],
    "answers": [
-    "Ana mi reže kosu."
+    "Ana mi pere kosu."
    ],
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
@@ -8847,11 +8846,11 @@
     "mi",
     "me",
     "kosu",
-    "reže",
+    "pere",
     "Ana"
    ],
    "answers": [
-    "Ana mi reže kosu."
+    "Ana mi pere kosu."
    ],
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
@@ -8863,9 +8862,9 @@
    "extra": true,
    "id": "ec22.s48.translate",
    "kind": "translate",
-   "en": "Ana is cutting my hair.",
+   "en": "Ana is washing my hair.",
    "answers": [
-    "Ana mi reže kosu."
+    "Ana mi pere kosu."
    ],
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
@@ -8878,7 +8877,7 @@
    "id": "ec22.s48.listen",
    "kind": "listen",
    "answers": [
-    "Ana mi reže kosu."
+    "Ana mi pere kosu."
    ],
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
@@ -8891,7 +8890,7 @@
    "id": "ec22.s48.speak",
    "kind": "speak",
    "answers": [
-    "Ana mi reže kosu"
+    "Ana mi pere kosu"
    ],
    "explain": "To someone is DL: mi, ti, nam, vam. Like me and te, these little words go second: Ana mi piše."
   },
@@ -11254,29 +11253,29 @@
     "pres-2pl"
    ]
   ],
-  "rezati": [
+  "prati": [
    [
-    "rezati",
+    "prati",
     "inf"
    ],
    [
-    "reže",
+    "pere",
     "pres-3"
    ],
    [
-    "režem",
+    "perem",
     "pres-1"
    ],
    [
-    "režemo",
+    "peremo",
     "pres-1pl"
    ],
    [
-    "režeš",
+    "pereš",
     "pres-2"
    ],
    [
-    "režete",
+    "perete",
     "pres-2pl"
    ]
   ],

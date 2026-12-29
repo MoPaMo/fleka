@@ -166,7 +166,7 @@ ADJ_SWAP.update({"fem G": FEM_A, "neut, or fem G": MASC})
 
 # Past forms that aren't the infinitive without -ti plus -o and -la.
 PAST = {"jesti": ("jeo", "jela"), "ići": ("išao", "išla"), "peći": ("pekao", "pekla"), "rasti": ("rastao", "rasla"),
-        "vidjeti": ("vidio", "vidjela"), "željeti": ("želio", "željela"), "voljeti": ("volio", "voljela"),
+        "vidjeti": ("vidio", "vidjela"), "svidjeti": ("svidio", "svidjela"), "željeti": ("želio", "željela"), "voljeti": ("volio", "voljela"),
         "živjeti": ("živio", "živjela"), "boljeti": ("bolio", "boljela"), "razumjeti": ("razumio", "razumjela")}
 HE, SHE, IT, MEN, WOMEN = "past, he", "past, she", "past, it", "past, men or mixed", "past, women"
 ADJ_SWAP.update({HE: SHE, SHE: HE, IT: SHE, MEN: HE, WOMEN: MEN, "pres-3pl": "pres-3"})
@@ -873,13 +873,13 @@ def joined(num, s):
     """Every accepted way to say a joined sentence: each version of the first part with each of the second."""
     word, *parts = s["parts"]
     if not parts:
-        return alternatives.wider(alternatives.swaps(dedupe([s["hr"]] + s["alt"]), tag_of), s["en"])
+        return alternatives.wider(alternatives.swaps(dedupe([s["hr"]] + s["alt"] + alternatives.ALSO.get(s["hr"], [])), tag_of), s["en"])
     first, second = ([v for v in accepted(num, hr, en, ALTS.get(hr, []))[1] if "," not in v]
                      for hr, en in zip(parts, re.split(r"\b(?:but|because|or)\b", s["en"], maxsplit=1)))
     out = [f"{a[:-1]}{',' if w in ('ali', 'a') else ''} {w} {b}{s['hr'][-1]}"
            for w in JOIN_TWINS[word] for a in first for v in second for b in after_joiner(w, v)]
     assert s["hr"] in out, f"{s['hr']}: the parts give {out[:4]}"
-    return alternatives.wider(alternatives.swaps(dedupe([s["hr"]] + out + s["alt"]), tag_of), s["en"])
+    return alternatives.wider(alternatives.swaps(dedupe([s["hr"]] + out + s["alt"] + alternatives.ALSO.get(s["hr"], [])), tag_of), s["en"])
 
 
 def Q(prompt, options, answer, explain, en=None):

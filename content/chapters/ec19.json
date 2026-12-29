@@ -726,9 +726,9 @@
   },
   {
    "id": "ec19.s57",
-   "hr": "Njegov auto je spor, ali brzo vozi.",
+   "hr": "Njegov auto je spor, ali on brzo vozi.",
    "en": "His car is slow, but he drives fast.",
-   "taps": "njegov|auto|je|spor|ali||vozi|brzo"
+   "taps": "njegov|auto|je|spor|ali|on|vozi|brzo"
   },
   {
    "id": "ec19.s58",
@@ -10401,7 +10401,7 @@
    "extra": true,
    "id": "ec19.s57.meaning",
    "kind": "meaning",
-   "prompt": "Njegov auto je spor, ali brzo vozi.",
+   "prompt": "Njegov auto je spor, ali on brzo vozi.",
    "options": [
     "Her car is slow, but she drives fast.",
     "Her car is fast, but she drives fast.",
@@ -10419,7 +10419,7 @@
    "extra": true,
    "id": "ec19.s57.pick",
    "kind": "pickForm",
-   "prompt": "___ auto je spor, ali brzo vozi.",
+   "prompt": "___ auto je spor, ali on brzo vozi.",
    "en": "His car is slow, but he drives fast.",
    "options": [
     "Njegov",
@@ -10439,12 +10439,12 @@
    "kind": "pickSentence",
    "en": "His car is slow, but he drives fast.",
    "options": [
-    "Njezin auto je spor, ali brzo vozi.",
-    "Njezin vlak je spor, ali brzo vozi.",
-    "Njegov auto je spor, ali brzo vozi.",
-    "Njegov vlak je spor, ali brzo vozi."
+    "Njezin auto je spor, ali on brzo vozi.",
+    "Njezin vlak je spor, ali on brzo vozi.",
+    "Njegov auto je spor, ali on brzo vozi.",
+    "Njegov vlak je spor, ali on brzo vozi."
    ],
-   "answer": "Njegov auto je spor, ali brzo vozi.",
+   "answer": "Njegov auto je spor, ali on brzo vozi.",
    "explain": "**ali** is *but*, with a comma in front."
   },
   {
@@ -10455,12 +10455,12 @@
    "extra": true,
    "id": "ec19.s57.fill",
    "kind": "fill",
-   "prompt": "___ auto je spor, ali brzo vozi.",
+   "prompt": "___ auto je spor, ali on brzo vozi.",
    "en": "His car is slow, but he drives fast.",
    "hint": "njegov",
    "answer": "Njegov",
    "answers": [
-    "Njegov auto je spor, ali brzo vozi."
+    "Njegov auto je spor, ali on brzo vozi."
    ],
    "explain": "**ali** is *but*, with a comma in front."
   },
@@ -10472,7 +10472,7 @@
    "extra": true,
    "id": "ec19.s57.spot",
    "kind": "spot",
-   "prompt": "Njezin auto je spor, ali brzo vozi.",
+   "prompt": "Njezin auto je spor, ali on brzo vozi.",
    "en": "His car is slow, but he drives fast.",
    "tiles": [
     "Njezin",
@@ -10480,12 +10480,13 @@
     "je",
     "spor",
     "ali",
+    "on",
     "brzo",
     "vozi"
    ],
    "answer": "Njezin",
    "answers": [
-    "Njegov auto je spor, ali brzo vozi."
+    "Njegov auto je spor, ali on brzo vozi."
    ],
    "explain": "**ali** is *but*, with a comma in front."
   },
@@ -10499,41 +10500,20 @@
    "kind": "build",
    "en": "His car is slow, but he drives fast.",
    "tiles": [
-    "brzo",
+    "on",
     "auto",
     "spor",
     "je",
     "ali",
-    "vozi",
-    "Njegov",
-    "Njezin"
-   ],
-   "answers": [
-    "Njegov auto je spor, ali brzo vozi.",
-    "Njegov je auto spor, ali brzo vozi."
-   ],
-   "explain": "**ali** is *but*, with a comma in front."
-  },
-  {
-   "points": [
-    "ec19.his-her"
-   ],
-   "sentence": "ec19.s57",
-   "extra": true,
-   "id": "ec19.s57.hear",
-   "kind": "hear",
-   "tiles": [
-    "je",
-    "vozi",
-    "Njegov",
-    "spor",
-    "brzo",
-    "auto",
     "Njezin",
-    "ali"
+    "brzo",
+    "Njegov",
+    "vozi"
    ],
    "answers": [
-    "Njegov auto je spor, ali brzo vozi."
+    "Njegov auto je spor, ali on brzo vozi.",
+    "Njegov je auto spor, ali on brzo vozi.",
+    "Njegov auto je spor, ali on vozi brzo."
    ],
    "explain": "**ali** is *but*, with a comma in front."
   },
@@ -10547,14 +10527,16 @@
    "kind": "translate",
    "en": "His car is slow, but he drives fast.",
    "answers": [
-    "Njegov auto je spor, ali brzo vozi.",
-    "Njegov je auto spor, ali brzo vozi.",
-    "Njegov automobil je spor, ali brzo vozi.",
-    "Njegov je automobil spor, ali brzo vozi.",
-    "Njegov auto je spor, a brzo vozi.",
-    "Njegov je auto spor, a brzo vozi.",
-    "Njegov automobil je spor, a brzo vozi.",
-    "Njegov je automobil spor, a brzo vozi."
+    "Njegov auto je spor, ali on brzo vozi.",
+    "Njegov je auto spor, ali on brzo vozi.",
+    "Njegov automobil je spor, ali on brzo vozi.",
+    "Njegov je automobil spor, ali on brzo vozi.",
+    "Njegov auto je spor, a on brzo vozi.",
+    "Njegov je auto spor, a on brzo vozi.",
+    "Njegov automobil je spor, a on brzo vozi.",
+    "Njegov je automobil spor, a on brzo vozi.",
+    "Njegov auto je spor, ali on vozi brzo.",
+    "Njegov automobil je spor, ali on vozi brzo."
    ],
    "explain": "**ali** is *but*, with a comma in front."
   },
@@ -10567,7 +10549,7 @@
    "id": "ec19.s57.speak",
    "kind": "speak",
    "answers": [
-    "Njegov auto je spor ali brzo vozi"
+    "Njegov auto je spor ali on brzo vozi"
    ],
    "explain": "**ali** is *but*, with a comma in front."
   },
@@ -12198,6 +12180,16 @@
    [
     "glumcu",
     "DL sg"
+   ]
+  ],
+  "on": [
+   [
+    "on",
+    "N"
+   ],
+   [
+    "ga",
+    "A"
    ]
   ],
   "stan": [

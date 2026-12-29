@@ -855,9 +855,6 @@
   "Kasno je, idemo kući.": 35,
   "Ana pere Goranu kosu.": 36,
   "Mama pere sestri kosu.": 37,
-  "Baka reže Ivanu kosu.": 38,
-  "Ivan reže bratu kosu.": 39,
-  "Teta reže Ani kosu.": 40,
   "Pišem pismo profesoru.": 41,
   "Kome pišeš?": 42,
   "Vraćam Ani knjigu.": 43,
@@ -872,7 +869,10 @@
   "Idemo doma.": 52,
   "Idem kući jer sam jako umoran.": 53,
   "Kasno je, ali ne idemo kući.": 54,
-  "Pomažem mami jer je jako umorna.": 55
+  "Pomažem mami jer je jako umorna.": 55,
+  "Baka pere Ivanu kosu.": 38,
+  "Ivan pere bratu kosu.": 39,
+  "Teta pere Ani kosu.": 40
  },
  "ec17": {
   "Ana živi u velikoj kući.": 1,
@@ -1037,10 +1037,10 @@
   "Pomažem tvom bratu.": 54,
   "Trebam vašu adresu.": 55,
   "Goranov brat je sličan Goranu.": 56,
-  "Njegov auto je spor, ali brzo vozi.": 57,
   "Naš susjed ne spava jer naš pas pjeva.": 58,
   "Tvoj brat je visok, ali moj je jak.": 59,
-  "Tvoj brat je visok, a moj je jak.": 60
+  "Tvoj brat je visok, a moj je jak.": 60,
+  "Njegov auto je spor, ali on brzo vozi.": 57
  },
  "ec20": {
   "Želim šalicu kave.": 1,
@@ -1207,7 +1207,6 @@
   "Ne razumijem pitanje.": 45,
   "Razumiješ me?": 46,
   "Ana razumije njemački.": 47,
-  "Ana mi reže kosu.": 48,
   "Mama im kuha ručak.": 49,
   "Danas ti ga ne dajem.": 50,
   "Evo pisma od moje sestre!": 51,
@@ -1217,7 +1216,8 @@
   "Šaljem vam našu novu adresu.": 55,
   "Razumijem hrvatski, ali ga ne govorim dobro.": 56,
   "Ne pijem kavu jer nema mlijeka.": 57,
-  "Ivan mi piše, ali ga ne razumijem.": 58
+  "Ivan mi piše, ali ga ne razumijem.": 58,
+  "Ana mi pere kosu.": 48
  },
  "ec23": {
   "Ani je hladno.": 1,
@@ -1459,7 +1459,6 @@
   "Baku boli koljeno.": 8,
   "Gorana boli zub.": 9,
   "Psa boli uho.": 10,
-  "Što te boli?": 11,
   "Bole me noge.": 12,
   "Bole me leđa.": 13,
   "Bole ju ruke.": 14,
@@ -1499,7 +1498,8 @@
   "Tatu opet boli trbuh.": 48,
   "Ne idem na posao jer me boli glava.": 49,
   "Boljela me je glava, ali sam radio.": 50,
-  "Fleka ima male noge, ali velike uši.": 51
+  "Fleka ima male noge, ali velike uši.": 51,
+  "Što Vas boli?": 11
  },
  "ec28": {
   "Tko je bio ovdje?": 1,
@@ -1533,22 +1533,22 @@
   "Kamo da idemo?": 29,
   "Što da radim?": 30,
   "Koga da pitam?": 31,
-  "Da dolazim sutra?": 32,
   "Da čekamo?": 33,
-  "Da kuham kavu?": 34,
   "Tko ti je pomagao?": 35,
   "Tko nije spavao?": 36,
   "Od koga je ova poruka?": 37,
   "Kome šalješ to pismo?": 38,
   "Čega se Fleka boji?": 39,
   "Što se događa vani?": 40,
-  "Što da ti kuham za ručak?": 41,
   "Koga da čekamo?": 42,
-  "Da ti pomažem?": 43,
   "Što da kuham, juhu ili ribu?": 44,
   "Da čekamo ili da idemo doma?": 45,
   "Ne znam tko to pjeva, ali lijepo pjeva.": 46,
-  "Čega se bojiš, psa ili mačke?": 47
+  "Čega se bojiš, psa ili mačke?": 47,
+  "Da dođem sutra?": 32,
+  "Da skuham kavu?": 34,
+  "Što da ti skuham za ručak?": 41,
+  "Da ti pomognem?": 43
  },
  "ec29": {
   "Prozori su otvoreni.": 1,
@@ -1728,11 +1728,6 @@
   "Baki se sviđaju pokloni.": 14,
   "Ani se sviđaju ove hlače.": 15,
   "Sviđaju li ti se ove slike?": 16,
-  "Sviđao mi se film.": 17,
-  "Sviđala mi se knjiga.": 18,
-  "Sviđale su mi se cipele.": 19,
-  "Nije joj se sviđao koncert.": 20,
-  "Je li ti se sviđala torta?": 21,
   "Goran voli nogomet.": 22,
   "Ana voli svoju baku.": 23,
   "Sviđa mi se ova kava.": 24,
@@ -1769,12 +1764,17 @@
   "Gorana ne zanima televizija.": 55,
   "Kako ti se sviđa Split?": 56,
   "Fleki se sviđa tvoj ručak.": 57,
-  "Ivanu se nije sviđala juha.": 58,
   "Baka voli slušati ptice.": 59,
   "Volite li putovati?": 60,
   "Moj tata ne zna plesati.": 61,
   "Zanimaju me tvoje pjesme.": 62,
-  "Djetetu je lijepo na plaži.": 63
+  "Djetetu je lijepo na plaži.": 63,
+  "Svidio mi se film.": 17,
+  "Svidjela mi se knjiga.": 18,
+  "Svidjele su mi se cipele.": 19,
+  "Nije joj se svidio koncert.": 20,
+  "Je li ti se svidjela torta?": 21,
+  "Ivanu se nije svidjela juha.": 58
  },
  "ec33": {
   "Čekam školski autobus.": 1,

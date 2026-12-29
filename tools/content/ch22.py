@@ -187,7 +187,7 @@ CH = chapter(22, [
     S("Razumiješ me?", "Do you understand me? (to a friend)", "understand", pick=("me", ["me", "mi", "te"]), alt=["Razumiješ li me?"], mean=["Do you see me? (to a friend)"], wrong=["mi", "Razumijem"]),
     S("Ana razumije njemački.", "Ana understands German.", "understand", pick=("razumije", ["razumije", "razumijem", "razumiješ"]), mean=["Ana speaks German."]),
     # Practice
-    X("Ana mi reže kosu.", "Ana is cutting my hair.", "to-me", pick=("mi", ["mi", "me"]), mean=["I'm cutting Ana's hair."]),
+    X("Ana mi pere kosu.", "Ana is washing my hair.", "to-me", pick=("mi", ["mi", "me"]), mean=["I'm washing Ana's hair."]),
     X("Mama im kuha ručak.", "Mom is cooking them lunch.", "to-him", bite=2, pick=("im", ["im", "ih"]), mean=["Mom is cooking us lunch."]),
     X("Danas ti ga ne dajem.", "Today I'm not giving it to you. (the key, to a friend)", "two", pick=("ti", ["ti", "te"]), mean=["Today you're not giving it to me. (the key, to a friend)"]),
     X("Evo pisma od moje sestre!", "Here's a letter from my sister!", "evo", pick=("pisma", ["pisma", "pismo"]), mean=["Here's a letter for my sister!"]),
