@@ -146,13 +146,19 @@ struct JourneyView: View {
     }
 
     /// Scrolls to the chapter first (so it's loaded), then centres the step.
-    private func scroll(_ proxy: ScrollViewProxy, to target: (chapter: Chapter, step: String, node: String), animated: Bool = true) {
+    private func scroll(_ proxy: ScrollViewProxy, to target: (chapter: Chapter, step: String, node: String), animated: Bool = true,
+                        tries: Int = 3) {
         proxy.scrollTo(target.chapter.id, anchor: .top)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
             if animated {
                 withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) { proxy.scrollTo(target.node, anchor: .center) }
             } else {
                 proxy.scrollTo(target.node, anchor: .center)
+            }
+            // Until SwiftUI has drawn the chapters above, it only guesses their height, and can end up a whole chapter too far.
+            DispatchQueue.main.asyncAfter(deadline: .now() + (animated ? 0.6 : 0.12)) {
+                let isThere = currentY.map { abs($0 - viewport / 2) < 40 } ?? false
+                if !isThere && tries > 1 { scroll(proxy, to: target, animated: animated, tries: tries - 1) }
             }
         }
     }
