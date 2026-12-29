@@ -1,0 +1,34 @@
+Test Case '-[BookTests.BookTests testA]' started.
+BOOK ok   EC 20 step 3: next at [456, 569], ec20|nil/ec21 334/ec20
+BOOK ok   EC 20 step 1: next at [456, 569], ec20|334/ec20
+BOOK ok   EC 20 step 3: next at [456, 569], ec20|334/ec20
+BOOK ok   EC 14 step 2: next at [456, 569], ec14|333/ec14
+BOOK ok   EC 20 step 3: next at [456, 569], ec20|nil/ec21 452/ec20 334/ec20
+BOOK ok   EC 29 step 6: next at [456, 569], ec29|333/ec29
+BOOK ok   EC 20 step 3: next at [456, 569], ec20|-790/ec21 334/ec20
+BOOK ok   EC 30 step 3: next at [456, 569], ec30|333/ec30
+BOOK ok   EC 20 step 3: next at [456, 569], ec20|333/ec20
+BOOK ok   EC 10 step 2: next at [456, 569], ec10|333/ec10
+Test Case '-[BookTests.BookTests testA]' passed (129.378 seconds).
+Test Case '-[BookTests.BookTests testB]' started.
+BOOK ok   EC 28 step 3: next at [456, 569], ec28|nil/ec29 -206/ec28 334/ec28
+BOOK ok   EC 23 step 5: next at [456, 569], ec23|333/ec23
+BOOK ok   EC 23 step 1: next at [456, 569], ec23|333/ec23
+BOOK ok   EC 28 step 3: next at [456, 569], ec28|nil/ec29 334/ec28
+BOOK ok   EC 23 step 5: next at [456, 569], ec23|nil/ec24 334/ec23
+BOOK ok   EC 35 step 8: next at [456, 569], ec35|334/ec35
+BOOK ok   EC 28 step 3: next at [456, 569], ec28|333/ec28
+BOOK ok   EC 31 step 2: next at [456, 569], ec31|333/ec31
+Test Case '-[BookTests.BookTests testB]' passed (116.111 seconds).
+Test Case '-[BookTests.BookTests testC]' started.
+BOOK ok   EC 18 step 4: next at [456, 569], ec18|333/ec18
+BOOK ok   EC 20 step 5: next at [456, 569], ec20|nil/ec21 672/ec20 334/ec20
+BOOK ok   EC 24 step 7: next at [456, 569], ec24|333/ec24
+BOOK ok   EC 33 step 4: next at [456, 569], ec33|563/ec33 334/ec33
+BOOK ok   EC 20 step 2: next at [456, 569], ec20|nil/ec21 334/ec20
+BOOK MISS EC 1 step 0: next at [341], ec01|219/ec01
+/Users/runner/work/fleka/fleka/tools/voicecheck/uitests/BookTests.swift:53: error: -[BookTests.BookTests testC] : XCTAssertTrue failed - EC 1 step 0
+BOOK ok   EC 1 step 3: next at [456], ec01|334/ec01
+Test Case '-[BookTests.BookTests testC]' failed (123.650 seconds).
+** TEST FAILED **
+FAILED
