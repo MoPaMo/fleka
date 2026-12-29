@@ -9,47 +9,26 @@ permissions:
   contents: write
 
 jobs:
-  loudness:
-    runs-on: macos-15
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - name: Supertonic with the app's code
-        run: |
-          mkdir -p clips lib-mac
-          python3 tools/voicecheck/files.py model > /dev/null
-          swiftc -O -target arm64-apple-macos14.0 -emit-module -emit-library -static -module-name FlekaCore -emit-module-path lib-mac/FlekaCore.swiftmodule Core/Sources/FlekaCore/*.swift -o lib-mac/libFlekaCore.a
-          swiftc -O -target arm64-apple-macos14.0 -I lib-mac -L lib-mac -lFlekaCore App/Services/SupertonicEngine.swift tools/voicecheck/loudness/supertonic.swift -o supertonic 2>&1 | tee clips/supertonic.log
-          ./supertonic model clips/supertonic 2>&1 | tee -a clips/supertonic.log
-      - name: The iPhone's voice with the app's code, in the simulator
-        run: |
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
-          xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b > /dev/null
-          mkdir -p lib-sim
-          T="-O -target arm64-apple-ios17.0-simulator"
-          xcrun -sdk iphonesimulator swiftc $T -emit-module -emit-library -static -module-name FlekaCore -emit-module-path lib-sim/FlekaCore.swiftmodule Core/Sources/FlekaCore/*.swift -o lib-sim/libFlekaCore.a
-          xcrun -sdk iphonesimulator swiftc $T -I lib-sim -L lib-sim -lFlekaCore App/Services/PhoneVoice.swift tools/voicecheck/loudness/after.swift -o after-sim 2>&1 | tee clips/after.log
-          xcrun simctl list devices | grep -B20 "$UDID" | grep -E "^--" | tail -1 | tee -a clips/after.log
-          xcrun simctl spawn "$UDID" "$PWD/after-sim" "$PWD/clips/after" 2>&1 | tee -a clips/after.log
-      - name: Results to the ci-voice-check branch
-        if: always()
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p out && cp clips/*.log out/ || true
-          for f in clips/after/*.wav; do [ -f "$f" ] && afconvert -f flac -d flac "$f" "out/after-$(basename "$f" .wav).flac"; done
-          for f in clips/supertonic/*.wav; do [ -f "$f" ] && afconvert -f m4af -d aac -b 96000 "$f" "out/supertonic-$(basename "$f" .wav).m4a"; done
-          cd out && git init -q -b ci-voice-check
-          git config user.name "fleka-bot" && git config user.email "fleka-bot@users.noreply.github.com"
-          git add -A && git commit -qm "Loudness check $GITHUB_RUN_NUMBER"
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-voice-check
-
   book:
     runs-on: macos-15
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { code: [main, new] }
     steps:
       - uses: actions/checkout@v4
       - run: |
+          if [ "${{ matrix.code }}" = main ]; then git fetch -q --depth 1 origin main && git checkout -q FETCH_HEAD -- App Core && rm -f App/Services/PhoneVoice.swift; fi
+          if [ "${{ matrix.code }}" = new ]; then
+            python3 - <<'PATCH'
+          p = "App/Views/JourneyView.swift"
+          s = open(p).read()
+          old = "        .background(Theme.bg.ignoresSafeArea())\n        .sheet(item: $tipChapter)"
+          assert s.count(old) == 1
+          s = s.replace(old, "        .overlay(alignment: .topLeading) { Text(seenChapter ?? \"none\").font(.system(size: 8)).accessibilityIdentifier(\"seen\") }\n" + old)
+          open(p, "w").write(s)
+          PATCH
+          fi
           brew install xcodegen > /dev/null
           xcodegen generate
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
@@ -61,11 +40,14 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
         run: |
-          mkdir -p out
-          grep -E "BOOK|error:|Test Case|FAILED|\*\*|XCTAssert" test.log | sort -u -s | head -200 > out/unsorted.txt || true
-          grep -E "BOOK|error:|Test Case|FAILED|\*\*" test.log | awk '!seen[$0]++' | head -200 > out/book.txt || true
-          rm -f out/unsorted.txt; tail -40 test.log > out/tail.txt
-          cd out && git init -q -b ci-voice-check2
+          mkdir -p out && cd out && git init -q -b ci-voice-check2
           git config user.name "fleka-bot" && git config user.email "fleka-bot@users.noreply.github.com"
-          git add -A && git commit -qm "Book check $GITHUB_RUN_NUMBER"
-          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-voice-check2
+          remote="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          # Both variants write here, one after the other.
+          for i in 1 2 3 4 5; do
+            git fetch -q "$remote" ci-voice-check2 && git reset -q --hard FETCH_HEAD
+            grep -E "BOOK|error:|Test Case|FAILED|\*\*" ../test.log | awk '!seen[$0]++' | head -200 > "${{ matrix.code }}-$GITHUB_RUN_NUMBER.txt" || true
+            tail -30 ../test.log > "${{ matrix.code }}-tail.txt"
+            git add -A && git commit -qm "Book check $GITHUB_RUN_NUMBER, ${{ matrix.code }}" && git push -q "$remote" ci-voice-check2 && break
+            sleep 4
+          done

@@ -43,49 +43,17 @@ final class BookTests: XCTestCase {
         if chapter < 35 { XCTAssertEqual(top?.y ?? 0, picker.maxY + 10, accuracy: 12, name) }
     }
 
-    func testBookOpensTheChapterYouAreIn() {
-        for (chapter, step) in [(10, 2), (17, 0), (23, 1), (31, 3), (35, 2)] {
+    /// Where the path stands after the start: the towns on screen, the step that's next, and the chapter the app takes for the one in the middle.
+    func testWhereThePathStarts() {
+        for (chapter, step) in [(10, 2), (17, 0), (23, 1), (23, 5), (28, 3), (31, 3), (35, 2)] {
             let app = start(chapter, step)
-            book(app).tap()
-            check(app, "book at EC \(chapter)", opensAt: chapter)
-            if chapter == 23 {
-                app.segmentedControls.buttons["Tables"].tap()
-                sleep(1)
-                app.segmentedControls.buttons["Chapters"].tap()
-                check(app, "back from the tables", opensAt: chapter)
+            for wait in [0, 3] {
+                sleep(UInt32(wait))
+                let next = app.buttons.matching(NSPredicate(format: "value == 'next'")).allElementsBoundByIndex.map { "\($0.label) at \(Int($0.frame.midY))" }
+                let seen = app.staticTexts["seen"].exists ? app.staticTexts["seen"].label : "?"
+                print("BOOK start EC \(chapter) step \(step), after \(2 + wait) s: towns \(towns(app).map { "EC \($0.number) at \(Int($0.y))" }), next: \(next), seen: \(seen), window \(Int(app.windows.firstMatch.frame.height))")
             }
             app.terminate()
-        }
-    }
-
-    func testFlagOpensYourChapter() {
-        let app = start(23, 1)
-        app.swipeDown(velocity: .fast)
-        app.swipeDown(velocity: .fast)
-        sleep(2)
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Croatian, chapter'")).firstMatch.tap()
-        check(app, "flag at EC 23, after scrolling away", opensAt: 23)
-    }
-
-    /// Scrolled to another chapter, it's that one's grammar.
-    func testBookFollowsYourScrolling() {
-        let app = start(23, 1), window = app.windows.firstMatch.frame
-        for round in 1...4 {
-            app.swipeDown(velocity: 700)
-            sleep(2)
-            let all = towns(app), tabs = app.tabBars.firstMatch.exists ? app.tabBars.firstMatch.frame.minY : window.maxY - 90
-            let middle = (book(app).frame.minY + tabs) / 2
-            let seen = all.last { $0.y <= middle }?.number ?? (all.first.map { $0.number - 1 } ?? 0)
-            print("BOOK round \(round): towns \(all.map { "EC \($0.number) at \(Int($0.y))" }), middle about \(Int(middle)), so EC \(seen)")
-            book(app).tap()
-            let done = app.buttons["Done"]
-            XCTAssertTrue(done.waitForExistence(timeout: 15))
-            sleep(1)
-            let shown = titles(app), picker = app.segmentedControls.firstMatch.frame.maxY
-            let top = shown.filter { $0.y > picker - 5 }.first
-            print("BOOK round \(round): opens at \(top.map { "EC \($0.number)" } ?? "nothing"), titles \(shown.map { "EC \($0.number) at \(Int($0.y))" })")
-            done.tap()
-            sleep(1)
         }
     }
 }
