@@ -5,6 +5,9 @@ on:
   push:
     branches: [voice-check]
 
+permissions:
+  contents: write
+
 jobs:
   loudness:
     runs-on: macos-15
@@ -29,6 +32,16 @@ jobs:
           xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b > /dev/null
           xcrun -sdk iphonesimulator swiftc -O -target arm64-apple-ios17.0-simulator tools/voicecheck/loudness/phone.swift -o phone-sim 2>&1 | grep -E "error" || true
           xcrun simctl spawn "$UDID" "$PWD/phone-sim" "$PWD/clips/sim" 2>&1 | tee clips/sim.log
-      - uses: actions/upload-artifact@v4
+      - name: Results to the ci-voice-check branch
         if: always()
-        with: { name: clips, path: clips }
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out && cp clips/*.log out/ || true
+          for d in mac sim; do for f in clips/$d/*.wav; do [ -f "$f" ] && afconvert -f flac -d flac "$f" "out/$d-$(basename "$f" .wav).flac"; done; done
+          for f in clips/supertonic/*.wav; do [ -f "$f" ] && afconvert -f m4af -d aac -b 96000 "$f" "out/supertonic-$(basename "$f" .wav).m4a"; done
+          du -sh out
+          cd out && git init -q -b ci-voice-check
+          git config user.name "fleka-bot" && git config user.email "fleka-bot@users.noreply.github.com"
+          git add -A && git commit -qm "Loudness check $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ci-voice-check
