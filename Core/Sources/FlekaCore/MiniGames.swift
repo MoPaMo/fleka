@@ -12,6 +12,22 @@ public enum MiniGame: String, CaseIterable, Sendable {
     case ear
     /// Nouns by gender. No clock.
     case sort
+    /// Someone messages you, and you pick the reply.
+    case chat
+    /// A small crossword: the clue is a sentence with the word left out.
+    case crossword
+    /// Four words, and one of them isn't like the others.
+    case odd
+    /// Put a word's forms where they belong.
+    case table
+    /// Quick questions until your third mistake.
+    case lives
+    /// Which case is this form in?
+    case cases
+    /// Tap a word together from a grid of letters.
+    case spell
+    /// Build a word from pieces that float about.
+    case bubbles
 
     public var title: String {
         switch self {
@@ -20,6 +36,14 @@ public enum MiniGame: String, CaseIterable, Sendable {
         case .sprint: return "Beat the clock"
         case .ear: return "By ear"
         case .sort: return "On, ona, ono"
+        case .chat: return "Text back"
+        case .crossword: return "Mini crossword"
+        case .odd: return "Odd one out"
+        case .table: return "Fill the table"
+        case .lives: return "Three lives"
+        case .cases: return "Case buckets"
+        case .spell: return "Spell it"
+        case .bubbles: return "Bubbles"
         }
     }
 
@@ -36,6 +60,14 @@ public enum MiniGame: String, CaseIterable, Sendable {
         case .sprint: return level([8, 10, 12], [75, 100, 120])
         case .ear: return level([10, 14, 18], [30, 35, 40])
         case .sort: return level([12, 14, 15], nil)
+        case .chat: return level([4, 5, 6], nil)
+        case .crossword: return level([4, 5, 6], [90, 110, 120])
+        case .odd: return level([8, 10, 12], [35, 40, 45])
+        case .table: return level([12, 18, 24], [40, 50, 60])
+        case .lives: return level([10, 20, 30], nil)
+        case .cases: return level([10, 14, 18], [30, 35, 40])
+        case .spell: return level([6, 8, 10], [45, 55, 60])
+        case .bubbles: return level([8, 10, 12], [40, 45, 50])
         }
     }
 
@@ -44,6 +76,9 @@ public enum MiniGame: String, CaseIterable, Sendable {
     public static let sortLength = 15
     /// The chapter that teaches gender. Before it, there is nothing to sort.
     public static let genderChapter = 10
+    /// Replies in one round of "Text back".
+    public static let chatLength = 6
+    public static let hearts = 3
     /// Fewer words than this and the same pairs keep coming back.
     public static let fewestWords = 8
 
@@ -56,6 +91,14 @@ public enum MiniGame: String, CaseIterable, Sendable {
         case .sprint: return "Get all \(level.goal) right \(time)"
         case .ear: return "Match \(level.goal) words by ear \(time)"
         case .sort: return level.goal == Self.sortLength ? "Sort all \(Self.sortLength) nouns right" : "Sort \(level.goal) of \(Self.sortLength) nouns right"
+        case .chat: return level.goal == Self.chatLength ? "Get all \(Self.chatLength) replies right" : "Get \(level.goal) of \(Self.chatLength) replies right"
+        case .crossword: return "Solve \(level.goal) words \(time)"
+        case .odd: return "Find \(level.goal) odd ones \(time)"
+        case .table: return "Place \(level.goal) forms \(time)"
+        case .lives: return "Get \(level.goal) right before your third mistake"
+        case .cases: return "Sort \(level.goal) forms \(time)"
+        case .spell: return "Spell \(level.goal) words \(time)"
+        case .bubbles: return "Build \(level.goal) words \(time)"
         }
     }
 
@@ -66,6 +109,14 @@ public enum MiniGame: String, CaseIterable, Sendable {
         case .sprint: return .sprint
         case .ear: return .ear
         case .sort: return .sort
+        case .chat: return .chat
+        case .crossword: return .crossword
+        case .odd: return .odd
+        case .table: return .table
+        case .lives: return .lives
+        case .cases: return .cases
+        case .spell: return .spell
+        case .bubbles: return .bubbles
         }
     }
 }
@@ -99,17 +150,49 @@ extension Cast {
 
     /// Everyone has a favourite game, and neighbours on the path never have the same one.
     public var favourite: MiniGame {
-        MiniGame.allCases[(Cast.allCases.firstIndex(of: self) ?? 0) % MiniGame.allCases.count]
+        switch self {
+        case .ana: return .pairs
+        case .ivan: return .speed
+        case .baka, .josip: return .sprint
+        case .fleka, .nika: return .ear
+        case .goran: return .sort
+        case .ivana: return .chat
+        case .luka: return .crossword
+        case .marko: return .odd
+        case .petra: return .table
+        case .djed: return .lives
+        case .maja: return .cases
+        case .mama: return .spell
+        case .tata: return .bubbles
+        }
     }
 
     /// The game they offer in a chapter: their favourite, unless it's too early for it or you can't listen now.
     public func game(inChapter number: Int, listening: Bool) -> MiniGame {
         switch favourite {
-        case .sort where number < MiniGame.genderChapter: return .pairs
         case .ear where !listening: return .pairs
+        default: return number < favourite.firstChapter ? .pairs : favourite
+        }
+    }
+}
+
+extension MiniGame {
+    /// The first chapter with enough to play it. Before that, whoever likes it offers Pairs.
+    public var firstChapter: Int {
+        switch self {
+        case .pairs, .speed, .ear: return 1
         // The alphabet has next to no sentences to put together.
-        case .sprint where number == 1: return .pairs
-        default: return favourite
+        case .sprint, .lives, .spell, .bubbles: return 2
+        case .chat, .crossword, .odd, .table, .cases: return 3
+        case .sort: return Self.genderChapter
+        }
+    }
+
+    /// Where the stars won by the path are kept. The newer games took over places that had another one, and start from nothing.
+    public func spot(chapter id: String, step: Int) -> String {
+        switch self {
+        case .pairs, .speed, .sprint, .ear, .sort: return "\(id)-\(step)"
+        default: return "\(id)-\(step).\(rawValue)"
         }
     }
 }
@@ -171,6 +254,11 @@ public struct Countdown: Hashable, Sendable {
 
     public mutating func pause(at now: Date) {
         if rest == nil { rest = left(at: now) }
+    }
+
+    /// Takes seconds away, as the price of a mistake.
+    public mutating func spend(_ seconds: TimeInterval) {
+        if let rest { self.rest = max(0, rest - seconds) } else { end = end.addingTimeInterval(-seconds) }
     }
 
     public mutating func resume(at now: Date) {

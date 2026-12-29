@@ -209,7 +209,7 @@ struct JourneyView: View {
     @ViewBuilder private func bystander(_ chapter: Chapter, step: Int, of count: Int, isOpen: Bool) -> some View {
         if let cast = Cast.beside(chapter: chapter.number, step: step, of: count) {
             let game = cast.game(inChapter: chapter.number, listening: Settings.listeningAllowed)
-            let spot = "\(chapter.id)-\(step)"
+            let spot = game.spot(chapter: chapter.id, step: step)
             // Face the path: characters on the right look left.
             PathCharacter(cast: cast, game: game, stars: progress.stars(spot), isOpen: isOpen, mirrored: Self.zigzag(step) <= 0) {
                 router.game = GameStart(game: game, cast: cast, spot: spot, chapterID: chapter.id)
