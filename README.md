@@ -42,15 +42,23 @@ Each chapter is written in `tools/content/chNN.py`; `python3 tools/content/build
 
 ## Games
 
-Five mini-games, each with three levels and a star per level (`MiniGames.swift` in FlekaCore, `GameShell.swift` in the app):
+Thirteen mini-games, each with three levels and a star per level (`MiniGames.swift` and `MoreGames.swift` in FlekaCore, `GameShell.swift` in the app):
 
 - **Pairs:** match words to meanings against the clock, with new pairs coming in as others go.
 - **By ear:** the same with the Croatian only spoken.
 - **Beat the clock:** a few questions that all have to be right in time, the shakiest rules first. What you miss comes back, and the clock waits while you read the answer.
 - **Speed round:** one tap per question, as many as you can in a minute.
 - **On, ona, ono:** nouns by gender, from EC 10 on.
+- **Text back:** a character messages you and you pick the reply. The chats are written by hand in `Chats.swift` and only use words you've met.
+- **Mini crossword:** the clue is a sentence with a word left out, typed on a keyboard with č, ć, đ, š and ž.
+- **Odd one out:** three words of one kind and one of another.
+- **Fill the table:** a verb's persons or a noun's cases, put in place. A wrong tap costs three seconds.
+- **Three lives:** quick questions until your third mistake.
+- **Case buckets:** which case is this noun in? Only cases you've been taught, and only forms that can't be two.
+- **Spell it:** tap a word together from nine letters, with look-alikes such as č and ć among them.
+- **Bubbles:** build a word from drifting pieces, one of them a stray on level 3.
 
-The characters by the path open them. Each has a favourite game (`Cast.favourite`), and wakes up once you reach the step they stand by. Their game starts with the words and rules of that chapter, and every character keeps stars of their own. Practice → Games has all five, with everything you've covered so far. Games only use words and rules you've met. They bring 10 XP at most and don't move the review schedule.
+The characters by the path open them. Each has a favourite game (`Cast.favourite`), and wakes up once you reach the step they stand by. Their game starts with the words and rules of that chapter, and every character keeps stars of their own. Practice → Games has them all, with everything you've covered so far. Games only use words and rules you've met. They bring 10 XP at most and don't move the review schedule.
 
 Two words that mean the same never share a board (*tvoj* and *vaš*, *grad* and *gradski*). A pair you mix up comes back a few pairs later.
 

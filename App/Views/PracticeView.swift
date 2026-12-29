@@ -165,6 +165,14 @@ struct PracticeView: View {
         case .sprint: "All right before time's up"
         case .ear: "Hear it, tap what it means"
         case .sort: "Sort nouns by gender"
+        case .chat: "Pick your reply"
+        case .crossword: "Fill in the missing words"
+        case .odd: "Which word doesn't belong?"
+        case .table: "Put the forms in place"
+        case .lives: progress.counter("livesBest") > 0 ? "Three mistakes · best \(progress.counter("livesBest"))" : "Go until your third mistake"
+        case .cases: "Which case is it?"
+        case .spell: "Tap the letters in order"
+        case .bubbles: "Catch the pieces in order"
         }
         let stars = progress.stars(GameStart.practice(game).spot)
         return stars > 0 ? "\(line)\n\(stars) of \(MiniGame.levels) stars" : line

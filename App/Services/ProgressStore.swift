@@ -316,6 +316,7 @@ final class ProgressStore: ObservableObject {
         let bestKey: String? = switch game {
         case .speed: "speedBest"
         case .sort: "sortBest"
+        case .lives: "livesBest"
         default: nil
         }
         return book(bestKey: bestKey, score: score, xp: level.xp(for: score)) {

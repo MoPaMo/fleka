@@ -206,7 +206,7 @@ public enum Journey {
 // MARK: - Progress: levels, achievements, stamps, activities
 
 public enum Activity: String, Sendable {
-    case speed, sort, pairs, ear, sprint, reading
+    case speed, sort, pairs, ear, sprint, chat, crossword, odd, table, lives, cases, spell, bubbles, reading
 }
 
 extension CourseProgress {
@@ -256,7 +256,10 @@ extension CourseProgress {
         case .sort:
             counters["sorted", default: 0] += score
             counters["sortBest"] = max(counter("sortBest"), score)
-        case .pairs, .ear, .sprint:
+        case .lives:
+            counters["livesBest"] = max(counter("livesBest"), score)
+            counters["livesRounds", default: 0] += 1
+        case .pairs, .ear, .sprint, .chat, .crossword, .odd, .table, .cases, .spell, .bubbles:
             counters["\(activity.rawValue)Rounds", default: 0] += 1
         case .reading:
             counters["cyrillicRounds", default: 0] += 1

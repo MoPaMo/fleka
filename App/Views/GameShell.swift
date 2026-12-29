@@ -14,6 +14,7 @@ struct GameView: View {
     @State private var round = 0
     @State private var words: [Word] = []
     @State private var items: [Exercise] = []
+    @State private var deck = GameDeck()
     @State private var score = 0
     @State private var missed: [LessonModel.MissedItem] = []
     @State private var outcome: ProgressStore.ActivityOutcome?
@@ -29,6 +30,13 @@ struct GameView: View {
         case .sort: return words.count == MiniGame.sortLength
         case .speed: return items.count >= level.goal
         case .sprint: return items.count == level.goal
+        case .lives: return items.count >= level.goal
+        case .chat: return deck.chat.count == MiniGame.chatLength
+        case .crossword: return deck.puzzle?.entries.count == level.goal
+        case .odd: return deck.odd.count >= level.goal
+        case .cases: return deck.cases.count >= level.goal
+        case .table: return deck.tables.count >= 3
+        case .spell, .bubbles: return deck.spell.count >= MiniGame.fewestWords
         }
     }
 
@@ -38,7 +46,8 @@ struct GameView: View {
             switch phase {
             case .intro:
                 GameIntro(start: start, level: level, stars: store.progress.stars(start.spot),
-                          best: game == .speed ? store.progress.counter("speedBest") : 0, isReady: isReady, play: play) { dismiss() }
+                          best: game == .speed ? store.progress.counter("speedBest") : game == .lives ? store.progress.counter("livesBest") : 0,
+                          isReady: isReady, play: play) { dismiss() }
             case .playing:
                 playing.id(round)
             case .done:
@@ -59,6 +68,22 @@ struct GameView: View {
             SpeedRoundView(items: items, level: level, close: { dismiss() }, done: finish)
         case .sort:
             GenderSortView(words: words, close: { dismiss() }, done: finish)
+        case .lives:
+            LivesGame(items: items, level: level, close: { dismiss() }, done: finish)
+        case .chat:
+            ChatGame(turns: deck.chat, level: level, cast: start.cast, close: { dismiss() }, done: finish)
+        case .crossword:
+            if let puzzle = deck.puzzle { CrosswordGame(puzzle: puzzle, level: level, close: { dismiss() }, done: finish) }
+        case .odd:
+            OddGame(rounds: deck.odd, level: level, close: { dismiss() }, done: finish)
+        case .cases:
+            CaseGame(cards: deck.cases, level: level, close: { dismiss() }, done: finish)
+        case .table:
+            TableGame(tables: deck.tables, level: level, close: { dismiss() }, done: finish)
+        case .spell:
+            SpellGame(words: deck.spell, level: level, close: { dismiss() }, done: finish)
+        case .bubbles:
+            BubbleGame(words: deck.spell, level: level, close: { dismiss() }, done: finish)
         }
     }
 
@@ -84,7 +109,21 @@ struct GameView: View {
             words = LessonPlanner.gameWords(chapters: content.chapters, chapter: start.chapterID, progress: progress, seed: seed)
         case .sort:
             words = Array(LessonPlanner.sortingWords(chapters: content.chapters, progress: progress, seed: seed).prefix(MiniGame.sortLength))
-        case .speed:
+        case .chat:
+            deck.chat = LessonPlanner.chatRound(vocabulary: content.vocabulary, progress: progress, seed: seed)
+        case .crossword:
+            deck.puzzle = LessonPlanner.crossword(chapters: content.chapters, chapter: start.chapterID, progress: progress,
+                                                  vocabulary: content.vocabulary, count: level.goal, seed: seed)
+        case .odd:
+            deck.odd = LessonPlanner.oddRounds(chapters: content.chapters, chapter: start.chapterID, progress: progress, seed: seed)
+        case .cases:
+            deck.cases = LessonPlanner.caseCards(chapters: content.chapters, chapter: start.chapterID, progress: progress, seed: seed)
+        case .spell, .bubbles:
+            let words = LessonPlanner.spellWords(chapters: content.chapters, chapter: start.chapterID, progress: progress, seed: seed)
+            deck.spell = game == .bubbles ? words.filter { $0.pieces.count > 1 } : words
+        case .table:
+            deck.tables = LessonPlanner.formTables(chapters: content.chapters, chapter: start.chapterID, progress: progress, seed: seed)
+        case .speed, .lives:
             items = LessonPlanner.speedRound(chapters: content.chapters, chapter: start.chapterID, progress: progress,
                                              vocabulary: content.vocabulary, seed: seed)
         case .sprint:
@@ -126,6 +165,14 @@ extension MiniGame {
         case .sprint: return "flag.checkered"
         case .ear: return "headphones"
         case .sort: return "square.stack.3d.up.fill"
+        case .chat: return "bubble.left.and.bubble.right.fill"
+        case .crossword: return "squareshape.split.3x3"
+        case .odd: return "questionmark.diamond.fill"
+        case .table: return "tablecells.fill"
+        case .lives: return "heart.fill"
+        case .cases: return "tray.2.fill"
+        case .spell: return "circle.grid.3x3.fill"
+        case .bubbles: return "bubbles.and.sparkles.fill"
         }
     }
 
@@ -136,6 +183,14 @@ extension MiniGame {
         case .sprint: return Theme.green
         case .ear: return Theme.blue
         case .sort: return Theme.red
+        case .chat: return Theme.teal
+        case .crossword: return Theme.orange
+        case .odd: return Theme.purple
+        case .table: return Theme.blue
+        case .lives: return Theme.red
+        case .cases: return Theme.green
+        case .spell: return Theme.blue
+        case .bubbles: return Theme.purple
         }
     }
 
@@ -146,6 +201,14 @@ extension MiniGame {
         case .sprint: return Theme.greenEdge
         case .ear: return Theme.blueEdge
         case .sort: return Theme.redEdge
+        case .chat: return Theme.tealEdge
+        case .crossword: return Theme.orangeEdge
+        case .odd: return Theme.purpleEdge
+        case .table: return Theme.blueEdge
+        case .lives: return Theme.redEdge
+        case .cases: return Theme.greenEdge
+        case .spell: return Theme.blueEdge
+        case .bubbles: return Theme.purpleEdge
         }
     }
 
@@ -157,16 +220,24 @@ extension MiniGame {
         case .sprint: return Theme.greenText
         case .ear: return Theme.blueText
         case .sort: return Theme.redText
+        case .chat: return Theme.tealText
+        case .crossword: return Theme.orangeText
+        case .odd: return Theme.purpleText
+        case .table: return Theme.blueText
+        case .lives: return Theme.redText
+        case .cases: return Theme.greenText
+        case .spell: return Theme.blueText
+        case .bubbles: return Theme.purpleText
         }
     }
 
     /// Text on its colour.
     var onColor: Color {
         switch self {
-        case .speed: return Theme.onLight
-        case .sprint: return Theme.onGreen
-        case .ear: return Theme.onBlue
-        case .pairs, .sort: return .white
+        case .speed, .chat: return Theme.onLight
+        case .sprint, .cases: return Theme.onGreen
+        case .ear, .table, .spell: return Theme.onBlue
+        case .pairs, .sort, .crossword, .odd, .lives, .bubbles: return .white
         }
     }
 }
@@ -351,8 +422,12 @@ struct GameResultView: View {
     private var caption: String {
         let unit = switch game {
         case .pairs, .ear: "pairs"
-        case .speed, .sprint: "right"
-        case .sort: "sorted"
+        case .speed, .sprint, .lives: "right"
+        case .sort, .cases: "sorted"
+        case .chat: "replies"
+        case .crossword, .spell, .bubbles: "words"
+        case .odd: "found"
+        case .table: "forms placed"
         }
         if won { return "\(score) \(unit)" }
         let missing = level.goal - score
