@@ -157,7 +157,7 @@ struct JourneyView: View {
             }
             // Until SwiftUI has drawn the chapters above, it only guesses their height, and can end up a whole chapter too far.
             DispatchQueue.main.asyncAfter(deadline: .now() + (animated ? 0.6 : 0.12)) {
-                let isThere = currentY.map { abs($0 - viewport / 2) < 40 } ?? false
+                let isThere = currentY.map { abs($0 - viewport / 2) < 100 } ?? false
                 if !isThere && tries > 1 { scroll(proxy, to: target, animated: animated, tries: tries - 1) }
             }
         }
