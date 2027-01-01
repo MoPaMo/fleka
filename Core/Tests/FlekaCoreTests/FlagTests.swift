@@ -120,7 +120,8 @@ final class FlagTests: XCTestCase {
                      ("ec03.s49", "Marko čeka sestru"), ("ec07.s44", "Ne brijem se danas"), ("ec07.s44", "Ja se ne brijem danas"),
                      ("ec24.s11", "Ja sam radio jučer"), ("ec25.s3", "Oni nas čekaju"), ("ec16.s2", "Baka daje Ivanu tortu"),
                      ("ec11.s18", "Kolač je sladak"), ("ec29.s32", "Ove torte su dobre"),
-                     ("ec11.s40", "Nebo je sivo danas")]
+                     ("ec11.s40", "Nebo je sivo danas"), ("ec02.s37", "Čitam, ana spava"), ("ec02.s38", "Kuham, a Marko uči"),
+                     ("ec02.s39", "Pjevam, on spava"), ("ec21.s58", "Iz Berlina sam, a mama je iz Zagreba"), ("ec14.s16", "Vozim crn auto")]
         for (sentence, answer) in cases {
             XCTAssertTrue(try accepts(answer, for: sentence), "\(sentence): \(answer)")
         }
@@ -130,6 +131,52 @@ final class FlagTests: XCTestCase {
                                    ("ec07.s12", "Ne se brijem")] {
             XCTAssertFalse(try accepts(answer, for: sentence), "\(sentence): \(answer)")
         }
+    }
+
+    func check(_ typed: String, _ id: String) throws -> CheckResult {
+        let item = try XCTUnwrap(Self.chapters.flatMap(\.exercises).first { $0.id == id })
+        return AnswerChecker.check(typed, accepted: item.acceptedAnswers, lexicon: Self.lexicon)
+    }
+
+    /// Vozim crn auto is right, but where the -i is the exercise, the word you start from isn't an answer.
+    func testTheShortFormDoesNotPassWhereTheLongOneIsPractised() throws {
+        for id in ["ec14.s16.fill", "ec14.s16.spot"] {
+            let result = try check("Vozim crn auto", id)
+            XCTAssertFalse(result.accepted, id)
+            XCTAssertEqual(result.remarks, ["**crn** is masculine. You need the form with -i: **crni**."])
+        }
+        XCTAssertFalse(try check("Vozim nov auto", "ec10.s39.fill").accepted)
+        XCTAssertTrue(try check("Luka ima veliki nos", "ec27.s44.fill").accepted, "the longer form is no shortcut")
+        XCTAssertTrue(try check("Ana vozi mojeg brata na posao", "ec14.s26.fill").accepted)
+    }
+
+    func testAWrongFormIsExplainedByItsOwnRule() throws {
+        XCTAssertEqual(try check("Moj pas je malog, ali puno jede", "ec14.s46.fill").remarks,
+                       ["**malog** is for a man or an animal as the object. Here it's **mali**."])
+        let items = Self.chapters.flatMap(\.exercises)
+        // The joining word is only explained where it's the one to pick.
+        let joining = Set(items.filter { $0.type == .pickForm && ["ali", "a", "jer", "ili"].contains($0.answer) }.compactMap(\.sentence))
+        for item in items where [.pickForm, .fill, .spot, .pickSentence].contains(item.type) && !joining.contains(item.sentence ?? "") {
+            let why = item.explain ?? ""
+            XCTAssertFalse(["**ali** is", "**a** compares", "**jer** is", "**ili** is"].contains(where: why.hasPrefix), item.id)
+        }
+        XCTAssertTrue(try XCTUnwrap(items.first { $0.id == "ec11.s9.fill" }?.explain).contains("the neuter ending is **-e**"))
+    }
+
+    func testWhatYouSaidIsComparedWordByWord() throws {
+        XCTAssertEqual(try check("Gu više nije u poslu", "ec15.s51.say").spokenRemarks, ["That's **Gu** instead of **Goran**, **u** instead of **na**."])
+        XCTAssertEqual(try check("Goran nije na poslu", "ec15.s51.say").spokenRemarks, ["Missing: **više**."])
+        XCTAssertEqual(try check("Goran više nije na posao", "ec15.s51.say").spokenRemarks.count, 1, "the form, and nothing twice")
+    }
+
+    func testANoteAddedLaterClearsTheFlag() throws {
+        let item = try XCTUnwrap(Self.chapters.flatMap(\.exercises).first { $0.id == "ec12.s18.translate" })
+        let before = Exercise(id: item.id, kind: item.kind, points: item.points, sentence: item.sentence, en: item.en, explain: item.explain)
+        let chapter = try XCTUnwrap(Self.chapters.first { $0.id == "ec12" })
+        let flag = ItemFlag(exercise: before, sentence: chapter.sentence(item.sentence), reason: .other, note: "", typed: "Izgladiš umoran",
+                            date: .now, version: "0.1.64")
+        XCTAssertNotNil(item.note)
+        XCTAssertTrue(flag.isFixed(in: Self.chapters, lexicon: Self.lexicon))
     }
 
     func testTheEverydayOrderIsTheAnswerShown() throws {

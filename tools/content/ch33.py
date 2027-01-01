@@ -212,7 +212,8 @@ CH = chapter(33, [
     S("Fleka jede mačju hranu.", "Fleka is eating cat food.", "ji", pick=("mačju", ["mačju", "mačja", "mačku"]), mean=["The cat is eating Fleka's food."]),
     S("Dječja soba je mala.", "The children's room is small.", "ji", pick=("Dječja", ["Dječja", "Dječji", "Dijete"]), alt=["Dječja je soba mala."], mean=["The child is small."]),
     S("Luka spava u dječjoj sobi.", "Luka is sleeping in the children's room.", "ji", pick=("dječjoj", ["dječjoj", "dječja", "dječju"]), alt=["U dječjoj sobi spava Luka."], mean=["The child is sleeping in Luka's room."]),
-    S("Jedemo u ribljem restoranu.", "We're eating in a fish restaurant.", "ji", pick=("ribljem", ["ribljem", "riblji", "ribljom"]), alt=["U ribljem restoranu jedemo."], mean=["We're eating fish at home."]),
+    S("Jedemo u ribljem restoranu.", "We're eating in a fish restaurant.", "ji", pick=("ribljem", ["ribljem", "riblji", "ribljom"]), alt=["U ribljem restoranu jedemo."], mean=["We're eating fish at home."],
+      why="Being there is DL. riblji ends in a soft sound, so it's **-em**, not -om: u **ribljem** restoranu."),
     S("Trebam dječje cipele.", "I need children's shoes.", "ji", pick=("dječje", ["dječje", "dječja", "dijete"]), alt=["Trebaju mi dječje cipele."], mean=("The child needs shoes.", "The child needs trousers.")),
     # za
     S("Trebam čašu za vino.", "I need a wine glass.", "za-use", pick=("vino", ["vino", "vina", "vinu"]), alt=["Treba mi čaša za vino."], mean=["I need a glass of wine."]),

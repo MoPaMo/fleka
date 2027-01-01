@@ -306,8 +306,10 @@ CH = chapter(10, [
       alt=["Goran je visok, a Ana je mala."]),
     # Two sentences in one
     J("Kuća je stara, ali jako lijepa.", "The house is old but very beautiful.", "very fem", pick=("lijepa", ["lijepa", "lijep", "lijepo"]), alt=["Kuća je stara, ali je jako lijepa."], mean=["The house is new but very small."],
+      form="kuća is feminine, so both adjectives end in **-a**: stara, lijepa. jako never changes.",
       note="**ali** is *but*, always with a comma in front."),
-    J("Auto je nov, ali strašno spor.", "The car is new but awfully slow.", "very masc", pick=("spor", ["spor", "spora", "sporo"]), alt=["Auto je nov, ali je strašno spor."], mean=["The car is old but awfully fast."]),
+    J("Auto je nov, ali strašno spor.", "The car is new but awfully slow.", "very masc", pick=("spor", ["spor", "spora", "sporo"]), alt=["Auto je nov, ali je strašno spor."], mean=["The car is old but awfully fast."],
+      form="auto is masculine, even though it ends in -o. So its adjectives have no ending here: nov, **spor**."),
     J("Pivo je hladno, ali kava je topla.", "The beer is cold, but the coffee is warm.", "neut fem", "Pivo je hladno.", "Kava je topla.", pick=("hladno", ["hladno", "hladna", "hladan"]), mean=["The beer is warm, but the coffee is cold."]),
 ], Story("Stara kuća", "The old house",
     L("ivan", "Kuća je velika i stara.", "The house is big and old."),

@@ -819,18 +819,19 @@ BITE = object()
 
 
 def S(hr, en, points, pick=None, chip=None, wrong=(), alt=(), why=None, speak=None, mean=None, listen=None,
-      bite=1, extra=False, note=None, ask=(), sense=None, plain=None):
+      bite=1, extra=False, note=None, ask=(), sense=None, plain=None, form=None):
     """A sentence.
 
     pick=(word, options); chip=(stem, ending, endings); wrong = extra tiles; alt = other accepted translations;
     mean = wrong English meanings for the comprehension item (a tuple: these two exactly); ask = [(question, options, answer, explain)].
     bite = the bite of the first point it needs; extra = only for practice and reviews, not for the first lesson;
     note = one line about the sentence, shown the first time you answer it and under wrong answers;
+    why = what a wrong answer is told, instead of the point's rule; form = the same for the items on one form (pick, type, correct);
     plain = the everyday order of a sentence that's turned around on purpose: that's the answer shown for its English."""
     ALTS.setdefault(hr, []).extend(alt)
     return dict(hr=hr, en=en, points=points.split() if isinstance(points, str) else list(points), pick=pick, chip=chip,
                 wrong=list(wrong), alt=list(alt), why=why, speak=speak, mean=mean if isinstance(mean, tuple) else list(mean or []), listen=listen,
-                bite=bite, extra=extra, note=note, ask=list(ask), sense=sense, plain=plain, parts=None)
+                bite=bite, extra=extra, note=note, ask=list(ask), sense=sense, plain=plain, form=form, parts=None)
 
 
 def X(*args, **kw):
@@ -850,7 +851,8 @@ JOIN_TWINS = {"ali": ("ali", "a"), "a": ("a", "ali"), "jer": ("jer", "zato što"
 
 def J(hr, en, points, *parts, why=None, speak=None, extra=True, **kw):
     """Two sentences in one, joined by ali, a, jer or ili, for practice and reviews, or for a lesson if extra is off. parts are
-    the two on their own: every way to say them counts here too."""
+    the two on their own: every way to say them counts here too. Items on one form explain that form, not the joining word: with
+    the point's rule, or with form= where the rule is about something else."""
     word = next(w for w in words(hr.lower()) if w in JOIN_WHY)
     s = S(hr, en, points, why=why or JOIN_WHY[word], speak=len(words(hr)) <= 8 if speak is None else speak, extra=extra, **kw)
     s["parts"] = (word, *parts)
@@ -1345,6 +1347,8 @@ def chapter(num, points, tip, sentences, story=None):
         assert max(s["points"], key=order.get) == s["points"][0], f"{sid} {s['hr']}: list the newest point first"
         assert 1 <= s["bite"] <= bites[s["points"][0]], f"{sid} {s['hr']}: {s['points'][0]} has no bite {s['bite']}"
         why = s["why"] or rules[pts[0]]
+        joins = s["parts"] and s["pick"] and s["pick"][0] in JOIN_WHY
+        why_form = s["form"] or (rules[pts[0]] if s["parts"] and not joins else why)
         base = {"points": pts, "sentence": sid}
         if s["bite"] > 1:
             base["bite"] = s["bite"]
@@ -1367,7 +1371,7 @@ def chapter(num, points, tip, sentences, story=None):
             word, options = s["pick"]
             assert word in options and len(set(options)) == len(options), s
             exercises.append({**base, "id": f"{sid}.pick", "kind": "pickForm", "prompt": blank(s["hr"], word),
-                              "en": s["en"], "options": shuffled(options, sid + "p"), "answer": word, "explain": why})
+                              "en": s["en"], "options": shuffled(options, sid + "p"), "answer": word, "explain": why_form})
         assert not s["plain"] or sorted(words(s["plain"].lower())) == sorted(words(s["hr"].lower())), f"{sid}: plain has other words"
         if s["parts"]:
             translations = joined(num, s)
@@ -1378,20 +1382,22 @@ def chapter(num, points, tip, sentences, story=None):
         wrong = wrong_sentences(s, toks, translations + answers)
         if wrong:
             exercises.append({**base, "id": f"{sid}.which", "kind": "pickSentence", "en": s["en"],
-                              "options": shuffled([s["hr"]] + wrong, sid + "w"), "answer": s["hr"], "explain": why})
+                              "options": shuffled([s["hr"]] + wrong, sid + "w"), "answer": s["hr"], "explain": why_form})
 
         def with_other(word):
-            """The sentence, and the accepted ones that differ only in this word: mog brata, mojeg brata."""
+            """The sentence, and the accepted ones that differ only in this word: mog brata, mojeg brata. Not crn auto for crni
+            auto: that's right, but less common, and the -i is what you practise here. As a translation it counts."""
             before, after = blank(s["hr"], word).split("___")
-            twins = [t for t in translations if t.startswith(before) and t.endswith(after)
-                     and re.fullmatch(WORD, t[len(before):len(t) - len(after)])]
-            return dedupe([s["hr"]] + twins)
+            twins = [t[len(before):len(t) - len(after)] for t in translations if t.startswith(before) and t.endswith(after)]
+            entry = lex_entry(word)
+            short = entry[2][0][0] if entry and entry[1] == LONG else None
+            return dedupe([s["hr"]] + [before + t + after for t in twins if re.fullmatch(WORD, t) and t.lower() != short])
 
         gap = typed_gap(s, toks, sense)
         if gap:
             word, hint = gap
             exercises.append({**base, "id": f"{sid}.fill", "kind": "fill", "prompt": blank(s["hr"], word), "en": s["en"],
-                              **({"hint": hint} if hint else {}), "answer": word, "answers": with_other(word), "explain": why})
+                              **({"hint": hint} if hint else {}), "answer": word, "answers": with_other(word), "explain": why_form})
         if s["pick"] and len(toks) >= 2:
             word, options = s["pick"]
             lowered = {t.lower() for t in toks}
@@ -1399,14 +1405,14 @@ def chapter(num, points, tip, sentences, story=None):
             if wrongs and toks.count(word) == 1:
                 shown_ = blank(s["hr"], word).replace("___", wrongs[0], 1)
                 exercises.append({**base, "id": f"{sid}.spot", "kind": "spot", "prompt": shown_, "en": s["en"],
-                                  "tiles": words(shown_), "answer": wrongs[0], "answers": with_other(word), "explain": why})
+                                  "tiles": words(shown_), "answer": wrongs[0], "answers": with_other(word), "explain": why_form})
         if s["chip"]:
             stem, ending, options = s["chip"]
             assert ending in options, s
             word = next(t for t in toks if t.startswith(stem + ending))
             exercises.append({**base, "id": f"{sid}.chip", "kind": "chips",
                               "prompt": blank(s["hr"], word).replace("___", stem + "___" + word[len(stem + ending):], 1),
-                              "en": s["en"], "options": shuffled(options, sid + "c"), "answer": ending, "explain": why})
+                              "en": s["en"], "options": shuffled(options, sid + "c"), "answer": ending, "explain": why_form})
         if len(toks) >= 2:
             wrong = tiles_for(s, toks)
             assert len(toks) + len(wrong) >= (4 if len(toks) == 2 else len(toks) + 1), \

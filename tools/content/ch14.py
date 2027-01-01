@@ -153,9 +153,11 @@ CH = chapter(14, [
     S("Vidim smeđeg konja.", "I can see a brown horse.", "alive", bite=2, pick=("smeđeg", ["smeđeg", "smeđog", "smeđi"])),
     S("Imamo smeđeg psa.", "We have a brown dog.", "alive", bite=2, pick=("smeđeg", ["smeđeg", "smeđog", "smeđi"]), mean=["We have a black dog."]),
     # Things and neuter words
-    S("Vozim crni auto.", "I'm driving a black car.", "same", pick=("crni", ["crni", "crnog", "crnu"]), alt=["Vozim crn auto."]),
+    S("Vozim crni auto.", "I'm driving a black car.", "same", pick=("crni", ["crni", "crnog", "crnu"]), alt=["Vozim crn auto."],
+      why="A car is a thing, so nothing changes: **crni auto**, with the -i it has before a noun. *crn auto* exists too, but it's less common: here you practise the -i."),
     S("Gledam plavo more.", "I'm looking at the blue sea.", "same", pick=("plavo", ["plavo", "plavog", "plavu"])),
-    S("Imam novi stol.", "I have a new table.", "same", pick=("novi", ["novi", "novog", "novu"]), alt=["Imam nov stol."]),
+    S("Imam novi stol.", "I have a new table.", "same", pick=("novi", ["novi", "novog", "novu"]), alt=["Imam nov stol."],
+      why="A table is a thing, so nothing changes: **novi stol**, with the -i it has before a noun. *nov stol* exists too, but it's less common: here you practise the -i."),
     S("Ivan pije hladno mlijeko.", "Ivan is drinking cold milk.", "same", pick=("hladno", ["hladno", "hladnog"])),
     S("Vidim veliko jezero.", "I can see a big lake.", "same", pick=("veliko", ["veliko", "velikog", "veliku"])),
     # My
@@ -174,7 +176,8 @@ CH = chapter(14, [
     X("Jedem hladnu pizzu.", "I'm eating a cold pizza.", "fem-u", chip=("hladn", "u", ["u", "a", "o"])),
     X("Ivan ima bijelog zeca.", "Ivan has a white rabbit.", "alive", pick=("bijelog", ["bijelog", "bijeli"])),
     X("Vidim žuto sunce.", "I can see the yellow sun.", "same", pick=("žuto", ["žuto", "žutog", "žutu"])),
-    X("Ana gleda novi film.", "Ana is watching a new movie.", "same", pick=("novi", ["novi", "novog"]), alt=["Ana gleda nov film."]),
+    X("Ana gleda novi film.", "Ana is watching a new movie.", "same", pick=("novi", ["novi", "novog"]), alt=["Ana gleda nov film."],
+      why="A movie is a thing, so nothing changes: **novi film**, with the -i it has before a noun. *nov film* exists too, but it's less common: here you practise the -i."),
     X("Ana gleda dobar film.", "Ana is watching a good movie.", "same", alt=["Ana gleda dobri film."], wrong=["dobrog"],
       note="With dobar, you'll mostly hear the short form for *a good movie*: dobar film."),
     X("Čekamo moju sestru.", "We're waiting for my sister.", "moj", bite=2, pick=("moju", ["moju", "moja", "mog"])),
@@ -189,7 +192,8 @@ CH = chapter(14, [
     # Two sentences in one
     J("Moj brat spava jer je umoran.", "My brother is asleep because he's tired.", "moj", "Moj brat spava.", "Umoran je.", pick=("Moj", ["Moj", "Moja", "Mog"]), mean=["My brother isn't asleep because he's hungry.", "My brother is tired because he isn't asleep."],
       note="**je** follows **jer** at once, just like sam: jer **je** umoran."),
-    J("Moj pas je mali, ali puno jede.", "My dog is small, but he eats a lot.", "moj", "Moj pas je mali.", "Puno jede.", pick=("mali", ["mali", "mala", "malog"]), alt=["Moj pas je mali, ali jede puno."], mean=["My dog is big, but he doesn't eat a lot."]),
+    J("Moj pas je mali, ali puno jede.", "My dog is small, but he eats a lot.", "moj", "Moj pas je mali.", "Puno jede.", pick=("mali", ["mali", "mala", "malog"]), alt=["Moj pas je mali, ali jede puno."], mean=["My dog is big, but he doesn't eat a lot."],
+      form="The dog is the subject here, not an object, so there's no -og. pas is masculine, and **mali** always has its -i, after je too."),
     J("Imam novi auto, ali vozim stari.", "I have a new car, but I drive the old one.", "same", "Imam novi auto.", "Vozim stari.", pick=("novi", ["novi", "novog", "novu"]), mean=["I have an old car, but I drive the new one."]),
 ], Story("Moja riba", "My fish",
     L("ivan", "Imam veliku ribu i hladno pivo!", "I have a big fish and a cold beer!"),

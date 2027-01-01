@@ -211,9 +211,11 @@ CH = chapter(35, [
     S("Peremo auto vodom.", "We're washing the car with water.", "tools", pick=("vodom", ["vodom", "vodu", "vode"]), mean=["There's water in the car.", "We're driving the car into the water."]),
     S("Baka otvara vrata nogom.", "Grandma is opening the door with her foot.", "tools", pick=("nogom", ["nogom", "nogu", "noga"]), mean=["Grandma has her foot in the door."]),
     S("Luka jede tortu rukom.", "Luka is eating cake with his hand.", "tools", pick=("rukom", ["rukom", "ruku", "ruci"]), alt=["Luka jede kolač rukom."], mean=["Luka has cake in his hand."]),
-    S("Režem kruh nožem.", "I'm cutting bread with a knife.", "tools", bite=2, pick=("nožem", ["nožem", "nož", "nožom"]), mean=["The knife is in the bread."]),
+    S("Režem kruh nožem.", "I'm cutting bread with a knife.", "tools", bite=2, pick=("nožem", ["nožem", "nož", "nožom"]), mean=["The knife is in the bread."],
+      why="A knife is what you cut with, so it stands in the instrumental. After č, ć, š, ž, đ, j and c, it's **-em**, not -om: nož → **nožem**."),
     S("Baka reže tortu nožem.", "Grandma is cutting the cake with a knife.", "tools", bite=2, pick=("tortu", ["tortu", "tortom", "torta"]), alt=["Baka reže kolač nožem."], mean=["Grandma is eating the cake with a spoon."]),
-    S("Otvaram vrata ključem.", "I'm opening the door with a key.", "tools", bite=2, pick=("ključem", ["ključem", "ključ", "ključom"]), mean=["The key is in the door.", "I'm closing the door with a key."]),
+    S("Otvaram vrata ključem.", "I'm opening the door with a key.", "tools", bite=2, pick=("ključem", ["ključem", "ključ", "ključom"]), mean=["The key is in the door.", "I'm closing the door with a key."],
+      why="A key is what you open the door with, so it stands in the instrumental. After č, ć, š, ž, đ, j and c, it's **-em**, not -om: ključ → **ključem**."),
     S("Čime pišeš?", "What are you writing with? (to a friend)", "tools", bite=2, pick=("Čime", ["Čime", "Što", "Čega"]), mean=["What are you writing? (to a friend)"], wrong=["Što", "piše"]),
     S("Goran otvara pivo nožem.", "Goran is opening a beer with a knife.", "tools", bite=2, pick=("pivo", ["pivo", "pivom", "piva"]), mean=["Goran is opening the door with a key."]),
     # By

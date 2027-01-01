@@ -181,7 +181,8 @@ CH = chapter(28, [
     X("Da ti pomognem?", "Should I help you? (to a friend)", "should", bite=2, pick=("ti", ["ti", "te"]), mean=["Yes, I'm helping you. (to a friend)"], alt=["Da ti pomažem?"], wrong=["te", "pomogneš"], sense=SHOULD),
     # Two sentences in one
     J("Što da kuham, juhu ili ribu?", "What should I cook, soup or fish?", "should", pick=("kuham", ["kuham", "kuhati", "kuha"]), alt=["Što da kuham, ribu ili juhu?", "Što da skuham, juhu ili ribu?"], mean=["What am I cooking, soup or fish?"], sense=SHOULD),
-    J("Da čekamo ili da idemo doma?", "Should we wait or go home?", "should", bite=2, pick=("idemo", ["idemo", "ići", "idem"]), alt=["Da čekamo ili idemo doma?", "Da čekamo ili da idemo kući?", "Da idemo doma ili da čekamo?"], mean=["Are we waiting, or are we at home?"], sense=SHOULD),
+    J("Da čekamo ili da idemo doma?", "Should we wait or go home?", "should", bite=2, pick=("idemo", ["idemo", "ići", "idem"]), alt=["Da čekamo ili idemo doma?", "Da čekamo ili da idemo kući?", "Da idemo doma ili da čekamo?"], mean=["Are we waiting, or are we at home?"], sense=SHOULD,
+      form="Both halves are about us, so both verbs end in **-mo**: da čekamo, da **idemo**."),
     J("Čega se bojiš, psa ili mačke?", "What are you afraid of, the dog or the cat? (to a friend)", "of-what", pick=("Čega", ["Čega", "Što", "Kome"]), alt=["Čega se bojiš, mačke ili psa?", "Čega se ti bojiš, psa ili mačke?"], mean=["Who is afraid of you, the dog or the cat? (to a friend)"]),
 ], Story("Tko je jeo ribu?", "Who's been eating the fish?",
     L("baka", "Tko je jeo moju ribu?", "Who's been eating my fish?"),

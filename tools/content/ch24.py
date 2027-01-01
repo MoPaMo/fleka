@@ -253,8 +253,10 @@ CH = chapter(24, [
     # Two sentences in one
     J("Nisam radio jer mi je bilo loše.", "I didn't work because I felt sick. (a man speaking)", "it-was not", "Nisam radio.", "Bilo mi je loše.", alt=["Nisam radio jer sam se loše osjećao.", "Nisam radio jer sam se osjećao loše."], pick=("bilo", ["bilo", "bio", "bila"]), mean=["I worked, but I felt sick. (a man speaking)"], sense={"loše": "loše²"}),
     J("Bili smo na plaži, ali nismo plivali.", "We were at the beach, but we didn't swim. (men and women)", "not i-did irregular", "Bili smo na plaži.", "Nismo plivali.", pick=("nismo", ["nismo", "ne", "nisu"]), mean=["We weren't at the beach, but we swam. (men and women)"]),
-    J("Čekala sam te, ali nisi bio doma.", "I was waiting for you, but you weren't at home. (a woman, to a man)", "order not irregular", "Čekala sam te.", "Nisi bio doma.", pick=("te", ["te", "ti", "se"]), mean=["You were waiting for me, but I wasn't at home. (a man, to a woman)"]),
-    J("Ivan je spavao jer je bio umoran.", "Ivan was asleep because he was tired.", "irregular she-he", "Ivan je spavao.", "Bio je umoran.", pick=("bio", ["bio", "bila", "bilo"]), mean=["Ivan wasn't asleep, but he was tired."]),
+    J("Čekala sam te, ali nisi bio doma.", "I was waiting for you, but you weren't at home. (a woman, to a man)", "order not irregular", "Čekala sam te.", "Nisi bio doma.", pick=("te", ["te", "ti", "se"]), mean=["You were waiting for me, but I wasn't at home. (a man, to a woman)"],
+      form="čekati takes the accusative: **te**. *ti* is *to you*."),
+    J("Ivan je spavao jer je bio umoran.", "Ivan was asleep because he was tired.", "irregular she-he", "Ivan je spavao.", "Bio je umoran.", pick=("bio", ["bio", "bila", "bilo"]), mean=["Ivan wasn't asleep, but he was tired."],
+      form="Ivan is a man, so **bio**. For Ana, it would be bila."),
 ], Story("Gdje je bio Fleka?", "Where was Fleka?",
     L("ana", "Sinoć Fleka nije bio doma.", "Fleka wasn't at home last night."),
     L("ivan", "Čekali smo ga do ponoći!", "We waited for him until midnight!",

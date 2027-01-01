@@ -102,7 +102,7 @@ public struct ItemFlag: Codable, Sendable, Equatable, Identifiable {
 
     static func content(of item: Exercise, sentence: Sentence?) -> String {
         ([sentence?.hr, sentence?.en, item.prompt, item.en, item.answer, item.options?.joined(separator: " / "), item.explain]
-            .map { $0 ?? "" } + [item.hint].compactMap { $0 }).joined(separator: "\n")
+            .map { $0 ?? "" } + [item.hint, item.note].compactMap { $0 }).joined(separator: "\n")
     }
 
     /// Fixed once an update changed the item, or accepts your answer. The item then comes back.

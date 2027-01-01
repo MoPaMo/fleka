@@ -246,7 +246,8 @@ CH = chapter(20, [
     X("Šalicu čaja, molim Vas.", "A cup of tea, please. (polite)", "of", bite=2, pick=("čaja", ["čaja", "čaj", "čaju"]), mean=["A cup of coffee, please. (polite)"],
       alt=["Molim Vas šalicu čaja.", "Šalicu čaja, molim."]),
     # Two sentences in one
-    J("Ne idem zubaru jer se jako bojim.", "I'm not going to the dentist because I'm very scared.", "because", "Ne idem zubaru.", "Jako se bojim.", pick=("se", ["se", "sam", "ga"]), alt=["Ne idem kod zubara jer se jako bojim."], mean=["I'm going to the dentist, but I'm very scared."]),
+    J("Ne idem zubaru jer se jako bojim.", "I'm not going to the dentist because I'm very scared.", "because", "Ne idem zubaru.", "Jako se bojim.", pick=("se", ["se", "sam", "ga"]), alt=["Ne idem kod zubara jer se jako bojim."], mean=["I'm going to the dentist, but I'm very scared."],
+      form="To be afraid is bojati **se**, always with se. Little words follow jer at once: jer **se** jako bojim."),
     J("Naš pas je velik, ali se boji vode.", "Our dog is big, but he's afraid of water.", "because", "Naš pas je velik.", "Boji se vode.", pick=("vode", ["vode", "vodu", "voda"]), mean=["Our dog is small, but he's not afraid of water."]),
     J("Kod kuće smo jer jako pada snijeg.", "We're at home because it's snowing hard.", "kod", "Kod kuće smo.", "Jako pada snijeg.", pick=("kuće", ["kuće", "kuću", "kuća"]), alt=["Doma smo jer jako pada snijeg."], mean=["We're not at home because it's snowing hard."]),
 ], Story("Fleka kod zubara", "Fleka at the dentist's",
