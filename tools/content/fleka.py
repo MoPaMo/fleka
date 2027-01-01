@@ -8,6 +8,7 @@ How a chapter should teach (checked here and in Core's CurriculumTests):
 - A grammar point is taught in bites: a card or two, then practice on just that. BITE starts the next one.
 - Every bite asks a question before or right after the rule, so you work something out instead of only reading.
 - A lesson brings about six new words at most; the first sentences of a new rule use words from before.
+- A card gives the rule in a few lines. Everything else Easy Croatian says about it, and more, goes into its "In detail" (more).
 - Fixed phrases (laku noć) are one unit with one meaning; they aren't glossed word by word.
 - Rules and meanings use plain words. Easy Croatian's codes (pres-3, A, DL) appear once, as a pointer.
 """
@@ -888,10 +889,19 @@ def Q(prompt, options, answer, explain, en=None):
     return {"prompt": prompt, "en": en, "options": list(options), "answer": answer, "explain": explain}
 
 
-def T(*text, table=None, examples=(), q=None, title=None, de=None):
+def M(title, *text, table=None, head=False):
+    """A part of "In detail", below a card's question: a heading, a few lines, a table under them.
+
+    head = the table's first row names its columns; it does anyway if its first cell is empty."""
+    assert "*" not in title and (text or table), title
+    assert not table or len({len(row) for row in table}) == 1, (title, "rows of different lengths")
+    return {"title": title, "text": list(text), "table": table, "head": head or bool(table) and table[0][0] == ""}
+
+
+def T(*text, table=None, examples=(), q=None, title=None, de=None, more=()):
     """One teaching card. examples are sentences of the same chapter, by number or by their Croatian text;
-    de = how German does it."""
-    return {"title": title, "text": list(text), "table": table, "examples": list(examples), "question": q, "de": de}
+    de = how German does it; more = what's worth knowing beyond the rule: reasons, exceptions, how people really say it."""
+    return {"title": title, "text": list(text), "table": table, "examples": list(examples), "question": q, "de": de, "more": list(more)}
 
 
 def P(pid, title, rule, *cards, goal=None):
@@ -1443,6 +1453,8 @@ def chapter(num, points, tip, sentences, story=None):
             out["compare"] = c["de"]
         if c["bite"] > 1:
             out["bite"] = c["bite"]
+        if c["more"]:
+            out["more"] = [{k: v for k, v in part.items() if v} for part in c["more"]]
         return out
 
     grammar = []

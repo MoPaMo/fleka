@@ -115,7 +115,7 @@ struct GrammarBookView: View {
     }
 }
 
-/// Every chapter with its rules, how well you know them, and its summary. A tap opens the cards.
+/// Every chapter with its rules, how well you know them, and the whole chapter to read. A tap opens the cards.
 private struct GrammarChapters: View {
     let chapters: [Chapter]
     let rows: [GrammarRow]
@@ -143,7 +143,7 @@ private struct GrammarChapters: View {
                     }
                     .card(padding: 2)
                     if chapter.tip != nil {
-                        Button("Chapter summary") { tipChapter = chapter }
+                        Button("Read the chapter") { tipChapter = chapter }
                             .buttonStyle(OutlineButtonStyle(text: Theme.unitText(chapter.unit)))
                     }
                 }
