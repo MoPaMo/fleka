@@ -204,6 +204,7 @@ CH = chapter(12, [
       note="**ili** is *or*. *Coffee or tea?* on its own is **Kava ili čaj?**"),
     J("Kamo ideš, u Zagreb ili u Split?", "Where are you going, to Zagreb or to Split? (to a friend)", "ti-vi", pick=("ideš", ["ideš", "idete", "ide"]), alt=["Kamo ideš, u Split ili u Zagreb?", "Kamo ideš, u Zagreb ili Split?"], mean=["Where are you going, to Zadar or to Krk? (to a friend)"]),
     J("Ana je dobro, a Ivan je umoran.", "Ana is fine, but Ivan is tired.", "kako", "Ana je dobro.", "Ivan je umoran.", pick=("dobro", ["dobro", "dobra"]), mean=["Ana is tired, but Ivan is fine."],
+      form="**dobro** says *how* Ana is, so it never changes. *Ana je dobra* means that she's a good person.",
       note="**a** compares two people or things. **ali** works as well, but it sounds more like *still*."),
 ], Story("U kafiću", "In the café",
     L("ana", "Dobar dan! Jednu kavu, molim Vas.", "Hello! A coffee, please."),

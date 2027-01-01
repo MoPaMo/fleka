@@ -89,7 +89,7 @@ CH = chapter(15, [
         table=[["Gdje živi**š**?", "Where do you live?"], ["Živi**m** u Berlinu.", "I live in Berlin."]],
         q=Q("*We live in Split.* ___ u Splitu.", ["Živimo", "Živim"], "Živimo", "-mo is we, as always.")),
       goal="Say where you live"),
-    P("go-or-be", "Going there, or there already?", "Going there takes the accusative, being there DL: Idem u školu. U školi sam.",
+    P("go-or-be", "Going there, or there already?", "Going there takes the accusative, being there DL: Idem u školu. U školi sam. u stays u, and na stays na: Idem na posao. Na poslu sam.",
       T("**sam** goes second. But u never leaves its noun, so *u školi* counts as **one** piece, and sam comes after it:",
         table=[["**U školi** sam.", "I'm at school."], ["**Na poslu** smo.", "We're at work."]],
         q=Q("*I'm in Zagreb.*", ["U Zagrebu sam.", "U sam Zagrebu."], "U Zagrebu sam.", "u never leaves its noun. Then comes sam. Ja sam u Zagrebu is fine too.")),
@@ -210,7 +210,8 @@ CH = chapter(15, [
     X("Idem u kuhinju, gladan sam.", "I'm going to the kitchen, I'm hungry. (a man speaking)", "go-or-be", bite=2, pick=("kuhinju", ["kuhinju", "kuhinji"]),
       wrong=["gladna"], mean=["I'm in the kitchen, I'm hungry. (a man speaking)"]),
     # Two sentences in one
-    J("Ana živi u Zagrebu, ali radi u Rijeci.", "Ana lives in Zagreb, but she works in Rijeka.", "gdje where-i where-u", "Ana živi u Zagrebu.", "Radi u Rijeci.", pick=("Rijeci", ["Rijeci", "Rijeku", "Rijeka"]), mean=["Ana works in Zagreb, but she lives in Rijeka."]),
+    J("Ana živi u Zagrebu, ali radi u Rijeci.", "Ana lives in Zagreb, but she works in Rijeka.", "gdje where-i where-u", "Ana živi u Zagrebu.", "Radi u Rijeci.", pick=("Rijeci", ["Rijeci", "Rijeku", "Rijeka"]), mean=["Ana works in Zagreb, but she lives in Rijeka."],
+      form="Working there is being there, so DL: Rijeka → u **Rijeci**. Before the -i, k turns into c."),
     J("Ne idem na koncert jer sam na poslu.", "I'm not going to the concert because I'm at work.", "go-or-be na-where", "Ne idem na koncert.", "Na poslu sam.", pick=("koncert", ["koncert", "koncertu"]), mean=["I'm not at work because I'm going to the concert."]),
     J("Mama je u kuhinji jer smo gladni.", "Mom is in the kitchen because we're hungry.", "where-i", "Mama je u kuhinji.", "Gladni smo.", pick=("kuhinji", ["kuhinji", "kuhinju", "kuhinja"]), mean=["Mom is in the kitchen because she's hungry."]),
 ], Story("Gdje je Fleka?", "Where is Fleka?",

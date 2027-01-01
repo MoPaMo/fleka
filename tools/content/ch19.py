@@ -196,7 +196,8 @@ CH = chapter(19, [
     S("To je Ivanova jakna.", "That's Ivan's jacket.", "anin", bite=2, pick=("Ivanova", ["Ivanova", "Ivanov", "Ivanina"]), mean=["That's Ana's jacket."]),
     # In all their forms
     S("Čekam tvoju sestru.", "I'm waiting for your sister. (to a friend)", "change", pick=("tvoju", ["tvoju", "tvoja", "tvojoj"]), mean=["I'm waiting for my sister."]),
-    S("Poznajem vašeg susjeda.", "I know your neighbour. (polite)", "change", pick=("vašeg", ["vašeg", "vaš", "vašog"]), mean=["Your neighbour knows me. (polite)"]),
+    S("Poznajem vašeg susjeda.", "I know your neighbour. (polite)", "change", pick=("vašeg", ["vašeg", "vaš", "vašog"]), mean=["Your neighbour knows me. (polite)"],
+      why="Possessives change like adjectives. With a man as the object that's -og, but after š it's **-eg**: vaš → **vašeg**."),
     S("Fleka spava u našoj kući.", "Fleka is sleeping in our house.", "change", pick=("našoj", ["našoj", "našu", "našem"]), mean=["Fleka is sleeping in your house. (polite)"]),
     S("Novac je u Ivanovom autu.", "The money is in Ivan's car.", "change", pick=("Ivanovom", ["Ivanovom", "Ivanov", "Ivanovoj"]), mean=["The money is in Ana's car."]),
     S("Poznajem Aninog brata.", "I know Ana's brother.", "change", pick=("Aninog", ["Aninog", "Anin", "Aninom"]), mean=["Ana knows my brother."]),

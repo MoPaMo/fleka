@@ -136,7 +136,8 @@ CH = chapter(30, [
     # Two sentences in one
     J("Imam dva brata, ali nemam sestru.", "I have two brothers, but I don't have a sister.", "two-m", "Imam dva brata.", "Nemam sestru.", pick=("brata", ["brata", "brat", "braću"]), mean=["I have two sisters, but I don't have a brother."]),
     J("Želite li dvije ili tri kave?", "Would you like two or three coffees? (polite)", "two-f", pick=("kave", ["kave", "kavu", "kava"]), alt=["Želite dvije ili tri kave?", "Da li želite dvije ili tri kave?", "Hoćete li dvije ili tri kave?"], mean=["Would you like two coffees or three beers? (polite)"]),
-    J("Naša dva psa spavaju jer su umorna.", "Our two dogs are asleep because they're tired.", "they-num adj-num", "Naša dva psa spavaju.", "Umorna su.", bite=2, pick=("umorna", ["umorna", "umorni", "umorne"]), mean=["Our two dogs aren't asleep because they're hungry."]),
+    J("Naša dva psa spavaju jer su umorna.", "Our two dogs are asleep because they're tired.", "they-num adj-num", "Naša dva psa spavaju.", "Umorna su.", bite=2, pick=("umorna", ["umorna", "umorni", "umorne"]), mean=["Our two dogs aren't asleep because they're hungry."],
+      form="After dva, the adjective ends in **-a** like the noun, after su as well: dva psa su **umorna**."),
 ], Story("Dvije kave i jedna torta", "Two coffees and one cake",
     L("goran", "Dobar dan! Želite li kavu?", "Hello! Do you want coffee?"),
     L("ana", "Dobar dan! Dvije kave, molim.", "Hello! Two coffees, please."),

@@ -768,10 +768,12 @@ struct SpeakExercise: View {
     private func checkUnaided() {
         let answers = exercise.acceptedAnswers
         let said = SpeechMatcher.spelled(recognizer.transcript, like: answers)
-        let isRight = AnswerChecker.check(said, accepted: answers, lexicon: model.lexicon).accepted
+        let result = AnswerChecker.check(said, accepted: answers, lexicon: model.lexicon)
+        let isRight = result.accepted
         if isRight || SpeechMatcher.best(transcript: said, answers: answers).verdict != .retry { model.countSpoken() }
         let heard = "We heard: \(recognizer.transcript)"
-        model.submit(correct: isRight, solution: answers.first, typed: said, lines: isRight ? [heard] : [heard, exercise.explain].compactMap { $0 })
+        model.submit(correct: isRight, solution: answers.first, typed: said,
+                     lines: isRight ? [heard] : [heard] + result.spokenRemarks + [exercise.explain].compactMap { $0 })
         playAnswer()
     }
 

@@ -28,6 +28,10 @@ ALSO = {
     "Čekam sestru.": ["Čekam moju sestru."],
     "Goran čeka tatu.": ["Goran čeka svog tatu.", "Goran čeka svojeg tatu."],
     "Što radiš?": ["Što ti radiš?"],
+    # The -m already says I, as the card in EC 2 explains.
+    "Ja čitam, Ana spava.": ["Čitam, Ana spava.", "Čitam, a Ana spava."],
+    "Ja kuham, Marko uči.": ["Kuham, Marko uči.", "Kuham, a Marko uči."],
+    "Ja pjevam, on spava.": ["Pjevam, on spava.", "Pjevam, a on spava."],
     "Skoro nikad ne pijem kavu.": ["Ja skoro nikad ne pijem kavu."],
     "Ivan stalno jede.": ["Ivan jede cijelo vrijeme."],
     # EC 5-6
@@ -139,7 +143,7 @@ ALSO = {
     "Mi smo Ana i Ivan.": ["Mi smo Ivan i Ana."],
     "Ana je profesorica.": ["Ana je učiteljica.", "Ana je nastavnica."],
     "Ana nije profesorica.": ["Ana nije učiteljica.", "Ana nije nastavnica."],
-    "Vi ste profesorica.": ["Vi ste učiteljica.", "Vi ste nastavnica."],
+    "Vi ste profesorica.": ["Vi ste učiteljica.", "Vi ste nastavnica.", "Profesorica ste."],
     "Vi niste profesor.": ["Niste profesor.", "Vi niste učitelj.", "Niste učitelj.", "Vi niste nastavnik.", "Niste nastavnik."],
     "Umorna si.": ["Ti si umorna."],
     "Umorni smo.": ["Mi smo umorni."],

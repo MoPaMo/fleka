@@ -93,6 +93,10 @@ public struct Diagnosis: Sendable, Equatable {
     public var message: String {
         let yours = Diagnosis.name(typedTags), needed = Diagnosis.name(expectedTags)
         if yours == needed { return "Not **\(typed)** but **\(expected)**." }
+        // malog and mali are both masculine: what differs is what they're for.
+        if typedTags.hasPrefix("A, male"), ["masc", "masc before a noun, or plural (men or mixed)"].contains(expectedTags) {
+            return "**\(typed)** is for a man or an animal as the object. Here it's **\(expected)**."
+        }
         return "**\(typed)** is \(yours). You need \(needed): **\(expected)**."
     }
 
@@ -141,6 +145,21 @@ public struct CheckResult: Sendable, Equatable {
             guard edit.isEnding, let typed = edit.typed, let expected = edit.expected else { return nil }
             return "Right word, wrong form: **\(expected)**, not **\(typed)**."
         }
+    }
+
+    /// The same for an answer you said, with the words that came out as others: you see if it was you or the microphone.
+    /// If most of it is different, what was heard says enough.
+    public var spokenRemarks: [String] {
+        let others = edits.filter { !$0.isEnding }
+        var out = remarks + [orderHint].compactMap { $0 }
+        guard (1...3).contains(others.count) else { return out }
+        let swapped = others.compactMap { edit in edit.typed.flatMap { typed in edit.expected.map { "**\(typed)** instead of **\($0)**" } } }
+        let missing = others.filter { $0.typed == nil }.compactMap(\.expected), extra = others.filter { $0.expected == nil }.compactMap(\.typed)
+        func list(_ words: [String]) -> String { words.map { "**\($0)**" }.joined(separator: ", ") }
+        if !swapped.isEmpty { out.append("That's \(swapped.joined(separator: ", ")).") }
+        if !missing.isEmpty { out.append("Missing: \(list(missing)).") }
+        if !extra.isEmpty { out.append("Too many: \(list(extra)).") }
+        return out
     }
 }
 
