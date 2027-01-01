@@ -7,6 +7,8 @@ import UIKit
 @MainActor
 final class Speaker: NSObject, ObservableObject {
     let supertonic = SupertonicVoice()
+    private let phone = PhoneVoice()
+    /// Only for when `phone` can't make a file.
     private let synthesizer = AVSpeechSynthesizer()
     private var player: AVAudioPlayer?
     /// Goes up whenever the voice should stop or say something else, so a sentence that is ready too late stays silent.
@@ -61,37 +63,30 @@ final class Speaker: NSObject, ObservableObject {
         if let recording, let player = try? AVAudioPlayer(contentsOf: recording) {
             return play(player, slow: slow, delay: delay)
         }
-        if usesSupertonic {
-            sayWithSupertonic(text, by: cast, slow: slow, delay: delay)
-        } else {
-            sayWithPhone(text, slow: slow, delay: delay)
-        }
-    }
-
-    private func sayWithPhone(_ text: String, slow: Bool, delay: TimeInterval) {
-        if voice == nil { voice = croatianVoice }
-        guard let voice else { return }  // never read Croatian with an English voice
-        let utterance = AVSpeechUtterance(string: text)
-        utterance.voice = voice
-        let factor: Float = slow ? 0.7 : 0.95
-        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * factor
-        utterance.preUtteranceDelay = delay
-        synthesizer.speak(utterance)
-    }
-
-    /// Supertonic needs a moment for each sentence. That moment counts towards the delay.
-    private func sayWithSupertonic(_ text: String, by cast: Cast?, slow: Bool, delay: TimeInterval) {
+        // Either voice needs a moment for a sentence. That moment counts towards the delay.
         let start = Date(), mine = turn
         Task {
-            let wav = try? await supertonic.wav(text, by: cast?.voice ?? .narrator)
+            if usesSupertonic {
+                let wav = try? await supertonic.wav(text, by: cast?.voice ?? .narrator)
+                guard mine == turn else { return }
+                if let wav, let player = try? AVAudioPlayer(data: wav) {
+                    return play(player, slow: slow, delay: max(0, delay + start.timeIntervalSinceNow))
+                }
+            }
+            if voice == nil { voice = croatianVoice }
+            guard let voice else { return }  // never read Croatian with an English voice
+            let wav = await phone.wav(text, voice: voice, slow: slow)
             guard mine == turn else { return }
             let left = max(0, delay + start.timeIntervalSinceNow)
-            guard let wav, let player = try? AVAudioPlayer(data: wav) else { return sayWithPhone(text, slow: slow, delay: left) }
-            play(player, slow: slow, delay: left)
+            if let wav, let player = try? AVAudioPlayer(data: wav) { return play(player, delay: left) }
+            let utterance = PhoneVoice.utterance(text, voice: voice, slow: slow)
+            utterance.preUtteranceDelay = left
+            synthesizer.speak(utterance)
         }
     }
 
-    private func play(_ player: AVAudioPlayer, slow: Bool, delay: TimeInterval) {
+    /// `slow` stretches the sound. The iPhone's voice has read slowly by itself.
+    private func play(_ player: AVAudioPlayer, slow: Bool = false, delay: TimeInterval) {
         self.player = player
         player.delegate = self
         if slow {

@@ -14,8 +14,13 @@ struct GrammarBookView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var section: Section
     @State private var notice: String?
+    /// The chapter to begin with, if you come from the path.
+    private let chapter: String?
 
-    init(section: Section) { _section = State(initialValue: section) }
+    init(section: Section, chapter: String? = nil) {
+        _section = State(initialValue: section)
+        self.chapter = chapter
+    }
 
     var body: some View {
         let rows = GrammarRow.all(content.chapters, progress: store.progress)
@@ -27,19 +32,23 @@ struct GrammarBookView: View {
                 .pickerStyle(.segmented)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
-                ScrollView {
-                    Group {
-                        switch section {
-                        case .weakest: weakest(rows)
-                        case .topics: topics(rows)
-                        case .chapters: GrammarChapters(chapters: content.chapters, rows: rows)
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        Group {
+                            switch section {
+                            case .weakest: weakest(rows)
+                            case .topics: topics(rows)
+                            case .chapters:
+                                GrammarChapters(chapters: content.chapters, rows: rows)
+                                    .onAppear { scroll(proxy) }
+                            }
                         }
+                        .padding(.horizontal, 20)
+                        .padding(.top, 10)
+                        .padding(.bottom, 20)
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 10)
-                    .padding(.bottom, 20)
+                    .id(section)
                 }
-                .id(section)
             }
             .background(Theme.bg.ignoresSafeArea())
             .navigationTitle("Grammar")
@@ -51,6 +60,13 @@ struct GrammarBookView: View {
         .alert(notice ?? "", isPresented: Binding(get: { notice != nil }, set: { if !$0 { notice = nil } })) {
             Button("OK", role: .cancel) {}
         }
+    }
+
+    private func scroll(_ proxy: ScrollViewProxy) {
+        guard let chapter else { return }
+        proxy.scrollTo(chapter, anchor: .top)
+        // Once more when the chapters on the way there have their real heights.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { proxy.scrollTo(chapter, anchor: .top) }
     }
 
     @ViewBuilder private func weakest(_ rows: [GrammarRow]) -> some View {

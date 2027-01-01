@@ -9,7 +9,9 @@ struct JourneyView: View {
     @EnvironmentObject var router: AppRouter
     @State private var tipChapter: Chapter?
     @State private var stampChapter: Chapter?
-    @State private var showGrammar = false
+    @State private var grammarChapter: Chapter?
+    /// The chapter in the middle of the screen.
+    @State private var seenChapter: String?
     @State private var currentY: CGFloat?
     @State private var viewport: CGFloat = 600
 
@@ -50,7 +52,9 @@ struct JourneyView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            JourneyTopBar(chapter: current?.chapter.number ?? chapters.last?.number ?? 1) { showGrammar = true }
+            JourneyTopBar(chapter: current?.chapter.number ?? chapters.last?.number ?? 1) {
+                grammarChapter = current?.chapter ?? chapters.last
+            }
             if !content.news.isEmpty {
                 NewsCard(chapters: content.news) { withAnimation { content.news = [] } }
             }
@@ -61,10 +65,16 @@ struct JourneyView: View {
                             Section {
                                 ForEach(unit.chapters) { chapter in
                                     chapterBlock(chapter, unit: unit.id)
+                                        .background {
+                                            GeometryReader { geo in
+                                                let frame = geo.frame(in: .named("map")), isSeen = frame.minY <= viewport / 2 && frame.maxY > viewport / 2
+                                                Color.clear.preference(key: SeenChapter.self, value: isSeen ? chapter.id : nil)
+                                            }
+                                        }
                                         .id(chapter.id)
                                 }
                             } header: {
-                                UnitBanner(unit: unit.id, name: unit.name, chapters: unit.chapters) { showGrammar = true }
+                                UnitBanner(unit: unit.id, name: unit.name, chapters: unit.chapters) { openGrammar(unit.chapters) }
                                     .padding(.horizontal, 16)
                                     .padding(.top, 8)
                                     .padding(.bottom, 12)
@@ -83,6 +93,7 @@ struct JourneyView: View {
                 .coordinateSpace(name: "map")
                 .background(GeometryReader { geo in Color.clear.onAppear { viewport = geo.size.height } })
                 .onPreferenceChange(CurrentNodeY.self) { y in currentY = y }
+                .onPreferenceChange(SeenChapter.self) { id in if let id { seenChapter = id } }
                 .overlay(alignment: .bottomTrailing) {
                     if !currentVisible, let current {
                         Button {
@@ -125,18 +136,30 @@ struct JourneyView: View {
             })
             .presentationDetents([.medium])
         }
-        .sheet(isPresented: $showGrammar) { GrammarBookView(section: .chapters) }
+        .sheet(item: $grammarChapter) { GrammarBookView(section: .chapters, chapter: $0.id) }
     }
 
-    /// Scrolls to the chapter first (so it's loaded), then centres the step.
-    private func scroll(_ proxy: ScrollViewProxy, to target: (chapter: Chapter, step: String, node: String), animated: Bool = true) {
-        proxy.scrollTo(target.chapter.id, anchor: .top)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
-            if animated {
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.9)) { proxy.scrollTo(target.node, anchor: .center) }
-            } else {
-                proxy.scrollTo(target.node, anchor: .center)
-            }
+    /// Opens the grammar at the chapter you're looking at. Where the screen shows two units, it stays within the banner's own.
+    private func openGrammar(_ unit: [Chapter]) {
+        let seen = chapters.first { $0.id == seenChapter } ?? current?.chapter
+        grammarChapter = unit.last { $0.number <= seen?.number ?? 0 } ?? unit.first
+    }
+
+    /// Brings the next step to the middle. SwiftUI only finds a step once its chapter is loaded, and until it has drawn the chapters
+    /// above, it guesses their height and can miss by a chapter or more. So this looks where the step has ended up, and goes on from there.
+    private func scroll(_ proxy: ScrollViewProxy, to target: (chapter: Chapter, step: String, node: String), animated: Bool = true,
+                        tries: Int = 8, last: CGFloat? = nil) {
+        let y = currentY
+        // Done if it's in the middle, or as close to it as the ends of the path allow.
+        if let y, abs(y - viewport / 2) < 20 || abs(y - (last ?? .infinity)) < 1 { return }
+        if y == nil {
+            proxy.scrollTo(target.chapter.id, anchor: .top)
+        } else {
+            withAnimation(animated ? .spring(response: 0.35, dampingFraction: 0.9) : nil) { proxy.scrollTo(target.node, anchor: .center) }
+        }
+        guard tries > 1 else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + (animated && y != nil ? 0.6 : 0.12)) {
+            scroll(proxy, to: target, animated: animated, tries: tries - 1, last: y)
         }
     }
 
@@ -269,6 +292,14 @@ extension View {
 struct CurrentNodeY: PreferenceKey {
     static let defaultValue: CGFloat? = nil
     static func reduce(value: inout CGFloat?, nextValue: () -> CGFloat?) {
+        value = nextValue() ?? value
+    }
+}
+
+/// The chapter in the middle of the scroll view, so that the grammar opens at it.
+struct SeenChapter: PreferenceKey {
+    static let defaultValue: String? = nil
+    static func reduce(value: inout String?, nextValue: () -> String?) {
         value = nextValue() ?? value
     }
 }

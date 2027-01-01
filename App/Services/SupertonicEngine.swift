@@ -1,4 +1,5 @@
 import CoreML
+import FlekaCore
 import Foundation
 
 /// Runs Supertonic 3, a speech model by Supertone that is small enough for a phone, in the Core ML version by FluidInference, so
@@ -83,7 +84,7 @@ final class SupertonicEngine {
         let all = speech.scalars
         let used = MLShapedArray<Float>(scalars: (0..<depth).flatMap { all[($0 * room)..<($0 * room + frames)] }, shape: [1, depth, frames])
         let wave = try Self.run(vocoder, ["latent": MLFeatureValue(shapedArray: used)], gives: "wav")
-        return Self.file(wave.scalars.prefix(samples), rate: Int(Float(rate) * tone))
+        return Loudness.wav(Array(wave.scalars.prefix(samples)), rate: Int(Float(rate) * tone))
     }
 
     private func voice(_ name: String) throws -> (style: MLFeatureValue, pace: MLFeatureValue) {
@@ -125,17 +126,6 @@ final class SupertonicEngine {
 
     private static func number(_ value: Int) -> MLFeatureValue {
         MLFeatureValue(shapedArray: MLShapedArray<Float>(scalars: [Float(value)], shape: [1]))
-    }
-
-    /// 16 bits, mono.
-    private static func file(_ wave: ArraySlice<Float>, rate: Int) -> Data {
-        var data = Data(capacity: 44 + wave.count * 2)
-        func add<T: FixedWidthInteger>(_ value: T) { withUnsafeBytes(of: value.littleEndian) { data.append(contentsOf: $0) } }
-        data.append(contentsOf: "RIFF".utf8); add(UInt32(36 + wave.count * 2)); data.append(contentsOf: "WAVEfmt ".utf8)
-        add(UInt32(16)); add(UInt16(1)); add(UInt16(1)); add(UInt32(rate)); add(UInt32(rate * 2)); add(UInt16(2)); add(UInt16(16))
-        data.append(contentsOf: "data".utf8); add(UInt32(wave.count * 2))
-        for sample in wave { add(Int16(max(-1, min(1, sample)) * 32767)) }
-        return data
     }
 
     /// Random numbers around zero that depend only on the text.
